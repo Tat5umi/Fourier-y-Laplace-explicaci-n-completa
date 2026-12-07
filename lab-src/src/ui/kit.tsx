@@ -15,7 +15,7 @@ export function Tex({ tex, display = false }: { tex: string; display?: boolean }
 /** Texto con matemáticas entre $…$ (en línea) y $$…$$ (en bloque). */
 export function Md({ children, as = 'p' }: { children: string; as?: 'p' | 'div' | 'span' | 'li' }) {
   const html = useMemo(() => {
-    const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/_(.+?)_/g, '<i>$1</i>');
+    const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/(^|[^*\w])\*([^*\n]+?)\*(?![*\w])/g, '$1<i>$2</i>').replace(/_(.+?)_/g, '<i>$1</i>');
     return children.split(/(\$\$[\s\S]+?\$\$|\$[^$]+?\$)/g).map((p) => {
       if (p.startsWith('$$')) return katex.renderToString(p.slice(2, -2), { displayMode: true, throwOnError: false, strict: false });
       if (p.startsWith('$')) return katex.renderToString(p.slice(1, -1), { throwOnError: false, strict: false });

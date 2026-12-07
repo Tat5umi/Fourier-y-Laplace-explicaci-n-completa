@@ -103,7 +103,60 @@ Hay un laboratorio nuevo, **EDP**, con tres ecuaciones. En cada una, el esquema 
 
 **Pruebas:** 103/103 en Vitest; 86/86 en el navegador. Se añadieron 12 pruebas de EDP: órdenes 2, 1 y 2; FTCS estable con $r=0{,}48$ e inestable con $0{,}52$; oscilaciones de CN; conservación del promedio con Neumann; salto de rana exacto con $\nu=1$; energía conservada; dispersión; radio espectral de SOR; orden 2 en Laplace.
 
-## 7. Pendiente (fases siguientes)
+## 7. Fases VI y VII (inicio): sistema pedagógico y primeras unidades de análisis
+
+**Diagnóstico.** El laboratorio tenía la teoría dispersa en las pestañas *Teórico* de cada sección. Faltaba:
+
+- una ruta ordenada;
+- prerrequisitos explícitos;
+- ejercicios con corrección;
+- una medida de dominio;
+- una trazabilidad bibliográfica fina.
+
+Los fundamentos de análisis (supremo, sucesiones, series, espacios, Lebesgue) no existían.
+
+**Implementado:**
+
+- **Modelo de datos tipado** (`lab-src/src/curriculum/`). Contiene conceptos, unidades, definiciones, teoremas con hipótesis, conclusión, tipo lógico, resultados usados y demostración paso a paso, ejemplos, contraejemplos, experimentos, ejercicios y referencias. Las referencias llevan un nivel de verificación: texto, índice, encabezados o externa.
+- **Mapa de dependencias** con 50 unidades en 11 bloques. Va de los números reales a Fourier, Laplace, EDP y señales. Cada unidad tiene prerrequisitos, bibliografía verificada y enlaces a los laboratorios existentes. Se muestra como grafo por capas y como lista.
+- **Mapa bibliográfico.** Incluye una matriz tema × libro y los temas que la biblioteca no cubre: análisis funcional, Sobolev, medida con σ-álgebras, Welch y wavelets. Esos temas se marcan como ampliación con fuentes externas no verificadas.
+- **Demostraciones guiadas.** Muestran el objetivo y la estrategia; luego, para cada paso, una pista conceptual, una pista técnica, el paso con su justificación y enlaces a los resultados que usa. También hay errores frecuentes y estrategias alternativas.
+- **Ejercicios con corrección:**
+  - numéricos, que reconocen errores típicos;
+  - de opción única y múltiple, con retroalimentación por opción;
+  - de ordenar los pasos de una demostración;
+  - demostraciones autoevaluadas con una lista de control.
+- **Dominio medido sólo con ejercicios:**
+  - las pistas reducen el crédito y ver la solución lo anula;
+  - la autoevaluación vale como máximo la mitad;
+  - para dar una unidad por dominada se exige un 80 % ponderado, al menos 5 habilidades y al menos una demostración.
+- **Tres unidades completas** del bloque I: números reales (supremo y completitud), sucesiones (incluido Cauchy) y series. Cada una tiene motivación, prerrequisitos, objetivos, notación, definiciones con lectura de los símbolos, entre 7 y 10 resultados con demostración completa, 5 ejemplos graduados, 4 contraejemplos con la hipótesis que falla, un experimento interactivo con «qué no se puede concluir» y 8 ejercicios que cubren las 7 habilidades.
+
+**Verificación bibliográfica.** Los libros se leyeron en sus PDF:
+
+- **Con capa de texto:** Apostol (*Análisis matemático* y *Calculus*), Stein–Shakarchi, Brown–Churchill, Strauss, Schiff, Osgood, Oppenheim, Brigham y Lay.
+- **Por OCR:**
+  - Marsden–Hoffman (índice);
+  - Rosenlicht (índice, de baja calidad);
+  - Spivak (no tiene índice legible: los capítulos se identificaron por los encabezados de página).
+- **Copia parcial:** Körner (61 páginas).
+
+En las tres unidades escritas, los teoremas citados de Apostol se localizaron en el texto con su número y su página impresa. Por ejemplo: axioma 10 en la p. 11, teorema 8.6 en la p. 225, teorema 4.8 en la p. 88 y teorema 8.33 en la p. 240. Cuando la demostración es propia, el resultado se marca «elaboración del laboratorio». Cuando el libro usa otras hipótesis u otro enfoque, se indica. Algunos casos:
+
+- Apostol prueba Bolzano–Weierstrass para conjuntos, no para sucesiones.
+- Apostol enuncia el criterio del cociente con lím sup.
+- Apostol construye la integral de Lebesgue con funciones escalonadas, sin σ-álgebras.
+
+**Errores encontrados en esta fase:**
+
+- un error típico mal calculado en un ejercicio (un término de la sucesión);
+- una desigualdad que no era estricta en la prueba de existencia de √2;
+- la cota de la reordenación de Riemann estaba mal formulada: el error se acota por el término del último cruce, no por el último término;
+- numeraciones del índice de Marsden que el OCR no permitía asegurar, ahora citadas por título.
+
+**Pruebas:** 117/117 en Vitest; 14 son nuevas y cubren la integridad del grafo y de las unidades, los correctores, el dominio y los experimentos. En el navegador, 86/86.
+
+## 8. Pendiente (fases siguientes)
 
 1. Señales: promediado de Welch, señal analítica (Hilbert), wavelets.
 3. Laplace: comparación de inversión con datos ruidosos (mal condicionamiento).

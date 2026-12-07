@@ -2,8 +2,11 @@ import { Component, lazy, Suspense, useEffect, useState, type ComponentType, typ
 import { Busy } from './ui/kit';
 import Inicio from './labs/Inicio';
 
-const ROUTES: Record<string, { title: string; C: ComponentType }> = {
+const ROUTES: Record<string, { title: string; C: ComponentType; hidden?: boolean }> = {
   '': { title: 'Inicio', C: Inicio },
+  ruta: { title: 'Ruta de estudio', C: lazy(() => import('./labs/Ruta')) },
+  u: { title: 'Unidad', C: lazy(() => import('./labs/Unidad')), hidden: true },
+  biblioteca: { title: 'Bibliografía', C: lazy(() => import('./labs/Biblioteca')), hidden: true },
   constructor: { title: 'Constructor', C: lazy(() => import('./labs/Constructor')) },
   verificacion: { title: 'Verificación', C: lazy(() => import('./labs/Verificacion')) },
   plano: { title: 'Plano complejo', C: lazy(() => import('./labs/PlanoComplejo')) },
@@ -41,7 +44,7 @@ export default function App() {
       <div className="topbar"><div className="in">
         <a className="brand" href="../index.html" aria-label="Volver al sitio"><Logo /><span>Fourier y Laplace</span></a>
         <nav className="nav" aria-label="Laboratorios">
-          {Object.entries(ROUTES).map(([k, v]) => <a key={k} href={'#/' + k} className={k === r ? 'on' : ''} aria-current={k === r ? 'page' : undefined}>{k === '' ? 'Laboratorio' : v.title}</a>)}
+          {Object.entries(ROUTES).filter(([, v]) => !v.hidden).map(([k, v]) => <a key={k} href={'#/' + k} className={k === r ? 'on' : ''} aria-current={k === r ? 'page' : undefined}>{k === '' ? 'Laboratorio' : v.title}</a>)}
           <a href="../index.html" className="back">Sitio</a>
         </nav>
       </div></div>

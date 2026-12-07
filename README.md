@@ -38,7 +38,9 @@
 
 ## 1. Qué es esto
 
-> **Nuevo: el [Laboratorio](lab/index.html).** Escribe cualquier $f(t)$ y obtén su transformada de Fourier, su serie de Fourier o su transformada de Laplace, de forma simbólica cuando existe y siempre numérica, con el error medido. Incluye además:
+> **Nuevo: la [ruta de estudio](lab/index.html#/ruta)**, un mapa de 50 unidades desde los números reales hasta las transformadas, con unidades completas (demostraciones guiadas, ejercicios con corrección, experimentos) y un mapa bibliográfico verificado contra los PDF.
+>
+> **El [Laboratorio](lab/index.html).** Escribe cualquier $f(t)$ y obtén su transformada de Fourier, su serie de Fourier o su transformada de Laplace, de forma simbólica cuando existe y siempre numérica, con el error medido. Incluye además:
 >
 > - verificación de cuadraturas, series, inversión de Laplace y FFT contra resultados exactos;
 > - el plano complejo con polos y regiones de convergencia;

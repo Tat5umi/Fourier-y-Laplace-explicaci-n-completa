@@ -25,7 +25,9 @@ lab-src/src/
 ├── storage/     cuaderno en IndexedDB, exportación JSON/CSV
 ├── viz/         envoltura de Plotly
 ├── ui/          componentes comunes (entrada matemática, métricas, niveles, acciones)
-├── content/     referencias bibliográficas verificadas
+├── content/     referencias bibliográficas verificadas (laboratorios)
+├── curriculum/  sistema pedagógico: mapa de dependencias, libros, unidades, correctores, experimentos
+├── learn/       componentes de estudio (teoremas guiados, ejercicios, experimentos, referencias)
 └── labs/        las páginas (sólo componen; no contienen algoritmos)
 ```
 
@@ -75,7 +77,21 @@ El paquete principal pesa ≈340 kB gzip (React + math.js + KaTeX). Plotly (≈1
 ```bash
 cd lab-src
 npm install
-npm test          # 103 pruebas (Vitest)
+npm test          # 117 pruebas (Vitest)
 npm run typecheck
 npm run build     # escribe ../lab
 ```
+
+## Sistema pedagógico
+
+El contenido matemático de las unidades es **dato tipado** (`curriculum/types.ts`), no texto suelto en componentes. Así, una prueba automática puede comprobar:
+
+- que el mapa no tiene ciclos;
+- que cada teorema cita resultados que existen;
+- que cada demostración tiene una justificación en cada paso;
+- que cada referencia «verificada en el texto» tiene página;
+- que cada ejercicio tiene un corrector válido y acepta su propia respuesta.
+
+No se añadió ninguna dependencia nueva.
+
+El progreso se guarda en una base IndexedDB aparte (`aprendizaje-fourier-laplace`), y el dominio se calcula a partir de los intentos (`curriculum/check.ts`).

@@ -1,6 +1,7 @@
 import { Md, Tex } from '../ui/kit';
 
 const LABS: { href: string; title: string; tex: string; text: string }[] = [
+  { href: '#/ruta', title: 'Ruta de estudio', tex: '\\sup A\\to\\lim a_n\\to\\sum a_n\\to\\cdots', text: 'Mapa de dependencias desde los números reales hasta Fourier, Laplace, EDP y señales. Unidades con motivación, definiciones, demostraciones guiadas, ejemplos, contraejemplos, experimentos y ejercicios con corrección; el dominio se mide con ejercicios.' },
   { href: '#/constructor', title: 'Constructor matemático', tex: 'f(t)\\;\\mapsto\\;\\hat f(\\omega),\\;c_n,\\;F(s)', text: 'Escribe cualquier $f(t)$ con parámetros. Calcula su transformada de Fourier, su serie de Fourier o su transformada de Laplace, de forma simbólica cuando existe y siempre numérica, con estimación de error.' },
   { href: '#/verificacion', title: 'Verificación', tex: '\\|e_N\\|\\sim C\\,N^{-p}', text: 'Cuadraturas, series, inversión de Laplace y FFT contra resultados exactos. Órdenes de convergencia medidos, no supuestos, y casos donde un método falla.' },
   { href: '#/plano', title: 'Plano complejo', tex: '|F(\\sigma+i\\omega)|', text: 'Superficie $|F(s)|$ en 3D y coloreado de dominio. Polos, ceros y regiones de convergencia: la misma $F$ da señales distintas según la franja.' },
