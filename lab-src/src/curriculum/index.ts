@@ -10,8 +10,11 @@ import { SERIES } from './units/series';
 import { METRICOS } from './units/metricos';
 import { CONTINUIDAD } from './units/continuidad';
 import { CONV_UNIFORME } from './units/conv_uniforme';
+import { DERIVADA } from './units/derivada';
+import { RIEMANN } from './units/riemann';
+import { INTERCAMBIO } from './units/intercambio';
 
-export const UNITS: Unit[] = [REALES, SUCESIONES, SERIES, METRICOS, CONTINUIDAD, CONV_UNIFORME];
+export const UNITS: Unit[] = [REALES, SUCESIONES, SERIES, METRICOS, CONTINUIDAD, CONV_UNIFORME, DERIVADA, RIEMANN, INTERCAMBIO];
 export const UNIT_BY_ID = new Map(UNITS.map((u) => [u.id, u]));
 export { CONCEPTS, CONCEPT_BY_ID };
 

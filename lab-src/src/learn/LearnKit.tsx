@@ -13,7 +13,8 @@ import { SKILL_NAMES } from '../curriculum/types';
 import { checkChoices, checkNumber, checkOrder, shuffled, type Verdict } from '../curriculum/check';
 import { saveAttempt } from '../storage/progress';
 import { SUP_FAMILIES, bisectSup, stepsFor, SEQ_FAMILIES, lastExceedance, tailOscillation, SERIES_FAMILIES, partialSums, riemannRearrangement,
-  unitSphere, triangleWorst, tentDistances, tent, UC_FAMILIES, deltaFor, U_FAMILIES, supDistance, integralSimpson, firstUniformN } from '../curriculum/experiments';
+  unitSphere, triangleWorst, tentDistances, tent, UC_FAMILIES, deltaFor, U_FAMILIES, supDistance, integralSimpson, firstUniformN,
+  DIFF_FAMILIES, quotientTable, R_FAMILIES, darbouxSums, I_FAMILIES, interchangeStats } from '../curriculum/experiments';
 
 // ---------------------------------------------------------------- referencias
 const VERIF: Record<Ref['verified'], { label: string; title: string }> = {
@@ -185,7 +186,7 @@ export function ExperimentPanel({ x }: { x: Experiment }) {
       <dl className="exp-meta">
         <dt>Qué se estudia</dt><dd><Md as="span">{x.studies}</Md></dd><dt>Hipótesis del cálculo</dt><dd><Md as="span">{x.hypotheses}</Md></dd><dt>Qué puedes cambiar</dt><dd><Md as="span">{x.params}</Md></dd><dt>Qué se espera ver</dt><dd><Md as="span">{x.expected}</Md></dd>
       </dl>
-      {x.id === 'supremo' ? <SupWidget /> : x.id === 'sucesion' ? <SeqWidget /> : x.id === 'serie' ? <SeriesWidget /> : x.id === 'metricas' ? <MetricWidget /> : x.id === 'delta' ? <DeltaWidget /> : <UniformWidget />}
+      {x.id === 'supremo' ? <SupWidget /> : x.id === 'sucesion' ? <SeqWidget /> : x.id === 'serie' ? <SeriesWidget /> : x.id === 'metricas' ? <MetricWidget /> : x.id === 'delta' ? <DeltaWidget /> : x.id === 'uniforme' ? <UniformWidget /> : x.id === 'derivada' ? <DiffWidget /> : x.id === 'riemann' ? <DarbouxWidget /> : <InterchangeWidget />}
       <dl className="exp-meta">
         <dt>Conclusión válida</dt><dd><Md as="span">{x.conclusion}</Md></dd>
         <dt className="warn-dt">Lo que la simulación no permite concluir</dt><dd><Md as="span">{x.cannotConclude}</Md></dd>
@@ -361,6 +362,101 @@ function UniformWidget() {
         <tr><th>Mₙ = sup|fₙ − f| (rejilla) para n = {n}</th><td>{M.toPrecision(5)}</td><td className="note">exacto {f.supExact(n).toPrecision(5)}{f.supAttained ? '' : ' (no se alcanza)'}</td></tr>
         <tr><th>Primer n con Mₙ &lt; ε = {eps}</th><td>{N0 ?? '—'}</td><td className="note">{N0 === null ? (f.uniform ? 'más allá de 100 000' : 'no existe: la convergencia no es uniforme') : 'desde ahí la gráfica queda en la franja'}</td></tr>
         <tr><th>∫ fₙ (Simpson)</th><td>{Ix.toPrecision(6)}</td><td className="note">{f.intExact ? `exacto ${f.intExact(n).toPrecision(6)}; ∫ del límite = ${f.limitInt}` : ''}</td></tr>
+      </tbody></table>
+    </div>
+  );
+}
+
+
+function DiffWidget() {
+  const [fam, setFam] = useState(DIFF_FAMILIES[0].id), t = theme();
+  const f = DIFF_FAMILIES.find((d) => d.id === fam)!, tab = useMemo(() => quotientTable(f), [f]);
+  const err = (v: number) => (f.deriv === null ? NaN : Math.max(Math.abs(v - f.deriv), 1e-17));
+  return (
+    <div className="widget">
+      <label className="select">Función<select value={fam} onChange={(e) => setFam(e.target.value)}>{DIFF_FAMILIES.map((d) => <option key={d.id} value={d.id}>{d.label}</option>)}</select></label>
+      {f.deriv !== null ? <Plot ariaLabel="error del cociente" height={260} data={[
+        { x: tab.map((r) => r.h), y: tab.map((r) => err(r.fwd)), mode: 'lines+markers', name: 'hacia adelante', line: { color: t.c1 } },
+        { x: tab.map((r) => r.h), y: tab.map((r) => err(r.ctr)), mode: 'lines+markers', name: 'centrado', line: { color: t.c2 } },
+        ...(f.d2 !== null ? [{ x: tab.map((r) => r.h), y: tab.map((r) => Math.abs(f.d2!) * r.h / 2), mode: 'lines', name: '|f″|h/2', line: { color: t.axis, dash: 'dash' } },
+          { x: tab.map((r) => r.h), y: tab.map((r) => 2.2e-16 * Math.abs(f.f(f.x0) || 1) / r.h), mode: 'lines', name: 'ε_máq·|f|/h', line: { color: t.c3, dash: 'dot' } }] : []),
+      ]} layout={{ xaxis: { title: 'h', type: 'log', autorange: 'reversed' }, yaxis: { title: '|error|', type: 'log' } }} />
+        : <Plot ariaLabel="cocientes laterales" height={260} data={[
+          { x: tab.map((r) => r.h), y: tab.map((r) => r.fwd), mode: 'lines+markers', name: 'por la derecha', line: { color: t.c1 } },
+          { x: tab.map((r) => r.h), y: tab.map((r) => r.bwd), mode: 'lines+markers', name: 'por la izquierda', line: { color: t.c2 } },
+          { x: tab.map((r) => r.h), y: tab.map((r) => r.ctr), mode: 'lines+markers', name: 'centrado', line: { color: t.c4 } },
+        ]} layout={{ xaxis: { title: 'h', type: 'log', autorange: 'reversed' }, yaxis: { title: 'cociente' } }} />}
+      <Md as="p">{`$${f.tex}$. ${f.note}`}</Md>
+      <div style={{ overflowX: 'auto' }}><table className="metrics"><thead><tr><th>h</th><th>adelante</th><th>atrás</th><th>centrado</th></tr></thead><tbody>
+        {tab.filter((_, i) => i % 2 === 0).map((r) => <tr key={r.h}><td>{r.h.toExponential(0)}</td><td>{r.fwd.toPrecision(9)}</td><td>{r.bwd.toPrecision(9)}</td><td>{r.ctr.toPrecision(9)}</td></tr>)}
+      </tbody></table></div>
+      {f.deriv !== null && <p className="note">Valor exacto de f′(x₀): {f.deriv.toPrecision(12)}</p>}
+    </div>
+  );
+}
+
+function DarbouxWidget() {
+  const [fam, setFam] = useState(R_FAMILIES[0].id), [n, setN] = useState(8), t = theme();
+  const f = R_FAMILIES.find((r) => r.id === fam)!, s = useMemo(() => darbouxSums(f, n), [f, n]);
+  const ns = [1, 2, 4, 8, 16, 32, 64, 128, 256, 512, 1024];
+  const gaps = useMemo(() => ns.map((k) => { const d = darbouxSums(f, k); return d.U - d.L; }), [f]);
+  const h = (f.b - f.a) / n, bars = Array.from({ length: n }, (_, k) => { const u = f.a + k * h; return { u, mm: f.infSup(u, u + h) }; });
+  const xs = f.id === 'thomae' || f.id === 'dirichlet' ? [] : Array.from({ length: 401 }, (_, i) => f.a + ((f.b - f.a) * i) / 400);
+  return (
+    <div className="widget">
+      <div className="row3">
+        <label className="select">Función<select value={fam} onChange={(e) => setFam(e.target.value)}>{R_FAMILIES.map((r) => <option key={r.id} value={r.id}>{r.label}</option>)}</select></label>
+        <label className="slider"><span>n = {n}</span><input type="range" min={1} max={64} value={n} onChange={(e) => setN(+e.target.value)} /></label>
+      </div>
+      <div className="row2">
+        <Plot ariaLabel="sumas de Darboux" height={260} data={[
+          { x: bars.flatMap((b) => [b.u, b.u + h, null]), y: bars.flatMap((b) => [b.mm[1], b.mm[1], null]), name: 'sup (U)', line: { color: t.c2 }, mode: 'lines' },
+          { x: bars.flatMap((b) => [b.u, b.u + h, null]), y: bars.flatMap((b) => [b.mm[0], b.mm[0], null]), name: 'ínf (L)', line: { color: t.c1 }, mode: 'lines' },
+          ...(xs.length ? [{ x: xs, y: xs.map(f.f), name: 'f', line: { color: t.axis, width: 1 } }] : []),
+        ]} layout={{}} />
+        <Plot ariaLabel="U menos L" height={260} data={[{ x: ns, y: gaps.map((g) => Math.max(g, 1e-16)), mode: 'lines+markers', name: 'U − L', line: { color: t.c3 } }, { x: ns, y: ns.map((k) => 1 / k), mode: 'lines', name: '1/n', line: { color: t.axis, dash: 'dash' } }]}
+          layout={{ xaxis: { title: 'n', type: 'log' }, yaxis: { title: 'U − L', type: 'log' } }} />
+      </div>
+      <Md as="p">{`$${f.tex}$ en $[${f.a},\\ ${f.id === 'sen' ? '\\pi' : f.b}]$. ${f.note}`}</Md>
+      <table className="metrics"><tbody>
+        <tr><th>L(P, f)</th><td>{s.L.toPrecision(8)}</td><td className="note" rowSpan={2}>{f.integral !== null ? `integral exacta ${f.integral.toPrecision(8)}` : 'no integrable: L y U no se acercan'}</td></tr>
+        <tr><th>U(P, f)</th><td>{s.U.toPrecision(8)}</td></tr>
+        <tr><th>U − L</th><td>{(s.U - s.L).toPrecision(6)}</td><td className="note">n = {n}</td></tr>
+      </tbody></table>
+    </div>
+  );
+}
+
+function InterchangeWidget() {
+  const [fam, setFam] = useState(I_FAMILIES[0].id), [n, setN] = useState(10), t = theme();
+  const f = I_FAMILIES.find((r) => r.id === fam)!;
+  const xs = useMemo(() => Array.from({ length: 801 }, (_, i) => f.a + ((f.b - f.a) * i) / 800), [f]);
+  const st = useMemo(() => interchangeStats(f, n), [f, n]);
+  const ns = [1, 2, 4, 8, 16, 32, 64, 128];
+  const series = useMemo(() => ns.map((k) => interchangeStats(f, k, 2001)), [f]);
+  const cap = (v: number) => Math.max(v, 1e-16);
+  return (
+    <div className="widget">
+      <div className="row3">
+        <label className="select">Sucesión<select value={fam} onChange={(e) => setFam(e.target.value)}>{I_FAMILIES.map((r) => <option key={r.id} value={r.id}>{r.label}</option>)}</select></label>
+        <label className="slider"><span>n = {n}</span><input type="range" min={1} max={100} value={n} onChange={(e) => setN(+e.target.value)} /></label>
+      </div>
+      <div className="row2">
+        <Plot ariaLabel="fn y su derivada" height={260} data={[
+          { x: xs, y: xs.map((x) => f.fn(n, x)), name: `f${n}`, line: { color: t.c1 } },
+          { x: xs, y: xs.map((x) => f.dfn(n, x)), name: `f${n}′`, line: { color: t.c2, width: 1 }, yaxis: 'y2' },
+        ]} layout={{ yaxis2: { overlaying: 'y', side: 'right', showgrid: false }, margin: { l: 56, r: 56, t: 30, b: 44 } }} />
+        <Plot ariaLabel="cantidades frente a n" height={260} data={[
+          { x: ns, y: series.map((r) => cap(r.supF)), mode: 'lines+markers', name: 'sup|fₙ − f|', line: { color: t.c1 } },
+          { x: ns, y: series.map((r) => cap(Math.abs(r.integral - f.intF))), mode: 'lines+markers', name: '|∫fₙ − ∫f|', line: { color: t.c3 } },
+          { x: ns, y: series.map((r) => cap(r.supD)), mode: 'lines+markers', name: 'sup|fₙ′ − g|', line: { color: t.c2 } },
+        ]} layout={{ xaxis: { title: 'n', type: 'log' }, yaxis: { type: 'log' } }} />
+      </div>
+      <Md as="p">{`$${f.tex}$. ${f.verdict}`}</Md>
+      <table className="metrics"><tbody>
+        <tr><th>sup|fₙ − f| (rejilla)</th><td>{st.supF.toPrecision(5)}</td><td className="note">exacto {f.supF(n).toPrecision(5)}</td></tr>
+        <tr><th>∫fₙ (Simpson)</th><td>{st.integral.toPrecision(6)}</td><td className="note">exacto {f.intN(n).toPrecision(6)}; ∫f = {f.intF}</td></tr>
+        <tr><th>sup|fₙ′ − g| (rejilla)</th><td>{st.supD.toPrecision(5)}</td><td className="note">{f.supD ? `exacto ${f.supD(n).toPrecision(5)}` : 'las derivadas no convergen uniformemente'}</td></tr>
       </tbody></table>
     </div>
   );

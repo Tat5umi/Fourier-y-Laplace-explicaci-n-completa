@@ -2,7 +2,8 @@ import { describe, it, expect } from 'vitest';
 import { integrityProblems, layoutGraph, CONCEPTS, UNITS, ancestors } from '../src/curriculum';
 import { checkNumber, checkChoices, checkOrder, exerciseCredit, unitMastery, shuffled, parseNumber } from '../src/curriculum/check';
 import { bisectSup, stepsFor, SUP_FAMILIES, SEQ_FAMILIES, lastExceedance, SERIES_FAMILIES, partialSums, riemannRearrangement,
-  pNorm, pDist, unitSphere, triangleWorst, tentDistances, UC_FAMILIES, deltaFor, modulusOfContinuity, U_FAMILIES, supDistance, integralSimpson, firstUniformN } from '../src/curriculum/experiments';
+  pNorm, pDist, unitSphere, triangleWorst, tentDistances, UC_FAMILIES, deltaFor, modulusOfContinuity, U_FAMILIES, supDistance, integralSimpson, firstUniformN,
+  DIFF_FAMILIES, quotientTable, R_FAMILIES, darbouxSums, minDenominator, I_FAMILIES, interchangeStats } from '../src/curriculum/experiments';
 import { checkNumber as cn } from '../src/curriculum/check';
 
 describe('Sistema pedagógico: integridad', () => {
@@ -113,5 +114,44 @@ describe('Fase VII: métricos, continuidad, convergencia uniforme', () => {
       expect(cn(e.check, String(e.check.value)).correct).toBe(true);
       for (const m of e.check.misconceptions ?? []) { const v = cn(e.check, String(m.value)); expect(v.correct).toBe(false); expect(v.feedback).toEqual([m.feedback]); }
     }
+  });
+});
+
+describe('Fase VII: derivada, Riemann, intercambio', () => {
+  it('las unidades están registradas y el mapa sigue íntegro', () => {
+    for (const id of ['derivada', 'riemann', 'intercambio']) expect(UNITS.some((u) => u.id === id)).toBe(true);
+    expect(integrityProblems()).toEqual([]);
+  });
+  it('cociente incremental: truncamiento O(h), centrado O(h²), redondeo para h pequeño', () => {
+    const sen = DIFF_FAMILIES.find((d) => d.id === 'sen')!, tab = quotientTable(sen);
+    const e = (v: number) => Math.abs(v - Math.cos(1));
+    expect(e(tab[2].fwd) / (Math.sin(1) / 2 * 1e-3)).toBeCloseTo(1, 2);
+    expect(e(tab[2].ctr)).toBeLessThan(2e-7);
+    const best = tab.reduce((m, r, i) => (e(r.fwd) < e(tab[m].fwd) ? i : m), 0);
+    expect(best + 1).toBeGreaterThanOrEqual(7); expect(best + 1).toBeLessThanOrEqual(9);
+    expect(e(tab[14].fwd)).toBeGreaterThan(e(tab[7].fwd));
+    const abs = quotientTable(DIFF_FAMILIES.find((d) => d.id === 'abs')!);
+    for (const r of abs) { expect(r.fwd).toBe(1); expect(r.bwd).toBe(-1); expect(r.ctr).toBe(0); }
+  });
+  it('Darboux: U − L = 1/n para x² y el escalón; Dirichlet U − L = 1; Thomae U → 0', () => {
+    const by = (id: string) => R_FAMILIES.find((r) => r.id === id)!;
+    for (const n of [1, 4, 37, 100]) { const d = darbouxSums(by('cuad'), n); expect(d.U - d.L).toBeCloseTo(1 / n, 12); }
+    const d4 = darbouxSums(by('cuad'), 4); expect(d4.U).toBeCloseTo(30 / 64, 14); expect(d4.L).toBeCloseTo(14 / 64, 14);
+    for (const n of [3, 10, 101]) { const d = darbouxSums(by('salto'), n); expect(d.U - d.L).toBeCloseTo(1 / n, 12); expect(d.L).toBeLessThanOrEqual(1 - Math.SQRT1_2); expect(d.U).toBeGreaterThanOrEqual(1 - Math.SQRT1_2); }
+    for (const n of [1, 10, 100]) { const d = darbouxSums(by('dirichlet'), n); expect(d.U - d.L).toBeCloseTo(1, 12); }
+    expect(darbouxSums(by('thomae'), 4).U).toBeCloseTo(0.75, 14);
+    expect(darbouxSums(by('thomae'), 1000).U).toBeLessThan(0.05);
+    const s = darbouxSums(by('sen'), 1000); expect(s.L).toBeLessThan(2); expect(s.U).toBeGreaterThan(2); expect(s.U - s.L).toBeLessThan(0.01);
+    expect(minDenominator(0.26, 0.3)).toBe(7); expect(minDenominator(0.25, 0.5)).toBe(2); expect(minDenominator(0.3, 0.32)).toBe(10); expect(minDenominator(0.301, 0.32)).toBe(13);
+  });
+  it('intercambio: supremos e integrales exactos frente a los medidos', () => {
+    for (const f of I_FAMILIES) for (const n of [2, 10, 40]) {
+      const st = interchangeStats(f, n, 20001);
+      expect(st.integral).toBeCloseTo(f.intN(n), 6);
+      if (f.id !== 'xn') expect(Math.abs(st.supF - f.supF(n)) / f.supF(n)).toBeLessThan(5e-3);
+      if (f.supD && f.id !== 'lorentz') expect(Math.abs(st.supD - f.supD(n)) / f.supD(n)).toBeLessThan(5e-3);
+    }
+    const lz = I_FAMILIES.find((f) => f.id === 'lorentz')!; expect(interchangeStats(lz, 5, 20001).supD).toBeGreaterThan(0.99);
+    expect(lz.supF(5)).toBe(0.1);
   });
 });

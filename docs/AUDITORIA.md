@@ -187,11 +187,40 @@ Marsden, Rosenlicht y Apostol *Calculus* quedan como referencias complementarias
 
 **Pruebas:** 125/125 en Vitest; 8 son nuevas (registro e integridad, normas y bolas, triangular, tiendas, δ(ε) exacto, colapso de δ cerca de la singularidad, supremos e integrales, errores típicos de los ejercicios numéricos). Playwright en escritorio claro y móvil oscuro, sin errores, sin LaTeX sin interpretar y sin desbordamiento horizontal.
 
+## 7c. Fase VII (continuación): derivada, integral de Riemann, intercambio de límites
+
+**Implementado.** Tres unidades completas más (ya son nueve), con la estructura de siempre:
+
+- **Derivabilidad y valor medio (bloque I).** Forma de Carathéodory, derivable ⇒ continua, regla de la cadena (sin dividir por f(x) − f(c)), Fermat, Rolle, valor medio, monotonía/constancia/Lipschitz, Darboux y Taylor con resto de Lagrange. Ejercicio integrador: |cₙ(f)| ≤ máx|f′|/|n| para f periódica de clase C¹.
+- **Integral de Riemann (bloque I).** Sumas de Darboux, refinamiento, condición de Riemann, integrabilidad de monótonas y de continuas (vía Heine), |∫f| ≤ ∫|f| y las dos partes del teorema fundamental. Ejemplo de nivel 5: la función de Thomae es integrable. Contraejemplo clave para el bloque IV: la función de Dirichlet es límite monótono de funciones integrables y no es integrable.
+- **Intercambio de límites (bloque II).** Límite uniforme e integral (con la prueba de la integrabilidad del límite), integración término a término, límite de derivadas y derivación término a término. Ejemplos: el logaritmo como serie, la ecuación del calor para t > 0 y una serie trigonométrica uniformemente convergente que es la serie de Fourier de su suma.
+- **Tres experimentos nuevos:**
+  - cociente incremental en punto flotante: truncamiento O(h) y O(h²) frente a redondeo, con h óptimo ≈ 10⁻⁸ y cocientes laterales ±1 en |x|;
+  - sumas de Darboux con ínfimos y supremos **exactos** (en la función de Thomae, con el menor denominador del subintervalo);
+  - cinco sucesiones frente a los teoremas de intercambio, con sup|fₙ − f|, |∫fₙ − ∫f| y sup|fₙ′ − g| comparados con fórmulas exactas.
+- En el mapa, la integral de Riemann pasa a depender también de la derivada (el segundo teorema fundamental usa el valor medio). Las integrales impropias quedan para el bloque de transformadas.
+
+**Verificación bibliográfica.** Resultados de Apostol localizados con número y página impresa. Por ejemplo: teoremas 5.2–5.3 en las pp. 126–127, 5.10–5.11 en la p. 132, 5.16 en la p. 134, 5.19 en la p. 136; definición 7.18 y teorema 7.19 en la p. 186, teorema 7.27 en la p. 193, 7.32 en la p. 196, 7.34 en la p. 197, 7.48 en la p. 208; teoremas 9.8 en la p. 274, 9.13 en la p. 278 y 9.14 en la p. 280. Limitaciones y diferencias declaradas en las unidades:
+
+- **Páginas faltantes:** el escaneo disponible no contiene la página del teorema 7.15 (refinamiento). Se cita por número y sección, con verificación «índice».
+- **Riemann–Stieltjes:** Apostol trabaja con ∫f dα; aquí sólo con α(x) = x.
+- **Derivación de límites:** Apostol prueba el teorema 9.13 sólo con derivabilidad, usando el valor medio. Aquí se supone C¹ y se usa el teorema fundamental.
+- **Taylor:** Apostol deduce Taylor de un valor medio generalizado (teorema 5.20). Aquí se usa una función auxiliar y Rolle.
+
+**Errores encontrados y corregidos:**
+
+- en un ejercicio sobre la función de Thomae, el primer borrador tenía la respuesta mal calculada (los extremos de los subintervalos cuentan);
+- la página de Apostol citada para el teorema 9.14 estaba corrida en una;
+- un capítulo de Spivak estaba citado con un título inexacto;
+- en móvil, la tabla de cocientes desbordaba y el eje derecho de un gráfico se cortaba.
+
+**Pruebas:** 129/129 en Vitest (4 nuevas). Playwright sin errores, sin LaTeX sin interpretar y sin desbordamiento horizontal, en escritorio claro y en móvil oscuro.
+
 ## 8. Pendiente (fases siguientes)
 
 1. Señales: promediado de Welch, señal analítica (Hilbert), wavelets.
 3. Laplace: comparación de inversión con datos ruidosos (mal condicionamiento).
-4. Análisis: siguientes unidades de la fase VII (derivada, Riemann, intercambio de límites, potencias, compacidad, completitud, densidad, medida, Lebesgue, Lᵖ, Hilbert, Fourier riguroso). Variable compleja: fase VIII.
+4. Análisis: siguientes unidades de la fase VII (potencias, compacidad, completitud, densidad, medida, Lebesgue, Lᵖ, Hilbert, Fourier riguroso). Variable compleja: fase VIII.
 5. EDP: dos dimensiones dependientes del tiempo (calor y ondas en el rectángulo), elementos finitos.
 6. Modo examen: problemas con parámetros aleatorios, corrección automática y pistas graduales.
 7. Entrada matemática visual (MathLive), si las pruebas con usuarios lo justifican.

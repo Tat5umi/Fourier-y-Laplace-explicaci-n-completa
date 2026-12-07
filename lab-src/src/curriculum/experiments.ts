@@ -176,3 +176,65 @@ export function integralSimpson(g: (x: number) => number, a: number, b: number, 
 }
 /** Primer n ≤ nMax con sup|fₙ − f| < ε (calculado con la fórmula exacta), o null. */
 export function firstUniformN(fam: UFamily, eps: number, nMax = 100000) { for (let n = 1; n <= nMax; n++) if (fam.supExact(n) < eps) return n; return null; }
+
+// ---------------------------------------------------------------- cociente incremental (derivada numérica)
+export interface DiffFamily { id: string; label: string; tex: string; f: (x: number) => number; x0: number; deriv: number | null; d2: number | null; note: string }
+export const DIFF_FAMILIES: DiffFamily[] = [
+  { id: 'sen', label: 'sin x en x₀ = 1', tex: 'f(x)=\\sin x,\\ x_0=1', f: Math.sin, x0: 1, deriv: Math.cos(1), d2: -Math.sin(1), note: 'Derivable con f″ acotada: el error del cociente hacia adelante es ≈ |f″|h/2 hasta que el redondeo domina.' },
+  { id: 'exp', label: 'eˣ en x₀ = 0', tex: 'f(x)=e^x,\\ x_0=0', f: Math.exp, x0: 0, deriv: 1, d2: 1, note: 'Mismo comportamiento: truncamiento O(h), redondeo O(ε_máq/h).' },
+  { id: 'x2sin', label: 'x²·sin(1/x) en x₀ = 0', tex: 'f(x)=x^2\\sin\\tfrac1x,\\ f(0)=0', f: (x) => (x === 0 ? 0 : x * x * Math.sin(1 / x)), x0: 0, deriv: 0, d2: null, note: 'f′(0) = 0 existe (el cociente es h·sin(1/h)), pero f′ no es continua en 0.' },
+  { id: 'abs', label: '|x| en x₀ = 0', tex: 'f(x)=|x|,\\ x_0=0', f: Math.abs, x0: 0, deriv: null, d2: null, note: 'Los cocientes por la derecha valen 1 y por la izquierda −1: no hay derivada, aunque el cociente centrado valga 0.' },
+];
+export const forwardQuotient = (f: (x: number) => number, x: number, h: number) => (f(x + h) - f(x)) / h;
+export const centeredQuotient = (f: (x: number) => number, x: number, h: number) => (f(x + h) - f(x - h)) / (2 * h);
+/** Tabla de cocientes para h = 10^{-1}, …, 10^{-kMax}. */
+export function quotientTable(fam: DiffFamily, kMax = 15) {
+  return Array.from({ length: kMax }, (_, i) => { const h = 10 ** -(i + 1); return { h, fwd: forwardQuotient(fam.f, fam.x0, h), bwd: forwardQuotient(fam.f, fam.x0, -h), ctr: centeredQuotient(fam.f, fam.x0, h) }; });
+}
+
+// ---------------------------------------------------------------- sumas superiores e inferiores
+export interface RFamily { id: string; label: string; tex: string; a: number; b: number; f: (x: number) => number;
+  /** ínf y sup exactos de f en [u, v] */ infSup: (u: number, v: number) => [number, number]; integral: number | null; note: string }
+/** Menor denominador q tal que algún p/q está en [u, v]. */
+export function minDenominator(u: number, v: number, qMax = 100000) { for (let q = 1; q <= qMax; q++) if (Math.ceil(u * q - 1e-12) <= Math.floor(v * q + 1e-12)) return q; return Infinity; }
+export const R_FAMILIES: RFamily[] = [
+  { id: 'cuad', label: 'x² en [0, 1]', tex: 'f(x)=x^2', a: 0, b: 1, f: (x) => x * x, infSup: (u, v) => [u * u, v * v], integral: 1 / 3, note: 'Creciente: U − L = (f(1) − f(0))·(1/n) = 1/n exactamente.' },
+  { id: 'sen', label: 'sin x en [0, π]', tex: 'f(x)=\\sin x', a: 0, b: Math.PI, f: Math.sin,
+    infSup: (u, v) => { const lo = Math.min(Math.sin(u), Math.sin(v)); const hi = u <= Math.PI / 2 && Math.PI / 2 <= v ? 1 : Math.max(Math.sin(u), Math.sin(v)); return [lo, hi]; }, integral: 2, note: 'Continua: integrable (Heine controla la oscilación en cada subintervalo).' },
+  { id: 'salto', label: 'escalón en [0, 1] (salto en 1/√2)', tex: 'f=\\mathbf 1_{[1/\\sqrt2,\\,1]}', a: 0, b: 1, f: (x) => (x >= Math.SQRT1_2 ? 1 : 0),
+    infSup: (u, v) => [u >= Math.SQRT1_2 ? 1 : 0, v >= Math.SQRT1_2 ? 1 : 0], integral: 1 - Math.SQRT1_2, note: 'Una discontinuidad: sólo el subintervalo que contiene el salto aporta a U − L, que vale 1/n.' },
+  { id: 'thomae', label: 'Thomae en [0, 1]', tex: 'f(p/q)=\\tfrac1q,\\ f(\\text{irracional})=0', a: 0, b: 1, f: (x) => 0,
+    infSup: (u, v) => [0, 1 / minDenominator(u, v)], integral: 0, note: 'Discontinua en cada racional y continua en cada irracional; integrable con integral 0. El sup en cada subintervalo es 1/q con q el menor denominador presente (cálculo exacto).' },
+  { id: 'dirichlet', label: 'Dirichlet 𝟏_ℚ en [0, 1]', tex: 'f=\\mathbf 1_{\\mathbb Q}', a: 0, b: 1, f: () => 0,
+    infSup: () => [0, 1], integral: null, note: 'Todo subintervalo tiene racionales e irracionales: U = 1 y L = 0 para toda partición. No es integrable Riemann.' },
+];
+/** Sumas inferior y superior para la partición uniforme de n subintervalos (ínf y sup exactos). */
+export function darbouxSums(fam: RFamily, n: number) {
+  const h = (fam.b - fam.a) / n; let L = 0, U = 0;
+  for (let k = 0; k < n; k++) { const [m, M] = fam.infSup(fam.a + k * h, fam.a + (k + 1) * h); L += m * h; U += M * h; }
+  return { L, U };
+}
+
+// ---------------------------------------------------------------- intercambio de límites
+export interface IFamily { id: string; label: string; tex: string; a: number; b: number; fn: (n: number, x: number) => number; dfn: (n: number, x: number) => number;
+  f: (x: number) => number; g: (x: number) => number; intF: number;
+  supF: (n: number) => number; intN: (n: number) => number; supD: ((n: number) => number) | null; verdict: string }
+export const I_FAMILIES: IFamily[] = [
+  { id: 'suave', label: 'sin(nx)/n² en [0, π]', tex: 'f_n=\\tfrac{\\sin nx}{n^2}', a: 0, b: Math.PI, fn: (n, x) => Math.sin(n * x) / (n * n), dfn: (n, x) => Math.cos(n * x) / n,
+    f: () => 0, g: () => 0, intF: 0, supF: (n) => 1 / (n * n), intN: (n) => (1 - Math.cos(n * Math.PI)) / (n ** 3), supD: (n) => 1 / n, verdict: 'fₙ → 0 y fₙ′ → 0 uniformemente: se puede integrar y derivar en el límite.' },
+  { id: 'senn', label: 'sin(nx)/√n en [0, π]', tex: 'f_n=\\tfrac{\\sin nx}{\\sqrt n}', a: 0, b: Math.PI, fn: (n, x) => Math.sin(n * x) / Math.sqrt(n), dfn: (n, x) => Math.sqrt(n) * Math.cos(n * x),
+    f: () => 0, g: () => 0, intF: 0, supF: (n) => 1 / Math.sqrt(n), intN: (n) => (1 - Math.cos(n * Math.PI)) / n ** 1.5, supD: null, verdict: 'fₙ → 0 uniformemente, pero fₙ′(0) = √n → ∞: las derivadas no convergen.' },
+  { id: 'lorentz', label: 'x/(1 + n²x²) en [−1, 1]', tex: 'f_n=\\tfrac{x}{1+n^2x^2}', a: -1, b: 1, fn: (n, x) => x / (1 + n * n * x * x), dfn: (n, x) => (1 - n * n * x * x) / (1 + n * n * x * x) ** 2,
+    f: () => 0, g: (x) => (x === 0 ? 1 : 0), intF: 0, supF: (n) => 1 / (2 * n), intN: () => 0, supD: () => 1,
+    verdict: 'fₙ → 0 uniformemente; fₙ′ converge puntualmente a g = 𝟏_{0}, que no es f′ = 0 en x = 0. Las derivadas convergen, pero no uniformemente.' },
+  { id: 'joroba', label: 'n²x(1 − x)ⁿ en [0, 1]', tex: 'f_n=n^2x(1-x)^n', a: 0, b: 1, fn: (n, x) => n * n * x * (1 - x) ** n, dfn: (n, x) => n * n * (1 - x) ** (n - 1) * (1 - (n + 1) * x),
+    f: () => 0, g: () => 0, intF: 0, supF: (n) => (n * n / (n + 1)) * (n / (n + 1)) ** n, intN: (n) => (n * n) / ((n + 1) * (n + 2)), supD: null, verdict: 'fₙ → 0 puntualmente y ∫fₙ → 1: no se puede intercambiar límite e integral.' },
+  { id: 'xn', label: 'xⁿ en [0, 1]', tex: 'f_n=x^n', a: 0, b: 1, fn: (n, x) => x ** n, dfn: (n, x) => n * x ** (n - 1),
+    f: (x) => (x < 1 ? 0 : 1), g: (x) => (x < 1 ? 0 : Infinity), intF: 0, supF: () => 1, intN: (n) => 1 / (n + 1), supD: null, verdict: 'No hay convergencia uniforme y aun así ∫fₙ = 1/(n+1) → 0 = ∫f: la uniformidad es suficiente, no necesaria.' },
+];
+/** sup en rejilla de |fₙ − f| y de |fₙ′ − g| (ignorando puntos donde g es infinita) e integral por Simpson. */
+export function interchangeStats(fam: IFamily, n: number, N = 4001) {
+  let sF = 0, sD = 0;
+  for (let i = 0; i < N; i++) { const x = fam.a + ((fam.b - fam.a) * i) / (N - 1); sF = Math.max(sF, Math.abs(fam.fn(n, x) - fam.f(x))); const g = fam.g(x); if (Number.isFinite(g)) sD = Math.max(sD, Math.abs(fam.dfn(n, x) - g)); }
+  return { supF: sF, supD: sD, integral: integralSimpson((x) => fam.fn(n, x), fam.a, fam.b, N) };
+}
