@@ -45,6 +45,12 @@ Con $\cos A\cos B=\tfrac12[\cos(A-B)+\cos(A+B)]$, si $m\neq n$ ambos términos i
 </div></details>
 <p>Entonces, si $f=\frac{a_0}{2}+\sum (a_n\cos nt+b_n\sin nt)$, al hacer producto interno con $\cos mt$ todos los términos se anulan excepto uno. Es exactamente cómo se calculan las coordenadas de un vector en una base ortogonal: $c_k=\langle v,e_k\rangle/\langle e_k,e_k\rangle$.</p>
 
+<div class="box thm"><span class="lbl">La serie de Fourier es la mejor aproximación (mínimos cuadrados)</span>
+Entre todos los polinomios trigonométricos $T(t)=\frac{\alpha_0}{2}+\sum_{n\le N}(\alpha_n\cos nt+\beta_n\sin nt)$ de grado $\le N$, el que minimiza el error cuadrático $\|f-T\|_2$ es la suma parcial $S_N$. La razón es geométrica: $f-S_N$ es ortogonal a todos esos polinomios, así que por Pitágoras
+$$\|f-T\|^2=\|f-S_N\|^2+\|S_N-T\|^2\ \ge\ \|f-S_N\|^2 .$$
+Es la proyección ortogonal de álgebra lineal (como en mínimos cuadrados), pero en un espacio de funciones. De ahí sale la <b>desigualdad de Bessel</b> $\sum|c_n|^2\le\frac{1}{2\pi}\int|f|^2$, que Parseval convierte en igualdad.
+</div>
+
 <h2 id="coeficientes">3. Los coeficientes</h2>
 <div class="box def"><span class="lbl">Definición (periodo $2L$)</span>
 $$f(t)\sim\frac{a_0}{2}+\sum_{n=1}^{\infty}\left(a_n\cos\frac{n\pi t}{L}+b_n\sin\frac{n\pi t}{L}\right)$$
@@ -163,6 +169,13 @@ $$u(x,t)=\sum_{n=1}^{\infty}b_n\,e^{-\kappa n^2 t}\sin nx,\qquad b_n=\frac2\pi\i
 <tr><td>Fejér, Cesàro, Abel, núcleos</td><td>Stein y Shakarchi, cap. 2 §3–5</td></tr>
 <tr><td>Ecuación del calor por separación de variables</td><td>Boyce y DiPrima, §10.1 y §10.5; Strauss, §4.1; Stein y Shakarchi, cap. 4 §4; Osgood, §1.13</td></tr>
 <tr><td>Series en señales y sistemas</td><td>Oppenheim y Willsky, cap. 3</td></tr>
+<tr><td>Teoría completa en lenguaje de análisis real (óptima aproximación, Riesz–Fischer, Riemann–Lebesgue, Dirichlet, Fejér)</td><td>Apostol, <i>Análisis matemático</i> (2ª ed.), cap. 11 (§11.1–11.16); Marsden y Hoffman, <i>Análisis clásico elemental</i>, cap. 10 (§10.1–10.7)</td></tr>
+<tr><td>Fourier como proyección ortogonal y mínimos cuadrados</td><td>Lay, <i>Álgebra lineal y sus aplicaciones</i> (5ª ed.), §6.1–6.4 y §6.7–6.8 (aproximación de Fourier); Apostol, <i>Análisis matemático</i>, §11.3; Marsden y Hoffman, §10.1–10.2</td></tr>
+<tr><td>Convergencia uniforme, criterio M, integrar y derivar series</td><td>Marsden y Hoffman, cap. 5 (§5.1–5.3); Apostol, <i>Análisis matemático</i>, cap. 9; Rosenlicht, <i>Introduction to Analysis</i>, cap. VII; Spivak, <i>Cálculo infinitesimal</i> (2ª ed.), cap. 24</td></tr>
+<tr><td>Sumabilidad de Cesàro y Abel</td><td>Apostol, <i>Análisis matemático</i>, §8.25 y §11.13–11.14; Marsden y Hoffman, §5.10 y §10.4</td></tr>
+<tr><td>Series numéricas y criterios de convergencia (lo previo)</td><td>Stewart, <i>Cálculo de una variable</i> (7ª ed.), cap. 11 (§11.1–11.7); Apostol, <i>Calculus</i> I, cap. 10 (criterios de Dirichlet y Abel en §10.19); Spivak, caps. 22–23; tu hoja <i>Criterios de convergencia</i></td></tr>
+<tr><td>Identidades trigonométricas para la ortogonalidad</td><td>Stewart, Watson y Redlin, <i>Precálculo</i> (7ª ed.), §7.2–7.3 (fórmulas de producto a suma)</td></tr>
+<tr><td>Lo básico de análisis (completitud, espacios métricos, sucesiones)</td><td>Tus notas de Análisis Real, caps. 1–3; Rosenlicht, caps. II–III</td></tr>
 <tr><td>Lectura amena (historia, aplicaciones)</td><td>Körner, caps. 1–13 (tu PDF trae sólo esa parte; los caps. 16–19 sobre discontinuidades no están)</td></tr>
 </table></div></div>
 

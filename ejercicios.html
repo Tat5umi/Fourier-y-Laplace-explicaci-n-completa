@@ -15,7 +15,7 @@
 <header class="hero">
   <div class="kicker">Parte 6 de 6</div>
   <h1>Ejercicios</h1>
-  <p class="sub">Problemas graduados. Intenta cada uno antes de abrir la pista, y la pista antes de la solución. <span class="tag">★ básico</span> <span class="tag">★★ intermedio</span> <span class="tag">★★★ desafío</span></p>
+  <p class="sub">Cuarenta y nueve problemas propios que recorren todos los temas y todos los libros: series, Fourier, Laplace, Z, física, circuitos, control, análisis real y programación. Intenta cada uno antes de abrir la pista, y la pista antes de la solución. <span class="tag">★ básico</span> <span class="tag">★★ intermedio</span> <span class="tag">★★★ desafío</span></p>
 </header>
 <nav class="toc" id="toc"></nav>
 
@@ -50,6 +50,44 @@ $$u(x,t)=e^{-t}\sin x+3e^{-16t}\sin4x .$$
 El segundo término decae $e^{15t}$ veces más rápido; para $t$ grande domina $e^{-t}\sin x$. Puedes comprobarlo en el <a href="series.html#calor">laboratorio del calor</a>.
 </div></details></div>
 
+
+<div class="box ej"><span class="lbl">1.5 ★ Extensión par y una suma famosa</span>
+Desarrolla $f(x)=x$ en $[0,\pi]$ como serie de <b>cosenos</b> (extensión par) y evalúa en $x=0$ para hallar $\sum_{k\ge0}\frac{1}{(2k+1)^2}$.
+<details><summary>Pista</summary><div>La extensión par es $|x|$ en $[-\pi,\pi]$. Calcula $a_n=\frac2\pi\int_0^\pi x\cos nx\dd x$.</div></details>
+<details><summary>Solución</summary><div>
+$a_0=\pi$ y, integrando por partes, $a_n=\frac{2}{\pi n^2}\big((-1)^n-1\big)$, que vale $-\frac{4}{\pi n^2}$ para $n$ impar y $0$ para $n$ par:
+$$|x|=\frac\pi2-\frac4\pi\left(\cos x+\frac{\cos3x}{9}+\frac{\cos5x}{25}+\cdots\right).$$
+En $x=0$ (la función es continua ahí): $0=\frac\pi2-\frac4\pi\sum\frac{1}{(2k+1)^2}$, así que $\sum_{k\ge0}\frac{1}{(2k+1)^2}=\frac{\pi^2}{8}$.
+</div></details></div>
+
+<div class="box ej"><span class="lbl">1.6 ★★ Convergencia uniforme con el criterio M</span>
+Prueba que $g(x)=\sum_{n\ge1}\frac{\cos nx}{n^2}$ converge uniformemente en $\R$ y que $g$ es continua. ¿Se puede derivar término a término?
+<details><summary>Solución</summary><div>
+$\left|\frac{\cos nx}{n^2}\right|\le\frac{1}{n^2}$ y $\sum\frac1{n^2}&lt;\infty$: por el criterio M de Weierstrass la convergencia es uniforme, y el límite uniforme de funciones continuas es continuo. La serie derivada, $-\sum\frac{\sin nx}{n}$, no converge uniformemente (su suma es un diente de sierra con saltos), así que el teorema de derivación término a término no aplica en todo $\R$. Ver Marsden y Hoffman, §5.2–5.3.
+</div></details></div>
+
+<div class="box ej"><span class="lbl">1.7 ★★ Fourier es mínimos cuadrados</span>
+Prueba que entre todos los polinomios trigonométricos de grado $\le N$, la suma parcial $S_N$ es el que minimiza $\int_{-\pi}^{\pi}|f-T|^2$.
+<details><summary>Pista</summary><div>Muestra que $f-S_N$ es ortogonal a $\cos kt$ y $\sin kt$ para $k\le N$ y usa Pitágoras. Es lo mismo que la proyección ortogonal de Lay, §6.3.</div></details>
+<details><summary>Solución</summary><div>
+Por la definición de los coeficientes, $\langle f-S_N,e_k\rangle=0$ para cada función $e_k$ del sistema con $k\le N$. Como $S_N-T$ es combinación de esas funciones, $f-S_N\perp S_N-T$, y entonces $\|f-T\|^2=\|f-S_N\|^2+\|S_N-T\|^2\ge\|f-S_N\|^2$, con igualdad sólo si $T=S_N$. <span class="qed">∎</span>
+</div></details></div>
+
+<div class="box ej"><span class="lbl">1.8 ★★ La cuerda pulsada</span>
+Una cuerda de longitud $L$ se suelta desde el reposo con forma de triángulo de altura $h$ y vértice en $x=p$. Calcula los coeficientes $b_n$ y explica por qué al pulsar en $p=L/3$ no suenan los armónicos múltiplos de 3.
+<details><summary>Solución</summary><div>
+Integrando por partes en cada tramo del triángulo:
+$$b_n=\frac2L\int_0^Lu_0(x)\sin\frac{n\pi x}{L}\dd x=\frac{2hL^2}{\pi^2n^2p(L-p)}\sin\frac{n\pi p}{L}.$$
+Con $p=L/3$ el factor $\sin\frac{n\pi}{3}$ se anula cuando $n$ es múltiplo de 3. Físicamente: esos modos tienen un nodo justo donde se pulsó, y un nodo no se puede excitar ahí. Compruébalo en el <a href="aplicaciones.html#cuerda">laboratorio de la cuerda</a>.
+</div></details></div>
+
+<div class="box ej"><span class="lbl">1.9 ★★★ El núcleo de Fejér es positivo</span>
+Con $D_k(x)=\sum_{|n|\le k}e^{inx}=\frac{\sin\left((k+\frac12)x\right)}{\sin(x/2)}$, prueba que $F_N=\frac{1}{N+1}\sum_{k=0}^ND_k$ cumple $F_N(x)=\frac{1}{N+1}\left(\frac{\sin\frac{(N+1)x}{2}}{\sin\frac x2}\right)^2\ge0$ y $\frac{1}{2\pi}\int_{-\pi}^{\pi}F_N=1$.
+<details><summary>Pista</summary><div>Multiplica $\sum_k\sin\left((k+\frac12)x\right)$ por $\sin\frac x2$ y usa $2\sin A\sin B=\cos(A-B)-\cos(A+B)$: la suma es telescópica.</div></details>
+<details><summary>Solución</summary><div>
+$2\sin\frac x2\sin\left((k+\frac12)x\right)=\cos kx-\cos(k+1)x$, que telescopa: $\sum_{k=0}^N\sin\left((k+\frac12)x\right)=\frac{1-\cos(N+1)x}{2\sin(x/2)}=\frac{\sin^2\frac{(N+1)x}{2}}{\sin(x/2)}$. Dividiendo por $(N+1)\sin\frac x2$ sale la fórmula, que es un cuadrado y por tanto $\ge0$. Cada $D_k$ tiene integral $2\pi$ (sólo sobrevive el término $n=0$), así que el promedio también. Este es el corazón del teorema de Fejér (Stein y Shakarchi, cap. 2 §5).
+</div></details></div>
+<p class="note"><b>Para practicar más:</b> Boyce y DiPrima, problemas de §10.2–10.4; Strauss, §5.1–5.5; Stein y Shakarchi, ejercicios del cap. 2–3; Apostol, <i>Análisis matemático</i>, ejercicios 11.1–11.25; Marsden y Hoffman, ejercicios del cap. 10.</p>
 <h2 id="fourier">2. Transformada de Fourier</h2>
 
 <div class="box ej"><span class="lbl">2.1 ★ Una transformada directa</span>
@@ -88,6 +126,46 @@ Una lámpara parpadea a $50$ Hz y se graba con una cámara a $60$ cuadros por se
 $f_s=60&lt;2\cdot50$, así que hay aliasing: $|50-60|=10$ Hz. Puedes comprobarlo en el <a href="fourier.html#muestreo">laboratorio de muestreo</a> (con la escala reducida: $f=5$, $f_s=6$).
 </div></details></div>
 
+
+<div class="box ej"><span class="lbl">2.6 ★ Gaussiana con cualquier ancho</span>
+Usando $\Fou\{e^{-t^2/2}\}=\sqrt{2\pi}e^{-\omega^2/2}$ y la propiedad de escala, calcula $\Fou\{e^{-at^2}\}$ para $a&gt;0$.
+<details><summary>Solución</summary><div>
+$e^{-at^2}=g(\sqrt{2a}\,t)$ con $g(t)=e^{-t^2/2}$. Con $f(ct)\leftrightarrow\frac1{|c|}\hat f(\omega/c)$:
+$$\Fou\{e^{-at^2}\}=\frac{\sqrt{2\pi}}{\sqrt{2a}}e^{-\omega^2/(4a)}=\sqrt{\frac\pi a}\,e^{-\omega^2/4a}.$$
+Mientras más grande $a$ (gaussiana más angosta), más ancha la transformada.
+</div></details></div>
+
+<div class="box ej"><span class="lbl">2.7 ★★ Multiplicar por $t$</span>
+Calcula $\Fou\{t\,e^{-t^2/2}\}$ de dos formas: con la regla $tf\leftrightarrow i\hat f'$ y con la regla de la derivada.
+<details><summary>Solución</summary><div>
+(1) $i\frac{d}{d\omega}\big(\sqrt{2\pi}e^{-\omega^2/2}\big)=-i\omega\sqrt{2\pi}e^{-\omega^2/2}$.<br>
+(2) $te^{-t^2/2}=-\frac{d}{dt}e^{-t^2/2}$, así que su transformada es $-i\omega\cdot\sqrt{2\pi}e^{-\omega^2/2}$. Coinciden ✓.
+</div></details></div>
+
+<div class="box ej"><span class="lbl">2.8 ★★★ Una suma con Poisson</span>
+Usa la fórmula de sumación de Poisson y $\Fou\left\{\frac{1}{1+t^2}\right\}=\pi e^{-|\omega|}$ para probar que $\displaystyle\sum_{n\in\Z}\frac{1}{1+n^2}=\pi\coth\pi$.
+<details><summary>Solución</summary><div>
+$\sum_nf(n)=\sum_k\hat f(2\pi k)=\pi\sum_ke^{-2\pi|k|}=\pi\left(1+\frac{2e^{-2\pi}}{1-e^{-2\pi}}\right)=\pi\frac{1+e^{-2\pi}}{1-e^{-2\pi}}=\pi\coth\pi\approx3.1533$. Ver Stein y Shakarchi, cap. 5 §3, y Apostol, <i>Análisis matemático</i>, §11.22.
+</div></details></div>
+
+<div class="box ej"><span class="lbl">2.9 ★ Audio digital</span>
+El oído humano percibe hasta unos $20$ kHz. ¿Qué frecuencia de muestreo mínima se necesita? Un CD usa $44.1$ kHz: ¿cómo se oiría un tono de $30$ kHz si se grabara sin filtrar antes?
+<details><summary>Solución</summary><div>
+Hace falta $f_s&gt;40$ kHz. Con $f_s=44.1$ kHz, un tono de $30$ kHz está por encima de $f_s/2=22.05$ kHz y aparece como alias en $|30-44.1|=14.1$ kHz, perfectamente audible. Por eso los conversores tienen un filtro pasa-bajas (antialiasing) antes de muestrear.
+</div></details></div>
+
+<div class="box ej"><span class="lbl">2.10 ★★ La DFT de un coseno</span>
+Calcula la DFT de $x_n=\cos\frac{2\pi mn}{N}$, $n=0,\dots,N-1$, con $0&lt;m&lt;N/2$ entero.
+<details><summary>Solución</summary><div>
+$x_n=\frac12\left(e^{2\pi imn/N}+e^{-2\pi imn/N}\right)$. Por ortogonalidad, $\sum_ne^{2\pi i(m-k)n/N}=N$ si $k\equiv m$ y $0$ si no. Entonces $X_k=\frac N2$ para $k=m$ y $k=N-m$, y $0$ en los demás. El pico "espejo" en $N-m$ es la frecuencia negativa $-m$.
+</div></details></div>
+
+<div class="box ej"><span class="lbl">2.11 ★ Dos pulsos convolucionados</span>
+Calcula $u*u$ con $u=\mathbf 1_{[0,1]}$ y verifica el resultado con la transformada.
+<details><summary>Solución</summary><div>
+$(u*u)(t)=\int\mathbf 1_{[0,1]}(\tau)\mathbf 1_{[0,1]}(t-\tau)\dd\tau$ es la longitud de $[0,1]\cap[t-1,t]$: vale $t$ en $[0,1]$, $2-t$ en $[1,2]$ y $0$ fuera. Un triángulo. En frecuencia, $\hat u=\frac{1-e^{-i\omega}}{i\omega}$ y $\hat u^2$ es la transformada del triángulo (con su desplazamiento). Es lo que muestra el <a href="fourier.html#convolucion">laboratorio de convolución</a> con $g$ rectangular.
+</div></details></div>
+<p class="note"><b>Para practicar más:</b> Osgood, problemas de los caps. 2–6; Brigham, problemas de los caps. 2–6; Oppenheim y Willsky, problemas de los caps. 4 y 7; Stein y Shakarchi, ejercicios del cap. 5; Apostol, <i>Análisis matemático</i>, ejercicios 11.26–11.37.</p>
 <h2 id="laplace">3. Transformada de Laplace</h2>
 
 <div class="box ej"><span class="lbl">3.1 ★ Derivar en $s$</span>
@@ -143,6 +221,168 @@ Usa la fórmula de Bromwich y residuos para invertir $F(s)=\frac{1}{(s+1)^2(s+2)
 En $s=-2$ (polo simple): $\Res=\frac{e^{-2t}}{(-1)^2}=e^{-2t}$. En $s=-1$ (polo doble): $\Res=\frac{d}{ds}\left[\frac{e^{st}}{s+2}\right]_{s=-1}=\left[\frac{te^{st}}{s+2}-\frac{e^{st}}{(s+2)^2}\right]_{s=-1}=te^{-t}-e^{-t}$. Sumando:
 $$f(t)=e^{-2t}+(t-1)e^{-t}.$$
 Comprobación: $f(0)=0$, como exige $\lim_{s\to\infty}sF(s)=0$.
+</div></details></div>
+
+
+<div class="box ej"><span class="lbl">3.9 ★★ Una función periódica</span>
+Calcula $\Lap\{|\sin t|\}$.
+<details><summary>Solución</summary><div>
+Periodo $\pi$. $\int_0^\pi e^{-st}\sin t\dd t=\frac{1+e^{-\pi s}}{s^2+1}$. Dividiendo por $1-e^{-\pi s}$:
+$$\Lap\{|\sin t|\}=\frac{1}{s^2+1}\cdot\frac{1+e^{-\pi s}}{1-e^{-\pi s}}=\frac{1}{s^2+1}\coth\frac{\pi s}{2}.$$
+</div></details></div>
+
+<div class="box ej"><span class="lbl">3.10 ★ La función Gamma</span>
+Calcula $\Lap\{\sqrt t\}$.
+<details><summary>Solución</summary><div>
+$\Lap\{t^{1/2}\}=\frac{\Gamma(3/2)}{s^{3/2}}$ y $\Gamma(\frac32)=\frac12\Gamma(\frac12)=\frac{\sqrt\pi}{2}$, así que $\Lap\{\sqrt t\}=\frac{\sqrt\pi}{2s^{3/2}}$.
+</div></details></div>
+
+<div class="box ej"><span class="lbl">3.11 ★★ Una ecuación integral</span>
+Resuelve $y(t)=t+\int_0^t\sin(t-\tau)\,y(\tau)\dd\tau$.
+<details><summary>Pista</summary><div>La integral es la convolución $\sin*y$.</div></details>
+<details><summary>Solución</summary><div>
+$Y=\frac{1}{s^2}+\frac{Y}{s^2+1}$, de donde $Y\frac{s^2}{s^2+1}=\frac1{s^2}$ y $Y=\frac{s^2+1}{s^4}=\frac1{s^2}+\frac{1}{s^4}$. Entonces $y(t)=t+\frac{t^3}{6}$. Ver Schiff, §2.7, y Kreyszig, §6.6.
+</div></details></div>
+
+<div class="box ej"><span class="lbl">3.12 ★★ Un sistema de EDO</span>
+Resuelve $x'=x+y$, $y'=4x+y$ con $x(0)=1$, $y(0)=0$.
+<details><summary>Solución</summary><div>
+$sX-1=X+Y$ y $sY=4X+Y$, así que $Y=\frac{4X}{s-1}$ y $X=\frac{s-1}{(s-3)(s+1)}=\frac{1/2}{s-3}+\frac{1/2}{s+1}$. Con eso, $Y=\frac{4}{(s-3)(s+1)}=\frac{1}{s-3}-\frac{1}{s+1}$:
+$$x(t)=\tfrac12\left(e^{3t}+e^{-t}\right),\qquad y(t)=e^{3t}-e^{-t}.$$
+Los polos $3$ y $-1$ son los valores propios de la matriz $\begin{pmatrix}1&amp;1\\4&amp;1\end{pmatrix}$, como en Lay, §5.7.
+</div></details></div>
+
+<div class="box ej"><span class="lbl">3.13 ★★ Resonancia pura</span>
+Resuelve $y''+y=\sin t$, $y(0)=y'(0)=0$, y explica por qué la amplitud crece.
+<details><summary>Solución</summary><div>
+$Y=\frac{1}{(s^2+1)^2}$, polo doble en $\pm i$. Con la convolución $\sin*\sin$ (o la tabla), $y(t)=\frac12(\sin t-t\cos t)$. El factor $t$ viene del polo doble: la fuerza empuja justo a la frecuencia natural y la amplitud crece linealmente.
+</div></details></div>
+<p class="note"><b>Para practicar más:</b> Boyce y DiPrima, problemas de §6.1–6.6; Kreyszig (vol. 1), problemas de §6.1–6.8; Schiff, ejercicios de los caps. 1, 2 y 4; Oppenheim y Willsky, problemas del cap. 9; Apostol, <i>Análisis matemático</i>, ejercicios 11.36–11.37 y de §16.26.</p>
+
+<h2 id="z">4. Transformada Z</h2>
+
+<div class="box ej"><span class="lbl">4.1 ★ La transformada básica</span>
+Calcula $\mathcal Z\{a^nu[n]\}$ y su región de convergencia.
+<details><summary>Solución</summary><div>
+$\sum_{n\ge0}a^nz^{-n}=\sum(az^{-1})^n=\frac{1}{1-az^{-1}}$, serie geométrica que converge si $|az^{-1}|&lt;1$, es decir, $|z|&gt;|a|$.
+</div></details></div>
+
+<div class="box ej"><span class="lbl">4.2 ★★ Una recurrencia con entrada</span>
+Resuelve $y[n]-\frac12y[n-1]=u[n]$ con $y[-1]=0$.
+<details><summary>Solución</summary><div>
+$Y\left(1-\frac12z^{-1}\right)=\frac{1}{1-z^{-1}}$, así que $Y=\frac{1}{(1-z^{-1})(1-\frac12z^{-1})}=\frac{2}{1-z^{-1}}-\frac{1}{1-\frac12z^{-1}}$ y $y[n]=2-\left(\frac12\right)^n$. Comprobación: $y[0]=1$ ✓ y $y[n]\to2$, el valor de equilibrio de $y=\frac12y+1$.
+</div></details></div>
+
+<div class="box ej"><span class="lbl">4.3 ★★ ¿Estable?</span>
+¿Es estable $H(z)=\frac{1}{1-1.5z^{-1}+0.56z^{-2}}$?
+<details><summary>Solución</summary><div>
+Los polos son las raíces de $z^2-1.5z+0.56=(z-0.8)(z-0.7)$: ambos con $|z|&lt;1$, así que sí es estable. Su respuesta al impulso es $h[n]=8(0.8)^n-7(0.7)^n$ para $n\ge0$.
+</div></details></div>
+
+<div class="box ej"><span class="lbl">4.4 ★★ Un ahorro mensual</span>
+Una cuenta paga $1\%$ mensual y cada mes se depositan $100$: $b[n+1]=1.01\,b[n]+100$ con $b[0]=0$. Halla $b[n]$ con la transformada Z.
+<details><summary>Solución</summary><div>
+$zB-zb[0]=1.01B+\frac{100z}{z-1}$, así que $B=\frac{100z}{(z-1)(z-1.01)}=10000\left(\frac{z}{z-1.01}-\frac{z}{z-1}\right)$ y
+$$b[n]=10000\left(1.01^n-1\right).$$
+El polo $1.01$ está fuera del círculo unitario: el saldo crece sin límite (aquí, por suerte). Ver Lay, §4.8.
+</div></details></div>
+<p class="note"><b>Para practicar más:</b> Oppenheim y Willsky, problemas del cap. 10; Lay, ejercicios de §4.8 y §5.6; Boyce y DiPrima, §2.12.</p>
+
+<h2 id="aplicadas">5. Aplicaciones: física, circuitos y control</h2>
+
+<div class="box ej"><span class="lbl">5.1 ★ Frecuencia de resonancia</span>
+Un circuito RLC en serie tiene $R=10\,\Omega$, $L=0.1$ H y $C=100\,\mu$F. Halla la frecuencia de resonancia y la impedancia en resonancia.
+<details><summary>Solución</summary><div>
+$\omega_0=\frac{1}{\sqrt{LC}}=\frac{1}{\sqrt{10^{-5}}}\approx316.2$ rad/s, es decir, $f_0=\frac{\omega_0}{2\pi}\approx50.3$ Hz. En resonancia $\omega_0L=\frac{1}{\omega_0C}$ y $Z=R=10\,\Omega$. Ver Sears, §31.5, o Serway, §32.7.
+</div></details></div>
+
+<div class="box ej"><span class="lbl">5.2 ★ La cuerda de una guitarra</span>
+La quinta cuerda de una guitarra mide $0.65$ m y su fundamental es $110$ Hz (La₂). ¿Con qué rapidez viajan las ondas? ¿Cuáles son los tres primeros armónicos?
+<details><summary>Solución</summary><div>
+$f_1=\frac{v}{2L}$, así que $v=2Lf_1=2(0.65)(110)=143$ m/s. Los armónicos son $f_n=nf_1$: $110$, $220$ y $330$ Hz.
+</div></details></div>
+
+<div class="box ej"><span class="lbl">5.3 ★★ Routh–Hurwitz</span>
+Para el lazo cerrado $s^3+4s^2+3s+K=0$, halla el rango de $K$ estable y la frecuencia de oscilación en el límite.
+<details><summary>Solución</summary><div>
+Arreglo de Routh: filas $[1,\ 3]$, $[4,\ K]$, $\left[\frac{12-K}{4},\ 0\right]$, $[K]$. No hay cambios de signo si $0&lt;K&lt;12$. Con $K=12$, la fila auxiliar $4s^2+12=0$ da $s=\pm i\sqrt3$: oscila con $\omega=\sqrt3$. Compáralo con el <a href="aplicaciones.html#control">lugar de las raíces</a>. Ver Ogata, §5-6.
+</div></details></div>
+
+<div class="box ej"><span class="lbl">5.4 ★★ Sobreimpulso de un sistema de segundo orden</span>
+Para $H(s)=\frac{\omega_n^2}{s^2+2\zeta\omega_ns+\omega_n^2}$ con $\zeta=0.5$, el sobreimpulso de la respuesta al escalón es $M_p=e^{-\zeta\pi/\sqrt{1-\zeta^2}}$. Calcúlalo.
+<details><summary>Solución</summary><div>
+$M_p=e^{-0.5\pi/0.866}=e^{-1.814}\approx0.163$: la salida se pasa un $16.3\%$ del valor final. Ver Ogata, §5-3.
+</div></details></div>
+
+<div class="box ej"><span class="lbl">5.5 ★★ Ancho de banda de AM</span>
+Un audio de hasta $5$ kHz modula en AM una portadora de $800$ kHz. ¿Qué rango de frecuencias ocupa la emisora? ¿Cuántas emisoras caben entre $540$ y $1600$ kHz sin solaparse?
+<details><summary>Solución</summary><div>
+El espectro del audio se copia alrededor de $\pm800$ kHz: ocupa de $795$ a $805$ kHz, un ancho de $10$ kHz. En $1600-540=1060$ kHz caben $106$ emisoras. Por eso en AM las emisoras están separadas $10$ kHz (en América). Ver Oppenheim y Willsky, §8.1–8.3.
+</div></details></div>
+
+<div class="box ej"><span class="lbl">5.6 ★ Suma de dos uniformes</span>
+Si $X,Y$ son uniformes en $[0,1]$ e independientes, ¿cuál es la densidad de $X+Y$?
+<details><summary>Solución</summary><div>
+La convolución de las densidades, que es el triángulo del ejercicio 2.11: $t$ en $[0,1]$, $2-t$ en $[1,2]$. Con más sumandos se acerca a la normal, como en el <a href="aplicaciones.html#clt">laboratorio del TCL</a>.
+</div></details></div>
+<p class="note"><b>Para practicar más:</b> Sears, problemas de los caps. 15, 16 y 31; Serway, problemas de los caps. 15, 17 y 32; Ogata, problemas de los caps. 5–7.</p>
+
+<h2 id="rigor">6. Rigor: análisis real</h2>
+
+<div class="box ej"><span class="lbl">6.1 ★★ Riemann–Lebesgue para funciones escalonadas</span>
+Prueba que $\int_a^be^{-inx}\dd x\to0$ cuando $n\to\infty$ y explica cómo se extiende a toda $f$ integrable.
+<details><summary>Solución</summary><div>
+$\left|\int_a^be^{-inx}\dd x\right|=\left|\frac{e^{-ina}-e^{-inb}}{in}\right|\le\frac{2}{n}\to0$. Por linealidad vale para funciones escalonadas. Si $f$ es integrable y $\varepsilon&gt;0$, existe una escalonada $\varphi$ con $\int|f-\varphi|&lt;\varepsilon$, y entonces $\left|\int fe^{-inx}\right|\le\varepsilon+\left|\int\varphi e^{-inx}\right|$, que es menor que $2\varepsilon$ para $n$ grande. Ver Apostol, <i>Análisis matemático</i>, §11.8.
+</div></details></div>
+
+<div class="box ej"><span class="lbl">6.2 ★★ Suavidad y decaimiento</span>
+Si $f$ es $2\pi$-periódica y $C^1$, prueba que $c_n(f')=in\,c_n(f)$ y deduce que $|c_n(f)|\le\frac{C}{|n|}$.
+<details><summary>Solución</summary><div>
+Integrando por partes, el término de borde se cancela por periodicidad: $c_n(f')=\frac1{2\pi}\int f'e^{-inx}=\frac{in}{2\pi}\int fe^{-inx}=in\,c_n(f)$. Entonces $|c_n(f)|=\frac{|c_n(f')|}{|n|}\le\frac{1}{|n|}\cdot\frac{1}{2\pi}\int|f'|$.
+</div></details></div>
+
+<div class="box ej"><span class="lbl">6.3 ★★★ Unicidad</span>
+Si $f$ es continua, $2\pi$-periódica y todos sus coeficientes de Fourier son $0$, prueba que $f\equiv0$.
+<details><summary>Solución</summary><div>
+Todas las medias de Fejér $\sigma_N$ son $0$ (son combinaciones de los $c_n$). Por el teorema de Fejér, $\sigma_N\to f$ uniformemente, así que $f=0$. Corolario: dos funciones continuas con los mismos coeficientes son iguales. Ver Stein y Shakarchi, cap. 2 §2, y Marsden y Hoffman, §10.4.
+</div></details></div>
+
+<h2 id="programacion">7. Proyectos de programación</h2>
+
+<div class="box ej"><span class="lbl">7.1 ★★ La recurrencia de la FFT</span>
+La FFT resuelve un problema de tamaño $N$ con dos de tamaño $N/2$ más un trabajo lineal: $T(N)=2T(N/2)+cN$, $T(1)=c$. Prueba que $T(N)=cN(\log_2N+1)$.
+<details><summary>Solución</summary><div>
+Por sustitución con $N=2^k$: $T(2^k)=2T(2^{k-1})+c2^k$. Dividiendo por $2^k$, $\frac{T(2^k)}{2^k}=\frac{T(2^{k-1})}{2^{k-1}}+c$, que da $\frac{T(2^k)}{2^k}=c+kc$. Entonces $T(N)=cN(1+\log_2N)=O(N\log N)$. Ver <i>Introducción al análisis y al diseño de algoritmos</i>, caps. II y IV.
+</div></details></div>
+
+<div class="box ej"><span class="lbl">7.2 ★★★ Una FFT en C++</span>
+Escribe una FFT recursiva en C++ para vectores de tamaño potencia de 2 y compárala con la DFT directa.
+<details><summary>Una solución</summary><div>
+<pre style="overflow-x:auto;font-size:.82rem;background:var(--codebg);padding:12px;border-radius:8px"><code>#include &lt;complex&gt;
+#include &lt;vector&gt;
+#include &lt;cmath&gt;
+using cd = std::complex&lt;double&gt;;
+const double PI = std::acos(-1.0);
+
+void fft(std::vector&lt;cd&gt;&amp; a) {            // a.size() debe ser potencia de 2
+    const std::size_t n = a.size();
+    if (n == 1) return;
+    std::vector&lt;cd&gt; par(n / 2), impar(n / 2);
+    for (std::size_t i = 0; i &lt; n / 2; ++i) { par[i] = a[2*i]; impar[i] = a[2*i + 1]; }
+    fft(par); fft(impar);
+    for (std::size_t k = 0; k &lt; n / 2; ++k) {
+        cd w = std::polar(1.0, -2 * PI * k / n) * impar[k];   // factor de giro
+        a[k]         = par[k] + w;
+        a[k + n / 2] = par[k] - w;
+    }
+}</code></pre>
+Para la DFT directa basta un doble ciclo con <code>std::polar(1.0, -2*PI*k*j/n)</code>. Con $N=4096$, mide los tiempos con <code>&lt;chrono&gt;</code>: la diferencia debería rondar dos órdenes de magnitud. Ver <i>C++ Primer</i> (contenedores y <code>std::complex</code>) y Stroustrup (cálculo numérico).
+</div></details></div>
+
+<div class="box ej"><span class="lbl">7.3 ★ Contar operaciones</span>
+¿Cuántas multiplicaciones complejas necesitan la DFT directa y la FFT para $N=4096$?
+<details><summary>Solución</summary><div>
+DFT directa: $N^2=16\,777\,216$. FFT: unas $\frac N2\log_2N=24\,576$ mariposas (o $N\log_2N=49\,152$ contando de forma gruesa). Entre $340$ y $680$ veces menos trabajo.
 </div></details></div>
 
 <div class="pager" id="pager"></div>

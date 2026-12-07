@@ -5,7 +5,7 @@
 # Fourier y Laplace, explicados con las manos
 
 **Un cuaderno interactivo para entender de verdad las series de Fourier, la transformada de Fourier, la transformada de Laplace y la transformada Z.**
-28 laboratorios animados en 2D y 3D, 17 ejercicios resueltos y un mapa exacto de dónde leer cada tema en los libros.
+34 laboratorios animados en 2D y 3D (uno con sonido), 49 ejercicios resueltos y un mapa exacto de dónde leer cada tema en 29 libros.
 
 ### [👉 Abrir el sitio](https://tat5umi.github.io/Fourier-y-Laplace-explicaci-n-completa/)
 
@@ -48,8 +48,9 @@ Está pensado para un estudiante de Ingeniería Matemática que ve Ecuaciones Di
 | | |
 |---|---|
 | **Páginas** | 8: inicio, series, Fourier, Laplace, Z, aplicaciones, ejercicios y bibliografía |
-| **Laboratorios** | 28 interactivos (8 en 3D), más la portada animada |
-| **Ejercicios** | 17, graduados en tres niveles, con pista y solución |
+| **Laboratorios** | 34 interactivos (8 en 3D, uno con sonido), más la portada animada |
+| **Ejercicios** | 49, graduados en tres niveles, con pista y solución, en 7 bloques |
+| **Bibliografía** | 29 libros con capítulo y sección exactos para cada tema |
 | **Dependencias** | Sólo KaTeX (fórmulas) y dos fuentes de Google Fonts. El 3D, la FFT y los integradores son código propio |
 | **Funciona en** | Computador y celular, modo claro y oscuro |
 
@@ -190,14 +191,32 @@ Además: Fibonacci resuelto con la transformada Z hasta la fórmula de Binet.
 | Compresión con FFT 2D | Imagen original, espectro con los coeficientes conservados y reconstrucción | La idea detrás de JPEG; por qué los bordes cuestan |
 | Teorema central del límite | Densidad de $S_n$ y $\lvert\varphi\rvert^n$ acercándose a la normal | El TCL es un teorema de Fourier |
 | Paquete de ondas cuántico | $\operatorname{Re}\psi$ y $\lvert\psi\rvert^2$ avanzando y dispersándose | Schrödinger libre resuelto exactamente con FFT |
+| Cuerda de guitarra (con sonido) | La cuerda vibrando, su espectro y un botón que sintetiza el sonido con esos armónicos | Pulsar en $L/3$ borra los armónicos 3, 6, 9: eso es el timbre |
+| Fasores de corriente alterna | $V_R$, $V_L$, $V_C$ girando y sumándose, y sus proyecciones en el tiempo | Impedancia compleja y resonancia |
+| Radio AM | Señal modulada, envolvente, espectro trasladado y demodulación | Modular es trasladar el espectro |
+| Radar por correlación | Un eco invisible en el ruido y el pico de la correlación calculada con FFT | El filtro acoplado |
+| Equidistribución de Weyl | Puntos $\{n\alpha\}$ llenando la circunferencia y su histograma | Fourier en teoría de números |
+| Función de Weierstrass | Zoom infinito sobre una función continua sin derivada | Series lacunares y fractales |
 
 ### ✍️ Ejercicios — `ejercicios.html`
 
-17 problemas en tres niveles (★, ★★, ★★★) con pista y solución desplegable: Basilea con Parseval, integrales con Plancherel, funciones de Green, aliasing, escalones, impulsos, valor final, estabilidad y residuos.
+49 problemas en tres niveles (★, ★★, ★★★) con pista y solución desplegable, en siete bloques:
+
+| Bloque | Ejemplos |
+|---|---|
+| 1. Series de Fourier (9) | Basilea con Parseval, $\sum 1/(2k+1)^2$, criterio M, Fourier como mínimos cuadrados, cuerda pulsada, núcleo de Fejér |
+| 2. Transformada de Fourier (11) | Gaussianas, Plancherel, función de Green, $\sum 1/(1+n^2)=\pi\coth\pi$ con Poisson, audio de CD, DFT de un coseno |
+| 3. Laplace (13) | Escalones, impulsos, residuos, $\lvert\sin t\rvert$, Gamma, ecuación integral de Volterra, sistemas, resonancia |
+| 4. Transformada Z (4) | Recurrencias, estabilidad, un ahorro mensual |
+| 5. Física, circuitos y control (6) | Resonancia RLC, guitarra, Routh–Hurwitz, sobreimpulso, ancho de banda de AM |
+| 6. Rigor (3) | Riemann–Lebesgue, suavidad y decaimiento, unicidad vía Fejér |
+| 7. Programación (3) | La recurrencia de la FFT, una FFT en C++, conteo de operaciones |
+
+Cada bloque termina con los problemas de los libros que conviene hacer para practicar más.
 
 ### 📚 Bibliografía — `bibliografia.html`
 
-Cada libro con edición, qué capítulos cubren qué, una ruta de estudio y recursos en línea. Además, **cada página tiene al final una caja "📖 Dónde leerlo en tus libros"** con la sección exacta de cada tema.
+Los 29 libros de la biblioteca: los especializados (Stein y Shakarchi, Osgood, Schiff, Boyce y DiPrima, Oppenheim y Willsky, Brigham, Strauss, Brown y Churchill, Ogata, Kreyszig, Körner) y también los de análisis (Apostol, Marsden y Hoffman, Rosenlicht), cálculo (Apostol, Spivak, Stewart), álgebra lineal (Lay), física (Sears, Serway), algoritmos y C++, cada uno con lo que aporta capítulo por capítulo, más una ruta de estudio. Además, **cada página tiene al final una caja "📖 Dónde leerlo en tus libros"** con la sección exacta de cada tema.
 
 ---
 
@@ -295,6 +314,15 @@ La idea es **un cuaderno de matemáticas**: papel frío, tinta azul de Prusia y 
 | Ogata, *Ingeniería de control moderna* | 5ª ed., 2010 | Función de transferencia, Routh, lugar de las raíces, Bode |
 | Kreyszig, *Matemáticas avanzadas para ingeniería*, vol. 1 | Limusa | Laplace (cap. 6) |
 | Körner, *Fourier Analysis* | Cambridge, 1988 | Lectura amena con historia |
+| Apostol, *Análisis matemático* | 2ª ed., Reverté, 2006 | Cap. 11: series e integrales de Fourier con rigor; §16.26: inversión de Laplace por residuos |
+| Marsden y Hoffman, *Análisis clásico elemental* | 2ª ed., 1997 | Cap. 10: análisis de Fourier; cap. 5: convergencia uniforme |
+| Rosenlicht, *Introduction to Analysis* | Dover, 1986 | Convergencia uniforme y existencia de soluciones de EDO |
+| Lay, *Álgebra lineal y sus aplicaciones* | 5ª ed. | §6.8: aproximación de Fourier como proyección; §4.8: ecuaciones en diferencias |
+| Apostol, *Calculus* I; Spivak, *Cálculo infinitesimal*; Stewart, *Cálculo* y *Precálculo* | — | Series, criterios, exponencial compleja, identidades trigonométricas |
+| Apostol, *Introducción a la teoría analítica de los números* | Reverté, 1984 | Caracteres y sumas de Gauss: Fourier finito |
+| Sears (Young y Freedman), *Física universitaria* | 13ª ed. | Modos normales (§15.8), fasores y corriente alterna (cap. 31) |
+| Serway y Jewett, *Física para ciencias e ingeniería* | 10ª ed. | Ondas no sinusoidales y teorema de Fourier (§17.8), RLC (cap. 32) |
+| Libros de algoritmos y de C++ | — | Divide y vencerás (la FFT) y la herramienta para implementarla |
 
 La tabla completa, con la sección exacta de cada tema, está en la [página de bibliografía](https://tat5umi.github.io/Fourier-y-Laplace-explicaci-n-completa/bibliografia.html) y en las cajas 📖 de cada página.
 
@@ -357,7 +385,8 @@ API del motor: `seg`, `line`, `point`, `text`, `poly`, `surface`, `axes`, `box`,
 - Transformada de Fourier en 2D con una foto propia (difracción, filtros de imagen).
 - Wavelets de Haar y comparación con el espectrograma.
 - Transformada de Hilbert y señal analítica.
-- Funciones de Bessel y el tambor circular.
+- Funciones de Bessel y el tambor circular (Strauss, §10.2–10.5).
+- Un laboratorio de Radon: reconstruir una imagen desde sus proyecciones (Stein y Shakarchi, cap. 6 §5; Osgood, §8.11).
 - Modo "examen" con ejercicios generados al azar.
 - Traducción al inglés.
 

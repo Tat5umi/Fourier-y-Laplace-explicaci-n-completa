@@ -114,6 +114,107 @@ $$\varphi_{(S_n-n\mu)/\sigma\sqrt n}(\omega)=\left(1-\frac{\omega^2}{2n}+o\!\lef
 </div>
 <p>Un paquete más angosto se dispersa más rápido: tiene más dispersión en $k$ (incertidumbre), y las componentes con distinto $k$ viajan a distinta velocidad.</p>
 
+<h2 id="cuerda">8. La cuerda de guitarra: por qué suena distinto según dónde pulses</h2>
+<p>Una cuerda de longitud $L$ fija en los extremos cumple $u_{tt}=c^2u_{xx}$. Separando variables (como con el calor, pero con $\cos$ en vez de exponenciales):</p>
+$$u(x,t)=\sum_{n\ge1}b_n\sin\frac{n\pi x}{L}\cos\frac{n\pi ct}{L},\qquad f_n=\frac{nc}{2L}.$$
+<p>Las frecuencias son <b>múltiplos enteros</b> de la fundamental: por eso una cuerda suena afinada (y un tambor no). Si se pulsa en el punto $p$ con altura $h$, el perfil inicial es un triángulo y</p>
+$$b_n=\frac{2hL^2}{\pi^2n^2\,p(L-p)}\sin\frac{n\pi p}{L}.$$
+<p>Los armónicos con $\sin(n\pi p/L)=0$ <b>desaparecen</b>: pulsando en $L/3$ no hay armónicos $3,6,9,\dots$. Pulsar cerca del puente da muchos armónicos altos (sonido brillante); pulsar en el centro, pocos (sonido dulce). Eso es el <b>timbre</b>: la forma del espectro.</p>
+<div class="lab"><span class="lbl">Laboratorio animado con sonido</span>
+  <canvas id="gtr" class="plot" style="height:200px"></canvas>
+  <canvas id="gtrS" class="plot-sm"></canvas>
+  <div class="controls">
+    <label>Punto de pulsación $p/L$ <input type="range" id="gp" min="0.05" max="0.5" step="0.005" value="0.2"><output></output></label>
+    <button id="gplay"></button>
+    <button id="gsound" class="primary">♪ Escuchar</button>
+  </div>
+  <div class="legend"><span style="--k:var(--c2)">cuerda $u(x,t)$</span><span style="--k:var(--c1)">amplitudes $|b_n|$ (timbre)</span></div>
+  <div class="readout" id="gread"></div>
+</div>
+
+<h2 id="fasores">9. Corriente alterna con fasores</h2>
+<p>En un circuito RLC alimentado con $i(t)=I_0\cos\omega t$, cada voltaje es la parte real de un número complejo que gira: el <b>fasor</b>. Con $e^{i\omega t}$ derivar es multiplicar por $i\omega$, así que</p>
+$$V_R=RI,\qquad V_L=i\omega L\,I,\qquad V_C=\frac{I}{i\omega C},\qquad Z=R+i\left(\omega L-\frac{1}{\omega C}\right).$$
+<p>Es exactamente la idea de Fourier aplicada a una sola frecuencia. En resonancia, $\omega_0=1/\sqrt{LC}$, los fasores de $L$ y $C$ se cancelan y la impedancia es mínima: $Z=R$.</p>
+<div class="lab"><span class="lbl">Laboratorio 2D animado</span>
+  <div class="grid2"><canvas id="ph" class="splane" style="height:320px"></canvas><canvas id="phT" class="splane" style="height:320px"></canvas></div>
+  <div class="controls">
+    <label>$\omega$ <input type="range" id="pw" min="0.3" max="2.5" step="0.01" value="0.7"><output></output></label>
+    <label>$R$ <input type="range" id="pR" min="0.2" max="2" step="0.05" value="0.6"><output></output></label>
+  </div>
+  <div class="legend"><span style="--k:var(--c3)">$V_R$</span><span style="--k:var(--c1)">$V_L$</span><span style="--k:var(--c4)">$V_C$</span><span style="--k:var(--c2)">$V$ total</span></div>
+  <div class="readout" id="pread"></div>
+</div>
+
+<h2 id="am">10. Radio AM: modular es trasladar el espectro</h2>
+<p>Para transmitir una señal de audio $m(t)$ por radio se multiplica por una portadora de alta frecuencia:</p>
+$$s(t)=\big(1+\mu\,m(t)\big)\cos(2\pi f_ct)\quad\Longrightarrow\quad \hat s=\tfrac12\big[\hat M_1(f-f_c)+\hat M_1(f+f_c)\big],\quad M_1=1+\mu m .$$
+<p>Por la propiedad de modulación, el espectro del audio se <b>copia</b> alrededor de $\pm f_c$. Cada emisora usa un $f_c$ distinto y sus espectros no se pisan (multiplexación por división de frecuencia). Para recuperar el audio se vuelve a multiplicar por la portadora y se filtran las altas frecuencias.</p>
+<div class="lab"><span class="lbl">Laboratorio 2D</span>
+  <canvas id="amT" class="plot"></canvas><canvas id="amF" class="plot-sm"></canvas>
+  <div class="controls">
+    <label>Portadora $f_c$ (Hz) <input type="range" id="afc" min="20" max="90" step="1" value="45"><output></output></label>
+    <label>Índice $\mu$ <input type="range" id="amu" min="0.1" max="1" step="0.05" value="0.7"><output></output></label>
+    <label><input type="checkbox" id="adem"> demodular</label>
+  </div>
+  <div class="legend"><span style="--k:var(--axis)">$s(t)$</span><span style="--k:var(--c2)">envolvente $1+\mu m(t)$</span><span style="--k:var(--c1)">audio recuperado</span><span style="--k:var(--c4)">espectro $|\hat s|$</span></div>
+</div>
+
+<h2 id="radar">11. Radar y sonar: encontrar un eco con correlación</h2>
+<p>Un radar emite un pulso $p(t)$ y recibe un eco débil, retrasado y con ruido: $r(t)=a\,p(t-d)+\text{ruido}$. Para encontrar $d$ se calcula la <b>correlación cruzada</b> $c(\tau)=\int r(t)\,p(t-\tau)\dd t$, que tiene un pico en $\tau=d$. En frecuencia es un producto, $\hat c=\hat r\,\overline{\hat p}$, así que se calcula con dos FFT y una FFT inversa. Es el <b>filtro acoplado</b>: la mejor forma de detectar una señal conocida en ruido blanco.</p>
+<div class="lab"><span class="lbl">Laboratorio 2D</span>
+  <canvas id="rdR" class="plot"></canvas><canvas id="rdC" class="plot-sm"></canvas>
+  <div class="controls">
+    <label>Retraso real $d$ <input type="range" id="rd" min="60" max="800" step="1" value="530"><output></output></label>
+    <label>Ruido $\sigma$ <input type="range" id="rs" min="0" max="3" step="0.05" value="1.1"><output></output></label>
+  </div>
+  <div class="legend"><span style="--k:var(--axis)">señal recibida</span><span style="--k:var(--c3)">eco escondido</span><span style="--k:var(--c4)">correlación con el pulso</span></div>
+  <div class="readout" id="rdread"></div>
+</div>
+
+<h2 id="weyl">12. Teoría de números: la equidistribución de Weyl</h2>
+<p>Toma un número $\alpha$ y marca los puntos $\{\alpha\},\{2\alpha\},\{3\alpha\},\dots$ (partes fraccionarias) en $[0,1)$. Si $\alpha$ es racional, se repiten. Si es irracional, <b>llenan el intervalo de manera uniforme</b>. Weyl lo demostró con series de Fourier: basta comprobarlo para cada $e^{2\pi ik x}$, y para esas funciones la suma es geométrica:</p>
+$$\left|\frac1N\sum_{n=1}^{N}e^{2\pi ikn\alpha}\right|\le\frac{1}{N}\cdot\frac{2}{|1-e^{2\pi ik\alpha}|}\xrightarrow[N\to\infty]{}0 .$$
+<div class="lab"><span class="lbl">Laboratorio 2D animado</span>
+  <div class="grid2"><canvas id="wc" class="splane" style="height:300px"></canvas><canvas id="wh" class="splane" style="height:300px"></canvas></div>
+  <div class="controls">
+    <label>$\alpha$ <select id="wa"><option value="0.41421356237">√2 − 1 (irracional)</option><option value="0.61803398875" selected>razón áurea − 1 (irracional)</option><option value="0.14159265359">π − 3 (irracional)</option><option value="0.2857142857">2/7 (racional)</option><option value="0.25">1/4 (racional)</option></select></label>
+    <button id="wreset">Reiniciar</button>
+  </div>
+  <div class="readout" id="wread"></div>
+</div>
+
+<h2 id="weierstrass">13. Una función continua que no es derivable en ningún punto</h2>
+<p>Weierstrass (1872) sorprendió a todos con una serie de Fourier lacunar (con huecos enormes entre las frecuencias):</p>
+$$W(x)=\sum_{n=0}^{\infty}a^n\cos(b^n\pi x),\qquad 0&lt;a&lt;1,\quad ab\ge1 .$$
+<p>Converge uniformemente (criterio M con $\sum a^n$), así que es continua, pero cada término agrega oscilaciones cada vez más rápidas y la gráfica es "rugosa" a toda escala: <b>autosemejante</b>, un fractal. Haz zoom y verás el mismo dibujo una y otra vez.</p>
+<div class="lab"><span class="lbl">Laboratorio 2D animado</span>
+  <canvas id="wf" class="plot-lg"></canvas>
+  <div class="controls">
+    <label>$b$ <input type="range" id="wb" min="2" max="9" step="1" value="3"><output></output></label>
+    <label>$a$ <input type="range" id="waa" min="0.3" max="0.9" step="0.05" value="0.6"><output></output></label>
+    <button id="wfplay"></button>
+  </div>
+  <div class="readout" id="wfread"></div>
+</div>
+
+<h2 id="mas">14. Más aplicaciones, en breve</h2>
+<div class="box app"><span class="lbl">Desigualdad isoperimétrica</span>
+De todas las curvas cerradas de longitud $\ell$, el círculo encierra el área máxima: $A\le\frac{\ell^2}{4\pi}$. La prueba de Hurwitz escribe la curva parametrizada por longitud de arco como serie de Fourier $\gamma(s)=\sum c_ne^{ins}$; entonces $\ell^2/(2\pi)^2=\sum n^2|c_n|^2$ y $A/\pi=\sum n|c_n|^2$, y como $n\le n^2$ sale la desigualdad, con igualdad sólo si $c_n=0$ para todo $n\neq0,1$: un círculo.
+</div>
+<div class="box app"><span class="lbl">Control PID</span>
+Un controlador PID calcula $u(t)=K_pe(t)+K_i\int_0^te+K_d\,e'(t)$. En Laplace es $C(s)=K_p+\frac{K_i}{s}+K_ds$: el término integral agrega un polo en $s=0$ (elimina el error estacionario) y el derivativo un cero (anticipa y amortigua). Las reglas de Ziegler–Nichols dan valores iniciales a partir de la ganancia en el límite de estabilidad, la misma que aparece en el <a href="#control">lugar de las raíces</a>.
+</div>
+<div class="box app"><span class="lbl">Primos en progresiones aritméticas</span>
+Dirichlet probó en 1837 que hay infinitos primos de la forma $qn+\ell$ si $\gcd(q,\ell)=1$. La clave es el análisis de Fourier <b>en el grupo finito</b> $(\Z/q\Z)^*$: los caracteres de Dirichlet $\chi$ hacen el papel de $e^{in\theta}$ y separan cada progresión. Las sumas de Gauss $\sum_n\chi(n)e^{2\pi in/q}$ son coeficientes de Fourier finitos.
+</div>
+<div class="box app"><span class="lbl">Mecánica cuántica</span>
+Los estados son vectores de $L^2$, los observables son operadores, y la transformada de Fourier cambia de la representación de posición a la de momento. Plancherel garantiza que la probabilidad total sigue siendo $1$. Ver el <a href="#cuantica">paquete de ondas</a> y la <a href="fourier.html#incertidumbre">incertidumbre</a>.
+</div>
+<div class="box app"><span class="lbl">Tomografía (TAC)</span>
+Un escáner mide integrales de la densidad del cuerpo a lo largo de rectas: la <b>transformada de Radon</b>. El teorema de la sección central dice que la transformada de Fourier 1D de cada proyección es un corte de la transformada de Fourier 2D de la imagen, así que se puede reconstruir la imagen invirtiendo Fourier.
+</div>
+
 <div class="read"><span class="lbl">📖 Dónde leerlo en tus libros</span>
 <div class="tablewrap"><table>
 <tr><th>Aplicación</th><th>Libro y sección</th></tr>
@@ -125,10 +226,21 @@ $$\varphi_{(S_n-n\mu)/\sigma\sqrt n}(\omega)=\left(1-\frac{\omega^2}{2n}+o\!\lef
 <tr><td>Compresión y FFT en 2D</td><td>Brigham, cap. 11; Osgood, cap. 8</td></tr>
 <tr><td>Teorema central del límite con Fourier</td><td>Osgood, §3.6–3.7 y §3.10</td></tr>
 <tr><td>Schrödinger y paquetes de ondas</td><td>Strauss, §9.4; Stein y Shakarchi, cap. 5 (ejercicios sobre Schrödinger)</td></tr>
+<tr><td>Cuerda vibrante, modos normales, timbre</td><td>Sears (13ª ed.) vol. 1, §15.7–15.8 (modos normales y análisis armónico) y §16.1 (contenido armónico del sonido); Serway (10ª ed.) vol. 1, §17.8 (ondas no sinusoidales); Boyce y DiPrima, cap. 10 (ecuación de onda); Stein y Shakarchi, cap. 1 §1; Precálculo de Stewart, enfoque sobre modelado al final del cap. 7</td></tr>
+<tr><td>Corriente alterna, fasores, impedancia, resonancia</td><td>Sears vol. 2, §30.6 y §31.1–31.5; Serway vol. 2, §32.1–32.7; Kreyszig (vol. 1), §1.8; Apostol, <i>Calculus</i> I, §9.7 (exponencial compleja); Precálculo de Stewart, §8.3 (forma polar, De Moivre)</td></tr>
+<tr><td>Modulación AM y demodulación</td><td>Oppenheim y Willsky, cap. 8 (§8.1–8.3)</td></tr>
+<tr><td>Correlación y filtro acoplado</td><td>Brigham, caps. 4 y 10; Osgood, §7.9</td></tr>
+<tr><td>Equidistribución de Weyl</td><td>Stein y Shakarchi, cap. 4 §2; Körner, cap. 3</td></tr>
+<tr><td>Función de Weierstrass</td><td>Stein y Shakarchi, cap. 4 §3; Marsden y Hoffman, cap. 5 (criterio M, §5.2)</td></tr>
+<tr><td>Desigualdad isoperimétrica</td><td>Stein y Shakarchi, cap. 4 §1</td></tr>
+<tr><td>Control PID</td><td>Ogata, cap. 8</td></tr>
+<tr><td>Caracteres y sumas de Gauss, teorema de Dirichlet</td><td>Stein y Shakarchi, caps. 7–8; Apostol, <i>Introducción a la teoría analítica de los números</i>, caps. 6–8; Apostol, <i>Análisis matemático</i>, §16.25 (suma de Gauss por residuos)</td></tr>
+<tr><td>Formalismo de la mecánica cuántica</td><td>Marsden y Hoffman, §10.9</td></tr>
+<tr><td>Tomografía y transformada de Radon</td><td>Stein y Shakarchi, cap. 6 §5; Osgood, §8.8–8.11</td></tr>
 </table></div></div>
 
 <div class="pager" id="pager"></div>
-<footer>Referencias: Ogata (control), Oppenheim y Willsky (circuitos y filtros), Strauss (EDP), Brigham (FFT 2D), Osgood (TCL), Wilmott, Howison y Dewynne (Black–Scholes). Ver <a href="bibliografia.html">bibliografía</a>.</footer>
+<footer>Referencias: Ogata (control), Oppenheim y Willsky (circuitos, filtros, modulación), Sears y Serway (ondas y corriente alterna), Strauss (EDP), Brigham (FFT y correlación), Stein y Shakarchi (aplicaciones clásicas), Osgood (TCL). Ver <a href="bibliografia.html">bibliografía</a>.</footer>
 </main>
 <script>
 liveOutputs({imk:v=>v.toFixed(1)+' %'});
@@ -289,6 +401,107 @@ function cubicRoots(a,b,c){ // raíces de s^3+a s^2+b s+c (Durand–Kerner)
     if(fr++%15===0){$('qread').innerHTML=`Ancho teórico $\\sigma(t)=\\sigma_0\\sqrt{1+\\left(\\frac{t}{2\\sigma_0^2}\\right)^2}=${sig.toFixed(2)}$ · velocidad de grupo $=k_0=${(+$('qk').value).toFixed(1)}$`;
     renderMath($('qread'));}
   });
+})();
+
+/* ---------- 8. Cuerda de guitarra ---------- */
+(function(){
+  const NB=40,st=playToggle($('gplay'));let tm=0;
+  const bn=(n,p)=>2*Math.sin(n*PI*p)/(PI*PI*n*n*p*(1-p));
+  const xs=lin(0,1,240);
+  animate($('gtr'),dt=>{const p=+$('gp').value;if(st.on)tm+=dt;
+    const T=tm*1.3;const B=Array.from({length:NB+1},(_,n)=>n?bn(n,p):0);
+    const u=xs.map(x=>{let s=0;for(let n=1;n<=NB;n++)s+=B[n]*Math.sin(n*PI*x)*Math.cos(n*PI*T);return s;});
+    const P=plot($('gtr'),[{x:xs,y:xs.map(x=>x<p?x/p:(1-x)/(1-p)),color:alpha(cssv('--axis'),.6),width:1,dash:[4,3]},{x:xs,y:u,color:cssv('--c2'),width:3}],{xmin:0,xmax:1,ymin:-1.15,ymax:1.15,xlabel:'x / L'});
+    P.ctx.fillStyle=cssv('--muted');P.ctx.beginPath();P.ctx.arc(P.X(p),P.Y(1.05),4,0,7);P.ctx.fill();
+    const ns=Array.from({length:20},(_,i)=>i+1);
+    plot($('gtrS'),[{x:ns,y:ns.map(n=>Math.abs(B[n])),color:cssv('--c1'),stems:true}],{xmin:0,xmax:21,ymin:0,xlabel:'armónico n'});
+  });
+  const rd=()=>{const p=+$('gp').value,miss=[];for(let n=1;n<=20;n++)if(Math.abs(Math.sin(n*PI*p))<0.03)miss.push(n);
+    $('gread').innerHTML=`Pulsando en $p=${p.toFixed(3)}L$. `+(miss.length?`Armónicos ausentes (hasta el 20): <b>${miss.join(', ')}</b>.`:'Ningún armónico se anula exactamente hasta el 20.')+` Cerca del extremo hay más armónicos altos: el sonido es más brillante.`;renderMath($('gread'));};
+  bindInputs(['gp'],rd);lab(rd);
+  let actx=null;
+  $('gsound').addEventListener('click',()=>{try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();
+    const p=+$('gp').value,sr=actx.sampleRate,dur=2.2,N=Math.floor(sr*dur),buf=actx.createBuffer(1,N,sr),d=buf.getChannelData(0),f0=196;
+    let mx=0;for(let i=0;i<N;i++){const t=i/sr;let s=0;for(let n=1;n<=24;n++){if(n*f0>sr/2)break;s+=bn(n,p)*Math.sin(2*PI*n*f0*t)*Math.exp(-t*(1.2+0.35*n));}d[i]=s;mx=Math.max(mx,Math.abs(s));}
+    for(let i=0;i<N;i++)d[i]=0.5*d[i]/mx*Math.min(1,i/200);
+    const src=actx.createBufferSource();src.buffer=buf;src.connect(actx.destination);src.start();}catch(e){console.error(e);}});
+})();
+
+/* ---------- 9. Fasores ---------- */
+(function(){let tm=0;const hist=[];
+  animate($('ph'),dt=>{tm+=dt;const w=+$('pw').value,R=+$('pR').value,th=w*tm*1.5;
+    const VR=[R,0],VL=[0,w],VC=[0,-1/w],V=[R,w-1/w];
+    const rot=z=>[z[0]*Math.cos(th)-z[1]*Math.sin(th),z[0]*Math.sin(th)+z[1]*Math.cos(th)];
+    const{ctx,w:W,h:H}=setupCanvas($('ph'));const M=Math.max(2.2,Math.hypot(...V)+0.3,w+0.3,1/w+0.3),S=Math.min(W,H)/2.3/M,cx=W/2,cy=H/2;
+    ctx.strokeStyle=cssv('--grid');ctx.beginPath();ctx.arc(cx,cy,S*Math.hypot(...V),0,7);ctx.stroke();
+    ctx.strokeStyle=cssv('--axis');ctx.beginPath();ctx.moveTo(0,cy);ctx.lineTo(W,cy);ctx.moveTo(cx,0);ctx.lineTo(cx,H);ctx.stroke();
+    const arrow=(a,b,col,wd=2.4)=>{const x0=cx+a[0]*S,y0=cy-a[1]*S,x1=cx+b[0]*S,y1=cy-b[1]*S,an=Math.atan2(y1-y0,x1-x0);ctx.strokeStyle=col;ctx.fillStyle=col;ctx.lineWidth=wd;ctx.beginPath();ctx.moveTo(x0,y0);ctx.lineTo(x1,y1);ctx.stroke();ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x1-9*Math.cos(an-0.4),y1-9*Math.sin(an-0.4));ctx.lineTo(x1-9*Math.cos(an+0.4),y1-9*Math.sin(an+0.4));ctx.fill();};
+    const r1=rot(VR),r2=C.add(r1,rot(VL)),r3=C.add(r2,rot(VC));
+    arrow([0,0],r1,cssv('--c3'));arrow(r1,r2,cssv('--c1'));arrow(r2,r3,cssv('--c4'));arrow([0,0],rot(V),cssv('--c2'),3.2);
+    ctx.setLineDash([3,3]);ctx.strokeStyle=cssv('--muted');ctx.lineWidth=1;const vv=rot(V);ctx.beginPath();ctx.moveTo(cx+vv[0]*S,cy-vv[1]*S);ctx.lineTo(cx+vv[0]*S,cy);ctx.stroke();ctx.setLineDash([]);
+    ctx.fillStyle=cssv('--muted');ctx.font='11px "IBM Plex Sans",system-ui';ctx.textAlign='left';ctx.fillText('fasores girando; la proyección horizontal es el voltaje real',8,14);
+    hist.push([tm,r1[0],rot(VL)[0],rot(VC)[0],vv[0]]);while(hist.length&&hist[0][0]<tm-8)hist.shift();
+    const t=hist.map(q=>q[0]);
+    plot($('phT'),[{x:t,y:hist.map(q=>q[1]),color:cssv('--c3'),width:1.6},{x:t,y:hist.map(q=>q[2]),color:cssv('--c1'),width:1.6},{x:t,y:hist.map(q=>q[3]),color:cssv('--c4'),width:1.6},{x:t,y:hist.map(q=>q[4]),color:cssv('--c2'),width:2.8}],{xmin:Math.max(0,tm-8),xmax:Math.max(8,tm),ymin:-M,ymax:M,xlabel:'t'});
+  });
+  const rd=()=>{const w=+$('pw').value,R=+$('pR').value,X=w-1/w,Z=Math.hypot(R,X);
+    $('pread').innerHTML=`$L=C=1$, $\\omega_0=1$. Reactancia $X=\\omega L-\\frac{1}{\\omega C}=${X.toFixed(2)}$, $|Z|=${Z.toFixed(2)}$, desfase $\\varphi=${(Math.atan2(X,R)*180/PI).toFixed(1)}^\\circ$. `+(Math.abs(X)<0.05?'<b>Resonancia</b>: $V_L$ y $V_C$ se cancelan.':X>0?'Domina la bobina: el voltaje adelanta a la corriente.':'Domina el capacitor: el voltaje atrasa a la corriente.');renderMath($('pread'));};
+  bindInputs(['pw','pR'],rd);lab(rd);
+})();
+
+/* ---------- 10. AM ---------- */
+function drawAM(){const N=1024,fs=1024,fc=+$('afc').value,mu=+$('amu').value,dem=$('adem').checked;
+  const t=Array.from({length:N},(_,n)=>n/fs),m=t.map(x=>0.6*Math.cos(2*PI*3*x)+0.4*Math.sin(2*PI*5*x)),env=m.map(v=>1+mu*v),s=t.map((x,i)=>env[i]*Math.cos(2*PI*fc*x));
+  const re=Float64Array.from(s),im=new Float64Array(N);fft(re,im,false);
+  const fr=[],mag=[];for(let k=0;k<=120;k++){fr.push(k);mag.push(2*Math.hypot(re[k],im[k])/N);}
+  const ser=[{x:t,y:s,color:alpha(cssv('--axis'),.9),width:1},{x:t,y:env,color:cssv('--c2'),width:2,dash:[5,3]}];
+  if(dem){const r2=Float64Array.from(s.map((v,i)=>2*v*Math.cos(2*PI*fc*t[i]))),i2=new Float64Array(N);fft(r2,i2,false);for(let k=0;k<N;k++){if(Math.min(k,N-k)>12){r2[k]=0;i2[k]=0;}}fft(r2,i2,true);ser.push({x:t,y:Array.from(r2),color:cssv('--c1'),width:2.4});}
+  plot($('amT'),ser,{xmin:0,xmax:1,ymin:-2.2,ymax:2.2,xlabel:'t (s)'});
+  const P=plot($('amF'),[{x:fr,y:mag,color:cssv('--c4'),width:1.8}],{xmin:0,xmax:120,ymin:0,xlabel:'frecuencia (Hz)'});
+  P.ctx.fillStyle=alpha(cssv('--c4'),.1);P.ctx.fillRect(P.X(fc-6),10,P.X(fc+6)-P.X(fc-6),P.h-34);
+}
+bindInputs(['afc','amu','adem'],drawAM);lab(drawAM);
+
+/* ---------- 11. Radar ---------- */
+function drawRadar(){const N=1024,L=200,d=+$('rd').value,sg=+$('rs').value,r=mulberry(11);
+  const p=new Float64Array(N);for(let n=0;n<L;n++)p[n]=Math.sin(2*PI*(0.04*n+0.0009*n*n))*Math.sin(PI*n/(L-1));
+  const echo=new Float64Array(N);for(let n=0;n<L;n++)if(n+d<N)echo[n+d]=0.8*p[n];
+  const rx=Array.from(echo,v=>v+sg*gaussRand(r));
+  const Rr=Float64Array.from(rx),Ri=new Float64Array(N),Pr=Float64Array.from(p),Pi=new Float64Array(N);fft(Rr,Ri,false);fft(Pr,Pi,false);
+  const Cr=new Float64Array(N),Ci=new Float64Array(N);for(let k=0;k<N;k++){Cr[k]=Rr[k]*Pr[k]+Ri[k]*Pi[k];Ci[k]=Ri[k]*Pr[k]-Rr[k]*Pi[k];}fft(Cr,Ci,true);
+  const n=Array.from({length:N},(_,i)=>i);let best=0;for(let i=1;i<N;i++)if(Cr[i]>Cr[best])best=i;
+  plot($('rdR'),[{x:n,y:rx,color:alpha(cssv('--axis'),.9),width:1},{x:n,y:Array.from(echo),color:cssv('--c3'),width:2}],{xmin:0,xmax:N,xlabel:'muestra'});
+  const P=plot($('rdC'),[{x:n,y:Array.from(Cr),color:cssv('--c4'),width:1.6}],{xmin:0,xmax:N,xlabel:'retraso τ'});
+  P.ctx.strokeStyle=cssv('--c2');P.ctx.setLineDash([4,3]);P.ctx.beginPath();P.ctx.moveTo(P.X(best),10);P.ctx.lineTo(P.X(best),P.h-24);P.ctx.stroke();P.ctx.setLineDash([]);
+  let snr=0;for(let i=0;i<L;i++)snr+=(0.8*p[i])**2;snr=10*Math.log10(snr/L/(sg*sg+1e-9));
+  $('rdread').innerHTML=`Retraso detectado: <b>${best}</b> (real: ${d}) `+(Math.abs(best-d)<=2?'✓':'✗ <b>el ruido ganó</b>')+`. Relación señal/ruido por muestra: ${sg>0?snr.toFixed(1)+' dB':'sin ruido'}. Con mucho ruido el eco no se ve a simple vista, pero la correlación suma la energía de todo el pulso.`;
+}
+bindInputs(['rd','rs'],drawRadar);lab(drawRadar);
+
+/* ---------- 12. Weyl ---------- */
+(function(){let N=0,key='';const bins=24;
+  $('wreset').addEventListener('click',()=>{key='';});
+  animate($('wc'),dt=>{const a=+$('wa').value;if(key!==$('wa').value){key=$('wa').value;N=0;}if(N<3000)N+=Math.max(1,Math.round(N*0.02));
+    const{ctx,w,h}=setupCanvas($('wc'));const cx=w/2,cy=h/2,R=Math.min(w,h)*0.38;
+    ctx.strokeStyle=cssv('--axis');ctx.lineWidth=1.2;ctx.beginPath();ctx.arc(cx,cy,R,0,7);ctx.stroke();
+    const H=new Array(bins).fill(0);let sr=0,si=0;
+    for(let n=1;n<=N;n++){const x=(n*a)%1;H[Math.min(bins-1,Math.floor(x*bins))]++;sr+=Math.cos(2*PI*x);si+=Math.sin(2*PI*x);
+      const an=2*PI*x;ctx.fillStyle=alpha(cssv('--c1'),n===N?1:0.55);ctx.beginPath();ctx.arc(cx+R*Math.cos(an),cy-R*Math.sin(an),n===N?5:2.2,0,7);ctx.fill();}
+    ctx.fillStyle=cssv('--muted');ctx.font='11px "IBM Plex Sans",system-ui';ctx.textAlign='left';ctx.fillText(`N = ${N} puntos {nα} sobre la circunferencia`,8,14);
+    const xs=Array.from({length:bins},(_,i)=>(i+0.5)/bins);
+    plot($('wh'),[{x:xs,y:H.map(v=>v/N*bins),color:cssv('--c2'),stems:true,r:3},{x:[0,1],y:[1,1],color:cssv('--axis'),width:1,dash:[4,3]}],{xmin:0,xmax:1,ymin:0,ymax:Math.max(2,Math.max(...H)/N*bins*1.1),xlabel:'{nα}',ylabel:'densidad'});
+    const rat=a===0.25||Math.abs(a-2/7)<1e-6;
+    $('wread').textContent=`Suma de Weyl con k = 1: |(1/N) Σ e^(2πinα)| = ${(Math.hypot(sr,si)/N).toExponential(2)}. `+(rat?'α racional: los puntos caen en unas pocas posiciones y el histograma nunca se aplana.':'α irracional: la suma tiende a 0 y el histograma se aplana.');
+  });})();
+
+/* ---------- 13. Weierstrass ---------- */
+(function(){const st=playToggle($('wfplay'));let tm=0,last='';
+  animate($('wf'),dt=>{if(st.on)tm+=dt;const b=+$('wb').value,a=+$('waa').value,x0=0.2,z=Math.pow(b,(tm*0.35)%3),wd=1/z;
+    const xs=lin(x0-wd,x0+wd,1400),Nmax=Math.floor(Math.log(1e12)/Math.log(b));
+    const W=x=>{let s=0,an=1,bn=1;for(let n=0;n<=Nmax;n++){s+=an*Math.cos(bn*PI*x);an*=a;bn*=b;}return s;};
+    plot($('wf'),[{x:xs,y:xs.map(W),color:cssv('--c1'),width:1.4}],{xlabel:'x',ylabel:`zoom ×${z.toFixed(1)}`});
+    const txt=`Zoom alrededor de $x=0.2$ · $ab=${(a*b).toFixed(2)}$ `+(a*b>=1?'(≥ 1: no derivable en ningún punto)':'(&lt; 1: la serie de derivadas converge uniformemente y $W$ sí es derivable)');
+    if(txt!==last){last=txt;$('wfread').innerHTML=txt;renderMath($('wfread'));}});
 })();
 </script>
 </body></html>
