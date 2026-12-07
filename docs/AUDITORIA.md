@@ -216,11 +216,47 @@ Marsden, Rosenlicht y Apostol *Calculus* quedan como referencias complementarias
 
 **Pruebas:** 129/129 en Vitest (4 nuevas). Playwright sin errores, sin LaTeX sin interpretar y sin desbordamiento horizontal, en escritorio claro y en móvil oscuro.
 
+## 7d. Fase VII (continuación): series de potencias, compacidad, completitud
+
+**Implementado.** Tres unidades más; ya son doce completas.
+
+- **Series de potencias y de Taylor (bloque II).** Lema de Abel, existencia del radio (definido como supremo, sin lim sup), radio por el cociente, derivación término a término con coeficientes f⁽ⁿ⁾(0)/n!, convergencia de la serie de Taylor si |f⁽ⁿ⁾| ≤ Mⁿ y teorema del límite de Abel con la prueba de Apostol. Ejemplo de nivel 5: el radio de la serie de 1/(1 + x²) en a es √(1 + a²), la distancia a los polos ±i. Ejercicio integrador: suma de Abel de una serie de Fourier.
+- **Compacidad y conexión (bloque III).** Compacto ⇒ cerrado y acotado, [a, b] compacto por supremo, cerrado en compacto, Heine–Borel en ℝ, compacto ⇒ secuencialmente compacto, imagen continua de compactos y de conexos, intervalos conexos. Ejemplo de nivel 4: la bola unidad de C[0, 1] es cerrada y acotada y no es compacta.
+- **Completitud y punto fijo de Banach (bloque III).** ℝⁿ completo, completo ⇔ cerrado dentro de un completo, C[a, b] con d∞ completo (y con d₁ no), teorema de Banach con cota de error, y existencia y unicidad de Picard para EDO.
+- **Tres experimentos nuevos:**
+  - sumas parciales y estimaciones del radio (raíz y cociente, válido también con coeficientes nulos alternos);
+  - recubrimientos voraces: el número de bolas se estabiliza en los compactos y crece como log₃(1/ε) en (0, 1];
+  - iteraciones de punto fijo frente a la cota de Banach (cos x necesita 32 iteraciones; la cota garantiza 87), los ejemplos sin completitud o sin α uniforme, y las iteraciones de Picard para y′ = y.
+- **Mapa:** potencias depende también de derivada (Taylor); compacidad de continuidad; completitud de convergencia uniforme y de Riemann (C[a, b] y la ecuación integral de Picard).
+
+**Verificación bibliográfica.** Resultados de Apostol localizados con número y página:
+
+- teoremas 9.20 (p. 285), 9.23 (p. 287), 9.28 (p. 294), 9.31 (pp. 298–299) y 9.33 (p. 300);
+- teoremas 3.29 (p. 70), 3.31 (p. 72), 3.38 (p. 77) y 3.39 (p. 78);
+- teoremas 4.6 y 4.8 (p. 88), definición 4.9 y teorema 4.10 (p. 90), teoremas 4.25–4.28 (pp. 100–101), 4.37–4.38 (pp. 105–106) y 4.48 (p. 112).
+
+Diferencias declaradas en las unidades:
+
+- **Series de potencias:** Apostol trabaja con series complejas y define el radio con lim sup.
+- **Heine–Borel:** Apostol lo prueba en ℝⁿ vía Lindelöf y Cantor; aquí, en ℝ, por supremo.
+- **Compacidad secuencial:** Apostol la formula con puntos de acumulación.
+- **C[a, b] completo:** Apostol no lo enuncia como teorema.
+- **Picard:** la prueba es del laboratorio; Rosenlicht está verificado sólo por el índice.
+
+**Errores encontrados y corregidos:**
+
+- el primer borrador decía que 5 bolas de radio 0,1 cubren [0, 1] (hacen falta 6, porque las bolas abiertas deben solaparse);
+- una opción de ejercicio marcaba sin x en [0, 1] como contracción;
+- el número práctico de iteraciones para cos x (32, no 35);
+- dos tolerancias de ejercicios numéricos que, al ser relativas, aceptaban respuestas incorrectas (lo detectó la comprobación de integridad).
+
+**Pruebas:** 133/133 en Vitest (4 nuevas). Playwright sin errores ni desbordamiento, en escritorio claro y en móvil oscuro.
+
 ## 8. Pendiente (fases siguientes)
 
 1. Señales: promediado de Welch, señal analítica (Hilbert), wavelets.
 3. Laplace: comparación de inversión con datos ruidosos (mal condicionamiento).
-4. Análisis: siguientes unidades de la fase VII (potencias, compacidad, completitud, densidad, medida, Lebesgue, Lᵖ, Hilbert, Fourier riguroso). Variable compleja: fase VIII.
+4. Análisis: siguientes unidades de la fase VII (densidad y aproximación de Weierstrass, medida, Lebesgue, Lᵖ, Hilbert, Fourier riguroso). Variable compleja: fase VIII.
 5. EDP: dos dimensiones dependientes del tiempo (calor y ondas en el rectángulo), elementos finitos.
 6. Modo examen: problemas con parámetros aleatorios, corrección automática y pistas graduales.
 7. Entrada matemática visual (MathLive), si las pruebas con usuarios lo justifican.

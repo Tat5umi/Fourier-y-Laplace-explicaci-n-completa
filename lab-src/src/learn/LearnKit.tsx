@@ -14,7 +14,8 @@ import { checkChoices, checkNumber, checkOrder, shuffled, type Verdict } from '.
 import { saveAttempt } from '../storage/progress';
 import { SUP_FAMILIES, bisectSup, stepsFor, SEQ_FAMILIES, lastExceedance, tailOscillation, SERIES_FAMILIES, partialSums, riemannRearrangement,
   unitSphere, triangleWorst, tentDistances, tent, UC_FAMILIES, deltaFor, U_FAMILIES, supDistance, integralSimpson, firstUniformN,
-  DIFF_FAMILIES, quotientTable, R_FAMILIES, darbouxSums, I_FAMILIES, interchangeStats } from '../curriculum/experiments';
+  DIFF_FAMILIES, quotientTable, R_FAMILIES, darbouxSums, I_FAMILIES, interchangeStats,
+  P_FAMILIES, powerPartial, radiusEstimates, COVER_FAMILIES, greedyCover, FP_FAMILIES, iterateFP, picardExp } from '../curriculum/experiments';
 
 // ---------------------------------------------------------------- referencias
 const VERIF: Record<Ref['verified'], { label: string; title: string }> = {
@@ -186,7 +187,7 @@ export function ExperimentPanel({ x }: { x: Experiment }) {
       <dl className="exp-meta">
         <dt>Qué se estudia</dt><dd><Md as="span">{x.studies}</Md></dd><dt>Hipótesis del cálculo</dt><dd><Md as="span">{x.hypotheses}</Md></dd><dt>Qué puedes cambiar</dt><dd><Md as="span">{x.params}</Md></dd><dt>Qué se espera ver</dt><dd><Md as="span">{x.expected}</Md></dd>
       </dl>
-      {x.id === 'supremo' ? <SupWidget /> : x.id === 'sucesion' ? <SeqWidget /> : x.id === 'serie' ? <SeriesWidget /> : x.id === 'metricas' ? <MetricWidget /> : x.id === 'delta' ? <DeltaWidget /> : x.id === 'uniforme' ? <UniformWidget /> : x.id === 'derivada' ? <DiffWidget /> : x.id === 'riemann' ? <DarbouxWidget /> : <InterchangeWidget />}
+      {x.id === 'supremo' ? <SupWidget /> : x.id === 'sucesion' ? <SeqWidget /> : x.id === 'serie' ? <SeriesWidget /> : x.id === 'metricas' ? <MetricWidget /> : x.id === 'delta' ? <DeltaWidget /> : x.id === 'uniforme' ? <UniformWidget /> : x.id === 'derivada' ? <DiffWidget /> : x.id === 'riemann' ? <DarbouxWidget /> : x.id === 'intercambio' ? <InterchangeWidget /> : x.id === 'potencias' ? <PowerWidget /> : x.id === 'compacidad' ? <CoverWidget /> : <FixedPointWidget />}
       <dl className="exp-meta">
         <dt>Conclusión válida</dt><dd><Md as="span">{x.conclusion}</Md></dd>
         <dt className="warn-dt">Lo que la simulación no permite concluir</dt><dd><Md as="span">{x.cannotConclude}</Md></dd>
@@ -457,6 +458,97 @@ function InterchangeWidget() {
         <tr><th>sup|fₙ − f| (rejilla)</th><td>{st.supF.toPrecision(5)}</td><td className="note">exacto {f.supF(n).toPrecision(5)}</td></tr>
         <tr><th>∫fₙ (Simpson)</th><td>{st.integral.toPrecision(6)}</td><td className="note">exacto {f.intN(n).toPrecision(6)}; ∫f = {f.intF}</td></tr>
         <tr><th>sup|fₙ′ − g| (rejilla)</th><td>{st.supD.toPrecision(5)}</td><td className="note">{f.supD ? `exacto ${f.supD(n).toPrecision(5)}` : 'las derivadas no convergen uniformemente'}</td></tr>
+      </tbody></table>
+    </div>
+  );
+}
+
+
+function PowerWidget() {
+  const [fam, setFam] = useState(P_FAMILIES[1].id), [N, setN] = useState(10), [x0, setX0] = useState(0.5), t = theme();
+  const f = P_FAMILIES.find((p) => p.id === fam)!;
+  const xs = useMemo(() => Array.from({ length: 301 }, (_, i) => -1.5 + (3 * i) / 300), []);
+  const clip = (v: number) => (Math.abs(v) > 5 ? NaN : v);
+  const Ns = [1, 2, 4, 8, 16, 32, 64, 128, 200];
+  const errs = useMemo(() => Ns.map((k) => Math.abs(powerPartial(f, k, x0) - f.f(x0))), [f, x0]);
+  const est = radiusEstimates(f, N);
+  return (
+    <div className="widget">
+      <div className="row3">
+        <label className="select">Serie<select value={fam} onChange={(e) => setFam(e.target.value)}>{P_FAMILIES.map((p) => <option key={p.id} value={p.id}>{p.label}</option>)}</select></label>
+        <label className="slider"><span>N = {N}</span><input type="range" min={1} max={60} value={N} onChange={(e) => setN(+e.target.value)} /></label>
+        <label className="select">punto x<select value={x0} onChange={(e) => setX0(+e.target.value)}>{[0.5, 0.9, 0.99, 1, -0.9, 1.1].map((v) => <option key={v} value={v}>{v}</option>)}</select></label>
+      </div>
+      <div className="row2">
+        <Plot ariaLabel="sumas parciales" height={260} data={[
+          { x: xs, y: xs.map((x) => clip(f.f(x))), name: 'f', line: { color: t.axis, dash: 'dash' } },
+          { x: xs, y: xs.map((x) => clip(powerPartial(f, N, x))), name: `S${N}`, line: { color: t.c1 } },
+        ]} layout={{ yaxis: { range: [-3, 5] }, shapes: Number.isFinite(f.R) ? [-f.R, f.R].map((r) => ({ type: 'line', x0: r, x1: r, y0: -3, y1: 5, line: { color: t.c3, dash: 'dot', width: 1 } })) : [] }} />
+        <Plot ariaLabel="error en x" height={260} data={[{ x: Ns, y: errs.map((e) => Math.max(e, 1e-17)), mode: 'lines+markers', name: `|S_N(${x0}) − f(${x0})|`, line: { color: t.c2 } }]}
+          layout={{ xaxis: { title: 'N', type: 'log' }, yaxis: { type: 'log' } }} />
+      </div>
+      <Md as="p">{`$${f.tex}$. ${f.note}`}</Md>
+      <table className="metrics"><tbody>
+        <tr><th>Radio exacto R</th><td>{Number.isFinite(f.R) ? f.R : '∞'}</td><td className="note"></td></tr>
+        <tr><th>|aₙ|^(−1/n) con n ≤ {N}</th><td>{Number.isFinite(est.root) ? est.root.toPrecision(5) : '—'}</td><td className="note">converge a R lentamente</td></tr>
+        <tr><th>estimación por cociente</th><td>{Number.isFinite(est.ratio) ? est.ratio.toPrecision(5) : '—'}</td><td className="note">entre los dos últimos coeficientes no nulos</td></tr>
+        <tr><th>S_N({x0}) con N = {N}</th><td>{powerPartial(f, N, x0).toPrecision(8)}</td><td className="note">f({x0}) = {Number.isFinite(f.f(x0)) ? f.f(x0).toPrecision(8) : '—'}</td></tr>
+      </tbody></table>
+    </div>
+  );
+}
+
+function CoverWidget() {
+  const [fam, setFam] = useState(COVER_FAMILIES[1].id), [k, setK] = useState(2), t = theme();
+  const f = COVER_FAMILIES.find((c) => c.id === fam)!, eps = 10 ** -k;
+  const g = useMemo(() => greedyCover(f, eps), [f, eps]);
+  const table = useMemo(() => [1, 2, 3, 4, 5, 6].map((j) => ({ eps: 10 ** -j, n: greedyCover(f, 10 ** -j).balls.length })), [f]);
+  return (
+    <div className="widget">
+      <div className="row3">
+        <label className="select">Recubrimiento<select value={fam} onChange={(e) => setFam(e.target.value)}>{COVER_FAMILIES.map((c) => <option key={c.id} value={c.id}>{c.label}</option>)}</select></label>
+        {f.open && <label className="slider"><span>ε = 10⁻{k}</span><input type="range" min={1} max={6} value={k} onChange={(e) => setK(+e.target.value)} /></label>}
+      </div>
+      <Plot ariaLabel="bolas elegidas" height={Math.min(320, 80 + 10 * g.balls.length)} data={g.balls.map(([c, r], i) => ({ x: [c - r, c + r], y: [i, i], mode: 'lines', line: { color: i % 2 ? t.c1 : t.c2, width: 6 }, showlegend: false, hovertemplate: `B(${c.toPrecision(3)}; ${r.toPrecision(3)})<extra></extra>` }))}
+        layout={{ xaxis: { range: [Math.min(-0.05, f.a - 0.05), f.b + 0.05], title: 'x' }, yaxis: { title: 'bola n.º', autorange: 'reversed' }, shapes: [{ type: 'rect', x0: f.open ? f.a + eps : f.a, x1: f.b, y0: -0.8, y1: -0.5, fillcolor: t.c3, line: { width: 0 } }] }} />
+      <Md as="p">{`$${f.tex}$. ${f.note}`}</Md>
+      <table className="metrics"><tbody>
+        <tr><th>Bolas usadas</th><td>{g.balls.length}</td><td className="note">{g.complete ? 'recubrimiento completo' : 'no se pudo completar'}</td></tr>
+        {f.open && <tr><th>Bolas para cubrir [ε, 1]</th><td colSpan={2}>{table.map((r) => `ε = 1e${Math.round(Math.log10(r.eps))}: ${r.n}`).join('; ')}</td></tr>}
+      </tbody></table>
+    </div>
+  );
+}
+
+function FixedPointWidget() {
+  const [fam, setFam] = useState(FP_FAMILIES[0].id), [n, setN] = useState(30), [h, setH] = useState(0.5), t = theme();
+  const f = FP_FAMILIES.find((p) => p.id === fam)!, xs = useMemo(() => iterateFP(f, n), [f, n]);
+  const ks = xs.map((_, i) => i);
+  const c = Math.abs(xs[1] - xs[0]);
+  const pic = useMemo(() => picardExp(h, 12), [h]);
+  const fact = (k: number) => { let p = 1; for (let j = 2; j <= k; j++) p *= j; return p; };
+  return (
+    <div className="widget">
+      <div className="row3">
+        <label className="select">Función<select value={fam} onChange={(e) => setFam(e.target.value)}>{FP_FAMILIES.map((p) => <option key={p.id} value={p.id}>{p.label}</option>)}</select></label>
+        <label className="slider"><span>iteraciones = {n}</span><input type="range" min={5} max={100} value={n} onChange={(e) => setN(+e.target.value)} /></label>
+        <label className="select">Picard: h<select value={h} onChange={(e) => setH(+e.target.value)}>{[0.25, 0.5, 0.9, 2].map((v) => <option key={v} value={v}>{v}</option>)}</select></label>
+      </div>
+      <div className="row2">
+        <Plot ariaLabel="iteraciones" height={260} data={f.fixed !== null ? [
+          { x: ks, y: xs.map((v) => Math.max(Math.abs(v - f.fixed!), 1e-17)), mode: 'lines+markers', name: '|xₙ − p|', line: { color: t.c1 } },
+          ...(f.alpha !== null ? [{ x: ks, y: ks.map((k) => (f.alpha! ** k / (1 - f.alpha!)) * c), mode: 'lines', name: 'cota de Banach', line: { color: t.axis, dash: 'dash' } }] : []),
+        ] : [{ x: ks, y: xs, mode: 'lines+markers', name: 'xₙ', line: { color: t.c1 } }]} layout={{ xaxis: { title: 'n' }, yaxis: f.fixed !== null ? { type: 'log' } : {} }} />
+        <Plot ariaLabel="Picard" height={260} data={[
+          { x: pic.map((_, k) => k), y: pic.map((e) => Math.max(e, 1e-17)), mode: 'lines+markers', name: 'error de Picard', line: { color: t.c2 } },
+          { x: pic.map((_, k) => k), y: pic.map((_, k) => (h ** (k + 1) / fact(k + 1)) * Math.exp(h)), mode: 'lines', name: 'hᵏ⁺¹eʰ/(k+1)!', line: { color: t.axis, dash: 'dash' } },
+        ]} layout={{ xaxis: { title: 'k (iteración de Picard)' }, yaxis: { type: 'log' } }} />
+      </div>
+      <Md as="p">{`$${f.tex}$. ${f.note}`}</Md>
+      <table className="metrics"><tbody>
+        <tr><th>xₙ tras {n} iteraciones</th><td>{xs[n].toPrecision(12)}</td><td className="note">{f.fixed !== null ? `punto fijo ${f.fixed.toPrecision(12)}` : 'no hay punto fijo en el espacio'}</td></tr>
+        {f.alpha !== null && f.fixed !== null && <tr><th>cota de Banach para n = {n}</th><td>{((f.alpha ** n / (1 - f.alpha)) * c).toExponential(3)}</td><td className="note">error real {Math.abs(xs[n] - f.fixed).toExponential(3)}</td></tr>}
+        <tr><th>Picard, y′ = y en [0, {h}]: error tras 3 iteraciones</th><td>{pic[3].toExponential(3)}</td><td className="note">cota {((h ** 4 / 24) * Math.exp(h)).toExponential(3)}</td></tr>
       </tbody></table>
     </div>
   );

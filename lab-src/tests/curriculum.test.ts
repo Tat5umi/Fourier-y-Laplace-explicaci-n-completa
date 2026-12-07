@@ -3,7 +3,8 @@ import { integrityProblems, layoutGraph, CONCEPTS, UNITS, ancestors } from '../s
 import { checkNumber, checkChoices, checkOrder, exerciseCredit, unitMastery, shuffled, parseNumber } from '../src/curriculum/check';
 import { bisectSup, stepsFor, SUP_FAMILIES, SEQ_FAMILIES, lastExceedance, SERIES_FAMILIES, partialSums, riemannRearrangement,
   pNorm, pDist, unitSphere, triangleWorst, tentDistances, UC_FAMILIES, deltaFor, modulusOfContinuity, U_FAMILIES, supDistance, integralSimpson, firstUniformN,
-  DIFF_FAMILIES, quotientTable, R_FAMILIES, darbouxSums, minDenominator, I_FAMILIES, interchangeStats } from '../src/curriculum/experiments';
+  DIFF_FAMILIES, quotientTable, R_FAMILIES, darbouxSums, minDenominator, I_FAMILIES, interchangeStats,
+  P_FAMILIES, powerPartial, radiusEstimates, COVER_FAMILIES, greedyCover, FP_FAMILIES, iterateFP, picardExp } from '../src/curriculum/experiments';
 import { checkNumber as cn } from '../src/curriculum/check';
 
 describe('Sistema pedagógico: integridad', () => {
@@ -153,5 +154,47 @@ describe('Fase VII: derivada, Riemann, intercambio', () => {
     }
     const lz = I_FAMILIES.find((f) => f.id === 'lorentz')!; expect(interchangeStats(lz, 5, 20001).supD).toBeGreaterThan(0.99);
     expect(lz.supF(5)).toBe(0.1);
+  });
+});
+
+describe('Fase VII: potencias, compacidad, completitud', () => {
+  it('unidades registradas, mapa íntegro y correctores numéricos coherentes', () => {
+    for (const id of ['potencias', 'compacidad', 'completitud']) expect(UNITS.some((u) => u.id === id)).toBe(true);
+    expect(integrityProblems()).toEqual([]);
+    for (const u of UNITS.filter((x) => ['potencias', 'compacidad', 'completitud', 'derivada', 'riemann', 'intercambio'].includes(x.id))) for (const e of u.exercises) if (e.check.type === 'numero') {
+      expect(cn(e.check, String(e.check.value)).correct).toBe(true);
+      for (const m of e.check.misconceptions ?? []) expect(cn(e.check, String(m.value)).correct).toBe(false);
+    }
+  });
+  it('series de potencias: sumas parciales y radios', () => {
+    for (const f of P_FAMILIES) for (const x of [0.3, -0.5, 0.7]) expect(powerPartial(f, 400, x)).toBeCloseTo(f.f(x), 10);
+    const by = (id: string) => P_FAMILIES.find((p) => p.id === id)!;
+    expect(radiusEstimates(by('geo'), 50).ratio).toBe(1);
+    expect(radiusEstimates(by('atan'), 201).ratio).toBeCloseTo(1, 1);
+    expect(radiusEstimates(by('lorentz'), 40).ratio).toBe(1);
+    expect(radiusEstimates(by('exp'), 30).ratio).toBeCloseTo(30, 9);
+    // Abel: ln(1 + x) en x = 1, error ≈ 1/(2N)
+    expect(Math.abs(powerPartial(by('log'), 1000, 1) - Math.LN2)).toBeLessThan(1e-3);
+    expect(Math.abs(powerPartial(by('geo'), 20, 0.5) - 2)).toBeCloseTo(2 ** -20, 15);
+  });
+  it('recubrimientos voraces: compacto ⇒ número estable; (0, 1] ⇒ crece como log₃(1/ε)', () => {
+    const by = (id: string) => COVER_FAMILIES.find((c) => c.id === id)!;
+    expect(greedyCover(by('const')).balls.length).toBe(6);
+    const n = [2, 4, 6].map((k) => greedyCover(by('prop'), 10 ** -k).balls.length);
+    expect(n[1] - n[0]).toBeGreaterThanOrEqual(3); expect(n[2] - n[1]).toBeGreaterThanOrEqual(3);
+    for (const k of [2, 4, 6]) expect(greedyCover(by('prop2'), 10 ** -k).balls.length).toBe(4);
+    expect(greedyCover(by('recta')).balls.length).toBe(26);
+    for (const f of COVER_FAMILIES) { const g = greedyCover(f, 1e-3); expect(g.complete).toBe(true);
+      const lo = f.open ? f.a + 1e-3 : f.a; for (let i = 0; i <= 200; i++) { const x = lo + ((f.b - lo) * i) / 200; expect(g.balls.some(([c, r]) => Math.abs(x - c) < r)).toBe(true); } }
+  });
+  it('punto fijo: Banach, iteraciones reales y Picard', () => {
+    const cos = FP_FAMILIES.find((f) => f.id === 'cos')!, xs = iterateFP(cos, 100);
+    const first = xs.findIndex((x) => Math.abs(x - cos.fixed!) < 1e-6); expect(first).toBe(32);
+    const c = Math.abs(xs[1] - xs[0]); xs.forEach((x, n) => expect(Math.abs(x - cos.fixed!)).toBeLessThanOrEqual((cos.alpha! ** n / (1 - cos.alpha!)) * c + 1e-15));
+    expect(iterateFP(FP_FAMILIES.find((f) => f.id === 'babilonia')!, 6)[6]).toBeCloseTo(Math.SQRT2, 15);
+    expect(iterateFP(FP_FAMILIES.find((f) => f.id === 'mitad')!, 60)[60]).toBeLessThan(1e-17);
+    const deb = iterateFP(FP_FAMILIES.find((f) => f.id === 'debil')!, 2000); expect(deb[2000] / Math.sqrt(2 * 2000)).toBeCloseTo(1, 1);
+    const e = picardExp(0.5, 6);
+    for (let k = 0; k <= 5; k++) { const bound = (0.5 ** (k + 1) / [1, 1, 2, 6, 24, 120, 720][k + 1]) * Math.exp(0.5); expect(e[k]).toBeLessThanOrEqual(bound * 1.0001); expect(e[k]).toBeGreaterThan(bound / Math.exp(0.5) * 0.99); }
   });
 });

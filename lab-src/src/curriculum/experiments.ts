@@ -238,3 +238,72 @@ export function interchangeStats(fam: IFamily, n: number, N = 4001) {
   for (let i = 0; i < N; i++) { const x = fam.a + ((fam.b - fam.a) * i) / (N - 1); sF = Math.max(sF, Math.abs(fam.fn(n, x) - fam.f(x))); const g = fam.g(x); if (Number.isFinite(g)) sD = Math.max(sD, Math.abs(fam.dfn(n, x) - g)); }
   return { supF: sF, supD: sD, integral: integralSimpson((x) => fam.fn(n, x), fam.a, fam.b, N) };
 }
+
+// ---------------------------------------------------------------- series de potencias
+export interface PFamily { id: string; label: string; tex: string; a: (n: number) => number; f: (x: number) => number; R: number; note: string }
+const fact = (n: number) => { let p = 1; for (let k = 2; k <= n; k++) p *= k; return p; };
+export const P_FAMILIES: PFamily[] = [
+  { id: 'geo', label: '1/(1 − x) = Σ xⁿ', tex: '\\tfrac1{1-x}=\\sum x^n', a: () => 1, f: (x) => 1 / (1 - x), R: 1, note: 'Radio 1: diverge en x = ±1 (el término general no tiende a 0).' },
+  { id: 'log', label: 'ln(1 + x) = Σ (−1)ⁿ⁺¹xⁿ/n', tex: '\\ln(1+x)=\\sum_{n\\ge1}\\tfrac{(-1)^{n+1}}n x^n', a: (n) => (n === 0 ? 0 : (-1) ** (n + 1) / n), f: (x) => Math.log1p(x), R: 1,
+    note: 'Radio 1; converge en x = 1 (Leibniz) y, por el teorema de Abel, su suma es ln 2. Diverge en x = −1.' },
+  { id: 'atan', label: 'arctan x = Σ (−1)ᵏx²ᵏ⁺¹/(2k+1)', tex: '\\arctan x=\\sum_k\\tfrac{(-1)^k}{2k+1}x^{2k+1}', a: (n) => (n % 2 === 0 ? 0 : (-1) ** ((n - 1) / 2) / n), f: Math.atan, R: 1,
+    note: 'Radio 1 aunque arctan es suave en todo ℝ: la obstrucción está en los polos complejos ±i. En x = 1, Abel da π/4 (Leibniz).' },
+  { id: 'exp', label: 'eˣ = Σ xⁿ/n!', tex: 'e^x=\\sum\\tfrac{x^n}{n!}', a: (n) => 1 / fact(n), f: Math.exp, R: Infinity, note: 'Radio infinito: |f⁽ⁿ⁾| ≤ e^{|x|} cumple la condición de Apostol 9.28 en cada intervalo.' },
+  { id: 'lorentz', label: '1/(1 + x²) = Σ (−1)ᵏx²ᵏ', tex: '\\tfrac1{1+x^2}=\\sum_k(-1)^kx^{2k}', a: (n) => (n % 2 ? 0 : (-1) ** (n / 2)), f: (x) => 1 / (1 + x * x), R: 1, note: 'Función acotada y analítica en ℝ, y sin embargo la serie en 0 sólo converge en (−1, 1).' },
+];
+export function powerPartial(fam: PFamily, N: number, x: number) { let s = 0, p = 1; for (let n = 0; n <= N; n++) { s += fam.a(n) * p; p *= x; } return s; }
+/** Estimaciones del radio con |aₙ|^{−1/n} y |aₙ/aₙ₊₁| sobre los últimos coeficientes no nulos hasta n. */
+export function radiusEstimates(fam: PFamily, n: number) {
+  let root = NaN, ratio = NaN;
+  for (let k = n; k >= 1; k--) { const ak = Math.abs(fam.a(k)); if (ak > 0) { root = ak ** (-1 / k); break; } }
+  // cociente entre los dos últimos coeficientes no nulos aₖ₁, aₖ₂ (k₁ < k₂ ≤ n): (|aₖ₁/aₖ₂|)^{1/(k₂−k₁)}; sirve también si hay huecos (series pares o impares)
+  const nz: number[] = []; for (let k = n; k >= 0 && nz.length < 2; k--) if (fam.a(k) !== 0) nz.push(k);
+  if (nz.length === 2) ratio = Math.abs(fam.a(nz[1]) / fam.a(nz[0])) ** (1 / (nz[0] - nz[1]));
+  return { root, ratio };
+}
+
+// ---------------------------------------------------------------- compacidad: subrecubrimientos finitos
+export interface CoverFamily { id: string; label: string; tex: string; a: number; b: number; open: boolean; r: (c: number) => number; note: string }
+export const COVER_FAMILIES: CoverFamily[] = [
+  { id: 'const', label: '[0, 1], bolas de radio 0,1', tex: '[0,1],\\ r(c)=0{,}1', a: 0, b: 1, open: false, r: () => 0.1, note: 'Radio constante: con intervalos abiertos de longitud 0,2 hace falta 0,2·k > 1, es decir k = 6.' },
+  { id: 'prop', label: '(0, 1], bolas B(c; c/2)', tex: '(0,1],\\ r(c)=c/2', a: 0, b: 1, open: true, r: (c) => c / 2, note: 'Cada bola B(c; c/2) está en (0, 3c/2): ninguna contiene puntos cerca de 0. Para cubrir [ε, 1] hacen falta del orden de log(1/ε)/log 3 bolas, y para (0, 1] infinitas.' },
+  { id: 'prop2', label: '[0, 1], bolas B(c; c/2 + 0,01)', tex: '[0,1],\\ r(c)=c/2+0{,}01', a: 0, b: 1, open: false, r: (c) => c / 2 + 0.01, note: 'Al añadir 0,01 al radio, 0 queda cubierto y el número de bolas se estabiliza: [0, 1] es compacto.' },
+  { id: 'recta', label: '[0, ∞) truncado a [0, L], bolas de radio 1', tex: '[0,L],\\ r=1', a: 0, b: 50, open: false, r: () => 1, note: 'Cerrado pero no acotado: el número de bolas crece con L; en [0, ∞) no hay subrecubrimiento finito.' },
+];
+/**
+ * Recubrimiento voraz de [a', b] (a' = a, o a + ε si el extremo izquierdo es abierto) con bolas abiertas B(c; r(c)), c en una rejilla
+ * agrupada cerca de a':
+ * en cada paso se elige, entre las bolas que contienen el punto t aún no cubierto, la que llega más a la derecha.
+ */
+export function greedyCover(fam: CoverFamily, eps = 0, N = 20001, maxBalls = 5000) {
+  const lo = fam.open ? fam.a + eps : fam.a, cs: number[] = [];
+  for (let i = 0; i < N; i++) { const c = lo + (fam.b - lo) * (i / (N - 1)) ** 3; if (!fam.open || c > fam.a) cs.push(c); }
+  const balls: [number, number][] = []; let t = lo;
+  while (balls.length < maxBalls) {
+    let best = -Infinity, bc = NaN;
+    for (const c of cs) { const r = fam.r(c); if (Math.abs(c - t) < r && c + r > best) { best = c + r; bc = c; } }
+    if (!Number.isFinite(best)) return { balls, complete: false };
+    balls.push([bc, fam.r(bc)]); if (best > fam.b) return { balls, complete: true };
+    t = best;
+  }
+  return { balls, complete: false };
+}
+
+// ---------------------------------------------------------------- contracciones y punto fijo de Banach
+export interface FPFamily { id: string; label: string; tex: string; g: (x: number) => number; x0: number; alpha: number | null; fixed: number | null; note: string }
+export const FP_FAMILIES: FPFamily[] = [
+  { id: 'cos', label: 'cos x en [0, 1]', tex: 'g(x)=\\cos x', g: Math.cos, x0: 1, alpha: Math.sin(1), fixed: 0.7390851332151607, note: 'Contracción en [0, 1] con α = sin 1 ≈ 0,84 (cota de |g′|). Converge al punto fijo de Dottie.' },
+  { id: 'babilonia', label: '(x + 2/x)/2 en [1, 2]', tex: 'g(x)=\\tfrac12\\left(x+\\tfrac2x\\right)', g: (x) => (x + 2 / x) / 2, x0: 2, alpha: 0.5, fixed: Math.SQRT2, note: 'Contracción con α = 1/2 en [1, 2]; de hecho converge cuadráticamente (es Newton para x² − 2).' },
+  { id: 'mitad', label: 'x/2 en (0, 1]', tex: 'g(x)=x/2\\ \\text{en}\\ (0,1]', g: (x) => x / 2, x0: 1, alpha: 0.5, fixed: null, note: 'Contracción, pero (0, 1] no es completo: las iteraciones son de Cauchy y su límite 0 no está en el espacio. No hay punto fijo.' },
+  { id: 'debil', label: 'x + 1/x en [1, ∞)', tex: 'g(x)=x+\\tfrac1x', g: (x) => x + 1 / x, x0: 1, alpha: null, fixed: null, note: 'Cumple |g(x) − g(y)| < |x − y|, pero no con un α < 1 uniforme. Las iteraciones crecen como √(2n) y no hay punto fijo.' },
+];
+export function iterateFP(fam: FPFamily, n: number) { const xs = [fam.x0]; for (let k = 0; k < n; k++) xs.push(fam.g(xs[xs.length - 1])); return xs; }
+/** Iteración de Picard para y′ = y, y(0) = 1 en [0, h]: y_{k+1}(t) = 1 + ∫₀ᵗ y_k (trapecio acumulado). Devuelve el error sup frente a eᵗ. */
+export function picardExp(h: number, iters: number, N = 2001) {
+  const dt = h / (N - 1); let y = new Array(N).fill(1); const errs: number[] = [];
+  for (let k = 0; k <= iters; k++) {
+    let e = 0; for (let i = 0; i < N; i++) e = Math.max(e, Math.abs(y[i] - Math.exp(i * dt))); errs.push(e);
+    const z = new Array(N); z[0] = 1; for (let i = 1; i < N; i++) z[i] = z[i - 1] + (dt * (y[i - 1] + y[i])) / 2; y = z;
+  }
+  return errs;
+}
