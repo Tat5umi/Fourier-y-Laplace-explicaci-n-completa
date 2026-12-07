@@ -27,7 +27,7 @@ const REAL_FUNCS: Record<string, string> = {
   log2: 'Math.log2', sqrt: 'Math.sqrt', cbrt: 'Math.cbrt', abs: 'Math.abs', floor: 'Math.floor', ceil: 'Math.ceil',
   round: 'Math.round', min: 'Math.min', max: 'Math.max', pow: 'Math.pow', sign: 'Math.sign', sgn: 'Math.sign',
   u: 'R.u', H: 'R.u', heaviside: 'R.u', rect: 'R.rect', tri: 'R.tri', sinc: 'R.sinc', gamma: 'R.gamma',
-  erf: 'R.erf', erfc: 'R.erfc', sec: 'R.sec', csc: 'R.csc', cot: 'R.cot', besselj: 'R.besselJ', mod: 'R.mod',
+  erf: 'R.erf', erfc: 'R.erfc', sec: 'R.sec', csc: 'R.csc', cot: 'R.cot', sech: 'R.sech', csch: 'R.csch', coth: 'R.coth', besselj: 'R.besselJ', mod: 'R.mod',
 };
 const COMPLEX_FUNCS: Record<string, string> = {
   sin: 'C.sin', cos: 'C.cos', tan: 'C.tan', sinh: 'C.sinh', cosh: 'C.cosh', tanh: 'C.tanh', exp: 'C.exp',
@@ -43,6 +43,7 @@ const R = {
   sinc: (x: number) => (x === 0 ? 1 : Math.sin(x) / x),
   gamma, erf, erfc,
   sec: (x: number) => 1 / Math.cos(x), csc: (x: number) => 1 / Math.sin(x), cot: (x: number) => 1 / Math.tan(x),
+  sech: (x: number) => 1 / Math.cosh(x), csch: (x: number) => 1 / Math.sinh(x), coth: (x: number) => 1 / Math.tanh(x),
   besselJ: (n: number, x: number) => besselJ(n, x),
   mod: (a: number, b: number) => ((a % b) + b) % b,
 };

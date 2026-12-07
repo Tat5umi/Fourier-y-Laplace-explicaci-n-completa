@@ -17,7 +17,8 @@ Las dos partes se publican juntas en GitHub Pages desde `main`. No hay servidor:
 lab-src/src/
 ├── core/        números complejos, funciones especiales, compilador de expresiones
 ├── numeric/     cuadratura, FFT, EDO, raíces, polinomios, normas y órdenes de convergencia
-├── transforms/  serie y transformada de Fourier, Laplace e inversión numérica
+├── transforms/  serie y transformada de Fourier, Laplace e inversión numérica,
+│                análisis espectral, convolución e incertidumbre
 ├── symbolic/    motor simbólico (sólo en el worker)
 ├── worker/      trabajos (jobs.ts), worker y cliente con tiempo límite
 ├── validation/  batería de pruebas compartida por Vitest y por la página Pruebas
@@ -57,7 +58,7 @@ Regla: **ninguna página contiene matemática**. Todos los algoritmos están en 
 | WASM / Rust | No, por ahora | Ningún cálculo actual lo justifica: con los valores por defecto todos terminan en el worker sin bloquear la interfaz. La regla es reconsiderarlo sólo con una medición que lo exija |
 | WebGPU | No | Ídem; además su disponibilidad en el móvil es irregular |
 | OpenCV.js | No | No hay laboratorio de imágenes todavía. Si se agrega Fourier 2D de imágenes, la FFT 2D separable propia basta |
-| Web Audio | Pendiente | Para el laboratorio de audio (fase siguiente). Es una API nativa, no una dependencia |
+| Web Audio, MediaRecorder | Adoptadas (fase IV) | APIs nativas del navegador, no dependencias: decodifican archivos de audio, graban del micrófono y reproducen. Todo en memoria; nada sale del dispositivo |
 
 ## Tamaño
 
@@ -74,7 +75,7 @@ El paquete principal pesa ≈340 kB gzip (React + math.js + KaTeX). Plotly (≈1
 ```bash
 cd lab-src
 npm install
-npm test          # 63 pruebas (Vitest)
+npm test          # 90 pruebas (Vitest)
 npm run typecheck
 npm run build     # escribe ../lab
 ```

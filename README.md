@@ -43,8 +43,11 @@
 > - verificación de cuadraturas, series, inversión de Laplace y FFT contra resultados exactos;
 > - el plano complejo con polos y regiones de convergencia;
 > - EDO resueltas por Laplace y contrastadas con Dormand–Prince;
+> - señales y audio (archivo o micrófono): ventanas, fuga, resolución, aliasing y espectrograma;
+> - convolución continua y discreta, y el teorema de convolución verificado;
+> - el principio de incertidumbre medido por dos caminos;
 > - un cuaderno de investigación exportable;
-> - 52 pruebas automáticas que se ejecutan en tu navegador.
+> - 74 pruebas automáticas que se ejecutan en tu navegador.
 >
 > Detalles en [docs/ARQUITECTURA.md](docs/ARQUITECTURA.md) y [docs/AUDITORIA.md](docs/AUDITORIA.md).
 

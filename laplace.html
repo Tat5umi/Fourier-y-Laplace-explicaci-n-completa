@@ -155,9 +155,9 @@ $$f(t)=\frac{1}{2\pi i}\int_{\gamma-i\infty}^{\gamma+i\infty}F(s)\,e^{st}\dd s,\
 donde $\gamma$ está a la derecha de todas las singularidades de $F$. Si $F$ es racional y propia, cerrando el contorno hacia la izquierda:
 $$f(t)=\sum_{\text{polos }p_k}\Res\big(F(s)e^{st},\,p_k\big).$$
 </div>
-<div class="lab"><span class="lbl">Animación: el contorno de Bromwich</span>
+<div class="lab"><span class="lbl">Ilustración (no es un cálculo): el contorno de Bromwich</span>
   <canvas id="brom" class="plot-lg"></canvas>
-  <p class="note">La recta vertical $\Real s=\gamma$ se cierra con un semicírculo de radio $R$ hacia la izquierda. Al crecer $R$, el contorno encierra todos los polos, y por el lema de Jordan la contribución del arco tiende a $0$ para $t&gt;0$. Lo que queda es la suma de los residuos.</p>
+  <p class="note">La recta vertical $\Real s=\gamma$ se cierra con un semicírculo de radio $R$ hacia la izquierda. Al crecer $R$, el contorno encierra todos los polos, y por el lema de Jordan la contribución del arco tiende a $0$ para $t&gt;0$. Lo que queda es la suma de los residuos. La animación sólo dibuja el contorno; para <b>calcular</b> la inversión por residuos, Talbot, Stehfest o la integral de Bromwich discretizada, y comparar sus errores, usa el <a href="lab/index.html#/verificacion">laboratorio de verificación</a>.</p>
 </div>
 <p>Ejemplo: $F(s)=\frac{1}{(s+1)(s+2)}$. Los residuos de $F e^{st}$ son $e^{-t}$ en $s=-1$ y $-e^{-2t}$ en $s=-2$, así que $f(t)=e^{-t}-e^{-2t}$. Es lo mismo que dan las fracciones parciales, que en el fondo son el cálculo de residuos.</p>
 

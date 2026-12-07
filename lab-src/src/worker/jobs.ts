@@ -15,6 +15,9 @@ import { laplaceAt, growthRate, talbot, stehfest, bromwichFourier, inverseByResi
 import { laplaceSym, iltSym, rationalCoefficients, texOf } from '../symbolic/symbolic';
 import { polyMul, polyAdd, polyTrim, polyToString } from '../numeric/poly';
 import { SUITE, symbolicCases, runCase } from '../validation/suite';
+import { WINDOWS, windowMetrics, amplitudeSpectrum, findPeaks, matchTruth, parsevalCheck, stft, idealBandpass, envelope, synth, type Win } from '../transforms/spectral';
+import { convDirect, convFFT, convCircular, convContinuous, convSampled, convBenchmark, convAt, convBreakpoints } from '../transforms/convolution';
+import { uncertainty } from '../transforms/uncertainty';
 
 type P = Record<string, number>;
 const now = () => performance.now();
@@ -322,5 +325,141 @@ export async function suiteJob() {
   return cases.map((c) => { const r = runCase(c); return { id: r.id, group: r.group, name: r.name, method: r.method, value: r.value, expected: r.expected, error: r.error, tol: r.tol, pass: r.pass, detail: r.detail, ms: r.ms }; });
 }
 
-export const JOBS = { fourierTransformJob, fourierSeriesJob, laplaceJob, inverseCompareJob, quadConvergenceJob, fftBenchJob, complexPlaneJob, odeJob, suiteJob };
+
+// ------------------------------------------------------------------ Señales
+export function windowsJob() {
+  return WINDOWS.map((w) => ({ ...w, ...windowMetrics(w.value) }));
+}
+
+export function signalJob(a: { preset?: string; fs: number; dur: number; samples?: Float32Array; win: Win; pad: number; W: number; hop: number; fmax: number; floorDb: number; band?: [number, number] | null }) {
+  const T0 = now(), warnings: string[] = [];
+  const s = a.samples ? { x: a.samples, fs: a.fs, truth: [] as any[], note: '' } : synth(a.preset ?? 'fuga', a.fs, a.dur);
+  const x = s.x, fs = s.fs, N = x.length, nyq = fs / 2;
+  if (N < 64) throw new Error('La señal tiene menos de 64 muestras.');
+  let peakAbs = 0; for (let i = 0; i < N; i++) peakAbs = Math.max(peakAbs, Math.abs(x[i]));
+  if (!(peakAbs > 0) || !Number.isFinite(peakAbs)) throw new Error('La señal es idénticamente nula o contiene valores no finitos.');
+  const fmax = Math.min(a.fmax > 0 ? a.fmax : nyq, nyq);
+  // espectro
+  const T1 = now(), sp = amplitudeSpectrum(x, fs, a.win, a.pad), tSpec = now() - T1;
+  const wm = windowMetrics(a.win, 256, 32), resHz = fs / N;
+  const peaks = findPeaks(sp, 16, a.floorDb, 0, a.win !== 'flattop');
+  const match = s.truth.length ? matchTruth(s.truth, peaks, Math.max(2 * wm.nullHalfWidth, 1) * resHz) : null;
+  // dibujo del espectro: máximo por grupos (nunca promedio) hasta fmax
+  const kmax = Math.min(sp.f.length - 1, Math.ceil(fmax / sp.df)), grp = Math.max(1, Math.ceil(kmax / 4000));
+  const spf: number[] = [], spdb: number[] = [];
+  let mx = 0; for (let k = 0; k <= kmax; k++) mx = Math.max(mx, sp.amp[k]);
+  for (let k = 0; k <= kmax; k += grp) { let m = 0, kk = k; for (let j = k; j < Math.min(kmax + 1, k + grp); j++) if (sp.amp[j] >= m) { m = sp.amp[j]; kk = j; } spf.push(sp.f[kk]); spdb.push(20 * Math.log10(Math.max(1e-12 * mx, m))); }
+  // STFT
+  if (a.W > N) throw new Error(`La ventana del espectrograma (${a.W} muestras) es más larga que la señal (${N}).`);
+  const T2 = now(), S = stft(x, fs, a.W, Math.max(1, Math.round(a.hop)), a.win, fmax), tStft = now() - T2;
+  const pars = parsevalCheck(x);
+  const env = envelope(x, fs);
+  let filtered: any = null;
+  if (a.band) {
+    const [f1, f2] = a.band;
+    if (!(f2 > f1) || f1 < 0) throw new Error('La banda del filtro debe cumplir 0 ≤ f₁ < f₂.');
+    const y = idealBandpass(x, fs, f1, f2); const e = envelope(y, fs);
+    let ey = 0, ex = 0; for (let i = 0; i < N; i++) { ey += y[i] * y[i]; ex += x[i] * x[i]; }
+    filtered = { samples: y, env: e, energyRatio: ey / ex };
+  }
+  if (a.W / fs > 0.5 * N / fs) warnings.push('La ventana del espectrograma cubre más de la mitad de la señal: casi no hay resolución temporal.');
+  const info: string[] = [];
+  if (a.pad > 1) info.push(`El relleno con ceros (×${a.pad}) muestrea más fino el mismo espectro de la señal enventanada: suaviza las curvas, localiza mejor los picos y puede revelar dos picos que la malla de casillas no veía, pero **no** separa tonos que el lóbulo principal de la ventana funde (ancho a −3 dB: ${(wm.bw3 * resHz).toPrecision(3)} Hz).`);
+  return {
+    N, fs, dur: N / fs, note: s.note, truth: s.truth, env, spectrum: { f: spf, db: spdb, grouped: grp, df: sp.df, M: sp.M },
+    peaks, match, window: { name: a.win, ...wm, response: undefined }, resHz, binHz: sp.df,
+    stft: S, parseval: pars, filtered, warnings, info, timing: { spectrum: tSpec, stft: tStft, total: now() - T0 },
+    samples: a.samples ? undefined : x,
+  };
+}
+
+// ------------------------------------------------------------------ Convolución
+export function convolutionJob(a: { f: string; g: string; params: P; sf: [number, number]; sg: [number, number]; exact?: string; dt: number; nPts: number }) {
+  const T0 = now(), f = realFn(a.f, a.params), g = realFn(a.g, a.params), warnings: string[] = [];
+  for (const [nm, iv] of [['f', a.sf], ['g', a.sg]] as const) if (!(iv[1] > iv[0])) throw new Error(`El soporte de ${nm} debe cumplir a < b.`);
+  const ts = linspace(a.sf[0] + a.sg[0], a.sf[1] + a.sg[1], a.nPts);
+  const fv = ts.map(f), gv = ts.map(g);
+  for (const [nm, fn, iv] of [['f', f, a.sf], ['g', g, a.sg]] as const) { const xs = linspace(iv[0], iv[1], 801); if (!xs.map(fn).every(Number.isFinite)) throw new Error(`${nm} no es finita en algún punto de su soporte [${iv[0]}, ${iv[1]}].`); }
+  const T1 = now(), cq = convContinuous(f, g, a.sf, a.sg, ts), tq = now() - T1;
+  if (!cq.allConverged) warnings.push('La cuadratura adaptativa no alcanzó la tolerancia en algún t: el error estimado puede ser mayor que el indicado.');
+  const T2 = now(), cs = convSampled(f, g, a.sf, a.sg, a.dt), tsamp = now() - T2;
+  // comparar la suma de Riemann con la cuadratura en los mismos t (interpolación lineal de la discreta)
+  // f*g vale 0 en los extremos a₁+a₂ y b₁+b₂ del soporte: se añaden esos dos nodos antes de interpolar
+  const sv = [0, ...cs.values, 0], t0s = cs.ts[0] - a.dt;
+  const interp = (t: number) => { const k = (t - t0s) / a.dt, i = Math.floor(k); if (i < 0 || i + 1 >= sv.length) return 0; const w = k - i; return (1 - w) * sv[i] + w * sv[i + 1]; };
+  const sampAt = ts.map(interp);
+  let exact: number[] | null = null, errQ = null as number | null, errS = null as number | null;
+  if (a.exact && a.exact.trim()) {
+    const e = realFn(a.exact, a.params); exact = ts.map(e);
+    errQ = Math.max(...exact.map((v, i) => Math.abs(v - cq.values[i]))); errS = Math.max(...exact.map((v, i) => Math.abs(v - sampAt[i])));
+  }
+  const errSQ = Math.max(...cq.values.map((v, i) => Math.abs(v - sampAt[i])));
+  // Teorema de convolución en tres frecuencias: F(f*g) = F(f)·F(g)
+  const om = [0.5, 1.3, 2.7];
+  const Ff = ctftQuad(f, a.sf[0], a.sf[1], om, detectJumps(f, a.sf[0], a.sf[1])), Fg = ctftQuad(g, a.sg[0], a.sg[1], om, detectJumps(g, a.sg[0], a.sg[1]));
+  // F(f*g) se calcula integrando la propia convolución, evaluada exactamente (por cuadratura) en cada nodo
+  const jf = detectJumps(f, a.sf[0], a.sf[1]), jg = detectJumps(g, a.sg[0], a.sg[1]);
+  const cfun = (t: number) => convAt(f, g, a.sf, a.sg, jf, jg, t, 1e-12).value;
+  const bp = convBreakpoints(f, g, a.sf, a.sg);
+  const Fc = ctftQuad(cfun, ts[0], ts[ts.length - 1], om, bp);
+  const thm = om.map((w, i) => {
+    const pr = Ff.re[i] * Fg.re[i] - Ff.im[i] * Fg.im[i], pi = Ff.re[i] * Fg.im[i] + Ff.im[i] * Fg.re[i];
+    return { omega: w, lhsRe: Fc.re[i], lhsIm: Fc.im[i], rhsRe: pr, rhsIm: pi, err: Math.hypot(Fc.re[i] - pr, Fc.im[i] - pi) / Math.max(1e-300, Math.hypot(pr, pi)) };
+  });
+  return { ts, fv, gv, quad: cq.values, quadErr: cq.errors, sampled: { ts: cs.ts, values: cs.values }, exact, errQ, errS, errSQ, thm, warnings, timing: { quad: tq, sampled: tsamp, total: now() - T0 }, evals: cq.evals };
+}
+
+/** Convolución de secuencias: lineal directa, lineal por FFT y circular de longitud L (con su error de solapamiento). */
+export function discreteConvJob(a: { x: number[]; h: number[]; L: number }) {
+  if (!a.x.length || !a.h.length) throw new Error('Las dos secuencias deben tener al menos un término.');
+  if (!(a.L >= 1)) throw new Error('L debe ser un entero positivo.');
+  const lin = convDirect(a.x, a.h), viaFFT = convFFT(a.x, a.h), circ = convCircular(a.x, a.h, Math.round(a.L));
+  // la circular de longitud L es la lineal "doblada" módulo L
+  const folded = new Float64Array(Math.round(a.L)); lin.forEach((v, i) => (folded[i % a.L] += v));
+  let eF = 0, eC = 0; for (let i = 0; i < lin.length; i++) eF = Math.max(eF, Math.abs(lin[i] - viaFFT[i]));
+  for (let i = 0; i < folded.length; i++) eC = Math.max(eC, Math.abs(folded[i] - circ[i]));
+  const need = a.x.length + a.h.length - 1;
+  return { lin: Array.from(lin), viaFFT: Array.from(viaFFT), circ: Array.from(circ), folded: Array.from(folded), errFFT: eF, errFold: eC, need, aliased: a.L < need };
+}
+
+export function convBenchJob(a: { maxPow: number }) {
+  const sizes: number[] = []; for (let p = 4; p <= Math.min(18, a.maxPow); p++) sizes.push(1 << p);
+  const r = convBenchmark(sizes);
+  const cross = r.find((x) => Number.isFinite(x.direct) && x.fft < x.direct)?.n ?? null;
+  const dOrd = convergenceOrder(r.filter((x) => Number.isFinite(x.direct) && x.n >= 256).map((x) => x.n), r.filter((x) => Number.isFinite(x.direct) && x.n >= 256).map((x) => x.direct));
+  return { rows: r, crossover: cross, directExponent: -dOrd.p };
+}
+
+// ------------------------------------------------------------------ Incertidumbre
+export function uncertaintyJob(a: { f: string; params: P; a: number; b: number; Omega: number }) {
+  const T0 = now(), f = realFn(a.f, a.params), warnings: string[] = [];
+  if (!(a.b > a.a)) throw new Error('El intervalo debe cumplir a < b.');
+  const xs = linspace(a.a, a.b, 1201), fx = xs.map(f);
+  if (!fx.every(Number.isFinite)) throw new Error('f no es finita en algún punto del intervalo.');
+  const r = uncertainty(f, a.a, a.b, a.Omega);
+  if (r.edge > 1e-4) warnings.push(`f no es despreciable en los extremos (|f(borde)|/máx = ${r.edge.toExponential(2)}): se mide la f truncada a [${a.a}, ${a.b}], que tiene saltos en los bordes y por tanto σ_ω = ∞.`);
+  if (!r.quadOk) warnings.push('Alguna cuadratura no alcanzó la tolerancia pedida.');
+  const last = r.spectral[r.spectral.length - 1];
+  if (!r.diverges && last.captured < 0.999) warnings.push(`En [−Ω, Ω] sólo está el ${(100 * last.captured).toFixed(3)} % de la energía de F: la σ_ω espectral está subestimada. Aumenta Ω o confía en la identidad de la derivada.`);
+  // densidades para dibujar
+  const E = r.energy, dens = fx.map((v) => (v * v) / E);
+  const om = linspace(-a.Omega, a.Omega, 801), F = ctftQuad(f, a.a, a.b, om.filter((w) => w >= 0), r.jumps);
+  const P = F.re.map((re, i) => re * re + F.im[i] ** 2), Pfull = [...P.slice(1).reverse(), ...P];
+  const dW = Pfull.map((p) => p / (2 * Math.PI * E));
+  return { ...r, ts: xs, f: fx, dens, omegas: om, densW: dW, warnings, ms: now() - T0 };
+}
+
+/** Para la animación de la convolución: f(τ), g(t₀−τ) y su producto en una malla de τ, y el valor (f*g)(t₀). */
+export function convSlideJob(a: { f: string; g: string; params: P; sf: [number, number]; sg: [number, number]; t0: number; n: number }) {
+  const f = realFn(a.f, a.params), g = realFn(a.g, a.params);
+  const lo = Math.min(a.sf[0], a.t0 - a.sg[1]), hi = Math.max(a.sf[1], a.t0 - a.sg[0]);
+  const tau = linspace(lo - 0.05 * (hi - lo), hi + 0.05 * (hi - lo), a.n);
+  const inF = (x: number) => x >= a.sf[0] && x <= a.sf[1], inG = (x: number) => x >= a.sg[0] && x <= a.sg[1];
+  const fv = tau.map((x) => (inF(x) ? f(x) : 0)), gv = tau.map((x) => (inG(a.t0 - x) ? g(a.t0 - x) : 0));
+  const jf = detectJumps(f, a.sf[0], a.sf[1]), jg = detectJumps(g, a.sg[0], a.sg[1]);
+  const v = convAt(f, g, a.sf, a.sg, jf, jg, a.t0);
+  return { tau, fv, gv, prod: fv.map((x, i) => x * gv[i]), value: v.value, error: v.error };
+}
+
+export const JOBS = { fourierTransformJob, fourierSeriesJob, laplaceJob, inverseCompareJob, quadConvergenceJob, fftBenchJob, complexPlaneJob, odeJob, suiteJob, windowsJob, signalJob, convolutionJob, discreteConvJob, convBenchJob, uncertaintyJob, convSlideJob };
 export type JobName = keyof typeof JOBS;

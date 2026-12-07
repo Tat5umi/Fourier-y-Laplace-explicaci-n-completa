@@ -8,6 +8,9 @@ const ROUTES: Record<string, { title: string; C: ComponentType }> = {
   verificacion: { title: 'Verificación', C: lazy(() => import('./labs/Verificacion')) },
   plano: { title: 'Plano complejo', C: lazy(() => import('./labs/PlanoComplejo')) },
   edo: { title: 'Sistemas', C: lazy(() => import('./labs/Sistemas')) },
+  senales: { title: 'Señales', C: lazy(() => import('./labs/Senales')) },
+  convolucion: { title: 'Convolución', C: lazy(() => import('./labs/Convolucion')) },
+  incertidumbre: { title: 'Incertidumbre', C: lazy(() => import('./labs/Incertidumbre')) },
   cuaderno: { title: 'Cuaderno', C: lazy(() => import('./labs/Cuaderno')) },
   pruebas: { title: 'Pruebas', C: lazy(() => import('./labs/Pruebas')) },
 };
@@ -25,7 +28,10 @@ const Logo = () => (
 
 export default function App() {
   const [r, setR] = useState(route());
-  useEffect(() => { const h = () => { const n = route(); setR((o) => { if (o !== n) window.scrollTo(0, 0); return n; }); }; addEventListener('hashchange', h); return () => removeEventListener('hashchange', h); }, []);
+  // Navegar (o pegar un enlace) dispara hashchange y vuelve a montar el laboratorio para leer su estado;
+  // los cambios de estado internos usan replaceState y no lo disparan.
+  const [nav, setNav] = useState(0);
+  useEffect(() => { const h = () => { const n = route(); setR((o) => { if (o !== n) window.scrollTo(0, 0); return n; }); setNav((k) => k + 1); }; addEventListener('hashchange', h); return () => removeEventListener('hashchange', h); }, []);
   const cur = ROUTES[r] ?? ROUTES[''];
   useEffect(() => { document.title = `${cur.title} · Laboratorio de Fourier y Laplace`; }, [cur]);
   const C = cur.C;
@@ -39,7 +45,7 @@ export default function App() {
         </nav>
       </div></div>
       <main className="lab-main">
-        <Guard key={r}><Suspense fallback={<Busy label="Cargando el laboratorio…" />}><C /></Suspense></Guard>
+        <Guard key={r + ':' + nav}><Suspense fallback={<Busy label="Cargando el laboratorio…" />}><C /></Suspense></Guard>
       </main>
       <footer className="lab-foot"><p>Juan Pablo Vega Ruiz · Ingeniería Matemática, Universidad EAFIT. Cálculo local en el navegador; ningún dato sale de tu dispositivo. <a href="https://github.com/Tat5umi/Fourier-y-Laplace-explicaci-n-completa">Código</a></p></footer>
     </>

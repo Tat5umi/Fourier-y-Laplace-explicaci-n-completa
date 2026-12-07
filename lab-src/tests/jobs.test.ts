@@ -74,4 +74,33 @@ describe('Trabajos de integración (lo que ejecutan los laboratorios)', () => {
     const i = 100, t = r.ts[i];
     expect(Math.abs(r.yD[i] - Math.sin(2 * t) / 2)).toBeLessThan(1e-8);
   });
+  it('Señales: AM detecta portadora y bandas laterales; STFT agrupa por máximo', () => {
+    const r = J.signalJob({ preset: 'am', fs: 8000, dur: 1, win: 'hann', pad: 4, W: 512, hop: 128, fmax: 0, floorDb: -60, band: [900, 1100] });
+    expect(r.match!.rows.every((x) => x.found)).toBe(true);
+    expect(r.parseval.rel).toBeLessThan(1e-12);
+    expect(r.stft.db.length).toBeGreaterThan(10);
+    expect(Math.abs(r.filtered!.energyRatio - 1)).toBeLessThan(0.02); // toda la energía está en [900, 1100]
+  });
+  it('Señales: datos propios y errores explícitos', () => {
+    const x = Float32Array.from({ length: 2000 }, (_, n) => Math.sin(2 * Math.PI * 50 * n / 1000));
+    const r = J.signalJob({ samples: x, fs: 1000, dur: 0, win: 'blackman', pad: 1, W: 256, hop: 64, fmax: 0, floorDb: -50, band: null });
+    expect(Math.abs(r.peaks.sort((a, b) => b.amp - a.amp)[0].f - 50)).toBeLessThan(0.01); // Blackman sin relleno: error de interpolación < 0,02 casillas
+    expect(() => J.signalJob({ samples: x, fs: 1000, dur: 0, win: 'hann', pad: 1, W: 4096, hop: 64, fmax: 0, floorDb: -50, band: null })).toThrow(/más larga/);
+  });
+  it('Convolución continua: e^{-t}u * rect, teorema de convolución', () => {
+    const r = J.convolutionJob({ f: 'exp(-t)', g: '1', params: {}, sf: [0, 30], sg: [0, 1], exact: '(1-exp(-t))*u(t)*u(1-t) + (exp(1)-1)*exp(-t)*u(t-1)', dt: 0.01, nPts: 401 });
+    expect(r.errQ!).toBeLessThan(1e-9);
+    expect(r.errS!).toBeLessThan(2e-2);
+    expect(Math.max(...r.thm.map((x) => x.err))).toBeLessThan(1e-7);
+  });
+  it('Convolución discreta: circular con L corto se solapa', () => {
+    const r = J.discreteConvJob({ x: [1, 2, 3, 4], h: [1, 1, 1], L: 4 });
+    expect(r.aliased).toBe(true); expect(r.errFold).toBeLessThan(1e-12); expect(r.errFFT).toBeLessThan(1e-12);
+  });
+  it('Incertidumbre: sech y aviso de truncamiento', () => {
+    const r = J.uncertaintyJob({ f: 'sech(t)', params: {}, a: -40, b: 40, Omega: 40 });
+    expect(Math.abs(r.productDeriv - Math.PI / 6)).toBeLessThan(1e-7);
+    const w = J.uncertaintyJob({ f: 'exp(-t^2)', params: {}, a: -1, b: 1, Omega: 40 });
+    expect(w.warnings.some((x) => x.includes('extremos'))).toBe(true);
+  });
 });

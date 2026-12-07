@@ -64,14 +64,34 @@ Se construyó un laboratorio nuevo en `lab/` con el código fuente en `lab-src/`
 - Nerdamer `ilt` falla en muchas funciones racionales. Se sustituyó por fracciones parciales propias por residuos, y el resultado se contrasta numéricamente.
 - Talbot pierde precisión (~1e-4) en $F$ con polos cerca del eje imaginario. Cuando $F$ es racional se usan residuos. La limitación está documentada en la pestaña *Teórico*.
 
-## 5. Pendiente (fases siguientes)
+## 5. Fase IV (diciembre de 2026)
 
-1. Corregir en el sitio la etiqueta de "energía capturada" con Fejér, el aviso del espectrograma y el rótulo "ilustración" del contorno de Bromwich.
-2. Fourier:
-   - constructor de señales con datos importados (CSV);
-   - convolución;
-   - laboratorio de incertidumbre;
-   - audio real procesado localmente con Web Audio.
+**Corregido en el sitio:**
+
+- *Series, Gibbs con Fejér.* Ya no muestra "energía capturada", porque $\sigma_N$ no es una proyección ortogonal. Muestra el error cuadrático relativo de $\sigma_N$, calculado exactamente con los coeficientes $(1-n/(N+1))c_n$, junto al de $S_N$, que siempre es menor.
+- *Espectrograma 3D.* Se quitó el suavizado 3×3. Cada cara es una medición, y la agrupación usa el máximo.
+- *Contorno de Bromwich.* Ahora está rotulado como ilustración y enlaza al cálculo real en el laboratorio.
+
+**Nuevos laboratorios:**
+
+| Laboratorio | Qué mide | Verificación |
+|---|---|---|
+| Señales | Espectro con 5 ventanas, picos con interpolación parabólica, emparejamiento contra componentes conocidas (detectada, tapada, fundida, ausente), STFT, filtro ideal; datos de CSV, audio o micrófono | Métricas de ventanas medidas = Harris (1978); fuga, resolución y aliasing como pruebas que exigen que el fenómeno ocurra |
+| Convolución | Cuadratura punto a punto, suma de Riemann por FFT, teorema de convolución, lineal frente a circular, rendimiento | rect·rect, gaussianas, exponenciales y RC frente a formas cerradas (error < 1e-11); teorema con error ~1e-15 |
+| Incertidumbre | $\sigma_t\sigma_\omega$ por la identidad de la derivada y por momentos espectrales | Gaussiana 1/2, Hermite $n+\frac12$, $e^{-\lvert t\rvert}$ $1/\sqrt2$, sech $\pi/6$, triángulo $\sqrt{3/10}$; el rectángulo diverge como $\Omega^{1/2}$ |
+
+**Hallazgos durante la fase:**
+
+- Corregí una afirmación que había escrito sobre el relleno con ceros. La medición mostró que el relleno **sí** puede revelar dos picos que la malla de casillas no veía. Lo que no puede es separar tonos que el lóbulo principal funde. El texto de teoría y el aviso ahora dicen eso, y una prueba (spec-6) lo fija.
+- El emparejamiento de picos con componentes asignaba el mismo pico a dos componentes. Ahora es uno a uno, con una tolerancia limitada a la mitad de la distancia a la componente vecina.
+- La suma de Riemann muestreaba una celda fuera del soporte. Corregido; con la regla del punto medio, el error medido es de orden 2.
+- Pegar un enlace con otros parámetros en la misma pestaña no recargaba el laboratorio. Ahora se vuelve a montar en cada navegación.
+
+**Pruebas:** 90/90 en Vitest; 74/74 en el navegador.
+
+## 6. Pendiente (fases siguientes)
+
+1. Señales: promediado de Welch, señal analítica (Hilbert), wavelets.
 3. Laplace: comparación de inversión con datos ruidosos (mal condicionamiento).
 4. Análisis y variable compleja: laboratorios con definiciones, hipótesis, teoremas y contraejemplos.
 5. EDP:

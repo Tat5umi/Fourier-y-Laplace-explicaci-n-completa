@@ -191,6 +191,7 @@ Es un cambio de base ortogonal en $\C^N$: la matriz $\frac{1}{\sqrt N}\big(e^{-2
 <h2 id="espectrograma">10. Tiempo y frecuencia a la vez: espectrograma 3D</h2>
 <p>$\hat f$ dice <i>qué</i> frecuencias hay, pero no <i>cuándo</i>. La <b>transformada de Fourier de tiempo corto</b> (STFT, Gabor 1946) aplica la FFT a ventanas sucesivas:</p>
 $$S(t,\omega)=\int f(\tau)\,w(\tau-t)\,e^{-i\omega\tau}\dd\tau .$$
+<p class="note">La superficie muestra $20\log_{10}|S|$ normalizado (rango de 50 dB), sin suavizar: las aristas son las casillas reales de la FFT. Para mirar datos propios (CSV o audio) usa el <a href="lab/index.html#/senales">laboratorio de señales</a>.</p>
 <p>Por la incertidumbre, una ventana corta localiza bien en el tiempo pero mal en frecuencia, y al revés. Las <b>wavelets</b> resuelven parte de este dilema usando ventanas de ancho variable.</p>
 <div class="lab"><span class="lbl">Laboratorio 3D</span>
   <canvas id="spec3" class="v3d"></canvas>
@@ -367,8 +368,7 @@ bindInputs(['ff_f2','ff_n','ff_c'],drawFFT);lab(drawFFT);
     const fstep=Math.max(1,Math.ceil(frames.length/60)),bstep=Math.max(1,Math.ceil(nb/64));
     S={t:[],f:[],z:[]};for(let i=0;i<frames.length;i+=fstep){S.t.push(frames[i].t);const row=[];for(let b=0;b<nb;b+=bstep){let v=0;for(let q=b;q<Math.min(nb,b+bstep);q++)v=Math.max(v,frames[i].m[q]);row.push(clamp((20*Math.log10(v/mx+1e-9)+50)/50,0,1));}S.z.push(row);}
     for(let b=0;b<nb;b+=bstep)S.f.push(b*binHz);nf=S.t.length;
-    // suavizado 3x3 para que la cresta delgada no se vea como dientes de sierra
-    for(let pass=0;pass<2;pass++){const Z=S.z.map(r=>r.slice());for(let i=0;i<Z.length;i++)for(let j=0;j<Z[0].length;j++){let s=0,wsum=0;for(let di=-1;di<=1;di++)for(let dj=-1;dj<=1;dj++){const a=i+di,b=j+dj;if(a<0||b<0||a>=Z.length||b>=Z[0].length)continue;const w=(di===0?2:1)*(dj===0?2:1);s+=w*S.z[a][b];wsum+=w;}Z[i][j]=s/wsum;}S.z=Z;}
+    // Sin suavizado: cada cara es una medición |STFT| en dB (máximo sobre las casillas agrupadas).
     $('spread').innerHTML=`Resolución: ${binHz.toFixed(1)} Hz en frecuencia, ${(W/fs*1000).toFixed(0)} ms de ventana en el tiempo. `+(W===64?'Ventana corta: el golpe se ve nítido, pero las frecuencias se emborronan.':W===512?'Ventana larga: frecuencias finas, pero el tiempo se emborrona.':'Compromiso intermedio. Prueba las otras ventanas.');}
   const c=$('spec3'),v=View3D(c,{yaw:-0.45,pitch:0.8,scale:0.3,spin:0.06});
   animate(c,dt=>{compute();v.begin(dt);const nt=S.t.length,nfq=S.f.length;

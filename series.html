@@ -247,13 +247,16 @@ function drawGibbs(){
   const f=xs.map(x=>{const xx=wrap(x);return Math.abs(Math.abs(xx)-PI)<1e-9&&fk==='saw'?NaN:s.f(xx);});
   const S=xs.map(x=>SS(s,N,x));
   plot($('gib'),[{x:xs,y:f,color:cssv('--axis'),width:2},{x:xs,y:xs.map((_,i)=>f[i]-S[i]),color:cssv('--c2'),width:1.2},{x:xs,y:S,color:cssv('--c1'),width:2}],{xticks:zoom&&disc?undefined:piTicks});
-  // energía capturada
-  let e=s.a0*s.a0*2;for(let n=1;n<=N;n++)e+=s.a(n)**2+s.b(n)**2;
-  let txt=`Energía capturada (Parseval): <b>${(100*e/s.E).toFixed(3)} %</b>. `;
+  // Parseval: S_N es la proyección ortogonal, así que ‖f−S_N‖² = E − Σ_{n≤N}. σ_N NO es una proyección:
+  // sus coeficientes son (1−n/(N+1))·(a_n,b_n), y su error añade Σ_{n≤N} (n/(N+1))²(a_n²+b_n²).
+  let e=s.a0*s.a0*2,d=0;for(let n=1;n<=N;n++){const q=s.a(n)**2+s.b(n)**2;e+=q;d+=(n/(N+1))**2*q;}
+  const relS=Math.sqrt(Math.max(0,s.E-e)/s.E),relF=Math.sqrt(Math.max(0,s.E-e+d)/s.E);
+  let txt=fej?`Error cuadrático relativo $\\|f-\\sigma_N\\|_2/\\|f\\|_2$ = <b>${relF.toExponential(2)}</b> (con $S_N$ sería ${relS.toExponential(2)}: en $L^2$ la suma parcial es la mejor aproximación de grado $N$; Fejér gana en otra cosa). `
+    :`Energía capturada (Parseval): <b>${(100*e/s.E).toFixed(3)} %</b>; error relativo $\\|f-S_N\\|_2/\\|f\\|_2$ = ${relS.toExponential(2)}. `;
   if(disc){let mx=-1e9;const lo=fk==='sq'?0:0.5,hi=fk==='sq'?PI/2:PI;for(let i=1;i<4000;i++){const x=lo+(hi-lo)*i/4000;mx=Math.max(mx,SS(s,N,x));}
     const ov=(mx-s.sup)/s.J;txt+=fej?`Con Fejér, el máximo cerca del salto queda <b>${(100*ov).toFixed(2)} %</b> por encima de $f$ (≤ 0): <b>no hay sobreimpulso</b>, a cambio de una convergencia más lenta.`:`Sobreimpulso cerca del salto: <b>${(100*ov).toFixed(2)} %</b> del salto (límite teórico ≈ 8.95 %).`;}
   else{let me=0;for(let i=0;i<=2000;i++){const x=-PI+2*PI*i/2000;me=Math.max(me,Math.abs(s.f(x)-SS(s,N,x)));}
-    txt+=`Error máximo $\\|f-S_N\\|_\\infty$ = <b>${me.toExponential(2)}</b>: la función es continua, así que la convergencia es uniforme.`;}
+    txt+=`Error máximo $\\|f-${fej?'\\sigma_N':'S_N'}\\|_\\infty$ = <b>${me.toExponential(2)}</b>: la función es continua, así que la convergencia es uniforme.`;}
   $('gread').innerHTML=txt;renderMath($('gread'));
 }
 bindInputs(['gfun','gN','gzoom','gfej'],drawGibbs);lab(drawGibbs);

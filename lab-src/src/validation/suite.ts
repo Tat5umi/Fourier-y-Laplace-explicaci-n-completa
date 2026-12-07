@@ -15,6 +15,10 @@ import { polyRoots, clusterRoots, brent } from '../numeric/roots';
 import { seriesCoefficients, gibbsOvershoot, ctftQuad, ctftFFT, dispersions, partialSum } from '../transforms/fourier';
 import { laplaceAt, talbot, stehfest, bromwichFourier, polesOf, inverseByResidues, growthRate } from '../transforms/laplace';
 import type { Cx } from '../core/complex';
+import { windowMetrics, amplitudeSpectrum, findPeaks, parsevalCheck, synth, matchTruth, aliasOf } from '../transforms/spectral';
+import { convDirect, convFFT, convCircular, convContinuous } from '../transforms/convolution';
+import { uncertainty } from '../transforms/uncertainty';
+import { parseSignalCSV } from '../core/csv';
 
 export interface TestOutcome { value: number; expected: number; error: number; tol: number; pass: boolean; detail?: string }
 export interface TestCase { id: string; group: string; name: string; method: string; run: () => TestOutcome; symbolic?: boolean }
@@ -145,6 +149,58 @@ export const SUITE: TestCase[] = [
   { id: 'r-2', group: 'Raíces', name: 'Raíz doble detectada como cúmulo de multiplicidad 2', method: '(s+1)²(s+3)',
     run: () => { const c = clusterRoots(polyRoots([[1, 0], [5, 0], [7, 0], [3, 0]]), 1e-5); const d = c.find((q) => Math.abs(q.z[0] + 1) < 1e-4); return res(d ? d.mult : 0, 2, 0); } },
   { id: 'r-3', group: 'Raíces', name: 'Brent: raíz de cos x − x = 0', method: 'Brent en [0, 1]', run: () => res(brent((x) => Math.cos(x) - x, 0, 1), 0.7390851332151607, 1e-14) },
+  // ---------- Análisis espectral ----------
+  { id: 'win-1', group: 'Análisis espectral', name: 'Lóbulo lateral máximo de la rectangular: −13,26 dB', method: 'Transformada de la ventana con relleno ×64',
+    run: () => res(windowMetrics('rect').psl, -13.2615, 0.01, 'Valor clásico: |sin(πx)/(πx)| en su primer máximo lateral') },
+  { id: 'win-2', group: 'Análisis espectral', name: 'Hann: lóbulo lateral −31,47 dB y ENBW = 1,5 casillas', method: 'Ídem',
+    run: () => { const m = windowMetrics('hann'); return res(Math.abs(m.psl + 31.47) + Math.abs(m.enbw - 1.5), 0, 0.01); } },
+  { id: 'win-3', group: 'Análisis espectral', name: 'Hamming: ENBW = (a₀² + a₁²/2)/a₀²', method: 'Σw² N/(Σw)² frente a la fórmula exacta',
+    run: () => res(windowMetrics('hamming').enbw, (0.54 ** 2 + 0.46 ** 2 / 2) / 0.54 ** 2, 1e-12) },
+  { id: 'win-4', group: 'Análisis espectral', name: 'Blackman: lóbulo lateral −58,11 dB, primer nulo a 3 casillas', method: 'Ídem',
+    run: () => { const m = windowMetrics('blackman'); return res(Math.abs(m.psl + 58.11) + Math.abs(m.nullHalfWidth - 3), 0, 0.02); } },
+  { id: 'win-5', group: 'Análisis espectral', name: 'Flat-top: pérdida por festoneo < 0,02 dB', method: 'Respuesta a media casilla',
+    run: () => res(windowMetrics('flattop').scallop, 0, 0.02) },
+  { id: 'spec-1', group: 'Análisis espectral', name: 'Amplitud exacta de un tono centrado en una casilla', method: 'FFT con Hann y corrección 2|X|/Σw',
+    run: () => { const N = 4096, x = Float64Array.from({ length: N }, (_, n) => 0.7 * Math.cos(2 * Math.PI * 300 * n / N + 1)); const sp = amplitudeSpectrum(x, N, 'hann'); return res(sp.amp[300], 0.7, 1e-12); } },
+  { id: 'spec-2', group: 'Análisis espectral', name: 'Frecuencia de un tono fuera de casilla por interpolación parabólica', method: 'Hann sin relleno, f₀ = 1000,37 Hz, Δf = 1 Hz',
+    run: () => { const fs = 8000, f0 = 1000.37, x = Float64Array.from({ length: fs }, (_, n) => Math.cos(2 * Math.PI * f0 * n / fs)); return res(findPeaks(amplitudeSpectrum(x, fs, 'hann'), 1, -40)[0].f, f0, 0.02, 'Error en Hz (una casilla = 1 Hz)'); } },
+  { id: 'spec-3', group: 'Análisis espectral', name: 'Parseval discreto: Σ|x|² = (1/M)Σ|X|²', method: 'Chirp de 8000 muestras',
+    run: () => res(parsevalCheck(synth('chirp', 8000, 1).x).rel, 0, 1e-12) },
+  { id: 'spec-4', group: 'Análisis espectral', name: 'Aliasing: un tono de 0,85·fs aparece en 0,15·fs', method: 'Muestreo y detección de picos',
+    run: () => { const s = synth('alias', 8000, 1), pk = findPeaks(amplitudeSpectrum(s.x, s.fs, 'blackman', 4), 4, -40); const fa = aliasOf(0.85 * 8000, 8000); return res(Math.min(...pk.map((p) => Math.abs(p.f - fa))), 0, 1e-3); } },
+  { id: 'spec-5', group: 'Análisis espectral', name: 'Fuga: el tono de −60 dB se ve con Blackman y no con la rectangular', method: 'Tono fuerte a media casilla + tono débil a 10 casillas',
+    run: () => { const s = synth('fuga', 8000, 1), see = (w: 'rect' | 'blackman') => matchTruth(s.truth, findPeaks(amplitudeSpectrum(s.x, s.fs, w, 8), 16, -80), 3).rows[1].found;
+      const ok = see('blackman') && !see('rect'); return res(ok ? 0 : 1, 0, 0, 'Esta prueba comprueba que el fenómeno ocurre, no sólo que el código corre'); } },
+  { id: 'spec-6', group: 'Análisis espectral', name: 'Resolución: tonos a 1,2/T se separan con Hann (relleno ×8) y se funden con Blackman', method: 'Emparejamiento uno a uno de picos y componentes',
+    run: () => { const s = synth('cercanos', 8000, 1), st = (w: 'hann' | 'blackman', pad: number) => matchTruth(s.truth, findPeaks(amplitudeSpectrum(s.x, s.fs, w, pad), 16, -40), 3).rows.map((r) => r.status);
+      const ok = st('hann', 8).every((x) => x === 'ok') && st('blackman', 8).every((x) => x === 'merged') && st('hann', 1).every((x) => x === 'merged'); return res(ok ? 0 : 1, 0, 0, 'Sin relleno, ni Hann los separa: las casillas están a 1/T'); } },
+  { id: 'csv-1', group: 'Análisis espectral', name: 'CSV con coma decimal y columna de tiempo: fs deducida', method: 'parseSignalCSV',
+    run: () => { const txt = 't;x\n' + Array.from({ length: 40 }, (_, i) => `${(i / 250).toString().replace('.', ',')};${Math.sin(i).toFixed(4).replace('.', ',')}`).join('\n'); return res(parseSignalCSV(txt).fs, 250, 1e-9, '', true); } },
+  { id: 'csv-2', group: 'Análisis espectral', name: 'Un muestreo no uniforme produce un error explícito', method: 'parseSignalCSV con un Δt distinto',
+    run: () => { const txt = Array.from({ length: 40 }, (_, i) => `${i === 20 ? 20.5 : i},${i}`).join('\n'); try { parseSignalCSV(txt); return res(1, 0, 0, 'No lanzó error'); } catch (e: any) { return res(/no uniforme/.test(e.message) ? 0 : 1, 0, 0); } } },
+
+  // ---------- Convolución ----------
+  { id: 'conv-1', group: 'Convolución', name: 'Convolución por FFT = convolución directa', method: 'Secuencias de 1000 y 777 términos',
+    run: () => { const r = rng(7), a = Array.from({ length: 1000 }, r), b = Array.from({ length: 777 }, r), d = convDirect(a, b), f = convFFT(a, b); return res(maxErr(d, f), 0, 1e-11); } },
+  { id: 'conv-2', group: 'Convolución', name: 'Circular de longitud L < N+M−1 = lineal doblada módulo L', method: 'L = 600 para N+M−1 = 1776',
+    run: () => { const r = rng(8), a = Array.from({ length: 1000 }, r), b = Array.from({ length: 777 }, r), d = convDirect(a, b), c = convCircular(a, b, 600), fo = new Float64Array(600); d.forEach((v, i) => (fo[i % 600] += v)); return res(maxErr(c, fo), 0, 1e-10); } },
+  { id: 'conv-3', group: 'Convolución', name: 'rect * rect = triángulo', method: 'Gauss–Kronrod partiendo en los saltos',
+    run: () => { const R = (t: number) => (Math.abs(t) < 1 ? 1 : Math.abs(t) === 1 ? 0.5 : 0), ts = linspace(-2.5, 2.5, 41), c = convContinuous(R, R, [-1, 1], [-1, 1], ts); return res(maxErr(c.values, ts.map((t) => Math.max(0, 2 - Math.abs(t)))), 0, 1e-12); } },
+  { id: 'conv-4', group: 'Convolución', name: 'Gaussiana * gaussiana: las varianzas se suman', method: 'σ₁ = 1, σ₂ = 2 ⇒ σ² = 5',
+    run: () => { const g1 = (t: number) => Math.exp(-t * t / 2), g2 = (t: number) => Math.exp(-t * t / 8), ts = [0, 1, 2, 3.5], c = convContinuous(g1, g2, [-12, 12], [-24, 24], ts);
+      return res(maxErr(c.values, ts.map((t) => (2 * Math.sqrt(2 * Math.PI) / Math.sqrt(5)) * Math.exp(-t * t / 10))), 0, 1e-10); } },
+  { id: 'conv-5', group: 'Convolución', name: 'e^{−t}u * e^{−2t}u = (e^{−t} − e^{−2t})u', method: 'Gauss–Kronrod',
+    run: () => { const f = (t: number) => (t >= 0 ? Math.exp(-t) : 0), g = (t: number) => (t >= 0 ? Math.exp(-2 * t) : 0), ts = [0.1, 0.5, 1, 3, 7], c = convContinuous(f, g, [0, 40], [0, 40], ts); return res(maxErr(c.values, ts.map((t) => Math.exp(-t) - Math.exp(-2 * t))), 0, 1e-11); } },
+
+  // ---------- Incertidumbre ----------
+  { id: 'unc-1', group: 'Incertidumbre', name: 'Gaussiana: σ_t σ_ω = 1/2 (igualdad)', method: 'Momentos por cuadratura + identidad ∫|f′|²',
+    run: () => res(uncertainty((t) => Math.exp(-t * t / 2), -12, 12, 40).productDeriv, 0.5, 1e-8) },
+  { id: 'unc-2', group: 'Incertidumbre', name: 'Función de Hermite h₂: σ_t σ_ω = 5/2', method: 'h_n tiene producto n + 1/2',
+    run: () => res(uncertainty((t) => (4 * t * t - 2) * Math.exp(-t * t / 2), -14, 14, 40).productDeriv, 2.5, 1e-7) },
+  { id: 'unc-3', group: 'Incertidumbre', name: 'e^{−|t|}: σ_t σ_ω = 1/√2 (con una esquina en 0)', method: 'Derivada unilateral a cada lado de la esquina',
+    run: () => res(uncertainty((t) => Math.exp(-Math.abs(t)), -40, 40, 40).productDeriv, Math.SQRT1_2, 1e-7) },
+  { id: 'unc-4', group: 'Incertidumbre', name: 'Rectángulo: σ_ω = ∞, crece como Ω^{1/2}', method: 'Pendiente log-log de σ_ω(Ω)',
+    run: () => { const r = uncertainty((t) => (Math.abs(t) < 1 ? 1 : 0), -2, 2, 60); return res(r.growth, 0.5, 0.05, `Identidad de la derivada: ${r.productDeriv} (hay saltos)`); } },
 ];
 
 /** Pruebas que usan el motor simbólico (se ejecutan sólo donde Nerdamer está cargado). */
