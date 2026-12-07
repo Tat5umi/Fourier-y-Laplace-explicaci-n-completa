@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ejercicios — Fourier y Laplace</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<link rel="stylesheet" href="assets/style.css"><script src="assets/common.js"></script>
+</head><body><main>
+
+<header class="hero">
+  <div class="kicker">Parte 5</div>
+  <h1>Ejercicios</h1>
+  <p class="sub">Problemas graduados. Intenta cada uno antes de abrir la pista, y la pista antes de la solución. <span class="tag">★ básico</span> <span class="tag">★★ intermedio</span> <span class="tag">★★★ desafío</span></p>
+</header>
+<nav class="toc" id="toc"></nav>
+
+<h2 id="series">1. Series de Fourier</h2>
+
+<div class="box ej"><span class="lbl">1.1 ★ Serie de $f(t)=t$</span>
+Calcula la serie de Fourier de $f(t)=t$ en $(-\pi,\pi)$ (extendida con periodo $2\pi$) y evalúala en $t=\pi/2$ para obtener una serie para $\pi$.
+<details><summary>Pista</summary><div>$f$ es impar, así que sólo hay senos. Integra por partes.</div></details>
+<details><summary>Solución</summary><div>
+$b_n=\frac2\pi\int_0^\pi t\sin nt\dd t=\frac2\pi\left[-\frac{t\cos nt}{n}\right]_0^\pi+\frac{2}{\pi n}\int_0^\pi\cos nt\dd t=\frac{2(-1)^{n+1}}{n}$. Entonces
+$$t\sim2\left(\sin t-\frac{\sin2t}{2}+\frac{\sin3t}{3}-\cdots\right).$$
+En $t=\pi/2$: $\frac\pi2=2\left(1-\frac13+\frac15-\cdots\right)$, es decir, $\frac\pi4=\sum_{k\ge0}\frac{(-1)^k}{2k+1}$.
+</div></details></div>
+
+<div class="box ej"><span class="lbl">1.2 ★★ El problema de Basilea con Parseval</span>
+Usa el ejercicio anterior y la identidad de Parseval para probar que $\sum_{n=1}^\infty\frac{1}{n^2}=\frac{\pi^2}{6}$.
+<details><summary>Solución</summary><div>
+$\frac1\pi\int_{-\pi}^{\pi}t^2\dd t=\frac{2\pi^2}{3}$ y $\sum b_n^2=\sum\frac{4}{n^2}$. Igualando: $\sum\frac1{n^2}=\frac{\pi^2}{6}$. <span class="qed">∎</span>
+</div></details></div>
+
+<div class="box ej"><span class="lbl">1.3 ★ ¿A qué converge?</span>
+¿A qué valor converge la serie del ejercicio 1.1 en $t=\pi$? ¿Y la de la onda cuadrada en $t=0$?
+<details><summary>Solución</summary><div>
+Por Dirichlet, al promedio de los límites laterales. En $t=\pi$, la extensión periódica de $t$ salta de $\pi$ a $-\pi$: converge a $0$ (de hecho, todos los términos $\sin n\pi$ son $0$). La onda cuadrada en $t=0$ salta de $-1$ a $1$: converge a $0$.
+</div></details></div>
+
+<div class="box ej"><span class="lbl">1.4 ★★ Ecuación del calor</span>
+Resuelve $u_t=u_{xx}$ en $0&lt;x&lt;\pi$ con $u(0,t)=u(\pi,t)=0$ y $u(x,0)=\sin x+3\sin4x$. ¿Qué término domina para $t$ grande?
+<details><summary>Solución</summary><div>
+El dato inicial ya es una serie de senos, así que $b_1=1$, $b_4=3$ y los demás son $0$:
+$$u(x,t)=e^{-t}\sin x+3e^{-16t}\sin4x .$$
+El segundo término decae $e^{15t}$ veces más rápido; para $t$ grande domina $e^{-t}\sin x$. Puedes comprobarlo en el <a href="series.html#calor">laboratorio del calor</a>.
+</div></details></div>
+
+<h2 id="fourier">2. Transformada de Fourier</h2>
+
+<div class="box ej"><span class="lbl">2.1 ★ Una transformada directa</span>
+Calcula $\Fou\{e^{-a|t|}\}$ para $a&gt;0$.
+<details><summary>Solución</summary><div>
+$$\int_{-\infty}^0e^{(a-i\omega)t}\dd t+\int_0^\infty e^{-(a+i\omega)t}\dd t=\frac{1}{a-i\omega}+\frac{1}{a+i\omega}=\frac{2a}{a^2+\omega^2}.$$
+</div></details></div>
+
+<div class="box ej"><span class="lbl">2.2 ★★ Modulación</span>
+Usando que $\Fou\{e^{-t^2/2}\}=\sqrt{2\pi}e^{-\omega^2/2}$, calcula $\Fou\{e^{-t^2/2}\cos5t\}$ y dibuja el resultado.
+<details><summary>Solución</summary><div>
+$\cos5t=\frac12(e^{5it}+e^{-5it})$ y la modulación desplaza la transformada:
+$$\Fou\{e^{-t^2/2}\cos5t\}=\frac{\sqrt{2\pi}}{2}\left(e^{-(\omega-5)^2/2}+e^{-(\omega+5)^2/2}\right).$$
+Son dos campanas centradas en $\pm5$. Así funciona la radio AM: la señal se "sube" a la frecuencia de la portadora.
+</div></details></div>
+
+<div class="box ej"><span class="lbl">2.3 ★★ Una integral con Plancherel</span>
+Calcula $\displaystyle\int_{-\infty}^{\infty}\frac{\sin^2\omega}{\omega^2}\dd\omega$ sin hacer la integral directamente.
+<details><summary>Pista</summary><div>¿Qué función tiene transformada $\frac{2\sin\omega}{\omega}$?</div></details>
+<details><summary>Solución</summary><div>
+Para $f=\rect$ en $|t|&lt;1$, $\hat f=\frac{2\sin\omega}{\omega}$. Por Plancherel, $\int|f|^2=\frac{1}{2\pi}\int|\hat f|^2$:
+$$2=\frac{1}{2\pi}\int\frac{4\sin^2\omega}{\omega^2}\dd\omega\implies\int_{-\infty}^\infty\frac{\sin^2\omega}{\omega^2}\dd\omega=\pi .$$
+</div></details></div>
+
+<div class="box ej"><span class="lbl">2.4 ★★★ Resolver una EDO en todo $\R$</span>
+Encuentra la solución acotada de $y-y''=f(t)$ en $\R$, con $f\in L^1$, como una convolución.
+<details><summary>Solución</summary><div>
+Transformando: $(1+\omega^2)\hat y=\hat f$, así que $\hat y=\frac{\hat f}{1+\omega^2}$. Por el ejercicio 2.1 con $a=1$, $\frac{1}{1+\omega^2}=\Fou\{\tfrac12e^{-|t|}\}$. Por el teorema de convolución:
+$$y(t)=\frac12\int_{-\infty}^{\infty}e^{-|t-\tau|}f(\tau)\dd\tau .$$
+La función $\frac12e^{-|t|}$ es la <b>función de Green</b> del operador $1-\frac{d^2}{dt^2}$.
+</div></details></div>
+
+<div class="box ej"><span class="lbl">2.5 ★ Aliasing</span>
+Una lámpara parpadea a $50$ Hz y se graba con una cámara a $60$ cuadros por segundo. ¿Qué frecuencia de parpadeo aparece en el video?
+<details><summary>Solución</summary><div>
+$f_s=60&lt;2\cdot50$, así que hay aliasing: $|50-60|=10$ Hz. Puedes comprobarlo en el <a href="fourier.html#muestreo">laboratorio de muestreo</a> (con la escala reducida: $f=5$, $f_s=6$).
+</div></details></div>
+
+<h2 id="laplace">3. Transformada de Laplace</h2>
+
+<div class="box ej"><span class="lbl">3.1 ★ Derivar en $s$</span>
+Calcula $\Lap\{t\sin t\}$.
+<details><summary>Solución</summary><div>
+$\Lap\{tf\}=-F'(s)$ con $F=\frac{1}{s^2+1}$: $\Lap\{t\sin t\}=\frac{2s}{(s^2+1)^2}$.
+</div></details></div>
+
+<div class="box ej"><span class="lbl">3.2 ★ Completar el cuadrado</span>
+Invierte $F(s)=\frac{s+3}{s^2+2s+5}$.
+<details><summary>Solución</summary><div>
+$s^2+2s+5=(s+1)^2+4$ y $s+3=(s+1)+2$:
+$$F=\frac{s+1}{(s+1)^2+4}+\frac{2}{(s+1)^2+4}\implies f(t)=e^{-t}(\cos2t+\sin2t).$$
+</div></details></div>
+
+<div class="box ej"><span class="lbl">3.3 ★★ Fuerza que se enciende</span>
+Resuelve $y''+y=u(t-\pi)$, $y(0)=y'(0)=0$.
+<details><summary>Solución</summary><div>
+$(s^2+1)Y=\frac{e^{-\pi s}}{s}$, así que $Y=e^{-\pi s}\left(\frac1s-\frac{s}{s^2+1}\right)$. Con el desplazamiento en $t$:
+$$y(t)=u(t-\pi)\big(1-\cos(t-\pi)\big)=u(t-\pi)\,(1+\cos t).$$
+Antes de $t=\pi$ no pasa nada; después oscila alrededor de $1$, el nuevo equilibrio.
+</div></details></div>
+
+<div class="box ej"><span class="lbl">3.4 ★★ Un golpe</span>
+Resuelve $y''+4y=\delta(t-1)$ con $y(0)=y'(0)=0$. ¿Qué velocidad tiene la masa justo después del golpe?
+<details><summary>Solución</summary><div>
+$Y=\frac{e^{-s}}{s^2+4}$, así que $y(t)=\frac12u(t-1)\sin\big(2(t-1)\big)$. Derivando, $y'(1^+)=\cos0=1$: el impulso unitario le da a la masa velocidad $1$ instantáneamente.
+</div></details></div>
+
+<div class="box ej"><span class="lbl">3.5 ★★ Convolución o fracciones parciales</span>
+Invierte $\frac{1}{s^2(s+1)}$ de dos maneras: con fracciones parciales y con el teorema de convolución.
+<details><summary>Solución</summary><div>
+<b>Fracciones parciales:</b> $\frac{1}{s^2(s+1)}=-\frac1s+\frac1{s^2}+\frac1{s+1}$, así que $f=t-1+e^{-t}$.<br>
+<b>Convolución:</b> $\frac1{s^2}\cdot\frac1{s+1}\leftrightarrow t*e^{-t}=\int_0^t\tau e^{-(t-\tau)}\dd\tau=t-1+e^{-t}$ ✓.
+</div></details></div>
+
+<div class="box ej"><span class="lbl">3.6 ★★ Valor final: cuándo sí y cuándo no</span>
+(a) Si $F(s)=\frac{s+2}{s(s+1)(s+4)}$, ¿cuánto vale $\lim_{t\to\infty}f(t)$? (b) ¿Qué falla al aplicar el teorema a $F(s)=\frac{1}{s(s-1)}$?
+<details><summary>Solución</summary><div>
+(a) Los polos de $sF$ son $-1,-4$ (parte real negativa), así que el teorema aplica: $\lim sF=\frac{2}{1\cdot4}=\frac12$.<br>
+(b) La fórmula daría $\lim_{s\to0}\frac{1}{s-1}=-1$, pero $f=e^t-1\to\infty$. El polo en $s=1$ viola la hipótesis.
+</div></details></div>
+
+<div class="box ej"><span class="lbl">3.7 ★★★ Estabilidad</span>
+¿Es BIBO estable el sistema $H(s)=\frac{1}{s^3+2s^2+s+2}$? Encuentra una entrada acotada que produzca una salida no acotada.
+<details><summary>Solución</summary><div>
+$s^3+2s^2+s+2=s^2(s+2)+(s+2)=(s+2)(s^2+1)$. Hay polos en $\pm i$: el sistema es <b>marginalmente estable</b>, no BIBO estable. Con la entrada acotada $x=\sin t$, $X=\frac1{s^2+1}$ y $Y$ tiene polos dobles en $\pm i$, lo que da términos $t\sin t$ y $t\cos t$ que crecen sin límite: <b>resonancia</b>. Compáralo con los golpes periódicos del <a href="laplace.html#impulsos">laboratorio de masa y resorte</a> con $\zeta=0$.
+</div></details></div>
+
+<div class="box ej"><span class="lbl">3.8 ★★★ Residuos</span>
+Usa la fórmula de Bromwich y residuos para invertir $F(s)=\frac{1}{(s+1)^2(s+2)}$.
+<details><summary>Solución</summary><div>
+En $s=-2$ (polo simple): $\Res=\frac{e^{-2t}}{(-1)^2}=e^{-2t}$. En $s=-1$ (polo doble): $\Res=\frac{d}{ds}\left[\frac{e^{st}}{s+2}\right]_{s=-1}=\left[\frac{te^{st}}{s+2}-\frac{e^{st}}{(s+2)^2}\right]_{s=-1}=te^{-t}-e^{-t}$. Sumando:
+$$f(t)=e^{-2t}+(t-1)e^{-t}.$$
+Comprobación: $f(0)=0$, como exige $\lim_{s\to\infty}sF(s)=0$.
+</div></details></div>
+
+<div class="pager" id="pager"></div>
+<footer>Ejercicios en el estilo de Boyce y DiPrima (cap. 6 y 10), Stein y Shakarchi (cap. 2–5) y Schiff (cap. 2 y 4).</footer>
+</main></body></html>

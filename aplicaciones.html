@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aplicaciones — Fourier y Laplace</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<link rel="stylesheet" href="assets/style.css"><script src="assets/common.js"></script>
+</head><body><main>
+
+<header class="hero">
+  <div class="kicker">Parte 4</div>
+  <h1>Aplicaciones</h1>
+  <p class="sub">Circuitos, control, vibraciones, compresión de imágenes, probabilidad y mecánica cuántica: en todos aparece la misma estructura, una operación difícil en el tiempo que se vuelve fácil en frecuencia.</p>
+</header>
+<nav class="toc" id="toc"></nav>
+
+<h2 id="rlc">1. Circuito RLC: Laplace y diagrama de Bode</h2>
+<p>En un circuito RLC en serie, el voltaje del capacitor cumple $LCv''+RCv'+v=v_{in}$. Con condiciones iniciales nulas, Laplace da la <b>función de transferencia</b></p>
+$$H(s)=\frac{V(s)}{V_{in}(s)}=\frac{1}{LCs^2+RCs+1}.$$
+<p>Evaluada en $s=i\omega$, $|H(i\omega)|$ dice cuánto se amplifica cada frecuencia (es la parte de Fourier) y los polos de $H$ dicen cómo es el transitorio (la parte de Laplace). Aquí $L=C=1$, así que la frecuencia natural es $\omega_n=1$.</p>
+<div class="lab"><span class="lbl">Laboratorio animado</span>
+  <div class="grid2"><canvas id="rlcS" class="plot"></canvas><canvas id="rlcB" class="plot"></canvas></div>
+  <canvas id="rlcT" class="plot"></canvas>
+  <div class="controls">
+    <label>Entrada <select id="rin"><option value="sin">Seno</option><option value="sq">Onda cuadrada</option></select></label>
+    <label>$\omega_{in}$ <input type="range" id="rw" min="0.2" max="3" step="0.02" value="0.9"><output></output></label>
+    <label>$R$ <input type="range" id="rR" min="0.1" max="3" step="0.05" value="0.4"><output></output></label>
+    <button id="rreset">Reiniciar</button>
+  </div>
+  <div class="legend"><span style="--k:var(--axis)">$v_{in}(t)$</span><span style="--k:var(--c1)">$v_C(t)$</span><span style="--k:var(--c2)">punto de operación en el Bode</span></div>
+  <div class="readout" id="rread"></div>
+</div>
+<p>Con $R$ pequeño y $\omega_{in}\approx1$ aparece la <b>resonancia</b>: la salida es mucho más grande que la entrada. Con la onda cuadrada se ve el filtro en acción: el circuito deja pasar sobre todo la fundamental y atenúa los armónicos $3\omega,5\omega,\dots$, así que la salida se parece a un seno.</p>
+
+<h2 id="control">2. Control por realimentación: lugar de las raíces</h2>
+<p>Un motor con planta $G(s)=\frac{1}{s(s+1)(s+3)}$ se controla con ganancia $K$ en lazo cerrado. Los polos del sistema realimentado son las raíces de</p>
+$$1+KG(s)=0\iff s^3+4s^2+3s+K=0 .$$
+<p>Al subir $K$ el sistema responde más rápido, pero los polos se mueven hacia la derecha. El criterio de Routh–Hurwitz da que el sistema es estable si y sólo si $0&lt;K&lt;12$.</p>
+<div class="lab"><span class="lbl">Laboratorio 2D</span>
+  <div class="grid2"><canvas id="rl" class="splane"></canvas><canvas id="rls" class="splane"></canvas></div>
+  <div class="controls">
+    <label>Ganancia $K$ <input type="range" id="rk" min="0.1" max="16" step="0.1" value="2"><output></output></label>
+    <button id="rkplay">▶ Animar K</button>
+  </div>
+  <div class="legend"><span style="--k:var(--axis)">lugar de las raíces</span><span style="--k:var(--c2)">polos actuales</span><span style="--k:var(--c1)">respuesta al escalón</span></div>
+  <div class="readout" id="rlread"></div>
+</div>
+
+<h2 id="membrana">3. El tambor: series de Fourier en dos dimensiones</h2>
+<p>Una membrana cuadrada fija en los bordes cumple la ecuación de ondas $u_{tt}=c^2\Delta u$. Separando variables:</p>
+$$u(x,y,t)=\sum_{m,n\ge1}a_{mn}\sin(m\pi x)\sin(n\pi y)\cos(\omega_{mn}t),\qquad \omega_{mn}=c\pi\sqrt{m^2+n^2}.$$
+<p>Cada <b>modo normal</b> vibra con su propia frecuencia. A diferencia de una cuerda, las frecuencias $\sqrt{m^2+n^2}$ no son múltiplos enteros de la fundamental: por eso un tambor no suena "afinado" como una guitarra.</p>
+<div class="lab"><span class="lbl">Laboratorio 3D animado</span>
+  <canvas id="mem" class="v3d"></canvas>
+  <div class="controls">
+    <label>Vibración <select id="mmode"><option value="11">Modo (1,1)</option><option value="21">Modo (2,1)</option><option value="22">Modo (2,2)</option><option value="31">Modo (3,1)</option><option value="hit" selected>Golpe descentrado (mezcla de modos)</option></select></label>
+    <label>Velocidad <input type="range" id="mspd" min="0.1" max="1.5" step="0.05" value="0.5"><output></output></label>
+  </div>
+  <div class="readout" id="mread"></div>
+</div>
+
+<h2 id="calor">4. Calor en la recta y Black–Scholes</h2>
+<p>Para $u_t=\kappa u_{xx}$ en todo $\R$, transformando en $x$ cada frecuencia se vuelve una EDO: $\hat u_t=-\kappa\omega^2\hat u$, así que $\hat u(\omega,t)=\hat f(\omega)e^{-\kappa\omega^2t}$. Invirtiendo (el producto se vuelve convolución):</p>
+$$u(x,t)=\big(f*G_t\big)(x),\qquad G_t(x)=\frac{1}{\sqrt{4\pi\kappa t}}e^{-x^2/4\kappa t}.$$
+<p>El calor <b>promedia con una campana gaussiana</b> que se ensancha como $\sqrt t$. La ecuación de Black–Scholes para el precio de una opción se reduce a esta misma ecuación con un cambio de variables ($x=\ln S$ más ajustes de tasa), y por eso su solución contiene la función de distribución normal.</p>
+<div class="lab"><span class="lbl">Laboratorio 2D animado</span>
+  <div class="grid2"><canvas id="hx" class="plot"></canvas><canvas id="hw" class="plot"></canvas></div>
+  <div class="controls"><label>Perfil inicial <select id="hf"><option value="rect">Barra caliente</option><option value="two">Dos fuentes</option><option value="spike">Muy concentrado</option></select></label><button id="hplay"></button></div>
+  <div class="legend"><span style="--k:var(--c2)">$u(x,t)$</span><span style="--k:var(--axis)">$f(x)$</span><span style="--k:var(--c1)">$|\hat u(\omega,t)|=|\hat f(\omega)|e^{-\kappa\omega^2t}$</span></div>
+</div>
+
+<h2 id="compresion">5. Compresión: JPEG y MP3</h2>
+<p>Las imágenes y sonidos naturales concentran casi toda su energía en pocas frecuencias (por Parseval, energía en el tiempo = energía en frecuencia). Comprimir consiste en <b>guardar sólo los coeficientes grandes</b>. JPEG usa la transformada coseno discreta en bloques de $8\times8$; MP3 usa una variante (MDCT) más un modelo de qué frecuencias no oye el oído.</p>
+<div class="lab"><span class="lbl">Laboratorio: compresión con la FFT 2D</span>
+  <div class="grid3"><canvas id="imO" style="height:200px;image-rendering:pixelated"></canvas><canvas id="imF" style="height:200px;image-rendering:pixelated"></canvas><canvas id="imR" style="height:200px;image-rendering:pixelated"></canvas></div>
+  <div class="controls">
+    <label>Coeficientes conservados <input type="range" id="imk" min="0.2" max="30" step="0.1" value="5"><output></output></label>
+    <label>Imagen <select id="imsrc"><option value="txt">Texto y formas</option><option value="smooth">Paisaje suave</option></select></label>
+  </div>
+  <p class="note">Izquierda: original (128×128). Centro: $\log|X_{k\ell}|$ con la frecuencia cero en el centro; en blanco, los coeficientes que se conservan. Derecha: reconstrucción.</p>
+  <div class="readout" id="imread"></div>
+</div>
+
+<h2 id="clt">6. Probabilidad: el teorema central del límite</h2>
+<p>La densidad de una suma de variables independientes es la <b>convolución</b> de sus densidades. En Fourier, la convolución es un producto: la función característica de $S_n=X_1+\dots+X_n$ es $\varphi_X(\omega)^n$. Normalizando y desarrollando $\varphi$ alrededor de $0$:</p>
+$$\varphi_{(S_n-n\mu)/\sigma\sqrt n}(\omega)=\left(1-\frac{\omega^2}{2n}+o\!\left(\tfrac1n\right)\right)^n\longrightarrow e^{-\omega^2/2},$$
+<p>que es la función característica de la normal estándar. Esta es la demostración clásica del TCL (vía el teorema de continuidad de Lévy).</p>
+<div class="lab"><span class="lbl">Laboratorio 2D</span>
+  <div class="grid2"><canvas id="cltD" class="plot"></canvas><canvas id="cltF" class="plot"></canvas></div>
+  <div class="controls">
+    <label>Distribución <select id="cd"><option value="u">Uniforme</option><option value="e">Exponencial</option><option value="b">Bimodal</option></select></label>
+    <label>$n$ <input type="range" id="cn" min="1" max="30" step="1" value="1"><output></output></label>
+    <button id="cplay">▶ Animar n</button>
+  </div>
+  <div class="legend"><span style="--k:var(--c1)">densidad de $S_n$ estandarizada</span><span style="--k:var(--axis)">normal $N(0,1)$</span><span style="--k:var(--c4)">$|\varphi|$ estandarizada</span></div>
+</div>
+
+<h2 id="cuantica">7. Mecánica cuántica: el paquete de ondas</h2>
+<p>Para una partícula libre ($\hbar=m=1$), la ecuación de Schrödinger $i\psi_t=-\frac12\psi_{xx}$ en Fourier es $\hat\psi(k,t)=\hat\psi(k,0)e^{-ik^2t/2}$: <b>cada frecuencia sólo rota su fase</b>, a una velocidad que depende de $k$. Por eso el paquete avanza y a la vez se dispersa. Se resuelve exactamente con una FFT y una FFT inversa por cuadro.</p>
+<div class="lab"><span class="lbl">Laboratorio 2D animado</span>
+  <canvas id="qm" class="plot-lg"></canvas>
+  <div class="controls">
+    <label>Ancho inicial $\sigma_0$ <input type="range" id="qs" min="0.4" max="3" step="0.1" value="1"><output></output></label>
+    <label>Momento $k_0$ <input type="range" id="qk" min="0" max="6" step="0.1" value="3"><output></output></label>
+    <button id="qplay"></button><button id="qreset">Reiniciar</button>
+  </div>
+  <div class="legend"><span style="--k:var(--c1)">$\Real\psi$</span><span style="--k:var(--c4)">$|\psi|^2$</span></div>
+  <div class="readout" id="qread"></div>
+</div>
+<p>Un paquete más angosto se dispersa más rápido: tiene más dispersión en $k$ (incertidumbre), y las componentes con distinto $k$ viajan a distinta velocidad.</p>
+
+<div class="pager" id="pager"></div>
+<footer>Referencias: Ogata (control), Oppenheim y Willsky (circuitos y filtros), Strauss y Haberman (EDP), Wilmott, Howison y Dewynne (Black–Scholes). Ver <a href="bibliografia.html">bibliografía</a>.</footer>
+</main>
+<script>
+liveOutputs({imk:v=>v.toFixed(1)+' %'});
+const PI=Math.PI;
+
+/* ---------- 1. RLC ---------- */
+(function(){
+  let y=[0,0],t=0,hist=[],ph=0,lastTxt='';const HT=30;
+  $('rreset').addEventListener('click',()=>{y=[0,0];t=0;hist=[];});
+  bindInputs(['rin'],()=>{});
+  animate($('rlcS'),dt=>{
+    const R=+$('rR').value,w=+$('rw').value,sq=$('rin').value==='sq';
+    const vin=tt=>sq?(Math.sin(w*tt)>=0?1:-1):Math.sin(w*tt);
+    const steps=8,h=dt*2/steps;
+    for(let k=0;k<steps;k++){const f=(tt,yy)=>[yy[1],vin(tt)-R*yy[1]-yy[0]];
+      const k1=f(t,y),k2=f(t+h/2,[y[0]+h/2*k1[0],y[1]+h/2*k1[1]]),k3=f(t+h/2,[y[0]+h/2*k2[0],y[1]+h/2*k2[1]]),k4=f(t+h,[y[0]+h*k3[0],y[1]+h*k3[1]]);
+      y=[y[0]+h/6*(k1[0]+2*k2[0]+2*k3[0]+k4[0]),y[1]+h/6*(k1[1]+2*k2[1]+2*k3[1]+k4[1])];t+=h;}
+    hist.push([t,vin(t),y[0]]);while(hist.length&&hist[0][0]<t-HT)hist.shift();
+    // esquema
+    const{ctx,w:W,h:H}=setupCanvas($('rlcS'));const x0=W*0.15,x1=W*0.85,y0=H*0.2,y1=H*0.8,fg=cssv('--fg');
+    ctx.strokeStyle=fg;ctx.lineWidth=1.8;ctx.beginPath();ctx.rect(x0,y0,x1-x0,y1-y0);ctx.stroke();
+    const box=(x,yy,lab,vert)=>{ctx.fillStyle=cssv('--card');const bw=vert?26:54,bh=vert?54:26;ctx.fillRect(x-bw/2,yy-bh/2,bw,bh);ctx.strokeRect(x-bw/2,yy-bh/2,bw,bh);ctx.fillStyle=fg;ctx.font='bold 13px system-ui';ctx.textAlign='center';ctx.fillText(lab,x,yy+5);};
+    ctx.fillStyle=cssv('--card');ctx.beginPath();ctx.arc(x0,(y0+y1)/2,16,0,7);ctx.fill();ctx.stroke();ctx.fillStyle=fg;ctx.font='12px system-ui';ctx.textAlign='center';ctx.fillText('~',x0,(y0+y1)/2+4);
+    box((x0+x1)/2,y0,'R',false);box(x1,(y0+y1)/2,'L',true);box((x0+x1)/2,y1,'C',false);
+    // puntos de corriente
+    const per=2*((x1-x0)+(y1-y0));ph=(ph+y[1]*dt*120)%per;
+    ctx.fillStyle=cssv('--c2');for(let k=0;k<16;k++){let d=((ph+k*per/16)%per+per)%per,px,py;
+      if(d<x1-x0){px=x0+d;py=y0;}else if((d-=x1-x0)<y1-y0){px=x1;py=y0+d;}else if((d-=y1-y0)<x1-x0){px=x1-d;py=y1;}else{d-=x1-x0;px=x0;py=y1-d;}
+      ctx.beginPath();ctx.arc(px,py,3,0,7);ctx.fill();}
+    ctx.fillStyle=cssv('--muted');ctx.font='11px system-ui';ctx.textAlign='left';ctx.fillText('corriente i = C·dv/dt',8,14);
+    // Bode
+    const ws=Array.from({length:300},(_,i)=>Math.pow(10,-1+1.3*i/299)),mag=ws.map(o=>-20*Math.log10(Math.hypot(1-o*o,R*o)));
+    const P=plot($('rlcB'),[{x:ws.map(Math.log10),y:mag,color:cssv('--c1'),width:2.2}],{ymin:-30,ymax:22,xlabel:'log₁₀ ω',ylabel:'|H| (dB)'});
+    const mw=-20*Math.log10(Math.hypot(1-w*w,R*w));P.ctx.fillStyle=cssv('--c2');P.ctx.beginPath();P.ctx.arc(P.X(Math.log10(w)),P.Y(mw),5.5,0,7);P.ctx.fill();
+    plot($('rlcT'),[{x:hist.map(q=>q[0]),y:hist.map(q=>q[1]),color:cssv('--axis'),width:1.4},{x:hist.map(q=>q[0]),y:hist.map(q=>q[2]),color:cssv('--c1'),width:2.4}],{xmin:Math.max(0,t-HT),xmax:Math.max(HT,t),ymin:-4,ymax:4,xlabel:'t'});
+    const z=R/2,res=1/Math.hypot(1-w*w,R*w);
+    const txt=`Polos: $s=${(-z).toFixed(2)}\\pm${Math.sqrt(Math.max(0,1-z*z)).toFixed(2)}i$`+(z>=1?' (reales: sobreamortiguado)':'')+` · $\\zeta=R/2=${z.toFixed(2)}$ · ganancia en $\\omega_{in}$: $|H|=${res.toFixed(2)}$`+(sq?' (para la fundamental)':'')+'.';
+    if(txt!==lastTxt){lastTxt=txt;$('rread').innerHTML=txt;renderMath($('rread'));}
+  });
+})();
+
+/* ---------- 2. Root locus ---------- */
+function cubicRoots(a,b,c){ // raíces de s^3+a s^2+b s+c (Durand–Kerner)
+  let z=[[0.4,0.9],[-0.65,0.72],[-0.9,-0.6]];const f=s=>C.add(C.mul(C.add(C.mul(C.add(s,[a,0]),s),[b,0]),s),[c,0]);
+  for(let it=0;it<200;it++){z=z.map((zi,i)=>{let d=[1,0];z.forEach((zj,j)=>{if(i!==j)d=C.mul(d,C.sub(zi,zj));});return C.sub(zi,C.div(f(zi),d));});}
+  return z;}
+(function(){
+  const S0=-5,S1=1.5,W=4;const locus=[];for(let K=0.01;K<=16;K*=1.04)locus.push(...cubicRoots(4,3,K));
+  function draw(){const K=+$('rk').value,r=cubicRoots(4,3,K);const c=$('rl'),{ctx,w,h}=setupCanvas(c);
+    const X=s=>30+(s-S0)/(S1-S0)*(w-40),Y=o=>h/2-o/W*(h/2-14);
+    ctx.fillStyle=alpha(cssv('--c5'),.08);ctx.fillRect(X(0),0,w-X(0),h);
+    ctx.strokeStyle=cssv('--axis');ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(0,Y(0));ctx.lineTo(w,Y(0));ctx.moveTo(X(0),0);ctx.lineTo(X(0),h);ctx.stroke();
+    ctx.fillStyle=cssv('--axis');locus.forEach(z=>{ctx.beginPath();ctx.arc(X(z[0]),Y(z[1]),1.3,0,7);ctx.fill();});
+    [0,-1,-3].forEach(p=>{ctx.strokeStyle=cssv('--muted');ctx.lineWidth=1.5;const x=X(p),y=Y(0);ctx.beginPath();ctx.moveTo(x-5,y-5);ctx.lineTo(x+5,y+5);ctx.moveTo(x+5,y-5);ctx.lineTo(x-5,y+5);ctx.stroke();});
+    r.forEach(z=>{ctx.fillStyle=cssv('--c2');ctx.beginPath();ctx.arc(X(z[0]),Y(z[1]),6,0,7);ctx.fill();});
+    ctx.fillStyle=cssv('--muted');ctx.font='11px system-ui';ctx.textAlign='left';ctx.fillText('plano s · × = polos de G (K=0)',8,14);
+    const sim=rk4((t,y)=>[y[1],y[2],K*1-K*y[0]-3*y[1]-4*y[2]],[0,0,0],0,25,0.02);
+    plot($('rls'),[{x:sim.ts,y:sim.ys.map(q=>clamp(q[0],-3,4)),color:cssv('--c1'),width:2.2},{x:[0,25],y:[1,1],color:cssv('--axis'),width:1,dash:[4,3]}],{ymin:-0.5,ymax:2.2,xlabel:'t',ylabel:'salida (escalón)'});
+    const mx=Math.max(...r.map(z=>z[0]));
+    $('rlread').innerHTML=`$K=${K.toFixed(1)}$ · polo más a la derecha: $\\Real s=${mx.toFixed(3)}$ → `+(K<12-0.05?'<b>estable</b>':K>12+0.05?'<b>inestable</b>: la salida oscila con amplitud creciente':'<b>límite de estabilidad</b>: polos en $\\pm i\\sqrt3$, oscilación sostenida');
+    renderMath($('rlread'));}
+  bindInputs(['rk'],draw);lab(draw);
+  let on=false,tm=null;$('rkplay').addEventListener('click',()=>{on=!on;$('rkplay').textContent=on?'❚❚ Pausa':'▶ Animar K';
+    if(on){tm=setInterval(()=>{const s=$('rk');let k=+s.value+0.1;if(k>16)k=0.1;s.value=k.toFixed(1);s.dispatchEvent(new Event('input'));},60);}else clearInterval(tm);});
+})();
+
+/* ---------- 3. Membrana ---------- */
+(function(){
+  const M=7;let key='',A=[];
+  function coef(){const k=$('mmode').value;if(k===key)return;key=k;A=[];
+    if(k!=='hit'){A=[[+k[0],+k[1],1]];}
+    else{const x0=0.3,y0=0.35,s=0.12,n=40;for(let m=1;m<=M;m++)for(let q=1;q<=M;q++){let sum=0;for(let i=0;i<=n;i++)for(let j=0;j<=n;j++){const x=i/n,y=j/n;sum+=Math.exp(-((x-x0)**2+(y-y0)**2)/(2*s*s))*Math.sin(m*PI*x)*Math.sin(q*PI*y);}A.push([m,q,4*sum/(n*n)]);}
+      const mx=A.reduce((s,a)=>s+Math.abs(a[2]),0);A=A.map(a=>[a[0],a[1],a[2]/mx*1.6]);}
+    $('mread').innerHTML=k==='hit'?`Se suman ${A.length} modos. Cada uno oscila con su frecuencia $\\omega_{mn}\\propto\\sqrt{m^2+n^2}$, por eso la forma cambia de manera no periódica.`:`Modo $(${k[0]},${k[1]})$: $\\omega=\\pi\\sqrt{${k[0]**2+k[1]**2}}\\approx${(PI*Math.hypot(+k[0],+k[1])).toFixed(2)}$. Las <b>líneas nodales</b> (que no se mueven) son las rectas donde $\\sin(m\\pi x)$ o $\\sin(n\\pi y)$ valen cero.`;renderMath($('mread'));}
+  const c=$('mem'),v=View3D(c,{yaw:-0.7,pitch:0.6,scale:0.38,spin:0.05});let tm=0;
+  animate(c,dt=>{coef();tm+=dt*(+$('mspd').value);
+    const u=(x,y)=>{let s=0;for(const[m,n,a]of A)s+=a*Math.sin(m*PI*x)*Math.sin(n*PI*y)*Math.cos(PI*Math.hypot(m,n)*tm);return s;};
+    v.begin(dt);v.box([[-1.2,1.2],[-1.2,1.2],[0,0]]);
+    v.surface((x,y)=>[-1.2+2.4*x,-1.2+2.4*y,0.8*u(x,y)],0,1,30,0,1,30,(a,b,p)=>dmap(p[2]/0.6),{});
+    v.render();});
+})();
+
+/* ---------- 4. Calor en R ---------- */
+(function(){
+  const N=512,L=40,xs=Array.from({length:N},(_,i)=>-L/2+L*i/N),ks=Array.from({length:N},(_,i)=>2*PI*(i<N/2?i:i-N)/L);
+  const F={rect:x=>Math.abs(x)<2?1:0,two:x=>(Math.abs(x+4)<1?1:0)+(Math.abs(x-3)<0.6?1.4:0),spike:x=>Math.exp(-x*x/0.02)*3};
+  let key='',f0=[],fre=null,fim=null;const st=playToggle($('hplay'));let tm=0;
+  animate($('hx'),dt=>{const k=$('hf').value;if(k!==key){key=k;f0=xs.map(F[k]);fre=Float64Array.from(f0);fim=new Float64Array(N);fft(fre,fim,false);tm=0;}
+    if(st.on){tm+=dt*0.8;if(tm>6)tm=0;}
+    const re=new Float64Array(N),im=new Float64Array(N);for(let i=0;i<N;i++){const e=Math.exp(-ks[i]*ks[i]*tm);re[i]=fre[i]*e;im[i]=fim[i]*e;}
+    const mag=[],kk=[];for(let i=N/2+1;i<N;i++){kk.push(ks[i]);mag.push(Math.hypot(re[i],im[i])*L/N);}for(let i=0;i<=N/2;i++){kk.push(ks[i]);mag.push(Math.hypot(re[i],im[i])*L/N);}
+    fft(re,im,true);
+    plot($('hx'),[{x:xs,y:f0,color:cssv('--axis'),width:1.2,dash:[4,3]},{x:xs,y:Array.from(re),color:cssv('--c2'),width:2.4,fill:alpha(cssv('--c2'),.12)}],{xmin:-10,xmax:10,ymin:0,ymax:3.1,xlabel:'x',ylabel:`t = ${tm.toFixed(2)}`});
+    plot($('hw'),[{x:kk,y:mag,color:cssv('--c1'),width:2}],{xmin:-8,xmax:8,ymin:0,xlabel:'ω'});
+  });
+})();
+
+/* ---------- 5. Compresión 2D ---------- */
+(function(){
+  const N=128;let img=null,key='',FR=null,FI=null,order=null;
+  function makeImg(kind){const cv=document.createElement('canvas');cv.width=cv.height=N;const g=cv.getContext('2d');
+    if(kind==='txt'){g.fillStyle='#fff';g.fillRect(0,0,N,N);g.fillStyle='#000';g.font='bold 34px serif';g.textAlign='center';g.fillText('∑ e',N/2,48);g.fillStyle='#555';g.beginPath();g.arc(36,92,22,0,7);g.fill();g.fillStyle='#999';g.fillRect(72,72,40,40);g.strokeStyle='#000';g.lineWidth=3;g.beginPath();for(let x=0;x<N;x++)g.lineTo(x,120+4*Math.sin(x/4));g.stroke();}
+    else{for(let y=0;y<N;y++)for(let x=0;x<N;x++){const v=0.5+0.25*Math.sin(x/14)+0.15*Math.cos(y/9+x/30)+0.1*Math.exp(-((x-80)**2+(y-40)**2)/300);const c=Math.round(255*clamp(v,0,1));g.fillStyle=`rgb(${c},${c},${c})`;g.fillRect(x,y,1,1);}}
+    const d=g.getImageData(0,0,N,N).data;const a=new Float64Array(N*N);for(let i=0;i<N*N;i++)a[i]=d[4*i]/255;return a;}
+  function fft2(re,im,inv){const r=new Float64Array(N),i2=new Float64Array(N);
+    for(let y=0;y<N;y++){for(let x=0;x<N;x++){r[x]=re[y*N+x];i2[x]=im[y*N+x];}fft(r,i2,inv);for(let x=0;x<N;x++){re[y*N+x]=r[x];im[y*N+x]=i2[x];}}
+    for(let x=0;x<N;x++){for(let y=0;y<N;y++){r[y]=re[y*N+x];i2[y]=im[y*N+x];}fft(r,i2,inv);for(let y=0;y<N;y++){re[y*N+x]=r[y];im[y*N+x]=i2[y];}}}
+  function show(cv,arr,fn){cv.width=cv.height=N;const g=cv.getContext('2d'),id=g.createImageData(N,N);for(let i=0;i<N*N;i++){const c=fn(arr,i);id.data[4*i]=c[0];id.data[4*i+1]=c[1];id.data[4*i+2]=c[2];id.data[4*i+3]=255;}g.putImageData(id,0,0);}
+  function draw(){const k=$('imsrc').value;if(k!==key){key=k;img=makeImg(k);FR=Float64Array.from(img);FI=new Float64Array(N*N);fft2(FR,FI,false);
+      order=Array.from({length:N*N},(_,i)=>i).sort((a,b)=>Math.hypot(FR[b],FI[b])-Math.hypot(FR[a],FI[a]));}
+    const keep=Math.max(1,Math.round(N*N*(+$('imk').value)/100)),mask=new Uint8Array(N*N);for(let i=0;i<keep;i++)mask[order[i]]=1;
+    const re=new Float64Array(N*N),im=new Float64Array(N*N);for(let i=0;i<N*N;i++)if(mask[i]){re[i]=FR[i];im[i]=FI[i];}
+    fft2(re,im,true);
+    show($('imO'),img,(a,i)=>{const c=Math.round(255*a[i]);return[c,c,c];});
+    let lm=0;for(let i=0;i<N*N;i++)lm=Math.max(lm,Math.log1p(Math.hypot(FR[i],FI[i])));
+    show($('imF'),null,(a,i)=>{const y=Math.floor(i/N),x=i%N,j=((y+N/2)%N)*N+(x+N/2)%N;if(mask[j])return[255,255,255];return cmap(Math.log1p(Math.hypot(FR[j],FI[j]))/lm);});
+    show($('imR'),re,(a,i)=>{const c=Math.round(255*clamp(a[i],0,1));return[c,c,c];});
+    let e=0,n=0;for(let i=0;i<N*N;i++){e+=(re[i]-img[i])**2;n+=img[i]**2;}
+    $('imread').innerHTML=`Se guardan ${keep} de ${N*N} coeficientes. Error relativo: <b>${(100*Math.sqrt(e/n)).toFixed(2)} %</b>. La imagen suave se comprime mucho mejor que la de bordes nítidos: los bordes son "saltos" y necesitan muchas frecuencias altas (con efecto Gibbs alrededor).`;}
+  bindInputs(['imk','imsrc'],draw);lab(draw);
+})();
+
+/* ---------- 6. TCL ---------- */
+(function(){
+  const N=8192,L=80,dx=L/N;
+  const D={u:{f:x=>x>=0&&x<1?1:0,mu:0.5,sd:Math.sqrt(1/12)},e:{f:x=>x>=0?Math.exp(-x):0,mu:1,sd:1},b:{f:x=>0.5*(Math.exp(-((x-0.2)**2)/(2*0.0036))+Math.exp(-((x-0.8)**2)/(2*0.0036)))/Math.sqrt(2*PI*0.0036),mu:0.5,sd:Math.sqrt(0.09+0.0036)}};
+  function draw(){const d=D[$('cd').value],n=+$('cn').value;
+    // φ_X en la malla de frecuencias, elevado a n, luego invertir
+    const re=new Float64Array(N),im=new Float64Array(N);for(let i=0;i<N;i++){const x=i*dx;re[i]=d.f(x)*dx;} // soporte en [0, L)
+    fft(re,im,false);
+    for(let i=0;i<N;i++){const r=Math.hypot(re[i],im[i]),a=Math.atan2(im[i],re[i]),rn=Math.pow(r,n);re[i]=rn*Math.cos(n*a);im[i]=rn*Math.sin(n*a);}
+    const phr=Array.from(re),phi=Array.from(im);
+    fft(re,im,true);
+    const s=d.sd*Math.sqrt(n),m=d.mu*n,zx=[],zy=[];for(let i=0;i<N;i++){const x=i*dx;const z=(x-m)/s;if(z>-4.5&&z<4.5){zx.push(z);zy.push(re[i]/dx*s);}}
+    const g=lin(-4.5,4.5,300);
+    plot($('cltD'),[{x:g,y:g.map(z=>Math.exp(-z*z/2)/Math.sqrt(2*PI)),color:cssv('--axis'),width:1.6,dash:[4,3]},{x:zx,y:zy,color:cssv('--c1'),width:2.4,fill:alpha(cssv('--c1'),.12)}],{xmin:-4.5,xmax:4.5,ymin:0,ymax:Math.max(0.6,Math.min(2,Math.max(...zy)*1.05)),xlabel:'z'});
+    const wv=lin(-5,5,300);
+    plot($('cltF'),[{x:wv,y:wv.map(w=>Math.exp(-w*w/2)),color:cssv('--axis'),width:1.6,dash:[4,3]},{x:wv,y:wv.map(w=>{const om=w/s,k=Math.round(om*L/(2*PI));const i=((k%N)+N)%N;return Math.hypot(phr[i],phi[i]);}),color:cssv('--c4'),width:2.2}],{xmin:-5,xmax:5,ymin:0,ymax:1.1,xlabel:'ω'});
+  }
+  bindInputs(['cd','cn'],draw);lab(draw);
+  let on=false,tm=null;$('cplay').addEventListener('click',()=>{on=!on;$('cplay').textContent=on?'❚❚ Pausa':'▶ Animar n';
+    if(on){tm=setInterval(()=>{const s=$('cn');let k=+s.value+1;if(k>30)k=1;s.value=k;s.dispatchEvent(new Event('input'));},450);}else clearInterval(tm);});
+})();
+
+/* ---------- 7. Paquete cuántico ---------- */
+(function(){
+  const N=1024,L=120,xs=Array.from({length:N},(_,i)=>-L/2+L*i/N),ks=Array.from({length:N},(_,i)=>2*PI*(i<N/2?i:i-N)/L);
+  let P0r=null,P0i=null,tm=0,key='',fr=0;const st=playToggle($('qplay'));
+  function init(){const s=+$('qs').value,k0=+$('qk').value,x0=-30;const re=new Float64Array(N),im=new Float64Array(N);let nn=0;
+    for(let i=0;i<N;i++){const a=Math.exp(-((xs[i]-x0)**2)/(4*s*s));re[i]=a*Math.cos(k0*xs[i]);im[i]=a*Math.sin(k0*xs[i]);nn+=a*a;}
+    nn=Math.sqrt(nn*L/N);for(let i=0;i<N;i++){re[i]/=nn;im[i]/=nn;}fft(re,im,false);P0r=re;P0i=im;tm=0;}
+  $('qreset').addEventListener('click',()=>{key='';});
+  animate($('qm'),dt=>{const k=$('qs').value+'|'+$('qk').value;if(k!==key){key=k;init();}if(st.on){tm+=dt*2.5;if(tm>40)key='';}
+    const re=new Float64Array(N),im=new Float64Array(N);for(let i=0;i<N;i++){const ph=-ks[i]*ks[i]*tm/2,c=Math.cos(ph),s=Math.sin(ph);re[i]=P0r[i]*c-P0i[i]*s;im[i]=P0r[i]*s+P0i[i]*c;}
+    fft(re,im,true);const d=Array.from(re,(r,i)=>r*r+im[i]*im[i]);
+    plot($('qm'),[{x:xs,y:Array.from(re),color:alpha(cssv('--c1'),.8),width:1.2},{x:xs,y:d,color:cssv('--c4'),width:2.4,fill:alpha(cssv('--c4'),.15)}],{xmin:-45,xmax:55,ymin:-0.7,ymax:0.75,xlabel:'x',ylabel:`t = ${tm.toFixed(1)}`});
+    const s0=+$('qs').value,sig=s0*Math.sqrt(1+(tm/(2*s0*s0))**2);
+    if(fr++%15===0){$('qread').innerHTML=`Ancho teórico $\\sigma(t)=\\sigma_0\\sqrt{1+\\left(\\frac{t}{2\\sigma_0^2}\\right)^2}=${sig.toFixed(2)}$ · velocidad de grupo $=k_0=${(+$('qk').value).toFixed(1)}$`;
+    renderMath($('qread'));}
+  });
+})();
+</script>
+</body></html>

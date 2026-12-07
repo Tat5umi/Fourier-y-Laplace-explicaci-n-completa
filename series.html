@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Series de Fourier — Fourier y Laplace</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<link rel="stylesheet" href="assets/style.css"><script src="assets/common.js"></script>
+</head><body><main>
+
+<header class="hero">
+  <div class="kicker">Parte 1</div>
+  <h1>Series de Fourier</h1>
+  <p class="sub">Una función periódica se puede reconstruir sumando senos y cosenos de frecuencias $\omega_0, 2\omega_0, 3\omega_0,\dots$ Cada coeficiente es una proyección, igual que las componentes de un vector.</p>
+</header>
+<nav class="toc" id="toc"></nav>
+
+<h2 id="epiciclos">1. Primero, verlo: epiciclos</h2>
+<p>Cada término $a_n\cos nt+b_n\sin nt$ es un vector que gira con velocidad angular $n$. Si se encadenan todos los vectores, la punta del último dibuja la función. Los antiguos astrónomos hacían esto con los planetas; Fourier demostró que es un método universal.</p>
+<div class="lab"><span class="lbl">Laboratorio 2D animado</span>
+  <canvas id="epi" class="plot-lg"></canvas>
+  <div class="controls">
+    <label>Función <select id="efun"><option value="sq">Onda cuadrada</option><option value="saw">Diente de sierra</option><option value="tri">Triángulo |t|</option><option value="par">Parábola t²</option></select></label>
+    <label>Armónico máximo $N$ <input type="range" id="eN" min="1" max="40" step="1" value="5"><output></output></label>
+    <label>Velocidad <input type="range" id="esp" min="0.2" max="2.5" step="0.1" value="1"><output></output></label>
+    <button id="eplay"></button>
+  </div>
+  <p class="note">Con $N=1$ sólo hay un círculo y la salida es una sinusoide pura. Al aumentar $N$, los círculos pequeños corrigen los detalles. Las esquinas son lo más difícil de reproducir: necesitan círculos cada vez más pequeños y rápidos.</p>
+</div>
+
+<h2 id="ortogonalidad">2. La geometría: ortogonalidad</h2>
+<p>En el espacio de funciones de cuadrado integrable en $[-\pi,\pi]$ se define el producto interno</p>
+$$\langle f,g\rangle=\int_{-\pi}^{\pi}f(t)\,g(t)\dd t .$$
+<p>Con él, las funciones $1,\cos t,\sin t,\cos 2t,\sin 2t,\dots$ son <b>ortogonales</b>:</p>
+<div class="box thm"><span class="lbl">Relaciones de ortogonalidad</span>
+Para enteros $m,n\ge1$:
+$$\int_{-\pi}^{\pi}\cos mt\cos nt\dd t=\pi\,\delta_{mn},\qquad\int_{-\pi}^{\pi}\sin mt\sin nt\dd t=\pi\,\delta_{mn},\qquad\int_{-\pi}^{\pi}\cos mt\sin nt\dd t=0.$$
+</div>
+<details><summary>Demostración</summary><div>
+Con $\cos A\cos B=\tfrac12[\cos(A-B)+\cos(A+B)]$, si $m\neq n$ ambos términos integran $0$ sobre un periodo completo porque $\int_{-\pi}^{\pi}\cos kt\dd t=0$ para $k\neq0$ entero. Si $m=n$ queda $\tfrac12\int_{-\pi}^{\pi}(1+\cos 2nt)\dd t=\pi$. Los otros dos casos son análogos; el tercero también sale porque $\cos mt\sin nt$ es impar. <span class="qed">∎</span>
+</div></details>
+<p>Entonces, si $f=\frac{a_0}{2}+\sum (a_n\cos nt+b_n\sin nt)$, al hacer producto interno con $\cos mt$ todos los términos se anulan excepto uno. Es exactamente cómo se calculan las coordenadas de un vector en una base ortogonal: $c_k=\langle v,e_k\rangle/\langle e_k,e_k\rangle$.</p>
+
+<h2 id="coeficientes">3. Los coeficientes</h2>
+<div class="box def"><span class="lbl">Definición (periodo $2L$)</span>
+$$f(t)\sim\frac{a_0}{2}+\sum_{n=1}^{\infty}\left(a_n\cos\frac{n\pi t}{L}+b_n\sin\frac{n\pi t}{L}\right)$$
+$$a_n=\frac1L\int_{-L}^{L}f(t)\cos\frac{n\pi t}{L}\dd t,\qquad b_n=\frac1L\int_{-L}^{L}f(t)\sin\frac{n\pi t}{L}\dd t .$$
+</div>
+<div class="box def"><span class="lbl">Forma compleja</span>
+Con $e^{i\theta}=\cos\theta+i\sin\theta$ y $\omega_0=\pi/L$:
+$$f(t)\sim\sum_{n=-\infty}^{\infty}c_n e^{in\omega_0 t},\qquad c_n=\frac{1}{2L}\int_{-L}^{L}f(t)e^{-in\omega_0 t}\dd t,$$
+con $c_0=\tfrac{a_0}{2}$, $c_n=\tfrac{a_n-ib_n}{2}$, $c_{-n}=\overline{c_n}$ si $f$ es real. Esta forma es la que se generaliza a la <a href="fourier.html">transformada de Fourier</a> cuando $L\to\infty$.
+</div>
+<p><b>Atajos de simetría.</b> Si $f$ es par, $b_n=0$ (serie de cosenos). Si $f$ es impar, $a_n=0$ (serie de senos). En EDP se usa la <b>extensión par o impar</b> de una función dada en $[0,L]$ para obtener sólo cosenos o sólo senos.</p>
+
+<div class="box ej" data-steps><span class="lbl">Ejemplo paso a paso: onda cuadrada</span>
+<p>Sea $f(t)=-1$ en $(-\pi,0)$ y $f(t)=1$ en $(0,\pi)$, extendida con periodo $2\pi$.</p>
+<div class="step"><b>Paso 1 · simetría.</b> $f$ es impar, así que $a_n=0$ para todo $n$ (incluido $a_0$).</div>
+<div class="step"><b>Paso 2 · integral.</b> $b_n=\frac1\pi\int_{-\pi}^{\pi}f(t)\sin nt\dd t=\frac2\pi\int_0^\pi\sin nt\dd t=\frac{2}{\pi}\left[-\frac{\cos nt}{n}\right]_0^\pi=\frac{2}{n\pi}\big(1-(-1)^n\big).$</div>
+<div class="step"><b>Paso 3 · simplificar.</b> Si $n$ es par, $1-(-1)^n=0$. Si $n$ es impar, vale $2$. Entonces $b_n=\frac{4}{n\pi}$ para $n$ impar y $0$ para $n$ par.</div>
+<div class="step"><b>Paso 4 · resultado.</b> $$f(t)\sim\frac4\pi\left(\sin t+\frac{\sin 3t}{3}+\frac{\sin 5t}{5}+\cdots\right).$$</div>
+<div class="step"><b>Paso 5 · bonus.</b> Evaluando en $t=\pi/2$ (donde $f=1$): $1=\frac4\pi\left(1-\frac13+\frac15-\cdots\right)$, es decir, la serie de Leibniz $\frac\pi4=1-\frac13+\frac15-\cdots$</div>
+<div class="stepbar"><button class="primary next-step"></button><button class="reset-step">Reiniciar</button></div>
+</div>
+
+<h2 id="convergencia">4. Convergencia y fenómeno de Gibbs</h2>
+<div class="box thm"><span class="lbl">Teorema de Dirichlet</span>
+Si $f$ es $2\pi$-periódica y $C^1$ a trozos, la serie de Fourier converge en cada punto $t$ a
+$$\frac{f(t^+)+f(t^-)}{2}.$$
+En particular converge a $f(t)$ donde $f$ es continua, y al <b>punto medio del salto</b> en las discontinuidades.
+</div>
+<p>Hay tres tipos de convergencia que conviene distinguir:</p>
+<ul>
+<li><b>Puntual</b> (Dirichlet): punto a punto, bajo hipótesis de regularidad a trozos.</li>
+<li><b>Uniforme</b>: si $f$ es continua, periódica y $C^1$ a trozos. Nunca puede ser uniforme si $f$ tiene saltos, porque cada suma parcial es continua.</li>
+<li><b>En media cuadrática</b> ($L^2$): para <i>toda</i> $f\in L^2$, $\|f-S_N\|_2\to0$. Es la convergencia "natural".</li>
+</ul>
+<div class="lab"><span class="lbl">Laboratorio 2D</span>
+  <canvas id="gib" class="plot-lg"></canvas>
+  <div class="controls">
+    <label>Función <select id="gfun"><option value="sq">Onda cuadrada</option><option value="saw">Diente de sierra</option><option value="tri">Triángulo |t|</option><option value="par">Parábola t²</option></select></label>
+    <label>$N$ <input type="range" id="gN" min="1" max="80" step="1" value="9"><output></output></label>
+    <label><input type="checkbox" id="gzoom"> zoom al salto</label>
+  </div>
+  <div class="legend"><span style="--k:var(--axis)">$f$</span><span style="--k:var(--c1)">$S_N$</span><span style="--k:var(--c2)">error $f-S_N$</span></div>
+  <div class="readout" id="gread"></div>
+</div>
+<div class="box warn"><span class="lbl">El fenómeno de Gibbs</span>
+Cerca de un salto de tamaño $J$, el máximo de $S_N$ sobrepasa el valor de $f$ en aproximadamente
+$$\left(\frac1\pi\int_0^\pi\frac{\sin x}{x}\dd x-\frac12\right)J\approx 0.0895\,J,$$
+<b>sin importar qué tan grande sea $N$</b>. El pico se hace más angosto (y converge puntualmente), pero no más bajo. Con zoom se ve claramente.
+</div>
+
+<h2 id="parseval">5. Energía: identidad de Parseval</h2>
+<div class="box thm"><span class="lbl">Identidad de Parseval</span>
+Si $f\in L^2(-\pi,\pi)$:
+$$\frac1\pi\int_{-\pi}^{\pi}|f(t)|^2\dd t=\frac{a_0^2}{2}+\sum_{n=1}^{\infty}\left(a_n^2+b_n^2\right),\qquad\text{o bien}\qquad \frac1{2\pi}\int_{-\pi}^{\pi}|f|^2=\sum_{n\in\Z}|c_n|^2.$$
+</div>
+<p>Es el teorema de Pitágoras en dimensión infinita: la energía total es la suma de las energías de cada armónico. El laboratorio de arriba muestra qué porcentaje de la energía capturan los primeros $N$ armónicos.</p>
+<p><b>Suavidad ↔ decaimiento.</b> Cuanto más suave es $f$, más rápido decaen sus coeficientes:</p>
+<div class="tablewrap"><table>
+<tr><th>Regularidad de $f$ (periódica)</th><th>Decaimiento típico</th><th>Ejemplo</th></tr>
+<tr><td>Saltos</td><td>$|c_n|\sim 1/n$</td><td>cuadrada, diente de sierra</td></tr>
+<tr><td>Continua con esquinas</td><td>$|c_n|\sim 1/n^2$</td><td>triángulo $|t|$</td></tr>
+<tr><td>$C^{k}$ con $f^{(k)}$ de variación acotada</td><td>$|c_n|=O(1/n^{k+1})$</td><td>—</td></tr>
+<tr><td>Analítica</td><td>decaimiento exponencial</td><td>$1/(2-\cos t)$</td></tr>
+</table></div>
+<p>La razón: integrar por partes $k$ veces en la fórmula de $c_n$ saca un factor $1/(in)^k$ por cada derivada disponible.</p>
+
+<h2 id="cascada">6. Vista 3D: tiempo vs. frecuencia</h2>
+<p>La misma señal tiene dos descripciones. Al frente está la suma en el <b>dominio del tiempo</b>; detrás, cada armónico en su propio carril. Al fondo, las barras forman el <b>espectro</b>: rota la figura hasta mirar a lo largo del eje $t$ y verás sólo el espectro.</p>
+<div class="lab"><span class="lbl">Laboratorio 3D animado</span>
+  <canvas id="cas" class="v3d"></canvas>
+  <div class="controls">
+    <label>Función <select id="cfun"><option value="sq">Onda cuadrada</option><option value="saw">Diente de sierra</option><option value="tri">Triángulo |t|</option></select></label>
+    <label>Armónicos <input type="range" id="cN" min="3" max="15" step="1" value="9"><output></output></label>
+    <button id="cplay"></button>
+  </div>
+  <div class="readout" id="cread"></div>
+</div>
+
+<h2 id="calor">7. Para qué la inventó Fourier: la ecuación del calor</h2>
+<p>Una varilla de longitud $\pi$ con extremos a temperatura $0$ cumple</p>
+$$u_t=\kappa\,u_{xx},\qquad u(0,t)=u(\pi,t)=0,\qquad u(x,0)=f(x).$$
+<p>Separando variables, $u=X(x)T(t)$, cada modo $\sin nx$ evoluciona de forma independiente:</p>
+$$u(x,t)=\sum_{n=1}^{\infty}b_n\,e^{-\kappa n^2 t}\sin nx,\qquad b_n=\frac2\pi\int_0^\pi f(x)\sin nx\dd x .$$
+<p>El factor $e^{-\kappa n^2t}$ es la clave: <b>los armónicos altos mueren muchísimo más rápido</b> ($n=10$ decae 100 veces más rápido que $n=1$). Por eso el calor suaviza cualquier perfil, por abrupto que sea, y al final sólo queda la "joroba" $\sin x$.</p>
+<div class="lab"><span class="lbl">Laboratorio 3D + 2D animado</span>
+  <canvas id="heat3" class="v3d-sm"></canvas>
+  <div class="grid2">
+    <canvas id="heatp" class="plot-sm"></canvas>
+    <canvas id="heatb" class="plot-sm"></canvas>
+  </div>
+  <div class="controls">
+    <label>Perfil inicial <select id="hfun"><option value="step">Escalón</option><option value="two">Dos pulsos</option><option value="tri">Triángulo</option><option value="saw">Rampa</option></select></label>
+    <label>$\kappa$ <input type="range" id="hk" min="0.2" max="2" step="0.1" value="1"><output></output></label>
+    <button id="hplay"></button>
+  </div>
+  <div class="legend"><span style="--k:var(--c2)">perfil en el instante actual</span><span style="--k:var(--axis)">perfil inicial</span><span style="--k:var(--c1)">amplitudes $|b_n e^{-\kappa n^2 t}|$</span></div>
+  <div class="readout" id="hread"></div>
+</div>
+
+<h2 id="resumen">8. Resumen</h2>
+<div class="tablewrap"><table>
+<tr><th>Concepto</th><th>Qué dice</th></tr>
+<tr><td>Coeficientes</td><td>Proyecciones ortogonales sobre $\cos nt,\sin nt$ (o $e^{int}$).</td></tr>
+<tr><td>Dirichlet</td><td>Converge al punto medio del salto; a $f$ donde es continua.</td></tr>
+<tr><td>Gibbs</td><td>Sobreimpulso de aprox. 9 % del salto que no desaparece con $N$.</td></tr>
+<tr><td>Parseval</td><td>Energía en el tiempo = suma de energías de los armónicos.</td></tr>
+<tr><td>Suavidad</td><td>Más derivadas ⇒ coeficientes que decaen más rápido.</td></tr>
+<tr><td>Calor</td><td>Cada modo decae como $e^{-\kappa n^2 t}$: los detalles finos desaparecen primero.</td></tr>
+</table></div>
+
+<div class="pager" id="pager"></div>
+<footer>Referencias principales: Stein y Shakarchi, cap. 2–4; Boyce y DiPrima, cap. 10; Körner, partes I–II. Ver <a href="bibliografia.html">bibliografía</a>.</footer>
+</main>
+<script>
+liveOutputs({esp:v=>v.toFixed(1)+'×'});
+const PI=Math.PI;
+/* Catálogo de series en (-π,π): a0/2, a_n, b_n, f, energía (1/π)∫f², salto */
+const SER={
+  sq:{a0:0,a:n=>0,b:n=>n%2?4/(n*PI):0,f:x=>x>0?1:x<0?-1:0,E:2,J:2,sup:1,name:'onda cuadrada'},
+  saw:{a0:0,a:n=>0,b:n=>2*(n%2?1:-1)/n,f:x=>x,E:2*PI*PI/3,J:2*PI,sup:PI,name:'diente de sierra'},
+  tri:{a0:PI/2,a:n=>n%2?-4/(PI*n*n):0,b:n=>0,f:x=>Math.abs(x),E:2*PI*PI/3,J:0,name:'triángulo'},
+  par:{a0:PI*PI/3,a:n=>4*(n%2?-1:1)/(n*n),b:n=>0,f:x=>x*x,E:2*PI**4/5,J:0,name:'parábola'}
+};
+const wrap=x=>{x=((x+PI)%(2*PI)+2*PI)%(2*PI)-PI;return x;};
+function SN(s,N,x){let y=s.a0;for(let n=1;n<=N;n++){const a=s.a(n),b=s.b(n);if(a)y+=a*Math.cos(n*x);if(b)y+=b*Math.sin(n*x);}return y;}
+
+/* ---------- 1. Epiciclos ---------- */
+(function(){
+  const c=$('epi'),st=playToggle($('eplay'));let th=0,hist=[],key='';
+  animate(c,dt=>{
+    const s=SER[$('efun').value],N=+$('eN').value,sp=+$('esp').value;
+    const k=$('efun').value+N;if(k!==key){hist=[];key=k;}
+    if(st.on)th+=dt*sp;
+    const{ctx,w,h}=setupCanvas(c);const M=$('efun').value==='par'?PI*PI:$('efun').value==='tri'?PI:$('efun').value==='saw'?PI:1.2;
+    const R=h*0.36/M,cx=Math.min(w*0.27,h*0.55),cy=h/2;
+    // centro desplazado por a0
+    let x=cx,y=cy-0;let off=s.a0;
+    const ax=cssv('--axis'),c1=cssv('--c1'),c2=cssv('--c2'),mu=cssv('--muted');
+    ctx.lineWidth=1;
+    // y = a0 + Σ R_n sin(nθ+φ)
+    y=cy-off*R;
+    if(Math.abs(off)>1e-9){ctx.strokeStyle=ax;ctx.setLineDash([3,3]);ctx.beginPath();ctx.moveTo(cx,cy);ctx.lineTo(cx,y);ctx.stroke();ctx.setLineDash([]);}
+    for(let n=1;n<=N;n++){const a=s.a(n),b=s.b(n);const r=Math.hypot(a,b);if(r<1e-12)continue;const ph=Math.atan2(a,b),ang=n*th+ph;
+      const nx=x+r*R*Math.cos(ang),ny=y-r*R*Math.sin(ang);
+      ctx.strokeStyle=alpha(c1,.28);ctx.beginPath();ctx.arc(x,y,r*R,0,7);ctx.stroke();
+      ctx.strokeStyle=c1;ctx.lineWidth=1.4;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(nx,ny);ctx.stroke();ctx.lineWidth=1;x=nx;y=ny;}
+    const x0=Math.min(w*0.5,cx+h*0.5);
+    hist.unshift(y);if(hist.length>w-x0)hist.pop();
+    ctx.strokeStyle=ax;ctx.setLineDash([2,4]);ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x0,y);ctx.stroke();ctx.setLineDash([]);
+    ctx.strokeStyle=cssv('--grid');ctx.beginPath();ctx.moveTo(x0,cy);ctx.lineTo(w,cy);ctx.stroke();
+    ctx.strokeStyle=c2;ctx.lineWidth=2.2;ctx.beginPath();hist.forEach((yy,i)=>i?ctx.lineTo(x0+i,yy):ctx.moveTo(x0,yy));ctx.stroke();
+    ctx.fillStyle=c2;ctx.beginPath();ctx.arc(x,y,3.5,0,7);ctx.fill();ctx.beginPath();ctx.arc(x0,y,3.5,0,7);ctx.fill();
+    ctx.fillStyle=mu;ctx.font='12px system-ui';ctx.textAlign='left';ctx.fillText(`${N} armónico${N>1?'s':''} → ${s.name}`,8,16);
+  });
+})();
+
+/* ---------- 4. Gibbs ---------- */
+function drawGibbs(){
+  const s=SER[$('gfun').value],N=+$('gN').value,zoom=$('gzoom').checked;
+  const fk=$('gfun').value,disc=s.J>0;
+  let a=-PI,b=PI;if(zoom&&disc){const x0=fk==='sq'?0:PI;a=x0-0.9;b=x0+0.9;}
+  const xs=lin(a,b,1600);
+  const f=xs.map(x=>{const xx=wrap(x);return Math.abs(Math.abs(xx)-PI)<1e-9&&fk==='saw'?NaN:s.f(xx);});
+  const S=xs.map(x=>SN(s,N,x));
+  plot($('gib'),[{x:xs,y:f,color:cssv('--axis'),width:2},{x:xs,y:xs.map((_,i)=>f[i]-S[i]),color:cssv('--c2'),width:1.2},{x:xs,y:S,color:cssv('--c1'),width:2}],{xticks:zoom&&disc?undefined:piTicks});
+  // energía capturada
+  let e=s.a0*s.a0*2;for(let n=1;n<=N;n++)e+=s.a(n)**2+s.b(n)**2;
+  let txt=`Energía capturada (Parseval): <b>${(100*e/s.E).toFixed(3)} %</b>. `;
+  if(disc){let mx=-1e9;const lo=fk==='sq'?0:0.5,hi=fk==='sq'?PI/2:PI;for(let i=1;i<4000;i++){const x=lo+(hi-lo)*i/4000;mx=Math.max(mx,SN(s,N,x));}
+    const ov=(mx-s.sup)/s.J;txt+=`Sobreimpulso cerca del salto: <b>${(100*ov).toFixed(2)} %</b> del salto (límite teórico ≈ 8.95 %).`;}
+  else{let me=0;for(let i=0;i<=2000;i++){const x=-PI+2*PI*i/2000;me=Math.max(me,Math.abs(s.f(x)-SN(s,N,x)));}
+    txt+=`Error máximo $\\|f-S_N\\|_\\infty$ = <b>${me.toExponential(2)}</b>: la función es continua, así que la convergencia es uniforme.`;}
+  $('gread').innerHTML=txt;renderMath($('gread'));
+}
+bindInputs(['gfun','gN','gzoom'],drawGibbs);lab(drawGibbs);
+
+/* ---------- 6. Cascada 3D ---------- */
+(function(){
+  const c=$('cas'),v=View3D(c,{yaw:-0.95,pitch:0.38,scale:0.34}),st=playToggle($('cplay'));let tm=0;
+  animate(c,dt=>{
+    if(st.on)tm+=dt;
+    const fk=$('cfun').value,s=SER[fk],Nmax=+$('cN').value;
+    const terms=[];for(let n=1;terms.length<Nmax&&n<200;n++){const r=Math.hypot(s.a(n),s.b(n));if(r>1e-12)terms.push(n);}
+    const K=terms.length,k=Math.min(K,1+Math.floor(tm/0.8)%(K+3));
+    const M=fk==='sq'?1.2:PI,sc=0.75/M,X=x=>x/PI*1.4,yl=i=>-0.95+2.1*(i+1)/K;
+    v.begin(dt);const c1=cssv('--c1'),c2=cssv('--c2'),c4=cssv('--c4'),mu=cssv('--muted');
+    v.floorGrid([[-1.4,1.4],[-1.3,1.25]],8,-1);
+    v.text([-1.6,-1.3,0],'suma',c2,'12px system-ui');v.text([1.75,0,-1.05],'espectro',c4,'12px system-ui');v.text([0,-1.45,-1.05],'t',mu,'italic 13px serif');v.text([1.6,1.35,-1.05],'n',mu,'italic 13px serif');
+    const xs=lin(-PI,PI,180);
+    // armónicos
+    terms.forEach((n,i)=>{const a=s.a(n),b=s.b(n),on=i<k;const y=yl(i);
+      v.line(xs.map(x=>[X(x),y,sc*(a*Math.cos(n*x)+b*Math.sin(n*x))]),on?cmapStr(i/(K-1||1)):alpha(mu,.5),on?1.6:1,on?1:.35);
+      const R=Math.hypot(a,b);v.seg([1.5,y,-1],[1.5,y,-1+R*sc*1.3],on?c4:alpha(mu,.4),on?4:2);
+      v.text([1.62,y,-1+R*sc*1.3+0.08],''+n,mu,'10px system-ui');});
+    // suma
+    let Sk=xs.map(x=>{let y=s.a0;for(let i=0;i<k;i++){const n=terms[i];y+=s.a(n)*Math.cos(n*x)+s.b(n)*Math.sin(n*x);}return y;});
+    v.line(xs.map((x,i)=>[X(x),-1.3,sc*(Sk[i]-0)]),c2,2.8);
+    v.line(xs.map(x=>[X(x),-1.3,sc*s.f(x)]),alpha(mu,.6),1,.6);
+    v.render();
+    $('cread').textContent=`Sumando ${k} de ${K} armónicos (n = ${terms.slice(0,k).join(', ')})`;
+  });
+  function cmapStr(x){const c=cmap(0.15+0.75*x);return`rgb(${c[0]},${c[1]},${c[2]})`;}
+})();
+
+/* ---------- 7. Calor ---------- */
+(function(){
+  const NB=60,F={step:x=>(x>PI/4&&x<3*PI/4)?1:0,two:x=>(x>0.4&&x<0.9)||(x>2.0&&x<2.6)?1:0,tri:x=>1-Math.abs(x-PI/2)/(PI/2),saw:x=>x/PI*(x<PI-0.15?1:(PI-x)/0.15)};
+  let key='',B=[];
+  function coef(){const fk=$('hfun').value;if(fk===key)return;key=fk;const f=F[fk];B=[0];const M=3000;
+    for(let n=1;n<=NB;n++){let s=0;for(let i=0;i<=M;i++){const x=PI*i/M,w=(i===0||i===M)?1:(i%2?4:2);s+=w*f(x)*Math.sin(n*x);}B.push(2/PI*s*PI/M/3);}}
+  const u=(x,t,k)=>{let s=0;for(let n=1;n<=NB;n++){const e=Math.exp(-k*n*n*t);if(e<1e-7)break;s+=B[n]*e*Math.sin(n*x);}return s;};
+  const c=$('heat3'),v=View3D(c,{yaw:-0.7,pitch:0.5,scale:0.36,spin:0.06}),st=playToggle($('hplay'));let tm=0;const TM=1.2;
+  animate(c,dt=>{coef();const k=+$('hk').value;if(st.on)tm=(tm+dt*0.25)%TM;
+    const tt=x=>x;// tiempo con escala raíz para ver mejor el inicio
+    const tOf=y=>TM*y*y;
+    v.begin(dt);
+    v.floorGrid([[-1.3,1.3],[-1,1.1]],8,0);
+    v.surface((xx,yy)=>{const x=xx,t=tOf(yy);return[x/PI*2.6-1.3,-1+2.1*yy,0.9*u(x,t,k)];},0,PI,40,0,1,28,(a,b,p)=>cmap(clamp(p[2]/0.9,0,1)),{alpha:.96});
+    const ycur=Math.sqrt(tm/TM);
+    const prof=lin(0,PI,120).map(x=>[x/PI*2.6-1.3,-1+2.1*ycur,0.9*u(x,tm,k)+0.01]);
+    v.line(prof,cssv('--c2'),3);
+    v.text([-1.45,-1,0],'t = 0',cssv('--muted'));v.text([1.45,1.15,0],'t',cssv('--muted'),'italic 13px serif');v.text([0,-1.2,0],'x',cssv('--muted'),'italic 13px serif');
+    v.render();
+    const xs=lin(0,PI,300);
+    plot($('heatp'),[{x:xs,y:xs.map(x=>F[$('hfun').value](x)),color:cssv('--axis'),width:1.2,dash:[4,3]},{x:xs,y:xs.map(x=>u(x,tm,k)),color:cssv('--c2'),width:2.4}],{ymin:-0.2,ymax:1.15,xlabel:'x'});
+    const ns=Array.from({length:20},(_,i)=>i+1);
+    plot($('heatb'),[{x:ns,y:ns.map(n=>Math.abs(B[n]*Math.exp(-k*n*n*tm))),color:cssv('--c1'),stems:true}],{ymin:0,ymax:1.4,xmin:0,xmax:21,xlabel:'n'});
+    $('hread').innerHTML=`t = ${tm.toFixed(3)} · amplitud del modo 1: ${Math.abs(B[1]*Math.exp(-k*tm)).toFixed(3)} · modo 5: ${Math.abs(B[5]*Math.exp(-25*k*tm)).toExponential(1)}`;
+  });
+})();
+</script>
+</body></html>

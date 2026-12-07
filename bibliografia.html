@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bibliografía — Fourier y Laplace</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<link rel="stylesheet" href="assets/style.css"><script src="assets/common.js"></script>
+</head><body><main>
+
+<header class="hero">
+  <div class="kicker">Referencias</div>
+  <h1>Bibliografía y ruta de estudio</h1>
+  <p class="sub">Libros organizados por tema, con qué aporta cada uno y qué nivel exige. Las referencias a capítulos son aproximadas y dependen de la edición.</p>
+</header>
+<nav class="toc" id="toc"></nav>
+
+<h2 id="nucleo">1. Núcleo</h2>
+<div class="tablewrap"><table>
+<tr><th>Libro</th><th>Qué cubre</th><th>Nivel</th></tr>
+<tr><td><b>E. M. Stein y R. Shakarchi</b>, <i>Fourier Analysis: An Introduction</i>. Princeton University Press, 2003.</td><td>Series de Fourier y convergencia (cap. 2–3), aplicaciones (cap. 4), transformada en $\R$ y $\R^d$ (cap. 5–6), análisis de Fourier finito (cap. 7).</td><td><span class="tag">riguroso</span></td></tr>
+<tr><td><b>B. Osgood</b>, <i>Lectures on the Fourier Transform and Its Applications</i>. AMS, 2019.</td><td>Transformada, convolución, distribuciones y delta, muestreo, DFT y FFT, con énfasis en señales e imágenes.</td><td><span class="tag">aplicado</span></td></tr>
+<tr><td><b>J. L. Schiff</b>, <i>The Laplace Transform: Theory and Applications</i>. Springer (UTM), 1999.</td><td>Existencia, propiedades, aplicaciones a EDO, EDP e integrales; inversión compleja (Bromwich).</td><td><span class="tag">intermedio</span></td></tr>
+<tr><td><b>W. E. Boyce y R. C. DiPrima</b>, <i>Ecuaciones diferenciales y problemas con valores en la frontera</i>. Limusa / Wiley.</td><td>Laplace aplicada a EDO con escalones e impulsos (cap. 6), series de Fourier y separación de variables (cap. 10).</td><td><span class="tag">curso EDO</span></td></tr>
+<tr><td><b>A. V. Oppenheim y A. S. Willsky</b>, <i>Señales y sistemas</i>. Prentice Hall.</td><td>Series y transformada de Fourier (continua y discreta), Laplace con región de convergencia y polos (cap. 9), transformada $Z$ (cap. 10).</td><td><span class="tag">ingeniería</span></td></tr>
+</table></div>
+
+<h2 id="relacionados">2. Temas relacionados</h2>
+<div class="tablewrap"><table>
+<tr><th>Tema</th><th>Libro</th><th>Para qué</th></tr>
+<tr><td>Historia y aplicaciones</td><td><b>T. W. Körner</b>, <i>Fourier Analysis</i>. Cambridge University Press, 1988.</td><td>Capítulos cortos que mezclan rigor, historia y usos. Ideal para leer por gusto.</td></tr>
+<tr><td>Variable compleja</td><td><b>J. W. Brown y R. V. Churchill</b>, <i>Variable compleja y aplicaciones</i>. McGraw-Hill.</td><td>Residuos, lema de Jordan e inversión de Laplace.</td></tr>
+<tr><td>EDP</td><td><b>W. A. Strauss</b>, <i>Partial Differential Equations: An Introduction</i>. Wiley.</td><td>Calor, ondas y Laplace; métodos de Fourier y transformadas.</td></tr>
+<tr><td>EDP aplicadas</td><td><b>R. Haberman</b>, <i>Applied Partial Differential Equations</i>. Pearson.</td><td>Series de Fourier, Sturm–Liouville, transformadas y flujo de tráfico.</td></tr>
+<tr><td>Control</td><td><b>K. Ogata</b>, <i>Ingeniería de control moderna</i>. Pearson.</td><td>Función de transferencia, Routh–Hurwitz, lugar de las raíces, Bode.</td></tr>
+<tr><td>Tablas y física</td><td><b>R. N. Bracewell</b>, <i>The Fourier Transform and Its Applications</i>. McGraw-Hill.</td><td>Pares de transformadas, imagen, difracción.</td></tr>
+<tr><td>Referencia general</td><td><b>E. Kreyszig</b>, <i>Matemáticas avanzadas para ingeniería</i>. Limusa / Wiley.</td><td>Laplace, Fourier y EDP en un solo volumen.</td></tr>
+<tr><td>Análisis (más adelante)</td><td><b>Y. Katznelson</b>, <i>An Introduction to Harmonic Analysis</i>. Cambridge University Press.</td><td>Análisis armónico abstracto: el paso siguiente después de Stein y Shakarchi.</td></tr>
+<tr><td>Wavelets</td><td><b>S. Mallat</b>, <i>A Wavelet Tour of Signal Processing</i>. Academic Press.</td><td>Tiempo-frecuencia más allá del espectrograma.</td></tr>
+<tr><td>Finanzas</td><td><b>P. Wilmott, S. Howison y J. Dewynne</b>, <i>The Mathematics of Financial Derivatives</i>. Cambridge University Press.</td><td>Black–Scholes y su reducción a la ecuación del calor.</td></tr>
+</table></div>
+
+<h2 id="mapa">3. Qué leer para cada sección del sitio</h2>
+<div class="tablewrap"><table>
+<tr><th>Sección del sitio</th><th>Lectura principal</th><th>Complemento</th></tr>
+<tr><td><a href="series.html">Series de Fourier</a></td><td>Stein y Shakarchi, cap. 2–4</td><td>Boyce y DiPrima, cap. 10; Körner</td></tr>
+<tr><td><a href="fourier.html">Transformada de Fourier</a></td><td>Stein y Shakarchi, cap. 5</td><td>Osgood (convolución, delta, muestreo, DFT)</td></tr>
+<tr><td><a href="laplace.html">Transformada de Laplace</a></td><td>Schiff, cap. 1–2; Boyce y DiPrima, cap. 6</td><td>Schiff, cap. 4 y Brown y Churchill (inversión)</td></tr>
+<tr><td><a href="aplicaciones.html">Aplicaciones</a></td><td>Oppenheim y Willsky; Ogata</td><td>Strauss, Haberman, Wilmott et al.</td></tr>
+</table></div>
+
+<h2 id="ruta">4. Ruta de estudio sugerida</h2>
+<ol>
+<li><b>Herramienta:</b> Boyce y DiPrima (Laplace, cap. 6) mientras ves Ecuaciones Diferenciales.</li>
+<li><b>Intuición:</b> Osgood (los primeros capítulos) y los laboratorios de este sitio.</li>
+<li><b>Rigor:</b> Stein y Shakarchi, cap. 1–5, haciendo los ejercicios.</li>
+<li><b>Variable compleja:</b> Brown y Churchill o Schiff, cap. 3–4, para entender la inversión de Laplace.</li>
+<li><b>EDP:</b> Strauss o Haberman cuando veas ecuaciones en derivadas parciales.</li>
+<li><b>Más adelante:</b> Katznelson, Mallat o teoría de distribuciones, según hacia dónde vayas.</li>
+</ol>
+
+<h2 id="linea">5. Recursos en línea</h2>
+<ul>
+<li><b>3Blue1Brown</b>, <i>But what is the Fourier Transform? A visual introduction</i> (YouTube, 2018). La "máquina de enrollar" de la <a href="fourier.html#enrollar">parte 2</a> está inspirada en este video.</li>
+<li><b>Stanford EE261</b>, <i>The Fourier Transform and its Applications</i>, curso de Brad Osgood con videos y notas: <a href="https://see.stanford.edu/Course/EE261">see.stanford.edu/Course/EE261</a>.</li>
+<li><b>MIT OCW 18.03</b>, <i>Differential Equations</i>: Laplace, series de Fourier y applets: <a href="https://ocw.mit.edu/courses/18-03-differential-equations-spring-2010/">ocw.mit.edu</a>.</li>
+</ul>
+
+<div class="pager" id="pager"></div>
+<footer>Sitio de estudio personal. Los textos son resúmenes propios; ninguna parte reproduce los libros citados.</footer>
+</main></body></html>

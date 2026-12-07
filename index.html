@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fourier y Laplace — explicación completa e interactiva</title>
+<meta name="description" content="Series de Fourier, transformada de Fourier y transformada de Laplace explicadas con animaciones 2D y 3D interactivas.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<link rel="stylesheet" href="assets/style.css"><script src="assets/common.js"></script>
+</head><body><main>
+
+<header class="hero">
+  <div class="kicker">Ingeniería Matemática · recurso interactivo</div>
+  <h1>Fourier y Laplace: la idea de descomponer en exponenciales</h1>
+  <p class="sub">Todo este sitio gira alrededor de una sola función, $e^{st}$ con $s=\sigma+i\omega$. Fourier se queda con las oscilaciones puras ($\sigma=0$); Laplace permite además que crezcan o decaigan.</p>
+</header>
+
+<div class="lab">
+  <span class="lbl">Laboratorio 3D</span>
+  <h3 style="margin-top:4px">La espiral $e^{st}$</h3>
+  <p class="note">Eje horizontal: tiempo $t$. Los otros dos ejes son la parte real y la imaginaria. Con $\sigma=0$ es una hélice perfecta (Fourier). Con $\sigma\neq0$ la hélice se abre o se cierra (Laplace). Las sombras son $\Real(e^{st})=e^{\sigma t}\cos\omega t$ (suelo) y $\Imag(e^{st})=e^{\sigma t}\sin\omega t$ (pared).</p>
+  <canvas id="hero3d" class="v3d"></canvas>
+  <div class="controls">
+    <label>$\sigma$ <input type="range" id="hs" min="-0.25" max="0.25" step="0.01" value="0"><output></output></label>
+    <label>$\omega$ <input type="range" id="hw" min="0.5" max="3" step="0.05" value="1.5"><output></output></label>
+    <button id="hplay"></button>
+  </div>
+  <div class="readout" id="hread"></div>
+</div>
+
+<nav class="toc" id="toc"></nav>
+
+<h2 id="idea">1. La idea central</h2>
+<p>Una <b>transformada integral</b> toma una función $f$ y produce otra función $F$ midiendo "cuánto se parece" $f$ a cada función de una familia de referencia:</p>
+$$F(\text{parámetro})=\int f(t)\,\overline{\text{(función de referencia)}}\,\dd t .$$
+<p>Las exponenciales $e^{st}$ son la familia preferida porque son <b>autofunciones de la derivada</b> y de todo sistema lineal invariante en el tiempo:</p>
+$$\frac{\dd}{\dd t}e^{st}=s\,e^{st}.$$
+<p>Por eso, al escribir una señal como "suma" de exponenciales, derivar se vuelve multiplicar por $s$ (o por $i\omega$), y una ecuación diferencial lineal se vuelve una ecuación algebraica. Esa es la razón práctica de todo lo que sigue.</p>
+
+<div class="box thm"><span class="lbl">La misma idea, cuatro versiones</span>
+<div class="tablewrap"><table>
+<tr><th>Herramienta</th><th>Señal</th><th>Se descompone en</th><th>Fórmula</th></tr>
+<tr><td><a href="series.html">Serie de Fourier</a></td><td>periódica, periodo $T$</td><td>frecuencias discretas $n\omega_0$</td><td>$c_n=\frac1T\int_0^T f(t)e^{-in\omega_0 t}\dd t$</td></tr>
+<tr><td><a href="fourier.html">Transformada de Fourier</a></td><td>en $\R$, integrable</td><td>todas las frecuencias $\omega\in\R$</td><td>$\hat f(\omega)=\int_{-\infty}^{\infty}f(t)e^{-i\omega t}\dd t$</td></tr>
+<tr><td><a href="fourier.html#dft">DFT / FFT</a></td><td>$N$ muestras</td><td>$N$ frecuencias</td><td>$X_k=\sum_{n=0}^{N-1}x_n e^{-2\pi i kn/N}$</td></tr>
+<tr><td><a href="laplace.html">Transformada de Laplace</a></td><td>en $[0,\infty)$, orden exponencial</td><td>exponenciales complejas $e^{st}$</td><td>$F(s)=\int_0^\infty f(t)e^{-st}\dd t$</td></tr>
+</table></div>
+<p style="margin:6px 0 0">La transformada $Z$ es a la DFT lo que Laplace es a Fourier: la versión discreta con $z=e^{sT}$ en todo el plano complejo.</p>
+</div>
+
+<h2 id="mapa">2. Mapa del sitio</h2>
+<div class="grid2 cards">
+  <a class="navcard" href="series.html"><b>Series de Fourier</b><span>Epiciclos, sumas parciales, fenómeno de Gibbs, cascada 3D de armónicos y la ecuación del calor.</span></a>
+  <a class="navcard" href="fourier.html"><b>Transformada de Fourier</b><span>Máquina de enrollar, pares de transformadas, incertidumbre, convolución animada, muestreo y FFT.</span></a>
+  <a class="navcard" href="laplace.html"><b>Transformada de Laplace</b><span>Superficie $|F(s)|$ en 3D, región de convergencia, polos ↔ respuesta en el tiempo, EDO paso a paso.</span></a>
+  <a class="navcard" href="aplicaciones.html"><b>Aplicaciones</b><span>Circuitos RLC, diagramas de Bode, calor en 3D, compresión, teorema central del límite.</span></a>
+  <a class="navcard" href="ejercicios.html"><b>Ejercicios</b><span>Problemas graduados con solución desplegable.</span></a>
+  <a class="navcard" href="bibliografia.html"><b>Bibliografía</b><span>Libros por tema y ruta de estudio.</span></a>
+</div>
+
+<h2 id="relacion">3. Cómo se relacionan Fourier y Laplace</h2>
+<p>Si $f(t)=0$ para $t&lt;0$, la transformada de Laplace evaluada en $s=\sigma+i\omega$ es la transformada de Fourier de $f$ amortiguada:</p>
+$$F(\sigma+i\omega)=\int_0^\infty \big(f(t)e^{-\sigma t}\big)e^{-i\omega t}\dd t=\Fou\{f(t)e^{-\sigma t}\,u(t)\}(\omega).$$
+<ul>
+<li>El factor $e^{-\sigma t}$ <b>doma</b> funciones que crecen (como $e^{t}$ o $t^2$), que no tienen transformada de Fourier clásica.</li>
+<li>Si la recta $\sigma=0$ (el eje imaginario) está dentro de la región de convergencia, entonces $\hat f(\omega)=F(i\omega)$: <b>Fourier es Laplace restringida al eje imaginario.</b> Esto se ve en 3D en la <a href="laplace.html#superficie">superficie de Laplace</a>.</li>
+<li>Fourier es la herramienta natural para el <b>régimen permanente</b> y el análisis espectral; Laplace, para <b>transitorios</b> con condiciones iniciales y para la estabilidad.</li>
+</ul>
+
+<h2 id="historia">4. Un poco de historia</h2>
+<div class="timeline">
+  <div><b>1770–1780s.</b> Euler y Laplace usan integrales del tipo $\int f(x)e^{-ax}\dd x$ para resolver ecuaciones diferenciales y en probabilidad.</div>
+  <div><b>1807–1822.</b> Joseph Fourier presenta su teoría del calor y afirma que "cualquier" función puede escribirse como serie trigonométrica. Lagrange y otros desconfían; la discusión sobre convergencia se prolonga un siglo.</div>
+  <div><b>1829.</b> Dirichlet da las primeras condiciones suficientes de convergencia de la serie de Fourier.</div>
+  <div><b>1880–1890s.</b> Oliver Heaviside resuelve circuitos tratando $\frac{d}{dt}$ como una letra $p$ (cálculo operacional). Funciona, pero sin justificación rigurosa.</div>
+  <div><b>1898.</b> Gibbs describe el sobreimpulso de aprox. 9 % en las discontinuidades (lo había notado Wilbraham en 1848).</div>
+  <div><b>1916–1930s.</b> Bromwich, Carson y Doetsch justifican el método de Heaviside con la transformada de Laplace y la integral de inversión compleja.</div>
+  <div><b>1945–1950.</b> Laurent Schwartz crea la teoría de distribuciones: la delta de Dirac y la transformada de funciones como $1$ o $\cos t$ quedan bien definidas.</div>
+  <div><b>1965.</b> Cooley y Tukey publican la FFT ($O(N\log N)$). La idea ya estaba en notas inéditas de Gauss (c. 1805).</div>
+</div>
+
+<h2 id="uso">5. Cómo usar este sitio</h2>
+<ul>
+<li>Las cajas moradas son <b>laboratorios</b>: mueve los controles y observa. En 3D, arrastra para rotar (doble clic para reanudar el giro automático).</li>
+<li>Las cajas azules son teoremas, las verdes definiciones, las naranjas ejemplos.</li>
+<li>Las demostraciones están en desplegables para no cortar la lectura.</li>
+<li>Orden recomendado: Series → Fourier → Laplace → Aplicaciones → Ejercicios.</li>
+</ul>
+
+<div class="pager" id="pager"></div>
+<footer>Recurso de estudio de Juan Pablo Vega Ruiz · Ingeniería Matemática. Hecho con HTML, canvas y KaTeX, sin dependencias de dibujo externas.</footer>
+</main>
+<script>
+liveOutputs();
+(function(){
+  const c=$('hero3d'),v=View3D(c,{yaw:-0.55,pitch:0.32,scale:0.33});
+  const st=playToggle($('hplay'));let tt=0;
+  animate(c,dt=>{ if(st.on) tt+=dt;
+    const s=+$('hs').value,w=+$('hw').value,A=0.5,T=6;
+    v.begin(dt);const X=t=>t/T*1.5;
+    const mu=cssv('--muted'),c1=cssv('--c1'),c2=cssv('--c2'),c3=cssv('--c3');
+    v.floorGrid([[-1.5,1.5],[-1.2,1.2]],10,-1.2);
+    v.axes(['t','Re','Im'],[[-1.6,1.7],[-1.2,1.3],[-1.2,1.3]]);
+    const P=[],Sh1=[],Sh2=[];
+    for(let i=0;i<=500;i++){const t=-T+2*T*i/500,r=A*Math.exp(s*t),re=r*Math.cos(w*t),im=r*Math.sin(w*t);
+      const ok=Math.abs(re)<1.25&&Math.abs(im)<1.25;
+      P.push(ok?[X(t),re,im]:null);Sh1.push(ok?[X(t),re,-1.2]:null);Sh2.push(ok?[X(t),1.2,im]:null);}
+    v.line(Sh1,c2,1.6,.55);v.line(Sh2,c3,1.6,.55);v.line(P,c1,2.6);
+    // envolvente
+    if(Math.abs(s)>0.005){const E1=[],E2=[];for(let i=0;i<=80;i++){const t=-T+2*T*i/80,r=A*Math.exp(s*t);E1.push(r<1.25?[X(t),0,r]:null);E2.push(r<1.25?[X(t),0,-r]:null);}v.line(E1,mu,1,.5);v.line(E2,mu,1,.5);}
+    const t0=-T+((tt*1.2)%(2*T)),r0=A*Math.exp(s*t0),p0=[X(t0),r0*Math.cos(w*t0),r0*Math.sin(w*t0)];
+    if(Math.abs(p0[1])<1.25&&Math.abs(p0[2])<1.25){
+      v.seg([X(t0),0,0],p0,cssv('--fg'),2);v.point(p0,c1,5);
+      v.seg(p0,[p0[0],p0[1],-1.2],mu,1,.4);v.point([p0[0],p0[1],-1.2],c2,4);
+      v.seg(p0,[p0[0],1.2,p0[2]],mu,1,.4);v.point([p0[0],1.2,p0[2]],c3,4);}
+    v.render();
+  });
+  const rd=()=>{const s=+$('hs').value,w=+$('hw').value;
+    $('hread').innerHTML=`$s=${s.toFixed(2)}${w>=0?'+':''}${w.toFixed(2)}i$ · `+(Math.abs(s)<0.005?'<b>$\\sigma=0$: oscilación pura.</b> Es la familia que usa Fourier.':s<0?'<b>$\\sigma<0$: espiral que decae.</b> Así se ve un modo estable (polo en el semiplano izquierdo).':'<b>$\\sigma>0$: espiral que crece.</b> Un polo aquí significa inestabilidad.');renderMath($('hread'));};
+  bindInputs(['hs','hw'],rd);lab(rd);
+})();
+</script>
+</body></html>
