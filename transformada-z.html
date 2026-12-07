@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f5f7fa" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0e1726" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png"><link rel="manifest" href="assets/site.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=STIX+Two+Text:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&display=swap">
+<title>Transformada Z — Fourier y Laplace</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<link rel="stylesheet" href="assets/style.css"><script src="assets/common.js"></script>
+</head><body><main>
+
+<header class="hero">
+  <div class="kicker">Parte 4 de 6</div>
+  <h1>Transformada Z: Laplace para señales discretas</h1>
+  <p class="sub">Cuando una señal sólo existe en instantes $n=0,1,2,\dots$ (muestras de audio, datos diarios, un algoritmo que itera), la integral se vuelve una suma y $e^{sT}$ se convierte en una nueva variable $z$. El semiplano izquierdo pasa a ser el disco unitario y el eje imaginario pasa a ser la circunferencia unitaria.</p>
+</header>
+<nav class="toc" id="toc"></nav>
+
+<h2 id="origen">1. De Laplace a Z</h2>
+<p>Si se muestrea $x(t)$ cada $T$ segundos, la señal muestreada es $x_s(t)=\sum_n x[n]\,\delta(t-nT)$ con $x[n]=x(nT)$. Su transformada de Laplace es</p>
+$$\Lap\{x_s\}(s)=\sum_{n}x[n]\,e^{-snT}.$$
+<p>Todo depende de $s$ sólo a través de $e^{sT}$. Llamando $z=e^{sT}$ se obtiene la definición:</p>
+<div class="box def"><span class="lbl">Definición</span>
+$$X(z)=\mathcal Z\{x[n]\}=\sum_{n=-\infty}^{\infty}x[n]\,z^{-n}\qquad\text{(bilateral)},\qquad X(z)=\sum_{n=0}^{\infty}x[n]\,z^{-n}\qquad\text{(unilateral)}.$$
+La región de convergencia es un <b>anillo</b> $r_1&lt;|z|&lt;r_2$. Para señales causales (cero para $n&lt;0$) es el exterior de un círculo, $|z|&gt;r$.
+</div>
+<p>Es una serie de Laurent en $z$: la teoría de variable compleja (series de Laurent, residuos) es la que justifica todo, igual que con Laplace.</p>
+
+<h2 id="mapa">2. El mapa $z=e^{sT}$</h2>
+<p>Escribiendo $s=\sigma+i\omega$: $z=e^{\sigma T}e^{i\omega T}$. La parte real $\sigma$ decide el <b>radio</b> $|z|=e^{\sigma T}$ y la frecuencia $\omega$ decide el <b>ángulo</b> $\arg z=\omega T$.</p>
+<ul>
+<li>Rectas verticales $\sigma=$ cte. se convierten en círculos. El eje imaginario ($\sigma=0$) se convierte en la circunferencia unitaria.</li>
+<li>El semiplano izquierdo ($\sigma&lt;0$, estable) se convierte en el interior del disco ($|z|&lt;1$).</li>
+<li>Frecuencias que difieren en $2\pi/T$ caen en el <b>mismo</b> punto $z$. Esto es el <b>aliasing</b> visto geométricamente: sólo la franja $|\omega|&lt;\pi/T$ se representa sin ambigüedad.</li>
+</ul>
+<div class="lab"><span class="lbl">Laboratorio 2D animado</span>
+  <div class="grid2"><canvas id="mS" class="splane"></canvas><canvas id="mZ" class="splane"></canvas></div>
+  <div class="controls">
+    <label>Recorrido <select id="mpath"><option value="v">Recta vertical (σ fija, ω sube)</option><option value="h">Recta horizontal (ω fija, σ crece)</option></select></label>
+    <label>Valor fijo <input type="range" id="mval" min="-1.5" max="0.8" step="0.05" value="-0.3"><output></output></label>
+    <button id="mplay"></button>
+  </div>
+  <div class="legend"><span style="--k:var(--c3)">semiplano estable → disco unitario</span><span style="--k:var(--c4)">franja principal $|\omega|&lt;\pi/T$</span><span style="--k:var(--c2)">punto y su imagen</span></div>
+  <div class="readout" id="mread"></div>
+</div>
+
+<h2 id="superficie">3. La superficie $|X(z)|$ y la DTFT</h2>
+<p>Igual que en la <a href="laplace.html#superficie">superficie de Laplace</a>, $|X(z)|$ es una superficie sobre el plano complejo con volcanes en los polos y pozos en los ceros. Evaluada sobre la circunferencia unitaria $z=e^{i\Omega}$ da la <b>transformada de Fourier de tiempo discreto</b> (DTFT):</p>
+$$X(e^{i\Omega})=\sum_n x[n]e^{-i\Omega n},\qquad \Omega\in[-\pi,\pi].$$
+<p>Muestreando la DTFT en $N$ ángulos equiespaciados $\Omega_k=2\pi k/N$ se obtiene la <a href="fourier.html#dft">DFT</a>. Todo encaja.</p>
+<div class="lab"><span class="lbl">Laboratorio 3D animado</span>
+  <canvas id="zs" class="v3d"></canvas>
+  <canvas id="zdt" class="plot-sm"></canvas>
+  <div class="controls">
+    <label>Sistema <select id="zsys"><option value="p1">Un polo: 1/(1 − a z⁻¹)</option><option value="res" selected>Resonador: dos polos r·e^(±iθ)</option><option value="ma">Promedio móvil de 6 muestras (5 ceros)</option></select></label>
+    <label>$r$ o $a$ <input type="range" id="zr" min="0.1" max="0.97" step="0.01" value="0.85"><output></output></label>
+    <label>$\theta$ <input type="range" id="zth" min="0.1" max="3" step="0.05" value="1.2"><output></output></label>
+  </div>
+  <div class="legend"><span style="--k:#fff;border:1px solid var(--axis)">circunferencia unitaria (DTFT)</span><span style="--k:var(--c2)">punto $e^{i\Omega}$ que recorre la circunferencia</span></div>
+  <div class="readout" id="zread"></div>
+</div>
+
+<h2 id="tabla">4. Tabla y propiedades</h2>
+<div class="grid2">
+<div class="tablewrap"><table>
+<tr><th>$x[n]$</th><th>$X(z)$</th><th>ROC</th></tr>
+<tr><td>$\delta[n]$</td><td>$1$</td><td>todo $\C$</td></tr>
+<tr><td>$u[n]$</td><td>$\frac{1}{1-z^{-1}}$</td><td>$|z|&gt;1$</td></tr>
+<tr><td>$a^nu[n]$</td><td>$\frac{1}{1-az^{-1}}$</td><td>$|z|&gt;|a|$</td></tr>
+<tr><td>$-a^nu[-n-1]$</td><td>$\frac{1}{1-az^{-1}}$</td><td>$|z|&lt;|a|$</td></tr>
+<tr><td>$na^nu[n]$</td><td>$\frac{az^{-1}}{(1-az^{-1})^2}$</td><td>$|z|&gt;|a|$</td></tr>
+<tr><td>$r^n\cos(\theta n)u[n]$</td><td>$\frac{1-r\cos\theta\,z^{-1}}{1-2r\cos\theta\,z^{-1}+r^2z^{-2}}$</td><td>$|z|&gt;r$</td></tr>
+</table></div>
+<div class="tablewrap"><table>
+<tr><th>Propiedad</th><th>$n$</th><th>$z$</th></tr>
+<tr><td>Retardo</td><td>$x[n-k]$</td><td>$z^{-k}X(z)$</td></tr>
+<tr><td>Adelanto (unilateral)</td><td>$x[n+1]$</td><td>$zX(z)-zx[0]$</td></tr>
+<tr><td>Escala en $z$</td><td>$a^nx[n]$</td><td>$X(z/a)$</td></tr>
+<tr><td>Derivada en $z$</td><td>$nx[n]$</td><td>$-z\,X'(z)$</td></tr>
+<tr><td>Convolución</td><td>$\sum_kx[k]h[n-k]$</td><td>$X(z)H(z)$</td></tr>
+<tr><td>Valor inicial</td><td colspan="2">$x[0]=\lim_{z\to\infty}X(z)$ (causal)</td></tr>
+</table></div>
+</div>
+<p class="note">Las filas 3 y 4 de la izquierda tienen la <b>misma</b> fórmula y distinta ROC: sin la ROC, $X(z)$ no determina la señal. Es el mismo fenómeno que en la Laplace bilateral.</p>
+
+<h2 id="fibonacci">5. Ecuaciones en diferencias: Fibonacci</h2>
+<p>Lo que Laplace hace con las EDO, Z lo hace con las recurrencias. El retardo $z^{-1}$ es el análogo de $1/s$ y el adelanto $z$ el de la derivada $s$.</p>
+<div class="box ej" data-steps><span class="lbl">Ejemplo: $F_{n+2}=F_{n+1}+F_n$, $F_0=0$, $F_1=1$</span>
+<div class="step"><b>Paso 1 · transformar.</b> Con la propiedad de adelanto aplicada dos veces: $\mathcal Z\{F_{n+2}\}=z^2F(z)-z^2F_0-zF_1$. Entonces
+$$z^2F-z=\big(zF-zF_0\big)+F=zF+F .$$</div>
+<div class="step"><b>Paso 2 · despejar.</b> $(z^2-z-1)F(z)=z$, así que $F(z)=\dfrac{z}{z^2-z-1}$.</div>
+<div class="step"><b>Paso 3 · polos.</b> $z^2-z-1=(z-\varphi)(z-\psi)$ con $\varphi=\frac{1+\sqrt5}{2}$ (la razón áurea) y $\psi=\frac{1-\sqrt5}{2}$.</div>
+<div class="step"><b>Paso 4 · fracciones parciales.</b> $\dfrac{F(z)}{z}=\dfrac{1}{(z-\varphi)(z-\psi)}=\dfrac{1}{\sqrt5}\left(\dfrac{1}{z-\varphi}-\dfrac{1}{z-\psi}\right)$, de modo que $F(z)=\dfrac{1}{\sqrt5}\left(\dfrac{1}{1-\varphi z^{-1}}-\dfrac{1}{1-\psi z^{-1}}\right)$.</div>
+<div class="step"><b>Paso 5 · invertir con la tabla.</b> $$F_n=\frac{\varphi^n-\psi^n}{\sqrt5}\qquad\text{(fórmula de Binet)}.$$</div>
+<div class="step"><b>Paso 6 · leer los polos.</b> $|\varphi|&gt;1$: polo fuera del disco unitario, así que la sucesión crece (sistema "inestable"). $|\psi|&lt;1$: ese término se apaga. Por eso $F_{n+1}/F_n\to\varphi$.</div>
+<div class="stepbar"><button class="primary next-step"></button><button class="reset-step">Reiniciar</button></div>
+</div>
+
+<h2 id="estabilidad">6. Estabilidad: el círculo unitario</h2>
+<div class="box thm"><span class="lbl">Estabilidad en tiempo discreto</span>
+Un sistema causal con $H(z)$ racional es BIBO estable si y sólo si <b>todos sus polos están dentro del círculo unitario</b>, $|p_k|&lt;1$. Es la imagen exacta, por $z=e^{sT}$, del criterio "polos en el semiplano izquierdo".
+</div>
+<div class="lab"><span class="lbl">Laboratorio 2D: arrastra los polos</span>
+  <div class="grid2"><canvas id="pzz" class="splane"></canvas><canvas id="pzh" class="splane"></canvas></div>
+  <div class="legend"><span style="--k:var(--c2)">polos $p,\bar p$ (arrástralos)</span><span style="--k:var(--c1)">respuesta al impulso $h[n]$</span></div>
+  <div class="readout" id="pzread"></div>
+</div>
+<p>Para $H(z)=\frac{1}{(1-pz^{-1})(1-\bar pz^{-1})}$ con $p=re^{i\theta}$, la respuesta al impulso es</p>
+$$h[n]=r^n\,\frac{\sin\big((n+1)\theta\big)}{\sin\theta},\qquad n\ge0 .$$
+<p>El radio $r$ decide si crece o decae; el ángulo $\theta$, cuántas muestras tarda una oscilación ($2\pi/\theta$).</p>
+
+<h2 id="comparacion">7. Laplace y Z lado a lado</h2>
+<div class="tablewrap"><table>
+<tr><th></th><th>Laplace (tiempo continuo)</th><th>Z (tiempo discreto)</th></tr>
+<tr><td>Bloque básico</td><td>$e^{st}$</td><td>$z^n$</td></tr>
+<tr><td>Operación que se vuelve álgebra</td><td>derivada → $s$</td><td>adelanto → $z$</td></tr>
+<tr><td>Ecuaciones</td><td>diferenciales</td><td>en diferencias (recurrencias)</td></tr>
+<tr><td>Frecuencias puras</td><td>eje imaginario $s=i\omega$</td><td>circunferencia $z=e^{i\Omega}$</td></tr>
+<tr><td>Región estable</td><td>$\Real s&lt;0$</td><td>$|z|&lt;1$</td></tr>
+<tr><td>Fourier asociada</td><td>transformada de Fourier</td><td>DTFT (y su muestreo, la DFT)</td></tr>
+<tr><td>Inversión</td><td>Bromwich: $\frac{1}{2\pi i}\int F e^{st}\dd s$</td><td>$\frac{1}{2\pi i}\oint X(z)z^{n-1}\dd z$</td></tr>
+</table></div>
+
+<div class="read"><span class="lbl">📖 Dónde leerlo en tus libros</span>
+<div class="tablewrap"><table>
+<tr><th>Tema</th><th>Libro y sección</th></tr>
+<tr><td>Transformada Z completa, ROC, inversa, propiedades</td><td>Oppenheim y Willsky, cap. 10 (§10.1–10.6)</td></tr>
+<tr><td>Evaluación geométrica con polos y ceros</td><td>Oppenheim y Willsky, §10.4</td></tr>
+<tr><td>Estabilidad y causalidad</td><td>Oppenheim y Willsky, §10.7</td></tr>
+<tr><td>Z unilateral y ecuaciones en diferencias</td><td>Oppenheim y Willsky, §10.9; Schiff, §2.9 (con Laplace)</td></tr>
+<tr><td>DTFT</td><td>Oppenheim y Willsky, cap. 5</td></tr>
+<tr><td>Series de Laurent y residuos</td><td>Brown y Churchill (5ª ed.), cap. 5 (§47–48) y cap. 6</td></tr>
+</table></div></div>
+
+<div class="pager" id="pager"></div>
+<footer>Referencia principal: Oppenheim y Willsky, <i>Señales y sistemas</i>, 2ª ed., cap. 10. Ver <a href="bibliografia.html">bibliografía</a>.</footer>
+</main>
+<script>
+liveOutputs({mval:v=>v.toFixed(2)});
+const PI=Math.PI;
+
+/* ---------- 2. Mapa s → z ---------- */
+(function(){
+  const st=playToggle($('mplay'));let tm=0,trail=[];let key='';
+  const S0=-2,S1=1,W=7;
+  animate($('mS'),dt=>{
+    const path=$('mpath').value,val=+$('mval').value;
+    const k=path+val;if(k!==key){key=k;trail=[];tm=0;}
+    if(st.on)tm+=dt;
+    let s,o;if(path==='v'){s=val;o=-W+((tm*1.4)%(2*W));}else{o=clamp(val*3,-3,3);s=S0+((tm*0.5)%(S1-S0));}
+    const z=C.exp([s,o]);trail.push([s,o,z]);if(trail.length>400)trail.shift();
+    // plano s
+    let{ctx,w,h}=setupCanvas($('mS'));const X=x=>30+(x-S0)/(S1-S0)*(w-40),Y=y=>h/2-y/W*(h/2-14);
+    ctx.fillStyle=alpha(cssv('--c3'),.10);ctx.fillRect(X(S0),0,X(0)-X(S0),h);
+    ctx.fillStyle=alpha(cssv('--c4'),.10);ctx.fillRect(X(S0),Y(PI),X(S1)-X(S0),Y(-PI)-Y(PI));
+    ctx.strokeStyle=cssv('--axis');ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(X(S0),Y(0));ctx.lineTo(X(S1),Y(0));ctx.moveTo(X(0),0);ctx.lineTo(X(0),h);ctx.stroke();
+    ctx.strokeStyle=alpha(cssv('--c4'),.6);ctx.setLineDash([4,3]);[PI,-PI].forEach(v=>{ctx.beginPath();ctx.moveTo(X(S0),Y(v));ctx.lineTo(X(S1),Y(v));ctx.stroke();});ctx.setLineDash([]);
+    ctx.fillStyle=cssv('--muted');ctx.font='11px system-ui';ctx.textAlign='left';ctx.fillText('plano s (T = 1)',8,14);ctx.fillText('ω = π',X(S1)-40,Y(PI)-4);ctx.fillText('ω = −π',X(S1)-44,Y(-PI)+13);
+    ctx.strokeStyle=cssv('--c2');ctx.lineWidth=2;ctx.beginPath();trail.forEach((p,i)=>{const x=X(p[0]),y=Y(p[1]);if(i&&Math.abs(p[1]-trail[i-1][1])<2)ctx.lineTo(x,y);else ctx.moveTo(x,y);});ctx.stroke();
+    ctx.fillStyle=cssv('--c2');ctx.beginPath();ctx.arc(X(s),Y(o),5.5,0,7);ctx.fill();
+    // plano z
+    ({ctx,w,h}=setupCanvas($('mZ')));const R=Math.min(w,h)*0.16,cx=w/2,cy=h/2,ZX=x=>cx+x*R,ZY=y=>cy-y*R;
+    ctx.fillStyle=alpha(cssv('--c3'),.10);ctx.beginPath();ctx.arc(cx,cy,R,0,7);ctx.fill();
+    ctx.strokeStyle=cssv('--axis');ctx.beginPath();ctx.moveTo(0,cy);ctx.lineTo(w,cy);ctx.moveTo(cx,0);ctx.lineTo(cx,h);ctx.stroke();
+    ctx.strokeStyle=cssv('--fg');ctx.lineWidth=1.4;ctx.beginPath();ctx.arc(cx,cy,R,0,7);ctx.stroke();
+    ctx.strokeStyle=cssv('--c2');ctx.lineWidth=2;ctx.beginPath();trail.forEach((p,i)=>{const x=ZX(p[2][0]),y=ZY(p[2][1]);i?ctx.lineTo(x,y):ctx.moveTo(x,y);});ctx.stroke();
+    ctx.fillStyle=cssv('--c2');ctx.beginPath();ctx.arc(ZX(z[0]),ZY(z[1]),5.5,0,7);ctx.fill();
+    ctx.fillStyle=cssv('--muted');ctx.font='11px system-ui';ctx.textAlign='left';ctx.fillText('plano z',8,14);ctx.fillText('|z| = 1',ZX(0.72),ZY(0.78));
+    $('mread').textContent=`s = ${s.toFixed(2)} ${o>=0?'+':'−'} ${Math.abs(o).toFixed(2)}i  →  z = e^s: |z| = ${Math.exp(s).toFixed(3)}, arg z = ${((((o+PI)%(2*PI))+2*PI)%(2*PI)-PI).toFixed(2)} rad`+(path==='v'?(Math.abs(o)>PI?'  (fuera de la franja principal: aliasing, el punto repite una vuelta ya recorrida)':''):(s<0?'  (dentro del disco: estable)':'  (fuera del disco: inestable)'));
+  });
+})();
+
+/* ---------- 3. Superficie |X(z)| ---------- */
+(function(){
+  const c=$('zs'),v=View3D(c,{yaw:-0.6,pitch:0.6,scale:0.33,spin:0.07,dy:-20});let tm=0;
+  const Xz=z=>{const k=$('zsys').value,r=+$('zr').value,th=+$('zth').value,zi=C.div([1,0],z);
+    if(k==='p1')return C.div([1,0],C.sub([1,0],C.sc(zi,r)));
+    if(k==='res'){const p=[r*Math.cos(th),r*Math.sin(th)],q=[p[0],-p[1]];return C.div([1,0],C.mul(C.sub([1,0],C.mul(p,zi)),C.sub([1,0],C.mul(q,zi))));}
+    let s=[0,0],zk=[1,0];for(let i=0;i<6;i++){s=C.add(s,zk);zk=C.mul(zk,zi);}return C.sc(s,1/6);};
+  const Zh=m=>clamp(0.3*Math.log(m)+0.1,-0.9,1.25),RMAX=1.7,K=1.3/RMAX;
+  animate(c,dt=>{tm+=dt;v.begin(dt);
+    v.surface((rho,ph)=>{const z=[rho*Math.cos(ph),rho*Math.sin(ph)];return[K*z[0],K*z[1],Zh(C.abs(Xz(z)))];},0.06,RMAX,26,0,2*PI,60,(a,b,p)=>cmap((p[2]+0.9)/2.15),{});
+    const circ=lin(0,2*PI,160).map(ph=>{const z=[Math.cos(ph),Math.sin(ph)];return[K*z[0],K*z[1],Zh(C.abs(Xz(z)))+0.015];});
+    v.line(circ,'#ffffff',3);
+    const Om=((tm*0.6)%(2*PI))-PI,ze=[Math.cos(Om),Math.sin(Om)];v.point([K*ze[0],K*ze[1],Zh(C.abs(Xz(ze)))+0.03],cssv('--c2'),6);
+    v.text([K*1.9,0,-0.9],'Re z',cssv('--muted'),'italic 12px serif');v.text([0,K*1.9,-0.9],'Im z',cssv('--muted'),'italic 12px serif');
+    v.render();
+    const Os=lin(-PI,PI,500),P=plot($('zdt'),[{x:Os,y:Os.map(o=>C.abs(Xz([Math.cos(o),Math.sin(o)]))),color:cssv('--c1'),width:2.2}],{ymin:0,xticks:piTicks,xlabel:'Ω',ylabel:'|X(e^{iΩ})|'});
+    P.ctx.fillStyle=cssv('--c2');P.ctx.beginPath();P.ctx.arc(P.X(Om),P.Y(C.abs(Xz(ze))),5,0,7);P.ctx.fill();
+  });
+  const rd=()=>{const k=$('zsys').value,r=+$('zr').value,th=+$('zth').value;
+    $('zread').innerHTML=k==='p1'?`Polo en $z=${r}$, cero en $z=0$. Cerca de $\\Omega=0$ el punto de la circunferencia pasa junto al polo: es un filtro <b>pasa-bajas</b>. ($\\theta$ no se usa aquí.)`:
+      k==='res'?`Polos en $z=${r}e^{\\pm ${th}i}$. El pico de la DTFT aparece en $\\Omega\\approx\\pm${th}$ y es más alto y angosto cuanto más cerca de $1$ está $r$: un <b>resonador</b> (filtro pasa-banda).`:
+      `Los 5 ceros están <b>sobre</b> la circunferencia en $\\Omega=2\\pi k/6$: esas frecuencias se anulan por completo. Promediar es un filtro pasa-bajas. ($r$ y $\\theta$ no se usan aquí.)`;renderMath($('zread'));};
+  bindInputs(['zsys','zr','zth'],rd);lab(rd);
+})();
+
+/* ---------- 6. Polos en el plano z ---------- */
+(function(){
+  let p=[0.8,0.9];let drag=false;const c=$('pzz');
+  const map=()=>{const w=c.clientWidth,h=c.clientHeight,R=Math.min(w,h)*0.3;return{R,cx:w/2,cy:h/2};};
+  function draw(){const{ctx,w,h}=setupCanvas(c),m=map();
+    ctx.fillStyle=alpha(cssv('--c3'),.10);ctx.beginPath();ctx.arc(m.cx,m.cy,m.R,0,7);ctx.fill();
+    ctx.strokeStyle=cssv('--axis');ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(0,m.cy);ctx.lineTo(w,m.cy);ctx.moveTo(m.cx,0);ctx.lineTo(m.cx,h);ctx.stroke();
+    ctx.strokeStyle=cssv('--fg');ctx.lineWidth=1.4;ctx.beginPath();ctx.arc(m.cx,m.cy,m.R,0,7);ctx.stroke();
+    ctx.fillStyle=cssv('--muted');ctx.font='11px system-ui';ctx.textAlign='left';ctx.fillText('plano z · dentro del disco = estable',8,14);
+    [[p[0],p[1]],[p[0],-p[1]]].forEach(q=>{const x=m.cx+q[0]*m.R,y=m.cy-q[1]*m.R;ctx.strokeStyle=cssv('--c2');ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(x-7,y-7);ctx.lineTo(x+7,y+7);ctx.moveTo(x+7,y-7);ctx.lineTo(x-7,y+7);ctx.stroke();});
+    const r=Math.hypot(p[0],p[1]),th=Math.atan2(Math.abs(p[1]),p[0]);
+    const ns=Array.from({length:41},(_,n)=>n),hn=ns.map(n=>Math.abs(Math.sin(th))<1e-3?(n+1)*Math.pow(r,n):Math.pow(r,n)*Math.sin((n+1)*th)/Math.sin(th));
+    plot($('pzh'),[{x:ns,y:hn.map(v=>clamp(v,-40,40)),color:cssv('--c1'),stems:true,r:2.6}],{xlabel:'n',ylabel:'h[n]'});
+    $('pzread').innerHTML=`$p=${r.toFixed(2)}\\,e^{\\pm ${th.toFixed(2)}i}$ · `+(r<0.985?`<b>estable</b>: $h[n]$ decae como $${r.toFixed(2)}^n$`:r>1.015?'<b>inestable</b>: $h[n]$ crece sin límite':'<b>marginal</b>: oscila sin decaer')+(th>0.05?`, con periodo de unas $${(2*PI/th).toFixed(1)}$ muestras.`:', sin oscilar.');renderMath($('pzread'));}
+  const pick=e=>{const r=c.getBoundingClientRect(),m=map();let x=(e.clientX-r.left-m.cx)/m.R,y=-(e.clientY-r.top-m.cy)/m.R;const rr=Math.hypot(x,y);if(rr>1.3){x*=1.3/rr;y*=1.3/rr;}p=[x,Math.abs(y)];draw();};
+  c.style.touchAction='none';c.style.cursor='crosshair';
+  c.addEventListener('pointerdown',e=>{drag=true;c.setPointerCapture(e.pointerId);pick(e);});
+  c.addEventListener('pointermove',e=>{if(drag)pick(e);});c.addEventListener('pointerup',()=>drag=false);
+  lab(draw);
+})();
+</script>
+</body></html>

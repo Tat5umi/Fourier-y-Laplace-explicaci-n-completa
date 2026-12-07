@@ -1,5 +1,10 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f5f7fa" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0e1726" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png"><link rel="manifest" href="assets/site.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=STIX+Two+Text:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&display=swap">
 <title>Aplicaciones — Fourier y Laplace</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
@@ -8,7 +13,7 @@
 </head><body><main>
 
 <header class="hero">
-  <div class="kicker">Parte 4</div>
+  <div class="kicker">Parte 5 de 6</div>
   <h1>Aplicaciones</h1>
   <p class="sub">Circuitos, control, vibraciones, compresión de imágenes, probabilidad y mecánica cuántica: en todos aparece la misma estructura, una operación difícil en el tiempo que se vuelve fácil en frecuencia.</p>
 </header>
@@ -109,8 +114,21 @@ $$\varphi_{(S_n-n\mu)/\sigma\sqrt n}(\omega)=\left(1-\frac{\omega^2}{2n}+o\!\lef
 </div>
 <p>Un paquete más angosto se dispersa más rápido: tiene más dispersión en $k$ (incertidumbre), y las componentes con distinto $k$ viajan a distinta velocidad.</p>
 
+<div class="read"><span class="lbl">📖 Dónde leerlo en tus libros</span>
+<div class="tablewrap"><table>
+<tr><th>Aplicación</th><th>Libro y sección</th></tr>
+<tr><td>Circuitos, filtros, respuesta en frecuencia</td><td>Oppenheim y Willsky, §3.9–3.10, §6.5 y §9.4; Kreyszig (vol. 1), §1.8 y cap. 2 (oscilaciones)</td></tr>
+<tr><td>Diagramas de Bode</td><td>Ogata (5ª ed.), §7-2</td></tr>
+<tr><td>Routh–Hurwitz y lugar de las raíces</td><td>Ogata, §5-6 y cap. 6 (§6-2)</td></tr>
+<tr><td>Membrana vibrante, series dobles</td><td>Strauss, §10.2 (tambor circular) y §6.2 (rectángulos); Stein y Shakarchi, cap. 6 §3 (ondas en $\R^d$)</td></tr>
+<tr><td>Calor en la recta y núcleo gaussiano</td><td>Stein y Shakarchi, cap. 5 §2.1; Strauss, §2.4</td></tr>
+<tr><td>Compresión y FFT en 2D</td><td>Brigham, cap. 11; Osgood, cap. 8</td></tr>
+<tr><td>Teorema central del límite con Fourier</td><td>Osgood, §3.6–3.7 y §3.10</td></tr>
+<tr><td>Schrödinger y paquetes de ondas</td><td>Strauss, §9.4; Stein y Shakarchi, cap. 5 (ejercicios sobre Schrödinger)</td></tr>
+</table></div></div>
+
 <div class="pager" id="pager"></div>
-<footer>Referencias: Ogata (control), Oppenheim y Willsky (circuitos y filtros), Strauss y Haberman (EDP), Wilmott, Howison y Dewynne (Black–Scholes). Ver <a href="bibliografia.html">bibliografía</a>.</footer>
+<footer>Referencias: Ogata (control), Oppenheim y Willsky (circuitos y filtros), Strauss (EDP), Brigham (FFT 2D), Osgood (TCL), Wilmott, Howison y Dewynne (Black–Scholes). Ver <a href="bibliografia.html">bibliografía</a>.</footer>
 </main>
 <script>
 liveOutputs({imk:v=>v.toFixed(1)+' %'});

@@ -1,5 +1,10 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f5f7fa" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0e1726" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png"><link rel="manifest" href="assets/site.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=STIX+Two+Text:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&display=swap">
 <title>Series de Fourier — Fourier y Laplace</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
@@ -8,7 +13,7 @@
 </head><body><main>
 
 <header class="hero">
-  <div class="kicker">Parte 1</div>
+  <div class="kicker">Parte 1 de 6</div>
   <h1>Series de Fourier</h1>
   <p class="sub">Una función periódica se puede reconstruir sumando senos y cosenos de frecuencias $\omega_0, 2\omega_0, 3\omega_0,\dots$ Cada coeficiente es una proyección, igual que las componentes de un vector.</p>
 </header>
@@ -80,6 +85,7 @@ En particular converge a $f(t)$ donde $f$ es continua, y al <b>punto medio del s
     <label>Función <select id="gfun"><option value="sq">Onda cuadrada</option><option value="saw">Diente de sierra</option><option value="tri">Triángulo |t|</option><option value="par">Parábola t²</option></select></label>
     <label>$N$ <input type="range" id="gN" min="1" max="80" step="1" value="9"><output></output></label>
     <label><input type="checkbox" id="gzoom"> zoom al salto</label>
+    <label><input type="checkbox" id="gfej"> medias de Fejér $\sigma_N$</label>
   </div>
   <div class="legend"><span style="--k:var(--axis)">$f$</span><span style="--k:var(--c1)">$S_N$</span><span style="--k:var(--c2)">error $f-S_N$</span></div>
   <div class="readout" id="gread"></div>
@@ -89,6 +95,11 @@ Cerca de un salto de tamaño $J$, el máximo de $S_N$ sobrepasa el valor de $f$ 
 $$\left(\frac1\pi\int_0^\pi\frac{\sin x}{x}\dd x-\frac12\right)J\approx 0.0895\,J,$$
 <b>sin importar qué tan grande sea $N$</b>. El pico se hace más angosto (y converge puntualmente), pero no más bajo. Con zoom se ve claramente.
 </div>
+
+<div class="box thm"><span class="lbl">Teorema de Fejér: cómo quitar el efecto Gibbs</span>
+En vez de las sumas parciales $S_N$, se promedian: $\sigma_N=\frac{S_0+S_1+\cdots+S_N}{N+1}=\sum_{|n|\le N}\left(1-\frac{|n|}{N+1}\right)c_ne^{int}$. Si $f$ es continua y periódica, $\sigma_N\to f$ <b>uniformemente</b>, y para cualquier $f$ acotada $\sigma_N$ nunca se sale del rango de $f$: no hay sobreimpulso.
+</div>
+<p>La razón: $\sigma_N=f*F_N$, donde el <b>núcleo de Fejér</b> $F_N$ es positivo (es un "buen núcleo"), mientras que el núcleo de Dirichlet $D_N$ de las sumas parciales toma valores negativos. Activa "medias de Fejér" en el laboratorio de arriba y compara. Esta idea de <i>sumabilidad</i> (Cesàro, Abel) es el hilo de Stein y Shakarchi, cap. 2 §4–5.</p>
 
 <h2 id="parseval">5. Energía: identidad de Parseval</h2>
 <div class="box thm"><span class="lbl">Identidad de Parseval</span>
@@ -139,19 +150,36 @@ $$u(x,t)=\sum_{n=1}^{\infty}b_n\,e^{-\kappa n^2 t}\sin nx,\qquad b_n=\frac2\pi\i
   <div class="readout" id="hread"></div>
 </div>
 
+<div class="read"><span class="lbl">📖 Dónde leerlo en tus libros</span>
+<div class="tablewrap"><table>
+<tr><th>Tema de esta página</th><th>Libro y sección</th></tr>
+<tr><td>Origen: cuerda vibrante y calor</td><td>Stein y Shakarchi, cap. 1; Strauss, cap. 1–2</td></tr>
+<tr><td>Coeficientes, forma compleja, periodo $2L$</td><td>Stein y Shakarchi, cap. 2 §1; Osgood, §1.1–1.8; Boyce y DiPrima, §10.2; Strauss, §5.1–5.2</td></tr>
+<tr><td>Ortogonalidad y producto interno</td><td>Osgood, §1.9; Stein y Shakarchi, cap. 3 §1.1; Strauss, §5.3</td></tr>
+<tr><td>Funciones pares, impares y extensiones</td><td>Strauss, §5.2; Boyce y DiPrima, §10.4</td></tr>
+<tr><td>Convergencia puntual (Dirichlet)</td><td>Boyce y DiPrima, §10.3 (teorema de Fourier); Stein y Shakarchi, cap. 3 §2; Osgood, §1.14–1.16</td></tr>
+<tr><td>Convergencia en media y Parseval</td><td>Stein y Shakarchi, cap. 3 §1.2; Strauss, §5.4; Osgood, §1.12</td></tr>
+<tr><td>Fenómeno de Gibbs</td><td>Strauss, §5.5; Osgood, §1.18</td></tr>
+<tr><td>Fejér, Cesàro, Abel, núcleos</td><td>Stein y Shakarchi, cap. 2 §3–5</td></tr>
+<tr><td>Ecuación del calor por separación de variables</td><td>Boyce y DiPrima, §10.1 y §10.5; Strauss, §4.1; Stein y Shakarchi, cap. 4 §4; Osgood, §1.13</td></tr>
+<tr><td>Series en señales y sistemas</td><td>Oppenheim y Willsky, cap. 3</td></tr>
+<tr><td>Lectura amena (historia, aplicaciones)</td><td>Körner, caps. 1–13 (tu PDF trae sólo esa parte; los caps. 16–19 sobre discontinuidades no están)</td></tr>
+</table></div></div>
+
 <h2 id="resumen">8. Resumen</h2>
 <div class="tablewrap"><table>
 <tr><th>Concepto</th><th>Qué dice</th></tr>
 <tr><td>Coeficientes</td><td>Proyecciones ortogonales sobre $\cos nt,\sin nt$ (o $e^{int}$).</td></tr>
 <tr><td>Dirichlet</td><td>Converge al punto medio del salto; a $f$ donde es continua.</td></tr>
 <tr><td>Gibbs</td><td>Sobreimpulso de aprox. 9 % del salto que no desaparece con $N$.</td></tr>
+<tr><td>Fejér</td><td>Promediando las sumas parciales se elimina el sobreimpulso y se gana convergencia uniforme.</td></tr>
 <tr><td>Parseval</td><td>Energía en el tiempo = suma de energías de los armónicos.</td></tr>
 <tr><td>Suavidad</td><td>Más derivadas ⇒ coeficientes que decaen más rápido.</td></tr>
 <tr><td>Calor</td><td>Cada modo decae como $e^{-\kappa n^2 t}$: los detalles finos desaparecen primero.</td></tr>
 </table></div>
 
 <div class="pager" id="pager"></div>
-<footer>Referencias principales: Stein y Shakarchi, cap. 2–4; Boyce y DiPrima, cap. 10; Körner, partes I–II. Ver <a href="bibliografia.html">bibliografía</a>.</footer>
+<footer>Referencias principales: Stein y Shakarchi, cap. 1–4; Osgood, cap. 1; Strauss, cap. 5; Boyce y DiPrima, cap. 10. Ver <a href="bibliografia.html">bibliografía</a>.</footer>
 </main>
 <script>
 liveOutputs({esp:v=>v.toFixed(1)+'×'});
@@ -164,6 +192,7 @@ const SER={
   par:{a0:PI*PI/3,a:n=>4*(n%2?-1:1)/(n*n),b:n=>0,f:x=>x*x,E:2*PI**4/5,J:0,name:'parábola'}
 };
 const wrap=x=>{x=((x+PI)%(2*PI)+2*PI)%(2*PI)-PI;return x;};
+function SF(s,N,x){let y=s.a0;for(let n=1;n<=N;n++){const w=1-n/(N+1),a=s.a(n),b=s.b(n);if(a)y+=w*a*Math.cos(n*x);if(b)y+=w*b*Math.sin(n*x);}return y;}
 function SN(s,N,x){let y=s.a0;for(let n=1;n<=N;n++){const a=s.a(n),b=s.b(n);if(a)y+=a*Math.cos(n*x);if(b)y+=b*Math.sin(n*x);}return y;}
 
 /* ---------- 1. Epiciclos ---------- */
@@ -198,23 +227,23 @@ function SN(s,N,x){let y=s.a0;for(let n=1;n<=N;n++){const a=s.a(n),b=s.b(n);if(a
 
 /* ---------- 4. Gibbs ---------- */
 function drawGibbs(){
-  const s=SER[$('gfun').value],N=+$('gN').value,zoom=$('gzoom').checked;
+  const s=SER[$('gfun').value],N=+$('gN').value,zoom=$('gzoom').checked,fej=$('gfej').checked;const SS=fej?SF:SN;
   const fk=$('gfun').value,disc=s.J>0;
   let a=-PI,b=PI;if(zoom&&disc){const x0=fk==='sq'?0:PI;a=x0-0.9;b=x0+0.9;}
   const xs=lin(a,b,1600);
   const f=xs.map(x=>{const xx=wrap(x);return Math.abs(Math.abs(xx)-PI)<1e-9&&fk==='saw'?NaN:s.f(xx);});
-  const S=xs.map(x=>SN(s,N,x));
+  const S=xs.map(x=>SS(s,N,x));
   plot($('gib'),[{x:xs,y:f,color:cssv('--axis'),width:2},{x:xs,y:xs.map((_,i)=>f[i]-S[i]),color:cssv('--c2'),width:1.2},{x:xs,y:S,color:cssv('--c1'),width:2}],{xticks:zoom&&disc?undefined:piTicks});
   // energía capturada
   let e=s.a0*s.a0*2;for(let n=1;n<=N;n++)e+=s.a(n)**2+s.b(n)**2;
   let txt=`Energía capturada (Parseval): <b>${(100*e/s.E).toFixed(3)} %</b>. `;
-  if(disc){let mx=-1e9;const lo=fk==='sq'?0:0.5,hi=fk==='sq'?PI/2:PI;for(let i=1;i<4000;i++){const x=lo+(hi-lo)*i/4000;mx=Math.max(mx,SN(s,N,x));}
-    const ov=(mx-s.sup)/s.J;txt+=`Sobreimpulso cerca del salto: <b>${(100*ov).toFixed(2)} %</b> del salto (límite teórico ≈ 8.95 %).`;}
-  else{let me=0;for(let i=0;i<=2000;i++){const x=-PI+2*PI*i/2000;me=Math.max(me,Math.abs(s.f(x)-SN(s,N,x)));}
+  if(disc){let mx=-1e9;const lo=fk==='sq'?0:0.5,hi=fk==='sq'?PI/2:PI;for(let i=1;i<4000;i++){const x=lo+(hi-lo)*i/4000;mx=Math.max(mx,SS(s,N,x));}
+    const ov=(mx-s.sup)/s.J;txt+=fej?`Con Fejér, el máximo cerca del salto queda <b>${(100*ov).toFixed(2)} %</b> por encima de $f$ (≤ 0): <b>no hay sobreimpulso</b>, a cambio de una convergencia más lenta.`:`Sobreimpulso cerca del salto: <b>${(100*ov).toFixed(2)} %</b> del salto (límite teórico ≈ 8.95 %).`;}
+  else{let me=0;for(let i=0;i<=2000;i++){const x=-PI+2*PI*i/2000;me=Math.max(me,Math.abs(s.f(x)-SS(s,N,x)));}
     txt+=`Error máximo $\\|f-S_N\\|_\\infty$ = <b>${me.toExponential(2)}</b>: la función es continua, así que la convergencia es uniforme.`;}
   $('gread').innerHTML=txt;renderMath($('gread'));
 }
-bindInputs(['gfun','gN','gzoom'],drawGibbs);lab(drawGibbs);
+bindInputs(['gfun','gN','gzoom','gfej'],drawGibbs);lab(drawGibbs);
 
 /* ---------- 6. Cascada 3D ---------- */
 (function(){

@@ -5,6 +5,7 @@ const PAGES=[
   ['series.html','Series de Fourier'],
   ['fourier.html','Transformada de Fourier'],
   ['laplace.html','Transformada de Laplace'],
+  ['transformada-z.html','Transformada Z'],
   ['aplicaciones.html','Aplicaciones'],
   ['ejercicios.html','Ejercicios'],
   ['bibliografia.html','Bibliografía']
@@ -14,18 +15,26 @@ const MACROS={"\\sinc":"\\operatorname{sinc}","\\Res":"\\operatorname{Res}","\\R
 window.renderMath=function(el){
   if(window.renderMathInElement) renderMathInElement(el||document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],macros:MACROS,throwOnError:false});
 };
+window.LOGO=function(id){return `<svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a5ea8"/><stop offset="1" stop-color="#14213d"/></linearGradient></defs><rect width="64" height="64" rx="14" fill="url(#${id})"/><path d="M5 41 C 13 23, 21 23, 29 36 S 45 50, 59 25" fill="none" stroke="#ff7a68" stroke-width="3.2" stroke-linecap="round"/><path d="M44.5 12.5 C 41 7.5, 35 9, 34.2 17 L 29.6 47 C 28.6 55, 22.5 56.5, 19 51.5" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/><circle cx="45" cy="14.8" r="3.3" fill="#fff"/><circle cx="19" cy="49.2" r="3.3" fill="#fff"/></svg>`;};
 document.addEventListener('DOMContentLoaded',()=>{
   const here=(location.pathname.split('/').pop()||'index.html');
   const bar=document.createElement('div');bar.className='topbar';
-  bar.innerHTML='<div class="in">'+PAGES.map(([h,t])=>`<a href="${h}"${h===here?' class="on"':''}>${t}</a>`).join('')+'</div>';
+  bar.innerHTML='<div class="in"><a class="brand" href="index.html" aria-label="Inicio">'+LOGO('lg-top')+'<span>Fourier y Laplace</span></a><nav class="nav">'+PAGES.map(([h,t])=>`<a href="${h}"${h===here?' class="on" aria-current="page"':''}>${t}</a>`).join('')+'</nav></div><div class="progress"></div>';
   document.body.prepend(bar);
+  const on=bar.querySelector('.nav a.on');if(on)on.scrollIntoView({block:'nearest',inline:'center'});
+  const pr=bar.querySelector('.progress');
+  const upd=()=>{const h=document.documentElement.scrollHeight-innerHeight;pr.style.width=(h>0?100*scrollY/h:0)+'%';};
+  addEventListener('scroll',upd,{passive:true});upd();
+  const sig=document.createElement('footer');sig.className='signature';
+  sig.innerHTML='<div class="in">'+LOGO('lg-sig')+'<p><b>Juan Pablo Vega Ruiz</b><br>Ingeniería Matemática, Universidad EAFIT. Medellín, Colombia.</p><div class="links"><a href="https://github.com/Tat5umi/Fourier-y-Laplace-explicaci-n-completa">Código en GitHub</a><a href="bibliografia.html">Bibliografía</a></div></div>';
+  document.body.append(sig);
   const toc=document.getElementById('toc');
   if(toc){const hs=[...document.querySelectorAll('main h2[id]')];
-    toc.innerHTML='<b>En esta página</b><ol>'+hs.map(h=>`<li><a href="#${h.id}">${h.innerHTML.replace(/^\d+\.\s*/,'')}</a></li>`).join('')+'</ol>';}
+    toc.innerHTML='<b>En esta página</b><ol>'+hs.map(h=>`<li><a href="#${h.id}">${h.innerHTML.replace(/^\d+(½)?\.\s*/,'')}</a></li>`).join('')+'</ol>';}
   const pg=document.getElementById('pager');
   if(pg){const i=PAGES.findIndex(p=>p[0]===here);let s='';
-    if(i>0)s+=`<a href="${PAGES[i-1][0]}"><small>← Anterior</small>${PAGES[i-1][1]}</a>`;else s+='<span></span>';
-    if(i>=0&&i<PAGES.length-1)s+=`<a class="next" href="${PAGES[i+1][0]}"><small>Siguiente →</small>${PAGES[i+1][1]}</a>`;
+    if(i>0)s+=`<a href="${PAGES[i-1][0]}"><small>Anterior</small>${PAGES[i-1][1]}</a>`;else s+='<span></span>';
+    if(i>=0&&i<PAGES.length-1)s+=`<a class="next" href="${PAGES[i+1][0]}"><small>Siguiente</small>${PAGES[i+1][1]}</a>`;
     pg.innerHTML=s;}
   renderMath(document.body);
   // botones "paso a paso"
@@ -64,7 +73,7 @@ function plot(c,series,o={}){
     if(ymin===undefined)ymin=Math.min(lo,0);if(ymax===undefined)ymax=Math.max(hi,0);
     if(ymax-ymin<1e-9){ymax+=1;ymin-=1;}const m=(ymax-ymin)*.08;ymax+=m;if(ymin<0)ymin-=m;}
   const X=x=>p.l+(x-xmin)/(xmax-xmin)*(w-p.l-p.r),Y=y=>h-p.b-(y-ymin)/(ymax-ymin)*(h-p.t-p.b);
-  ctx.font='11px system-ui';ctx.lineWidth=1;
+  ctx.font='11px "IBM Plex Sans",system-ui';ctx.lineWidth=1;
   ctx.strokeStyle=cssv('--grid');ctx.fillStyle=cssv('--muted');
   (o.xticks?o.xticks(xmin,xmax):niceTicks(xmin,xmax,w<500?4:7)).forEach(v=>{const val=typeof v==='object'?v.v:v,lab=typeof v==='object'?v.l:fmtNum(v);ctx.beginPath();ctx.moveTo(X(val),p.t);ctx.lineTo(X(val),h-p.b);ctx.stroke();ctx.textAlign='center';ctx.fillText(lab,X(val),h-7);});
   niceTicks(ymin,ymax,4).forEach(v=>{ctx.beginPath();ctx.moveTo(p.l,Y(v));ctx.lineTo(w-p.r,Y(v));ctx.stroke();ctx.textAlign='right';ctx.fillText(fmtNum(v),p.l-5,Y(v)+4);});
@@ -147,7 +156,8 @@ function playToggle(btn,init=true){const st={on:init};const upd=()=>btn.textCont
    Coordenadas del mundo normalizadas aprox. a [-1,1]^3, eje z hacia arriba.
    Arrastra para rotar (en táctil: deslizamiento horizontal). */
 function View3D(c,o={}){
-  const v={yaw:o.yaw??-0.8,pitch:o.pitch??0.42,scale:o.scale??0.36,D:o.D??6,spin:o.spin??0.12,prims:[],grabbed:false};
+  const RM=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const v={yaw:o.yaw??-0.8,pitch:o.pitch??0.42,scale:o.scale??0.36,D:o.D??6,spin:RM?0:(o.spin??0.12),prims:[],grabbed:false};
   let drag=null;c.style.touchAction='pan-y';c.style.cursor='grab';
   c.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,t:e.pointerType};v.grabbed=true;c.style.cursor='grabbing';});
   c.addEventListener('pointermove',e=>{if(!drag)return;v.yaw+=(e.clientX-drag.x)*0.01;
@@ -190,6 +200,6 @@ function View3D(c,o={}){
   v.floorGrid=function(ext,n=8,z){const[x,y]=ext,g=cssv('--grid'),zz=z??ext[2][0];
     for(let i=0;i<=n;i++){const a=x[0]+(x[1]-x[0])*i/n,b=y[0]+(y[1]-y[0])*i/n;v.seg([a,y[0],zz],[a,y[1],zz],g,1);v.seg([x[0],b,zz],[x[1],b,zz],g,1);}};
   v.render=function(){v.prims.sort((a,b)=>b.d-a.d);const ctx=v.ctx;ctx.lineCap='round';ctx.lineJoin='round';v.prims.forEach(p=>p.f(ctx));
-    ctx.fillStyle=cssv('--muted');ctx.font='11px system-ui';ctx.textAlign='right';ctx.globalAlpha=.75;ctx.fillText(v.grabbed?'doble clic: reanudar giro':'arrastra para rotar ↻',v.w-8,v.h-8);ctx.globalAlpha=1;};
+    ctx.fillStyle=cssv('--muted');ctx.font='11px "IBM Plex Sans",system-ui';ctx.textAlign='right';ctx.globalAlpha=.75;ctx.fillText(v.grabbed?'doble clic: reanudar giro':'arrastra para rotar ↻',v.w-8,v.h-8);ctx.globalAlpha=1;};
   return v;
 }

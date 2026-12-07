@@ -1,5 +1,10 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f5f7fa" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0e1726" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png"><link rel="manifest" href="assets/site.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=STIX+Two+Text:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&display=swap">
 <title>Fourier y Laplace — explicación completa e interactiva</title>
 <meta name="description" content="Series de Fourier, transformada de Fourier y transformada de Laplace explicadas con animaciones 2D y 3D interactivas.">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
@@ -8,10 +13,14 @@
 <link rel="stylesheet" href="assets/style.css"><script src="assets/common.js"></script>
 </head><body><main>
 
-<header class="hero">
-  <div class="kicker">Ingeniería Matemática · recurso interactivo</div>
-  <h1>Fourier y Laplace: la idea de descomponer en exponenciales</h1>
-  <p class="sub">Todo este sitio gira alrededor de una sola función, $e^{st}$ con $s=\sigma+i\omega$. Fourier se queda con las oscilaciones puras ($\sigma=0$); Laplace permite además que crezcan o decaigan.</p>
+<header class="cover">
+  <div>
+    <div class="kicker">Un cuaderno interactivo de análisis de Fourier</div>
+    <h1>Fourier y Laplace, explicados con las manos</h1>
+    <p class="sub">Series, transformadas de Fourier, Laplace y Z con 28 laboratorios interactivos en 2D y 3D. Todo gira alrededor de una sola función, $e^{st}$ con $s=\sigma+i\omega$: Fourier se queda con las oscilaciones puras ($\sigma=0$) y Laplace permite además que crezcan o decaigan.</p>
+    <p class="byline">Hecho por <b>Juan Pablo Vega Ruiz</b>, estudiante de Ingeniería Matemática en la Universidad EAFIT.</p>
+  </div>
+  <figure class="cover-art" style="margin:0"><canvas id="sigil" aria-label="Epiciclos dibujando el símbolo de la integral"></canvas><figcaption id="sigcap"></figcaption></figure>
 </header>
 
 <div class="lab">
@@ -43,8 +52,9 @@ $$\frac{\dd}{\dd t}e^{st}=s\,e^{st}.$$
 <tr><td><a href="fourier.html">Transformada de Fourier</a></td><td>en $\R$, integrable</td><td>todas las frecuencias $\omega\in\R$</td><td>$\hat f(\omega)=\int_{-\infty}^{\infty}f(t)e^{-i\omega t}\dd t$</td></tr>
 <tr><td><a href="fourier.html#dft">DFT / FFT</a></td><td>$N$ muestras</td><td>$N$ frecuencias</td><td>$X_k=\sum_{n=0}^{N-1}x_n e^{-2\pi i kn/N}$</td></tr>
 <tr><td><a href="laplace.html">Transformada de Laplace</a></td><td>en $[0,\infty)$, orden exponencial</td><td>exponenciales complejas $e^{st}$</td><td>$F(s)=\int_0^\infty f(t)e^{-st}\dd t$</td></tr>
+<tr><td><a href="transformada-z.html">Transformada Z</a></td><td>sucesión $x[n]$</td><td>potencias $z^n$</td><td>$X(z)=\sum_n x[n]z^{-n}$</td></tr>
 </table></div>
-<p style="margin:6px 0 0">La transformada $Z$ es a la DFT lo que Laplace es a Fourier: la versión discreta con $z=e^{sT}$ en todo el plano complejo.</p>
+<p style="margin:6px 0 0">La transformada $Z$ es a la DFT lo que Laplace es a Fourier: la versión discreta, con $z=e^{sT}$ recorriendo todo el plano complejo.</p>
 </div>
 
 <h2 id="mapa">2. Mapa del sitio</h2>
@@ -52,6 +62,7 @@ $$\frac{\dd}{\dd t}e^{st}=s\,e^{st}.$$
   <a class="navcard" href="series.html"><b>Series de Fourier</b><span>Epiciclos, sumas parciales, fenómeno de Gibbs, cascada 3D de armónicos y la ecuación del calor.</span></a>
   <a class="navcard" href="fourier.html"><b>Transformada de Fourier</b><span>Máquina de enrollar, pares de transformadas, incertidumbre, convolución animada, muestreo y FFT.</span></a>
   <a class="navcard" href="laplace.html"><b>Transformada de Laplace</b><span>Superficie $|F(s)|$ en 3D, región de convergencia, polos ↔ respuesta en el tiempo, EDO paso a paso.</span></a>
+  <a class="navcard" href="transformada-z.html"><b>Transformada Z</b><span>El mapa $z=e^{sT}$ animado, superficie 3D de $|X(z)|$ con la DTFT, Fibonacci con Binet y polos en el disco unitario.</span></a>
   <a class="navcard" href="aplicaciones.html"><b>Aplicaciones</b><span>Circuitos RLC, diagramas de Bode, calor en 3D, compresión, teorema central del límite.</span></a>
   <a class="navcard" href="ejercicios.html"><b>Ejercicios</b><span>Problemas graduados con solución desplegable.</span></a>
   <a class="navcard" href="bibliografia.html"><b>Bibliografía</b><span>Libros por tema y ruta de estudio.</span></a>
@@ -83,14 +94,37 @@ $$F(\sigma+i\omega)=\int_0^\infty \big(f(t)e^{-\sigma t}\big)e^{-i\omega t}\dd t
 <li>Las cajas moradas son <b>laboratorios</b>: mueve los controles y observa. En 3D, arrastra para rotar (doble clic para reanudar el giro automático).</li>
 <li>Las cajas azules son teoremas, las verdes definiciones, las naranjas ejemplos.</li>
 <li>Las demostraciones están en desplegables para no cortar la lectura.</li>
-<li>Orden recomendado: Series → Fourier → Laplace → Aplicaciones → Ejercicios.</li>
+<li>Orden recomendado: Series → Fourier → Laplace → Z → Aplicaciones → Ejercicios.</li>
+<li>Al final de cada página hay una caja <b>📖 Dónde leerlo en tus libros</b> con el capítulo y la sección exactos de cada tema.</li>
 </ul>
 
 <div class="pager" id="pager"></div>
-<footer>Recurso de estudio de Juan Pablo Vega Ruiz · Ingeniería Matemática. Hecho con HTML, canvas y KaTeX, sin dependencias de dibujo externas.</footer>
+<footer>Hecho a mano con HTML, canvas y KaTeX. Los gráficos 3D usan un motor propio de unas cien líneas, sin librerías de dibujo.</footer>
 </main>
 <script>
 liveOutputs();
+/* ---------- Portada: el ícono dibujado por su propia serie de Fourier ---------- */
+(function(){
+  const d='M44.5 12.5 C 41 7.5, 35 9, 34.2 17 L 29.6 47 C 28.6 55, 22.5 56.5, 19 51.5';
+  const NS='http://www.w3.org/2000/svg',svg=document.createElementNS(NS,'svg'),p=document.createElementNS(NS,'path');p.setAttribute('d',d);svg.append(p);svg.style.cssText='position:absolute;width:0;height:0';document.body.append(svg);
+  const L=p.getTotalLength(),M=160,pts=[];for(let i=0;i<M;i++){const q=p.getPointAtLength(L*i/(M-1));pts.push([q.x-32,q.y-32]);}
+  const loop=pts.concat(pts.slice(1,-1).reverse()),N=loop.length;svg.remove();
+  // DFT compleja
+  const co=[];for(let k=-N/2;k<N/2;k++){let re=0,im=0;for(let n=0;n<N;n++){const a=-2*Math.PI*k*n/N;re+=loop[n][0]*Math.cos(a)-loop[n][1]*Math.sin(a);im+=loop[n][0]*Math.sin(a)+loop[n][1]*Math.cos(a);}co.push({k,re:re/N,im:im/N,r:Math.hypot(re,im)/N});}
+  co.sort((a,b)=>b.r-a.r);
+  const STAGES=[3,6,12,30,co.length];let st=3,th=0,trail=[];const c=$('sigil'),RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  animate(c,dt=>{const{ctx,w,h}=setupCanvas(c),S=Math.min(w,h)/62,cx=w/2,cy=h/2;const K=STAGES[st];
+    th+=RM?0:dt*0.55;if(th>=2*Math.PI){th-=2*Math.PI;st=(st+1)%STAGES.length;trail=[];}
+    let x=cx,y=cy;ctx.lineWidth=1;
+    for(let i=0;i<K;i++){const t=co[i];if(t.k===0){x+=t.re*S;y+=t.im*S;continue;}const a=t.k*th,nx=x+S*(t.re*Math.cos(a)-t.im*Math.sin(a)),ny=y+S*(t.re*Math.sin(a)+t.im*Math.cos(a));
+      if(i<26){ctx.strokeStyle=alpha(cssv('--accent'),.16);ctx.beginPath();ctx.arc(x,y,t.r*S,0,7);ctx.stroke();}
+      ctx.strokeStyle=alpha(cssv('--accent'),.55);ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(nx,ny);ctx.stroke();x=nx;y=ny;}
+    trail.push([x,y]);
+    ctx.strokeStyle=cssv('--pencil');ctx.lineWidth=3;ctx.lineCap='round';ctx.lineJoin='round';ctx.beginPath();trail.forEach((q,i)=>i?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1]));ctx.stroke();
+    ctx.fillStyle=cssv('--pencil');ctx.beginPath();ctx.arc(x,y,4,0,7);ctx.fill();
+    $('sigcap').textContent=`El ícono de este sitio, dibujado por su propia serie de Fourier con ${K===co.length?'todos los':K} círculos.`;
+  });
+})();
 (function(){
   const c=$('hero3d'),v=View3D(c,{yaw:-0.55,pitch:0.32,scale:0.33});
   const st=playToggle($('hplay'));let tt=0;
