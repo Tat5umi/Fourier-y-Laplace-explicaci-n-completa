@@ -103,4 +103,13 @@ describe('Trabajos de integración (lo que ejecutan los laboratorios)', () => {
     const w = J.uncertaintyJob({ f: 'exp(-t^2)', params: {}, a: -1, b: 1, Omega: 40 });
     expect(w.warnings.some((x) => x.includes('extremos'))).toBe(true);
   });
+  it('EDP: calor, ondas y Laplace de punta a punta', () => {
+    const h = J.heatJob({ f: 'u(t-0.3)*u(0.6-t)', params: {}, alpha: 1, L: 1, T: 0.05, N: 80, r: 0.4, scheme: 'ftcs', bc: 'dirichlet' });
+    expect(h.errFinal).toBeLessThan(5e-3); expect(h.tvMax).toBeLessThanOrEqual(1 + 1e-9);
+    const w = J.waveJob({ f: '0.1*(t<0.3 ? t/0.3 : (1-t)/0.7)', g: '0', params: {}, c: 1, L: 1, T: 2, N: 100, nu: 1 });
+    expect(w.errFinal).toBeLessThan(1e-13);
+    const l = J.laplacePdeJob({ h: 'sin(pi*t)', params: {}, N: 32, method: 'sor', omega: 1.6, tol: 1e-10 });
+    expect(l.converged).toBe(true); expect(l.err).toBeLessThan(1e-3);
+    expect(() => J.waveJob({ f: '0', g: '0', params: {}, c: -1, L: 1, T: 1, N: 50, nu: 0.5 })).toThrow(/positivos/);
+  });
 });

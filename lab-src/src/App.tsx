@@ -10,6 +10,7 @@ const ROUTES: Record<string, { title: string; C: ComponentType }> = {
   edo: { title: 'Sistemas', C: lazy(() => import('./labs/Sistemas')) },
   senales: { title: 'Señales', C: lazy(() => import('./labs/Senales')) },
   convolucion: { title: 'Convolución', C: lazy(() => import('./labs/Convolucion')) },
+  edp: { title: 'EDP', C: lazy(() => import('./labs/Edp')) },
   incertidumbre: { title: 'Incertidumbre', C: lazy(() => import('./labs/Incertidumbre')) },
   cuaderno: { title: 'Cuaderno', C: lazy(() => import('./labs/Cuaderno')) },
   pruebas: { title: 'Pruebas', C: lazy(() => import('./labs/Pruebas')) },

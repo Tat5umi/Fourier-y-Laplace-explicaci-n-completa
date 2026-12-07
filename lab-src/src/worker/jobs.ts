@@ -18,6 +18,7 @@ import { SUITE, symbolicCases, runCase } from '../validation/suite';
 import { WINDOWS, windowMetrics, amplitudeSpectrum, findPeaks, matchTruth, parsevalCheck, stft, idealBandpass, envelope, synth, type Win } from '../transforms/spectral';
 import { convDirect, convFFT, convCircular, convContinuous, convSampled, convBenchmark, convAt, convBreakpoints } from '../transforms/convolution';
 import { uncertainty } from '../transforms/uncertainty';
+import { heatSolve, heatExactFactory, heatAmplification, waveSolve, waveExactFactory, waveDispersion, laplaceSolve, laplaceExactFactory, type HeatScheme, type IterMethod } from '../transforms/pde';
 
 type P = Record<string, number>;
 const now = () => performance.now();
@@ -461,5 +462,97 @@ export function convSlideJob(a: { f: string; g: string; params: P; sf: [number, 
   return { tau, fv, gv, prod: fv.map((x, i) => x * gv[i]), value: v.value, error: v.error };
 }
 
-export const JOBS = { fourierTransformJob, fourierSeriesJob, laplaceJob, inverseCompareJob, quadConvergenceJob, fftBenchJob, complexPlaneJob, odeJob, suiteJob, windowsJob, signalJob, convolutionJob, discreteConvJob, convBenchJob, uncertaintyJob, convSlideJob };
+// ------------------------------------------------------------------ EDP
+const linf = (a: number[], b: number[]) => { let m = 0; for (let i = 0; i < a.length; i++) m = Math.max(m, Math.abs(a[i] - b[i])); return m; };
+const SCHEME_NAME: Record<HeatScheme, string> = { ftcs: 'FTCS (explícito)', btcs: 'BTCS (implícito)', cn: 'Crank–Nicolson' };
+
+export function heatJob(a: { f: string; params: P; alpha: number; L: number; T: number; N: number; r: number; scheme: HeatScheme; bc: 'dirichlet' | 'neumann' }) {
+  const T0 = now(), f = realFn(a.f, a.params), warnings: string[] = [];
+  const o = { alpha: a.alpha, L: a.L, T: a.T, N: Math.round(a.N), r: a.r, scheme: a.scheme, bc: a.bc };
+  if (a.bc === 'dirichlet' && (Math.abs(f(0)) > 1e-9 || Math.abs(f(a.L)) > 1e-9)) warnings.push(`f(0) = ${f(0).toPrecision(3)}, f(L) = ${f(a.L).toPrecision(3)}: no son compatibles con u = 0 en los bordes. La solución exacta existe, pero tiene un salto en t = 0 en las esquinas; cerca de ellas los esquemas convergen más despacio.`);
+  const num = heatSolve(f, o), T1 = now();
+  const ex = heatExactFactory(f, o);
+  const tEx = now() - T1;
+  const stride = Math.max(1, Math.ceil(num.xs.length / 400));
+  const xsS = num.xs.filter((_, i) => i % stride === 0);
+  // error en el tiempo (sin t = 0, donde la serie truncada tiene Gibbs si f tiene saltos)
+  const errHist: { t: number; err: number }[] = [];
+  const idx = num.snapT.map((_, i) => i).filter((i) => i > 0).filter((_, k, arr) => k % Math.max(1, Math.ceil(arr.length / 40)) === 0 || k === arr.length - 1);
+  for (const i of idx) { const t = num.snapT[i], uu = num.snapU[i].filter((_, j) => j % stride === 0); errHist.push({ t, err: linf(uu, xsS.map((x) => ex.at(x, t))) }); }
+  const exSnap = num.snapT.map((t, i) => (i === 0 ? xsS.map((x) => f(x)) : xsS.map((x) => ex.at(x, t))));
+  const uFinalS = num.u.filter((_, j) => j % stride === 0), exFinal = xsS.map((x) => ex.at(x, num.tFinal));
+  const errFinal = num.blewUp > 0 ? Infinity : linf(uFinalS, exFinal);
+  const thetas = linspace(0, Math.PI, 121), G = heatAmplification(a.scheme, num.r, thetas), Gmax = Math.max(...G.map(Math.abs));
+  if (a.scheme === 'ftcs' && num.r > 0.5) warnings.push(`r = ${num.r.toFixed(4)} > 1/2: FTCS es **inestable**. El modo de mayor frecuencia se multiplica por |G(π)| = ${Gmax.toFixed(4)} en cada paso; tras ${num.steps} pasos, un error de redondeo de 10⁻¹⁶ crece hasta ~${(1e-16 * Gmax ** num.steps).toExponential(1)}.`);
+  if (num.blewUp > 0) warnings.push(`La solución numérica explotó en el paso ${num.blewUp} (t = ${num.tFinal.toPrecision(4)}).`);
+  if (num.tvMax > 1 + 1e-6) warnings.push(`La variación total creció hasta ${num.tvMax.toFixed(3)} veces la inicial: la solución exacta nunca la aumenta, así que son **oscilaciones espurias** del esquema${a.scheme === 'cn' ? ' (en Crank–Nicolson, G(π) → −1 cuando r es grande: las frecuencias altas cambian de signo en cada paso y casi no se amortiguan)' : ''}.`);
+  const tail = ex.tailBound(Math.min(...num.snapT.filter((t) => t > 0)));
+  return {
+    xs: num.xs, snapT: num.snapT, snapU: num.snapU, u: num.u, xsS, exSnap, stride, exFinal, uFinalS, errFinal, errHist, dt: num.dt, dx: num.dx, r: num.r, steps: num.steps, tFinal: num.tFinal,
+    thetas, G, Gmax, maxViolation: num.maxViolation, tvMax: num.tvMax, blewUp: num.blewUp, coefErr: ex.coef.error, tail, scheme: SCHEME_NAME[a.scheme],
+    warnings, timing: { total: now() - T0, exact: tEx },
+  };
+}
+
+export function waveJob(a: { f: string; g: string; params: P; c: number; L: number; T: number; N: number; nu: number }) {
+  const T0 = now(), f = realFn(a.f, a.params), gsrc = a.g.trim(), g = gsrc && gsrc !== '0' ? realFn(gsrc, a.params) : null, warnings: string[] = [];
+  if (Math.abs(f(0)) > 1e-9 || Math.abs(f(a.L)) > 1e-9) warnings.push('f no se anula en los extremos: incompatible con la cuerda fija. La extensión impar tiene saltos que viajan sin suavizarse.');
+  const o = { c: a.c, L: a.L, T: a.T, N: Math.round(a.N), nu: a.nu };
+  const num = waveSolve(f, g, o), ex = waveExactFactory(f, g, o);
+  const errHist = num.snapT.map((t, i) => ({ t, err: linf(num.snapU[i], num.xs.map((x) => ex(x, t))) })).filter((_, i, arr) => i % Math.max(1, Math.ceil(arr.length / 60)) === 0 || i === arr.length - 1);
+  const exFinal = num.xs.map((x) => ex(x, num.tFinal)), errFinal = num.blewUp > 0 ? Infinity : linf(num.u, exFinal);
+  const exSnap = num.snapT.map((t) => num.xs.map((x) => ex(x, t)));
+  const thetas = linspace(0.01, Math.PI, 120), disp = waveDispersion(num.nu, thetas);
+  if (num.nu > 1) warnings.push(`ν = cΔt/Δx = ${num.nu.toFixed(4)} > 1: se viola la condición CFL. El dominio de dependencia numérico (|x − x₀| ≤ Δx/Δt · t) no contiene al físico (|x − x₀| ≤ ct), y el esquema es inestable.`);
+  if (num.blewUp > 0) warnings.push(`La solución numérica explotó en el paso ${num.blewUp}.`);
+  return { xs: num.xs, snapT: num.snapT, snapU: num.snapU, u: num.u, exFinal, exSnap, errFinal, errHist, dt: num.dt, dx: num.dx, nu: num.nu, steps: num.steps, tFinal: num.tFinal, energyDrift: num.energyDrift, energy: num.energy, blewUp: num.blewUp, thetas, disp, warnings, ms: now() - T0 };
+}
+
+export function laplacePdeJob(a: { h: string; params: P; N: number; method: IterMethod; omega: number; tol: number }) {
+  const T0 = now(), h = realFn(a.h, a.params), warnings: string[] = [];
+  if (Math.abs(h(0)) > 1e-9 || Math.abs(h(1)) > 1e-9) warnings.push('h(0) o h(1) no son 0: el dato de borde es discontinuo en las esquinas superiores. La solución exacta existe (es acotada), pero no es continua en esas esquinas y la serie converge lentamente allí.');
+  const N = Math.round(a.N), r = laplaceSolve(h, N, a.method, a.omega, a.tol), tSolve = now() - T0;
+  const ex = laplaceExactFactory(h), n = N + 1, exact = new Array(n * n);
+  for (let j = 0; j <= N; j++) for (let i = 0; i <= N; i++) exact[j * n + i] = j === N ? h(i / N) : ex(i / N, j / N);
+  let err = 0; for (let k = 0; k < n * n; k++) { const j = Math.floor(k / n), i = k % n; if (j === N || i === 0 || i === N) continue; err = Math.max(err, Math.abs(r.u[k] - exact[k])); }
+  if (!r.converged) warnings.push(`No alcanzó la tolerancia en ${r.iterations} iteraciones (última corrección ${r.lastDelta.toExponential(2)}).`);
+  const grid = (v: number[]) => Array.from({ length: n }, (_, j) => v.slice(j * n, (j + 1) * n));
+  return { N, u: grid(r.u), exact: grid(exact), err, iterations: r.iterations, converged: r.converged, history: r.history, rho: r.rho, rhoTheory: r.rhoTheory, omegaOpt: r.omegaOpt, rhoJ: r.rhoJ, warnings, ms: tSolve, method: a.method };
+}
+
+export function sorSweepJob(a: { h: string; params: P; N: number }) {
+  const h = realFn(a.h, a.params), N = Math.min(64, Math.round(a.N)), out: { omega: number; iterations: number }[] = [];
+  const opt = 2 / (1 + Math.sin(Math.PI / N));
+  const oms = [...linspace(1, 1.98, 15), opt].sort((x, y) => x - y);
+  for (const om of oms) { const r = laplaceSolve(h, N, 'sor', om, 1e-8, 200000); out.push({ omega: om, iterations: r.iterations }); }
+  return { N, omegaOpt: opt, rows: out };
+}
+
+/** Orden de convergencia en malla: refina N manteniendo la relación entre Δt y Δx. */
+export function pdeConvergenceJob(a: { kind: 'calor' | 'ondas' | 'laplace'; f: string; g?: string; params: P; scheme?: HeatScheme; ratio: 'r' | 'lambda'; value: number; alpha?: number; c?: number; L?: number; T?: number }) {
+  const rows: { N: number; err: number; ms: number }[] = [];
+  if (a.kind === 'calor') {
+    const f = realFn(a.f, a.params), o = { alpha: a.alpha!, L: a.L!, T: a.T!, bc: 'dirichlet' as const }, ex = heatExactFactory(f, o);
+    for (const N of [10, 20, 40, 80, 160]) {
+      const dx = o.L / N, r = a.ratio === 'r' ? a.value : (a.alpha! * a.value * dx) / (dx * dx); // λ = Δt/Δx fijo ⇒ r = αλ/Δx
+      const t0 = now(), s = heatSolve(f, { ...o, N, r, scheme: a.scheme! }); const ms = now() - t0;
+      rows.push({ N, err: s.blewUp > 0 ? Infinity : linf(s.u, s.xs.map((x) => ex.at(x, s.tFinal))), ms });
+    }
+  } else if (a.kind === 'ondas') {
+    const f = realFn(a.f, a.params), g = a.g && a.g.trim() !== '0' ? realFn(a.g, a.params) : null, o = { c: a.c!, L: a.L!, T: a.T! }, ex = waveExactFactory(f, g, o);
+    for (const N of [25, 50, 100, 200, 400]) { const t0 = now(), s = waveSolve(f, g, { ...o, N, nu: a.value }); rows.push({ N, err: s.blewUp > 0 ? Infinity : linf(s.u, s.xs.map((x) => ex(x, s.tFinal))), ms: now() - t0 }); }
+  } else {
+    const h = realFn(a.f, a.params), ex = laplaceExactFactory(h);
+    for (const N of [8, 16, 32, 64, 128]) {
+      const t0 = now(), r = laplaceSolve(h, N, 'sor', 2 / (1 + Math.sin(Math.PI / N)), 1e-12), n = N + 1; let e = 0;
+      for (let j = 1; j < N; j++) for (let i = 1; i < N; i++) e = Math.max(e, Math.abs(r.u[j * n + i] - ex(i / N, j / N)));
+      rows.push({ N, err: e, ms: now() - t0 });
+    }
+  }
+  const ok = rows.filter((r) => Number.isFinite(r.err) && r.err > 1e-14);
+  const ord = ok.length >= 3 ? convergenceOrder(ok.slice(-3).map((r) => r.N), ok.slice(-3).map((r) => r.err)) : null;
+  return { rows, order: ord ? ord.p : null };
+}
+
+export const JOBS = { fourierTransformJob, fourierSeriesJob, laplaceJob, inverseCompareJob, quadConvergenceJob, fftBenchJob, complexPlaneJob, odeJob, suiteJob, windowsJob, signalJob, convolutionJob, discreteConvJob, convBenchJob, uncertaintyJob, convSlideJob, heatJob, waveJob, laplacePdeJob, sorSweepJob, pdeConvergenceJob };
 export type JobName = keyof typeof JOBS;

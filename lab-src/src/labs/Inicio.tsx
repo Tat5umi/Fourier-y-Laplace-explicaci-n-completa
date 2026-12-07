@@ -8,8 +8,9 @@ const LABS: { href: string; title: string; tex: string; text: string }[] = [
   { href: '#/senales', title: 'Señales y audio', tex: '|X_w(f)|,\\;S(t,f)', text: 'Espectro con ventanas medidas, fuga, resolución, aliasing y espectrograma. Señales sintéticas con componentes conocidas, CSV, archivos de audio o tu micrófono, procesados en tu dispositivo.' },
   { href: '#/convolucion', title: 'Convolución', tex: '\\widehat{f*g}=\\hat f\\,\\hat g', text: 'El área que se desliza, cuadratura frente a FFT, el teorema de convolución verificado, lineal frente a circular y el cruce $O(N^2)$ contra $O(N\\log N)$.' },
   { href: '#/incertidumbre', title: 'Incertidumbre', tex: '\\sigma_t\\,\\sigma_\\omega\\ge\\tfrac12', text: 'La cota medida por dos caminos independientes, la igualdad de la gaussiana, las funciones de Hermite y el rectángulo, donde $\\sigma_\\omega=\\infty$.' },
+  { href: '#/edp', title: 'Ecuaciones en derivadas parciales', tex: 'u_t=\\alpha u_{xx}', text: 'Calor, ondas y Laplace por diferencias finitas frente a la serie de Fourier o d\'Alembert: estabilidad de von Neumann, CFL, oscilaciones de Crank–Nicolson, energía, dispersión numérica y SOR.' },
   { href: '#/cuaderno', title: 'Cuaderno de investigación', tex: '\\text{pregunta}\\to\\text{conclusión}', text: 'Pregunta, hipótesis, método, resultados y conclusiones. Compara corridas y exporta todo en JSON o CSV.' },
-  { href: '#/pruebas', title: 'Pruebas del motor', tex: '74\\ \\text{pruebas}', text: 'La batería de validación completa, ejecutada en tu navegador.' },
+  { href: '#/pruebas', title: 'Pruebas del motor', tex: '86\\ \\text{pruebas}', text: 'La batería de validación completa, ejecutada en tu navegador.' },
 ];
 
 export default function Inicio() {

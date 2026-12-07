@@ -46,8 +46,9 @@
 > - señales y audio (archivo o micrófono): ventanas, fuga, resolución, aliasing y espectrograma;
 > - convolución continua y discreta, y el teorema de convolución verificado;
 > - el principio de incertidumbre medido por dos caminos;
+> - calor, ondas y Laplace por diferencias finitas frente a la solución exacta (estabilidad, CFL, energía, dispersión, SOR);
 > - un cuaderno de investigación exportable;
-> - 74 pruebas automáticas que se ejecutan en tu navegador.
+> - 86 pruebas automáticas que se ejecutan en tu navegador.
 >
 > Detalles en [docs/ARQUITECTURA.md](docs/ARQUITECTURA.md) y [docs/AUDITORIA.md](docs/AUDITORIA.md).
 

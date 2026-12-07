@@ -19,6 +19,7 @@ import { windowMetrics, amplitudeSpectrum, findPeaks, parsevalCheck, synth, matc
 import { convDirect, convFFT, convCircular, convContinuous } from '../transforms/convolution';
 import { uncertainty } from '../transforms/uncertainty';
 import { parseSignalCSV } from '../core/csv';
+import { heatSolve, heatExactFactory, waveSolve, waveExactFactory, waveDispersion, laplaceSolve, laplaceExactFactory } from '../transforms/pde';
 
 export interface TestOutcome { value: number; expected: number; error: number; tol: number; pass: boolean; detail?: string }
 export interface TestCase { id: string; group: string; name: string; method: string; run: () => TestOutcome; symbolic?: boolean }
@@ -201,6 +202,39 @@ export const SUITE: TestCase[] = [
     run: () => res(uncertainty((t) => Math.exp(-Math.abs(t)), -40, 40, 40).productDeriv, Math.SQRT1_2, 1e-7) },
   { id: 'unc-4', group: 'Incertidumbre', name: 'Rectángulo: σ_ω = ∞, crece como Ω^{1/2}', method: 'Pendiente log-log de σ_ω(Ω)',
     run: () => { const r = uncertainty((t) => (Math.abs(t) < 1 ? 1 : 0), -2, 2, 60); return res(r.growth, 0.5, 0.05, `Identidad de la derivada: ${r.productDeriv} (hay saltos)`); } },
+  // ---------- EDP ----------
+  { id: 'pde-1', group: 'EDP', name: 'Calor, FTCS con r fijo: orden 2 en Δx', method: 'N = 20…160, r = 0,4, contra la serie exacta',
+    run: () => { const f = (x: number) => Math.sin(Math.PI * x) + 0.5 * Math.sin(3 * Math.PI * x), o = { alpha: 1, L: 1, T: 0.1, bc: 'dirichlet' as const }, ex = heatExactFactory(f, o), Ns = [20, 40, 80, 160];
+      const e = Ns.map((N) => { const s = heatSolve(f, { ...o, N, r: 0.4, scheme: 'ftcs' }); return maxErr(s.u, s.xs.map((x) => ex.at(x, 0.1))); }); return res(convergenceOrder(Ns, e).p, 2, 0.1); } },
+  { id: 'pde-2', group: 'EDP', name: 'Calor, BTCS con Δt = Δx: orden 1 (domina el error en el tiempo)', method: 'Ídem con Δt ∝ Δx',
+    run: () => { const f = (x: number) => Math.sin(Math.PI * x) + 0.5 * Math.sin(3 * Math.PI * x), o = { alpha: 1, L: 1, T: 0.1, bc: 'dirichlet' as const }, ex = heatExactFactory(f, o), Ns = [40, 80, 160, 320];
+      const e = Ns.map((N) => { const s = heatSolve(f, { ...o, N, r: N, scheme: 'btcs' }); return maxErr(s.u, s.xs.map((x) => ex.at(x, 0.1))); }); return res(convergenceOrder(Ns, e).p, 1, 0.15); } },
+  { id: 'pde-3', group: 'EDP', name: 'Calor, Crank–Nicolson con Δt = Δx: orden 2', method: 'Ídem',
+    run: () => { const f = (x: number) => Math.sin(Math.PI * x) + 0.5 * Math.sin(3 * Math.PI * x), o = { alpha: 1, L: 1, T: 0.1, bc: 'dirichlet' as const }, ex = heatExactFactory(f, o), Ns = [40, 80, 160, 320];
+      const e = Ns.map((N) => { const s = heatSolve(f, { ...o, N, r: N, scheme: 'cn' }); return maxErr(s.u, s.xs.map((x) => ex.at(x, 0.1))); }); return res(convergenceOrder(Ns, e).p, 2, 0.15); } },
+  { id: 'pde-4', group: 'EDP', name: 'FTCS: estable con r = 0,48, explota con r = 0,52', method: 'Mismo dato suave, T = 0,3',
+    run: () => { const f = (x: number) => Math.sin(Math.PI * x), o = { alpha: 1, L: 1, T: 0.3, N: 50, bc: 'dirichlet' as const };
+      const a = heatSolve(f, { ...o, r: 0.48, scheme: 'ftcs' }), b = heatSolve(f, { ...o, r: 0.52, scheme: 'ftcs' }); return res(a.blewUp < 0 && b.blewUp > 0 ? 0 : 1, 0, 0, 'Esta prueba exige que la inestabilidad ocurra'); } },
+  { id: 'pde-5', group: 'EDP', name: 'Crank–Nicolson con r = 50 crea oscilaciones; BTCS no', method: 'Variación total con dato escalón',
+    run: () => { const f = (x: number) => (x > 0.3 && x < 0.6 ? 1 : 0), o = { alpha: 1, L: 1, T: 0.05, N: 100, r: 50, bc: 'dirichlet' as const };
+      const cn = heatSolve(f, { ...o, scheme: 'cn' }), bt = heatSolve(f, { ...o, scheme: 'btcs' }); return res(cn.tvMax > 1.5 && bt.tvMax <= 1 + 1e-9 ? 0 : 1, 0, 0, `TV máx: CN ${cn.tvMax.toFixed(2)}, BTCS ${bt.tvMax.toFixed(4)}`); } },
+  { id: 'pde-6', group: 'EDP', name: 'Calor con Neumann: el promedio se conserva', method: 'FTCS con nodos fantasma; suma trapezoidal',
+    run: () => { const f = (x: number) => x * x, s = heatSolve(f, { alpha: 1, L: 1, T: 0.2, N: 64, r: 0.4, scheme: 'ftcs', bc: 'neumann' }); const m = (u: number[]) => (u.reduce((a, b) => a + b, 0) - 0.5 * (u[0] + u[u.length - 1])) / 64; return res(m(s.u), m(s.snapU[0]), 1e-13); } },
+  { id: 'pde-7', group: 'EDP', name: 'Ondas, salto de rana con ν = 1: exacto en la malla', method: 'Cuerda pulsada contra d\'Alembert',
+    run: () => { const f = (x: number) => 0.1 * (x < 0.3 ? x / 0.3 : (1 - x) / 0.7), ex = waveExactFactory(f, null, { c: 1, L: 1 }), s = waveSolve(f, null, { c: 1, L: 1, T: 1.37, N: 100, nu: 1 }); return res(maxErr(s.u, s.xs.map((x) => ex(x, s.tFinal))), 0, 1e-13); } },
+  { id: 'pde-8', group: 'EDP', name: 'Salto de rana: la energía discreta se conserva', method: 'ν = 0,7, 2000 pasos',
+    run: () => res(waveSolve((x) => Math.sin(Math.PI * x) * x, (x) => Math.sin(2 * Math.PI * x), { c: 1, L: 1, T: 10, N: 140, nu: 0.7 }).energyDrift, 0, 1e-11) },
+  { id: 'pde-9', group: 'EDP', name: 'Ondas con velocidad inicial: orden 2', method: 'g = sin πx, ν = 0,8, N = 50…200',
+    run: () => { const g = (x: number) => Math.sin(Math.PI * x), ex = waveExactFactory(() => 0, g, { c: 1, L: 1 }), Ns = [50, 100, 200];
+      const e = Ns.map((N) => { const s = waveSolve(() => 0, g, { c: 1, L: 1, T: 0.7, N, nu: 0.8 }); return maxErr(s.u, s.xs.map((x) => ex(x, s.tFinal))); }); return res(convergenceOrder(Ns, e).p, 2, 0.1); } },
+  { id: 'pde-10', group: 'EDP', name: 'Dispersión numérica: con ν = 1 la velocidad de fase es exacta', method: 'sin(ωΔt/2) = ν sin(kΔx/2)',
+    run: () => res(Math.max(...waveDispersion(1, linspace(0.01, 3.1, 50)).map((v) => Math.abs(v - 1))), 0, 1e-12) },
+  { id: 'pde-11', group: 'EDP', name: 'SOR: radio espectral medido = teoría de Young', method: 'N = 32, ω = 1,6 (subóptimo)',
+    run: () => { const r = laplaceSolve((x) => Math.sin(Math.PI * x), 32, 'sor', 1.6, 1e-12); return res(r.rho, r.rhoTheory, 2e-3, '', true); } },
+  { id: 'pde-12', group: 'EDP', name: 'Laplace: error de discretización de orden 2', method: 'h = x(1 − x)(1 + x), N = 8…32, SOR óptimo',
+    run: () => { const h = (x: number) => x * (1 - x) * (1 + x), ex = laplaceExactFactory(h), Ns = [8, 16, 32];
+      const e = Ns.map((N) => { const r = laplaceSolve(h, N, 'sor', 2 / (1 + Math.sin(Math.PI / N)), 1e-13), n = N + 1; let m = 0; for (let j = 1; j < N; j++) for (let i = 1; i < N; i++) m = Math.max(m, Math.abs(r.u[j * n + i] - ex(i / N, j / N))); return m; });
+      return res(convergenceOrder(Ns, e).p, 2, 0.15); } },
 ];
 
 /** Pruebas que usan el motor simbólico (se ejecutan sólo donde Nerdamer está cargado). */

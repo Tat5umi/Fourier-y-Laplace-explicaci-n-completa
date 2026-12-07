@@ -89,13 +89,25 @@ Se construyó un laboratorio nuevo en `lab/` con el código fuente en `lab-src/`
 
 **Pruebas:** 90/90 en Vitest; 74/74 en el navegador.
 
-## 6. Pendiente (fases siguientes)
+## 6. Fase V: EDP numéricas
+
+Hay un laboratorio nuevo, **EDP**, con tres ecuaciones. En cada una, el esquema numérico se compara con la solución exacta.
+
+| Ecuación | Esquemas | Referencia exacta | Qué se mide |
+|---|---|---|---|
+| Calor (Dirichlet o Neumann) | FTCS, BTCS, Crank–Nicolson | Serie de senos o cosenos por cuadratura adaptativa, con cota de la cola | Error, $G(\theta)$ de von Neumann, violación del principio del máximo, variación total, orden en malla |
+| Ondas (cuerda fija) | Salto de rana | d'Alembert con extensiones impares periódicas (exacta para cualquier $f$; $g$ por cuadratura tabulada con Hermite cúbico) | Error, CFL, energía discreta, dispersión numérica, orden |
+| Laplace (cuadrado) | Jacobi, Gauss–Seidel, SOR | Serie con $\sinh$ evaluado sin desbordamiento | Error de discretización, radio espectral medido frente a teoría (Young), barrido de $\omega$ |
+
+**Hallazgo.** La violación del principio del máximo no detecta las oscilaciones de Crank–Nicolson con $r$ grande: en el escalón, los valores se quedan en $[0,1]$, pero alternan. Se añadió la variación total, que la ecuación exacta nunca aumenta. Con $r=50$ crece a más de 1,5 veces la inicial, y una prueba lo exige.
+
+**Pruebas:** 103/103 en Vitest; 86/86 en el navegador. Se añadieron 12 pruebas de EDP: órdenes 2, 1 y 2; FTCS estable con $r=0{,}48$ e inestable con $0{,}52$; oscilaciones de CN; conservación del promedio con Neumann; salto de rana exacto con $\nu=1$; energía conservada; dispersión; radio espectral de SOR; orden 2 en Laplace.
+
+## 7. Pendiente (fases siguientes)
 
 1. Señales: promediado de Welch, señal analítica (Hilbert), wavelets.
 3. Laplace: comparación de inversión con datos ruidosos (mal condicionamiento).
 4. Análisis y variable compleja: laboratorios con definiciones, hipótesis, teoremas y contraejemplos.
-5. EDP:
-   - solucionadores en diferencias finitas con análisis de estabilidad (CFL) medido;
-   - comparación con la serie de Fourier exacta.
+5. EDP: dos dimensiones dependientes del tiempo (calor y ondas en el rectángulo), elementos finitos.
 6. Modo examen: problemas con parámetros aleatorios, corrección automática y pistas graduales.
 7. Entrada matemática visual (MathLive), si las pruebas con usuarios lo justifican.

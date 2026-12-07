@@ -18,7 +18,7 @@ lab-src/src/
 ├── core/        números complejos, funciones especiales, compilador de expresiones
 ├── numeric/     cuadratura, FFT, EDO, raíces, polinomios, normas y órdenes de convergencia
 ├── transforms/  serie y transformada de Fourier, Laplace e inversión numérica,
-│                análisis espectral, convolución e incertidumbre
+│                análisis espectral, convolución, incertidumbre y EDP
 ├── symbolic/    motor simbólico (sólo en el worker)
 ├── worker/      trabajos (jobs.ts), worker y cliente con tiempo límite
 ├── validation/  batería de pruebas compartida por Vitest y por la página Pruebas
@@ -75,7 +75,7 @@ El paquete principal pesa ≈340 kB gzip (React + math.js + KaTeX). Plotly (≈1
 ```bash
 cd lab-src
 npm install
-npm test          # 90 pruebas (Vitest)
+npm test          # 103 pruebas (Vitest)
 npm run typecheck
 npm run build     # escribe ../lab
 ```
