@@ -6,9 +6,11 @@ const PAGES=[
   ['fourier.html','Transformada de Fourier'],
   ['laplace.html','Transformada de Laplace'],
   ['transformada-z.html','Transformada Z'],
+  ['edp.html','EDP'],
   ['aplicaciones.html','Aplicaciones'],
   ['ejercicios.html','Ejercicios'],
-  ['bibliografia.html','Bibliografía']
+  ['bibliografia.html','Bibliografía'],
+  ['lab/index.html','Laboratorio']
 ];
 const MACROS={"\\sinc":"\\operatorname{sinc}","\\Res":"\\operatorname{Res}","\\R":"\\mathbb{R}","\\C":"\\mathbb{C}","\\N":"\\mathbb{N}","\\Z":"\\mathbb{Z}",
   "\\Lap":"\\mathcal{L}","\\Fou":"\\mathcal{F}","\\Real":"\\operatorname{Re}","\\Imag":"\\operatorname{Im}","\\dd":"\\,\\mathrm{d}","\\sgn":"\\operatorname{sgn}","\\erfc":"\\operatorname{erfc}","\\rect":"\\operatorname{rect}"};
@@ -203,3 +205,47 @@ function View3D(c,o={}){
     ctx.fillStyle=cssv('--muted');ctx.font='11px "IBM Plex Sans",system-ui';ctx.textAlign='right';ctx.globalAlpha=.75;ctx.fillText(v.grabbed?'doble clic: reanudar giro':'arrastra para rotar ↻',v.w-8,v.h-8);ctx.globalAlpha=1;};
   return v;
 }
+
+/* ===== Más análisis complejo ===== */
+Object.assign(C,{
+  log:a=>[Math.log(Math.hypot(a[0],a[1])),Math.atan2(a[1],a[0])],
+  sin:a=>[Math.sin(a[0])*Math.cosh(a[1]),Math.cos(a[0])*Math.sinh(a[1])],
+  cos:a=>[Math.cos(a[0])*Math.cosh(a[1]),-Math.sin(a[0])*Math.sinh(a[1])],
+  sqrt:a=>{const r=Math.sqrt(Math.hypot(a[0],a[1])),t=Math.atan2(a[1],a[0])/2;return[r*Math.cos(t),r*Math.sin(t)];},
+  pow:(a,n)=>{let r=[1,0];for(let i=0;i<n;i++)r=C.mul(r,a);return r;},
+  gamma:function g(z){ // Lanczos (g=7) con reflexión
+    if(z[0]<0.5){const s=C.sin([Math.PI*z[0],Math.PI*z[1]]);return C.div([Math.PI,0],C.mul(s,g([1-z[0],-z[1]])));}
+    const p=[0.99999999999980993,676.5203681218851,-1259.1392167224028,771.32342877765313,-176.61502916214059,12.507343278686905,-0.13857109526572012,9.9843695780195716e-6,1.5056327351493116e-7];
+    const zz=[z[0]-1,z[1]];let x=[p[0],0];for(let i=1;i<9;i++)x=C.add(x,C.div([p[i],0],[zz[0]+i,zz[1]]));
+    const t=[zz[0]+7.5,zz[1]];const lt=C.log(t);
+    const a=C.exp(C.mul([zz[0]+0.5,zz[1]],lt));return C.mul(C.mul([Math.sqrt(2*Math.PI),0],C.mul(a,C.exp([-t[0],-t[1]]))),x);}
+});
+/* FFT 2D in-place sobre arreglos N×N (fila mayor) */
+function fft2(re,im,N,inv){const r=new Float64Array(N),i2=new Float64Array(N);
+  for(let y=0;y<N;y++){for(let x=0;x<N;x++){r[x]=re[y*N+x];i2[x]=im[y*N+x];}fft(r,i2,inv);for(let x=0;x<N;x++){re[y*N+x]=r[x];im[y*N+x]=i2[x];}}
+  for(let x=0;x<N;x++){for(let y=0;y<N;y++){r[y]=re[y*N+x];i2[y]=im[y*N+x];}fft(r,i2,inv);for(let y=0;y<N;y++){re[y*N+x]=r[y];im[y*N+x]=i2[y];}}}
+/* pinta un campo W×H en un canvas (escalado suave). col(v)->[r,g,b] */
+function drawField(c,data,W,H,col){const off=drawField.cache.get(c)||document.createElement('canvas');drawField.cache.set(c,off);
+  if(off.width!==W||off.height!==H){off.width=W;off.height=H;}const g=off.getContext('2d'),id=g.createImageData(W,H);
+  for(let i=0;i<W*H;i++){const k=col(data[i],i);id.data[4*i]=k[0];id.data[4*i+1]=k[1];id.data[4*i+2]=k[2];id.data[4*i+3]=255;}
+  g.putImageData(id,0,0);const{ctx,w,h}=setupCanvas(c);ctx.imageSmoothingEnabled=true;ctx.drawImage(off,0,0,w,h);return{ctx,w,h};}
+drawField.cache=new Map();
+/* mapa "inferno" aproximado para calor */
+const INFERNO=[[0,0,4],[40,11,84],[101,21,110],[159,42,99],[212,72,66],[245,125,21],[250,193,39],[252,255,164]];
+function hot(x){x=clamp(x,0,1)*(INFERNO.length-1);const i=Math.min(Math.floor(x),INFERNO.length-2),f=x-i;return INFERNO[i].map((c,j)=>Math.round(c+(INFERNO[i+1][j]-c)*f));}
+function hsl2rgbC(h,s,l){const k=n=>(n+h/30)%12,a=s*Math.min(l,1-l),f=n=>l-a*Math.max(-1,Math.min(k(n)-3,Math.min(9-k(n),1)));return[255*f(0),255*f(8),255*f(4)].map(Math.round);}
+/* normal estándar */
+function erfA(x){const s=Math.sign(x);x=Math.abs(x);const t=1/(1+0.3275911*x),y=1-t*(0.254829592+t*(-0.284496736+t*(1.421413741+t*(-1.453152027+t*1.061405429))))*Math.exp(-x*x);return s*y;}
+const normCDF=x=>0.5*(1+erfA(x/Math.SQRT2));
+/* Bessel J_m por la integral de Bessel (regla del trapecio, exacta para integrandos periódicos) */
+function besselJ(m,x){const n=96;let s=0;for(let k=0;k<n;k++){const t=Math.PI*(k+0.5)/n;s+=Math.cos(m*t-x*Math.sin(t));}return s/n;}
+function besselZero(m,k){let x=0.5,c=0,prev=besselJ(m,x);while(true){const nx=x+0.05,v=besselJ(m,nx);if(prev*v<0){c++;if(c===k){let a=x,b=nx;for(let i=0;i<40;i++){const mid=(a+b)/2;if(besselJ(m,a)*besselJ(m,mid)<=0)b=mid;else a=mid;}return(a+b)/2;}}prev=v;x=nx;if(x>60)return NaN;}}
+/* audio: reproduce un Float32Array mono */
+let __actx=null;function playBuffer(data,sr){try{__actx=__actx||new (window.AudioContext||window.webkitAudioContext)();const b=__actx.createBuffer(1,data.length,sr);b.getChannelData(0).set(data);const s=__actx.createBufferSource();s.buffer=b;s.connect(__actx.destination);s.start();return __actx;}catch(e){console.error(e);}}
+function audioRate(){try{__actx=__actx||new (window.AudioContext||window.webkitAudioContext)();return __actx.sampleRate;}catch(e){return 44100;}}
+/* arrastre con puntero sobre un canvas: cb(x,y,tipo) en coords CSS */
+function onDrag(c,cb){let down=false;c.style.touchAction='none';
+  const pos=e=>{const r=c.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top];};
+  c.addEventListener('pointerdown',e=>{down=true;c.setPointerCapture(e.pointerId);cb(...pos(e),'down');});
+  c.addEventListener('pointermove',e=>{if(down)cb(...pos(e),'move');});
+  const up=e=>{if(down){down=false;cb(...pos(e),'up');}};c.addEventListener('pointerup',up);c.addEventListener('pointercancel',up);}

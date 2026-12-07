@@ -38,6 +38,16 @@
 
 ## 1. Qué es esto
 
+> **Nuevo: el [Laboratorio](lab/index.html).** Escribe cualquier $f(t)$ y obtén su transformada de Fourier, su serie de Fourier o su transformada de Laplace, de forma simbólica cuando existe y siempre numérica, con el error medido. Incluye además:
+>
+> - verificación de cuadraturas, series, inversión de Laplace y FFT contra resultados exactos;
+> - el plano complejo con polos y regiones de convergencia;
+> - EDO resueltas por Laplace y contrastadas con Dormand–Prince;
+> - un cuaderno de investigación exportable;
+> - 52 pruebas automáticas que se ejecutan en tu navegador.
+>
+> Detalles en [docs/ARQUITECTURA.md](docs/ARQUITECTURA.md) y [docs/AUDITORIA.md](docs/AUDITORIA.md).
+
 Un sitio web estático (HTML, CSS y JavaScript puro) que explica las transformadas integrales con dos ingredientes:
 
 - **Teoría honesta:** definiciones, teoremas con hipótesis, demostraciones desplegables y advertencias sobre convenciones. No es un resumen de fórmulas: cada idea se justifica.
@@ -233,7 +243,11 @@ Los 29 libros de la biblioteca: los especializados (Stein y Shakarchi, Osgood, S
 ├── transformada-z.html      transformada Z
 ├── aplicaciones.html        circuitos, control, EDP, compresión, probabilidad, cuántica
 ├── ejercicios.html          problemas resueltos
+├── edp.html                 ecuaciones en derivadas parciales
 ├── bibliografia.html        libros y ruta de estudio
+├── lab/                     laboratorio compilado (no editar a mano)
+├── lab-src/                 código fuente del laboratorio (Vite + React + TS)
+├── docs/                    AUDITORIA.md y ARQUITECTURA.md
 ├── assets/
 │   ├── common.js            navegación, gráficas 2D, motor 3D, FFT, RK4, complejos
 │   ├── style.css            tema claro/oscuro, tipografía, componentes
@@ -339,7 +353,16 @@ python3 -m http.server 8000
 # abre http://localhost:8000
 ```
 
-No hay nada que instalar ni compilar. Hace falta internet sólo para KaTeX y las fuentes.
+No hay nada que instalar ni compilar para ver el sitio. Hace falta internet sólo para KaTeX y las fuentes.
+
+Para modificar el laboratorio:
+
+```bash
+cd lab-src && npm install
+npm test        # pruebas del motor
+npm run dev     # servidor de desarrollo
+npm run build   # recompila ../lab
+```
 
 ### Agregar un laboratorio 2D
 
