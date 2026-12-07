@@ -12,7 +12,8 @@ import type { Ref, Theorem, Exercise, Experiment, Proof } from '../curriculum/ty
 import { SKILL_NAMES } from '../curriculum/types';
 import { checkChoices, checkNumber, checkOrder, shuffled, type Verdict } from '../curriculum/check';
 import { saveAttempt } from '../storage/progress';
-import { SUP_FAMILIES, bisectSup, stepsFor, SEQ_FAMILIES, lastExceedance, tailOscillation, SERIES_FAMILIES, partialSums, riemannRearrangement } from '../curriculum/experiments';
+import { SUP_FAMILIES, bisectSup, stepsFor, SEQ_FAMILIES, lastExceedance, tailOscillation, SERIES_FAMILIES, partialSums, riemannRearrangement,
+  unitSphere, triangleWorst, tentDistances, tent, UC_FAMILIES, deltaFor, U_FAMILIES, supDistance, integralSimpson, firstUniformN } from '../curriculum/experiments';
 
 // ---------------------------------------------------------------- referencias
 const VERIF: Record<Ref['verified'], { label: string; title: string }> = {
@@ -182,12 +183,12 @@ export function ExperimentPanel({ x }: { x: Experiment }) {
     <section className="experiment">
       <h4>{x.title}</h4>
       <dl className="exp-meta">
-        <dt>Qué se estudia</dt><dd>{x.studies}</dd><dt>Hipótesis del cálculo</dt><dd>{x.hypotheses}</dd><dt>Qué puedes cambiar</dt><dd>{x.params}</dd><dt>Qué se espera ver</dt><dd>{x.expected}</dd>
+        <dt>Qué se estudia</dt><dd><Md as="span">{x.studies}</Md></dd><dt>Hipótesis del cálculo</dt><dd><Md as="span">{x.hypotheses}</Md></dd><dt>Qué puedes cambiar</dt><dd><Md as="span">{x.params}</Md></dd><dt>Qué se espera ver</dt><dd><Md as="span">{x.expected}</Md></dd>
       </dl>
-      {x.id === 'supremo' ? <SupWidget /> : x.id === 'sucesion' ? <SeqWidget /> : <SeriesWidget />}
+      {x.id === 'supremo' ? <SupWidget /> : x.id === 'sucesion' ? <SeqWidget /> : x.id === 'serie' ? <SeriesWidget /> : x.id === 'metricas' ? <MetricWidget /> : x.id === 'delta' ? <DeltaWidget /> : <UniformWidget />}
       <dl className="exp-meta">
-        <dt>Conclusión válida</dt><dd>{x.conclusion}</dd>
-        <dt className="warn-dt">Lo que la simulación no permite concluir</dt><dd>{x.cannotConclude}</dd>
+        <dt>Conclusión válida</dt><dd><Md as="span">{x.conclusion}</Md></dd>
+        <dt className="warn-dt">Lo que la simulación no permite concluir</dt><dd><Md as="span">{x.cannotConclude}</Md></dd>
       </dl>
     </section>
   );
@@ -261,6 +262,106 @@ function SeriesWidget() {
         <Plot ariaLabel="reordenación" height={240} data={[{ x: idx.map((i) => i + 1), y: idx.map((i) => rr.sums[i]), line: { color: t.c2 }, name: 'reordenada' }, { x: [1, n], y: [target, target], line: { color: t.axis, dash: 'dash' }, name: 'objetivo' }]} layout={{ xaxis: { title: 'n', type: 'log' } }} />
         <Md as="p">{`Mismos términos que $1-\\tfrac12+\\tfrac13-\\cdots$ (que suma $\\ln2\\approx0{,}693$), en otro orden. Tras ${n} términos: $t_n=${rr.sums[n - 1].toPrecision(10)}$, $|t_n-x|=${Math.abs(rr.sums[n - 1] - target).toExponential(2)}\\le${rr.bound[n - 1].toExponential(2)}$ (término del último cruce). Primeros términos: ${rr.terms.slice(0, 12).map((k) => (k > 0 ? '+' : '−') + '1/' + Math.abs(k)).join(' ')} …`}</Md>
       </>}
+    </div>
+  );
+}
+
+
+const fmtP = (p: number) => (p === Infinity ? '∞' : String(p));
+function MetricWidget() {
+  const ps = [0.5, 1, 1.5, 2, 4, Infinity];
+  const [p, setP] = useState(1), [n, setN] = useState(8), t = theme();
+  const worst = useMemo(() => triangleWorst(p), [p]), td = useMemo(() => tentDistances(n), [n]);
+  const tn = tent(n), xs = Array.from({ length: 401 }, (_, i) => i / 400);
+  const colors = [t.c1, t.c2, t.c3];
+  return (
+    <div className="widget">
+      <div className="row3">
+        <label className="select">exponente p<select value={p} onChange={(e) => setP(+e.target.value)}>{ps.map((v) => <option key={v} value={v}>{fmtP(v)}</option>)}</select></label>
+        <label className="slider"><span>tienda Tₙ, n = {n}</span><input type="range" min={2} max={200} value={n} onChange={(e) => setN(+e.target.value)} /></label>
+      </div>
+      <div className="row2">
+        <Plot ariaLabel="bolas unidad" height={280} data={[
+          ...[1, 2, Infinity].map((q, i) => { const b = unitSphere(q); return { x: b.xs, y: b.ys, name: `‖·‖${fmtP(q)}`, line: { color: colors[i], width: 1, dash: 'dot' } }; }),
+          ...(![1, 2, Infinity].includes(p) ? [(() => { const b = unitSphere(p); return { x: b.xs, y: b.ys, name: `‖·‖${fmtP(p)}`, line: { color: t.c4, width: 2.5 } }; })()] : []),
+        ]} layout={{ xaxis: { range: [-1.2, 1.2] }, yaxis: { range: [-1.2, 1.2], scaleanchor: 'x' }, title: { text: 'Bola unidad en ℝ²', font: { size: 12 } } }} />
+        <Plot ariaLabel="tienda" height={280} data={[{ x: xs, y: xs.map(tn), name: `T${n}`, line: { color: t.c2 }, fill: 'tozeroy' }]} layout={{ yaxis: { range: [0, 1.1] }, title: { text: `Tienda T${n} en C[0,1]`, font: { size: 12 } } }} />
+      </div>
+      <table className="metrics"><tbody>
+        <tr><th>Peor terna de la rejilla para d{fmtP(p)}: máx d(x,z) / (d(x,y) + d(y,z))</th><td>{worst.ratio.toFixed(4)}</td>
+          <td className="note">{worst.ratio > 1 + 1e-12 ? `viola la triangular: x = (${worst.x}), y = (${worst.y}), z = (${worst.z})` : 'sin violaciones en la rejilla (no es una prueba)'}</td></tr>
+        <tr><th>d₁(Tₙ, 0) = ∫|Tₙ|</th><td>{td.d1.toPrecision(5)}</td><td className="note">exacto 1/n = {(1 / n).toPrecision(5)}</td></tr>
+        <tr><th>d₂(Tₙ, 0)</th><td>{td.d2.toPrecision(5)}</td><td className="note">exacto √(2/(3n)) = {Math.sqrt(2 / (3 * n)).toPrecision(5)}</td></tr>
+        <tr><th>d∞(Tₙ, 0) = sup|Tₙ|</th><td>{td.dInf.toPrecision(5)}</td><td className="note">exacto 1, para todo n</td></tr>
+      </tbody></table>
+    </div>
+  );
+}
+
+function DeltaWidget() {
+  const [fam, setFam] = useState(UC_FAMILIES[1].id), [a, setA] = useState(0.05), [eps, setEps] = useState(0.1), t = theme();
+  const f = UC_FAMILIES.find((u) => u.id === fam)!, [lo, hi] = f.dom(a);
+  const epsList = [1, 0.5, 0.2, 0.1, 0.05, 0.02, 0.01];
+  const curve = useMemo(() => epsList.map((e) => ({ e, d: deltaFor(f.f, lo, hi, e, 34, 500, 20).delta, ex: f.deltaExact?.(e, a) })), [f, lo, hi, a]);
+  const aList = [0.2, 0.1, 0.05, 0.02, 0.01, 0.005];
+  const vsA = useMemo(() => (f.usesA ? aList.map((aa) => { const [l, h] = f.dom(aa); return { a: aa, d: deltaFor(f.f, l, h, eps, 34, 500, 20).delta, ex: f.deltaExact?.(eps, aa) }; }) : []), [f, eps]);
+  const xs = Array.from({ length: 800 }, (_, i) => lo + ((hi - lo) * ((i + 0.5) / 800) ** 2));
+  return (
+    <div className="widget">
+      <div className="row3">
+        <label className="select">Función<select value={fam} onChange={(e) => setFam(e.target.value)}>{UC_FAMILIES.map((u) => <option key={u.id} value={u.id}>{u.label}</option>)}</select></label>
+        {f.usesA && <label className="select">extremo a<select value={a} onChange={(e) => setA(+e.target.value)}>{aList.map((v) => <option key={v} value={v}>{v}</option>)}</select></label>}
+        <label className="select">ε (tabla según a)<select value={eps} onChange={(e) => setEps(+e.target.value)}>{epsList.map((v) => <option key={v} value={v}>{v}</option>)}</select></label>
+      </div>
+      <div className="row2">
+        <Plot ariaLabel="función" height={240} data={[{ x: xs, y: xs.map(f.f), line: { color: t.c1 }, name: 'f' }]} layout={{ title: { text: `f en [${lo}, ${hi}]`, font: { size: 12 } } }} />
+        <Plot ariaLabel="delta de epsilon" height={240} data={[
+          { x: curve.map((c) => c.e), y: curve.map((c) => c.d), mode: 'lines+markers', name: 'δ(ε) medido', line: { color: t.c2 } },
+          ...(f.deltaExact ? [{ x: curve.map((c) => c.e), y: curve.map((c) => c.ex!), mode: 'lines', name: 'δ(ε) exacto', line: { color: t.axis, dash: 'dash' } }] : []),
+        ]} layout={{ xaxis: { title: 'ε', type: 'log' }, yaxis: { title: 'δ', type: 'log' } }} />
+      </div>
+      <Md as="p">{`$${f.tex}$. ${f.note}`}</Md>
+      {f.usesA && <table className="metrics"><thead><tr><th>a</th><th>δ({eps}) medido</th>{f.deltaExact && <th>δ({eps}) exacto</th>}</tr></thead><tbody>
+        {vsA.map((r) => <tr key={r.a}><td>{r.a}</td><td>{r.d.toExponential(3)}</td>{f.deltaExact && <td>{r.ex!.toExponential(3)}</td>}</tr>)}
+      </tbody></table>}
+    </div>
+  );
+}
+
+function UniformWidget() {
+  const [fam, setFam] = useState(U_FAMILIES[0].id), [n, setN] = useState(10), [eps, setEps] = useState(0.1), t = theme();
+  const f = U_FAMILIES.find((u) => u.id === fam)!;
+  const xs = useMemo(() => Array.from({ length: 801 }, (_, i) => f.a + ((f.b - f.a) * i) / 800), [f]);
+  const shown = [1, 2, 5, n].filter((k, i, arr) => k <= n && arr.indexOf(k) === i);
+  const ns = useMemo(() => Array.from({ length: 60 }, (_, i) => Math.round(1.12 ** i)).filter((v, i, arr) => arr.indexOf(v) === i), []);
+  const sups = useMemo(() => ns.map((k) => supDistance(f, k)), [f, ns]);
+  const M = supDistance(f, n), Ix = integralSimpson((x) => f.fn(n, x), f.a, f.b), N0 = firstUniformN(f, eps);
+  const lim = xs.map(f.limit);
+  return (
+    <div className="widget">
+      <div className="row3">
+        <label className="select">Sucesión<select value={fam} onChange={(e) => setFam(e.target.value)}>{U_FAMILIES.map((u) => <option key={u.id} value={u.id}>{u.label}</option>)}</select></label>
+        <label className="slider"><span>n = {n}</span><input type="range" min={1} max={200} value={n} onChange={(e) => setN(+e.target.value)} /></label>
+        <label className="select">ε (franja)<select value={eps} onChange={(e) => setEps(+e.target.value)}>{[0.5, 0.2, 0.1, 0.05, 0.01].map((v) => <option key={v} value={v}>{v}</option>)}</select></label>
+      </div>
+      <div className="row2">
+        <Plot ariaLabel="sucesión de funciones" height={260} data={[
+          { x: xs, y: lim.map((v) => v + eps), line: { color: t.c3, width: 0 }, showlegend: false, hoverinfo: 'skip' },
+          { x: xs, y: lim.map((v) => v - eps), line: { color: t.c3, width: 0 }, fill: 'tonexty', name: 'f ± ε', hoverinfo: 'skip' },
+          { x: xs, y: lim, line: { color: t.axis, dash: 'dash' }, name: 'límite f' },
+          ...shown.map((k, i) => ({ x: xs, y: xs.map((x) => f.fn(k, x)), name: `f${k}`, line: { color: [t.c1, t.c2, t.c4, t.c5][i % 4], width: k === n ? 2.5 : 1 } })),
+        ]} layout={{}} />
+        <Plot ariaLabel="error uniforme" height={260} data={[
+          { x: ns, y: sups, mode: 'lines+markers', name: 'Mₙ en la rejilla', line: { color: t.c2 } },
+          { x: ns, y: ns.map(f.supExact), mode: 'lines', name: 'Mₙ exacto', line: { color: t.axis, dash: 'dash' } },
+        ]} layout={{ xaxis: { title: 'n', type: 'log' }, yaxis: { title: 'sup|fₙ − f|', type: 'log' } }} />
+      </div>
+      <Md as="p">{`$${f.tex}$, límite puntual $${f.limitTex}$. ${f.note}`}</Md>
+      <table className="metrics"><tbody>
+        <tr><th>Mₙ = sup|fₙ − f| (rejilla) para n = {n}</th><td>{M.toPrecision(5)}</td><td className="note">exacto {f.supExact(n).toPrecision(5)}{f.supAttained ? '' : ' (no se alcanza)'}</td></tr>
+        <tr><th>Primer n con Mₙ &lt; ε = {eps}</th><td>{N0 ?? '—'}</td><td className="note">{N0 === null ? (f.uniform ? 'más allá de 100 000' : 'no existe: la convergencia no es uniforme') : 'desde ahí la gráfica queda en la franja'}</td></tr>
+        <tr><th>∫ fₙ (Simpson)</th><td>{Ix.toPrecision(6)}</td><td className="note">{f.intExact ? `exacto ${f.intExact(n).toPrecision(6)}; ∫ del límite = ${f.limitInt}` : ''}</td></tr>
+      </tbody></table>
     </div>
   );
 }

@@ -77,3 +77,102 @@ export function riemannRearrangement(target: number, n: number) {
   }
   return { sums, terms, bound };
 }
+
+// ---------------------------------------------------------------- métricas en ℝⁿ y en C[0,1]
+/** ‖v‖_p = (Σ|vᵢ|ᵖ)^{1/p}; p = ∞ da el máximo. Para 0 < p < 1 la fórmula no es una norma (se usa para mostrarlo). */
+export function pNorm(v: number[], p: number) {
+  if (p === Infinity) return v.reduce((m, x) => Math.max(m, Math.abs(x)), 0);
+  return Math.pow(v.reduce((s, x) => s + Math.abs(x) ** p, 0), 1 / p);
+}
+export const pDist = (x: number[], y: number[], p: number) => pNorm(x.map((xi, i) => xi - y[i]), p);
+/** Frontera de {v ∈ ℝ²: ‖v‖_p ≤ 1}, en polares: en la dirección u el radio es 1/‖u‖_p. */
+export function unitSphere(p: number, n = 361) {
+  const xs: number[] = [], ys: number[] = [];
+  for (let i = 0; i < n; i++) { const t = (2 * Math.PI * i) / (n - 1), u = [Math.cos(t), Math.sin(t)], r = 1 / pNorm(u, p); xs.push(r * u[0]); ys.push(r * u[1]); }
+  return { xs, ys };
+}
+/**
+ * Busca en una rejilla de ℝ² la terna que más viola la desigualdad triangular de d_p:
+ * máx d(x,z) / (d(x,y) + d(y,z)). Un cociente > 1 es una violación; ≤ 1 en la rejilla no prueba nada.
+ */
+export function triangleWorst(p: number, grid = [-1, -0.5, 0, 0.5, 1]) {
+  const pts: number[][] = []; for (const a of grid) for (const b of grid) pts.push([a, b]);
+  let best = { ratio: 0, x: pts[0], y: pts[0], z: pts[0] };
+  for (const x of pts) for (const z of pts) { const dxz = pDist(x, z, p); if (dxz === 0) continue;
+    for (const y of pts) { const r = dxz / (pDist(x, y, p) + pDist(y, z, p)); if (r > best.ratio) best = { ratio: r, x, y, z }; } }
+  return best;
+}
+/** Tienda Tₙ(x) = máx(0, 1 − n|x − 1/2|) en [0,1] (n ≥ 2). */
+export const tent = (n: number) => (x: number) => Math.max(0, 1 - n * Math.abs(x - 0.5));
+/** Distancias de Tₙ a la función 0 en C[0,1]: d₁ = 1/n, d₂ = √(2/(3n)), d∞ = 1 (exactas); aquí se integran numéricamente. */
+export function tentDistances(n: number, N = 20001) {
+  const f = tent(n), h = 1 / (N - 1); let s1 = 0, s2 = 0, sup = 0;
+  for (let i = 0; i < N; i++) { const v = Math.abs(f(i * h)), w = i === 0 || i === N - 1 ? 0.5 : 1; s1 += w * v; s2 += w * v * v; sup = Math.max(sup, v); }
+  return { d1: s1 * h, d2: Math.sqrt(s2 * h), dInf: sup };
+}
+
+// ---------------------------------------------------------------- módulo de continuidad y δ(ε)
+export interface UCFamily { id: string; label: string; tex: string; f: (x: number) => number; dom: (a: number) => [number, number]; usesA: boolean;
+  uc: boolean; deltaExact?: (eps: number, a: number) => number; note: string }
+export const UC_FAMILIES: UCFamily[] = [
+  { id: 'cuad', label: 'x² en [0, 10]', tex: 'f(x)=x^2\\ \\text{en}\\ [0,10]', f: (x) => x * x, dom: () => [0, 10], usesA: false, uc: true,
+    deltaExact: (e) => (e >= 100 ? 10 : 10 - Math.sqrt(100 - e)), note: 'Uniformemente continua en [0, 10] (compacto); en todo ℝ no lo es: δ(ε) dependería de cuán lejos esté x.' },
+  { id: 'inv', label: '1/x en [a, 1]', tex: 'f(x)=\\tfrac1x\\ \\text{en}\\ [a,1]', f: (x) => 1 / x, dom: (a) => [a, 1], usesA: true, uc: false,
+    deltaExact: (e, a) => (e * a >= 1 ? 1 - a : Math.min(1 - a, (e * a * a) / (1 - e * a))), note: 'δ(ε) = εa²/(1 − εa) → 0 cuando a → 0: en (0, 1] no hay un δ común.' },
+  { id: 'raiz', label: '√x en [0, 1]', tex: 'f(x)=\\sqrt x\\ \\text{en}\\ [0,1]', f: Math.sqrt, dom: () => [0, 1], usesA: false, uc: true,
+    deltaExact: (e) => (e >= 1 ? 1 : e * e), note: 'Uniformemente continua sin ser Lipschitz: δ(ε) = ε², no proporcional a ε.' },
+  { id: 'sin1x', label: 'sin(1/x) en [a, 1]', tex: 'f(x)=\\sin\\tfrac1x\\ \\text{en}\\ [a,1]', f: (x) => Math.sin(1 / x), dom: (a) => [a, 1], usesA: true, uc: false,
+    note: 'Acotada y continua en (0, 1], pero no uniformemente continua: oscila entre −1 y 1 en intervalos cada vez más cortos.' },
+  { id: 'xsin1x', label: 'x·sin(1/x) en [a, 1]', tex: 'f(x)=x\\sin\\tfrac1x\\ \\text{en}\\ [a,1]', f: (x) => x * Math.sin(1 / x), dom: (a) => [a, 1], usesA: true, uc: true,
+    note: 'Se extiende con continuidad a [0, 1] (vale 0 en 0): es uniformemente continua en (0, 1]; δ(ε) no se anula al bajar a.' },
+];
+
+/**
+ * Módulo de continuidad muestreado ω(δ) ≈ máx |f(x+t) − f(x)| con x en una rejilla agrupada cerca del extremo izquierdo
+ * (xᵢ = a + (b − a)(i/n)³, y la rejilla simétrica agrupada en b) y t ∈ {δ/m, …, δ}. Subestima el ω verdadero (sólo mira finitos pares).
+ */
+export function modulusOfContinuity(f: (x: number) => number, a: number, b: number, delta: number, nx = 1200, nt = 30) {
+  let w = 0;
+  // Dos pasadas: rejilla agrupada en el extremo izquierdo mirando a la derecha, y en el derecho mirando a la izquierda.
+  for (const side of [1, -1]) for (let i = 0; i <= nx; i++) {
+    const x = side > 0 ? a + (b - a) * (i / nx) ** 3 : b - (b - a) * (i / nx) ** 3, fx = f(x);
+    for (let j = 1; j <= nt; j++) { const y = side > 0 ? Math.min(b, x + (delta * j) / nt) : Math.max(a, x - (delta * j) / nt), d = Math.abs(f(y) - fx); if (d > w) w = d; }
+  }
+  return w;
+}
+/** Mayor δ con ω(δ) < ε (bisección geométrica); si ω(b − a) < ε, cualquier δ sirve y se devuelve b − a. */
+export function deltaFor(f: (x: number) => number, a: number, b: number, eps: number, iters = 45, nx = 1200, nt = 30) {
+  const L = b - a, w = (d: number) => modulusOfContinuity(f, a, b, d, nx, nt); if (w(L) < eps) return { delta: L, all: true };
+  let lo = 1e-14, hi = L;
+  for (let k = 0; k < iters; k++) { const m = Math.sqrt(lo * hi); if (w(m) < eps) lo = m; else hi = m; }
+  return { delta: lo, all: false };
+}
+
+// ---------------------------------------------------------------- convergencia puntual frente a uniforme
+export interface UFamily { id: string; label: string; tex: string; fn: (n: number, x: number) => number; limit: (x: number) => number; limitTex: string;
+  a: number; b: number; uniform: boolean; supExact: (n: number) => number; supAttained: boolean; intExact?: (n: number) => number; limitInt?: number; note: string }
+export const U_FAMILIES: UFamily[] = [
+  { id: 'xn', label: 'xⁿ en [0, 1]', tex: 'f_n(x)=x^n\\ \\text{en}\\ [0,1]', fn: (n, x) => x ** n, limit: (x) => (x < 1 ? 0 : 1), limitTex: '\\mathbf 1_{\\{1\\}}', a: 0, b: 1, uniform: false,
+    supExact: () => 1, supAttained: false, intExact: (n) => 1 / (n + 1), limitInt: 0, note: 'Límite discontinuo: la convergencia no puede ser uniforme (teorema 9.2). El supremo 1 no se alcanza: se acerca cuando x → 1⁻, y la rejilla lo subestima.' },
+  { id: 'xn09', label: 'xⁿ en [0, 0,9]', tex: 'f_n(x)=x^n\\ \\text{en}\\ [0,\\,0{,}9]', fn: (n, x) => x ** n, limit: () => 0, limitTex: '0', a: 0, b: 0.9, uniform: true,
+    supExact: (n) => 0.9 ** n, supAttained: true, note: 'Lejos de x = 1 la convergencia sí es uniforme: sup = 0,9ⁿ → 0.' },
+  { id: 'xn1mx', label: 'xⁿ(1 − x) en [0, 1]', tex: 'f_n(x)=x^n(1-x)', fn: (n, x) => x ** n * (1 - x), limit: () => 0, limitTex: '0', a: 0, b: 1, uniform: true,
+    supExact: (n) => n ** n / (n + 1) ** (n + 1), supAttained: true, note: 'El factor (1 − x) «apaga» el problema en x = 1: sup = nⁿ/(n+1)ⁿ⁺¹ ≤ 1/(n+1).' },
+  { id: 'joroba', label: 'n·x·e⁻ⁿˣ en [0, 1]', tex: 'f_n(x)=nx\\,e^{-nx}', fn: (n, x) => n * x * Math.exp(-n * x), limit: () => 0, limitTex: '0', a: 0, b: 1, uniform: false,
+    supExact: () => 1 / Math.E, supAttained: true, note: 'Límite continuo (0) y aun así no uniforme: una joroba de altura 1/e que se desplaza hacia 0. La continuidad del límite no implica uniformidad.' },
+  { id: 'apostol2', label: 'n²x(1 − x)ⁿ en [0, 1]', tex: 'f_n(x)=n^2x(1-x)^n', fn: (n, x) => n * n * x * (1 - x) ** n, limit: () => 0, limitTex: '0', a: 0, b: 1, uniform: false,
+    supExact: (n) => (n * n / (n + 1)) * (n / (n + 1)) ** n, supAttained: true, intExact: (n) => (n * n) / ((n + 1) * (n + 2)), limitInt: 0,
+    note: 'Ejemplo 2 de Apostol §9.2: fₙ → 0 en cada punto y ∫fₙ → 1 ≠ 0 = ∫ lím fₙ.' },
+  { id: 'senn', label: 'sin(nx)/√n en [0, π]', tex: 'f_n(x)=\\tfrac{\\sin nx}{\\sqrt n}', fn: (n, x) => Math.sin(n * x) / Math.sqrt(n), limit: () => 0, limitTex: '0', a: 0, b: Math.PI, uniform: true,
+    supExact: (n) => 1 / Math.sqrt(n), supAttained: true, note: 'Ejemplo 3 de Apostol §9.2: converge uniformemente a 0, pero fₙ′(x) = √n cos(nx) no converge. La uniformidad no permite derivar término a término.' },
+];
+/** sup_{x en la rejilla} |fₙ(x) − f(x)|: cota inferior del supremo verdadero. */
+export function supDistance(fam: UFamily, n: number, N = 4001) {
+  let s = 0; for (let i = 0; i < N; i++) { const x = fam.a + ((fam.b - fam.a) * i) / (N - 1), d = Math.abs(fam.fn(n, x) - fam.limit(x)); if (d > s) s = d; } return s;
+}
+/** ∫ₐᵇ fₙ por Simpson compuesto con N (impar) nodos. */
+export function integralSimpson(g: (x: number) => number, a: number, b: number, N = 4001) {
+  const h = (b - a) / (N - 1); let s = g(a) + g(b); for (let i = 1; i < N - 1; i++) s += (i % 2 ? 4 : 2) * g(a + i * h); return (s * h) / 3;
+}
+/** Primer n ≤ nMax con sup|fₙ − f| < ε (calculado con la fórmula exacta), o null. */
+export function firstUniformN(fam: UFamily, eps: number, nMax = 100000) { for (let n = 1; n <= nMax; n++) if (fam.supExact(n) < eps) return n; return null; }

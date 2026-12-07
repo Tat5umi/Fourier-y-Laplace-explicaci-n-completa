@@ -7,8 +7,11 @@ import { CONCEPTS, CONCEPT_BY_ID } from './graph';
 import { REALES } from './units/reales';
 import { SUCESIONES } from './units/sucesiones';
 import { SERIES } from './units/series';
+import { METRICOS } from './units/metricos';
+import { CONTINUIDAD } from './units/continuidad';
+import { CONV_UNIFORME } from './units/conv_uniforme';
 
-export const UNITS: Unit[] = [REALES, SUCESIONES, SERIES];
+export const UNITS: Unit[] = [REALES, SUCESIONES, SERIES, METRICOS, CONTINUIDAD, CONV_UNIFORME];
 export const UNIT_BY_ID = new Map(UNITS.map((u) => [u.id, u]));
 export { CONCEPTS, CONCEPT_BY_ID };
 

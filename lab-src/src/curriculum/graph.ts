@@ -28,7 +28,7 @@ export const CONCEPTS: Concept[] = [
     summary: 'Sumas parciales, condición de Cauchy, convergencia absoluta y condicional, comparación, cociente, raíz, Leibniz, reordenaciones (Riemann).',
     refs: [R('apostol_am', 'cap. 8 (§8.5–8.18)', 'series, criterios, reordenaciones'), R('apostol_calc', '§10.5–10.19', 'series y criterios', 'indice', 'complementaria'),
       R('spivak', 'cap. «Series infinitas» (pp. ≈645–690)', 'series', 'encabezados', 'complementaria'), R('marsden', 'cap. 2, sección «Series de números reales y de vectores»', 'series de números reales y de vectores')] },
-  { id: 'continuidad', title: 'Continuidad y continuidad uniforme', block: 'I', status: 'planificado', prereqs: ['sucesiones', 'metricos'],
+  { id: 'continuidad', title: 'Continuidad y continuidad uniforme', block: 'I', status: 'completo', prereqs: ['sucesiones', 'metricos'],
     summary: 'Definición ε–δ y por sucesiones; teorema de los valores intermedios; continuidad en compactos; continuidad uniforme (Heine).',
     refs: [R('apostol_am', '§4.8–4.20', 'continuidad, compactos, continuidad uniforme'), R('marsden', '§4.1–4.6', 'transformaciones continuas, continuidad uniforme'), R('spivak', 'apéndice «Continuidad uniforme» del cap. «Cotas superiores mínimas» (p. ≈189)', 'continuidad uniforme', 'encabezados', 'complementaria')] },
   { id: 'derivada', title: 'Derivabilidad y teoremas del valor medio', block: 'I', status: 'planificado', prereqs: ['continuidad'],
@@ -40,7 +40,7 @@ export const CONCEPTS: Concept[] = [
       R('marsden', 'cap. 8', 'funciones integrables, conjuntos de medida nula, teorema de Lebesgue')] },
 
   // ------------------------------------------------------------ II. Sucesiones de funciones
-  { id: 'conv_uniforme', title: 'Convergencia puntual y uniforme', block: 'II', status: 'planificado', prereqs: ['sucesiones', 'continuidad'],
+  { id: 'conv_uniforme', title: 'Convergencia puntual y uniforme', block: 'II', status: 'completo', prereqs: ['sucesiones', 'continuidad', 'series'],
     summary: 'Convergencia puntual, uniforme, criterio de Cauchy uniforme, criterio M de Weierstrass; por qué la uniforme preserva la continuidad.',
     labs: [{ href: '#/verificacion', label: 'Verificación · series' }],
     refs: [R('apostol_am', '§9.1–9.6, 9.11', 'convergencia puntual y uniforme, Cauchy, criterio M'), R('marsden', '§5.1–5.2', 'convergencia uniforme, criterio M'), R('apostol_calc', '§11.1–11.5', 'primera lectura', 'indice', 'complementaria')] },
@@ -52,7 +52,7 @@ export const CONCEPTS: Concept[] = [
     refs: [R('apostol_am', '§9.14–9.23', 'series de potencias, Taylor, Abel, Tauber'), R('marsden', '§5.10', 'series de potencias y sumabilidad de Cesàro y Abel')] },
 
   // ------------------------------------------------------------ III. Espacios métricos
-  { id: 'metricos', title: 'Espacios métricos: bolas, abiertos y cerrados', block: 'III', status: 'planificado', prereqs: ['reales', 'sucesiones'],
+  { id: 'metricos', title: 'Espacios métricos: bolas, abiertos y cerrados', block: 'III', status: 'completo', prereqs: ['reales', 'sucesiones'],
     summary: 'Métricas, bolas, abiertos, cerrados, interior, clausura, frontera, puntos de acumulación; métricas L¹, L², L∞ en ℝⁿ.',
     refs: [R('apostol_am', '§3.13–3.16', 'espacios métricos y su topología'), R('marsden', 'cap. 2 (§2.1–2.6)', 'topología del espacio euclídeo'), R('rosenlicht', 'cap. III §1–2', 'espacios métricos, abiertos y cerrados')] },
   { id: 'compacidad', title: 'Compacidad y conexión', block: 'III', status: 'planificado', prereqs: ['metricos'],

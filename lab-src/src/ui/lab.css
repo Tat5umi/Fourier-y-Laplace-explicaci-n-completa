@@ -333,3 +333,4 @@ table.tests tr.failrow td:first-child{color:var(--bad);font-weight:700}
 .legend-v{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
 .cellpanel{margin-top:14px}
 table.books td{vertical-align:top}
+@media (max-width: 760px){ .widget .row2{grid-template-columns:1fr} }

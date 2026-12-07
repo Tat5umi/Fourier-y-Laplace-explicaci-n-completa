@@ -156,11 +156,42 @@ En las tres unidades escritas, los teoremas citados de Apostol se localizaron en
 
 **Pruebas:** 117/117 en Vitest; 14 son nuevas y cubren la integridad del grafo y de las unidades, los correctores, el dominio y los experimentos. En el navegador, 86/86.
 
+## 7b. Fase VII (continuación): espacios métricos, continuidad, convergencia uniforme
+
+**Implementado.** Tres unidades completas más, con la misma estructura que las anteriores (8 ejercicios por unidad, las 7 habilidades, 5 ejemplos de nivel 1 a 5, 4 contraejemplos):
+
+- **Espacios métricos (bloque III).** Métrica, bolas, interior, abiertos y cerrados, adherencia, subespacios, convergencia. Resultados demostrados: Cauchy–Schwarz, d₁, d₂ y d∞ son métricas, su equivalencia en ℝⁿ (con la constante n), toda bola es abierta, uniones e intersecciones, caracterización secuencial de los cerrados, unicidad del límite. El ejemplo de nivel 5 muestra que en C[0,1] d₁ y d∞ no son equivalentes (funciones tienda).
+- **Continuidad (bloque I).** Límite, continuidad, continuidad uniforme, Lipschitz y módulo de continuidad. Resultados: caracterización secuencial, composición, preimágenes de abiertos, Bolzano por supremo, valores extremos, Lipschitz ⇒ uniforme y teorema de Heine.
+- **Convergencia puntual y uniforme (bloque II).** Caracterización por el supremo, continuidad del límite uniforme (argumento ε/3), condición de Cauchy uniforme, criterio M de Weierstrass y continuidad de la suma de una serie. Ejercicio integrador: una serie de Fourier con Σ|cₙ| < ∞ converge uniformemente a una función continua, y la onda cuadrada no puede hacerlo.
+- **Tres experimentos nuevos** (funciones puras en `experiments.ts`, probadas):
+  - bolas unidad de ‖·‖ₚ, búsqueda de violaciones de la desigualdad triangular (encuentra la de p = 1/2, con cociente 2) y distancias d₁, d₂, d∞ de las tiendas;
+  - δ(ε) óptimo a partir de un módulo de continuidad muestreado, comparado con las fórmulas exactas para x², 1/x y √x;
+  - error uniforme Mₙ = sup|fₙ − f| frente a la fórmula exacta, primer n con Mₙ < ε, e integrales por Simpson (ejemplo 2 de Apostol: ∫fₙ → 1 con fₙ → 0).
+- El mapa añade la arista series → convergencia uniforme (las series de funciones la necesitan).
+
+**Verificación bibliográfica.** Todos los resultados de Apostol citados se localizaron en el texto con número y página impresa. Por ejemplo: definición 3.32 en la p. 73; ejemplos de métricas 8 y 9 en la p. 74; teoremas 3.35 y 3.37 en la p. 76; teorema 4.16 en la p. 95; teorema 4.23 en la p. 99; teorema 4.32 (Bolzano) en la p. 103; teorema 4.47 (Heine) en la p. 110; definición 9.1 en la p. 268; teoremas 9.2, 9.3 y 9.6 en las pp. 269–271. Las secciones de capítulo se tomaron del índice del libro. Diferencias señaladas en las unidades:
+
+- Apostol prueba Heine con recubrimientos; aquí se usa Bolzano–Weierstrass.
+- Apostol enuncia los valores extremos para compactos de un espacio métrico; aquí sólo para [a, b], porque la compacidad es una unidad posterior.
+- Apostol caracteriza los cerrados por puntos adherentes; aquí se usan sucesiones.
+- Apostol presenta d₁ y d∞ como ejemplos sin demostración.
+
+Marsden, Rosenlicht y Apostol *Calculus* quedan como referencias complementarias verificadas sólo en el índice; Spivak, por encabezados de capítulo.
+
+**Errores encontrados y corregidos:**
+
+- números de sección de Apostol mal asignados en el primer borrador (por ejemplo, §4.7 en lugar de §4.8), corregidos contra el índice;
+- el módulo de continuidad muestreado no veía las ventanas pegadas al extremo derecho, de modo que δ(ε) para x² en [0, 10] salía mal; ahora la rejilla se agrupa en los dos extremos;
+- los textos de los experimentos se mostraban sin interpretar LaTeX ni negritas (también en la unidad de números reales); ahora pasan por el mismo intérprete que el resto;
+- en móvil, las tablas anchas y los pares de gráficos desbordaban; se apilan.
+
+**Pruebas:** 125/125 en Vitest; 8 son nuevas (registro e integridad, normas y bolas, triangular, tiendas, δ(ε) exacto, colapso de δ cerca de la singularidad, supremos e integrales, errores típicos de los ejercicios numéricos). Playwright en escritorio claro y móvil oscuro, sin errores, sin LaTeX sin interpretar y sin desbordamiento horizontal.
+
 ## 8. Pendiente (fases siguientes)
 
 1. Señales: promediado de Welch, señal analítica (Hilbert), wavelets.
 3. Laplace: comparación de inversión con datos ruidosos (mal condicionamiento).
-4. Análisis y variable compleja: laboratorios con definiciones, hipótesis, teoremas y contraejemplos.
+4. Análisis: siguientes unidades de la fase VII (derivada, Riemann, intercambio de límites, potencias, compacidad, completitud, densidad, medida, Lebesgue, Lᵖ, Hilbert, Fourier riguroso). Variable compleja: fase VIII.
 5. EDP: dos dimensiones dependientes del tiempo (calor y ondas en el rectángulo), elementos finitos.
 6. Modo examen: problemas con parámetros aleatorios, corrección automática y pistas graduales.
 7. Entrada matemática visual (MathLive), si las pruebas con usuarios lo justifican.

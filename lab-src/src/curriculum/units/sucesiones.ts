@@ -131,8 +131,8 @@ export const SUCESIONES: Unit = {
     { title: 'Pasar al límite antes de saber que existe', violates: 'existencia del límite', statement: '$a_1=1$, $a_{n+1}=2a_n$. «Si $a_n\\to L$, entonces $L=2L$, luego $L=0$.» Pero $a_n=2^{n-1}\\to\\infty$.', analysis: ['La cuenta es correcta **condicionalmente**: si el límite existiera, sería $0$. Lo que falla es la suposición de existencia.'] },
   ],
   experiments: [
-    { id: 'sucesion', title: 'Medir N(ε) y la oscilación de la cola', studies: 'la definición ε–N y el criterio de Cauchy sobre sucesiones concretas', hypotheses: 'se evalúan los primeros n_max términos en punto flotante; cuando el límite es conocido, se compara el N teórico (despejado a mano) con el último índice observado fuera de la banda',
-      params: 'la sucesión, ε y el número de términos n_max', expected: 'para sucesiones convergentes, el N observado es ≤ el N teórico (el teórico es suficiente, no necesariamente el menor); la oscilación de la cola máx|aₘ − aₙ| decrece al mover N',
+    { id: 'sucesion', title: 'Medir N(ε) y la oscilación de la cola', studies: 'la definición ε–N y el criterio de Cauchy sobre sucesiones concretas', hypotheses: 'se evalúan los primeros $n_{\\max}$ términos en punto flotante; cuando el límite es conocido, se compara el N teórico (despejado a mano) con el último índice observado fuera de la banda',
+      params: 'la sucesión, ε y el número de términos $n_{\\max}$', expected: 'para sucesiones convergentes, el N observado es ≤ el N teórico (el teórico es suficiente, no necesariamente el menor); la oscilación de la cola máx|aₘ − aₙ| decrece al mover N',
       conclusion: 'el N de la definición es una cota a partir de la cual todo se cumple; la armónica muestra que diferencias consecutivas pequeñas no implican Cauchy (H₂ₙ − Hₙ ≥ 1/2)',
       cannotConclude: 'una cantidad finita de términos nunca prueba convergencia ni divergencia: la armónica parece estabilizarse en ≈ 10 tras 10⁴ términos y diverge. El experimento verifica la cota teórica en una ventana finita; la prueba es el despeje algebraico.' },
   ],

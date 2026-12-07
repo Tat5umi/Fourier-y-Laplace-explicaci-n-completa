@@ -128,8 +128,8 @@ export const SERIES: Unit = {
     { title: 'Reordenar una condicional', violates: 'convergencia absoluta (en el teorema de reordenación)', statement: 'La armónica alternada suma $\\ln2$, y una reordenación suya suma $\\frac32\\ln2$.', analysis: ['Ver el ejemplo de nivel 5 y el experimento, que construye reordenaciones hacia cualquier objetivo.'] },
   ],
   experiments: [
-    { id: 'serie', title: 'Sumas parciales y reordenación de Riemann', studies: 'la convergencia (o no) de las sumas parciales, la cota de Leibniz y el algoritmo de Riemann', hypotheses: 'se suman hasta n_max términos en punto flotante (doble precisión); el algoritmo de Riemann es el de la demostración, aplicado a la armónica alternada',
-      params: 'la serie, n_max y, para la reordenación, el objetivo x', expected: 'la geométrica y Σ1/k² se estabilizan; la armónica crece como ln n; la reordenada se acerca a x, con error acotado por el término con que cruzó x por última vez',
+    { id: 'serie', title: 'Sumas parciales y reordenación de Riemann', studies: 'la convergencia (o no) de las sumas parciales, la cota de Leibniz y el algoritmo de Riemann', hypotheses: 'se suman hasta $n_{\\max}$ términos en punto flotante (doble precisión); el algoritmo de Riemann es el de la demostración, aplicado a la armónica alternada',
+      params: 'la serie, $n_{\\max}$ y, para la reordenación, el objetivo x', expected: 'la geométrica y Σ1/k² se estabilizan; la armónica crece como ln n; la reordenada se acerca a x, con error acotado por el término con que cruzó x por última vez',
       conclusion: 'el orden de los términos determina la suma de una serie condicionalmente convergente; la cota de Leibniz se cumple y es pesimista en un factor ≈ 2',
       cannotConclude: 'que las sumas parciales «se estabilicen» en pantalla no prueba convergencia: la armónica parece estabilizarse y diverge. El valor π²/6 de Σ1/k² no lo demuestra el experimento (se demuestra con Parseval).' },
   ],

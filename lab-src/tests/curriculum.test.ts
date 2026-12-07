@@ -1,7 +1,9 @@
 import { describe, it, expect } from 'vitest';
 import { integrityProblems, layoutGraph, CONCEPTS, UNITS, ancestors } from '../src/curriculum';
 import { checkNumber, checkChoices, checkOrder, exerciseCredit, unitMastery, shuffled, parseNumber } from '../src/curriculum/check';
-import { bisectSup, stepsFor, SUP_FAMILIES, SEQ_FAMILIES, lastExceedance, SERIES_FAMILIES, partialSums, riemannRearrangement } from '../src/curriculum/experiments';
+import { bisectSup, stepsFor, SUP_FAMILIES, SEQ_FAMILIES, lastExceedance, SERIES_FAMILIES, partialSums, riemannRearrangement,
+  pNorm, pDist, unitSphere, triangleWorst, tentDistances, UC_FAMILIES, deltaFor, modulusOfContinuity, U_FAMILIES, supDistance, integralSimpson, firstUniformN } from '../src/curriculum/experiments';
+import { checkNumber as cn } from '../src/curriculum/check';
 
 describe('Sistema pedagógico: integridad', () => {
   it('el mapa y las unidades no tienen problemas', () => { expect(integrityProblems()).toEqual([]); });
@@ -61,5 +63,55 @@ describe('Experimentos de las unidades', () => {
   it('Leibniz: |ln 2 − sₙ| ≤ 1/(n+1)', () => { const s = partialSums(SERIES_FAMILIES[3].term, 2000); s.forEach((v, i) => expect(Math.abs(Math.LN2 - v)).toBeLessThanOrEqual(1 / (i + 2) + 1e-15)); });
   it('Riemann: la reordenación se acerca al objetivo con error ≤ último término', () => {
     for (const x of [-1, 0, 1.5 * Math.LN2, 2]) { const r = riemannRearrangement(x, 200000); const k = r.sums.length - 1; expect(Math.abs(r.sums[k] - x)).toBeLessThanOrEqual(r.bound[k] + 1e-12); r.sums.forEach((v, i) => { if (Number.isFinite(r.bound[i])) expect(Math.abs(v - x)).toBeLessThanOrEqual(r.bound[i] + 1e-12); }); }
+  });
+});
+
+describe('Fase VII: métricos, continuidad, convergencia uniforme', () => {
+  it('las tres unidades nuevas están registradas y completas', () => {
+    for (const id of ['metricos', 'continuidad', 'conv_uniforme']) expect(UNITS.some((u) => u.id === id)).toBe(true);
+    expect(integrityProblems()).toEqual([]);
+  });
+  it('normas p: equivalencias en ℝⁿ y bolas unidad', () => {
+    const v = [3, -4, 0];
+    expect(pNorm(v, 1)).toBe(7); expect(pNorm(v, 2)).toBe(5); expect(pNorm(v, Infinity)).toBe(4);
+    for (let k = 0; k < 200; k++) { const u = [Math.sin(k), Math.cos(3 * k), Math.sin(7 * k + 1)];
+      expect(pNorm(u, Infinity)).toBeLessThanOrEqual(pNorm(u, 2) + 1e-15); expect(pNorm(u, 2)).toBeLessThanOrEqual(pNorm(u, 1) + 1e-15); expect(pNorm(u, 1)).toBeLessThanOrEqual(3 * pNorm(u, Infinity) + 1e-15); }
+    for (const p of [0.5, 1, 2, Infinity]) { const b = unitSphere(p, 73); b.xs.forEach((x, i) => expect(pNorm([x, b.ys[i]], p)).toBeCloseTo(1, 12)); }
+  });
+  it('triangular: violada para p = 1/2 (cociente 2), respetada en la rejilla para p ≥ 1', () => {
+    const w = triangleWorst(0.5); expect(w.ratio).toBeCloseTo(2, 12);
+    expect(pDist([0, 0], [1, 1], 0.5)).toBeCloseTo(4, 12);
+    for (const p of [1, 1.5, 2, 4, Infinity]) expect(triangleWorst(p).ratio).toBeLessThanOrEqual(1 + 1e-12);
+  });
+  it('tiendas: d₁ = 1/n, d₂ = √(2/(3n)), d∞ = 1', () => {
+    for (const n of [2, 8, 50, 200]) { const d = tentDistances(n); expect(d.d1).toBeCloseTo(1 / n, 4); expect(d.d2).toBeCloseTo(Math.sqrt(2 / (3 * n)), 3); expect(d.dInf).toBe(1); }
+  });
+  it('δ(ε) medido coincide con el exacto donde hay fórmula', () => {
+    for (const f of UC_FAMILIES.filter((u) => u.deltaExact)) for (const a of [0.1, 0.01]) for (const eps of [0.5, 0.1, 0.01]) {
+      const [lo, hi] = f.dom(a), d = deltaFor(f.f, lo, hi, eps).delta, ex = f.deltaExact!(eps, a);
+      expect(Math.abs(d - ex) / ex).toBeLessThan(1e-6);
+    }
+  });
+  it('1/x y sin(1/x): δ(ε) → 0 al acercarse a 0; x·sin(1/x): no', () => {
+    const at = (id: string, a: number) => { const f = UC_FAMILIES.find((u) => u.id === id)!; const [lo, hi] = f.dom(a); return deltaFor(f.f, lo, hi, 0.1).delta; };
+    expect(at('inv', 0.01)).toBeLessThan(at('inv', 0.1) / 50);
+    expect(at('sin1x', 0.01)).toBeLessThan(at('sin1x', 0.1) / 20);
+    expect(at('xsin1x', 0.005)).toBeGreaterThan(0.5 * at('xsin1x', 0.05));
+    expect(modulusOfContinuity(Math.sqrt, 0, 1, 0.04)).toBeCloseTo(0.2, 10);
+  });
+  it('convergencia uniforme: supremo medido = exacto (cuando se alcanza) e integrales', () => {
+    for (const f of U_FAMILIES) for (const n of [1, 3, 10, 40]) { const m = supDistance(f, n, 20001), ex = f.supExact(n);
+      if (f.supAttained) expect(Math.abs(m - ex) / ex).toBeLessThan(2e-3); else expect(m).toBeLessThanOrEqual(ex); }
+    const ap = U_FAMILIES.find((u) => u.id === 'apostol2')!;
+    for (const n of [1, 10, 100]) expect(integralSimpson((x) => ap.fn(n, x), 0, 1, 20001)).toBeCloseTo(ap.intExact!(n), 6);
+    expect(ap.intExact!(10)).toBeCloseTo(100 / 132, 12);
+    expect(firstUniformN(U_FAMILIES.find((u) => u.id === 'xn09')!, 0.01)).toBe(44);
+    expect(firstUniformN(U_FAMILIES.find((u) => u.id === 'joroba')!, 0.1)).toBeNull();
+  });
+  it('los correctores reconocen las respuestas y los errores típicos de los ejercicios numéricos', () => {
+    for (const u of UNITS.filter((x) => ['metricos', 'continuidad', 'conv_uniforme'].includes(x.id))) for (const e of u.exercises) if (e.check.type === 'numero') {
+      expect(cn(e.check, String(e.check.value)).correct).toBe(true);
+      for (const m of e.check.misconceptions ?? []) { const v = cn(e.check, String(m.value)); expect(v.correct).toBe(false); expect(v.feedback).toEqual([m.feedback]); }
+    }
   });
 });
