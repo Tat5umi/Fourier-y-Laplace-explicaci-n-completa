@@ -392,3 +392,71 @@ export const C_FAMILIES: CFamily[] = [
   { id: 'fatou', label: 'alterna 𝟏_[0,1/2] y 𝟏_[1/2,1]', tex: 'f_n=\\mathbf 1_{[0,1/2]}\\ (n\\ \\text{par}),\\ \\mathbf 1_{(1/2,1]}\\ (n\\ \\text{impar})', a: 0, b: 1, fn: (n, x) => (n % 2 === 0 ? (x <= 0.5 ? 1 : 0) : x > 0.5 ? 1 : 0), f: () => 0, intN: () => 0.5, intF: 0, envelope: (n) => (n === 1 ? 0.5 : 1),
     theorem: 'Fatou con desigualdad estricta', note: 'No converge en ningún punto; lim inf fₙ = 0 en cada x, así que ∫ lim inf fₙ = 0 < 1/2 = lim inf ∫fₙ.' },
 ];
+
+// ---------------------------------------------------------------- Fubini: integrales iteradas
+export interface FubFamily { id: string; label: string; tex: string; f: (x: number, y: number) => number; a: number; b: number;
+  /** ∫ f(x, y) dy para x fijo, y ∫ f(x, y) dx para y fijo (fórmulas exactas) */ innerY: (x: number) => number; innerX: (y: number) => number;
+  iterYX: number; iterXY: number; absFinite: boolean; note: string }
+const erfApprox = (x: number) => { // Abramowitz–Stegun 7.1.26 (|error| < 1,5·10⁻⁷)
+  const t = 1 / (1 + 0.3275911 * Math.abs(x)), y = 1 - (((((1.061405429 * t - 1.453152027) * t) + 1.421413741) * t - 0.284496736) * t + 0.254829592) * t * Math.exp(-x * x);
+  return x >= 0 ? y : -y; };
+const G3 = (Math.sqrt(Math.PI) / 2) * erfApprox(3);
+export const FUB_FAMILIES: FubFamily[] = [
+  { id: 'antisim', label: '(x² − y²)/(x² + y²)² en [0, 1]²', tex: 'f(x,y)=\\frac{x^2-y^2}{(x^2+y^2)^2}', f: (x, y) => (x * x - y * y) / (x * x + y * y) ** 2, a: 0, b: 1,
+    innerY: (x) => 1 / (1 + x * x), innerX: (y) => -1 / (1 + y * y), iterYX: Math.PI / 4, iterXY: -Math.PI / 4, absFinite: false,
+    note: 'Las dos integrales iteradas existen y valen π/4 y −π/4. No se contradice Fubini: ∫∫|f| = ∞ (crece como ln(1/δ) al excluir el disco de radio δ).' },
+  { id: 'gauss', label: 'e^{−(x² + y²)} en [0, 3]²', tex: 'f(x,y)=e^{-(x^2+y^2)}', f: (x, y) => Math.exp(-(x * x + y * y)), a: 0, b: 3,
+    innerY: (x) => Math.exp(-x * x) * G3, innerX: (y) => Math.exp(-y * y) * G3, iterYX: G3 * G3, iterXY: G3 * G3, absFinite: true,
+    note: 'Positiva e integrable: Tonelli y Fubini dan el mismo valor en los dos órdenes, (∫₀³ e^{−t²} dt)².' },
+  { id: 'producto', label: 'x·y·e^{−x−y} en [0, 10]²', tex: 'f(x,y)=xy\\,e^{-x-y}', f: (x, y) => x * y * Math.exp(-x - y), a: 0, b: 10,
+    innerY: (x) => x * Math.exp(-x) * (1 - 11 * Math.exp(-10)), innerX: (y) => y * Math.exp(-y) * (1 - 11 * Math.exp(-10)), iterYX: (1 - 11 * Math.exp(-10)) ** 2, iterXY: (1 - 11 * Math.exp(-10)) ** 2, absFinite: true,
+    note: 'Variables separadas: la integral doble es el producto de dos integrales simples.' },
+];
+/** Integral iterada con la integral interior exacta y la exterior por Simpson. */
+export function iterated(fam: FubFamily, order: 'yx' | 'xy', N = 4001) { return integralSimpson(order === 'yx' ? fam.innerY : fam.innerX, fam.a, fam.b, N); }
+/** ∫∫ |f| en [a, b]² menos el disco de radio δ alrededor del origen (regla del punto medio en polares: r ∈ (δ, …)); sólo para el ejemplo antisimétrico. */
+export function absIntegralAntisym(delta: number) { // ∫∫_{r>δ, cuadrado} |cos 2θ|/r² · r dr dθ, por simetría en θ ∈ [0, π/4]
+  const M = 2000; let s = 0;
+  for (let i = 0; i < M; i++) { const th = ((i + 0.5) * (Math.PI / 4)) / M, R = 1 / Math.cos(th); if (R > delta) s += Math.abs(Math.cos(2 * th)) * Math.log(R / delta) * (Math.PI / 4 / M); }
+  return 2 * s;
+}
+/** Suma doble Σ_m Σ_n a_{mn} con a_{nn} = 1, a_{n,n+1} = −1 (truncada a N × N) en los dos órdenes. */
+export function doubleSeriesOrders(N: number) {
+  const a = (m: number, n: number) => (m === n ? 1 : n === m + 1 ? -1 : 0);
+  let rowsFirst = 0, colsFirst = 0;
+  for (let m = 1; m <= N; m++) { let r = 0; for (let n = 1; n <= N + 1; n++) r += a(m, n); rowsFirst += r; }
+  for (let n = 1; n <= N; n++) { let c = 0; for (let m = 1; m <= N + 1; m++) c += a(m, n); colsFirst += c; }
+  return { rowsFirst, colsFirst };
+}
+
+// ---------------------------------------------------------------- normas en ℝⁿ y normas de operador
+/** Constante óptima C con ‖x‖_p ≤ C‖x‖_q en ℝⁿ: 1 si p ≥ q, n^{1/p − 1/q} si p < q. */
+export function normConstant(p: number, q: number, n: number) { const ip = p === Infinity ? 0 : 1 / p, iq = q === Infinity ? 0 : 1 / q; return ip > iq ? n ** (ip - iq) : 1; }
+/** Generador pseudoaleatorio reproducible (mulberry32). */
+export function rng(seed: number) { return () => { seed |= 0; seed = (seed + 0x6d2b79f5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+/** Máximo muestreado de ‖x‖_p/‖x‖_q sobre M direcciones (incluye los vectores e₁ y (1, …, 1)). */
+export function sampledRatio(p: number, q: number, n: number, M = 4000, seed = 1) {
+  const r = rng(seed); const cands: number[][] = [Array.from({ length: n }, (_, i) => (i === 0 ? 1 : 0)), Array(n).fill(1)];
+  for (let k = 0; k < M; k++) cands.push(Array.from({ length: n }, () => 2 * r() - 1));
+  return Math.max(...cands.map((v) => pNorm(v, p) / pNorm(v, q)));
+}
+/** Normas de operador exactas de una matriz 2×2 para p = 1, 2, ∞, y la estimación por muestreo de ‖Ax‖_p/‖x‖_p. */
+export function operatorNorms(A: number[][]) {
+  const n1 = Math.max(...[0, 1].map((j) => Math.abs(A[0][j]) + Math.abs(A[1][j]))), ninf = Math.max(...[0, 1].map((i) => Math.abs(A[i][0]) + Math.abs(A[i][1])));
+  const [a, b] = A[0], [c, d] = A[1], s = a * a + b * b + c * c + d * d, det = a * d - b * c, n2 = Math.sqrt((s + Math.sqrt(Math.max(0, s * s - 4 * det * det))) / 2);
+  const sample = (p: number) => { let m = 0; for (let k = 0; k < 3600; k++) { const t = (2 * Math.PI * k) / 3600, x = [Math.cos(t), Math.sin(t)], y = [a * x[0] + b * x[1], c * x[0] + d * x[1]]; m = Math.max(m, pNorm(y, p) / pNorm(x, p)); } return m; };
+  return { n1, n2, ninf, s1: sample(1), s2: sample(2), sinf: sample(Infinity) };
+}
+
+// ---------------------------------------------------------------- Lᵖ: normas de potencias y Hölder
+/** ∫₀¹ mín(n, x^{−a})ᵖ dx (exacta), a > 0. Converge cuando n → ∞ si y sólo si a·p < 1. */
+export function truncPowerIntegral(a: number, p: number, n: number) {
+  const x0 = n ** (-1 / a), head = n ** p * x0, e = a * p;
+  const tail = Math.abs(e - 1) < 1e-12 ? -Math.log(x0) : (1 - x0 ** (1 - e)) / (1 - e);
+  return head + tail;
+}
+/** Comprobación de Hölder para f(x) = x^{−α}, g(x) = x^{−β} en (0, 1]: ∫fg frente a ‖f‖_p‖g‖_q (fórmulas exactas, finitas si αp < 1, βq < 1). */
+export function holderPowers(alpha: number, beta: number, p: number) {
+  const q = p / (p - 1), lhs = 1 / (1 - alpha - beta), nf = (1 / (1 - alpha * p)) ** (1 / p), ng = (1 / (1 - beta * q)) ** (1 / q);
+  return { q, lhs, rhs: nf * ng, valid: alpha * p < 1 && beta * q < 1 };
+}

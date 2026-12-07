@@ -20,8 +20,11 @@ import { DENSIDAD } from './units/densidad';
 import { MEDIDA } from './units/medida';
 import { LEBESGUE } from './units/lebesgue';
 import { CONVERGENCIA_LEBESGUE } from './units/convergencia_lebesgue';
+import { FUBINI } from './units/fubini';
+import { NORMADOS } from './units/normados';
+import { LP } from './units/lp';
 
-export const UNITS: Unit[] = [REALES, SUCESIONES, SERIES, METRICOS, CONTINUIDAD, CONV_UNIFORME, DERIVADA, RIEMANN, INTERCAMBIO, POTENCIAS, COMPACIDAD, COMPLETITUD, DENSIDAD, MEDIDA, LEBESGUE, CONVERGENCIA_LEBESGUE];
+export const UNITS: Unit[] = [REALES, SUCESIONES, SERIES, METRICOS, CONTINUIDAD, CONV_UNIFORME, DERIVADA, RIEMANN, INTERCAMBIO, POTENCIAS, COMPACIDAD, COMPLETITUD, DENSIDAD, MEDIDA, LEBESGUE, CONVERGENCIA_LEBESGUE, FUBINI, NORMADOS, LP];
 export const UNIT_BY_ID = new Map(UNITS.map((u) => [u.id, u]));
 export { CONCEPTS, CONCEPT_BY_ID };
 

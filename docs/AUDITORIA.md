@@ -300,11 +300,35 @@ Diferencia declarada: Apostol y Stein enuncian Fejér para f integrable y conver
 
 **Pruebas:** 141/141 en Vitest (4 nuevas, con comprobaciones Monte Carlo de las distribuciones λ y de las envolventes). Playwright sin errores, en escritorio claro y en móvil oscuro.
 
+## 7g. Fase VII (continuación): Fubini, espacios normados, Lᵖ
+
+**Implementado.** Tres unidades más; ya son diecinueve completas. Cierra el bloque IV y abre el V.
+
+- **Fubini y Tonelli.** Escalonadas en ℝ², cortes de conjuntos de medida cero, Fubini en L(ℝ²) (estructura de la prueba de Apostol vía Levi en cada variable), Tonelli–Hobson y la convolución en L¹ con ‖f ∗ g‖₁ ≤ ‖f‖₁‖g‖₁. Ejemplos: la integral gaussiana, la serie doble ζ(2) − ζ(3) y la transformada de una convolución. Ejercicio integrador: la fórmula de multiplicación, paso clave de la inversión.
+- **Espacios normados, Banach y operadores acotados.** Normas y seminormas, equivalencia de normas en dimensión finita (por compacidad de la esfera), el criterio de completitud por series absolutamente convergentes, y continuo ⇔ acotado. Ejemplo de nivel 5: Riemann–Lebesgue como «acotado + denso». Ejercicio integrador: constantes de Lebesgue y Banach–Steinhaus (divergencia de Fourier para continuas).
+- **Lᵖ.** Young, Hölder, Minkowski, Riesz–Fischer para todo 1 ≤ p < ∞ (vía criterio de series + Levi + convergencia dominada), inclusiones en intervalos acotados. Contraejemplos: la máquina de escribir, la convergencia c.t.p. sin convergencia en Lᵖ y la ausencia de inclusiones en ℝ. Ejercicio integrador: toda sucesión de ℓ² es la de coeficientes de alguna f ∈ L².
+- **Tres experimentos nuevos:**
+  - integrales iteradas ±π/4 con ∫∫|f| ≈ ln(1/δ), y la serie doble que suma 0 y 1;
+  - constantes de equivalencia n^{1/p−1/q} frente a muestreo aleatorio, y normas de operador de matrices 2×2 exactas frente a muestreadas;
+  - integrales truncadas ∫ min(n, x^{−a})ᵖ (exactas) y la igualdad en Hölder.
+
+**Verificación bibliográfica y limitaciones.**
+
+- **Apostol, cap. 15:** teoremas 15.2 (pp. 497–498), 15.3–15.5 (pp. 499–500), 15.6 (pp. 501–503), 15.7 y 15.8 (p. 504).
+- **Apostol, cap. 10:** §10.21–10.25, con la definición 10.53 (p. 358), el teorema 10.56 (p. 360) y el 10.57, Riesz–Fischer (p. 362).
+- **Stein:** cap. 3, §2.2 (p. 83).
+- **Limitaciones:**
+  - La biblioteca no tiene un texto de análisis funcional ni de Lᵖ general. Kreyszig y Folland figuran como referencias externas no verificadas, citadas sólo por capítulo (no invento secciones).
+  - Apostol trata sólo L² y sin cocientar por igualdad c.t.p.
+  - Hölder y Minkowski con p general, Young, la equivalencia de normas y el criterio de las series se demuestran en el laboratorio.
+
+**Pruebas:** 145/145 en Vitest. Las 4 nuevas incluyen comprobaciones numéricas de las integrales interiores de Fubini y Monte Carlo de las integrales truncadas. Playwright sin errores, en escritorio claro y en móvil oscuro.
+
 ## 8. Pendiente (fases siguientes)
 
 1. Señales: promediado de Welch, señal analítica (Hilbert), wavelets.
 3. Laplace: comparación de inversión con datos ruidosos (mal condicionamiento).
-4. Análisis: siguientes unidades de la fase VII (Fubini, normados, Lᵖ, Hilbert, Fourier riguroso). Variable compleja: fase VIII.
+4. Análisis: siguientes unidades de la fase VII ( Hilbert, Fourier riguroso). Variable compleja: fase VIII.
 5. EDP: dos dimensiones dependientes del tiempo (calor y ondas en el rectángulo), elementos finitos.
 6. Modo examen: problemas con parámetros aleatorios, corrección automática y pistas graduales.
 7. Entrada matemática visual (MathLive), si las pruebas con usuarios lo justifican.

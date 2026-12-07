@@ -17,7 +17,8 @@ import { SUP_FAMILIES, bisectSup, stepsFor, SEQ_FAMILIES, lastExceedance, tailOs
   DIFF_FAMILIES, quotientTable, R_FAMILIES, darbouxSums, I_FAMILIES, interchangeStats,
   P_FAMILIES, powerPartial, radiusEstimates, COVER_FAMILIES, greedyCover, FP_FAMILIES, iterateFP, picardExp,
   B_FAMILIES, bernstein, FEJER_FAMILIES, fourierApprox, fejerKernel, dirichletKernel,
-  coverRationals, unionLength, cantorStage, L_FAMILIES, layerSum, C_FAMILIES } from '../curriculum/experiments';
+  coverRationals, unionLength, cantorStage, L_FAMILIES, layerSum, C_FAMILIES,
+  FUB_FAMILIES, iterated, absIntegralAntisym, doubleSeriesOrders, normConstant, sampledRatio, operatorNorms, truncPowerIntegral, holderPowers } from '../curriculum/experiments';
 
 // ---------------------------------------------------------------- referencias
 const VERIF: Record<Ref['verified'], { label: string; title: string }> = {
@@ -189,7 +190,7 @@ export function ExperimentPanel({ x }: { x: Experiment }) {
       <dl className="exp-meta">
         <dt>Qué se estudia</dt><dd><Md as="span">{x.studies}</Md></dd><dt>Hipótesis del cálculo</dt><dd><Md as="span">{x.hypotheses}</Md></dd><dt>Qué puedes cambiar</dt><dd><Md as="span">{x.params}</Md></dd><dt>Qué se espera ver</dt><dd><Md as="span">{x.expected}</Md></dd>
       </dl>
-      {x.id === 'supremo' ? <SupWidget /> : x.id === 'sucesion' ? <SeqWidget /> : x.id === 'serie' ? <SeriesWidget /> : x.id === 'metricas' ? <MetricWidget /> : x.id === 'delta' ? <DeltaWidget /> : x.id === 'uniforme' ? <UniformWidget /> : x.id === 'derivada' ? <DiffWidget /> : x.id === 'riemann' ? <DarbouxWidget /> : x.id === 'intercambio' ? <InterchangeWidget /> : x.id === 'potencias' ? <PowerWidget /> : x.id === 'compacidad' ? <CoverWidget /> : x.id === 'contraccion' ? <FixedPointWidget /> : x.id === 'aproximacion' ? <ApproxWidget /> : x.id === 'medidacero' ? <NullSetWidget /> : x.id === 'lebesgue' ? <LayerWidget /> : <ConvergenceWidget />}
+      {x.id === 'supremo' ? <SupWidget /> : x.id === 'sucesion' ? <SeqWidget /> : x.id === 'serie' ? <SeriesWidget /> : x.id === 'metricas' ? <MetricWidget /> : x.id === 'delta' ? <DeltaWidget /> : x.id === 'uniforme' ? <UniformWidget /> : x.id === 'derivada' ? <DiffWidget /> : x.id === 'riemann' ? <DarbouxWidget /> : x.id === 'intercambio' ? <InterchangeWidget /> : x.id === 'potencias' ? <PowerWidget /> : x.id === 'compacidad' ? <CoverWidget /> : x.id === 'contraccion' ? <FixedPointWidget /> : x.id === 'aproximacion' ? <ApproxWidget /> : x.id === 'medidacero' ? <NullSetWidget /> : x.id === 'lebesgue' ? <LayerWidget /> : x.id === 'convergencia' ? <ConvergenceWidget /> : x.id === 'fubini' ? <FubiniWidget /> : x.id === 'normas' ? <NormsWidget /> : <LpWidget />}
       <dl className="exp-meta">
         <dt>Conclusión válida</dt><dd><Md as="span">{x.conclusion}</Md></dd>
         <dt className="warn-dt">Lo que la simulación no permite concluir</dt><dd><Md as="span">{x.cannotConclude}</Md></dd>
@@ -689,6 +690,97 @@ function ConvergenceWidget() {
       <table className="metrics"><tbody>
         <tr><th>∫fₙ</th><td>{f.intN(n).toPrecision(6)}</td><td className="note">∫ del límite = {f.intF}</td></tr>
         <tr><th>∫ envolvente sup f_k (k ≤ n)</th><td>{env === null ? '—' : env.toPrecision(6)}</td><td className="note">{f.id === 'pico' || f.id === 'escapa' ? 'crece sin cota con n: no hay dominante integrable' : 'acotada en n: la envolvente total es una dominante integrable'}</td></tr>
+      </tbody></table>
+    </div>
+  );
+}
+
+
+function FubiniWidget() {
+  const [fid, setFid] = useState(FUB_FAMILIES[0].id), [k, setK] = useState(3), [N, setN] = useState(20), t = theme();
+  const f = FUB_FAMILIES.find((u) => u.id === fid)!;
+  const yx = useMemo(() => iterated(f, 'yx'), [f]), xy = useMemo(() => iterated(f, 'xy'), [f]);
+  const deltas = [1e-1, 1e-2, 1e-3, 1e-4, 1e-5, 1e-6];
+  const absI = useMemo(() => deltas.map(absIntegralAntisym), []);
+  const ds = doubleSeriesOrders(N);
+  const g = 41, zs = useMemo(() => Array.from({ length: g }, (_, j) => Array.from({ length: g }, (_, i) => { const x = f.a + ((f.b - f.a) * (i + 0.5)) / g, y = f.a + ((f.b - f.a) * (j + 0.5)) / g; const v = f.f(x, y); return Math.max(-20, Math.min(20, v)); })), [f]);
+  return (
+    <div className="widget">
+      <div className="row3">
+        <label className="select">Función<select value={fid} onChange={(e) => setFid(e.target.value)}>{FUB_FAMILIES.map((u) => <option key={u.id} value={u.id}>{u.label}</option>)}</select></label>
+        <label className="slider"><span>δ = 10⁻{k}</span><input type="range" min={1} max={6} value={k} onChange={(e) => setK(+e.target.value)} /></label>
+        <label className="slider"><span>serie doble: N = {N}</span><input type="range" min={1} max={200} value={N} onChange={(e) => setN(+e.target.value)} /></label>
+      </div>
+      <div className="row2">
+        <Plot ariaLabel="mapa de f" height={260} data={[{ type: 'heatmap', z: zs, colorscale: 'RdBu', zmid: 0, showscale: false }]} layout={{ xaxis: { showticklabels: false }, yaxis: { showticklabels: false, scaleanchor: 'x' } }} />
+        <Plot ariaLabel="integral de |f|" height={260} data={[{ x: deltas, y: absI, mode: 'lines+markers', name: '∫∫|f| fuera de B(0, δ)', line: { color: t.c2 } }, { x: deltas, y: deltas.map((d) => Math.log(1 / d)), mode: 'lines', name: 'ln(1/δ)', line: { color: t.axis, dash: 'dash' } }]}
+          layout={{ xaxis: { title: 'δ', type: 'log', autorange: 'reversed' }, title: { text: 'ejemplo antisimétrico', font: { size: 12 } } }} />
+      </div>
+      <Md as="p">{`$${f.tex}$. ${f.note}`}</Md>
+      <table className="metrics"><tbody>
+        <tr><th>∫(∫ f dy) dx</th><td>{yx.toPrecision(8)}</td><td className="note">exacto {f.iterYX.toPrecision(8)}</td></tr>
+        <tr><th>∫(∫ f dx) dy</th><td>{xy.toPrecision(8)}</td><td className="note">exacto {f.iterXY.toPrecision(8)}</td></tr>
+        <tr><th>∫∫|f| fuera del disco de radio δ = 10⁻{k} (antisimétrica)</th><td>{absIntegralAntisym(10 ** -k).toPrecision(5)}</td><td className="note">crece como ln(1/δ): f ∉ L</td></tr>
+        <tr><th>Serie doble aₙₙ = 1, aₙ,ₙ₊₁ = −1 (N = {N})</th><td colSpan={2}>por filas: {ds.rowsFirst}; por columnas: {ds.colsFirst}</td></tr>
+      </tbody></table>
+    </div>
+  );
+}
+
+function NormsWidget() {
+  const ps = [1, 1.5, 2, 4, Infinity];
+  const [p, setP] = useState(1), [q, setQ] = useState(2), [n, setN] = useState(4), [A, setA] = useState([[1, 2], [0, 1]]), t = theme();
+  const C = normConstant(p, q, n), S = useMemo(() => sampledRatio(p, q, n), [p, q, n]);
+  const ns = [1, 2, 4, 8, 16, 32, 64, 128];
+  const on = useMemo(() => operatorNorms(A), [A]);
+  const setEntry = (i: number, j: number, v: number) => setA(A.map((r, ii) => r.map((x, jj) => (ii === i && jj === j ? v : x))));
+  const fp = (v: number) => (v === Infinity ? '∞' : String(v));
+  return (
+    <div className="widget">
+      <div className="row3">
+        <label className="select">p<select value={p} onChange={(e) => setP(+e.target.value)}>{ps.map((v) => <option key={v} value={v}>{fp(v)}</option>)}</select></label>
+        <label className="select">q<select value={q} onChange={(e) => setQ(+e.target.value)}>{ps.map((v) => <option key={v} value={v}>{fp(v)}</option>)}</select></label>
+        <label className="slider"><span>dimensión n = {n}</span><input type="range" min={1} max={64} value={n} onChange={(e) => setN(+e.target.value)} /></label>
+      </div>
+      <Plot ariaLabel="constante frente a n" height={220} data={[{ x: ns, y: ns.map((k) => normConstant(p, q, k)), mode: 'lines+markers', name: `C(n) en ‖x‖_${fp(p)} ≤ C‖x‖_${fp(q)}`, line: { color: t.c2 } }]} layout={{ xaxis: { title: 'n', type: 'log' }, yaxis: { type: 'log' } }} />
+      <table className="metrics"><tbody>
+        <tr><th>Constante exacta n^(1/p − 1/q)</th><td>{C.toPrecision(6)}</td><td className="note">máximo muestreado {S.toPrecision(6)}</td></tr>
+      </tbody></table>
+      <div className="row3">{[0, 1].flatMap((i) => [0, 1].map((j) => <label key={`${i}${j}`} className="select">a{i + 1}{j + 1}<select value={A[i][j]} onChange={(e) => setEntry(i, j, +e.target.value)}>{[-3, -2, -1, 0, 1, 2, 3].map((v) => <option key={v} value={v}>{v}</option>)}</select></label>))}</div>
+      <table className="metrics"><thead><tr><th>norma</th><th>exacta</th><th>muestreada</th></tr></thead><tbody>
+        <tr><td>‖A‖₁ (columnas)</td><td>{on.n1.toPrecision(6)}</td><td>{on.s1.toPrecision(6)}</td></tr>
+        <tr><td>‖A‖₂ (valor singular)</td><td>{on.n2.toPrecision(6)}</td><td>{on.s2.toPrecision(6)}</td></tr>
+        <tr><td>‖A‖∞ (filas)</td><td>{on.ninf.toPrecision(6)}</td><td>{on.sinf.toPrecision(6)}</td></tr>
+      </tbody></table>
+    </div>
+  );
+}
+
+function LpWidget() {
+  const [a, setA] = useState(0.5), [p, setP] = useState(1), [alpha, setAlpha] = useState(0.25), [beta, setBeta] = useState(0.25), [hp, setHp] = useState(2), t = theme();
+  const ns = [1, 10, 100, 1e3, 1e4, 1e5, 1e6];
+  const vals = ns.map((n) => truncPowerIntegral(a, p, n));
+  const lim = a * p < 1 ? 1 / (1 - a * p) : Infinity;
+  const h = holderPowers(alpha, beta, hp);
+  return (
+    <div className="widget">
+      <div className="row3">
+        <label className="select">a (en x^−a)<select value={a} onChange={(e) => setA(+e.target.value)}>{[0.25, 1 / 3, 0.5, 0.75, 1].map((v) => <option key={v} value={v}>{v.toPrecision(3)}</option>)}</select></label>
+        <label className="select">p<select value={p} onChange={(e) => setP(+e.target.value)}>{[1, 1.5, 2, 3, 4].map((v) => <option key={v} value={v}>{v}</option>)}</select></label>
+      </div>
+      <Plot ariaLabel="integrales truncadas" height={220} data={[{ x: ns, y: vals, mode: 'lines+markers', name: '∫ min(n, x^−a)ᵖ', line: { color: t.c1 } }, ...(Number.isFinite(lim) ? [{ x: ns, y: ns.map(() => lim), mode: 'lines', name: '1/(1 − ap)', line: { color: t.axis, dash: 'dash' } }] : [])]}
+        layout={{ xaxis: { title: 'n', type: 'log' }, yaxis: { type: 'log' } }} />
+      <table className="metrics"><tbody>
+        <tr><th>a·p</th><td>{(a * p).toPrecision(4)}</td><td className="note">{a * p < 1 ? `x^−a ∈ Lᵖ, ‖x^−a‖ₚᵖ = ${lim.toPrecision(5)}` : 'x^−a ∉ Lᵖ: las truncadas crecen sin cota'}</td></tr>
+      </tbody></table>
+      <div className="row3">
+        <label className="select">Hölder: α (f = x^−α)<select value={alpha} onChange={(e) => setAlpha(+e.target.value)}>{[0, 0.1, 0.25, 0.4].map((v) => <option key={v} value={v}>{v}</option>)}</select></label>
+        <label className="select">β (g = x^−β)<select value={beta} onChange={(e) => setBeta(+e.target.value)}>{[0, 0.1, 0.25, 0.4].map((v) => <option key={v} value={v}>{v}</option>)}</select></label>
+        <label className="select">p (q = p/(p − 1))<select value={hp} onChange={(e) => setHp(+e.target.value)}>{[1.25, 1.5, 2, 3, 5].map((v) => <option key={v} value={v}>{v}</option>)}</select></label>
+      </div>
+      <table className="metrics"><tbody>
+        <tr><th>∫ f g</th><td>{h.lhs.toPrecision(6)}</td><td className="note">q = {h.q.toPrecision(4)}</td></tr>
+        <tr><th>‖f‖ₚ ‖g‖_q</th><td>{h.valid ? h.rhs.toPrecision(6) : '∞'}</td><td className="note">{h.valid ? `cociente ${(h.lhs / h.rhs).toPrecision(6)} (= 1 si αp = βq)` : 'f ∉ Lᵖ o g ∉ L^q: Hölder no aplica'}</td></tr>
       </tbody></table>
     </div>
   );

@@ -1,0 +1,143 @@
+import type { Unit, Ref } from '../types';
+
+const AM = (where: string, page: string, covers: string, role: Ref['role'] = 'principal', difference?: string): Ref => ({ book: 'apostol_am', where, page, covers, verified: 'texto', role, difference });
+const R2 = 'Apostol construye la integral de Lebesgue en ℝⁿ exactamente como en ℝ (funciones escalonadas sobre rectángulos, funciones superiores, L(ℝ²)) y prueba Fubini en ℝ²; aquí se sigue la misma construcción. El enfoque de Folland (medidas producto, externo) no se usa.';
+
+export const FUBINI: Unit = {
+  id: 'fubini', concept: 'fubini', block: 'IV', title: 'Fubini y Tonelli',
+  motivation: [
+    'Convoluciones, transformadas de Fourier de convoluciones, la fórmula de inversión, el teorema de Plancherel, la integral gaussiana: todos estos cálculos intercambian el orden de dos integrales. Fubini dice cuándo es lícito: cuando la función es integrable en el plano. Tonelli añade que, para funciones medibles, basta comprobarlo con **una** integral iterada de $|f|$.',
+    'El intercambio puede fallar de forma espectacular: para $f=\\frac{x^2-y^2}{(x^2+y^2)^2}$ en $[0,1]^2$, integrar primero en $y$ da $\\frac\\pi4$ y primero en $x$ da $-\\frac\\pi4$. Para series dobles pasa lo mismo. El experimento muestra ambos casos y por qué no contradicen el teorema.',
+  ],
+  prereqs: [
+    { id: 'convergencia_lebesgue', why: 'Levi (en cada variable) es el motor de la prueba.' },
+    { id: 'lebesgue', why: 'Construcción por escalonadas y funciones superiores, ahora en ℝ².' },
+    { id: 'medida', why: 'Conjuntos de medida cero en ℝ² y sus cortes.' },
+  ],
+  goals: {
+    concepts: ['escalonada en ℝ²', 'integral doble de Lebesgue', 'cortes Sₓ, Sʸ', 'integrales iteradas'],
+    results: ['Fubini para escalonadas', 'los cortes de un conjunto de medida cero en ℝ² tienen medida cero c.t.p.', 'Fubini en L(ℝ²)', 'Tonelli–Hobson', 'convolución en L¹', 'series dobles (Fubini discreto)'],
+    proofs: ['Fubini para escalonadas', 'Fubini en L(ℝ²) (vía Levi)', 'Tonelli (vía Levi y truncaciones)', 'la convolución de integrables es integrable'],
+    enables: ['convolución y su transformada', 'inversión de Fourier', 'Plancherel', 'cambio de variables (polares) y la integral gaussiana'],
+  },
+  notation: ['$\\int_{\\mathbb R^2}f$ es la integral doble de Lebesgue; $\\int\\!\\left(\\int f(x,y)\\,dx\\right)dy$ es una integral iterada. Para $S\\subseteq\\mathbb R^2$: $S^y=\\{x:(x,y)\\in S\\}$.'],
+  definitions: [
+    { id: 'fub-escalonada', name: 'Escalonadas e integral de Lebesgue en ℝ²', statement: 'Una **escalonada** en $\\mathbb R^2$ es constante en el interior de cada subrectángulo de una partición de un rectángulo compacto $I=[a,b]\\times[c,d]$ y nula fuera de $I$; su integral es $\\sum c_{ij}\\,\\text{área}(I_{ij})$. Funciones superiores, $L(\\mathbb R^2)$ y medida cero se definen como en $\\mathbb R$, con rectángulos en lugar de intervalos.', interpretation: ['Toda la teoría de las tres unidades anteriores pasa a $\\mathbb R^2$ (y a $\\mathbb R^n$) sin cambios; lo nuevo es relacionar la integral doble con integrales en una variable.'], refs: [AM('§15.2–15.4', '492–494', 'escalonadas, superiores, integrables y medibles en ℝⁿ', 'principal', R2)] },
+  ],
+  theorems: [
+    { id: 'fub-escalonadas', kind: 'lema', name: 'Fubini para escalonadas', provenance: 'libro', statement: 'Si $s$ es escalonada en $\\mathbb R^2$, para cada $y$ la función $x\\mapsto s(x,y)$ es escalonada, $y\\mapsto\\int s(x,y)dx$ es escalonada, y $\\int_{\\mathbb R^2}s=\\int\\!\\left(\\int s(x,y)dx\\right)dy$ (y lo mismo en el otro orden).', hypotheses: ['$s$ escalonada'], conclusion: 'integral doble = iteradas', uses: ['fub-escalonada'],
+      proof: { goal: 'Calcular las dos cosas sobre la partición.', strategy: 'Una escalonada es combinación de indicatrices de rectángulos, y para un rectángulo es área = base × altura.',
+        steps: [
+          { claim: '$s=c_{ij}$ en el interior de $I_{ij}=[x_{i-1},x_i]\\times[y_{j-1},y_j]$, y nula fuera de $I$.', justification: 'Definición.' },
+          { claim: 'Para $y$ en el interior de $[y_{j-1},y_j]$: $\\int s(x,y)dx=\\sum_ic_{ij}(x_i-x_{i-1})$, constante en $j$: es escalonada en $y$ (salvo en los finitos $y_j$).', justification: 'Integral de una escalonada en una variable.' },
+          { claim: '$\\int\\left(\\int s\\,dx\\right)dy=\\sum_j\\sum_ic_{ij}(x_i-x_{i-1})(y_j-y_{j-1})=\\int_{\\mathbb R^2}s$.', justification: 'Integral de una escalonada en $y$; definición de la integral doble.' },
+        ], conclusion: 'Los valores en las rectas de la partición no importan: forman un conjunto de medida cero.' },
+      refs: [AM('§15.5, teorema 15.2', '497–498', 'Fubini para escalonadas')] },
+    { id: 'fub-cortes', kind: 'lema', name: 'Cortes de un conjunto de medida cero', provenance: 'libro', statement: 'Si $S\\subseteq\\mathbb R^2$ tiene medida (bidimensional) cero, entonces $S^y$ tiene medida (unidimensional) cero para casi todo $y$.', hypotheses: ['$S$ de medida cero en $\\mathbb R^2$'], conclusion: 'casi todos los cortes tienen medida cero', uses: ['fub-escalonadas', 'cl-levi-esc', 'mz-cero'],
+      proof: { goal: 'Expresar «$S$ tiene medida cero» con una sucesión creciente de escalonadas que diverge en $S$ y aplicar Levi corte a corte.', strategy: 'Apostol 15.3: $S$ tiene medida cero si y sólo si hay escalonadas crecientes con integrales acotadas que tienden a $+\\infty$ en cada punto de $S$.',
+        steps: [
+          { claim: 'Hay escalonadas $s_n\\nearrow$ en $\\mathbb R^2$, con $\\int s_n\\le A$, tales que $s_n(x,y)\\to+\\infty$ en todo $(x,y)\\in S$.', justification: 'Caracterización de la medida cero (Apostol 15.3): suma de indicatrices de rectángulos que cubren $S$ con área total $<2^{-k}$.', uses: ['mz-cero'] },
+          { claim: '$t_n(y)=\\int s_n(x,y)dx$ son escalonadas crecientes en $y$ con $\\int t_n=\\int s_n\\le A$; por Levi, $t_n(y)$ converge (a un valor finito) salvo en un conjunto $T$ de medida cero.', justification: 'Fubini para escalonadas; Levi para escalonadas.', uses: ['fub-escalonadas', 'cl-levi-esc'] },
+          { claim: 'Para $y\\notin T$, las $x\\mapsto s_n(x,y)$ son escalonadas crecientes con integrales acotadas; por Levi convergen c.t.p. en $x$, así que el conjunto donde divergen, que contiene $S^y$, tiene medida cero.', justification: 'Levi para escalonadas en la variable $x$.', uses: ['cl-levi-esc'], hintConcept: 'Divergir en $S^y$ es compatible con Levi sólo si $S^y$ tiene medida cero.' },
+        ], conclusion: 'Es el ingrediente nuevo: asegura que «c.t.p. en el plano» implica «c.t.p. en casi todos los cortes».' },
+      refs: [AM('§15.6, teoremas 15.3–15.5', '499–500', 'medida cero en ℝⁿ y cortes de conjuntos de medida cero', 'principal', 'Se resume la prueba de Apostol (caracterización 15.3 y teorema 15.5).')] },
+    { id: 'fub-fubini', kind: 'teorema', name: 'Teorema de Fubini', provenance: 'libro', statement: 'Si $f\\in L(\\mathbb R^2)$, entonces para casi todo $y$ la función $x\\mapsto f(x,y)$ está en $L(\\mathbb R)$, la función $G(y)=\\int f(x,y)dx$ (definida c.t.p.) está en $L(\\mathbb R)$, y $\\int_{\\mathbb R^2}f=\\int G(y)\\,dy$. Lo mismo vale en el otro orden; en particular las dos integrales iteradas coinciden.', hypotheses: ['$f\\in L(\\mathbb R^2)$'], conclusion: '$\\int_{\\mathbb R^2}f=\\int\\!\\int f\\,dx\\,dy=\\int\\!\\int f\\,dy\\,dx$', uses: ['fub-escalonadas', 'fub-cortes', 'cl-levi', 'leb-L-bien'],
+      proof: { goal: 'Pasar de escalonadas a superiores con Levi y de superiores a $L$ por linealidad.', strategy: 'Si $s_n\\nearrow f$ c.t.p. en $\\mathbb R^2$, los cortes también crecen hacia $f(\\cdot,y)$ para casi todo $y$ (lema de cortes), y las integrales parciales $t_n(y)=\\int s_n(x,y)dx$ crecen hacia $G(y)$.',
+        steps: [
+          { claim: 'Sea $f\\in U(\\mathbb R^2)$ con $s_n\\nearrow f$ c.t.p. y $\\int s_n\\to\\int f$. El conjunto donde no hay convergencia tiene medida cero en $\\mathbb R^2$; por el lema de cortes, para casi todo $y$ el corte de ese conjunto tiene medida cero: $s_n(\\cdot,y)\\nearrow f(\\cdot,y)$ c.t.p. en $x$.', justification: 'Lema de cortes.', uses: ['fub-cortes'] },
+          { claim: '$t_n(y)=\\int s_n(x,y)dx$ es escalonada, creciente, con $\\int t_n=\\int s_n\\le\\int f$; por Levi, $t_n\\to G^*$ c.t.p., con $G^*\\in U(\\mathbb R)$ e $\\int G^*=\\lim\\int s_n=\\int f$.', justification: 'Fubini para escalonadas; Levi.', uses: ['fub-escalonadas', 'cl-levi'] },
+          { claim: 'Para casi todo $y$, $(t_n(y))$ es acotada; por Levi en $x$, $f(\\cdot,y)\\in U(\\mathbb R)$ con $\\int f(x,y)dx=\\lim t_n(y)=G^*(y)$. Así $G=G^*$ c.t.p. y $\\int G=\\int f$.', justification: 'Levi en la variable $x$ para cada $y$ fuera de un conjunto de medida cero.', uses: ['cl-levi'], hintTech: 'Hay dos «c.t.p.» que combinar: unión de dos conjuntos de medida cero.' },
+          { claim: 'Para $f=u-v\\in L(\\mathbb R^2)$, se aplica lo anterior a $u$ y a $v$ y se resta.', justification: 'Linealidad.', uses: ['leb-L-bien'] },
+        ], conclusion: 'La hipótesis es la integrabilidad **en el plano**. Que existan las iteradas no basta (contraejemplo antisimétrico).' },
+      refs: [AM('§15.7, teorema 15.6', '501–503', 'Fubini para integrales dobles de Lebesgue', 'principal', 'Los pasos siguen la estructura de la prueba de Apostol (escalonadas → superiores vía Levi → L). ' + R2), AM('§15.7, teorema 15.7', '504', 'caso de f acotada y continua c.t.p. en un rectángulo (Riemann)', 'complementaria')] },
+    { id: 'fub-tonelli', kind: 'teorema', name: 'Tonelli (criterio de Tonelli–Hobson)', provenance: 'libro', statement: 'Si $f$ es medible en $\\mathbb R^2$ y existe (finita) una de las integrales iteradas $\\int\\!\\left(\\int|f(x,y)|dx\\right)dy$, entonces $f\\in L(\\mathbb R^2)$, y por Fubini las dos iteradas de $f$ coinciden con la doble.', hypotheses: ['$f$ medible', 'una iterada de $|f|$ finita'], conclusion: '$f\\in L(\\mathbb R^2)$', uses: ['fub-fubini', 'cl-levi', 'leb-medible'],
+      proof: { goal: 'Aproximar $|f|$ por funciones integrables crecientes cuyas integrales están acotadas por la iterada, y aplicar Levi.', strategy: 'Truncar: $f_n=\\min(|f|,\\,n\\,\\chi_{[-n,n]^2})$, que está en $L(\\mathbb R^2)$ (medible y acotada por algo integrable).',
+        steps: [
+          { claim: '$f_n=\\min(|f|,n\\chi_{[-n,n]^2})$ es medible y $0\\le f_n\\le n\\chi_{[-n,n]^2}\\in L$: $f_n\\in L(\\mathbb R^2)$, y $f_n\\nearrow|f|$.', justification: 'Una medible dominada por una integrable es integrable (Apostol 10.35 en ℝ²).', uses: ['leb-medible'] },
+          { claim: 'Por Fubini aplicado a $f_n$: $\\int_{\\mathbb R^2}f_n=\\int\\!\\int f_n\\,dx\\,dy\\le\\int\\!\\int|f|\\,dx\\,dy<\\infty$.', justification: 'Fubini; monotonía.', uses: ['fub-fubini'] },
+          { claim: 'Por Levi, $|f|\\in L(\\mathbb R^2)$; como $f$ es medible y $|f|$ integrable, $f\\in L(\\mathbb R^2)$.', justification: 'Levi; medible dominada por integrable.', uses: ['cl-levi'], hintConcept: 'Para funciones no negativas, la iterada controla la doble.' },
+        ], conclusion: 'En la práctica: para intercambiar el orden, basta comprobar que $\\int\\!\\int|f|<\\infty$ en el orden que sea más fácil. Para $f\\ge0$ medible, las dos iteradas y la doble coinciden siempre (pueden ser $\\infty$).' },
+      refs: [AM('§15.8, teorema 15.8', '504', 'criterio de Tonelli–Hobson')] },
+    { id: 'fub-convolucion', kind: 'proposicion', name: 'La convolución de dos funciones de L¹ es de L¹', provenance: 'laboratorio', statement: 'Si $f,g\\in L(\\mathbb R)$, entonces $(f*g)(x)=\\int f(x-y)g(y)dy$ existe para casi todo $x$, $f*g\\in L(\\mathbb R)$, $\\int|f*g|\\le\\int|f|\\int|g|$ e $\\int f*g=\\int f\\int g$.', hypotheses: ['$f,g\\in L(\\mathbb R)$'], conclusion: '$f*g\\in L$ con $\\|f*g\\|_1\\le\\|f\\|_1\\|g\\|_1$', uses: ['fub-tonelli', 'fub-fubini'],
+      proof: { goal: 'Aplicar Tonelli a $F(x,y)=f(x-y)g(y)$.', strategy: 'Integrar primero en $x$: la invariancia por traslación da $\\int|f(x-y)|dx=\\int|f|$.',
+        steps: [
+          { claim: '$F(x,y)=f(x-y)g(y)$ es medible en $\\mathbb R^2$ (composición de medibles con una aplicación lineal; se admite).', justification: 'Medibilidad de composiciones con transformaciones lineales (Apostol cap. 15).' },
+          { claim: '$\\int\\!\\left(\\int|f(x-y)|\\,|g(y)|\\,dx\\right)dy=\\int|g(y)|\\left(\\int|f|\\right)dy=\\|f\\|_1\\|g\\|_1<\\infty$.', justification: 'Invariancia por traslación de la integral (Apostol 10.17).', hintTech: 'En la integral interior, $y$ está fijo.' },
+          { claim: 'Por Tonelli, $F\\in L(\\mathbb R^2)$; por Fubini, $x\\mapsto\\int F(x,y)dy=(f*g)(x)$ existe c.t.p., es integrable, $\\int f*g=\\int\\!\\int F\\,dx\\,dy=\\int f\\int g$, y $\\int|f*g|\\le\\int\\!\\int|F|=\\|f\\|_1\\|g\\|_1$.', justification: 'Tonelli y Fubini.', uses: ['fub-tonelli', 'fub-fubini'] },
+        ], conclusion: 'Con el mismo cálculo, $\\widehat{f*g}=\\hat f\\,\\hat g$: la propiedad central de la transformada de Fourier (página de convolución del laboratorio).' } },
+  ],
+  examples: [
+    { title: 'Separación de variables', level: 1, statement: 'Calcular $\\int_{[0,\\infty)^2}xye^{-x-y}$.', solution: ['$|f|=f\\ge0$: por Tonelli se puede integrar en cualquier orden.', '$\\int_0^\\infty\\!\\int_0^\\infty xe^{-x}\\,ye^{-y}\\,dx\\,dy=\\left(\\int_0^\\infty te^{-t}dt\\right)^2=1$.'], why: 'El caso más simple: funciones de la forma $g(x)h(y)$.' },
+    { title: 'La integral gaussiana', level: 2, statement: 'Probar $\\int_{\\mathbb R}e^{-x^2}dx=\\sqrt\\pi$ calculando $I^2$ como integral doble en polares.', solution: ['$I^2=\\int e^{-x^2}dx\\int e^{-y^2}dy=\\int_{\\mathbb R^2}e^{-(x^2+y^2)}$ (Tonelli, función positiva).', 'En polares (cambio de variables, Apostol 15.11): $\\int_0^{2\\pi}\\!\\int_0^\\infty e^{-r^2}r\\,dr\\,d\\theta=2\\pi\\cdot\\frac12=\\pi$.', '$I=\\sqrt\\pi$.'], why: 'Tonelli justifica el truco clásico; el experimento comprueba el valor en $[0,3]^2$.' },
+    { title: 'Intercambiar en una serie doble', level: 3, statement: 'Calcular $\\sum_{n\\ge1}\\sum_{m\\ge1}\\frac1{(n+m)^3}$ reordenando.', solution: ['Términos positivos: Tonelli discreto (o reordenación de series de términos positivos) permite agrupar por $k=n+m$.', 'Para cada $k\\ge2$ hay $k-1$ pares: $\\sum_{k\\ge2}\\frac{k-1}{k^3}=\\sum_{k\\ge2}\\left(\\frac1{k^2}-\\frac1{k^3}\\right)=\\zeta(2)-\\zeta(3)$.'], why: 'Para series de términos no negativos, cualquier orden de suma da lo mismo.' },
+    { title: 'Las iteradas pueden diferir', level: 4, statement: 'Para $f(x,y)=\\frac{x^2-y^2}{(x^2+y^2)^2}$ en $[0,1]^2$, calcular las dos integrales iteradas y explicar por qué no contradicen Fubini.', solution: ['$\\frac{\\partial}{\\partial y}\\frac y{x^2+y^2}=\\frac{x^2-y^2}{(x^2+y^2)^2}$, así que $\\int_0^1f\\,dy=\\frac1{1+x^2}$ y $\\int_0^1\\!\\int_0^1f\\,dy\\,dx=\\frac\\pi4$.', 'Por antisimetría ($f(y,x)=-f(x,y)$), en el otro orden se obtiene $-\\frac\\pi4$.', 'En polares, $|f|=\\frac{|\\cos2\\theta|}{r^2}$, y $\\int\\!\\int|f|\\,r\\,dr\\,d\\theta$ diverge como $\\int_0\\frac{dr}r$: $f\\notin L([0,1]^2)$. Fubini no se aplica.'], why: 'La hipótesis de Fubini no es una formalidad.' },
+    { title: 'Transformada de una convolución', level: 5, statement: 'Para $f,g\\in L(\\mathbb R)$, probar que $\\widehat{f*g}(\\xi)=\\hat f(\\xi)\\hat g(\\xi)$, con $\\hat h(\\xi)=\\int h(x)e^{-ix\\xi}dx$.', solution: ['$\\widehat{f*g}(\\xi)=\\int\\!\\left(\\int f(x-y)g(y)dy\\right)e^{-ix\\xi}dx$.', 'El integrando doble $f(x-y)g(y)e^{-ix\\xi}$ tiene módulo $|f(x-y)||g(y)|$, integrable en $\\mathbb R^2$ (proposición de la unidad). Por Fubini se intercambia el orden.', '$=\\int g(y)e^{-iy\\xi}\\left(\\int f(x-y)e^{-i(x-y)\\xi}dx\\right)dy=\\hat g(\\xi)\\hat f(\\xi)$ (traslación $x\\mapsto x+y$).'], why: 'Es el teorema de convolución del laboratorio, demostrado con todas sus hipótesis.' },
+  ],
+  counterexamples: [
+    { title: 'Iteradas distintas', violates: 'integrabilidad en el plano', statement: '$f=\\frac{x^2-y^2}{(x^2+y^2)^2}$ en $[0,1]^2$: las iteradas valen $\\pm\\frac\\pi4$.', analysis: ['$\\int\\!\\int|f|=\\infty$ (crece como $\\ln\\frac1\\delta$ fuera del disco de radio $\\delta$; lo mide el experimento).'] },
+    { title: 'Serie doble con sumas iteradas distintas', violates: 'convergencia absoluta', statement: '$a_{nn}=1$, $a_{n,n+1}=-1$, $a_{mn}=0$ en otro caso: $\\sum_m\\sum_na_{mn}=0$ y $\\sum_n\\sum_ma_{mn}=1$.', analysis: ['$\\sum|a_{mn}|=\\infty$. Es Fubini para la medida de contar: con convergencia absoluta, las dos sumas coinciden.'] },
+    { title: 'Tonelli necesita una iterada de |f|', violates: 'usar la iterada de f en lugar de la de |f|', statement: 'En el ejemplo antisimétrico, la iterada de $f$ en el orden $dy\\,dx$ es finita ($\\frac\\pi4$), pero la de $|f|$ es infinita.', analysis: ['El criterio exige la iterada del **valor absoluto**.'] },
+    { title: 'Sin medibilidad (Sierpiński)', violates: 'medibilidad', statement: 'Bajo la hipótesis del continuo existe $E\\subseteq[0,1]^2$ cuyas secciones horizontales son numerables y cuyas verticales tienen complemento numerable: las iteradas de $\\chi_E$ valen $0$ y $1$.', analysis: ['Referencia externa (Folland, cap. 2, ejercicios); ilustra por qué Tonelli exige medibilidad.'] },
+  ],
+  experiments: [
+    { id: 'fubini', title: 'Cuándo coinciden las integrales iteradas', studies: 'las dos integrales iteradas (interior exacta, exterior por Simpson) para funciones integrables y no integrables en el cuadrado, la integral de $|f|$ fuera de un disco de radio $\\delta$ y la serie doble con sumas iteradas distintas',
+      hypotheses: 'integrales interiores con fórmulas cerradas; exteriores con Simpson en 4001 nodos; ∫∫|f| del ejemplo antisimétrico en coordenadas polares con 2000 ángulos; la serie doble truncada a N × N (con una diagonal extra)',
+      params: 'la función, δ y N', expected: 'antisimétrica: iteradas ±π/4 y ∫∫|f| ≈ ln(1/δ) → ∞; gaussiana y producto: iteradas iguales; serie doble: 0 por filas y 1 por columnas para todo N',
+      conclusion: 'cuando ∫∫|f| es finita los dos órdenes coinciden; cuando no, pueden dar resultados distintos',
+      cannotConclude: 'que dos iteradas coincidan numéricamente no prueba que f sea integrable en el plano (hay ejemplos con iteradas iguales y f ∉ L); la condición es ∫∫|f| < ∞. Y la divergencia de ∫∫|f| se ve para finitos δ, no en el límite.' },
+  ],
+  exercises: [
+    { id: 'fub-e1', skill: 'comprension', difficulty: 1, prompt: '¿Cuál es la hipótesis del teorema de Fubini?',
+      check: { type: 'opcion', options: [
+        { text: 'f integrable Lebesgue en el plano: ∫∫|f| < ∞.', correct: true, feedback: 'Con eso las dos iteradas existen y coinciden con la doble.' },
+        { text: 'Que existan las dos integrales iteradas.', correct: false, feedback: 'Pueden existir y ser distintas (ejemplo antisimétrico).' },
+        { text: 'Que f sea continua.', correct: false, feedback: 'La antisimétrica es continua fuera del origen y falla.' },
+        { text: 'Que f sea acotada.', correct: false, feedback: 'No hace falta ni basta (en dominios no acotados).' }] },
+      hints: ['La hipótesis es sobre la función en el plano.', 'Recuerda el contraejemplo antisimétrico.'], solution: ['$f\\in L(\\mathbb R^2)$.'] },
+    { id: 'fub-e2', skill: 'definicion', difficulty: 3, prompt: 'Marca los casos donde **se puede** intercambiar el orden de integración.',
+      check: { type: 'multiple', options: [
+        { text: 'f ≥ 0 medible en [0, ∞)² (aunque la integral sea +∞).', correct: true, feedback: 'Tonelli para funciones no negativas.' },
+        { text: 'f medible con ∫(∫|f| dy) dx < ∞.', correct: true, feedback: 'Tonelli–Hobson ⇒ f ∈ L, y Fubini.' },
+        { text: 'f = (x² − y²)/(x² + y²)² en [0, 1]².', correct: false, feedback: 'No integrable: las iteradas difieren.' },
+        { text: 'f(x − y)g(y) con f, g ∈ L(ℝ).', correct: true, feedback: 'Integrable en el plano (convolución).' }] },
+      hints: ['Positiva: siempre (Tonelli).', 'Con signo: hace falta ∫∫|f| < ∞.'], solution: ['Sí: positiva medible, iterada de $|f|$ finita, convolución. No: la antisimétrica.'] },
+    { id: 'fub-e3', skill: 'calculo', difficulty: 2, prompt: 'Calcula $\\int_0^1\\!\\int_0^1\\frac{x^2-y^2}{(x^2+y^2)^2}\\,dy\\,dx$ (primero en $y$).',
+      check: { type: 'numero', value: Math.PI / 4, tol: 1e-9, misconceptions: [{ value: -Math.PI / 4, tol: 1e-9, feedback: 'Ése es el otro orden (primero en x).' }, { value: 0, tol: 1e-9, feedback: 'La antisimetría haría 0 a la integral doble si existiera; las iteradas no son 0.' }] },
+      hints: ['∂/∂y [y/(x² + y²)] = (x² − y²)/(x² + y²)².', '∫₀¹ dx/(1 + x²) = π/4.'], solution: ['$\\int_0^1f\\,dy=\\frac1{1+x^2}$ y $\\int_0^1\\frac{dx}{1+x^2}=\\frac\\pi4$.'] },
+    { id: 'fub-e4', skill: 'demostracion', difficulty: 4, prompt: 'Ordena los pasos de la prueba de Fubini para funciones superiores.',
+      check: { type: 'orden', steps: [
+        'Sea sₙ ↗ f c.t.p. en el plano; por el lema de cortes, sₙ(·, y) ↗ f(·, y) c.t.p. en x para casi todo y.',
+        'tₙ(y) = ∫ sₙ(x, y) dx son escalonadas crecientes con ∫tₙ = ∫sₙ acotadas: por Levi convergen c.t.p. a G con ∫G = ∫f.',
+        'Para casi todo y, Levi en x da f(·, y) integrable con ∫ f(x, y) dx = G(y).',
+        'Para f ∈ L = U − U se resta.'], feedbackWrong: 'Se va de los cortes a las integrales parciales y de ahí a la función; la linealidad va al final.' },
+      hints: ['Escalonadas → superiores → L.', 'Levi se usa dos veces, una por variable.'], solution: ['Es la prueba de esta unidad (Apostol 15.6).'] },
+    { id: 'fub-e5', skill: 'contraejemplo', difficulty: 2, prompt: '¿Qué ejemplo muestra que la existencia de las dos integrales iteradas no basta?',
+      check: { type: 'opcion', options: [
+        { text: '(x² − y²)/(x² + y²)² en [0, 1]²', correct: true, feedback: 'Iteradas ±π/4.' },
+        { text: 'e^{−(x² + y²)} en ℝ²', correct: false, feedback: 'Integrable: las iteradas coinciden.' },
+        { text: 'xy e^{−x−y} en [0, ∞)²', correct: false, feedback: 'Positiva e integrable.' },
+        { text: 'sin(x)·sin(y) en [0, π]²', correct: false, feedback: 'Acotada en un dominio acotado: integrable.' }] },
+      hints: ['Busca una función no integrable con iteradas finitas.', 'Antisimetría.'], solution: ['La antisimétrica.'] },
+    { id: 'fub-e6', skill: 'computacional', difficulty: 3, prompt: 'En el experimento, $\\int\\!\\int|f|$ fuera del disco de radio $\\delta$ para el ejemplo antisimétrico es aproximadamente $\\ln\\frac1\\delta+C$. ¿Cuánto aumenta al pasar de $\\delta=10^{-2}$ a $\\delta=10^{-4}$?',
+      check: { type: 'numero', value: Math.log(100), tol: 1e-3, misconceptions: [{ value: 2, tol: 1e-3, feedback: 'Eso sería en base 10; la función es el logaritmo natural.' }, { value: 100, tol: 1e-3, feedback: 'El crecimiento es logarítmico, no proporcional.' }] },
+      hints: ['ln(10⁴) − ln(10²).', '∫|cos 2θ| dθ sobre [0, π/2] vale 1.'], solution: ['$\\ln10^4-\\ln10^2=\\ln100\\approx4{,}605$. El experimento mide esa diferencia: diverge sin cota.'] },
+    { id: 'fub-e7', skill: 'demostracion', difficulty: 3, prompt: 'Demuestra que si $f\\in L(\\mathbb R)$ y $g$ es medible y acotada, entonces $f*g$ está definida en todo punto y es acotada por $\\|g\\|_\\infty\\|f\\|_1$. Escríbelo y compáralo con la solución.',
+      check: { type: 'autoevaluacion', checklist: ['Observé que y ↦ f(x − y)g(y) es medible y está dominada por ‖g‖∞·|f(x − y)|, integrable.', 'Usé la invariancia por traslación: ∫|f(x − y)| dy = ‖f‖₁.', 'Concluí |f ∗ g(x)| ≤ ‖g‖∞‖f‖₁ para todo x.'] },
+      hints: ['No hace falta Fubini: es una sola integral para x fijo.', 'Traslación y reflexión no cambian ∫|f|.'], solution: ['Para $x$ fijo, $|f(x-y)g(y)|\\le\\|g\\|_\\infty|f(x-y)|$, integrable en $y$ con integral $\\|g\\|_\\infty\\|f\\|_1$.'] },
+    { id: 'fub-e8', skill: 'integrador', difficulty: 5, prompt: 'Demuestra la **fórmula de multiplicación** $\\int\\hat f(\\xi)g(\\xi)\\,d\\xi=\\int f(x)\\hat g(x)\\,dx$ para $f,g\\in L(\\mathbb R)$, con $\\hat h(\\xi)=\\int h(x)e^{-ix\\xi}dx$. Explica por qué es el paso clave de la fórmula de inversión. Escríbelo y compáralo con la solución.',
+      check: { type: 'autoevaluacion', checklist: ['Escribí ambos lados como la integral doble de F(x, ξ) = f(x)g(ξ)e^{−ixξ}.', 'Comprobé ∫∫|F| = ‖f‖₁‖g‖₁ < ∞ (Tonelli) y apliqué Fubini.', 'Expliqué que con g = una gaussiana dilatada (cuya transformada es otra gaussiana) se obtiene la inversión al hacer tender el parámetro a 0 (convergencia dominada).'] },
+      hints: ['|e^{−ixξ}| = 1.', 'La gaussiana es (salvo constantes) su propia transformada.'], solution: ['$|f(x)g(\\xi)e^{-ix\\xi}|=|f(x)||g(\\xi)|$, integrable en $\\mathbb R^2$ con integral $\\|f\\|_1\\|g\\|_1$. Por Fubini, integrar primero en $x$ da $\\int\\hat f(\\xi)g(\\xi)d\\xi$ y primero en $\\xi$ da $\\int f(x)\\hat g(x)dx$.', 'Tomando $g$ gaussiana con escala $\\varepsilon\\to0$, $\\hat g$ es una gaussiana que se concentra (un núcleo bueno) y la fórmula se convierte en $f(x)=\\frac1{2\\pi}\\int\\hat f(\\xi)e^{ix\\xi}d\\xi$ (con $\\hat f\\in L$). Es la prueba de Stein, cap. 5, con Lebesgue en lugar de Schwartz.'] },
+  ],
+  connections: [
+    '**Transformada de Fourier:** $\\widehat{f*g}=\\hat f\\hat g$, la fórmula de multiplicación y la inversión son aplicaciones de Fubini (bloque VI).',
+    '**Lᵖ:** la desigualdad de Minkowski integral y la de Young para convoluciones ($\\|f*g\\|_p\\le\\|f\\|_1\\|g\\|_p$) se prueban con Fubini y Hölder.',
+    '**EDP:** la solución de la ecuación del calor en la recta es $u=f*K_t$ con $K_t$ gaussiana; derivar bajo la integral y Fubini justifican que $u$ resuelve la ecuación.',
+    '**Laboratorio:** la página de convolución verifica numéricamente $\\widehat{f*g}=\\hat f\\hat g$; esta unidad da las hipótesis (f, g integrables).',
+  ],
+  refs: [
+    AM('cap. 15, §15.2–15.8 (teoremas 15.2–15.8)', '492–504', 'integral de Lebesgue en ℝⁿ, Fubini, cortes de medida cero, Tonelli–Hobson', 'principal', R2),
+    AM('§10.17, teorema 10.40', '349', 'intercambio del orden para núcleos continuos y acotados (versión elemental)', 'complementaria'),
+    { book: 'marsden', where: '§9.2', covers: 'teorema de Fubini (integral de Riemann)', verified: 'indice', role: 'complementaria' },
+    { book: 'externa', citation: 'G. B. Folland, Real Analysis, 2.ª ed., Wiley 1999', where: 'cap. 2, §2.5', covers: 'medidas producto, Fubini–Tonelli, ejemplo de Sierpiński en ejercicios', verified: 'externa', role: 'complementaria' },
+  ],
+};

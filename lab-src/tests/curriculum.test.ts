@@ -6,7 +6,8 @@ import { bisectSup, stepsFor, SUP_FAMILIES, SEQ_FAMILIES, lastExceedance, SERIES
   DIFF_FAMILIES, quotientTable, R_FAMILIES, darbouxSums, minDenominator, I_FAMILIES, interchangeStats,
   P_FAMILIES, powerPartial, radiusEstimates, COVER_FAMILIES, greedyCover, FP_FAMILIES, iterateFP, picardExp,
   B_FAMILIES, bernstein, FEJER_FAMILIES, fourierApprox, fejerKernel, dirichletKernel,
-  rationalsInUnit, unionLength, coverRationals, cantorStage, L_FAMILIES, layerSum, C_FAMILIES } from '../src/curriculum/experiments';
+  rationalsInUnit, unionLength, coverRationals, cantorStage, L_FAMILIES, layerSum, C_FAMILIES,
+  FUB_FAMILIES, iterated, absIntegralAntisym, doubleSeriesOrders, normConstant, sampledRatio, operatorNorms, truncPowerIntegral, holderPowers, pNorm as pN } from '../src/curriculum/experiments';
 import { checkNumber as cn } from '../src/curriculum/check';
 
 describe('Sistema pedagógico: integridad', () => {
@@ -260,5 +261,37 @@ describe('Fase VII: medida y Lebesgue', () => {
       expect(E).toBeCloseTo(f.envelope(n)!, 2);
     }
     const pico = C_FAMILIES.find((c) => c.id === 'pico')!; expect(pico.envelope(10)).toBeCloseTo(7381 / 2520, 12);
+  });
+});
+
+describe('Fase VII: Fubini, normados, Lᵖ', () => {
+  it('unidades registradas, mapa íntegro, correctores numéricos coherentes', () => {
+    for (const id of ['fubini', 'normados', 'lp']) expect(UNITS.some((u) => u.id === id)).toBe(true);
+    expect(integrityProblems()).toEqual([]);
+    for (const u of UNITS.filter((x) => ['fubini', 'normados', 'lp'].includes(x.id))) for (const e of u.exercises) if (e.check.type === 'numero') {
+      expect(cn(e.check, String(e.check.value)).correct).toBe(true);
+      for (const m of e.check.misconceptions ?? []) expect(cn(e.check, String(m.value)).correct).toBe(false);
+    }
+  });
+  it('Fubini: iteradas exactas, interiores comprobadas numéricamente, ∫∫|f| ≈ ln(1/δ)', () => {
+    for (const f of FUB_FAMILIES) { expect(iterated(f, 'yx')).toBeCloseTo(f.iterYX, 6); expect(iterated(f, 'xy')).toBeCloseTo(f.iterXY, 6);
+      for (const x of [0.3, 0.8]) { const xx = f.a + (f.b - f.a) * x; expect(integralSimpson((y) => f.f(xx, y), f.a, f.b, 20001)).toBeCloseTo(f.innerY(xx), 4); expect(integralSimpson((y) => f.f(y, xx), f.a, f.b, 20001)).toBeCloseTo(f.innerX(xx), 4); } }
+    const d = absIntegralAntisym(1e-4) - absIntegralAntisym(1e-2); expect(d).toBeCloseTo(Math.log(100), 2);
+    for (const N of [1, 5, 50]) expect(doubleSeriesOrders(N)).toEqual({ rowsFirst: 0, colsFirst: 1 });
+  });
+  it('normas: constantes exactas, nunca superadas por el muestreo y alcanzadas en (1, …, 1)', () => {
+    for (const [p, q] of [[1, 2], [1, Infinity], [2, Infinity], [1.5, 4], [2, 1]] as [number, number][]) for (const n of [2, 5, 16]) {
+      const C = normConstant(p, q, n), S = sampledRatio(p, q, n, 500); expect(S).toBeLessThanOrEqual(C * (1 + 1e-12)); if (p < q) expect(pN(Array(n).fill(1), p) / pN(Array(n).fill(1), q)).toBeCloseTo(C, 12); }
+    const o = operatorNorms([[1, 2], [0, 1]]); expect(o.n1).toBe(3); expect(o.ninf).toBe(3); expect(o.n2).toBeCloseTo(1 + Math.SQRT2, 12);
+    expect(o.s2).toBeCloseTo(o.n2, 4); expect(o.s1).toBeCloseTo(o.n1, 4); expect(o.sinf).toBeCloseTo(o.ninf, 4);
+  });
+  it('Lᵖ: integrales truncadas exactas y Hölder', () => {
+    for (const [a, p] of [[0.5, 1], [1 / 3, 2], [0.5, 2], [0.75, 2]] as [number, number][]) for (const n of [3, 50]) {
+      const N = 400000; let s = 0; for (let i = 0; i < N; i++) { const x = (i + 0.5) / N; s += Math.min(n, x ** -a) ** p / N; }
+      expect(truncPowerIntegral(a, p, n) / s).toBeCloseTo(1, 2); }
+    expect(truncPowerIntegral(0.5, 1, 10)).toBeCloseTo(1.9, 12);
+    expect(truncPowerIntegral(0.5, 2, 1e6)).toBeCloseTo(1 + 2 * Math.log(1e6), 9);
+    const h = holderPowers(0.25, 0.25, 2); expect(h.lhs).toBeCloseTo(h.rhs, 12);
+    for (const [a, b, p] of [[0.1, 0.4, 1.5], [0.25, 0.1, 3], [0, 0.4, 1.25]]) { const r = holderPowers(a, b, p); if (r.valid) expect(r.lhs).toBeLessThanOrEqual(r.rhs * (1 + 1e-12)); }
   });
 });
