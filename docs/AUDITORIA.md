@@ -274,11 +274,37 @@ Diferencia declarada: Apostol y Stein enuncian Fejér para f integrable y conver
 
 **Pruebas:** 137/137 en Vitest. Las 4 nuevas cubren las propiedades de los núcleos, Fejér frente a Gibbs, las tasas de convergencia y Bernstein. Playwright sin errores, en escritorio claro y en móvil oscuro.
 
+## 7f. Fase VII (continuación): bloque IV, medida e integral de Lebesgue
+
+**Implementado.** Tres unidades más; ya son dieciséis completas.
+
+- **Medida cero y criterio de Lebesgue.** Medida cero y uniones numerables; [a, b] no tiene medida cero (Heine–Borel); el conjunto de Cantor (no numerable, medida cero); oscilación; y el criterio de Lebesgue para la integrabilidad de Riemann, con sus dos implicaciones. Ejercicio integrador: la indicatriz de un abierto denso de medida pequeña no es integrable Riemann.
+- **Integral de Lebesgue (método de Riesz–Nagy, el de Apostol).** Funciones escalonadas en intervalos generales, el lema fundamental (decrecientes a 0 c.t.p. ⇒ integrales a 0) con su prueba por compacidad, lema de comparación, buena definición en U(I) y en L(I), Riemann ⇒ Lebesgue con la misma integral, funciones nulas c.t.p. Ejemplo: sin x/x tiene integral impropia pero no está en L.
+- **Convergencia monótona, dominada y Fatou.** Levi para escalonadas (con prueba completa vía Chebyshov) y para L(I) (resumen de la prueba de Apostol, declarado como tal), convergencia dominada (prueba de Apostol con envolventes y Levi), convergencia acotada, Fatou (prueba del laboratorio), σ-aditividad y derivación bajo el signo integral. Ejemplo de nivel 5: la transformada de la gaussiana vía una EDO.
+- **Tres experimentos nuevos:**
+  - recubrimiento de los racionales: un abierto denso de medida < ε, frente a las etapas de Cantor;
+  - sumas por capas Σ h·λ(kh) frente a Riemann, también para 1/√x, −ln x y Dirichlet;
+  - cinco sucesiones (Levi, dominada, joroba, escape al infinito, Fatou estricto), con la integral exacta de la envolvente.
+
+**Verificación bibliográfica y limitaciones.**
+
+- **Apostol, cap. 7:** definición 7.43 (p. 206), teorema 7.44 y definición 7.45 (p. 207), teoremas 7.46–7.48 (p. 208), todo en §7.26.
+- **Apostol, cap. 10:** definición 10.1 (p. 309), teoremas 10.2 (pp. 310–311), 10.3 (p. 312), 10.5 (p. 313), 10.11 (p. 316) y 10.13 (p. 318), teoremas 10.20–10.21 (p. 323), 10.22 (p. 324), 10.24–10.26 (pp. 327–329), 10.27 (pp. 330–332), 10.29 (p. 333), 10.38–10.39 (pp. 343–345) y 10.44–10.47 (pp. 353–354).
+- **Limitación principal:** la biblioteca no tiene un texto de medida con σ-álgebras. Apostol construye la integral sin medida previa (Riesz–Nagy), y así se declara en cada unidad. Folland figura como referencia externa no verificada para el enfoque de Carathéodory y para el lema de Fatou, que Apostol no tiene como teorema propio.
+
+**Errores corregidos:**
+
+- los números de sección del capítulo 7 (§7.26, no §7.25);
+- las integrales de las envolventes en el experimento de convergencia (el primer borrador daba 1 para xⁿ; es 1/2);
+- un contraejemplo cuya atribución a un ejercicio de Apostol no pude verificar; se sustituyó por una prueba propia.
+
+**Pruebas:** 141/141 en Vitest (4 nuevas, con comprobaciones Monte Carlo de las distribuciones λ y de las envolventes). Playwright sin errores, en escritorio claro y en móvil oscuro.
+
 ## 8. Pendiente (fases siguientes)
 
 1. Señales: promediado de Welch, señal analítica (Hilbert), wavelets.
 3. Laplace: comparación de inversión con datos ruidosos (mal condicionamiento).
-4. Análisis: siguientes unidades de la fase VII (medida, Lebesgue, Lᵖ, Hilbert, Fourier riguroso). Variable compleja: fase VIII.
+4. Análisis: siguientes unidades de la fase VII (Fubini, normados, Lᵖ, Hilbert, Fourier riguroso). Variable compleja: fase VIII.
 5. EDP: dos dimensiones dependientes del tiempo (calor y ondas en el rectángulo), elementos finitos.
 6. Modo examen: problemas con parámetros aleatorios, corrección automática y pistas graduales.
 7. Entrada matemática visual (MathLive), si las pruebas con usuarios lo justifican.

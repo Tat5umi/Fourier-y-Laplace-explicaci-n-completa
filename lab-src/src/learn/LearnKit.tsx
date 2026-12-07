@@ -16,7 +16,8 @@ import { SUP_FAMILIES, bisectSup, stepsFor, SEQ_FAMILIES, lastExceedance, tailOs
   unitSphere, triangleWorst, tentDistances, tent, UC_FAMILIES, deltaFor, U_FAMILIES, supDistance, integralSimpson, firstUniformN,
   DIFF_FAMILIES, quotientTable, R_FAMILIES, darbouxSums, I_FAMILIES, interchangeStats,
   P_FAMILIES, powerPartial, radiusEstimates, COVER_FAMILIES, greedyCover, FP_FAMILIES, iterateFP, picardExp,
-  B_FAMILIES, bernstein, FEJER_FAMILIES, fourierApprox, fejerKernel, dirichletKernel } from '../curriculum/experiments';
+  B_FAMILIES, bernstein, FEJER_FAMILIES, fourierApprox, fejerKernel, dirichletKernel,
+  coverRationals, unionLength, cantorStage, L_FAMILIES, layerSum, C_FAMILIES } from '../curriculum/experiments';
 
 // ---------------------------------------------------------------- referencias
 const VERIF: Record<Ref['verified'], { label: string; title: string }> = {
@@ -188,7 +189,7 @@ export function ExperimentPanel({ x }: { x: Experiment }) {
       <dl className="exp-meta">
         <dt>Qué se estudia</dt><dd><Md as="span">{x.studies}</Md></dd><dt>Hipótesis del cálculo</dt><dd><Md as="span">{x.hypotheses}</Md></dd><dt>Qué puedes cambiar</dt><dd><Md as="span">{x.params}</Md></dd><dt>Qué se espera ver</dt><dd><Md as="span">{x.expected}</Md></dd>
       </dl>
-      {x.id === 'supremo' ? <SupWidget /> : x.id === 'sucesion' ? <SeqWidget /> : x.id === 'serie' ? <SeriesWidget /> : x.id === 'metricas' ? <MetricWidget /> : x.id === 'delta' ? <DeltaWidget /> : x.id === 'uniforme' ? <UniformWidget /> : x.id === 'derivada' ? <DiffWidget /> : x.id === 'riemann' ? <DarbouxWidget /> : x.id === 'intercambio' ? <InterchangeWidget /> : x.id === 'potencias' ? <PowerWidget /> : x.id === 'compacidad' ? <CoverWidget /> : x.id === 'contraccion' ? <FixedPointWidget /> : <ApproxWidget />}
+      {x.id === 'supremo' ? <SupWidget /> : x.id === 'sucesion' ? <SeqWidget /> : x.id === 'serie' ? <SeriesWidget /> : x.id === 'metricas' ? <MetricWidget /> : x.id === 'delta' ? <DeltaWidget /> : x.id === 'uniforme' ? <UniformWidget /> : x.id === 'derivada' ? <DiffWidget /> : x.id === 'riemann' ? <DarbouxWidget /> : x.id === 'intercambio' ? <InterchangeWidget /> : x.id === 'potencias' ? <PowerWidget /> : x.id === 'compacidad' ? <CoverWidget /> : x.id === 'contraccion' ? <FixedPointWidget /> : x.id === 'aproximacion' ? <ApproxWidget /> : x.id === 'medidacero' ? <NullSetWidget /> : x.id === 'lebesgue' ? <LayerWidget /> : <ConvergenceWidget />}
       <dl className="exp-meta">
         <dt>Conclusión válida</dt><dd><Md as="span">{x.conclusion}</Md></dd>
         <dt className="warn-dt">Lo que la simulación no permite concluir</dt><dd><Md as="span">{x.cannotConclude}</Md></dd>
@@ -601,6 +602,93 @@ function ApproxWidget() {
           <tr><th>máx |S_N f − f|</th><td>{data.errS!.toPrecision(4)}</td><td className="note">máx S_N f = {data.maxS!.toPrecision(5)}</td></tr>
           <tr><th>máx |σ_N f − f|</th><td>{data.errC!.toPrecision(4)}</td><td className="note">máx σ_N f = {data.maxC!.toPrecision(5)}</td></tr>
         </> : <tr><th>máx |B_n f − f|</th><td>{data.errB!.toPrecision(4)}</td><td className="note">n = {N}</td></tr>}
+      </tbody></table>
+    </div>
+  );
+}
+
+
+function NullSetWidget() {
+  const [k, setK] = useState(2), [N, setN] = useState(200), [n, setN2] = useState(4), t = theme();
+  const eps = 10 ** -k;
+  const iv = useMemo(() => coverRationals(eps, N), [eps, N]);
+  const len = useMemo(() => unionLength(iv, 0, 1), [iv]);
+  const total = eps * (1 - 2 ** -N);
+  const cs = useMemo(() => cantorStage(n), [n]);
+  const shown = iv.slice(0, 60);
+  return (
+    <div className="widget">
+      <div className="row3">
+        <label className="slider"><span>ε = 10⁻{k}</span><input type="range" min={1} max={4} value={k} onChange={(e) => setK(+e.target.value)} /></label>
+        <label className="slider"><span>racionales N = {N}</span><input type="range" min={10} max={2000} step={10} value={N} onChange={(e) => setN(+e.target.value)} /></label>
+        <label className="slider"><span>Cantor, etapa n = {n}</span><input type="range" min={0} max={10} value={n} onChange={(e) => setN2(+e.target.value)} /></label>
+      </div>
+      <Plot ariaLabel="recubrimientos" height={220} data={[
+        ...shown.map(([a, b], i) => ({ x: [Math.max(a, 0), Math.min(b, 1)], y: [1, 1], mode: 'lines', line: { color: t.c1, width: 10 }, showlegend: i === 0, name: 'intervalos (60 primeros) que cubren ℚ' })),
+        ...cs.map(([a, b], i) => ({ x: [a, b], y: [0, 0], mode: 'lines', line: { color: t.c2, width: 10 }, showlegend: i === 0, name: `Cantor, etapa ${n}` })),
+      ]} layout={{ xaxis: { range: [-0.02, 1.02] }, yaxis: { range: [-0.6, 1.6], showticklabels: false } }} />
+      <table className="metrics"><tbody>
+        <tr><th>Suma de longitudes (racionales)</th><td>{total.toPrecision(5)}</td><td className="note">&lt; ε = {eps}</td></tr>
+        <tr><th>Medida de la unión en [0, 1]</th><td>{len.toPrecision(5)}</td><td className="note">queda sin cubrir {(1 - len).toPrecision(5)} de [0, 1]</td></tr>
+        <tr><th>Cantor: longitud de la etapa {n}</th><td>{(2 / 3) ** n < 1e-4 ? ((2 / 3) ** n).toExponential(3) : ((2 / 3) ** n).toPrecision(5)}</td><td className="note">{cs.length} intervalos de longitud 3⁻{n}</td></tr>
+      </tbody></table>
+    </div>
+  );
+}
+
+function LayerWidget() {
+  const [fid, setFid] = useState(L_FAMILIES[2].id), [h, setH] = useState(0.05), [Y, setY] = useState(10), t = theme();
+  const f = L_FAMILIES.find((l) => l.id === fid)!;
+  const K = Math.round(Y / h), S = useMemo(() => layerSum(f, h, K), [f, h, K]);
+  const ys = Array.from({ length: 300 }, (_, i) => (Y * i) / 299);
+  const xs = Array.from({ length: 400 }, (_, i) => (i + 0.5) / 400);
+  return (
+    <div className="widget">
+      <div className="row3">
+        <label className="select">Función<select value={fid} onChange={(e) => setFid(e.target.value)}>{L_FAMILIES.map((l) => <option key={l.id} value={l.id}>{l.label}</option>)}</select></label>
+        <label className="select">paso h<select value={h} onChange={(e) => setH(+e.target.value)}>{[0.2, 0.05, 0.01, 0.001].map((v) => <option key={v} value={v}>{v}</option>)}</select></label>
+        <label className="select">altura Y<select value={Y} onChange={(e) => setY(+e.target.value)}>{[1, 2, 10, 100, 1000].map((v) => <option key={v} value={v}>{v}</option>)}</select></label>
+      </div>
+      <div className="row2">
+        <Plot ariaLabel="función" height={240} data={[{ x: xs, y: f.id === 'dirichlet' ? xs.map(() => 0) : xs.map(f.f), line: { color: t.c1 }, name: 'f' }]} layout={{ yaxis: { range: [0, Math.min(Y, 12)] }, title: { text: f.id === 'dirichlet' ? 'f = 𝟏_ℚ (no se puede dibujar)' : 'f', font: { size: 12 } } }} />
+        <Plot ariaLabel="distribución" height={240} data={[{ x: ys, y: ys.map(f.dist), line: { color: t.c2 }, name: 'λ(y) = |{f > y}|', fill: 'tozeroy' }]} layout={{ xaxis: { title: 'y' } }} />
+      </div>
+      <Md as="p">{`$${f.tex}$. ${f.note}`}</Md>
+      <table className="metrics"><tbody>
+        <tr><th>Suma por capas Σ h·λ(kh), k h ≤ Y</th><td>{S.toPrecision(7)}</td><td className="note">integral exacta {f.integral.toPrecision(7)}</td></tr>
+        <tr><th>Sumas de Riemann</th><td colSpan={2}>{f.riemann ? 'existen y convergen al mismo valor' : f.bounded ? 'U = 1 y L = 0 para toda partición: no integrable Riemann' : 'U(P) = ∞ para toda partición: no integrable Riemann (sólo impropia)'}</td></tr>
+      </tbody></table>
+    </div>
+  );
+}
+
+function ConvergenceWidget() {
+  const [fid, setFid] = useState(C_FAMILIES[2].id), [n, setN] = useState(5), t = theme();
+  const f = C_FAMILIES.find((c) => c.id === fid)!;
+  const xs = useMemo(() => Array.from({ length: 1201 }, (_, i) => f.a + ((f.b - f.a) * (i + 0.5)) / 1201), [f]);
+  const ns = Array.from({ length: 30 }, (_, i) => i + 1);
+  const env = f.envelope(n);
+  return (
+    <div className="widget">
+      <div className="row3">
+        <label className="select">Sucesión<select value={fid} onChange={(e) => setFid(e.target.value)}>{C_FAMILIES.map((c) => <option key={c.id} value={c.id}>{c.label}</option>)}</select></label>
+        <label className="slider"><span>n = {n}</span><input type="range" min={1} max={30} value={n} onChange={(e) => setN(+e.target.value)} /></label>
+      </div>
+      <div className="row2">
+        <Plot ariaLabel="fn" height={240} data={[
+          { x: xs, y: xs.map((x) => Math.min(f.f(x), 12)), name: 'límite', line: { color: t.axis, dash: 'dash' } },
+          { x: xs, y: xs.map((x) => Math.min(f.fn(n, x), 40)), name: `f${n}`, line: { color: t.c1 } },
+        ]} layout={{}} />
+        <Plot ariaLabel="integrales" height={240} data={[
+          { x: ns, y: ns.map(f.intN), mode: 'lines+markers', name: '∫fₙ', line: { color: t.c1 } },
+          { x: ns, y: ns.map(() => f.intF), mode: 'lines', name: '∫ lím fₙ', line: { color: t.axis, dash: 'dash' } },
+          { x: ns, y: ns.map((k) => f.envelope(k) ?? NaN), mode: 'lines', name: '∫ envolvente sup f_k (k ≤ n)', line: { color: t.c3, dash: 'dot' } },
+        ]} layout={{ xaxis: { title: 'n' } }} />
+      </div>
+      <Md as="p">{`$${f.tex}$ — **${f.theorem}**. ${f.note}`}</Md>
+      <table className="metrics"><tbody>
+        <tr><th>∫fₙ</th><td>{f.intN(n).toPrecision(6)}</td><td className="note">∫ del límite = {f.intF}</td></tr>
+        <tr><th>∫ envolvente sup f_k (k ≤ n)</th><td>{env === null ? '—' : env.toPrecision(6)}</td><td className="note">{f.id === 'pico' || f.id === 'escapa' ? 'crece sin cota con n: no hay dominante integrable' : 'acotada en n: la envolvente total es una dominante integrable'}</td></tr>
       </tbody></table>
     </div>
   );

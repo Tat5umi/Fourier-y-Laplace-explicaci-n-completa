@@ -85,7 +85,7 @@ export interface Example { title: string; level: 1 | 2 | 3 | 4 | 5; statement: s
 export interface Counterexample { title: string; violates: string; statement: string; analysis: string[] }
 
 export interface Experiment {
-  id: 'supremo' | 'sucesion' | 'serie' | 'metricas' | 'delta' | 'uniforme' | 'derivada' | 'riemann' | 'intercambio' | 'potencias' | 'compacidad' | 'contraccion' | 'aproximacion';
+  id: 'supremo' | 'sucesion' | 'serie' | 'metricas' | 'delta' | 'uniforme' | 'derivada' | 'riemann' | 'intercambio' | 'potencias' | 'compacidad' | 'contraccion' | 'aproximacion' | 'medidacero' | 'lebesgue' | 'convergencia';
   title: string; studies: string; hypotheses: string; params: string; expected: string; conclusion: string; cannotConclude: string;
 }
 

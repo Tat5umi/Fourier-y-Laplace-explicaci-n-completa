@@ -17,8 +17,11 @@ import { POTENCIAS } from './units/potencias';
 import { COMPACIDAD } from './units/compacidad';
 import { COMPLETITUD } from './units/completitud';
 import { DENSIDAD } from './units/densidad';
+import { MEDIDA } from './units/medida';
+import { LEBESGUE } from './units/lebesgue';
+import { CONVERGENCIA_LEBESGUE } from './units/convergencia_lebesgue';
 
-export const UNITS: Unit[] = [REALES, SUCESIONES, SERIES, METRICOS, CONTINUIDAD, CONV_UNIFORME, DERIVADA, RIEMANN, INTERCAMBIO, POTENCIAS, COMPACIDAD, COMPLETITUD, DENSIDAD];
+export const UNITS: Unit[] = [REALES, SUCESIONES, SERIES, METRICOS, CONTINUIDAD, CONV_UNIFORME, DERIVADA, RIEMANN, INTERCAMBIO, POTENCIAS, COMPACIDAD, COMPLETITUD, DENSIDAD, MEDIDA, LEBESGUE, CONVERGENCIA_LEBESGUE];
 export const UNIT_BY_ID = new Map(UNITS.map((u) => [u.id, u]));
 export { CONCEPTS, CONCEPT_BY_ID };
 

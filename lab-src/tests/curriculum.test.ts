@@ -5,7 +5,8 @@ import { bisectSup, stepsFor, SUP_FAMILIES, SEQ_FAMILIES, lastExceedance, SERIES
   pNorm, pDist, unitSphere, triangleWorst, tentDistances, UC_FAMILIES, deltaFor, modulusOfContinuity, U_FAMILIES, supDistance, integralSimpson, firstUniformN,
   DIFF_FAMILIES, quotientTable, R_FAMILIES, darbouxSums, minDenominator, I_FAMILIES, interchangeStats,
   P_FAMILIES, powerPartial, radiusEstimates, COVER_FAMILIES, greedyCover, FP_FAMILIES, iterateFP, picardExp,
-  B_FAMILIES, bernstein, FEJER_FAMILIES, fourierApprox, fejerKernel, dirichletKernel } from '../src/curriculum/experiments';
+  B_FAMILIES, bernstein, FEJER_FAMILIES, fourierApprox, fejerKernel, dirichletKernel,
+  rationalsInUnit, unionLength, coverRationals, cantorStage, L_FAMILIES, layerSum, C_FAMILIES } from '../src/curriculum/experiments';
 import { checkNumber as cn } from '../src/curriculum/check';
 
 describe('Sistema pedagógico: integridad', () => {
@@ -225,5 +226,39 @@ describe('Fase VII: densidad y aproximación', () => {
     for (const n of [1, 10, 100]) for (const x of [0.1, 0.5, 0.83]) expect(bernstein(sq.f, n, x)).toBeCloseTo(x * x + (x * (1 - x)) / n, 12);
     for (const n of [100, 400]) expect(bernstein(pk.f, n, 0.5) * Math.sqrt(2 * Math.PI * n)).toBeCloseTo(1, 1);
     expect(bernstein(sq.f, 2000, 0.999)).toBeCloseTo(0.999 ** 2 + 0.999 * 0.001 / 2000, 10);
+  });
+});
+
+describe('Fase VII: medida y Lebesgue', () => {
+  it('unidades registradas, mapa íntegro, correctores numéricos coherentes', () => {
+    for (const id of ['medida', 'lebesgue', 'convergencia_lebesgue']) expect(UNITS.some((u) => u.id === id)).toBe(true);
+    expect(integrityProblems()).toEqual([]);
+    for (const u of UNITS.filter((x) => ['medida', 'lebesgue', 'convergencia_lebesgue', 'densidad'].includes(x.id))) for (const e of u.exercises) if (e.check.type === 'numero') {
+      expect(cn(e.check, String(e.check.value)).correct).toBe(true);
+      for (const m of e.check.misconceptions ?? []) expect(cn(e.check, String(m.value)).correct).toBe(false);
+    }
+  });
+  it('racionales, uniones y Cantor', () => {
+    const q = rationalsInUnit(12); expect(q.slice(0, 7)).toEqual([0, 1, 1 / 2, 1 / 3, 2 / 3, 1 / 4, 3 / 4]); expect(new Set(rationalsInUnit(500)).size).toBe(500);
+    expect(unionLength([[0, 1], [0.5, 2], [3, 4]])).toBeCloseTo(3, 14); expect(unionLength([[-1, 0.2], [0.9, 5]], 0, 1)).toBeCloseTo(0.3, 14);
+    for (const eps of [0.1, 0.01]) { const iv = coverRationals(eps, 1000); expect(unionLength(iv)).toBeLessThan(eps); expect(unionLength(iv, 0, 1)).toBeLessThan(eps); }
+    for (const n of [0, 3, 8]) { const c = cantorStage(n); expect(c.length).toBe(2 ** n); expect(unionLength(c)).toBeCloseTo((2 / 3) ** n, 12); }
+    // 1/4 está en el Cantor: pertenece a algún intervalo de cada etapa
+    for (const n of [1, 5, 10]) expect(cantorStage(n).some(([a, b]) => a <= 0.25 && 0.25 <= b)).toBe(true);
+  });
+  it('capas de Lebesgue: Σ h λ(kh) → ∫f, también para funciones no acotadas', () => {
+    for (const f of L_FAMILIES) { const Y = f.bounded ? 1 : 1e4; const S = layerSum(f, 1e-3, Math.round(Y / 1e-3));
+      const tailOK = f.id === 'raiz' ? 1 / Y : f.id === 'log' ? Math.exp(-Y) : 0;
+      expect(Math.abs(S + tailOK - f.integral)).toBeLessThan(2e-3); }
+    for (const f of L_FAMILIES) for (let y = 0.05; y < 3; y += 0.37) { if (f.id === 'dirichlet') continue; const N = 200000; let c = 0; for (let i = 0; i < N; i++) if (f.f((i + 0.5) / N) > y) c++; expect(c / N).toBeCloseTo(f.dist(y), 3); }
+  });
+  it('teoremas de convergencia: integrales y envolventes exactas', () => {
+    for (const f of C_FAMILIES) for (const n of [1, 2, 7, 20]) {
+      const N = 400000, h = (f.b - f.a) / N; let I = 0, E = 0;
+      for (let i = 0; i < N; i++) { const x = f.a + (i + 0.5) * h; I += f.fn(n, x) * h; let m = -Infinity; for (let k = 1; k <= n; k++) m = Math.max(m, f.fn(k, x)); E += m * h; }
+      if (f.id !== 'levi') expect(I).toBeCloseTo(f.intN(n), 2);
+      expect(E).toBeCloseTo(f.envelope(n)!, 2);
+    }
+    const pico = C_FAMILIES.find((c) => c.id === 'pico')!; expect(pico.envelope(10)).toBeCloseTo(7381 / 2520, 12);
   });
 });

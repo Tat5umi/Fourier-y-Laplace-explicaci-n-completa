@@ -339,3 +339,56 @@ export function fourierApprox(fam: FejerFamily, N: number, x: number, cesaro: bo
 /** Núcleo de Fejér F_N(x) = (1/N)·sin²(Nx/2)/sin²(x/2) (con F_N(0) = N). */
 export const fejerKernel = (N: number, x: number) => { const s = Math.sin(x / 2); return Math.abs(s) < 1e-12 ? N : Math.sin((N * x) / 2) ** 2 / (N * s * s); };
 export const dirichletKernel = (N: number, x: number) => { const s = Math.sin(x / 2); return Math.abs(s) < 1e-12 ? 2 * N + 1 : Math.sin((N + 0.5) * x) / s; };
+
+// ---------------------------------------------------------------- medida cero: recubrimientos
+/** Los primeros N racionales de [0, 1], ordenados por denominador (0, 1, 1/2, 1/3, 2/3, 1/4, 3/4, …), en forma irreducible. */
+export function rationalsInUnit(N: number) {
+  const out: number[] = [];
+  const gcd = (a: number, b: number): number => (b ? gcd(b, a % b) : a);
+  for (let q = 1; out.length < N; q++) for (let p = 0; p <= q && out.length < N; p++) if (gcd(p, q) === 1) out.push(p / q);
+  return out;
+}
+/** Longitud de la unión de intervalos (a, b), recortada a [lo, hi]. */
+export function unionLength(iv: [number, number][], lo = -Infinity, hi = Infinity) {
+  const s = iv.map(([a, b]) => [Math.max(a, lo), Math.min(b, hi)] as [number, number]).filter(([a, b]) => b > a).sort((x, y) => x[0] - y[0]);
+  let total = 0, ca = -Infinity, cb = -Infinity;
+  for (const [a, b] of s) { if (a > cb) { if (cb > ca) total += cb - ca; ca = a; cb = b; } else cb = Math.max(cb, b); }
+  if (cb > ca) total += cb - ca; return total;
+}
+/** Recubrimiento de los N primeros racionales: el k-ésimo (k = 1, 2, …) con un intervalo de longitud ε/2ᵏ centrado en él. */
+export function coverRationals(eps: number, N: number) { return rationalsInUnit(N).map((q, i) => { const l = eps / 2 ** (i + 1); return [q - l / 2, q + l / 2] as [number, number]; }); }
+/** Los 2ⁿ intervalos cerrados de la etapa n de la construcción del conjunto de Cantor. */
+export function cantorStage(n: number) {
+  let iv: [number, number][] = [[0, 1]];
+  for (let k = 0; k < n; k++) iv = iv.flatMap(([a, b]) => { const h = (b - a) / 3; return [[a, a + h], [b - h, b]] as [number, number][]; });
+  return iv;
+}
+
+// ---------------------------------------------------------------- integral de Lebesgue: rebanadas horizontales
+export interface LFamily { id: string; label: string; tex: string; f: (x: number) => number; /** λ(y) = medida de {x ∈ (0, 1] : f(x) > y}, y ≥ 0 */ dist: (y: number) => number; integral: number; bounded: boolean; riemann: boolean; note: string }
+export const L_FAMILIES: LFamily[] = [
+  { id: 'cuad', label: 'x² en [0, 1]', tex: 'f(x)=x^2', f: (x) => x * x, dist: (y) => (y >= 1 ? 0 : 1 - Math.sqrt(Math.max(0, y))), integral: 1 / 3, bounded: true, riemann: true, note: 'Riemann y Lebesgue coinciden: ∫ = 1/3.' },
+  { id: 'seno', label: 'sin(πx) en [0, 1]', tex: 'f(x)=\\sin\\pi x', f: (x) => Math.sin(Math.PI * x), dist: (y) => (y >= 1 ? 0 : 1 - (2 / Math.PI) * Math.asin(Math.max(0, y))), integral: 2 / Math.PI, bounded: true, riemann: true, note: 'Cortes horizontales: {sin πx > y} es un intervalo de longitud 1 − (2/π)arcsin y.' },
+  { id: 'raiz', label: '1/√x en (0, 1]', tex: 'f(x)=x^{-1/2}', f: (x) => 1 / Math.sqrt(x), dist: (y) => (y <= 1 ? 1 : 1 / (y * y)), integral: 2, bounded: false, riemann: false, note: 'No acotada: no es integrable Riemann (sólo como integral impropia), pero sí Lebesgue, con ∫ = ∫₀^∞ λ(y) dy = 1 + ∫₁^∞ y⁻² dy = 2.' },
+  { id: 'dirichlet', label: '𝟏_ℚ en [0, 1]', tex: 'f=\\mathbf 1_{\\mathbb Q}', f: () => 0, dist: () => 0, integral: 0, bounded: true, riemann: false, note: '{𝟏_ℚ > y} = ℚ ∩ [0, 1] para 0 ≤ y < 1, que tiene medida 0: la integral de Lebesgue es 0. Las sumas de Riemann no ven esto (U = 1, L = 0).' },
+  { id: 'log', label: '−ln x en (0, 1]', tex: 'f(x)=-\\ln x', f: (x) => -Math.log(x), dist: (y) => (y <= 0 ? 1 : Math.exp(-y)), integral: 1, bounded: false, riemann: false, note: 'No acotada, con λ(y) = e^{−y}: ∫ = 1.' },
+];
+/** Suma inferior «de Lebesgue» con niveles yₖ = k·h, k = 1, …, K: Σ h·λ(k h) (capa por capa, hasta la altura K h). */
+export function layerSum(fam: LFamily, h: number, K: number) { let s = 0; for (let k = 1; k <= K; k++) s += h * fam.dist(k * h); return s; }
+
+// ---------------------------------------------------------------- teoremas de convergencia
+export interface CFamily { id: string; label: string; tex: string; a: number; b: number; fn: (n: number, x: number) => number; f: (x: number) => number;
+  intN: (n: number) => number; intF: number; envelope: (n: number) => number | null; theorem: string; note: string }
+export const C_FAMILIES: CFamily[] = [
+  { id: 'levi', label: 'mín(n, 1/√x) ↗ 1/√x', tex: 'f_n=\\min(n,x^{-1/2})', a: 0, b: 1, fn: (n, x) => Math.min(n, 1 / Math.sqrt(x)), f: (x) => 1 / Math.sqrt(x), intN: (n) => 2 - 1 / n, intF: 2, envelope: (n) => 2 - 1 / n,
+    theorem: 'Levi (convergencia monótona)', note: 'Sucesión creciente de funciones integrables con integrales acotadas: el límite es integrable y ∫fₙ = 2 − 1/n → 2.' },
+  { id: 'dominada', label: 'xⁿ en [0, 1]', tex: 'f_n=x^n', a: 0, b: 1, fn: (n, x) => x ** n, f: (x) => (x < 1 ? 0 : 1), intN: (n) => 1 / (n + 1), intF: 0, envelope: () => 0.5,
+    theorem: 'convergencia dominada (|fₙ| ≤ 1)', note: 'Sin convergencia uniforme, pero dominada por la constante 1, integrable en [0, 1]: ∫fₙ → ∫ lím = 0.' },
+  { id: 'pico', label: 'n·𝟏_(0, 1/n)', tex: 'f_n=n\\,\\mathbf 1_{(0,1/n)}', a: 0, b: 1, fn: (n, x) => (x > 0 && x < 1 / n ? n : 0), f: () => 0, intN: () => 1, intF: 0,
+    envelope: (n) => { let s = 0; for (let k = 1; k <= n; k++) s += k * (1 / k - (k < n ? 1 / (k + 1) : 0)); return s; },
+    theorem: 'falla la dominación', note: 'fₙ → 0 en cada punto y ∫fₙ = 1. La envolvente sup_k f_k ≈ 1/x no es integrable: ∫ sup_{k≤n} f_k = 1 + 1/2 + ⋯ + 1/n → ∞. Fatou: 0 ≤ lim inf ∫fₙ = 1 (desigualdad estricta).' },
+  { id: 'escapa', label: '𝟏_[n, n+1] en [0, ∞)', tex: 'f_n=\\mathbf 1_{[n,n+1]}', a: 0, b: 32, fn: (n, x) => (x >= n && x <= n + 1 ? 1 : 0), f: () => 0, intN: () => 1, intF: 0, envelope: (n) => n,
+    theorem: 'falla la dominación (la masa escapa al infinito)', note: 'Acotada por 1, pero 1 no es integrable en [0, ∞): la masa se escapa. ∫fₙ = 1 y el límite puntual es 0.' },
+  { id: 'fatou', label: 'alterna 𝟏_[0,1/2] y 𝟏_[1/2,1]', tex: 'f_n=\\mathbf 1_{[0,1/2]}\\ (n\\ \\text{par}),\\ \\mathbf 1_{(1/2,1]}\\ (n\\ \\text{impar})', a: 0, b: 1, fn: (n, x) => (n % 2 === 0 ? (x <= 0.5 ? 1 : 0) : x > 0.5 ? 1 : 0), f: () => 0, intN: () => 0.5, intF: 0, envelope: (n) => (n === 1 ? 0.5 : 1),
+    theorem: 'Fatou con desigualdad estricta', note: 'No converge en ningún punto; lim inf fₙ = 0 en cada x, así que ∫ lim inf fₙ = 0 < 1/2 = lim inf ∫fₙ.' },
+];
