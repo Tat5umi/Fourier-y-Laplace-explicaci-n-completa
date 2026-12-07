@@ -61,8 +61,8 @@ export const CONCEPTS: Concept[] = [
   { id: 'completitud', title: 'Completitud y punto fijo de Banach', block: 'III', status: 'completo', prereqs: ['metricos', 'sucesiones', 'conv_uniforme', 'riemann'],
     summary: 'Espacios completos, C[a,b] con la norma del supremo, teorema de la aplicación contractiva.',
     refs: [R('apostol_am', '§4.4 y §4.21', 'espacios completos, contracciones'), R('marsden', '§2.8 y cap. 5 (secciones «El espacio de las funciones continuas» y «Principio de la aplicación contractiva»)', 'completitud, espacio de funciones continuas, aplicación contractiva'), R('rosenlicht', 'cap. III §4 y cap. VIII §1', 'completitud y punto fijo')] },
-  { id: 'densidad', title: 'Densidad, separabilidad y aproximación', block: 'III', status: 'planificado', prereqs: ['completitud', 'conv_uniforme'],
-    summary: 'Conjuntos densos, Weierstrass (aproximación por polinomios), Arzelà–Ascoli.',
+  { id: 'densidad', title: 'Densidad y aproximación: Fejér, Weierstrass, Arzelà–Ascoli', block: 'III', status: 'completo', prereqs: ['completitud', 'conv_uniforme', 'compacidad', 'potencias'],
+    summary: 'Conjuntos densos, núcleos buenos, teorema de Fejér, unicidad de coeficientes, Weierstrass (vía Fejér y vía Bernstein), Arzelà–Ascoli.',
     refs: [R('marsden', 'cap. 5, sección «Teorema de Arzelà-Ascoli»', 'Arzelà–Ascoli'), R('korner', 'cap. 4', 'teorema de aproximación de Weierstrass', 'indice', 'complementaria'), R('stein', 'cap. 2 §4', 'buenos núcleos (aproximación)', 'indice', 'complementaria')] },
 
   // ------------------------------------------------------------ IV. Lebesgue

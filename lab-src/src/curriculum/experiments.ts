@@ -307,3 +307,35 @@ export function picardExp(h: number, iters: number, N = 2001) {
   }
   return errs;
 }
+
+// ---------------------------------------------------------------- aproximación: Bernstein y Fejér
+export interface BFamily { id: string; label: string; tex: string; f: (x: number) => number; note: string }
+export const B_FAMILIES: BFamily[] = [
+  { id: 'cuad', label: 'x²', tex: 'f(x)=x^2', f: (x) => x * x, note: 'Bₙ(x²) = x² + x(1 − x)/n: el error máximo es exactamente 1/(4n).' },
+  { id: 'pico', label: '|x − 1/2|', tex: 'f(x)=|x-\\tfrac12|', f: (x) => Math.abs(x - 0.5), note: 'Un pico (no derivable): el error en x = 1/2 decrece sólo como 1/√(2πn).' },
+  { id: 'raiz', label: '√x', tex: 'f(x)=\\sqrt x', f: Math.sqrt, note: 'Continua pero no Lipschitz en 0: la convergencia es más lenta cerca de 0.' },
+  { id: 'osc', label: 'x·sin(1/x)', tex: 'f(x)=x\\sin\\tfrac1x', f: (x) => (x === 0 ? 0 : x * Math.sin(1 / x)), note: 'Continua en [0, 1] (vale 0 en 0) con oscilaciones infinitas: Bernstein converge uniformemente, pero muy despacio.' },
+];
+/** Polinomio de Bernstein Bₙf(x) = Σ f(k/n) C(n,k) xᵏ(1 − x)ⁿ⁻ᵏ, con los pesos binomiales calculados en escala logarítmica. */
+export function bernstein(f: (x: number) => number, n: number, x: number) {
+  if (x <= 0) return f(0); if (x >= 1) return f(1);
+  const lx = Math.log(x), l1 = Math.log1p(-x); let logC = 0, s = 0;
+  for (let k = 0; k <= n; k++) { if (k > 0) logC += Math.log((n - k + 1) / k); s += f(k / n) * Math.exp(logC + k * lx + (n - k) * l1); }
+  return s;
+}
+export interface FejerFamily { id: string; label: string; tex: string; f: (x: number) => number; /** coeficientes de Fourier reales: f ~ a0/2 + Σ aₙcos nx + bₙ sin nx */ a: (n: number) => number; b: (n: number) => number; continuous: boolean; note: string }
+export const FEJER_FAMILIES: FejerFamily[] = [
+  { id: 'triangulo', label: '|x| en [−π, π] (continua)', tex: 'f(x)=|x|', f: Math.abs, a: (n) => (n === 0 ? Math.PI : n % 2 ? -4 / (Math.PI * n * n) : 0), b: () => 0, continuous: true, note: 'Continua y periódica: Sₙ y σₙ convergen uniformemente; σₙ más despacio (O(log N/N)) que Sₙ (O(1/N)).' },
+  { id: 'cuadrada', label: 'signo de x (con saltos)', tex: 'f(x)=\\operatorname{sgn}x', f: (x) => Math.sign(x), a: () => 0, b: (n) => (n % 2 ? 4 / (Math.PI * n) : 0), continuous: false, note: 'Con saltos: Sₙ sobrepasa en ≈ 9 % (Gibbs); σₙ queda en [−1, 1] porque el núcleo de Fejér es positivo. Ninguna converge uniformemente.' },
+  { id: 'sierra', label: 'x en (−π, π) (diente de sierra)', tex: 'f(x)=x', f: (x) => x, a: () => 0, b: (n) => (n === 0 ? 0 : (2 * (-1) ** (n + 1)) / n), continuous: false, note: 'Salto en ±π: lo mismo que la onda cuadrada, cerca de los extremos.' },
+];
+/** Suma parcial Sₙ (cesaro = false) o media de Fejér σₙ = (S₀ + ⋯ + S_{N−1})/N (cesaro = true) en x. */
+export function fourierApprox(fam: FejerFamily, N: number, x: number, cesaro: boolean) {
+  let s = fam.a(0) / 2;
+  const M = cesaro ? N - 1 : N;
+  for (let n = 1; n <= M; n++) { const w = cesaro ? 1 - n / N : 1; s += w * (fam.a(n) * Math.cos(n * x) + fam.b(n) * Math.sin(n * x)); }
+  return s;
+}
+/** Núcleo de Fejér F_N(x) = (1/N)·sin²(Nx/2)/sin²(x/2) (con F_N(0) = N). */
+export const fejerKernel = (N: number, x: number) => { const s = Math.sin(x / 2); return Math.abs(s) < 1e-12 ? N : Math.sin((N * x) / 2) ** 2 / (N * s * s); };
+export const dirichletKernel = (N: number, x: number) => { const s = Math.sin(x / 2); return Math.abs(s) < 1e-12 ? 2 * N + 1 : Math.sin((N + 0.5) * x) / s; };

@@ -15,7 +15,8 @@ import { saveAttempt } from '../storage/progress';
 import { SUP_FAMILIES, bisectSup, stepsFor, SEQ_FAMILIES, lastExceedance, tailOscillation, SERIES_FAMILIES, partialSums, riemannRearrangement,
   unitSphere, triangleWorst, tentDistances, tent, UC_FAMILIES, deltaFor, U_FAMILIES, supDistance, integralSimpson, firstUniformN,
   DIFF_FAMILIES, quotientTable, R_FAMILIES, darbouxSums, I_FAMILIES, interchangeStats,
-  P_FAMILIES, powerPartial, radiusEstimates, COVER_FAMILIES, greedyCover, FP_FAMILIES, iterateFP, picardExp } from '../curriculum/experiments';
+  P_FAMILIES, powerPartial, radiusEstimates, COVER_FAMILIES, greedyCover, FP_FAMILIES, iterateFP, picardExp,
+  B_FAMILIES, bernstein, FEJER_FAMILIES, fourierApprox, fejerKernel, dirichletKernel } from '../curriculum/experiments';
 
 // ---------------------------------------------------------------- referencias
 const VERIF: Record<Ref['verified'], { label: string; title: string }> = {
@@ -187,7 +188,7 @@ export function ExperimentPanel({ x }: { x: Experiment }) {
       <dl className="exp-meta">
         <dt>Qué se estudia</dt><dd><Md as="span">{x.studies}</Md></dd><dt>Hipótesis del cálculo</dt><dd><Md as="span">{x.hypotheses}</Md></dd><dt>Qué puedes cambiar</dt><dd><Md as="span">{x.params}</Md></dd><dt>Qué se espera ver</dt><dd><Md as="span">{x.expected}</Md></dd>
       </dl>
-      {x.id === 'supremo' ? <SupWidget /> : x.id === 'sucesion' ? <SeqWidget /> : x.id === 'serie' ? <SeriesWidget /> : x.id === 'metricas' ? <MetricWidget /> : x.id === 'delta' ? <DeltaWidget /> : x.id === 'uniforme' ? <UniformWidget /> : x.id === 'derivada' ? <DiffWidget /> : x.id === 'riemann' ? <DarbouxWidget /> : x.id === 'intercambio' ? <InterchangeWidget /> : x.id === 'potencias' ? <PowerWidget /> : x.id === 'compacidad' ? <CoverWidget /> : <FixedPointWidget />}
+      {x.id === 'supremo' ? <SupWidget /> : x.id === 'sucesion' ? <SeqWidget /> : x.id === 'serie' ? <SeriesWidget /> : x.id === 'metricas' ? <MetricWidget /> : x.id === 'delta' ? <DeltaWidget /> : x.id === 'uniforme' ? <UniformWidget /> : x.id === 'derivada' ? <DiffWidget /> : x.id === 'riemann' ? <DarbouxWidget /> : x.id === 'intercambio' ? <InterchangeWidget /> : x.id === 'potencias' ? <PowerWidget /> : x.id === 'compacidad' ? <CoverWidget /> : x.id === 'contraccion' ? <FixedPointWidget /> : <ApproxWidget />}
       <dl className="exp-meta">
         <dt>Conclusión válida</dt><dd><Md as="span">{x.conclusion}</Md></dd>
         <dt className="warn-dt">Lo que la simulación no permite concluir</dt><dd><Md as="span">{x.cannotConclude}</Md></dd>
@@ -549,6 +550,57 @@ function FixedPointWidget() {
         <tr><th>xₙ tras {n} iteraciones</th><td>{xs[n].toPrecision(12)}</td><td className="note">{f.fixed !== null ? `punto fijo ${f.fixed.toPrecision(12)}` : 'no hay punto fijo en el espacio'}</td></tr>
         {f.alpha !== null && f.fixed !== null && <tr><th>cota de Banach para n = {n}</th><td>{((f.alpha ** n / (1 - f.alpha)) * c).toExponential(3)}</td><td className="note">error real {Math.abs(xs[n] - f.fixed).toExponential(3)}</td></tr>}
         <tr><th>Picard, y′ = y en [0, {h}]: error tras 3 iteraciones</th><td>{pic[3].toExponential(3)}</td><td className="note">cota {((h ** 4 / 24) * Math.exp(h)).toExponential(3)}</td></tr>
+      </tbody></table>
+    </div>
+  );
+}
+
+
+function ApproxWidget() {
+  const [mode, setMode] = useState<'fejer' | 'bernstein'>('fejer'), [fid, setFid] = useState(FEJER_FAMILIES[1].id), [bid, setBid] = useState(B_FAMILIES[1].id), [N, setN] = useState(16), t = theme();
+  const ff = FEJER_FAMILIES.find((f) => f.id === fid)!, bf = B_FAMILIES.find((f) => f.id === bid)!;
+  const xs = useMemo(() => (mode === 'fejer' ? Array.from({ length: 801 }, (_, i) => -Math.PI + (2 * Math.PI * i) / 800) : Array.from({ length: 401 }, (_, i) => i / 400)), [mode]);
+  const data = useMemo(() => {
+    if (mode === 'fejer') {
+      const S = xs.map((x) => fourierApprox(ff, N, x, false)), C = xs.map((x) => fourierApprox(ff, N, x, true));
+      return { S, C, f: xs.map(ff.f), errS: Math.max(...xs.map((x, i) => Math.abs(S[i] - ff.f(x)))), errC: Math.max(...xs.map((x, i) => Math.abs(C[i] - ff.f(x)))), maxS: Math.max(...S), maxC: Math.max(...C) };
+    }
+    const B = xs.map((x) => bernstein(bf.f, N, x));
+    return { B, f: xs.map(bf.f), errB: Math.max(...xs.map((x, i) => Math.abs(B[i] - bf.f(x)))) };
+  }, [mode, ff, bf, N, xs]);
+  const ks = useMemo(() => Array.from({ length: 601 }, (_, i) => -Math.PI + (2 * Math.PI * i) / 600), []);
+  const bns = [4, 8, 16, 32, 64, 128, 256];
+  const bErr = useMemo(() => (mode === 'bernstein' ? bns.map((n) => Math.max(...Array.from({ length: 201 }, (_, i) => Math.abs(bernstein(bf.f, n, i / 200) - bf.f(i / 200))))) : []), [mode, bf]);
+  return (
+    <div className="widget">
+      <div className="row3">
+        <label className="select">Método<select value={mode} onChange={(e) => setMode(e.target.value as 'fejer' | 'bernstein')}><option value="fejer">Fourier: Sₙ y Fejér σₙ</option><option value="bernstein">Bernstein Bₙ</option></select></label>
+        {mode === 'fejer' ? <label className="select">Función<select value={fid} onChange={(e) => setFid(e.target.value)}>{FEJER_FAMILIES.map((f) => <option key={f.id} value={f.id}>{f.label}</option>)}</select></label>
+          : <label className="select">Función en [0, 1]<select value={bid} onChange={(e) => setBid(e.target.value)}>{B_FAMILIES.map((f) => <option key={f.id} value={f.id}>{f.label}</option>)}</select></label>}
+        <label className="slider"><span>{mode === 'fejer' ? 'N' : 'n'} = {N}</span><input type="range" min={1} max={mode === 'fejer' ? 100 : 400} value={N} onChange={(e) => setN(+e.target.value)} /></label>
+      </div>
+      <div className="row2">
+        <Plot ariaLabel="aproximaciones" height={260} data={mode === 'fejer' ? [
+          { x: xs, y: data.f, name: 'f', line: { color: t.axis, dash: 'dash' } },
+          { x: xs, y: data.S!, name: `S${N}`, line: { color: t.c1, width: 1 } },
+          { x: xs, y: data.C!, name: `σ${N}`, line: { color: t.c2 } },
+        ] : [{ x: xs, y: data.f, name: 'f', line: { color: t.axis, dash: 'dash' } }, { x: xs, y: data.B!, name: `B${N}f`, line: { color: t.c2 } }]} layout={{}} />
+        {mode === 'fejer' ? <Plot ariaLabel="núcleos" height={260} data={[
+          { x: ks, y: ks.map((x) => dirichletKernel(N, x)), name: `Dirichlet D${N}`, line: { color: t.c1, width: 1 } },
+          { x: ks, y: ks.map((x) => fejerKernel(N, x)), name: `Fejér F${N}`, line: { color: t.c2 } },
+        ]} layout={{}} />
+          : <Plot ariaLabel="error de Bernstein" height={260} data={[
+            { x: bns, y: bErr, mode: 'lines+markers', name: 'error máximo', line: { color: t.c2 } },
+            { x: [4, 256], y: [1 / 16, 1 / 1024], mode: 'lines', name: '1/(4n)', line: { color: t.axis, dash: 'dash' } },
+            { x: [4, 256], y: [1 / Math.sqrt(8 * Math.PI), 1 / Math.sqrt(512 * Math.PI)], mode: 'lines', name: '1/√(2πn)', line: { color: t.c3, dash: 'dot' } },
+          ]} layout={{ xaxis: { title: 'n', type: 'log' }, yaxis: { type: 'log' } }} />}
+      </div>
+      <Md as="p">{mode === 'fejer' ? `$${ff.tex}$. ${ff.note}` : `$${bf.tex}$. ${bf.note}`}</Md>
+      <table className="metrics"><tbody>
+        {mode === 'fejer' ? <>
+          <tr><th>máx |S_N f − f|</th><td>{data.errS!.toPrecision(4)}</td><td className="note">máx S_N f = {data.maxS!.toPrecision(5)}</td></tr>
+          <tr><th>máx |σ_N f − f|</th><td>{data.errC!.toPrecision(4)}</td><td className="note">máx σ_N f = {data.maxC!.toPrecision(5)}</td></tr>
+        </> : <tr><th>máx |B_n f − f|</th><td>{data.errB!.toPrecision(4)}</td><td className="note">n = {N}</td></tr>}
       </tbody></table>
     </div>
   );

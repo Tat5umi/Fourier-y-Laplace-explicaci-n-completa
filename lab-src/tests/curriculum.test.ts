@@ -4,7 +4,8 @@ import { checkNumber, checkChoices, checkOrder, exerciseCredit, unitMastery, shu
 import { bisectSup, stepsFor, SUP_FAMILIES, SEQ_FAMILIES, lastExceedance, SERIES_FAMILIES, partialSums, riemannRearrangement,
   pNorm, pDist, unitSphere, triangleWorst, tentDistances, UC_FAMILIES, deltaFor, modulusOfContinuity, U_FAMILIES, supDistance, integralSimpson, firstUniformN,
   DIFF_FAMILIES, quotientTable, R_FAMILIES, darbouxSums, minDenominator, I_FAMILIES, interchangeStats,
-  P_FAMILIES, powerPartial, radiusEstimates, COVER_FAMILIES, greedyCover, FP_FAMILIES, iterateFP, picardExp } from '../src/curriculum/experiments';
+  P_FAMILIES, powerPartial, radiusEstimates, COVER_FAMILIES, greedyCover, FP_FAMILIES, iterateFP, picardExp,
+  B_FAMILIES, bernstein, FEJER_FAMILIES, fourierApprox, fejerKernel, dirichletKernel } from '../src/curriculum/experiments';
 import { checkNumber as cn } from '../src/curriculum/check';
 
 describe('Sistema pedagógico: integridad', () => {
@@ -196,5 +197,33 @@ describe('Fase VII: potencias, compacidad, completitud', () => {
     const deb = iterateFP(FP_FAMILIES.find((f) => f.id === 'debil')!, 2000); expect(deb[2000] / Math.sqrt(2 * 2000)).toBeCloseTo(1, 1);
     const e = picardExp(0.5, 6);
     for (let k = 0; k <= 5; k++) { const bound = (0.5 ** (k + 1) / [1, 1, 2, 6, 24, 120, 720][k + 1]) * Math.exp(0.5); expect(e[k]).toBeLessThanOrEqual(bound * 1.0001); expect(e[k]).toBeGreaterThan(bound / Math.exp(0.5) * 0.99); }
+  });
+});
+
+describe('Fase VII: densidad y aproximación', () => {
+  it('unidad registrada y mapa íntegro', () => { expect(UNITS.some((u) => u.id === 'densidad')).toBe(true); expect(integrityProblems()).toEqual([]); });
+  it('núcleo de Fejér: positivo, integral 1, cola O(1/N); Dirichlet: integral 1 y ∫|D| creciente', () => {
+    const integ = (g: (x: number) => number) => integralSimpson(g, -Math.PI, Math.PI, 20001) / (2 * Math.PI);
+    for (const N of [1, 5, 20]) { expect(integ((x) => fejerKernel(N, x))).toBeCloseTo(1, 6); expect(integ((x) => dirichletKernel(N, x))).toBeCloseTo(1, 6); }
+    for (let i = 0; i <= 1000; i++) expect(fejerKernel(17, -Math.PI + (2 * Math.PI * i) / 1000)).toBeGreaterThanOrEqual(0);
+    const tail = (N: number) => integralSimpson((x) => fejerKernel(N, x), 0.5, Math.PI, 4001); expect(tail(80)).toBeLessThan(tail(20) / 3);
+    const L = (N: number) => integ((x) => Math.abs(dirichletKernel(N, x))); expect(L(64) - L(8)).toBeGreaterThan(0.6);
+    // Fejér = media de las sumas parciales de Dirichlet
+    const x = 0.7; expect(fejerKernel(6, x)).toBeCloseTo([0, 1, 2, 3, 4, 5].reduce((s, k) => s + dirichletKernel(k, x), 0) / 6, 12);
+  });
+  it('Fejér: sin Gibbs y convergencia uniforme para |x|; Gibbs ≈ 1,179 para Sₙ', () => {
+    const sq = FEJER_FAMILIES.find((f) => f.id === 'cuadrada')!, tri = FEJER_FAMILIES.find((f) => f.id === 'triangulo')!;
+    const xs = Array.from({ length: 4001 }, (_, i) => -Math.PI + (2 * Math.PI * i) / 4000);
+    const maxS = Math.max(...xs.map((x) => fourierApprox(sq, 201, x, false))), maxC = Math.max(...xs.map((x) => fourierApprox(sq, 201, x, true)));
+    expect(maxS).toBeCloseTo(1.17898, 2); expect(maxC).toBeLessThanOrEqual(1);
+    const err = (N: number, c: boolean) => Math.max(...xs.map((x) => Math.abs(fourierApprox(tri, N, x, c) - Math.abs(x))));
+    expect(err(64, true)).toBeLessThan(err(16, true) / 2.5); expect(err(64, false)).toBeLessThan(err(16, false) / 3);
+    expect(fourierApprox(tri, 400, 1, false)).toBeCloseTo(1, 3);
+  });
+  it('Bernstein: x² exacto, pico ≈ 1/√(2πn)', () => {
+    const sq = B_FAMILIES.find((f) => f.id === 'cuad')!, pk = B_FAMILIES.find((f) => f.id === 'pico')!;
+    for (const n of [1, 10, 100]) for (const x of [0.1, 0.5, 0.83]) expect(bernstein(sq.f, n, x)).toBeCloseTo(x * x + (x * (1 - x)) / n, 12);
+    for (const n of [100, 400]) expect(bernstein(pk.f, n, 0.5) * Math.sqrt(2 * Math.PI * n)).toBeCloseTo(1, 1);
+    expect(bernstein(sq.f, 2000, 0.999)).toBeCloseTo(0.999 ** 2 + 0.999 * 0.001 / 2000, 10);
   });
 });

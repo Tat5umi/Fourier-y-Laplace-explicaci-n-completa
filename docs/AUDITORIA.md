@@ -252,11 +252,33 @@ Diferencias declaradas en las unidades:
 
 **Pruebas:** 133/133 en Vitest (4 nuevas). Playwright sin errores ni desbordamiento, en escritorio claro y en móvil oscuro.
 
+## 7e. Fase VII (continuación): densidad y aproximación
+
+**Implementado.** Unidad «Densidad y aproximación: Fejér, Weierstrass, Arzelà–Ascoli» (bloque III); ya son trece unidades completas.
+
+- **Resultados.** Conjuntos densos y separables, núcleos buenos (identidad aproximada) y convergencia uniforme de f ∗ Kₙ. El núcleo de Fejér es bueno (fórmula cerrada, positividad, cola O(1/N)), lo que da el **teorema de Fejér** y la unicidad de los coeficientes de Fourier. Weierstrass se prueba de dos maneras: vía Fejér y Taylor (prueba de Apostol) y con polinomios de Bernstein (prueba probabilística). La separabilidad de C[a, b] y Arzelà–Ascoli (argumento diagonal) completan la unidad.
+- **Ejercicio integrador.** Identidad de Parseval para funciones continuas, combinando Bessel, la mejor aproximación en media y Fejér.
+- **Experimento.** Sₙ frente a σₙ:
+  - onda cuadrada: Gibbs ≈ 1,179 para Sₙ y máx σₙ ≤ 1;
+  - |x|: tasas medidas ≈ 1/N para Sₙ y ≈ log N/N para σₙ;
+  - núcleos de Dirichlet y de Fejér lado a lado;
+  - polinomios de Bernstein: error exacto 1/(4n) para x² y ≈ 1/√(2πn) en el pico de |x − 1/2|.
+
+**Verificación bibliográfica.** Por primera vez se usan como fuentes principales, además de Apostol, Stein–Shakarchi y Körner:
+
+- **Apostol:** teoremas 11.14 (p. 389), 11.15 Fejér (p. 390), 11.16 (p. 391) y 11.17 Weierstrass (p. 392).
+- **Stein–Shakarchi, cap. 2:** definición de núcleo bueno (p. 48), teorema 4.1 (p. 49), lema 5.1 y teorema 5.2 (p. 53), corolarios 5.3–5.4 (p. 54), corolario 2.2 (p. 41) y ejercicio 16 (p. 63). También el cap. 3, §2.2 (p. 83), sobre la función continua con serie de Fourier divergente.
+- **Körner:** teorema 4.3 (p. 17).
+
+Diferencia declarada: Apostol y Stein enuncian Fejér para f integrable y convergencia puntual; aquí se usa sólo el caso continuo uniforme. Arzelà–Ascoli sólo tiene referencia de índice (Marsden); la prueba es del laboratorio.
+
+**Pruebas:** 137/137 en Vitest. Las 4 nuevas cubren las propiedades de los núcleos, Fejér frente a Gibbs, las tasas de convergencia y Bernstein. Playwright sin errores, en escritorio claro y en móvil oscuro.
+
 ## 8. Pendiente (fases siguientes)
 
 1. Señales: promediado de Welch, señal analítica (Hilbert), wavelets.
 3. Laplace: comparación de inversión con datos ruidosos (mal condicionamiento).
-4. Análisis: siguientes unidades de la fase VII (densidad y aproximación de Weierstrass, medida, Lebesgue, Lᵖ, Hilbert, Fourier riguroso). Variable compleja: fase VIII.
+4. Análisis: siguientes unidades de la fase VII (medida, Lebesgue, Lᵖ, Hilbert, Fourier riguroso). Variable compleja: fase VIII.
 5. EDP: dos dimensiones dependientes del tiempo (calor y ondas en el rectángulo), elementos finitos.
 6. Modo examen: problemas con parámetros aleatorios, corrección automática y pistas graduales.
 7. Entrada matemática visual (MathLive), si las pruebas con usuarios lo justifican.

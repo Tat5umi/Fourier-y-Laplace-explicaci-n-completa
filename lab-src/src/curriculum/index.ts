@@ -16,8 +16,9 @@ import { INTERCAMBIO } from './units/intercambio';
 import { POTENCIAS } from './units/potencias';
 import { COMPACIDAD } from './units/compacidad';
 import { COMPLETITUD } from './units/completitud';
+import { DENSIDAD } from './units/densidad';
 
-export const UNITS: Unit[] = [REALES, SUCESIONES, SERIES, METRICOS, CONTINUIDAD, CONV_UNIFORME, DERIVADA, RIEMANN, INTERCAMBIO, POTENCIAS, COMPACIDAD, COMPLETITUD];
+export const UNITS: Unit[] = [REALES, SUCESIONES, SERIES, METRICOS, CONTINUIDAD, CONV_UNIFORME, DERIVADA, RIEMANN, INTERCAMBIO, POTENCIAS, COMPACIDAD, COMPLETITUD, DENSIDAD];
 export const UNIT_BY_ID = new Map(UNITS.map((u) => [u.id, u]));
 export { CONCEPTS, CONCEPT_BY_ID };
 
