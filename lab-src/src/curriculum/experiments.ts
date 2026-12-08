@@ -933,3 +933,50 @@ export function spectralReconstruction(sp: ReturnType<typeof greenSpectrum>, f: 
   const err = Math.sqrt(sp.xs.reduce((s, _, i) => s + h * (fx[i] - rec[i]) ** 2, 0));
   return { rec, err };
 }
+
+// ---------------------------------------------------------------- Sturm–Liouville por disparo
+export interface SLProblem { id: string; label: string; tex: string; p: (x: number) => number; q: (x: number) => number; r: (x: number) => number; /** dato inicial (y, p y′) en 0 */ init: [number, number]; /** residuo de la condición en 1 */ bc1: (y: number, py: number) => number; exact?: (n: number) => number; note: string }
+const A0 = -2, AL = 3;
+export const SL_PROBLEMS: SLProblem[] = [
+  { id: 'dirichlet', label: "−y″ = λy, Dirichlet", tex: "-y''=\\lambda y,\\ y(0)=y(1)=0", p: () => 1, q: () => 0, r: () => 1, init: [0, 1], bc1: (y) => y, exact: (n) => (n * Math.PI) ** 2, note: 'λₙ = n²π²; autofunciones sin nπx.' },
+  { id: 'robin', label: "−y″ = λy, Robin a₀ = −2, a_l = 3", tex: "-y''=\\lambda y,\\ y'(0)-a_0y(0)=0,\\ y'(1)+a_ly(1)=0,\\ a_0=-2,\\ a_l=3", p: () => 1, q: () => 0, r: () => 1, init: [1, A0], bc1: (y, py) => py + AL * y, note: 'Strauss §4.3: con a₀ < 0, a_l > −a₀ y a₀ + a_l < −a₀a_l·l hay exactamente un autovalor negativo.' },
+  { id: 'variable', label: "−((1+x)y′)′ = λy, Dirichlet", tex: "-((1+x)y')'=\\lambda y,\\ y(0)=y(1)=0", p: (x) => 1 + x, q: () => 0, r: () => 1, init: [0, 1], bc1: (y) => y, note: 'Sin fórmula cerrada (funciones de Bessel). Asintótica de Liouville: λₙ ≈ (nπ / ∫√(r/p))², con ∫√(r/p) = 2(√2 − 1).' },
+];
+/** Integra (y, py)′ = (py/p, (q − λr)y) con RK4; devuelve la trayectoria. */
+export function slShoot(P: SLProblem, lam: number, n = 400) {
+  const h = 1 / n; let y = P.init[0], z = P.init[1]; const ys = [y];
+  const f = (x: number, y: number, z: number): [number, number] => [z / P.p(x), (P.q(x) - lam * P.r(x)) * y];
+  for (let i = 0; i < n; i++) {
+    const x = i * h, k1 = f(x, y, z), k2 = f(x + h / 2, y + (h / 2) * k1[0], z + (h / 2) * k1[1]), k3 = f(x + h / 2, y + (h / 2) * k2[0], z + (h / 2) * k2[1]), k4 = f(x + h, y + h * k3[0], z + h * k3[1]);
+    y += (h / 6) * (k1[0] + 2 * k2[0] + 2 * k3[0] + k4[0]); z += (h / 6) * (k1[1] + 2 * k2[1] + 2 * k3[1] + k4[1]); ys.push(y);
+  }
+  return { ys, residual: P.bc1(y, z) };
+}
+/** Primeros m autovalores por barrido en λ y bisección del residuo. */
+export function slEigenvalues(P: SLProblem, m = 5, lmin = -20, lmax = 400, steps = 840) {
+  const out: number[] = []; let a = lmin, fa = slShoot(P, a).residual;
+  for (let i = 1; i <= steps && out.length < m; i++) {
+    const b = lmin + ((lmax - lmin) * i) / steps, fb = slShoot(P, b).residual;
+    if (fa * fb < 0) { let lo = a, hi = b, flo = fa; for (let k = 0; k < 60; k++) { const mid = (lo + hi) / 2, fm = slShoot(P, mid).residual; if (flo * fm <= 0) hi = mid; else { lo = mid; flo = fm; } } out.push((lo + hi) / 2); }
+    a = b; fa = fb;
+  }
+  return out;
+}
+/** Autofunción normalizada en L²_r y número de ceros interiores. */
+export function slEigenfunction(P: SLProblem, lam: number, n = 400) {
+  const { ys } = slShoot(P, lam, n), h = 1 / n;
+  let nrm = 0; ys.forEach((v, i) => { nrm += (i === 0 || i === n ? 0.5 : 1) * h * P.r(i * h) * v * v; });
+  const s = Math.sqrt(nrm), phi = ys.map((v) => v / s);
+  let zeros = 0; for (let i = 2; i < n - 1; i++) if (phi[i - 1] * phi[i] < 0) zeros++;
+  return { xs: ys.map((_, i) => i * h), phi, zeros };
+}
+/** Raíces exactas de la ecuación de Robin de Strauss (l = 1): negativa vía γ, positivas vía β. */
+export function robinExact(m = 5) {
+  const g = (gm: number) => (gm * gm + A0 * AL) * Math.sinh(gm) + (A0 + AL) * gm * Math.cosh(gm);
+  const f = (b: number) => (A0 * AL - b * b) * Math.sin(b) + (A0 + AL) * b * Math.cos(b);
+  const bis = (F: (x: number) => number, lo: number, hi: number) => { let flo = F(lo); for (let k = 0; k < 80; k++) { const mid = (lo + hi) / 2, fm = F(mid); if (flo * fm <= 0) hi = mid; else { lo = mid; flo = fm; } } return (lo + hi) / 2; };
+  const out: number[] = [];
+  for (let i = 0; i < 2000; i++) { const lo = 1e-6 + i * 0.005, hi = lo + 0.005; if (g(lo) * g(hi) < 0) out.push(-(bis(g, lo, hi) ** 2)); }
+  for (let i = 0; i < 20000 && out.length < m; i++) { const lo = 1e-6 + i * 0.002, hi = lo + 0.002; if (f(lo) * f(hi) < 0) out.push(bis(f, lo, hi) ** 2); }
+  return out;
+}

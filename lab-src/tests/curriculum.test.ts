@@ -17,7 +17,7 @@ import { bisectSup, stepsFor, SUP_FAMILIES, SEQ_FAMILIES, lastExceedance, SERIES
   L_FAMILIES_T, laplaceTruncated, BROM_FAMILIES, bromwichTruncated, bromwichResidues,
   CONV_PAIRS, convolveAt, valueLimits, ODE_FAMILIES, picardIterates, gronwallSeparation,
   stepExact, stepRK4, overshootFormula, loopRoots, hurwitz3, neumannErrors, lambdaOnSignApprox, lebesgueAsymptotic,
-  jacobiEigen, greenSpectrum, greenKernel, SPEC_FUNCS, spectralReconstruction } from '../src/curriculum/experiments';
+  jacobiEigen, greenSpectrum, greenKernel, SPEC_FUNCS, spectralReconstruction, SL_PROBLEMS, slEigenvalues, slEigenfunction, robinExact } from '../src/curriculum/experiments';
 import { checkNumber as cn } from '../src/curriculum/check';
 
 describe('Sistema pedagógico: integridad', () => {
@@ -805,5 +805,30 @@ describe('fase VII: teorema espectral', () => {
     expect(cn(ex('espectral', 'es-e3').check as any, String(Math.PI ** 2)).correct).toBe(false);
     expect(cn(ex('espectral', 'es-e6').check as any, '0.011111').correct).toBe(true);
     expect(cn(ex('espectral', 'es-e6').check as any, '0.1666667').correct).toBe(false);
+  });
+});
+
+describe('fase X: Sturm–Liouville', () => {
+  const ex = (u: string, id: string) => UNITS.find((x) => x.id === u)!.exercises.find((e) => e.id === id)!;
+  const P = (id: string) => SL_PROBLEMS.find((p) => p.id === id)!;
+  it('disparo: Dirichlet n²π², Robin = ecuación de Strauss, Liouville asintótica, oscilación y ortogonalidad', () => {
+    const d = slEigenvalues(P('dirichlet'), 5); d.forEach((l, i) => expect(l).toBeCloseTo(((i + 1) * Math.PI) ** 2, 4));
+    const r = slEigenvalues(P('robin'), 5), re = robinExact(5); r.forEach((l, i) => expect(l).toBeCloseTo(re[i], 4));
+    expect(r.filter((l) => l < 0).length).toBe(1); expect(r[0]).toBeCloseTo(-3.93892, 4);
+    const v = slEigenvalues(P('variable'), 5), L = 2 * (Math.SQRT2 - 1);
+    const gaps = v.map((l, i) => l - ((i + 1) * Math.PI / L) ** 2); expect(Math.abs(gaps[4])).toBeLessThan(0.1); expect(Math.abs(gaps[4] - gaps[3])).toBeLessThan(0.01);
+    for (const id of ['dirichlet', 'robin', 'variable']) { const ev = slEigenvalues(P(id), 5); ev.forEach((l, i) => expect(slEigenfunction(P(id), l).zeros).toBe(i)); }
+    const e1 = slEigenfunction(P('variable'), v[0]).phi, e2 = slEigenfunction(P('variable'), v[1]).phi, h = 1 / 400;
+    expect(Math.abs(e1.reduce((s, x, i) => s + (i === 0 || i === 400 ? 0.5 : 1) * h * x * e2[i], 0))).toBeLessThan(1e-6);
+  });
+  it('Green con Robin del ejemplo y respuestas', () => {
+    // G = min(2 − max)/2 resuelve −y″ = 1, y(0) = 0, y′(1) + y(1) = 0: y = −x²/2 + 3x/4
+    const G = (x: number, s: number) => (Math.min(x, s) * (2 - Math.max(x, s))) / 2;
+    const y = (x: number) => integralSimpson((s) => G(x, s), 0, 1, 2001);
+    const exact = (x: number) => -x * x / 2 + 0.75 * x; // −y″ = 1, y(0) = 0, y′(1) + y(1) = 0
+    for (const x of [0.2, 0.5, 0.9]) expect(y(x)).toBeCloseTo(exact(x), 6);
+    expect(cn(ex('sturm', 'st-e3').check as any, '-3.939').correct).toBe(true);
+    expect(cn(ex('sturm', 'st-e3').check as any, '3.939').correct).toBe(false);
+    expect(cn(ex('sturm', 'st-e6').check as any, '3').correct).toBe(true);
   });
 });

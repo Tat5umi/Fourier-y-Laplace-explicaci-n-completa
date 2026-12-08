@@ -790,11 +790,45 @@ Playwright sin errores de KaTeX ni desbordamiento en escritorio y móvil, claro 
 
 **Pruebas:** 192/192.
 
+## 7t. Bloque X: Sturm–Liouville
+
+**Unidad nueva:** `sturm`. Total: 41 unidades.
+- Teoremas y prueba de cada uno:
+
+| Teorema | Prueba |
+|---|---|
+| Identidad de Lagrange | Integración por partes |
+| Autovalores reales y autofunciones ortogonales en L²_r | Lagrange |
+| Simplicidad | Wronskiano |
+| Función de Green G = u₁(mín)u₂(máx)/c con c = −pW | Variación de parámetros |
+| Completitud y λₙ → +∞ | Teorema espectral aplicado a G en L²_r, más una cota inferior por energía |
+
+- Experimento `sturm`: método del disparo (RK4 más bisección) en tres casos.
+  - Dirichlet: coincide con n²π².
+  - Robin con a₀ = −2, a_l = 3: coincide con la ecuación trascendente de Strauss y tiene un único autovalor negativo, λ₀ = −3,93892.
+  - Coeficiente variable p = 1 + x: λₙ − (nπ/∫√(r/p))² tiende a una constante (asintótica de Liouville).
+  - En los tres, la n-ésima autofunción tiene n − 1 ceros. Es la oscilación de Sturm, que se observa pero no se demuestra.
+- **Correcciones durante la redacción**
+  - En la función de Green, el signo correcto es c = −pW (con L = −(py′)′ + qy). Lo verifico con Dirichlet (c = 1) y con un ejemplo de Robin comprobado por cuadratura.
+  - El contraejemplo de condiciones no simétricas ahora es concreto: y(0) = 0, y(1) = y′(0) da sin β = β, con β ≈ 7,498 + 2,769i (verificado con Newton).
+
+**Bibliografía**
+
+| Resultado | Fuente | Nota |
+|---|---|---|
+| Teoremas 11.3.1–11.3.3 | Boyce §11.3, pp. 652–663 (OCR) | Boyce **omite** la prueba de la 11.3.3. |
+| Teorema 11.3.4 | Boyce, pp. 658–659 | Enunciado sin prueba |
+| Condiciones de Robin | Strauss §4.3, pp. 93–103 | — |
+| Teoremas 5.3.1–5.3.3 | Strauss, pp. 120–122 | — |
+| Teorema 5.4.1 | Strauss, p. 125 | Remite la prueba a otros textos. |
+
+**Pruebas:** 194/194.
+
 ## 8. Pendiente (fases siguientes)
 
 1. Señales: promediado de Welch, señal analítica (Hilbert), wavelets.
 2. Laplace: comparación de inversión con datos ruidosos (mal condicionamiento).
-3. Variable compleja (fase VIII): completa. Bloque IX: completo. Bloque X: hecho `edo`; faltan Sturm–Liouville, calor y ondas, Green, numérico y Sobolev. Luego fase IX del plan (EDP 2D y FEM). Después: bloque VII de análisis funcional (operadores, teoremas fundamentales, espectral), Laplace y EDP. Variable compleja: fase VIII.
+3. Variable compleja (fase VIII): completa. Bloque IX: completo. Bloque VII: completo. Bloque X: hechos `edo` y `sturm`; faltan calor y ondas, Green, numérico y Sobolev. Luego fase IX del plan (EDP 2D y FEM). Después: bloque VII de análisis funcional (operadores, teoremas fundamentales, espectral), Laplace y EDP. Variable compleja: fase VIII.
 4. EDP: dos dimensiones dependientes del tiempo (calor y ondas en el rectángulo), elementos finitos.
 5. Modo examen: problemas con parámetros aleatorios, corrección automática y pistas graduales.
 6. Entrada matemática visual (MathLive), si las pruebas con usuarios lo justifican.
