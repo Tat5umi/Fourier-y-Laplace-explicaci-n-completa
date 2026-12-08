@@ -6,8 +6,8 @@ import { BLOCKS, type Block, type BookId, type Ref } from '../curriculum/types';
 import { Md } from '../ui/kit';
 import { RefList, VerifBadge } from '../learn/LearnKit';
 
-const ORDER: BookId[] = ['apostol_am', 'apostol_calc', 'spivak', 'marsden', 'rosenlicht', 'stein', 'korner', 'osgood', 'churchill', 'schiff', 'strauss', 'oppenheim', 'brigham', 'lay', 'boyce', 'kreyszig_ing'];
-const SHORT: Record<BookId, string> = { apostol_am: 'Apostol AM', apostol_calc: 'Apostol Calc', spivak: 'Spivak', marsden: 'Marsden–H.', rosenlicht: 'Rosenlicht', stein: 'Stein–Sh.', korner: 'Körner', osgood: 'Osgood', churchill: 'Brown–Ch.', schiff: 'Schiff', strauss: 'Strauss', oppenheim: 'Oppenheim', brigham: 'Brigham', lay: 'Lay', boyce: 'Boyce–DiP.', kreyszig_ing: 'Kreyszig' };
+const ORDER: BookId[] = ['apostol_am', 'apostol_calc', 'spivak', 'marsden', 'rosenlicht', 'stein', 'korner', 'osgood', 'churchill', 'schiff', 'strauss', 'oppenheim', 'brigham', 'lay', 'boyce', 'kreyszig_ing', 'ogata'];
+const SHORT: Record<BookId, string> = { apostol_am: 'Apostol AM', apostol_calc: 'Apostol Calc', spivak: 'Spivak', marsden: 'Marsden–H.', rosenlicht: 'Rosenlicht', stein: 'Stein–Sh.', korner: 'Körner', osgood: 'Osgood', churchill: 'Brown–Ch.', schiff: 'Schiff', strauss: 'Strauss', oppenheim: 'Oppenheim', brigham: 'Brigham', lay: 'Lay', boyce: 'Boyce–DiP.', kreyszig_ing: 'Kreyszig', ogata: 'Ogata' };
 
 export default function Biblioteca() {
   const [cell, setCell] = useState<{ c: string; refs: Ref[] } | null>(null);

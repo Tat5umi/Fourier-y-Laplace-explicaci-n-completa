@@ -15,7 +15,8 @@ import { bisectSup, stepsFor, SUP_FAMILIES, SEQ_FAMILIES, lastExceedance, SERIES
   CX_FAMILIES, circleIntegral, circleExact, cauchyFormula, laurentCoef, LAURENT_FAMILIES, taylorInvPartial,
   RES_INTEGRALS, residueAtPole, ARG_FAMILIES, windingOfImage, polyRoots,
   L_FAMILIES_T, laplaceTruncated, BROM_FAMILIES, bromwichTruncated, bromwichResidues,
-  CONV_PAIRS, convolveAt, valueLimits, ODE_FAMILIES, picardIterates, gronwallSeparation } from '../src/curriculum/experiments';
+  CONV_PAIRS, convolveAt, valueLimits, ODE_FAMILIES, picardIterates, gronwallSeparation,
+  stepExact, stepRK4, overshootFormula, loopRoots, hurwitz3 } from '../src/curriculum/experiments';
 import { checkNumber as cn } from '../src/curriculum/check';
 
 describe('Sistema pedagógico: integridad', () => {
@@ -696,5 +697,40 @@ describe('fase IX–X: convolución y EDO', () => {
     expect(cn(ex('edo', 'edo-e3').check as any, '0.25').correct).toBe(false);
     expect(cn(ex('edo', 'edo-e6').check as any, '0.00995').correct).toBe(true);
     expect(cn(ex('edo', 'edo-e6').check as any, '0.00833').correct).toBe(false);
+  });
+});
+
+describe('fase IX: Laplace en EDO', () => {
+  const ex = (u: string, id: string) => UNITS.find((x) => x.id === u)!.exercises.find((e) => e.id === id)!;
+  it('RK4 coincide con la respuesta exacta y el sobreimpulso con la fórmula', () => {
+    for (const z of [0.1, 0.5, 0.9]) {
+      const s = stepRK4(z);
+      expect(Math.max(...s.ts.map((t, i) => Math.abs(s.ys[i] - stepExact(z, t))))).toBeLessThan(1e-7);
+      expect(Math.max(...s.ys) - 1).toBeCloseTo(overshootFormula(z), 4);
+      const ip = s.ys.indexOf(Math.max(...s.ys)); expect(s.ts[ip]).toBeCloseTo(Math.PI / Math.sqrt(1 - z * z), 1);
+    }
+    expect(stepExact(0.5, 60)).toBeCloseTo(1, 10);
+  });
+  it('Hurwitz de grado 3 frente a las raíces numéricas', () => {
+    for (const K of [0.5, 4, 7.9]) expect(loopRoots(K).maxRe).toBeLessThan(0);
+    for (const K of [8.1, 12]) expect(loopRoots(K).maxRe).toBeGreaterThan(0);
+    expect(Math.abs(loopRoots(8).maxRe)).toBeLessThan(1e-6);
+    // muestreo aleatorio determinista de (a, b, c) > 0
+    let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+    for (let i = 0; i < 300; i++) {
+      const a = 4 * rnd() + 0.05, b = 4 * rnd() + 0.05, c = 6 * rnd() + 0.05;
+      if (Math.abs(a * b - c) < 0.05) continue;
+      const r = polyRoots([c, b, a, 1]); const stable = Math.max(...r.map((z) => z[0])) < 0;
+      expect(stable).toBe(hurwitz3(a, b, c));
+    }
+    const bad = polyRoots([2, 1, 1, 1]); expect(Math.max(...bad.map((z) => z[0]))).toBeGreaterThan(0);
+  });
+  it('respuestas de los ejercicios', () => {
+    expect(cn(ex('laplace_edo', 'le-e3').check as any, '8').correct).toBe(true);
+    expect(cn(ex('laplace_edo', 'le-e3').check as any, '9').correct).toBe(false);
+    expect(cn(ex('laplace_edo', 'le-e6').check as any, '0.163').correct).toBe(true);
+    expect(cn(ex('laplace_edo', 'le-e6').check as any, '1.163').correct).toBe(false);
+    // ejemplo 5: ζ para 10 % de sobreimpulso
+    const z = Math.log(10) / Math.sqrt(Math.PI ** 2 + Math.log(10) ** 2); expect(overshootFormula(z)).toBeCloseTo(0.1, 10); expect(z).toBeCloseTo(0.591, 3);
   });
 });

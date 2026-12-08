@@ -8,7 +8,7 @@
 
 export type BookId =
   | 'apostol_am' | 'apostol_calc' | 'spivak' | 'marsden' | 'rosenlicht' | 'stein' | 'korner'
-  | 'churchill' | 'strauss' | 'schiff' | 'osgood' | 'oppenheim' | 'brigham' | 'lay' | 'boyce' | 'kreyszig_ing';
+  | 'churchill' | 'strauss' | 'schiff' | 'osgood' | 'oppenheim' | 'brigham' | 'lay' | 'boyce' | 'kreyszig_ing' | 'ogata';
 
 /** Hasta dónde se comprobó una referencia contra el libro de la biblioteca. */
 export type Verification =
@@ -85,7 +85,7 @@ export interface Example { title: string; level: 1 | 2 | 3 | 4 | 5; statement: s
 export interface Counterexample { title: string; violates: string; statement: string; analysis: string[] }
 
 export interface Experiment {
-  id: 'supremo' | 'sucesion' | 'serie' | 'metricas' | 'delta' | 'uniforme' | 'derivada' | 'riemann' | 'intercambio' | 'potencias' | 'compacidad' | 'contraccion' | 'aproximacion' | 'medidacero' | 'lebesgue' | 'convergencia' | 'fubini' | 'normas' | 'lp' | 'hilbert' | 'parseval' | 'nucleos' | 'transformada' | 'plancherel' | 'dft' | 'distribuciones' | 'complejos' | 'cauchyriemann' | 'contorno' | 'laurent' | 'residuos' | 'argumento' | 'laplace' | 'bromwich' | 'convolucion' | 'edo';
+  id: 'supremo' | 'sucesion' | 'serie' | 'metricas' | 'delta' | 'uniforme' | 'derivada' | 'riemann' | 'intercambio' | 'potencias' | 'compacidad' | 'contraccion' | 'aproximacion' | 'medidacero' | 'lebesgue' | 'convergencia' | 'fubini' | 'normas' | 'lp' | 'hilbert' | 'parseval' | 'nucleos' | 'transformada' | 'plancherel' | 'dft' | 'distribuciones' | 'complejos' | 'cauchyriemann' | 'contorno' | 'laurent' | 'residuos' | 'argumento' | 'laplace' | 'bromwich' | 'convolucion' | 'edo' | 'transferencia';
   title: string; studies: string; hypotheses: string; params: string; expected: string; conclusion: string; cannotConclude: string;
 }
 

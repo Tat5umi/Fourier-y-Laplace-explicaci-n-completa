@@ -165,10 +165,10 @@ export const CONCEPTS: Concept[] = [
   { id: 'laplace_prop', title: 'Propiedades, convolución e inversión', block: 'IX', status: 'completo', prereqs: ['laplace_def', 'convergencia_lebesgue', 'fubini', 'distribuciones'],
     summary: 'Linealidad, desplazamientos, derivadas, convolución, unicidad (Lerch), valores inicial y final.',
     refs: [R('schiff', '§1.6–1.10, 2.6–2.7', 'propiedades, inversa, traslación, asintóticos, convolución'), R('boyce', 'cap. 6, §6.3–6.6', 'escalón, impulso y convolución', 'indice', 'complementaria')] },
-  { id: 'laplace_edo', title: 'Laplace aplicada a EDO y sistemas', block: 'IX', status: 'planificado', prereqs: ['laplace_prop', 'edo'],
+  { id: 'laplace_edo', title: 'Laplace aplicada a EDO y sistemas', block: 'IX', status: 'completo', prereqs: ['laplace_prop', 'edo', 'argumento'],
     summary: 'Problemas de valor inicial, impulsos, función de transferencia, estabilidad y polos.',
     labs: [{ href: '#/edo', label: 'Sistemas dinámicos' }],
-    refs: [R('schiff', '§2.4–2.5, 2.8', 'EDO, operador de Dirac, estado estacionario'), R('boyce', 'cap. 6', 'transformada de Laplace en EDO', 'indice', 'complementaria')] },
+    refs: [R('schiff', '§2.4–2.5, 2.8', 'EDO, operador de Dirac, estado estacionario'), R('boyce', 'cap. 6', 'transformada de Laplace en EDO', 'indice', 'complementaria'), R('ogata', '§2-2, §5-3, §5-6', 'función de transferencia, segundo orden, Routh', 'texto', 'complementaria')] },
 
   // ------------------------------------------------------------ X. EDO y EDP
   { id: 'edo', title: 'EDO: existencia, unicidad y estabilidad', block: 'X', status: 'completo', prereqs: ['completitud', 'derivada', 'normados', 'bromwich', 'laplace_prop'],

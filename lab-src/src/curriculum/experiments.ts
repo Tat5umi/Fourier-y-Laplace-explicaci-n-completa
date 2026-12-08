@@ -842,3 +842,26 @@ export function gronwallSeparation(delta: number, ts: number[]) {
   const s = ODE_FAMILIES.find((q) => q.id === 'seno')!;
   return ts.map((t) => ({ t, sep: Math.abs(s.exact(t, 1 + delta) - s.exact(t, 1)), bound: delta * Math.exp(t) }));
 }
+
+// ---------------------------------------------------------------- Laplace en EDO: segundo orden y Hurwitz
+/** Respuesta al escalón exacta de ω²/(s² + 2ζωs + ω²) con 0 < ζ < 1. */
+export function stepExact(zeta: number, t: number, wn = 1) {
+  const wd = wn * Math.sqrt(1 - zeta * zeta), phi = Math.acos(zeta);
+  return 1 - (Math.exp(-zeta * wn * t) / Math.sqrt(1 - zeta * zeta)) * Math.sin(wd * t + phi);
+}
+/** RK4 para y'' + 2ζω y' + ω² y = ω² (escalón), datos nulos. */
+export function stepRK4(zeta: number, T = 20, h = 0.01, wn = 1) {
+  const f = (y: number, v: number): [number, number] => [v, wn * wn * (1 - y) - 2 * zeta * wn * v];
+  let y = 0, v = 0; const ts = [0], ys = [0];
+  const n = Math.round(T / h);
+  for (let i = 0; i < n; i++) {
+    const k1 = f(y, v), k2 = f(y + (h / 2) * k1[0], v + (h / 2) * k1[1]), k3 = f(y + (h / 2) * k2[0], v + (h / 2) * k2[1]), k4 = f(y + h * k3[0], v + h * k3[1]);
+    y += (h / 6) * (k1[0] + 2 * k2[0] + 2 * k3[0] + k4[0]); v += (h / 6) * (k1[1] + 2 * k2[1] + 2 * k3[1] + k4[1]);
+    ts.push((i + 1) * h); ys.push(y);
+  }
+  return { ts, ys };
+}
+export const overshootFormula = (zeta: number) => Math.exp((-zeta * Math.PI) / Math.sqrt(1 - zeta * zeta));
+/** Raíces de s³ + 3s² + 3s + 1 + K y su máxima parte real. */
+export function loopRoots(K: number) { const r = polyRoots([1 + K, 3, 3, 1]); return { roots: r, maxRe: Math.max(...r.map((z) => z[0])) }; }
+export const hurwitz3 = (a: number, b: number, c: number) => a > 0 && b > 0 && c > 0 && a * b > c;

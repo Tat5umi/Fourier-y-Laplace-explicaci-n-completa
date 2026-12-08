@@ -725,11 +725,29 @@ Playwright sin errores en escritorio y móvil, claro y oscuro.
 
 Playwright sin errores de KaTeX ni desbordamiento en escritorio y móvil, claro y oscuro.
 
+## 7p. Bloque IX cerrado: Laplace aplicada a EDO
+
+**Unidad nueva:** `laplace_edo`. Total: 37 unidades.
+- Teoremas: justificación del método (las soluciones son de orden exponencial, por Grönwall), BIBO ⇔ h ∈ L¹ ⇔ polos en Re s < 0, Hurwitz para grado 3 (con Rouché), sistema de segundo orden y sobreimpulso.
+- Experimento `transferencia`: RK4 frente a la respuesta exacta, sobreimpulso medido frente a la fórmula, y raíces de s³ + 3s² + 3s + 1 + K frente a la condición de Hurwitz.
+
+**Libro nuevo en el catálogo:** Ogata, *Ingeniería de control moderna*, 5.ª ed. Tiene texto completo; página impresa = página del PDF − 12.
+
+| Resultado | Fuente | Diferencia |
+|---|---|---|
+| Función de transferencia | Ogata §2-2, pp. 15–17 | Ogata no discute la existencia de las transformadas. |
+| Respuesta y = g∗f | Schiff §2.8, pp. 103–104 | Schiff procede «formalmente». |
+| Derivadas de orden n | Schiff T2.12, p. 57 | Schiff supone el orden exponencial de la solución; aquí se prueba. |
+| Segundo orden, M_p | Ogata §5-3, pp. 164–178 (M_p en p. 172) | Ogata invierte por fracciones simples; aquí, por residuos. |
+| Routh, tercer orden | Ogata §5-6, pp. 212–217 (condición a₁a₂ > a₀a₃ en p. 214) | Ogata no lo demuestra. |
+
+**Pruebas:** 185/185. Incluyen 300 polinomios cúbicos aleatorios en los que el criterio de Hurwitz se compara con las raíces calculadas.
+
 ## 8. Pendiente (fases siguientes)
 
 1. Señales: promediado de Welch, señal analítica (Hilbert), wavelets.
 2. Laplace: comparación de inversión con datos ruidosos (mal condicionamiento).
-3. Variable compleja (fase VIII): completa. Bloque IX: falta `laplace_edo`. Bloque X: hecho `edo`; faltan Sturm–Liouville, calor y ondas, Green, numérico y Sobolev. Luego fase IX del plan (EDP 2D y FEM). Después: bloque VII de análisis funcional (operadores, teoremas fundamentales, espectral), Laplace y EDP. Variable compleja: fase VIII.
+3. Variable compleja (fase VIII): completa. Bloque IX: completo. Bloque X: hecho `edo`; faltan Sturm–Liouville, calor y ondas, Green, numérico y Sobolev. Luego fase IX del plan (EDP 2D y FEM). Después: bloque VII de análisis funcional (operadores, teoremas fundamentales, espectral), Laplace y EDP. Variable compleja: fase VIII.
 4. EDP: dos dimensiones dependientes del tiempo (calor y ondas en el rectángulo), elementos finitos.
 5. Modo examen: problemas con parámetros aleatorios, corrección automática y pistas graduales.
 6. Entrada matemática visual (MathLive), si las pruebas con usuarios lo justifican.

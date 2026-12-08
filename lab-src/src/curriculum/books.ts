@@ -38,6 +38,8 @@ export const BOOKS: Record<BookId, Book> = {
     accessNote: 'PDF escaneado sin capa de texto. Se leyeron por OCR (tesseract) el índice y las páginas 111–116, 309–317, 344–348, 383–388, 413–414, 486–496; en este PDF la página del archivo coincide con la impresa. El resto se cita sólo por el índice.' },
   kreyszig_ing: { id: 'kreyszig_ing', author: 'Erwin Kreyszig', title: 'Matemáticas avanzadas para ingeniería, vol. 1', level: 'introductorio', access: 'escaneado',
     accessNote: 'PDF escaneado; no se citan secciones nuevas.' },
+  ogata: { id: 'ogata', author: 'Katsuhiko Ogata', title: 'Ingeniería de control moderna', edition: '5.ª ed.', publisher: 'Pearson', level: 'introductorio', access: 'texto',
+    accessNote: 'Texto completo (traducción de S. Dormido y R. Dormido). Página impresa = página del PDF − 12.' },
 };
 
 /** Fuentes externas sugeridas para lo que la biblioteca no cubre. No verificadas contra el texto. */
