@@ -18,7 +18,8 @@ import { bisectSup, stepsFor, SUP_FAMILIES, SEQ_FAMILIES, lastExceedance, SERIES
   CONV_PAIRS, convolveAt, valueLimits, ODE_FAMILIES, picardIterates, gronwallSeparation,
   stepExact, stepRK4, overshootFormula, loopRoots, hurwitz3, neumannErrors, lambdaOnSignApprox, lebesgueAsymptotic,
   jacobiEigen, greenSpectrum, greenKernel, SPEC_FUNCS, spectralReconstruction, SL_PROBLEMS, slEigenvalues, slEigenfunction, robinExact,
-  PDE_DATA, sineCoeffs, heatSol, waveSol, dalembert, heatL2, waveEnergy, erfNum, poissonStep, heatStep, poissonLaplacian } from '../src/curriculum/experiments';
+  PDE_DATA, sineCoeffs, heatSol, waveSol, dalembert, heatL2, waveEnergy, erfNum, poissonStep, heatStep, poissonLaplacian,
+  heatExplicit, amplification, thomas, fem1d } from '../src/curriculum/experiments';
 import { checkNumber as cn } from '../src/curriculum/check';
 
 describe('Sistema pedagógico: integridad', () => {
@@ -877,5 +878,34 @@ describe('fase X: funciones de Green', () => {
     expect(cn(ex('green', 'gr-e3').check as any, '0.5').correct).toBe(true);
     expect(cn(ex('green', 'gr-e6').check as any, '0.5205').correct).toBe(true);
     expect(cn(ex('green', 'gr-e6').check as any, '1').correct).toBe(false);
+  });
+});
+
+describe('fase X: diferencias finitas y elementos finitos', () => {
+  const ex = (u: string, id: string) => UNITS.find((x) => x.id === u)!.exercises.find((e) => e.id === id)!;
+  const phi = (x: number) => 1 - Math.abs(2 * x - 1);
+  it('esquema explícito: converge con s ≤ 1/2, explota con s = 0,6; principio del máximo discreto', () => {
+    const b = sineCoeffs(phi);
+    const err = (s: number, J: number) => { const r = heatExplicit(phi, J, s, 0.1); return Math.max(...r.u.map((v, j) => Math.abs(v - heatSol(b, r.xs[j], r.tFinal)))); };
+    expect(err(0.4, 20)).toBeLessThan(5e-3); expect(err(0.5, 20)).toBeLessThan(5e-3);
+    expect(err(0.4, 40)).toBeLessThan(err(0.4, 20) / 3); // O(Δx²) con s fijo
+    expect(err(0.6, 20)).toBeGreaterThan(1);
+    const r = heatExplicit(phi, 20, 0.5, 0.1); expect(Math.max(...r.u)).toBeLessThanOrEqual(1); expect(Math.min(...r.u)).toBeGreaterThanOrEqual(0);
+    expect(amplification(0.6, 19, 20)).toBeCloseTo(1 - 2.4 * Math.sin((19 * Math.PI) / 40) ** 2, 12);
+    expect(amplification(0.6, 19, 20)).toBeLessThan(-1); expect(amplification(0.5, 19, 20)).toBeGreaterThanOrEqual(-1);
+  });
+  it('elementos finitos 1D: nodos exactos, energía O(h), Thomas', () => {
+    expect(thomas([0, 1, 1], [2, 2, 2], [1, 1, 0], [3, 4, 3])).toEqual([1, 1, 1].map((v) => expect.closeTo(v, 12)));
+    const f = (x: number) => Math.PI ** 2 * Math.sin(Math.PI * x), u = (x: number) => Math.sin(Math.PI * x), du = (x: number) => Math.PI * Math.cos(Math.PI * x);
+    const r = [8, 16, 32, 64].map((N) => fem1d(N, f, u, du));
+    r.forEach((q) => expect(q.nodalErr).toBeLessThan(1e-8));
+    expect(Math.log2(r[2].energyErr / r[3].energyErr)).toBeCloseTo(1, 1);
+    r.forEach((q, i) => expect(q.energyErr).toBeLessThanOrEqual((1 / [8, 16, 32, 64][i]) * Math.PI ** 2));
+    const one = fem1d(4, () => 1, (x) => (x * (1 - x)) / 2, (x) => 0.5 - x); expect(one.nodal[1]).toBeCloseTo(3 / 32, 12); expect(one.nodal[2]).toBeCloseTo(1 / 8, 12);
+  });
+  it('respuestas', () => {
+    expect(cn(ex('numerico_edp', 'nu-e3').check as any, '-1.4').correct).toBe(true);
+    expect(cn(ex('numerico_edp', 'nu-e3').check as any, '1.4').correct).toBe(false);
+    expect(cn(ex('numerico_edp', 'nu-e6').check as any, '1').correct).toBe(true);
   });
 });

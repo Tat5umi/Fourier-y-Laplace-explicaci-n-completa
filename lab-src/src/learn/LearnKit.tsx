@@ -27,7 +27,7 @@ import { SUP_FAMILIES, bisectSup, stepsFor, SEQ_FAMILIES, lastExceedance, tailOs
   RES_INTEGRALS, residueAtPole, ARG_FAMILIES, windingOfImage, polyRoots, cdiv,
   L_FAMILIES_T, laplaceTruncated, BROM_FAMILIES, bromwichTruncated, bromwichResidues,
   CONV_PAIRS, convolveAt, valueLimits, ODE_FAMILIES, picardIterates, gronwallSeparation,
-  stepExact, stepRK4, overshootFormula, loopRoots, hurwitz3, neumannErrors, lambdaOnSignApprox, lebesgueAsymptotic, greenSpectrum, SPEC_FUNCS, spectralReconstruction, SL_PROBLEMS, slEigenvalues, slEigenfunction, robinExact, PDE_DATA, sineCoeffs, heatSol, waveSol, dalembert, heatL2, waveEnergy, poissonStep, heatStep, poissonLaplacian, heatKernel, poissonHalf } from '../curriculum/experiments';
+  stepExact, stepRK4, overshootFormula, loopRoots, hurwitz3, neumannErrors, lambdaOnSignApprox, lebesgueAsymptotic, greenSpectrum, SPEC_FUNCS, spectralReconstruction, SL_PROBLEMS, slEigenvalues, slEigenfunction, robinExact, PDE_DATA, sineCoeffs, heatSol, waveSol, dalembert, heatL2, waveEnergy, poissonStep, heatStep, poissonLaplacian, heatKernel, poissonHalf, heatExplicit, amplification, fem1d } from '../curriculum/experiments';
 
 // ---------------------------------------------------------------- referencias
 const VERIF: Record<Ref['verified'], { label: string; title: string }> = {
@@ -199,7 +199,7 @@ export function ExperimentPanel({ x }: { x: Experiment }) {
       <dl className="exp-meta">
         <dt>Qué se estudia</dt><dd><Md as="span">{x.studies}</Md></dd><dt>Hipótesis del cálculo</dt><dd><Md as="span">{x.hypotheses}</Md></dd><dt>Qué puedes cambiar</dt><dd><Md as="span">{x.params}</Md></dd><dt>Qué se espera ver</dt><dd><Md as="span">{x.expected}</Md></dd>
       </dl>
-      {x.id === 'supremo' ? <SupWidget /> : x.id === 'sucesion' ? <SeqWidget /> : x.id === 'serie' ? <SeriesWidget /> : x.id === 'metricas' ? <MetricWidget /> : x.id === 'delta' ? <DeltaWidget /> : x.id === 'uniforme' ? <UniformWidget /> : x.id === 'derivada' ? <DiffWidget /> : x.id === 'riemann' ? <DarbouxWidget /> : x.id === 'intercambio' ? <InterchangeWidget /> : x.id === 'potencias' ? <PowerWidget /> : x.id === 'compacidad' ? <CoverWidget /> : x.id === 'contraccion' ? <FixedPointWidget /> : x.id === 'aproximacion' ? <ApproxWidget /> : x.id === 'medidacero' ? <NullSetWidget /> : x.id === 'lebesgue' ? <LayerWidget /> : x.id === 'convergencia' ? <ConvergenceWidget /> : x.id === 'fubini' ? <FubiniWidget /> : x.id === 'normas' ? <NormsWidget /> : x.id === 'hilbert' ? <HilbertWidget /> : x.id === 'parseval' ? <ParsevalWidget /> : x.id === 'nucleos' ? <KernelsWidget /> : x.id === 'transformada' ? <TransformWidget /> : x.id === 'plancherel' ? <PlancherelWidget /> : x.id === 'dft' ? <DftWidget /> : x.id === 'distribuciones' ? <DistWidget /> : x.id === 'complejos' ? <ComplexWidget /> : x.id === 'cauchyriemann' ? <CRWidget /> : x.id === 'contorno' ? <ContourWidget /> : x.id === 'laurent' ? <LaurentWidget /> : x.id === 'residuos' ? <ResiduesWidget /> : x.id === 'argumento' ? <ArgumentWidget /> : x.id === 'laplace' ? <LaplaceWidget /> : x.id === 'bromwich' ? <BromwichWidget /> : x.id === 'convolucion' ? <ConvolutionWidget /> : x.id === 'edo' ? <PicardWidget /> : x.id === 'transferencia' ? <TransferWidget /> : x.id === 'neumann' ? <NeumannWidget /> : x.id === 'baire' ? <BaireWidget /> : x.id === 'espectral' ? <SpectralWidget /> : x.id === 'sturm' ? <SturmWidget /> : x.id === 'calorondas' ? <HeatWaveWidget /> : x.id === 'green' ? <GreenWidget /> : <LpWidget />}
+      {x.id === 'supremo' ? <SupWidget /> : x.id === 'sucesion' ? <SeqWidget /> : x.id === 'serie' ? <SeriesWidget /> : x.id === 'metricas' ? <MetricWidget /> : x.id === 'delta' ? <DeltaWidget /> : x.id === 'uniforme' ? <UniformWidget /> : x.id === 'derivada' ? <DiffWidget /> : x.id === 'riemann' ? <DarbouxWidget /> : x.id === 'intercambio' ? <InterchangeWidget /> : x.id === 'potencias' ? <PowerWidget /> : x.id === 'compacidad' ? <CoverWidget /> : x.id === 'contraccion' ? <FixedPointWidget /> : x.id === 'aproximacion' ? <ApproxWidget /> : x.id === 'medidacero' ? <NullSetWidget /> : x.id === 'lebesgue' ? <LayerWidget /> : x.id === 'convergencia' ? <ConvergenceWidget /> : x.id === 'fubini' ? <FubiniWidget /> : x.id === 'normas' ? <NormsWidget /> : x.id === 'hilbert' ? <HilbertWidget /> : x.id === 'parseval' ? <ParsevalWidget /> : x.id === 'nucleos' ? <KernelsWidget /> : x.id === 'transformada' ? <TransformWidget /> : x.id === 'plancherel' ? <PlancherelWidget /> : x.id === 'dft' ? <DftWidget /> : x.id === 'distribuciones' ? <DistWidget /> : x.id === 'complejos' ? <ComplexWidget /> : x.id === 'cauchyriemann' ? <CRWidget /> : x.id === 'contorno' ? <ContourWidget /> : x.id === 'laurent' ? <LaurentWidget /> : x.id === 'residuos' ? <ResiduesWidget /> : x.id === 'argumento' ? <ArgumentWidget /> : x.id === 'laplace' ? <LaplaceWidget /> : x.id === 'bromwich' ? <BromwichWidget /> : x.id === 'convolucion' ? <ConvolutionWidget /> : x.id === 'edo' ? <PicardWidget /> : x.id === 'transferencia' ? <TransferWidget /> : x.id === 'neumann' ? <NeumannWidget /> : x.id === 'baire' ? <BaireWidget /> : x.id === 'espectral' ? <SpectralWidget /> : x.id === 'sturm' ? <SturmWidget /> : x.id === 'calorondas' ? <HeatWaveWidget /> : x.id === 'green' ? <GreenWidget /> : x.id === 'numerico' ? <NumericWidget /> : <LpWidget />}
       <dl className="exp-meta">
         <dt>Conclusión válida</dt><dd><Md as="span">{x.conclusion}</Md></dd>
         <dt className="warn-dt">Lo que la simulación no permite concluir</dt><dd><Md as="span">{x.cannotConclude}</Md></dd>
@@ -1571,6 +1571,61 @@ function GreenWidget() {
         <tr><th>{prob === 'poisson' ? 'Δu discreto en (0,3; y)' : 'masa ∫u dx'}</th><td>{prob === 'poisson' ? poissonLaplacian(0.3, Math.max(par, 0.05)).toExponential(2) : mass.toFixed(6)}</td><td className="note">{prob === 'poisson' ? 'armónica: ≈ 0' : 'se conserva: 2'}</td></tr>
         <tr><th>|u(0) − 1| según {prob === 'poisson' ? 'y' : 't'}</th><td colSpan={2}>{ps.map((p) => `${p}: ${Math.abs(sol(0, p).exact - 1).toExponential(1)}`).join(' · ')}</td></tr>
       </tbody></table>
+    </div>
+  );
+}
+
+function NumericWidget() {
+  const [mode, setMode] = useState<'calor' | 'fem'>('calor'), [s, setS] = useState(0.5), [N, setN] = useState(8), t = theme();
+  const phi = (x: number) => 1 - Math.abs(2 * x - 1);
+  const b = useMemo(() => sineCoeffs(phi), []);
+  const sim = useMemo(() => heatExplicit(phi, 20, s, 0.1), [s]);
+  const exact = sim.xs.map((x) => heatSol(b, x, sim.tFinal));
+  const err = Math.max(...sim.u.map((v, j) => Math.abs(v - exact[j])));
+  const fu = (x: number) => Math.sin(Math.PI * x), fdu = (x: number) => Math.PI * Math.cos(Math.PI * x), ff = (x: number) => Math.PI * Math.PI * Math.sin(Math.PI * x);
+  const fe = useMemo(() => fem1d(N, ff, fu, fdu), [N]);
+  const Ns = [4, 8, 16, 32, 64];
+  const fems = useMemo(() => Ns.map((n) => fem1d(n, ff, fu, fdu)), []);
+  const fine = Array.from({ length: 201 }, (_, i) => i / 200);
+  return (
+    <div className="widget">
+      <div className="row3">
+        <label className="select">método<select value={mode} onChange={(e) => setMode(e.target.value as 'calor' | 'fem')}><option value="calor">calor: esquema explícito</option><option value="fem">−u″ = f: elementos finitos</option></select></label>
+        {mode === 'calor'
+          ? <label className="select">s = Δt/Δx²<select value={s} onChange={(e) => setS(+e.target.value)}>{[0.25, 0.4, 0.5, 0.52, 0.6].map((v) => <option key={v} value={v}>{v}</option>)}</select></label>
+          : <label className="select">subintervalos N<select value={N} onChange={(e) => setN(+e.target.value)}>{[4, 8, 16, 32].map((v) => <option key={v} value={v}>{v}</option>)}</select></label>}
+      </div>
+      {mode === 'calor' ? (<>
+        <p className="note"><Tex tex={'u_j^{n+1}=s\\,u_{j-1}^n+(1-2s)\\,u_j^n+s\\,u_{j+1}^n,\\qquad J=20,\\ t=0{,}1'} /></p>
+        <div className="row2">
+          <Plot ariaLabel="esquema explícito frente a la exacta" height={250} data={[
+            { x: sim.xs, y: exact, mode: 'lines', name: 'exacta (serie)', line: { color: t.axis } },
+            { x: sim.xs, y: sim.u.map((v) => Math.max(-2, Math.min(2, v))), mode: 'lines+markers', name: `esquema, s = ${s}`, line: { color: t.c1 } }]}
+            layout={{ xaxis: { title: 'x' }, yaxis: { range: [-0.5, 1] } }} />
+          <Plot ariaLabel="factor de amplificación" height={250} data={[
+            { x: Array.from({ length: 19 }, (_, k) => k + 1), y: Array.from({ length: 19 }, (_, k) => amplification(s, k + 1, 20)), mode: 'lines+markers', name: 'ξ(k)', line: { color: t.c3 } },
+            { x: [1, 19], y: [-1, -1], mode: 'lines', name: 'ξ = −1', line: { color: t.muted, dash: 'dot' } }]}
+            layout={{ xaxis: { title: 'k' } }} />
+        </div>
+        <table className="metrics"><tbody>
+          <tr><th>máx |error| en t = {sim.tFinal.toFixed(4)}</th><td>{err.toExponential(2)}</td><td className="note">{sim.steps} pasos; {s <= 0.5 ? 'estable' : 'inestable: el modo de Nyquist crece'}</td></tr>
+          <tr><th>ξ del modo k = 19</th><td>{amplification(s, 19, 20).toFixed(4)}</td><td className="note">|ξ|^pasos = {Math.abs(amplification(s, 19, 20)) ** sim.steps > 1e6 ? Math.abs(amplification(s, 19, 20)) ** sim.steps > 1e300 ? '> 10³⁰⁰' : (Math.abs(amplification(s, 19, 20)) ** sim.steps).toExponential(1) : (Math.abs(amplification(s, 19, 20)) ** sim.steps).toPrecision(3)}</td></tr>
+        </tbody></table>
+      </>) : (<>
+        <p className="note"><Tex tex={'-u\'\'=\\pi^2\\sin\\pi x,\\ u(0)=u(1)=0,\\quad u=\\sin\\pi x;\\qquad \\tfrac1h\\,\\mathrm{tridiag}(-1,2,-1)\\,U=F'} /></p>
+        <div className="row2">
+          <Plot ariaLabel="solución de elementos finitos" height={250} data={[
+            { x: fine, y: fine.map(fu), mode: 'lines', name: 'exacta', line: { color: t.axis } },
+            { x: fe.xs, y: fe.nodal, mode: 'lines+markers', name: `u_h, N = ${N}`, line: { color: t.c1 } }]}
+            layout={{ xaxis: { title: 'x' } }} />
+          <Plot ariaLabel="error en energía según h" height={250} data={[{ x: Ns.map((n) => 1 / n), y: fems.map((r) => r.energyErr), mode: 'lines+markers', name: '‖u − u_h‖_E', line: { color: t.c1 } }]}
+            layout={{ xaxis: { title: 'h', type: 'log' }, yaxis: { type: 'log' } }} />
+        </div>
+        <table className="metrics"><tbody>
+          <tr><th>error nodal máximo</th><td>{fe.nodalErr.toExponential(2)}</td><td className="note">exactitud nodal en 1D (salvo cuadratura)</td></tr>
+          <tr><th>error en energía</th><td>{fe.energyErr.toExponential(3)}</td><td className="note">orden observado: {Math.log2(fems[3].energyErr / fems[4].energyErr).toFixed(3)}</td></tr>
+        </tbody></table>
+      </>)}
     </div>
   );
 }

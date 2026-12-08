@@ -184,7 +184,7 @@ export const CONCEPTS: Concept[] = [
   { id: 'green', title: 'Funciones de Green y transformadas aplicadas a EDP', block: 'X', status: 'completo', prereqs: ['calor_ondas', 'distribuciones', 'transformada_l1'],
     summary: 'Identidades de Green, funciones de Green, transformada de Fourier en EDP.',
     refs: [R('strauss', 'cap. 7 y cap. 12', 'identidades y funciones de Green, distribuciones y transformadas'), R('stein', 'cap. 5 §2', 'aplicaciones a EDP', 'indice', 'complementaria')] },
-  { id: 'numerico_edp', title: 'Diferencias finitas y elementos finitos', block: 'X', status: 'planificado', prereqs: ['calor_ondas'],
+  { id: 'numerico_edp', title: 'Diferencias finitas y elementos finitos', block: 'X', status: 'completo', prereqs: ['calor_ondas', 'derivada', 'sturm'],
     summary: 'Consistencia, estabilidad (von Neumann, CFL), convergencia (Lax), método de elementos finitos.',
     labs: [{ href: '#/edp', label: 'EDP' }],
     refs: [R('strauss', 'cap. 8 (§8.1–8.5)', 'diferencias finitas para difusión, ondas y Laplace; elementos finitos')] },

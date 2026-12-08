@@ -1010,3 +1010,31 @@ export function poissonLaplacian(x: number, y: number, h = 1e-3) {
   const u = (a: number, b: number) => poissonStep(a, b).exact;
   return (u(x + h, y) + u(x - h, y) + u(x, y + h) + u(x, y - h) - 4 * u(x, y)) / (h * h);
 }
+
+// ---------------------------------------------------------------- numérico: esquema explícito y elementos finitos 1D
+/** Esquema explícito para u_t = u_xx en (0, 1), Dirichlet nulo, dato φ, J subintervalos, hasta T. */
+export function heatExplicit(phi: (x: number) => number, J: number, s: number, T: number) {
+  const dx = 1 / J, dt = s * dx * dx, steps = Math.round(T / dt);
+  let u = Array.from({ length: J + 1 }, (_, j) => (j === 0 || j === J ? 0 : phi(j * dx)));
+  for (let n = 0; n < steps; n++) { const v = u.slice(); for (let j = 1; j < J; j++) v[j] = u[j] + s * (u[j + 1] - 2 * u[j] + u[j - 1]); u = v; }
+  return { xs: u.map((_, j) => j * dx), u, steps, tFinal: steps * dt };
+}
+export const amplification = (s: number, k: number, J: number) => 1 - 4 * s * Math.sin((k * Math.PI) / (2 * J)) ** 2;
+/** Resuelve un sistema tridiagonal (Thomas). */
+export function thomas(a: number[], b: number[], c: number[], d: number[]) {
+  const n = b.length, cp = new Array(n), dp = new Array(n), x = new Array(n);
+  cp[0] = c[0] / b[0]; dp[0] = d[0] / b[0];
+  for (let i = 1; i < n; i++) { const m = b[i] - a[i] * cp[i - 1]; cp[i] = c[i] / m; dp[i] = (d[i] - a[i] * dp[i - 1]) / m; }
+  x[n - 1] = dp[n - 1]; for (let i = n - 2; i >= 0; i--) x[i] = dp[i] - cp[i] * x[i + 1];
+  return x as number[];
+}
+/** Elementos finitos lineales para −u″ = f, u(0) = u(1) = 0 con N subintervalos; errores frente a u exacta. */
+export function fem1d(N: number, f: (x: number) => number, u: (x: number) => number, du: (x: number) => number) {
+  const h = 1 / N, n = N - 1;
+  const F = Array.from({ length: n }, (_, k) => { const xj = (k + 1) * h; return integralSimpson((x) => f(x) * (1 - Math.abs(x - xj) / h), xj - h, xj + h, 201); });
+  const U = thomas(Array(n).fill(-1 / h), Array(n).fill(2 / h), Array(n).fill(-1 / h), F);
+  const nodal = [0, ...U, 0];
+  const nodalErr = Math.max(...nodal.map((v, j) => Math.abs(v - u(j * h))));
+  let e2 = 0; for (let j = 0; j < N; j++) { const slope = (nodal[j + 1] - nodal[j]) / h; e2 += integralSimpson((x) => (du(x) - slope) ** 2, j * h, (j + 1) * h, 41); }
+  return { xs: nodal.map((_, j) => j * h), nodal, nodalErr, energyErr: Math.sqrt(e2) };
+}

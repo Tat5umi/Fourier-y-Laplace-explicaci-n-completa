@@ -883,11 +883,28 @@ El teorema de la divergencia se supone (cálculo vectorial); no se demuestra en 
 
 **Pruebas:** 199/199.
 
+## 7w. Bloque X: diferencias finitas y elementos finitos
+
+**Unidad nueva:** `numerico_edp`. Total: 44 unidades.
+- Teoremas:
+  - consistencia O(Δt + Δx²);
+  - principio del máximo discreto y **convergencia para s ≤ ½** (Strauss omite esta prueba en la p. 207; aquí se completa);
+  - von Neumann: inestabilidad para s > ½;
+  - CFL para las ondas, por amplificación y por dominio de dependencia;
+  - elementos finitos en 1D: ortogonalidad de Galerkin, exactitud nodal (porque la función de Green está en V_h) y error en energía ≤ h·max|u″|.
+- Experimento `numerico`:
+  - Esquema explícito con J = 20: error 2,4·10⁻³ si s = ½; si s = 0,6 el error crece a 10⁷ en 67 pasos (ξ = −1,385).
+  - Elementos finitos: error nodal ≈ 4·10⁻¹² y orden 1,000 en energía.
+
+**Bibliografía:** Strauss cap. 8, pp. 201–227. La estabilidad está en pp. 205–207, Crank–Nicolson en p. 208, CFL en pp. 213–214 y elementos finitos en pp. 223–227. Strauss presenta el método; las estimaciones de error son del laboratorio.
+
+**Pruebas:** 202/202.
+
 ## 8. Pendiente (fases siguientes)
 
 1. Señales: promediado de Welch, señal analítica (Hilbert), wavelets.
 2. Laplace: comparación de inversión con datos ruidosos (mal condicionamiento).
-3. Variable compleja (fase VIII): completa. Bloque IX: completo. Bloque VII: completo. Bloque X: hechos `edo`, `sturm`, `calor_ondas` y `green`; faltan numérico y Sobolev. Luego fase IX del plan (EDP 2D y FEM). Después: bloque VII de análisis funcional (operadores, teoremas fundamentales, espectral), Laplace y EDP. Variable compleja: fase VIII.
+3. Variable compleja (fase VIII): completa. Bloque IX: completo. Bloque VII: completo. Bloque X: hechos `edo`, `sturm`, `calor_ondas`, `green` y `numerico_edp`; falta Sobolev. Luego fase IX del plan (EDP 2D y FEM). Después: bloque VII de análisis funcional (operadores, teoremas fundamentales, espectral), Laplace y EDP. Variable compleja: fase VIII.
 4. EDP: dos dimensiones dependientes del tiempo (calor y ondas en el rectángulo), elementos finitos.
 5. Modo examen: problemas con parámetros aleatorios, corrección automática y pistas graduales.
 6. Entrada matemática visual (MathLive), si las pruebas con usuarios lo justifican.
