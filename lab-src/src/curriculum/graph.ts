@@ -152,13 +152,13 @@ export const CONCEPTS: Concept[] = [
   { id: 'argumento', title: 'Principio del argumento y Rouché', block: 'VIII', status: 'completo', prereqs: ['residuos'],
     summary: 'Contar ceros y polos con integrales; estabilidad de polinomios.',
     refs: [R('churchill', '§63 y §105', 'residuos logarítmicos, Rouché, principio del argumento'), R('apostol_am', '§16.23', 'número de ceros y polos', 'indice', 'complementaria')] },
-  { id: 'bromwich', title: 'Fórmula de inversión de Bromwich', block: 'VIII', status: 'planificado', prereqs: ['residuos', 'laplace_def'],
+  { id: 'bromwich', title: 'Fórmula de inversión de Bromwich', block: 'VIII', status: 'completo', prereqs: ['residuos', 'laplace_def', 'nucleos'],
     summary: 'Inversión de Laplace por integral de contorno; cierre del contorno y residuos.',
     labs: [{ href: '#/verificacion', label: 'Verificación · inversión' }],
     refs: [R('churchill', '§62', 'transformadas inversas de Laplace'), R('apostol_am', '§16.26', 'fórmula de inversión por residuos'), R('schiff', 'cap. 4', 'fórmula de inversión compleja')] },
 
   // ------------------------------------------------------------ IX. Laplace
-  { id: 'laplace_def', title: 'Transformada de Laplace: existencia y convergencia', block: 'IX', status: 'planificado', prereqs: ['riemann', 'series'],
+  { id: 'laplace_def', title: 'Transformada de Laplace: existencia y convergencia', block: 'IX', status: 'completo', prereqs: ['riemann', 'series', 'transformada_l1', 'cauchy', 'fubini', 'convergencia_lebesgue'],
     summary: 'Definición, convergencia absoluta, orden exponencial, abscisa y semiplano de convergencia.',
     labs: [{ href: '#/constructor', label: 'Constructor · Laplace' }],
     refs: [R('schiff', '§1.1–1.5', 'transformada, convergencia, continuidad, orden exponencial, la clase L'), R('oppenheim', 'cap. 9 §9.2', 'región de convergencia', 'indice', 'complementaria')] },

@@ -759,3 +759,42 @@ export function polyRoots(cs: number[], iters = 500): C2[] {
   for (let it = 0; it < iters; it++) z = z.map((zi, i) => { let d: C2 = [1, 0]; z.forEach((zj, j) => { if (j !== i) d = cmul(d, [zi[0] - zj[0], zi[1] - zj[1]]); }); const q = cdiv(p(zi), d); return [zi[0] - q[0], zi[1] - q[1]]; });
   return z;
 }
+
+// ---------------------------------------------------------------- transformada de Laplace
+export interface LapFamily { id: string; label: string; tex: string; f: (t: number) => number; F: ((s: number) => number) | null; sigmaC: number; sigmaA: number; note: string }
+export const L_FAMILIES_T: LapFamily[] = [
+  { id: 'exp', label: 'e^(t)', tex: 'f(t)=e^{t}', f: (t) => Math.exp(t), F: (s) => 1 / (s - 1), sigmaC: 1, sigmaA: 1, note: 'Orden exponencial 1: converge (absolutamente) para Re s > 1.' },
+  { id: 'seno', label: 'sin(3t)', tex: 'f(t)=\\sin3t', f: (t) => Math.sin(3 * t), F: (s) => 3 / (s * s + 9), sigmaC: 0, sigmaA: 0, note: 'Acotada: converge para Re s > 0; F(s) = 3/(s² + 9) se extiende a ℂ salvo ±3i.' },
+  { id: 'raiz', label: 't^(−1/2)', tex: 'f(t)=t^{-1/2}', f: (t) => (t > 0 ? 1 / Math.sqrt(t) : 0), F: (s) => Math.sqrt(Math.PI / s), sigmaC: 0, sigmaA: 0, note: 'No está acotada en 0 (no es continua a trozos), pero es integrable: F(s) = √(π/s).' },
+  { id: 'oscila', label: 'eᵗ sin(eᵗ)', tex: 'f(t)=e^t\\sin(e^t)', f: (t) => Math.exp(t) * Math.sin(Math.exp(t)), F: null, sigmaC: 0, sigmaA: 1, note: 'σ_c = 0 < σ_a = 1: la integral converge (por oscilación) para Re s > 0 pero sólo absolutamente para Re s > 1.' },
+];
+/** ∫_0^T e^{−st} f(t) dt para s real (Simpson; con t = u² cerca de 0 para absorber t^{−1/2}). */
+export function laplaceTruncated(fam: LapFamily, s: number, T: number, N = 20001) {
+  if (fam.id === 'raiz') return integralSimpson((u) => 2 * Math.exp(-s * u * u), 0, Math.sqrt(T), N);
+  if (fam.id === 'oscila') { // u = e^t: ∫_1^{e^T} u^{−s} sin u du (T se limita a 9 para acotar el coste)
+    const U = Math.exp(Math.min(T, 9)); return integralSimpson((u) => u ** -s * Math.sin(u), 1, U, Math.max(N, 2 * Math.ceil(U * 10) + 1));
+  }
+  return integralSimpson((t) => Math.exp(-s * t) * fam.f(t), 0, T, N);
+}
+
+// ---------------------------------------------------------------- inversión de Bromwich
+export interface BromFamily { id: string; label: string; tex: string; F: (s: C2) => C2; f: (t: number) => number; alpha: number; poles: C2[]; note: string }
+const cinv2 = (z: C2) => cdiv([1, 0], z);
+export const BROM_FAMILIES: BromFamily[] = [
+  { id: 'dospolos', label: '1/((s + 1)(s + 2))', tex: 'F(s)=\\frac1{(s+1)(s+2)}', F: (s) => cinv2(cmul([s[0] + 1, s[1]], [s[0] + 2, s[1]])), f: (t) => Math.exp(-t) - Math.exp(-2 * t), alpha: -1, poles: [[-1, 0], [-2, 0]], note: 'Residuos e^{−t} y −e^{−2t}.' },
+  { id: 'seno', label: '1/(s² + 1)', tex: 'F(s)=\\frac1{s^2+1}', F: (s) => cinv2([s[0] * s[0] - s[1] * s[1] + 1, 2 * s[0] * s[1]]), f: (t) => Math.sin(t), alpha: 0, poles: [[0, 1], [0, -1]], note: 'Polos ±i: residuos e^{±it}/(±2i), que suman sin t.' },
+  { id: 'rampa', label: '1/s²', tex: 'F(s)=\\frac1{s^2}', F: (s) => cinv2(cmul(s, s)), f: (t) => t, alpha: 0, poles: [[0, 0]], note: 'Polo doble en 0: Res(e^{st}/s², 0) = t.' },
+  { id: 'escalon', label: 'e^(−s)/s', tex: 'F(s)=\\frac{e^{-s}}s', F: (s) => cdiv(cexp([-s[0], -s[1]]), s), f: (t) => (t > 1 ? 1 : t === 1 ? 0.5 : 0), alpha: 0, poles: [[0, 0]], note: 'Escalón retrasado H(t − 1): F decae sólo como 1/|s|; en el salto la integral da ½ y aparece Gibbs.' },
+];
+/** f(t) ≈ (1/2π)∫_{−R}^{R} e^{(x+iy)t} F(x + iy) dy (parte real; las familias son reales en el eje real). */
+export function bromwichTruncated(fam: BromFamily, t: number, x: number, R: number, N = 40001) {
+  return integralSimpson((y) => { const s: C2 = [x, y], e = cexp([x * t, y * t]), v = cmul(e, fam.F(s)); return v[0]; }, -R, R, N) / (2 * Math.PI);
+}
+/** Suma de residuos de e^{st}F(s) en los polos (calculados por la fórmula límite con radio pequeño). */
+export function bromwichResidues(fam: BromFamily, t: number) {
+  // e^{−s}/s: el arco izquierdo sólo se anula si t − 1 > 0; para t < 1 se cierra por la derecha (sin polos) y vale 0.
+  if (fam.id === 'escalon' && t <= 1) return t < 1 ? 0 : 0.5;
+  let sum = 0;
+  for (const p of fam.poles) { const r = residueAtPole((s) => cmul(cexp([s[0] * t, s[1] * t]), fam.F(s)), p, fam.id === 'rampa' ? 2 : 1); sum += r[0]; }
+  return sum;
+}

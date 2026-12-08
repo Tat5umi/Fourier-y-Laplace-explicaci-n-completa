@@ -644,11 +644,57 @@ Playwright sin errores en escritorio y móvil, claro y oscuro.
 
 Playwright sin errores en escritorio y móvil, claro y oscuro.
 
+## 7n. Cierre de la fase VIII: transformada de Laplace (existencia) e inversión de Bromwich
+
+**Implementado.** Dos unidades más; ya son treinta y cuatro completas. Con la inversión de Bromwich queda completa la variable compleja (fase VIII), y empieza el bloque IX (Laplace).
+
+- **Transformada de Laplace: existencia y convergencia.** Contenido:
+  - Existencia para orden exponencial, con convergencia absoluta y uniforme.
+  - La región de convergencia es un semiplano (prueba por partes con la primitiva acotada); σ_c ≤ σ_a, con el ejemplo eᵗ sin(eᵗ), que tiene σ_c = 0 y σ_a = 1.
+  - F analítica, por Morera y límite uniforme, con F⁽ⁿ⁾ = L[(−t)ⁿf].
+  - F → 0 cuando Re s → ∞, por convergencia dominada.
+  - Laplace = Fourier de e^{−σt}f𝟙; Lerch, probado vía la unicidad de Fourier y el teorema de identidad.
+  - Traslaciones y regla de la derivada.
+  - Ejercicio integrador: funciones periódicas y la relación de los polos de (1/s)tanh(s/2) con la serie de Fourier.
+- **Fórmula de inversión de Bromwich.** Contenido:
+  - Inversión desde el criterio de Dini para la integral de Fourier, con valor medio en los saltos.
+  - Lema del arco izquierdo (Jordan + ML).
+  - Inversión como suma de residuos; expansión de Heaviside.
+  - Ejemplos: polos complejos, polo doble, retardo (el arco sólo se anula si t > 1) y una infinidad de polos ((1/s)tanh(s/2) → serie de Fourier de la onda cuadrada).
+  - Ejercicio integrador: corte de ramificación y erfc para la ecuación del calor.
+- **Experimentos:**
+  - integrales de Laplace truncadas a ambos lados de σ_c, incluida la diferencia entre σ_c y σ_a;
+  - integral de Bromwich truncada sobre Re s = 1 frente a la inversa exacta y la suma de residuos: ½ en el salto, Gibbs, y convergencia según el decaimiento de F.
+
+**Verificación bibliográfica y limitaciones.**
+
+- **Schiff (texto completo):**
+  - cap. 1: definición 1.10 y teorema 1.11 (pp. 12–13), §1.2 (pp. 6–7), teoremas 1.20 (p. 21), 1.23 (Lerch, p. 24), 1.27 (p. 27), 1.31 (p. 29) y 1.34 (p. 31);
+  - §2.2–2.3, con el teorema 2.7 (p. 54);
+  - teoremas 3.1 y 3.3 (pp. 124–126);
+  - cap. 4: lema 4.1 (pp. 154–156), teorema 4.3 y corolario 4.4 (p. 157), ejemplos (pp. 158–162), puntos de ramificación (pp. 166–170).
+  - El desfase entre página del PDF e impresa cambia de 13 a 14 a lo largo del libro, así que comprobé cada página por su encabezado.
+- **Churchill:** cap. 7, §62.
+- **Doetsch:** externa, para el semiplano de convergencia (Schiff no lo enuncia en general).
+- **Diferencias señaladas:**
+  - Schiff trabaja con funciones continuas a trozos y la integral de Riemann; aquí se admite L¹_loc, que incluye t^{−1/2}.
+  - Schiff enuncia Lerch sin demostrarlo; aquí se prueba.
+  - Schiff deduce Bromwich de su teorema A.14 (integral de Fourier); aquí se usa el criterio de Dini de la unidad de núcleos.
+  - Schiff prueba la analiticidad con Cauchy–Riemann; aquí, con Morera.
+- **Referencia retirada:** había citado Boyce para la inversión por fracciones simples, pero el texto de Boyce disponible no contiene «Laplace». La quité.
+
+**Pruebas:** 178/178 en Vitest. Las tres nuevas cubren:
+- la convergencia de las truncadas, F exacta, σ_c < σ_a y L[t³];
+- Bromwich truncada frente a la exacta, los residuos, ½ en el salto, la independencia de la recta y el decaimiento del error con R;
+- las respuestas de los ejercicios.
+
+Playwright sin errores en escritorio y móvil, claro y oscuro.
+
 ## 8. Pendiente (fases siguientes)
 
 1. Señales: promediado de Welch, señal analítica (Hilbert), wavelets.
 2. Laplace: comparación de inversión con datos ruidosos (mal condicionamiento).
-3. Variable compleja (fase VIII): sólo falta la inversión de Bromwich, que depende de la unidad de existencia de la transformada de Laplace (bloque IX). Después: bloque VII de análisis funcional (operadores, teoremas fundamentales, espectral), Laplace y EDP. Variable compleja: fase VIII.
+3. Variable compleja (fase VIII): completa. Siguiente: resto del bloque IX (propiedades, convolución, Laplace en EDO) y fase IX del plan (EDP 2D y FEM). Después: bloque VII de análisis funcional (operadores, teoremas fundamentales, espectral), Laplace y EDP. Variable compleja: fase VIII.
 4. EDP: dos dimensiones dependientes del tiempo (calor y ondas en el rectángulo), elementos finitos.
 5. Modo examen: problemas con parámetros aleatorios, corrección automática y pistas graduales.
 6. Entrada matemática visual (MathLive), si las pruebas con usuarios lo justifican.

@@ -13,7 +13,8 @@ import { bisectSup, stepsFor, SUP_FAMILIES, SEQ_FAMILIES, lastExceedance, SERIES
   plancherelCheck, HZ_FAMILIES, heisenberg, dftNaive, fftRecursive, cabs, DFT_SIGNALS, dftCoefficients,
   TEST_FNS, deltaAction, derivativeChecks, weakSin, pvAction, nthRoots, cpow, cmul, cdiv, cmod, carg, cexp, HOLO_FAMILIES, directionalQuotients, cauchyRiemann,
   CX_FAMILIES, circleIntegral, circleExact, cauchyFormula, laurentCoef, LAURENT_FAMILIES, taylorInvPartial,
-  RES_INTEGRALS, residueAtPole, ARG_FAMILIES, windingOfImage, polyRoots } from '../src/curriculum/experiments';
+  RES_INTEGRALS, residueAtPole, ARG_FAMILIES, windingOfImage, polyRoots,
+  L_FAMILIES_T, laplaceTruncated, BROM_FAMILIES, bromwichTruncated, bromwichResidues } from '../src/curriculum/experiments';
 import { checkNumber as cn } from '../src/curriculum/check';
 
 describe('Sistema pedagógico: integridad', () => {
@@ -601,5 +602,45 @@ describe('fase VIII: residuos y principio del argumento', () => {
     expect(cn(ex('argumento', 'ar-e3').check as any, '3').correct).toBe(false);
     expect(cn(ex('argumento', 'ar-e6').check as any, '-1').correct).toBe(true);
     expect(cn(ex('argumento', 'ar-e6').check as any, '1').correct).toBe(false);
+  });
+});
+
+describe('fase VIII–IX: Laplace y Bromwich', () => {
+  const ex = (u: string, id: string) => UNITS.find((x) => x.id === u)!.exercises.find((e) => e.id === id)!;
+  const L = (id: string) => L_FAMILIES_T.find((f) => f.id === id)!;
+  it('transformadas truncadas convergen a F(s) por encima de σ_c y divergen por debajo', () => {
+    expect(laplaceTruncated(L('exp'), 2, 30)).toBeCloseTo(1, 8);
+    expect(laplaceTruncated(L('exp'), 0.5, 20)).toBeGreaterThan(100);
+    expect(laplaceTruncated(L('seno'), 2, 30)).toBeCloseTo(3 / 13, 8);
+    expect(laplaceTruncated(L('raiz'), 2, 30)).toBeCloseTo(Math.sqrt(Math.PI / 2), 6);
+    // σ_c = 0 < σ_a = 1: la integral converge en s = 2 y en s = 0,5 (oscilando); la de |f| no en s = 0,5
+    const a = laplaceTruncated(L('oscila'), 2, 8), b = laplaceTruncated(L('oscila'), 2, 9); expect(Math.abs(a - b)).toBeLessThan(1e-3);
+    const c = laplaceTruncated(L('oscila'), 0.5, 8), d = laplaceTruncated(L('oscila'), 0.5, 9); expect(Math.abs(c - d)).toBeLessThan(0.05);
+    const absI = (T: number) => integralSimpson((u) => u ** -0.5 * Math.abs(Math.sin(u)), 1, Math.exp(T), 200001);
+    expect(absI(9) - absI(7)).toBeGreaterThan(20);
+    // regla de las derivadas: L[t³](2) = 6/16
+    expect(integralSimpson((t) => Math.exp(-2 * t) * t ** 3, 0, 40, 40001)).toBeCloseTo(6 / 16, 8);
+  });
+  it('Bromwich truncada converge a f; residuos coinciden donde el arco se anula', () => {
+    for (const f of BROM_FAMILIES) for (const t of [0.5, 2]) {
+      if (f.id !== 'escalon') expect(bromwichResidues(f, t)).toBeCloseTo(f.f(t), 8);
+      expect(Math.abs(bromwichTruncated(f, t, 1, 400, 100001) - f.f(t))).toBeLessThan(f.id === 'escalon' ? 2e-3 : 2e-4);
+    }
+    const esc = BROM_FAMILIES.find((f) => f.id === 'escalon')!;
+    expect(bromwichTruncated(esc, 1, 1, 400, 100001)).toBeCloseTo(0.5, 2);
+    expect(bromwichResidues(esc, 0.5)).toBe(0); expect(bromwichResidues(esc, 2)).toBeCloseTo(1, 8);
+    // independencia de la recta x
+    const dp = BROM_FAMILIES[0]; expect(bromwichTruncated(dp, 1, 0.5, 400, 100001)).toBeCloseTo(bromwichTruncated(dp, 1, 2, 400, 100001), 3);
+    // error decrece con R: más rápido para 1/((s+1)(s+2)) que para e^{−s}/s
+    const e1 = (r: number) => Math.abs(bromwichTruncated(dp, 1.5, 1, r, 40001) - dp.f(1.5));
+    expect(e1(160)).toBeLessThan(e1(20) / 10);
+  });
+  it('respuestas de los ejercicios numéricos', () => {
+    expect(cn(ex('laplace_def', 'ld-e3').check as any, '0.375').correct).toBe(true);
+    expect(cn(ex('laplace_def', 'ld-e3').check as any, '0.1875').correct).toBe(false);
+    expect(cn(ex('laplace_def', 'ld-e6').check as any, '1.2533').correct).toBe(true);
+    expect(cn(ex('bromwich', 'br-e3').check as any, '0.4559').correct).toBe(true);
+    expect(cn(ex('bromwich', 'br-e3').check as any, '1').correct).toBe(false);
+    expect(cn(ex('bromwich', 'br-e6').check as any, '0.5').correct).toBe(true);
   });
 });

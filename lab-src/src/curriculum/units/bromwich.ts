@@ -1,0 +1,136 @@
+import type { Unit, Ref } from '../types';
+
+const SC = (where: string, page: string, covers: string, role: Ref['role'] = 'principal', difference?: string): Ref => ({ book: 'schiff', where, page, covers, verified: 'texto', role, difference });
+const CH = (where: string, page: string, covers: string, role: Ref['role'] = 'principal', difference?: string): Ref => ({ book: 'churchill', where, page, covers, verified: 'texto', role, difference });
+
+export const BROMWICH: Unit = {
+  id: 'bromwich', concept: 'bromwich', block: 'VIII', title: 'Fórmula de inversión de Bromwich',
+  motivation: [
+    'Las tablas de transformadas sirven mientras $F(s)$ aparezca en ellas. Para una $F$ cualquiera hace falta una fórmula: como $F(x+i\\omega)$ es la transformada de Fourier de $e^{-xt}f(t)$, invertir Fourier y multiplicar por $e^{xt}$ da $f(t)=\\frac1{2\\pi i}\\int_{x-i\\infty}^{x+i\\infty}e^{st}F(s)\\,ds$: la **integral de Bromwich**, sobre una recta vertical a la derecha de todas las singularidades.',
+    'Esa integral rara vez se calcula directamente. Si $F$ decae en $|s|\\to\\infty$, para $t>0$ se puede **cerrar el contorno por la izquierda** con arcos cuya contribución se anula (un lema análogo al de Jordan), y la integral se convierte en $\\sum\\operatorname{Res}(e^{st}F(s))$: la fórmula de expansión de Heaviside, ahora demostrada.',
+    'Con eso se cierra el bloque de variable compleja: la inversión de Laplace usa Fourier (inversión puntual), Cauchy (cerrar el contorno), Laurent (residuos) y la localización de polos (principio del argumento).',
+  ],
+  prereqs: [
+    { id: 'residuos', why: 'Teorema de los residuos, lema de Jordan.' },
+    { id: 'laplace_def', why: 'Región de convergencia, analiticidad, relación con Fourier, unicidad.' },
+    { id: 'nucleos', why: 'Convergencia puntual (Dini, Jordan) de las integrales de Fourier truncadas.' },
+  ],
+  goals: {
+    concepts: ['recta de Bromwich', 'integral de Bromwich como valor principal', 'contorno cerrado por la izquierda', 'expansión de Heaviside', 'corte de ramificación en la inversión'],
+    results: ['fórmula de inversión de Bromwich', 'valor medio en los saltos', 'lema del arco izquierdo', 'inversa como suma de residuos', 'Heaviside para racionales', 'series de residuos con infinitos polos'],
+    proofs: ['Bromwich desde la inversión de Fourier', 'arco izquierdo con la desigualdad de Jordan', 'suma de residuos por el teorema de los residuos'],
+    enables: ['inversión de transformadas no tabuladas', 'EDP con Laplace (calor, ondas)', 'respuesta de sistemas con retardos'],
+  },
+  notation: ['$\\int_{x-i\\infty}^{x+i\\infty}=\\lim_{R\\to\\infty}\\int_{x-iR}^{x+iR}$ (valor principal). $\\Gamma_R$ es el arco de $|s|=R$ a la izquierda de la recta $\\operatorname{Re}s=x$.'],
+  definitions: [
+    { id: 'br-def', name: 'Integral de Bromwich', statement: 'Para $x>\\sigma_a$ y $t>0$: $\\mathcal B[F](t)=\\frac1{2\\pi i}\\lim_{R\\to\\infty}\\int_{x-iR}^{x+iR}e^{st}F(s)\\,ds=\\frac{e^{xt}}{2\\pi}\\lim_{R\\to\\infty}\\int_{-R}^{R}e^{i\\omega t}F(x+i\\omega)\\,d\\omega$.', interpretation: ['No depende de $x>\\sigma_a$ (Cauchy en el rectángulo entre dos rectas, si $F\\to0$ en las horizontales).', 'Es una integral de inversión de Fourier en la variable $\\omega$, truncada simétricamente: el análogo continuo de $S_Nf$.'], refs: [SC('cap. 4', '151–153', 'fórmula de inversión compleja y su deducción desde la integral de Fourier')] },
+  ],
+  theorems: [
+    { id: 'br-formula', kind: 'teorema', name: 'Fórmula de inversión de Bromwich', provenance: 'libro', statement: 'Sea $f$ continua en $[0,\\infty)$, con $f\'$ continua a trozos, y de orden exponencial $\\alpha$. Para todo $x>\\alpha$ y $t>0$: $f(t)=\\frac1{2\\pi i}\\lim_{R\\to\\infty}\\int_{x-iR}^{x+iR}e^{st}F(s)\\,ds$. Si $f$ sólo es continua a trozos con derivadas laterales, la integral da $\\frac{f(t^+)+f(t^-)}2$; y para $t<0$ da $0$.', hypotheses: ['$f$ continua, $f\'$ continua a trozos', 'orden exponencial $\\alpha$', '$x>\\alpha$'], conclusion: '$f=\\mathcal B[F]$', uses: ['ld-fourier', 'nu-dini', 'tf-rl', 'ld-existencia'],
+      proof: { goal: 'Aplicar la inversión puntual de Fourier (criterio de Dini) a $g_x(t)=e^{-xt}f(t)\\mathbf 1_{t\\ge0}$.', strategy: 'La integral truncada $\\int_{-R}^Re^{i\\omega t}\\widehat{g_x}$ es la convolución de $g_x$ con el núcleo de Dirichlet de la recta, $\\frac{\\sin Rt}{\\pi t}$.',
+        steps: [
+          { claim: '$g_x\\in L^1(\\mathbb R)$ y $F(x+i\\omega)=\\int_{\\mathbb R}g_x(u)e^{-i\\omega u}du$.', justification: 'Laplace como Fourier (con frecuencia angular $\\omega=2\\pi\\xi$).', uses: ['ld-fourier', 'ld-existencia'] },
+          { claim: 'Por Fubini en el rectángulo acotado $[-R,R]\\times\\mathbb R$: $\\frac1{2\\pi}\\int_{-R}^Re^{i\\omega t}F(x+i\\omega)d\\omega=\\int_{\\mathbb R}g_x(t-v)\\frac{\\sin Rv}{\\pi v}dv$.', justification: 'Fubini (integrando absolutamente integrable en el rectángulo) y $\\int_{-R}^Re^{i\\omega v}d\\omega=\\frac{2\\sin Rv}v$.' },
+          { claim: 'Como en el criterio de Dini para series: si $\\int_0^\\delta\\frac{|g_x(t+v)+g_x(t-v)-2s|}vdv<\\infty$, la integral tiende a $s$. La parte con $|v|\\ge\\delta$ tiende a $0$ por Riemann–Lebesgue.', justification: 'Dini en $\\mathbb R$ (misma prueba que en el círculo, con $\\frac{\\sin Rv}{\\pi v}$ en lugar de $D_N$).', uses: ['nu-dini', 'tf-rl'] },
+          { claim: 'Si $f$ es continua con $f\'$ continua a trozos, $g_x$ es Lipschitz cerca de cada $t>0$: el límite es $g_x(t)=e^{-xt}f(t)$. En un salto, con derivadas laterales, es el promedio; para $t<0$, $g_x=0$ cerca. Multiplicando por $e^{xt}$ se obtiene la fórmula.', justification: 'Condición de Dini.' },
+        ], conclusion: 'Es exactamente la inversión de Fourier por sumas «de Dirichlet»; por eso en los saltos aparece Gibbs en las integrales truncadas (experimento con $e^{-s}/s$).' },
+      refs: [SC('cap. 4, teorema 4.3 y corolario 4.4', '157', 'fórmula de inversión compleja; valor medio en saltos', 'principal', 'Schiff la deduce del teorema integral de Fourier de su apéndice (teorema A.14) y pide f continua con f′ continua a trozos; aquí se usa el criterio de Dini probado en la unidad de núcleos, lo que permite las mismas hipótesis.'), CH('cap. 7, §62', '226–229', 'transformadas inversas de Laplace', 'complementaria')] },
+    { id: 'br-arco', kind: 'lema', name: 'Lema del arco izquierdo', provenance: 'libro', statement: 'Sea $\\Gamma_R$ el arco de la circunferencia $|s|=R$ con $\\operatorname{Re}s\\le x$ (que une $x+i\\sqrt{R^2-x^2}$ con $x-i\\sqrt{R^2-x^2}$ por la izquierda). Si $|F(s)|\\le\\frac M{|s|^p}$ en $\\Gamma_R$ para algún $p>0$ y $R$ grande, entonces $\\int_{\\Gamma_R}e^{ts}F(s)\\,ds\\to0$ cuando $R\\to\\infty$, para cada $t>0$.', hypotheses: ['$|F|\\le M|s|^{-p}$ en los arcos', '$t>0$'], conclusion: 'la contribución del arco se anula', uses: ['re-jordan', 'ca-ml'],
+      proof: { goal: 'Separar los dos cuartos de arco cercanos a la recta (donde $\\operatorname{Re}s\\le x$ es pequeño en módulo) del semicírculo izquierdo (donde $e^{ts}$ decae).', strategy: 'Desigualdad de Jordan en el semicírculo; ML en los trozos cortos.',
+        steps: [
+          { claim: 'En la parte con $\\operatorname{Re}s\\le0$, $s=Re^{i\\varphi}$ (para simplificar, $x=0$ tras trasladar), $|e^{ts}|=e^{tR\\cos\\varphi}$ con $\\cos\\varphi\\le0$; con $\\varphi=\\frac\\pi2+\\theta$: $\\int_0^\\pi e^{-tR\\sin\\theta}R\\,d\\theta<\\frac\\pi t$.', justification: 'Desigualdad de Jordan.', uses: ['re-jordan'] },
+          { claim: 'Así esa parte está acotada por $\\frac M{R^p}\\cdot\\frac\\pi t\\to0$.', justification: 'Hipótesis de decaimiento.' },
+          { claim: 'Si $x>0$, quedan dos arcos con $0\\le\\operatorname{Re}s\\le x$; cada uno mide $R\\arcsin\\frac xR\\le\\frac{\\pi x}2$, y en ellos $|e^{ts}|\\le e^{xt}$. Contribuyen a lo sumo $2\\cdot\\frac{\\pi x}2\\cdot e^{xt}\\frac M{R^p}\\to0$.', justification: 'Acotación ML.', uses: ['ca-ml'] },
+        ], conclusion: 'Para funciones racionales propias basta $p=1$. Para $t<0$ se cierra por la derecha (sin singularidades): $f(t)=0$, coherente con la causalidad.' },
+      refs: [SC('cap. 4, lema 4.1', '154–156', 'lema del arco para la integral de inversión con |F| ≤ M/|s|^p')] },
+    { id: 'br-residuos', kind: 'teorema', name: 'Inversión por suma de residuos', provenance: 'libro', statement: 'Si $F$ es analítica en $\\mathbb C$ salvo en un número finito de polos $s_1,\\dots,s_n$ (todos con $\\operatorname{Re}s_k<x$) y $|F(s)|\\le\\frac M{|s|^p}$ para $|s|$ grande, entonces para $t>0$: $f(t)=\\sum_k\\operatorname{Res}\\left(e^{st}F(s),s_k\\right)$.', hypotheses: ['finitos polos', 'decaimiento $M|s|^{-p}$'], conclusion: 'inversa = suma de residuos', uses: ['re-teorema', 'br-arco', 'br-formula'],
+      proof: { goal: 'Cerrar el segmento $[x-iR,x+iR]$ con $\\Gamma_R$.', strategy: 'Teorema de los residuos + lema del arco.',
+        steps: [
+          { claim: 'Para $R$ grande, el contorno segmento + $\\Gamma_R$ encierra todos los polos, con índice $1$: $\\frac1{2\\pi i}\\left(\\int_{x-iR}^{x+iR}+\\int_{\\Gamma_R}\\right)e^{st}F=\\sum\\operatorname{Res}$.', justification: 'Teorema de los residuos.', uses: ['re-teorema'] },
+          { claim: 'Cuando $R\\to\\infty$, la integral sobre $\\Gamma_R$ tiende a $0$.', justification: 'Lema del arco.', uses: ['br-arco'] },
+          { claim: 'La integral sobre el segmento tiende a la de Bromwich, que es $f(t)$.', justification: 'Fórmula de inversión.', uses: ['br-formula'] },
+        ], conclusion: 'La suma de residuos es la respuesta transitoria de un sistema: cada polo $s_k$ aporta un modo $e^{s_kt}$ (por un polinomio en $t$ si es múltiple).' },
+      refs: [SC('cap. 4, ejemplos 4.5 en adelante', '158–162', 'inversión por residuos con polos simples y múltiples'), CH('cap. 7, §62', '226–229', 'transformadas inversas de Laplace por residuos', 'complementaria')] },
+    { id: 'br-heaviside', kind: 'corolario', name: 'Fórmula de expansión de Heaviside', provenance: 'libro', statement: 'Si $F=\\frac PQ$ con $\\deg P<\\deg Q$ y $Q$ tiene ceros simples $s_1,\\dots,s_n$, entonces $f(t)=\\sum_{k=1}^n\\frac{P(s_k)}{Q\'(s_k)}e^{s_kt}$.', hypotheses: ['$F$ racional propia', 'polos simples'], conclusion: 'expansión de Heaviside', uses: ['br-residuos', 're-polos'],
+      proof: { goal: 'Residuo en un polo simple de un cociente.', strategy: 'Fórmula $g/h\'$.',
+        steps: [
+          { claim: '$|F(s)|\\le\\frac M{|s|}$ para $|s|$ grande ($\\deg Q-\\deg P\\ge1$).', justification: 'Grados.' },
+          { claim: '$\\operatorname{Res}\\left(\\frac{P(s)e^{st}}{Q(s)},s_k\\right)=\\frac{P(s_k)e^{s_kt}}{Q\'(s_k)}$.', justification: 'Residuo de $g/h$ con cero simple de $h$.', uses: ['re-polos'] },
+          { claim: 'Inversión por residuos.', justification: 'Teorema anterior.', uses: ['br-residuos'] },
+        ], conclusion: 'Para polos múltiples, usar la fórmula del residuo de orden $m$: aparecen $t^{m-1}e^{s_kt}$.' },
+      refs: [SC('cap. 4 y §1.10 (fracciones simples)', '35–40, 158–160', 'fracciones simples y residuos en polos simples'), CH('cap. 7, §62', '226–229', 'inversas de Laplace por residuos en polos simples', 'complementaria')] },
+  ],
+  examples: [
+    { title: 'Dos polos reales', level: 1, statement: 'Invertir $F(s)=\\frac1{(s+1)(s+2)}$.', solution: ['Residuos: en $-1$, $\\frac{e^{-t}}{1}$; en $-2$, $\\frac{e^{-2t}}{-1}$.', '$f(t)=e^{-t}-e^{-2t}$, $t>0$.'], why: 'Heaviside en el caso más simple.' },
+    { title: 'Polos complejos conjugados', level: 2, statement: 'Invertir $F(s)=\\frac{s+3}{s^2+2s+5}$.', solution: ['Polos $-1\\pm2i$; $Q\'=2s+2$.', '$\\operatorname{Res}$ en $-1+2i$: $\\frac{2+2i}{4i}e^{(-1+2i)t}=\\frac{1-i}2e^{(-1+2i)t}$; el conjugado en el otro polo.', 'Suma: $e^{-t}\\operatorname{Re}\\left((1-i)e^{2it}\\right)=e^{-t}(\\cos2t+\\sin2t)$.'], why: 'Pares conjugados dan oscilaciones amortiguadas reales.' },
+    { title: 'Polo doble', level: 3, statement: 'Invertir $F(s)=\\frac1{(s+1)^2}$.', solution: ['$\\operatorname{Res}\\left(\\frac{e^{st}}{(s+1)^2},-1\\right)=\\frac d{ds}e^{st}\\Big|_{s=-1}=te^{-t}$.'], why: 'Resonancia: los polos múltiples producen factores $t^{m-1}$.' },
+    { title: 'Retardo y salto', level: 4, statement: 'Invertir $F(s)=\\frac{e^{-s}}s$ y estudiar la integral de Bromwich truncada en $t=1$.', solution: ['$|e^{-s}|$ no es pequeño en el semiplano izquierdo: el lema del arco se aplica a $e^{(t-1)s}\\frac1s$, que exige $t-1>0$. Para $t>1$: residuo en $0$, $f=1$. Para $t<1$: se cierra por la derecha, $f=0$.', 'En $t=1$ (salto), la fórmula da $\\frac12$; las integrales truncadas oscilan alrededor de $\\frac12$ y muestran un sobrepico de Gibbs cerca de $t=1$.'], why: 'Los retardos mueven la condición del arco; los saltos traen Gibbs.' },
+    { title: 'Infinitos polos: tanh', level: 5, statement: 'Invertir $F(s)=\\frac1s\\tanh\\frac s2$ (onda cuadrada de período 2).', solution: ['Polos simples en $s=i\\pi k$, $k$ impar, con $\\operatorname{Res}\\left(e^{st}F,i\\pi k\\right)=\\frac2{i\\pi k}e^{i\\pi kt}$; en $s=0$ la singularidad es evitable.', 'Con contornos que pasan entre los polos (Schiff, cap. 4) y $|\\tanh|$ acotada sobre ellos: $f(t)=\\sum_{k\\text{ impar}}\\frac2{i\\pi k}e^{i\\pi kt}=\\frac4\\pi\\sum_{m\\ge0}\\frac{\\sin(2m+1)\\pi t}{2m+1}$.', 'Es la serie de Fourier de la onda cuadrada: la inversión de Laplace de una señal periódica reproduce su serie de Fourier.'], why: 'Une Laplace, residuos y series de Fourier.' },
+  ],
+  counterexamples: [
+    { title: 'Sin decaimiento no se puede cerrar', violates: '|F| ≤ M/|s|^p', statement: 'Para $F(s)=e^{-s}/s$ y $t<1$, el arco izquierdo no se anula ($|e^{(t-1)s}|$ crece en $\\operatorname{Re}s\\to-\\infty$). Sumar el residuo en $0$ daría $1$ para todo $t$, que es falso para $t<1$.', analysis: ['Hay que cerrar por el lado donde el integrando decae: por la derecha para $t<1$.'] },
+    { title: 'Puntos de ramificación', violates: 'F con finitos polos', statement: '$F(s)=\\frac{e^{-a\\sqrt s}}s$ tiene un punto de ramificación en $0$: no hay residuos que sumar.', analysis: ['Se usa un contorno con corte a lo largo de $(-\\infty,0]$ (Schiff, cap. 4): $f(t)=\\operatorname{erfc}\\frac a{2\\sqrt t}$, la solución del calor en una barra semiinfinita.'] },
+    { title: 'La recta debe estar a la derecha de todas las singularidades', violates: 'x > σ_a', statement: 'Con $F=\\frac1{s-1}$ y la recta $\\operatorname{Re}s=0$, la integral de Bromwich da $0$ para $t>0$ (cerrando por la izquierda no se encierra el polo $1$), no $e^t$.', analysis: ['La recta debe estar en la región de convergencia de $F$.'] },
+    { title: 'La convergencia de la integral es condicional', violates: 'convergencia absoluta', statement: 'Para $F(s)=\\frac1s$, $\\int_{x-i\\infty}^{x+i\\infty}|e^{st}F|\\,|ds|=\\infty$: la integral sólo existe como límite simétrico.', analysis: ['Por eso la definición usa $\\lim_R\\int_{x-iR}^{x+iR}$.'] },
+  ],
+  experiments: [
+    { id: 'bromwich', title: 'Integral de Bromwich truncada frente a residuos', studies: 'la aproximación $\\frac{1}{2\\pi}\\int_{-R}^{R}e^{(x+i\\omega)t}F(x+i\\omega)d\\omega$ en la recta $\\operatorname{Re}s=1$ como función de $t$, para varios $R$, comparada con la inversa exacta y con la suma de residuos (calculados por la fórmula de Cauchy)',
+      hypotheses: 'Simpson sobre $[-R,R]$; la recta $x=1$ está a la derecha de todos los polos; los residuos se calculan con un círculo de radio $10^{-2}$',
+      params: 'la función y $R$ (t recorre el intervalo [0,05; 3])', expected: 'convergencia a $f(t)$ al aumentar $R$, más rápida cuanto más decae $F$ ($R^{-2}$ frente a $R^{-1}$); para $e^{-s}/s$, valor $\\frac12$ en $t=1$ y oscilaciones tipo Gibbs cerca del salto; la suma de residuos coincide con la inversa sólo donde el arco se anula',
+      conclusion: 'la inversión de Laplace es una inversión de Fourier en una recta vertical, y cerrar el contorno la convierte en una suma de residuos',
+      cannotConclude: 'el experimento no comprueba las hipótesis de decaimiento del lema del arco; se eligieron funciones donde se cumplen (o, en el retardo, donde falla para $t<1$).' },
+  ],
+  exercises: [
+    { id: 'br-e1', skill: 'comprension', difficulty: 1, prompt: '¿Por qué la recta de Bromwich debe estar a la derecha de todas las singularidades de $F$?',
+      check: { type: 'opcion', options: [
+        { text: 'Porque F(x + iω) debe ser la transformada de Fourier de e^{−xt}f(t), lo que exige x en la región de convergencia.', correct: true, feedback: 'Fuera de ella la fórmula no representa a f.' },
+        { text: 'Por convenio.', correct: false, feedback: 'Es una condición matemática.' },
+        { text: 'Para que la integral sea real.', correct: false, feedback: 'No es el motivo.' },
+        { text: 'Porque a la izquierda F no está definida.', correct: false, feedback: 'Puede estarlo por prolongación analítica, pero no representa la misma integral.' }] },
+      hints: ['¿Qué relación hay entre Laplace y Fourier en la recta Re s = x?', '¿Dónde converge la integral de Laplace?'], solution: ['$x$ debe estar en la región de convergencia.'] },
+    { id: 'br-e2', skill: 'definicion', difficulty: 2, prompt: 'Marca las hipótesis que permiten escribir $f(t)=\\sum\\operatorname{Res}(e^{st}F)$ para $t>0$.',
+      check: { type: 'multiple', options: [
+        { text: 'F tiene sólo un número finito de polos', correct: true, feedback: '(O infinitos con contornos adecuados.)' },
+        { text: '|F(s)| ≤ M/|s|^p en los arcos', correct: true, feedback: 'Lema del arco.' },
+        { text: 'F es entera', correct: false, feedback: 'Entonces no habría residuos (y f = 0).' },
+        { text: 'La recta está a la derecha de los polos', correct: true, feedback: 'Para que el contorno los encierre.' },
+        { text: 'F es par', correct: false, feedback: 'Irrelevante.' }] },
+      hints: ['Teorema de los residuos + lema del arco.', '¿Qué debe encerrar el contorno?'], solution: ['Finitos polos, decaimiento y recta a la derecha.'] },
+    { id: 'br-e3', skill: 'calculo', difficulty: 2, prompt: 'Para $F(s)=\\frac{s+3}{s^2+2s+5}$, calcula $f(\\pi/4)$.',
+      check: { type: 'numero', value: Math.exp(-Math.PI / 4) * (Math.cos(Math.PI / 2) + Math.sin(Math.PI / 2)), tol: 1e-4, misconceptions: [{ value: Math.cos(Math.PI / 2) + Math.sin(Math.PI / 2), tol: 1e-4, feedback: 'Falta el factor e^{−t}.' }] },
+      hints: ['f(t) = e^{−t}(cos 2t + sin 2t).', 't = π/4: cos(π/2) = 0, sin(π/2) = 1.'], solution: ['$e^{-\\pi/4}\\approx0{,}4559$.'] },
+    { id: 'br-e4', skill: 'demostracion', difficulty: 3, prompt: 'Ordena los pasos de la prueba de la inversión por residuos.',
+      check: { type: 'orden', steps: [
+        'Se cierra el segmento [x − iR, x + iR] con el arco izquierdo Γ_R.',
+        'El teorema de los residuos da (1/2πi)(∫ segmento + ∫ Γ_R) = Σ Res(e^{st}F).',
+        'El lema del arco: ∫ Γ_R → 0 para t > 0.',
+        'La integral del segmento tiende a f(t) por la fórmula de Bromwich.'], feedbackWrong: 'Cerrar → residuos → arco → Bromwich.' },
+      hints: ['¿Qué teorema convierte un contorno cerrado en residuos?', 'El arco se elimina con el lema del arco.'], solution: ['Ver la prueba del teorema.'] },
+    { id: 'br-e5', skill: 'contraejemplo', difficulty: 3, prompt: 'Para $F(s)=\\frac{e^{-s}}s$ y $t=0{,}5$, ¿qué da la integral de Bromwich?',
+      check: { type: 'opcion', options: [
+        { text: '0: hay que cerrar por la derecha, donde no hay polos.', correct: true, feedback: 'e^{(t−1)s} crece a la izquierda si t < 1.' },
+        { text: '1: el residuo en 0.', correct: false, feedback: 'El arco izquierdo no se anula para t < 1.' },
+        { text: '½', correct: false, feedback: 'Eso es en el salto, t = 1.' },
+        { text: 'No existe.', correct: false, feedback: 'Existe y vale 0.' }] },
+      hints: ['¿Hacia qué lado decae e^{(t−1)s}?', 'A la derecha de la recta no hay polos.'], solution: ['$0$ ($f=u_1$).'] },
+    { id: 'br-e6', skill: 'computacional', difficulty: 3, prompt: 'En el experimento, ¿a qué valor tiende la integral de Bromwich truncada de $\\frac{e^{-s}}s$ en $t=1$?',
+      check: { type: 'numero', value: 0.5, tol: 1e-3, misconceptions: [{ value: 1, tol: 1e-3, feedback: 'En el salto da el promedio.' }, { value: 0, tol: 1e-3, feedback: 'En el salto da el promedio.' }] },
+      hints: ['Corolario del valor medio.', 'f(1⁻) = 0 y f(1⁺) = 1.'], solution: ['$\\frac12$.'] },
+    { id: 'br-e7', skill: 'demostracion', difficulty: 4, prompt: 'Demuestra que si $F$ es racional propia con todos sus polos en $\\operatorname{Re}s<0$, entonces $f(t)\\to0$ cuando $t\\to\\infty$, y que si tiene un polo con $\\operatorname{Re}s_k>0$, $f$ crece exponencialmente. Escríbelo y compáralo con la solución.',
+      check: { type: 'autoevaluacion', checklist: ['Escribí f como suma de residuos: polinomios en t por e^{s_k t}.', 'Usé |t^m e^{s_k t}| = t^m e^{Re s_k t} → 0 si Re s_k < 0.', 'Para Re s_k > 0, vi que el término correspondiente domina (no se cancela con los demás, por independencia lineal de los modos).', 'Lo relacioné con la estabilidad (principio del argumento).'] },
+      hints: ['Cada polo aporta t^{m−1}e^{s_k t}.', 'Los modos con exponentes distintos son linealmente independientes.'], solution: ['$f(t)=\\sum_kp_k(t)e^{s_kt}$ con $p_k$ polinomios no nulos. Si todos los $\\operatorname{Re}s_k<0$, cada término tiende a $0$. Si algún $\\operatorname{Re}s_k>0$, el término de mayor $\\operatorname{Re}s_k$ (y mayor grado) domina. Es el criterio de estabilidad BIBO para sistemas racionales.'] },
+    { id: 'br-e8', skill: 'integrador', difficulty: 5, prompt: 'La temperatura en una barra semiinfinita $x>0$, inicialmente a $0$, con $u(0,t)=1$, satisface $U(x,s)=\\frac{e^{-x\\sqrt s}}s$ tras transformar $u_t=u_{xx}$ en $t$. Explica por qué no sirve la suma de residuos, describe el contorno con corte y escribe el resultado $u=\\operatorname{erfc}\\frac x{2\\sqrt t}$, comprobando que cumple la condición de contorno y la inicial. Escríbelo y compáralo con la solución.',
+      check: { type: 'autoevaluacion', checklist: ['Identifiqué el punto de ramificación de √s en 0 y el corte en (−∞, 0].', 'Describí el contorno: recta de Bromwich, arcos grandes, los dos bordes del corte y un círculo pequeño alrededor de 0.', 'El círculo pequeño aporta 1 (residuo de 1/s) y los bordes del corte, −(1/π)∫₀^∞ e^{−rt} sin(x√r)/r dr = −erf(x/(2√t)).', 'Comprobé u(0, t) = erfc(0) = 1 y u(x, 0⁺) = erfc(∞) = 0.'] },
+      hints: ['√s no es univaluada alrededor de 0.', 'En los bordes del corte, √s = ±i√r.'], solution: ['$\\sqrt s$ exige un corte; el contorno «ojo de cerradura» da $u=1-\\frac1\\pi\\int_0^\\infty e^{-rt}\\frac{\\sin(x\\sqrt r)}rdr=1-\\operatorname{erf}\\frac x{2\\sqrt t}=\\operatorname{erfc}\\frac x{2\\sqrt t}$. Schiff, cap. 4 (puntos de ramificación) y cap. 5; conecta con la página de EDP.'] },
+  ],
+  connections: [
+    '**Página de Laplace del laboratorio:** la inversión numérica (Talbot o Stehfest) aproxima la integral de Bromwich deformando el contorno; esta unidad justifica por qué se puede deformar.',
+    '**Sistemas:** los polos de la función de transferencia son los exponentes de los modos de la respuesta (ejercicio de nivel 4).',
+    '**Fourier:** con $x=0$ (si está permitido) la fórmula de Bromwich es la inversión de Fourier; los saltos producen Gibbs igual.',
+    '**EDP (bloque X):** calor y ondas en dominios semiinfinitos se invierten con cortes de ramificación (ejercicio integrador).',
+  ],
+  refs: [
+    SC('cap. 4', '151–174', 'fórmula de inversión compleja, lema del arco, residuos, infinitos polos, puntos de ramificación'),
+    CH('cap. 7, §62', '226–229', 'transformadas inversas de Laplace', 'complementaria'),
+  ],
+};

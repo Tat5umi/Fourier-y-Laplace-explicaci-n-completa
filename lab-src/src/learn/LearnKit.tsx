@@ -24,7 +24,8 @@ import { SUP_FAMILIES, bisectSup, stepsFor, SEQ_FAMILIES, lastExceedance, tailOs
   plancherelCheck, HZ_FAMILIES, heisenberg, dftNaive, fftRecursive, cabs, DFT_SIGNALS, dftCoefficients,
   TEST_FNS, deltaAction, derivativeChecks, weakSin, pvAction, type DeltaApprox, nthRoots, cpow, cmul, cmod, carg, ROOT_TARGETS, HOLO_FAMILIES, directionalQuotients, cauchyRiemann, type C2,
   CX_FAMILIES, circleIntegral, circleExact, cauchyFormula, laurentCoef, LAURENT_FAMILIES, taylorInvPartial, cexp,
-  RES_INTEGRALS, residueAtPole, ARG_FAMILIES, windingOfImage, polyRoots, cdiv } from '../curriculum/experiments';
+  RES_INTEGRALS, residueAtPole, ARG_FAMILIES, windingOfImage, polyRoots, cdiv,
+  L_FAMILIES_T, laplaceTruncated, BROM_FAMILIES, bromwichTruncated, bromwichResidues } from '../curriculum/experiments';
 
 // ---------------------------------------------------------------- referencias
 const VERIF: Record<Ref['verified'], { label: string; title: string }> = {
@@ -196,7 +197,7 @@ export function ExperimentPanel({ x }: { x: Experiment }) {
       <dl className="exp-meta">
         <dt>Qué se estudia</dt><dd><Md as="span">{x.studies}</Md></dd><dt>Hipótesis del cálculo</dt><dd><Md as="span">{x.hypotheses}</Md></dd><dt>Qué puedes cambiar</dt><dd><Md as="span">{x.params}</Md></dd><dt>Qué se espera ver</dt><dd><Md as="span">{x.expected}</Md></dd>
       </dl>
-      {x.id === 'supremo' ? <SupWidget /> : x.id === 'sucesion' ? <SeqWidget /> : x.id === 'serie' ? <SeriesWidget /> : x.id === 'metricas' ? <MetricWidget /> : x.id === 'delta' ? <DeltaWidget /> : x.id === 'uniforme' ? <UniformWidget /> : x.id === 'derivada' ? <DiffWidget /> : x.id === 'riemann' ? <DarbouxWidget /> : x.id === 'intercambio' ? <InterchangeWidget /> : x.id === 'potencias' ? <PowerWidget /> : x.id === 'compacidad' ? <CoverWidget /> : x.id === 'contraccion' ? <FixedPointWidget /> : x.id === 'aproximacion' ? <ApproxWidget /> : x.id === 'medidacero' ? <NullSetWidget /> : x.id === 'lebesgue' ? <LayerWidget /> : x.id === 'convergencia' ? <ConvergenceWidget /> : x.id === 'fubini' ? <FubiniWidget /> : x.id === 'normas' ? <NormsWidget /> : x.id === 'hilbert' ? <HilbertWidget /> : x.id === 'parseval' ? <ParsevalWidget /> : x.id === 'nucleos' ? <KernelsWidget /> : x.id === 'transformada' ? <TransformWidget /> : x.id === 'plancherel' ? <PlancherelWidget /> : x.id === 'dft' ? <DftWidget /> : x.id === 'distribuciones' ? <DistWidget /> : x.id === 'complejos' ? <ComplexWidget /> : x.id === 'cauchyriemann' ? <CRWidget /> : x.id === 'contorno' ? <ContourWidget /> : x.id === 'laurent' ? <LaurentWidget /> : x.id === 'residuos' ? <ResiduesWidget /> : x.id === 'argumento' ? <ArgumentWidget /> : <LpWidget />}
+      {x.id === 'supremo' ? <SupWidget /> : x.id === 'sucesion' ? <SeqWidget /> : x.id === 'serie' ? <SeriesWidget /> : x.id === 'metricas' ? <MetricWidget /> : x.id === 'delta' ? <DeltaWidget /> : x.id === 'uniforme' ? <UniformWidget /> : x.id === 'derivada' ? <DiffWidget /> : x.id === 'riemann' ? <DarbouxWidget /> : x.id === 'intercambio' ? <InterchangeWidget /> : x.id === 'potencias' ? <PowerWidget /> : x.id === 'compacidad' ? <CoverWidget /> : x.id === 'contraccion' ? <FixedPointWidget /> : x.id === 'aproximacion' ? <ApproxWidget /> : x.id === 'medidacero' ? <NullSetWidget /> : x.id === 'lebesgue' ? <LayerWidget /> : x.id === 'convergencia' ? <ConvergenceWidget /> : x.id === 'fubini' ? <FubiniWidget /> : x.id === 'normas' ? <NormsWidget /> : x.id === 'hilbert' ? <HilbertWidget /> : x.id === 'parseval' ? <ParsevalWidget /> : x.id === 'nucleos' ? <KernelsWidget /> : x.id === 'transformada' ? <TransformWidget /> : x.id === 'plancherel' ? <PlancherelWidget /> : x.id === 'dft' ? <DftWidget /> : x.id === 'distribuciones' ? <DistWidget /> : x.id === 'complejos' ? <ComplexWidget /> : x.id === 'cauchyriemann' ? <CRWidget /> : x.id === 'contorno' ? <ContourWidget /> : x.id === 'laurent' ? <LaurentWidget /> : x.id === 'residuos' ? <ResiduesWidget /> : x.id === 'argumento' ? <ArgumentWidget /> : x.id === 'laplace' ? <LaplaceWidget /> : x.id === 'bromwich' ? <BromwichWidget /> : <LpWidget />}
       <dl className="exp-meta">
         <dt>Conclusión válida</dt><dd><Md as="span">{x.conclusion}</Md></dd>
         <dt className="warn-dt">Lo que la simulación no permite concluir</dt><dd><Md as="span">{x.cannotConclude}</Md></dd>
@@ -1244,6 +1245,62 @@ function ArgumentWidget() {
         <tr><th>vueltas de f(γ) alrededor de 0</th><td>{res.winding.toFixed(6)}</td><td className="note">suma de incrementos de argumento / 2π</td></tr>
         <tr><th>ceros − polos dentro</th><td>{N} − {P} = {N - P}</td><td className="note">{f.id === 'rouche' ? 'raíces por Durand–Kerner' : 'conocidos'}</td></tr>
         {rouche && <tr><th>Rouché</th><td colSpan={2}>{r === 1 ? 'mín |3z|' : 'mín |z⁵|'} = {rouche.minBig.toFixed(3)} frente a {r === 1 ? 'máx |z⁵ + 1|' : 'máx |3z + 1|'} = {rouche.maxSmall.toFixed(3)} {rouche.minBig > rouche.maxSmall ? '✓' : '✗ (no aplica con esta descomposición)'}</td></tr>}
+      </tbody></table>
+    </div>
+  );
+}
+
+function LaplaceWidget() {
+  const [fam, setFam] = useState('oscila'), [s, setS] = useState(0.5), t = theme();
+  const f = L_FAMILIES_T.find((q) => q.id === fam)!;
+  const Ts = fam === 'oscila' ? [1, 2, 3, 4, 5, 6, 7, 8, 9] : [1, 2, 4, 6, 8, 10, 15, 20, 30];
+  const vals = useMemo(() => Ts.map((T) => laplaceTruncated(f, s, T, 8001)), [f, s]);
+  const exact = f.F && s > f.sigmaC ? f.F(s) : null;
+  return (
+    <div className="widget">
+      <div className="row3">
+        <label className="select">Función<select value={fam} onChange={(e) => setFam(e.target.value)}>{L_FAMILIES_T.map((q) => <option key={q.id} value={q.id}>{q.label}</option>)}</select></label>
+        <label className="select">s (real)<select value={s} onChange={(e) => setS(+e.target.value)}>{[-0.5, 0.25, 0.5, 1.5, 2, 4].map((v) => <option key={v} value={v}>{v}</option>)}</select></label>
+      </div>
+      <p className="note"><Tex tex={f.tex} />; <Tex tex={`\\sigma_c=${f.sigmaC},\\ \\sigma_a=${f.sigmaA}`} />. <Md as="span">{f.note}</Md></p>
+      <Plot ariaLabel="integral truncada" height={250} data={[
+        { x: Ts, y: vals, mode: 'lines+markers', name: '∫₀ᵀ e^(−st) f(t) dt', line: { color: t.c1 } },
+        ...(exact !== null ? [{ x: [Ts[0], Ts[Ts.length - 1]], y: [exact, exact], mode: 'lines', name: 'F(s) exacta', line: { color: t.axis, dash: 'dash' } }] : [])]}
+        layout={{ xaxis: { title: 'T' } }} />
+      <table className="metrics"><tbody>
+        <tr><th>último valor (T = {Ts[Ts.length - 1]})</th><td>{vals[vals.length - 1].toPrecision(8)}</td><td className="note">{exact !== null ? `F(s) = ${exact.toPrecision(8)}` : s > f.sigmaC ? 'sin fórmula cerrada' : 's por debajo de σ_c: no converge'}</td></tr>
+        <tr><th>diferencia entre los dos últimos T</th><td>{Math.abs(vals[vals.length - 1] - vals[vals.length - 2]).toExponential(2)}</td><td className="note">≈ 0 si converge</td></tr>
+      </tbody></table>
+    </div>
+  );
+}
+
+function BromwichWidget() {
+  const [fam, setFam] = useState('escalon'), [R, setR] = useState(40), t = theme();
+  const f = BROM_FAMILIES.find((q) => q.id === fam)!;
+  const ts = useMemo(() => Array.from({ length: 61 }, (_, i) => 0.05 + i * 0.05), []);
+  const br = useMemo(() => ts.map((tt) => bromwichTruncated(f, tt, 1, R, 8001)), [f, R]);
+  const Rs = [10, 20, 40, 80, 160];
+  const conv = useMemo(() => Rs.map((r) => Math.abs(bromwichTruncated(f, 1.5, 1, r, 16001) - f.f(1.5))), [f]);
+  return (
+    <div className="widget">
+      <div className="row3">
+        <label className="select">F(s)<select value={fam} onChange={(e) => setFam(e.target.value)}>{BROM_FAMILIES.map((q) => <option key={q.id} value={q.id}>{q.label}</option>)}</select></label>
+        <label className="select">R<select value={R} onChange={(e) => setR(+e.target.value)}>{[10, 20, 40, 80, 160].map((v) => <option key={v} value={v}>{v}</option>)}</select></label>
+      </div>
+      <p className="note"><Tex tex={f.tex} />. <Md as="span">{f.note}</Md></p>
+      <div className="row2">
+        <Plot ariaLabel="inversa de Bromwich" height={250} data={[
+          { x: ts, y: ts.map(f.f), mode: 'lines', name: 'f(t) exacta', line: { color: t.axis } },
+          { x: ts, y: br, mode: 'lines', name: `Bromwich, R = ${R}`, line: { color: t.c1 } },
+          { x: ts, y: ts.map((tt) => bromwichResidues(f, tt)), mode: 'lines', name: 'Σ residuos', line: { color: t.c3, dash: 'dot' } }]}
+          layout={{ xaxis: { title: 't' } }} />
+        <Plot ariaLabel="error según R" height={250} data={[{ x: Rs, y: conv, mode: 'lines+markers', name: '|error| en t = 1,5', line: { color: t.c1 } }]}
+          layout={{ xaxis: { title: 'R', type: 'log' }, yaxis: { type: 'log' } }} />
+      </div>
+      <table className="metrics"><tbody>
+        <tr><th>t = 1 (Bromwich, R = {R})</th><td>{bromwichTruncated(f, 1, 1, R, 16001).toFixed(5)}</td><td className="note">exacta {f.f(1).toFixed(5)}; Σ residuos {bromwichResidues(f, 1).toFixed(5)}</td></tr>
+        <tr><th>máx sobre t de la truncada</th><td>{Math.max(...br).toFixed(4)}</td><td className="note">máx exacto {Math.max(...ts.map(f.f)).toFixed(4)}</td></tr>
       </tbody></table>
     </div>
   );
