@@ -547,11 +547,59 @@ Playwright sin errores en escritorio y móvil, claro y oscuro.
 
 Playwright sin errores en escritorio y móvil, claro y oscuro.
 
+## 7l. Fase VIII (continuación): teorema de Cauchy; Taylor y Laurent
+
+**Implementado.** Dos unidades más; ya son treinta completas.
+
+- **Integración compleja y teorema de Cauchy.** Contenido:
+  - Integral de contorno, acotación ML, primitivas e independencia del camino.
+  - Cauchy–Goursat para triángulos con prueba completa por subdivisión. No supone f′ continua.
+  - Cauchy en convexos, admitiendo un punto excepcional.
+  - Invariancia por homotopía, por primitivas locales y continuidad uniforme.
+  - Fórmula integral de Cauchy; analítica ⇒ C^∞.
+  - Desigualdades de Cauchy, Liouville, teorema fundamental del álgebra y Morera.
+  - Ejercicio integrador: ∫ dx/(1+x²) con una semicircunferencia.
+- **Series de Taylor y Laurent; singularidades.** Contenido:
+  - Taylor desde la fórmula de Cauchy, con radio igual a la distancia a la singularidad.
+  - Ceros aislados, identidad y módulo máximo.
+  - Laurent en un anillo, con existencia y unicidad.
+  - Clasificación de singularidades; Riemann (acotada ⇒ evitable) y Casorati–Weierstrass, con pruebas del laboratorio.
+  - Ejemplos: dos desarrollos de 1/(z(z−1)), y los coeficientes de Fourier de una analítica como coeficientes de Laurent.
+  - Ejercicio integrador: la transformada Z.
+- **Experimentos:**
+  - integrales sobre circunferencias con la regla del trapecio, frente a los valores exactos según las singularidades rodeadas; convergencia geométrica; fórmula de Cauchy para f, f′ y f″;
+  - coeficientes de Laurent por contorno, con dependencia del anillo, y la serie de 1/(1+x²) dentro y fuera de su radio.
+
+**Verificación bibliográfica y limitaciones.**
+
+- **Apostol, cap. 16 (texto completo):**
+  - definiciones 16.1–16.3 y teoremas 16.4–16.7 (pp. 527–530);
+  - teoremas 16.8 (p. 532) y 16.9 (p. 533);
+  - definición 16.10 y teoremas 16.11–16.13, definición 16.14 (pp. 534–538);
+  - teoremas 16.15 (p. 539), 16.16 y definición 16.17 (p. 540), 16.18 (p. 542), 16.19 (p. 544), 16.20 (p. 546), 16.21 (p. 548), 16.23–16.27 (pp. 550–551), 16.31 (p. 555);
+  - definición 16.32 (p. 557) y la clasificación (p. 558).
+  - En el OCR, los números de los teoremas 16.8, 16.9, 16.12 y 16.13 aparecen como «16,9» y similares, o se pierden. Los comprobé a mano en el texto; el verificador automático (357 citas correctas) no los detecta.
+- **Churchill (texto completo):** cap. 4 §30–43, cap. 5 §44–52 y cap. 6 §53–57. Las páginas se dan en rangos porque cada página escaneada tiene dos impresas.
+- **Diferencias de hipótesis, señaladas:**
+  - Apostol llama analítica a una función con derivada **continua** (definición 16.1) y deriva bajo la integral; aquí basta la derivabilidad (Goursat), y la continuidad de f′ se demuestra.
+  - Churchill prueba Goursat con cuadrados; aquí se usan triángulos.
+  - Ahlfors (externa) es la referencia para Casorati–Weierstrass, que no está en la biblioteca.
+- **Sin prueba, declarado:** el teorema de Picard, mencionado sólo como contexto.
+
+**Pruebas:** 171/171 en Vitest. Las cinco nuevas cubren:
+- integrales sobre cinco circunferencias para seis familias;
+- la convergencia geométrica del trapecio;
+- la fórmula de Cauchy para f, f′, f″ y f‴, y las desigualdades de Cauchy;
+- los coeficientes de Laurent en todos los anillos de las tres familias;
+- la serie de 1/(1+x²) a ambos lados del radio, y las respuestas de los ejercicios.
+
+Playwright sin errores en escritorio y móvil, claro y oscuro.
+
 ## 8. Pendiente (fases siguientes)
 
 1. Señales: promediado de Welch, señal analítica (Hilbert), wavelets.
 2. Laplace: comparación de inversión con datos ruidosos (mal condicionamiento).
-3. Variable compleja (fase VIII): integración y teorema de Cauchy, Taylor y Laurent, residuos, principio del argumento, Bromwich. Después: bloque VII de análisis funcional (operadores, teoremas fundamentales, espectral), Laplace y EDP. Variable compleja: fase VIII.
+3. Variable compleja (fase VIII): residuos y cálculo de integrales, principio del argumento y Rouché, inversión de Bromwich. Después: bloque VII de análisis funcional (operadores, teoremas fundamentales, espectral), Laplace y EDP. Variable compleja: fase VIII.
 4. EDP: dos dimensiones dependientes del tiempo (calor y ondas en el rectángulo), elementos finitos.
 5. Modo examen: problemas con parámetros aleatorios, corrección automática y pistas graduales.
 6. Entrada matemática visual (MathLive), si las pruebas con usuarios lo justifican.

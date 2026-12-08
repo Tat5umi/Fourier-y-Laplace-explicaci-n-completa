@@ -670,3 +670,51 @@ export function cauchyRiemann(fam: HoloFamily, z0: C2, h = 1e-6) {
   const ux = (fx1[0] - fx0[0]) / (2 * h), vx = (fx1[1] - fx0[1]) / (2 * h), uy = (fy1[0] - fy0[0]) / (2 * h), vy = (fy1[1] - fy0[1]) / (2 * h);
   return { ux, uy, vx, vy, r1: ux - vy, r2: uy + vx };
 }
+
+// ---------------------------------------------------------------- integración compleja
+export interface CxFamily { id: string; label: string; tex: string; f: (z: C2) => C2; sing: C2[]; note: string }
+const cinv = (z: C2) => cdiv([1, 0], z);
+export const CX_FAMILIES: CxFamily[] = [
+  { id: 'cuadrado', label: 'z²', tex: 'f(z)=z^2', f: (z) => cmul(z, z), sing: [], note: 'Entera: integral nula sobre cualquier circunferencia (Cauchy).' },
+  { id: 'inv', label: '1/z', tex: 'f(z)=1/z', f: cinv, sing: [[0, 0]], note: '∮ dz/z = 2πi·n(γ, 0): no tiene primitiva en ℂ∖{0}.' },
+  { id: 'inv2', label: '1/z²', tex: 'f(z)=1/z^2', f: (z) => cinv(cmul(z, z)), sing: [[0, 0]], note: 'Singular en 0 pero con primitiva −1/z: integral nula.' },
+  { id: 'expz', label: 'e^z/z', tex: 'f(z)=e^z/z', f: (z) => cdiv(cexp(z), z), sing: [[0, 0]], note: 'Fórmula de Cauchy: ∮ e^z/z dz = 2πi·e⁰ si 0 está dentro.' },
+  { id: 'racional', label: '1/(z² + 1)', tex: 'f(z)=\\frac1{z^2+1}', f: (z) => cinv([z[0] * z[0] - z[1] * z[1] + 1, 2 * z[0] * z[1]]), sing: [[0, 1], [0, -1]], note: 'Polos en ±i, con contribuciones 1/(2i) y −1/(2i): la integral depende de cuáles rodee.' },
+  { id: 'conj', label: 'z̄', tex: 'f(z)=\\bar z', f: (z) => [z[0], -z[1]], sing: [], note: 'No analítica: ∮ z̄ dz = 2πi r² ≠ 0.' },
+];
+/** ∮_{|z−a|=r} f(z) dz con la regla del trapecio en θ (exponencialmente precisa para integrandos analíticos en un anillo). */
+export function circleIntegral(f: (z: C2) => C2, a: C2, r: number, M = 256): C2 {
+  let s: C2 = [0, 0];
+  for (let k = 0; k < M; k++) { const th = (2 * Math.PI * k) / M, e: C2 = [Math.cos(th), Math.sin(th)], z: C2 = [a[0] + r * e[0], a[1] + r * e[1]], dz: C2 = [-r * e[1], r * e[0]], v = cmul(f(z), dz); s = [s[0] + v[0], s[1] + v[1]]; }
+  return [(s[0] * 2 * Math.PI) / M, (s[1] * 2 * Math.PI) / M];
+}
+/** Valor exacto de la integral circular de cada familia (por residuos / Cauchy), para comparar. */
+export function circleExact(id: string, a: C2, r: number): C2 {
+  const inside = (p: C2) => Math.hypot(p[0] - a[0], p[1] - a[1]) < r;
+  switch (id) {
+    case 'inv': case 'expz': return inside([0, 0]) ? [0, 2 * Math.PI] : [0, 0];
+    case 'racional': { let s = 0; if (inside([0, 1])) s += Math.PI; if (inside([0, -1])) s -= Math.PI; return [s, 0]; }
+    case 'conj': return [0, 2 * Math.PI * r * r];
+    default: return [0, 0];
+  }
+}
+/** Fórmula integral de Cauchy: f⁽ⁿ⁾(z₀) ≈ n!/(2πi) ∮ f(w)/(w − z₀)^{n+1} dw sobre |w − a| = r. */
+export function cauchyFormula(f: (z: C2) => C2, z0: C2, n: number, a: C2, r: number, M = 64): C2 {
+  let fact = 1; for (let k = 2; k <= n; k++) fact *= k;
+  const I = circleIntegral((w) => { let d: C2 = [1, 0]; const u: C2 = [w[0] - z0[0], w[1] - z0[1]]; for (let k = 0; k <= n; k++) d = cmul(d, u); return cdiv(f(w), d); }, a, r, M);
+  const q = cdiv(I, [0, 2 * Math.PI]); return [fact * q[0], fact * q[1]];
+}
+/** Coeficientes de Taylor/Laurent c_n = (1/2πi)∮ f(w)/(w−a)^{n+1} dw sobre |w − a| = r (n puede ser negativo). */
+export function laurentCoef(f: (z: C2) => C2, a: C2, r: number, n: number, M = 512): C2 {
+  const I = circleIntegral((w) => { const u: C2 = [w[0] - a[0], w[1] - a[1]]; return cdiv(f(w), cpow(u, n + 1)); }, a, r, M);
+  return cdiv(I, [0, 2 * Math.PI]);
+}
+
+export interface LaurentFamily { id: string; label: string; tex: string; f: (z: C2) => C2; a: C2; radii: number[]; exact: (n: number, r: number) => number; note: string }
+export const LAURENT_FAMILIES: LaurentFamily[] = [
+  { id: 'dospolos', label: '1/(z(z − 1))', tex: 'f(z)=\\frac1{z(z-1)}', f: (z) => cinv(cmul(z, [z[0] - 1, z[1]])), a: [0, 0], radii: [0.5, 2], exact: (n, r) => (r < 1 ? (n >= -1 ? -1 : 0) : n <= -2 ? 1 : 0), note: 'En 0 < |z| < 1: −Σ_{n≥−1} zⁿ. En |z| > 1: Σ_{k≥2} z^{−k}. Misma función, dos series.' },
+  { id: 'esencial', label: 'e^(1/z)', tex: 'f(z)=e^{1/z}', f: (z) => cexp(cinv(z)), a: [0, 0], radii: [0.5, 1, 3], exact: (n) => { if (n > 0) return 0; let f = 1; for (let k = 2; k <= -n; k++) f *= k; return 1 / f; }, note: 'Singularidad esencial: c₋ₖ = 1/k! para todo k ≥ 0.' },
+  { id: 'taylor', label: '1/(1 + z²) (Taylor en 0)', tex: 'f(z)=\\frac1{1+z^2}', f: (z) => cinv([z[0] * z[0] - z[1] * z[1] + 1, 2 * z[0] * z[1]]), a: [0, 0], radii: [0.5, 0.9], exact: (n) => (n >= 0 && n % 2 === 0 ? (n % 4 === 0 ? 1 : -1) : 0), note: 'Taylor Σ(−1)ᵏz²ᵏ con radio 1: los polos ±i están a distancia 1.' },
+];
+/** Suma parcial real de Σ(−1)ᵏx²ᵏ hasta grado 2K. */
+export const taylorInvPartial = (x: number, K: number) => { let s = 0, p = 1; for (let k = 0; k <= K; k++) { s += (k % 2 ? -1 : 1) * p; p *= x * x; } return s; };

@@ -11,7 +11,8 @@ import { bisectSup, stepsFor, SUP_FAMILIES, SEQ_FAMILIES, lastExceedance, SERIES
   polyInner, polyEval, gramSchmidtMonomials, H_FAMILIES, bestPolyApprox, PV_FAMILIES, parsevalPartial, supErrorFourier,
   lebesgueConstant, gibbsPeak, GIBBS_LIMIT, FT_FAMILIES, numericHat, gaussInversion, truncatedInversion,
   plancherelCheck, HZ_FAMILIES, heisenberg, dftNaive, fftRecursive, cabs, DFT_SIGNALS, dftCoefficients,
-  TEST_FNS, deltaAction, derivativeChecks, weakSin, pvAction, nthRoots, cpow, cmul, cdiv, cmod, carg, cexp, HOLO_FAMILIES, directionalQuotients, cauchyRiemann } from '../src/curriculum/experiments';
+  TEST_FNS, deltaAction, derivativeChecks, weakSin, pvAction, nthRoots, cpow, cmul, cdiv, cmod, carg, cexp, HOLO_FAMILIES, directionalQuotients, cauchyRiemann,
+  CX_FAMILIES, circleIntegral, circleExact, cauchyFormula, laurentCoef, LAURENT_FAMILIES, taylorInvPartial } from '../src/curriculum/experiments';
 import { checkNumber as cn } from '../src/curriculum/check';
 
 describe('Sistema pedagógico: integridad', () => {
@@ -511,5 +512,52 @@ describe('fase VII–VIII: distribuciones, complejos y Cauchy–Riemann', () => 
     expect(cn(ex('holomorfas', 'ho-e3').check as any, '5').correct).toBe(true);
     expect(cn(ex('holomorfas', 'ho-e6').check as any, '-1').correct).toBe(true);
     expect(cn(ex('holomorfas', 'ho-e6').check as any, '1').correct).toBe(false);
+  });
+});
+
+describe('fase VIII: Cauchy, Taylor y Laurent', () => {
+  const ex = (u: string, id: string) => UNITS.find((x) => x.id === u)!.exercises.find((e) => e.id === id)!;
+  it('integrales sobre circunferencias coinciden con Cauchy y residuos', () => {
+    const circles: [[number, number], number][] = [[[0, 1], 1], [[0, 0], 2], [[0, -1], 1], [[2, 0], 1], [[0, 0], 0.5]];
+    for (const f of CX_FAMILIES) for (const [a, r] of circles) {
+      if (f.sing.some((p) => Math.abs(Math.hypot(p[0] - a[0], p[1] - a[1]) - r) < 1e-9)) continue;
+      const v = circleIntegral(f.f, a, r, 512), e = circleExact(f.id, a, r);
+      expect(Math.hypot(v[0] - e[0], v[1] - e[1])).toBeLessThan(1e-9);
+    }
+    const rac = CX_FAMILIES.find((f) => f.id === 'racional')!;
+    expect(circleIntegral(rac.f, [0, 1], 1, 512)[0]).toBeCloseTo(Math.PI, 10);
+    expect(circleIntegral(rac.f, [0, 0], 2, 512)[0]).toBeCloseTo(0, 10);
+    // convergencia exponencial de la regla del trapecio
+    const ez = CX_FAMILIES.find((f) => f.id === 'expz')!, e8 = Math.abs(circleIntegral(ez.f, [0, 0], 1, 8)[1] - 2 * Math.PI), e16 = Math.abs(circleIntegral(ez.f, [0, 0], 1, 16)[1] - 2 * Math.PI);
+    expect(e16).toBeLessThan(e8 * 1e-5);
+  });
+  it('fórmula integral de Cauchy para f, f′, f″', () => {
+    const z0: [number, number] = [0.3, 0.2], ez = [Math.exp(0.3) * Math.cos(0.2), Math.exp(0.3) * Math.sin(0.2)];
+    for (const n of [0, 1, 2, 3]) { const v = cauchyFormula((z) => [Math.exp(z[0]) * Math.cos(z[1]), Math.exp(z[0]) * Math.sin(z[1])], z0, n, [0, 0], 1, 64); expect(Math.hypot(v[0] - ez[0], v[1] - ez[1])).toBeLessThan(1e-12); }
+    const sq = (z: [number, number]): [number, number] => [z[0] * z[0] - z[1] * z[1], 2 * z[0] * z[1]];
+    const d1 = cauchyFormula(sq as any, [0.5, -0.4], 1, [0, 0], 1.5, 64); expect(d1[0]).toBeCloseTo(1, 12); expect(d1[1]).toBeCloseTo(-0.8, 12);
+    // desigualdades de Cauchy: |f⁽ⁿ⁾(0)| ≤ n! M / rⁿ para e^z en |z| = 1 (M = e)
+    for (const n of [1, 2, 4]) { const v = cauchyFormula((z) => [Math.exp(z[0]) * Math.cos(z[1]), Math.exp(z[0]) * Math.sin(z[1])], [0, 0], n, [0, 0], 1, 64); let fct = 1; for (let k = 2; k <= n; k++) fct *= k; expect(Math.hypot(v[0], v[1])).toBeLessThanOrEqual(fct * Math.E); }
+  });
+  it('coeficientes de Laurent por contorno y dependencia del anillo', () => {
+    for (const f of LAURENT_FAMILIES) for (const r of f.radii) for (let n = -6; n <= 6; n++) {
+      const c = laurentCoef(f.f, f.a, r, n); expect(Math.hypot(c[0] - f.exact(n, r), c[1])).toBeLessThan(1e-9);
+    }
+    const dp = LAURENT_FAMILIES[0];
+    expect(laurentCoef(dp.f, dp.a, 0.5, -1)[0]).toBeCloseTo(-1, 10); expect(laurentCoef(dp.f, dp.a, 2, -1)[0]).toBeCloseTo(0, 10);
+  });
+  it('serie de 1/(1+x²): converge en |x| < 1, diverge en |x| > 1', () => {
+    expect(taylorInvPartial(0.5, 60)).toBeCloseTo(0.8, 12);
+    expect(Math.abs(taylorInvPartial(1.1, 60))).toBeGreaterThan(10);
+    expect(Math.abs(taylorInvPartial(1.1, 61) - taylorInvPartial(1.1, 60))).toBeGreaterThan(1e3);
+  });
+  it('respuestas de los ejercicios numéricos', () => {
+    expect(cn(ex('cauchy', 'ca-e3').check as any, '17.0795').correct).toBe(true);
+    expect(cn(ex('cauchy', 'ca-e3').check as any, '6.2832').correct).toBe(false);
+    expect(cn(ex('cauchy', 'ca-e6').check as any, '3.14159').correct).toBe(true);
+    expect(cn(ex('laurent', 'la-e3').check as any, '0.16667').correct).toBe(true);
+    expect(cn(ex('laurent', 'la-e3').check as any, '0.5').correct).toBe(false);
+    expect(cn(ex('laurent', 'la-e6').check as any, '1').correct).toBe(true);
+    expect(cn(ex('laurent', 'la-e6').check as any, '-1').correct).toBe(false);
   });
 });
