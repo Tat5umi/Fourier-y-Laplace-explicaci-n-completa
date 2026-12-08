@@ -718,3 +718,44 @@ export const LAURENT_FAMILIES: LaurentFamily[] = [
 ];
 /** Suma parcial real de Σ(−1)ᵏx²ᵏ hasta grado 2K. */
 export const taylorInvPartial = (x: number, K: number) => { let s = 0, p = 1; for (let k = 0; k <= K; k++) { s += (k % 2 ? -1 : 1) * p; p *= x * x; } return s; };
+
+// ---------------------------------------------------------------- residuos
+/** Residuo en un polo de orden m por la fórmula límite, con derivadas por la fórmula de Cauchy sobre un círculo pequeño. */
+export function residueAtPole(f: (z: C2) => C2, a: C2, m: number, rho = 1e-2): C2 {
+  // g(z) = (z − a)^m f(z) es analítica cerca de a; Res = g^{(m−1)}(a)/(m−1)!
+  const g = (z: C2) => cmul(cpow([z[0] - a[0], z[1] - a[1]], m), f(z));
+  const d = cauchyFormula(g, a, m - 1, a, rho, 64);
+  let fact = 1; for (let k = 2; k <= m - 1; k++) fact *= k;
+  return [d[0] / fact, d[1] / fact];
+}
+export interface ResIntegral { id: string; label: string; tex: string; param: { name: string; values: number[] }; exact: (p: number) => number; numeric: (p: number) => number; poles: (p: number) => C2[]; note: string }
+const simp = (g: (t: number) => number, a: number, b: number, n = 200001) => integralSimpson(g, a, b, n);
+export const RES_INTEGRALS: ResIntegral[] = [
+  { id: 'cuarta', label: '∫ dx/(1 + x⁴) en ℝ', tex: '\\int_{-\\infty}^{\\infty}\\frac{dx}{1+x^4}=\\frac{\\pi}{\\sqrt2}', param: { name: '—', values: [0] }, exact: () => Math.PI / Math.SQRT2, numeric: () => simp((t) => { const x = Math.tan(t); return (1 + x * x) / (1 + x ** 4); }, -Math.PI / 2 + 1e-9, Math.PI / 2 - 1e-9), poles: () => [[Math.SQRT1_2, Math.SQRT1_2], [-Math.SQRT1_2, Math.SQRT1_2]], note: 'Semicircunferencia superior: polos e^{iπ/4} y e^{3iπ/4}.' },
+  { id: 'coseno', label: '∫ cos(ax)/(1 + x²) en ℝ', tex: '\\int_{-\\infty}^{\\infty}\\frac{\\cos ax}{1+x^2}dx=\\pi e^{-a}', param: { name: 'a', values: [0.5, 1, 2, 4] }, exact: (a) => Math.PI * Math.exp(-a), numeric: (a) => { const L = 200, g = (x: number) => 1 / (1 + x * x), dg = (x: number) => (-2 * x) / (1 + x * x) ** 2; const tail = -Math.sin(a * L) * g(L) / a - Math.cos(a * L) * dg(L) / (a * a); return 2 * (simp((x) => Math.cos(a * x) * g(x), 0, L, 200001) + tail); }, poles: () => [[0, 1]], note: 'Se integra e^{iaz}/(1+z²): el arco superior se anula (lema de Jordan); polo i.' },
+  { id: 'trig', label: '∫₀^{2π} dθ/(a + cos θ)', tex: '\\int_0^{2\\pi}\\frac{d\\theta}{a+\\cos\\theta}=\\frac{2\\pi}{\\sqrt{a^2-1}}', param: { name: 'a', values: [1.1, 1.5, 2, 5] }, exact: (a) => (2 * Math.PI) / Math.sqrt(a * a - 1), numeric: (a) => simp((t) => 1 / (a + Math.cos(t)), 0, 2 * Math.PI, 20001), poles: (a) => [[-a + Math.sqrt(a * a - 1), 0]], note: 'z = e^{iθ}: integral sobre |z| = 1 de 2/(i(z² + 2az + 1)); un polo dentro.' },
+  { id: 'potencia', label: '∫₀^∞ x^{s−1}/(1 + x) dx', tex: '\\int_0^{\\infty}\\frac{x^{s-1}}{1+x}dx=\\frac{\\pi}{\\sin\\pi s}', param: { name: 's', values: [0.25, 0.5, 0.75] }, exact: (s) => Math.PI / Math.sin(Math.PI * s), numeric: (s) => simp((u) => { const x = Math.exp(u); return x ** s / (1 + x); }, -80, 80, 200001), poles: () => [[-1, 0]], note: 'Contorno «ojo de cerradura» alrededor del corte [0, ∞); residuo en −1: e^{iπ(s−1)}.' },
+];
+
+// ---------------------------------------------------------------- principio del argumento
+export interface ArgFamily { id: string; label: string; tex: string; f: (z: C2) => C2; zeros: C2[]; poles: C2[]; note: string }
+const poly = (cs: number[]) => (z: C2): C2 => { let s: C2 = [0, 0]; for (let k = cs.length - 1; k >= 0; k--) s = [s[0] * z[0] - s[1] * z[1] + cs[k], s[0] * z[1] + s[1] * z[0]]; return s; };
+export const ARG_FAMILIES: ArgFamily[] = [
+  { id: 'rouche', label: 'z⁵ + 3z + 1', tex: 'p(z)=z^5+3z+1', f: poly([1, 3, 0, 0, 0, 1]), zeros: [], poles: [], note: 'Rouché: en |z| = 1 domina 3z (1 cero dentro); en |z| = 2 domina z⁵ (5 ceros).' },
+  { id: 'racional', label: '(z − 0,5)²/(z + 0,3i)', tex: 'f(z)=\\frac{(z-0.5)^2}{z+0.3i}', f: (z) => cdiv(cmul([z[0] - 0.5, z[1]], [z[0] - 0.5, z[1]]), [z[0], z[1] + 0.3]), zeros: [[0.5, 0], [0.5, 0]], poles: [[0, -0.3]], note: 'Cero doble y polo simple: N − P = 2 − 1 = 1 si ambos están dentro.' },
+  { id: 'exp', label: 'e^z − 2', tex: 'f(z)=e^z-2', f: (z) => { const e = cexp(z); return [e[0] - 2, e[1]]; }, zeros: [[Math.log(2), 0]], poles: [], note: 'Ceros ln 2 + 2πik: sólo k = 0 en |z| < 3.' },
+];
+/** Número de vueltas de f(γ) alrededor de 0, con γ(θ) = a + r e^{iθ}, sumando incrementos de argumento. */
+export function windingOfImage(f: (z: C2) => C2, a: C2, r: number, M = 4000) {
+  let total = 0, prev = carg(f([a[0] + r, a[1]]));
+  const pts: C2[] = [];
+  for (let k = 1; k <= M; k++) { const th = (2 * Math.PI * k) / M, w = f([a[0] + r * Math.cos(th), a[1] + r * Math.sin(th)]); pts.push(w); const ar = carg(w); let d = ar - prev; if (d > Math.PI) d -= 2 * Math.PI; if (d < -Math.PI) d += 2 * Math.PI; total += d; prev = ar; }
+  return { winding: total / (2 * Math.PI), image: pts };
+}
+/** Raíces de un polinomio por Durand–Kerner (para contar cuántas caen en un disco). */
+export function polyRoots(cs: number[], iters = 500): C2[] {
+  const n = cs.length - 1, lead = cs[n], p = poly(cs.map((c) => c / lead));
+  let z: C2[] = Array.from({ length: n }, (_, k) => cpow([0.4, 0.9], k));
+  for (let it = 0; it < iters; it++) z = z.map((zi, i) => { let d: C2 = [1, 0]; z.forEach((zj, j) => { if (j !== i) d = cmul(d, [zi[0] - zj[0], zi[1] - zj[1]]); }); const q = cdiv(p(zi), d); return [zi[0] - q[0], zi[1] - q[1]]; });
+  return z;
+}

@@ -595,11 +595,60 @@ Playwright sin errores en escritorio y móvil, claro y oscuro.
 
 Playwright sin errores en escritorio y móvil, claro y oscuro.
 
+## 7m. Fase VIII (continuación): residuos; principio del argumento y Rouché
+
+**Implementado.** Dos unidades más; ya son treinta y dos completas.
+
+- **Residuos y cálculo de integrales.** Contenido:
+  - Teorema de los residuos con índices, probado restando las partes principales.
+  - Fórmulas de residuos en polos.
+  - Integrales racionales sobre ℝ y el lema de Jordan, probado con la desigualdad de concavidad del seno.
+  - Integrales trigonométricas en [0, 2π].
+  - Corte de ramificación: ∫₀^∞ x^{s−1}/(1+x) = π/sin πs.
+  - ζ(2) por residuos con π cot πz, incluida la acotación de cot en los cuadrados.
+  - Ejemplos: ∫ dx/(1+x⁴), la transformada de 1/(1+x²) e ∫ sin x/x con indentación.
+  - Ejercicio integrador: inversión de Laplace como suma de residuos.
+- **Principio del argumento y Rouché.** Contenido:
+  - Residuos de f′/f.
+  - Principio del argumento como número de vueltas de f(γ).
+  - Rouché, por la imagen de 1 + g/f.
+  - Exactamente n raíces, con cota explícita del radio.
+  - Aplicación abierta, por Rouché.
+  - Criterio de Nyquist, por el principio del argumento en el contorno D.
+  - Ejemplos: z⁵ + 3z + 1, z⁷ − 5z³ + 12, eᶻ = 3z, el margen de ganancia de K/(s+1)³ y la estabilidad de un sistema de tercer orden.
+- **Experimentos:**
+  - cuatro integrales reales por cuadratura frente a la fórmula de residuos (diferencias de 10⁻⁸ o menos), y residuos por la fórmula límite;
+  - curva imagen f(γ), vueltas numéricas frente a ceros − polos (raíces por Durand–Kerner), y verificación de la hipótesis de Rouché.
+
+**Verificación bibliográfica y limitaciones.**
+
+- **Apostol, texto completo:**
+  - §16.21 (pp. 558–560), con las fórmulas para polos simples y dobles;
+  - teorema 16.34 (p. 560);
+  - teorema 16.35 (p. 561);
+  - teoremas 16.36–16.37 (pp. 563–564);
+  - teorema 16.30, aplicación abierta (p. 553).
+- **Churchill:** cap. 6 §53–57 y cap. 7 §58–63, con Rouché en §63 (pp. 230–233) y la inversa de Laplace en §62.
+- **Oppenheim:** §11.4, Nyquist (pp. 846–847), comprobado sólo en el índice.
+- **Diferencias señaladas:**
+  - Apostol da fórmulas de residuo sólo para polos de orden 1 y 2.
+  - Apostol prueba la aplicación abierta con el módulo mínimo; aquí se usa Rouché, que además da el número de preimágenes.
+  - Churchill prueba Rouché con la familia f + tg.
+  - El criterio de Nyquist (con la orientación precisa) y la cota de raíces son del laboratorio.
+
+**Pruebas:** 175/175 en Vitest. Las cuatro nuevas cubren:
+- integrales reales frente a residuos;
+- residuos por la fórmula límite, incluido 1/(1+z⁴);
+- vueltas = ceros − polos en cinco casos, Rouché para z⁷ − 5z³ + 12 y el cruce de Nyquist en −1;
+- las respuestas de los ejercicios.
+
+Playwright sin errores en escritorio y móvil, claro y oscuro.
+
 ## 8. Pendiente (fases siguientes)
 
 1. Señales: promediado de Welch, señal analítica (Hilbert), wavelets.
 2. Laplace: comparación de inversión con datos ruidosos (mal condicionamiento).
-3. Variable compleja (fase VIII): residuos y cálculo de integrales, principio del argumento y Rouché, inversión de Bromwich. Después: bloque VII de análisis funcional (operadores, teoremas fundamentales, espectral), Laplace y EDP. Variable compleja: fase VIII.
+3. Variable compleja (fase VIII): sólo falta la inversión de Bromwich, que depende de la unidad de existencia de la transformada de Laplace (bloque IX). Después: bloque VII de análisis funcional (operadores, teoremas fundamentales, espectral), Laplace y EDP. Variable compleja: fase VIII.
 4. EDP: dos dimensiones dependientes del tiempo (calor y ondas en el rectángulo), elementos finitos.
 5. Modo examen: problemas con parámetros aleatorios, corrección automática y pistas graduales.
 6. Entrada matemática visual (MathLive), si las pruebas con usuarios lo justifican.

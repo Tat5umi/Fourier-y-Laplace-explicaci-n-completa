@@ -23,7 +23,8 @@ import { SUP_FAMILIES, bisectSup, stepsFor, SEQ_FAMILIES, lastExceedance, tailOs
   lebesgueConstant, gibbsPeak, GIBBS_LIMIT, FT_FAMILIES, numericHat, gaussInversion, truncatedInversion,
   plancherelCheck, HZ_FAMILIES, heisenberg, dftNaive, fftRecursive, cabs, DFT_SIGNALS, dftCoefficients,
   TEST_FNS, deltaAction, derivativeChecks, weakSin, pvAction, type DeltaApprox, nthRoots, cpow, cmul, cmod, carg, ROOT_TARGETS, HOLO_FAMILIES, directionalQuotients, cauchyRiemann, type C2,
-  CX_FAMILIES, circleIntegral, circleExact, cauchyFormula, laurentCoef, LAURENT_FAMILIES, taylorInvPartial, cexp } from '../curriculum/experiments';
+  CX_FAMILIES, circleIntegral, circleExact, cauchyFormula, laurentCoef, LAURENT_FAMILIES, taylorInvPartial, cexp,
+  RES_INTEGRALS, residueAtPole, ARG_FAMILIES, windingOfImage, polyRoots, cdiv } from '../curriculum/experiments';
 
 // ---------------------------------------------------------------- referencias
 const VERIF: Record<Ref['verified'], { label: string; title: string }> = {
@@ -195,7 +196,7 @@ export function ExperimentPanel({ x }: { x: Experiment }) {
       <dl className="exp-meta">
         <dt>Qué se estudia</dt><dd><Md as="span">{x.studies}</Md></dd><dt>Hipótesis del cálculo</dt><dd><Md as="span">{x.hypotheses}</Md></dd><dt>Qué puedes cambiar</dt><dd><Md as="span">{x.params}</Md></dd><dt>Qué se espera ver</dt><dd><Md as="span">{x.expected}</Md></dd>
       </dl>
-      {x.id === 'supremo' ? <SupWidget /> : x.id === 'sucesion' ? <SeqWidget /> : x.id === 'serie' ? <SeriesWidget /> : x.id === 'metricas' ? <MetricWidget /> : x.id === 'delta' ? <DeltaWidget /> : x.id === 'uniforme' ? <UniformWidget /> : x.id === 'derivada' ? <DiffWidget /> : x.id === 'riemann' ? <DarbouxWidget /> : x.id === 'intercambio' ? <InterchangeWidget /> : x.id === 'potencias' ? <PowerWidget /> : x.id === 'compacidad' ? <CoverWidget /> : x.id === 'contraccion' ? <FixedPointWidget /> : x.id === 'aproximacion' ? <ApproxWidget /> : x.id === 'medidacero' ? <NullSetWidget /> : x.id === 'lebesgue' ? <LayerWidget /> : x.id === 'convergencia' ? <ConvergenceWidget /> : x.id === 'fubini' ? <FubiniWidget /> : x.id === 'normas' ? <NormsWidget /> : x.id === 'hilbert' ? <HilbertWidget /> : x.id === 'parseval' ? <ParsevalWidget /> : x.id === 'nucleos' ? <KernelsWidget /> : x.id === 'transformada' ? <TransformWidget /> : x.id === 'plancherel' ? <PlancherelWidget /> : x.id === 'dft' ? <DftWidget /> : x.id === 'distribuciones' ? <DistWidget /> : x.id === 'complejos' ? <ComplexWidget /> : x.id === 'cauchyriemann' ? <CRWidget /> : x.id === 'contorno' ? <ContourWidget /> : x.id === 'laurent' ? <LaurentWidget /> : <LpWidget />}
+      {x.id === 'supremo' ? <SupWidget /> : x.id === 'sucesion' ? <SeqWidget /> : x.id === 'serie' ? <SeriesWidget /> : x.id === 'metricas' ? <MetricWidget /> : x.id === 'delta' ? <DeltaWidget /> : x.id === 'uniforme' ? <UniformWidget /> : x.id === 'derivada' ? <DiffWidget /> : x.id === 'riemann' ? <DarbouxWidget /> : x.id === 'intercambio' ? <InterchangeWidget /> : x.id === 'potencias' ? <PowerWidget /> : x.id === 'compacidad' ? <CoverWidget /> : x.id === 'contraccion' ? <FixedPointWidget /> : x.id === 'aproximacion' ? <ApproxWidget /> : x.id === 'medidacero' ? <NullSetWidget /> : x.id === 'lebesgue' ? <LayerWidget /> : x.id === 'convergencia' ? <ConvergenceWidget /> : x.id === 'fubini' ? <FubiniWidget /> : x.id === 'normas' ? <NormsWidget /> : x.id === 'hilbert' ? <HilbertWidget /> : x.id === 'parseval' ? <ParsevalWidget /> : x.id === 'nucleos' ? <KernelsWidget /> : x.id === 'transformada' ? <TransformWidget /> : x.id === 'plancherel' ? <PlancherelWidget /> : x.id === 'dft' ? <DftWidget /> : x.id === 'distribuciones' ? <DistWidget /> : x.id === 'complejos' ? <ComplexWidget /> : x.id === 'cauchyriemann' ? <CRWidget /> : x.id === 'contorno' ? <ContourWidget /> : x.id === 'laurent' ? <LaurentWidget /> : x.id === 'residuos' ? <ResiduesWidget /> : x.id === 'argumento' ? <ArgumentWidget /> : <LpWidget />}
       <dl className="exp-meta">
         <dt>Conclusión válida</dt><dd><Md as="span">{x.conclusion}</Md></dd>
         <dt className="warn-dt">Lo que la simulación no permite concluir</dt><dd><Md as="span">{x.cannotConclude}</Md></dd>
@@ -1173,6 +1174,76 @@ function LaurentWidget() {
       <table className="metrics"><tbody>
         <tr><th>máx |cₙ − exacto|, |n| ≤ 6</th><td>{Math.max(...cs.map((c, i) => Math.hypot(c[0] - f.exact(ns[i], r), c[1]))).toExponential(2)}</td><td className="note">512 nodos sobre |z| = {r}</td></tr>
         <tr><th>residuo c₋₁</th><td>{cs[5][0].toFixed(8)}</td><td className="note">∮ f = 2πi·c₋₁ sobre |z| = {r}</td></tr>
+      </tbody></table>
+    </div>
+  );
+}
+
+function ResiduesWidget() {
+  const [id, setId] = useState('coseno'), t = theme();
+  const I = RES_INTEGRALS.find((q) => q.id === id)!;
+  const rows = useMemo(() => I.param.values.map((p) => { const ex = I.exact(p), nu = I.numeric(p); return { p, ex, nu, err: Math.abs(nu - ex) }; }), [I]);
+  const pv = I.param.values, curve = I.param.name === '—' ? [] : Array.from({ length: 60 }, (_, k) => pv[0] + (k / 59) * (pv[pv.length - 1] - pv[0]));
+  const res1 = residueAtPole((z) => cdiv([1, 0], [z[0] * z[0] - z[1] * z[1] + 1, 2 * z[0] * z[1]]), [0, 1], 1);
+  const res2 = residueAtPole((z) => cdiv(cexp(z), cmul(z, z)), [0, 0], 2);
+  const poles = I.poles(pv[Math.min(1, pv.length - 1)]);
+  return (
+    <div className="widget">
+      <div className="row3">
+        <label className="select">Integral<select value={id} onChange={(e) => setId(e.target.value)}>{RES_INTEGRALS.map((q) => <option key={q.id} value={q.id}>{q.label}</option>)}</select></label>
+      </div>
+      <p className="note"><Tex tex={I.tex} />. <Md as="span">{I.note}</Md></p>
+      <div className="row2">
+        <Plot ariaLabel="valor exacto según el parámetro" height={240} data={curve.length ? [
+          { x: curve, y: curve.map(I.exact), mode: 'lines', name: 'fórmula por residuos', line: { color: t.c1 } },
+          { x: rows.map((r) => r.p), y: rows.map((r) => r.nu), mode: 'markers', name: 'cuadratura', marker: { color: t.c3, size: 9 } }] : [{ x: [0], y: [rows[0].ex], mode: 'markers', name: 'valor', marker: { color: t.c1, size: 10 } }]}
+          layout={{ xaxis: { title: I.param.name } }} />
+        <Plot ariaLabel="polos relevantes" height={240} data={[{ x: poles.map((q) => q[0]), y: poles.map((q) => q[1]), mode: 'markers', name: 'polos que cuentan', marker: { color: t.c3, size: 11, symbol: 'x' } }, { x: [-2.5, 2.5], y: [0, 0], mode: 'lines', name: 'eje real', line: { color: t.axis } }]}
+          layout={{ xaxis: { title: 'Re', range: [-2.5, 2.5], scaleanchor: 'y' }, yaxis: { title: 'Im', range: [-1.5, 1.5] } }} />
+      </div>
+      <table className="metrics"><tbody>
+        <tr><th>{I.param.name}</th><td>residuos</td><td>cuadratura</td><td className="note">diferencia</td></tr>
+        {rows.map((r) => <tr key={r.p}><th>{I.param.name === '—' ? '' : r.p}</th><td>{r.ex.toFixed(10)}</td><td>{r.nu.toFixed(10)}</td><td className="note">{r.err.toExponential(1)}</td></tr>)}
+        <tr><th>Res(1/(1+z²), i)</th><td colSpan={3}>{res1[0].toFixed(8)} {res1[1] >= 0 ? '+' : '−'} {Math.abs(res1[1]).toFixed(8)}i (exacto −0,5i)</td></tr>
+        <tr><th>Res(eᶻ/z², 0)</th><td colSpan={3}>{res2[0].toFixed(8)} {res2[1] >= 0 ? '+' : '−'} {Math.abs(res2[1]).toFixed(8)}i (exacto 1)</td></tr>
+      </tbody></table>
+    </div>
+  );
+}
+
+function ArgumentWidget() {
+  const [fam, setFam] = useState('rouche'), [r, setR] = useState(1), t = theme();
+  const f = ARG_FAMILIES.find((q) => q.id === fam)!;
+  const res = useMemo(() => windingOfImage(f.f, [0, 0], r), [f, r]);
+  const zs = useMemo(() => (f.id === 'rouche' ? polyRoots([1, 3, 0, 0, 0, 1]) : f.zeros), [f]);
+  const inside = (p: C2) => Math.hypot(p[0], p[1]) < r;
+  const N = zs.filter(inside).length, P = f.poles.filter(inside).length;
+  const th = Array.from({ length: 201 }, (_, i) => (2 * Math.PI * i) / 200);
+  const rouche = f.id === 'rouche' ? (() => { const vals = th.map((a) => { const z: C2 = [r * Math.cos(a), r * Math.sin(a)]; const z5 = cpow(z, 5); return { big: r === 1 ? 3 * r : cmod(z5), small: r === 1 ? cmod([z5[0] + 1, z5[1]]) : cmod([3 * z[0] + 1, 3 * z[1]]) }; }); return { minBig: Math.min(...vals.map((v) => v.big)), maxSmall: Math.max(...vals.map((v) => v.small)) }; })() : null;
+  const step = Math.max(1, Math.floor(res.image.length / 800));
+  const img = res.image.filter((_, i) => i % step === 0);
+  return (
+    <div className="widget">
+      <div className="row3">
+        <label className="select">Función<select value={fam} onChange={(e) => setFam(e.target.value)}>{ARG_FAMILIES.map((q) => <option key={q.id} value={q.id}>{q.label}</option>)}</select></label>
+        <label className="select">Radio de |z| = r<select value={r} onChange={(e) => setR(+e.target.value)}>{[0.4, 1, 2, 3].map((v) => <option key={v} value={v}>{v}</option>)}</select></label>
+      </div>
+      <p className="note"><Tex tex={f.tex} />. <Md as="span">{f.note}</Md></p>
+      <div className="row2">
+        <Plot ariaLabel="contorno, ceros y polos" height={250} data={[
+          { x: th.map((a) => r * Math.cos(a)), y: th.map((a) => r * Math.sin(a)), mode: 'lines', name: `|z| = ${r}`, line: { color: t.c1 } },
+          { x: zs.map((p) => p[0]), y: zs.map((p) => p[1]), mode: 'markers', name: 'ceros', marker: { color: t.c2, size: 9 } },
+          { x: f.poles.map((p) => p[0]), y: f.poles.map((p) => p[1]), mode: 'markers', name: 'polos', marker: { color: t.c3, size: 10, symbol: 'x' } }]}
+          layout={{ xaxis: { title: 'Re', scaleanchor: 'y' }, yaxis: { title: 'Im' } }} />
+        <Plot ariaLabel="curva imagen" height={250} data={[
+          { x: img.map((w) => w[0]), y: img.map((w) => w[1]), mode: 'lines', name: 'f(γ)', line: { color: t.c1 } },
+          { x: [0], y: [0], mode: 'markers', name: '0', marker: { color: t.c3, size: 10 } }]}
+          layout={{ xaxis: { title: 'Re f', scaleanchor: 'y' }, yaxis: { title: 'Im f' } }} />
+      </div>
+      <table className="metrics"><tbody>
+        <tr><th>vueltas de f(γ) alrededor de 0</th><td>{res.winding.toFixed(6)}</td><td className="note">suma de incrementos de argumento / 2π</td></tr>
+        <tr><th>ceros − polos dentro</th><td>{N} − {P} = {N - P}</td><td className="note">{f.id === 'rouche' ? 'raíces por Durand–Kerner' : 'conocidos'}</td></tr>
+        {rouche && <tr><th>Rouché</th><td colSpan={2}>{r === 1 ? 'mín |3z|' : 'mín |z⁵|'} = {rouche.minBig.toFixed(3)} frente a {r === 1 ? 'máx |z⁵ + 1|' : 'máx |3z + 1|'} = {rouche.maxSmall.toFixed(3)} {rouche.minBig > rouche.maxSmall ? '✓' : '✗ (no aplica con esta descomposición)'}</td></tr>}
       </tbody></table>
     </div>
   );

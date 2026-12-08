@@ -12,7 +12,8 @@ import { bisectSup, stepsFor, SUP_FAMILIES, SEQ_FAMILIES, lastExceedance, SERIES
   lebesgueConstant, gibbsPeak, GIBBS_LIMIT, FT_FAMILIES, numericHat, gaussInversion, truncatedInversion,
   plancherelCheck, HZ_FAMILIES, heisenberg, dftNaive, fftRecursive, cabs, DFT_SIGNALS, dftCoefficients,
   TEST_FNS, deltaAction, derivativeChecks, weakSin, pvAction, nthRoots, cpow, cmul, cdiv, cmod, carg, cexp, HOLO_FAMILIES, directionalQuotients, cauchyRiemann,
-  CX_FAMILIES, circleIntegral, circleExact, cauchyFormula, laurentCoef, LAURENT_FAMILIES, taylorInvPartial } from '../src/curriculum/experiments';
+  CX_FAMILIES, circleIntegral, circleExact, cauchyFormula, laurentCoef, LAURENT_FAMILIES, taylorInvPartial,
+  RES_INTEGRALS, residueAtPole, ARG_FAMILIES, windingOfImage, polyRoots } from '../src/curriculum/experiments';
 import { checkNumber as cn } from '../src/curriculum/check';
 
 describe('Sistema pedagógico: integridad', () => {
@@ -559,5 +560,46 @@ describe('fase VIII: Cauchy, Taylor y Laurent', () => {
     expect(cn(ex('laurent', 'la-e3').check as any, '0.5').correct).toBe(false);
     expect(cn(ex('laurent', 'la-e6').check as any, '1').correct).toBe(true);
     expect(cn(ex('laurent', 'la-e6').check as any, '-1').correct).toBe(false);
+  });
+});
+
+describe('fase VIII: residuos y principio del argumento', () => {
+  const ex = (u: string, id: string) => UNITS.find((x) => x.id === u)!.exercises.find((e) => e.id === id)!;
+  it('integrales reales por residuos coinciden con la cuadratura', () => {
+    for (const I of RES_INTEGRALS) for (const p of I.param.values) expect(Math.abs(I.numeric(p) - I.exact(p))).toBeLessThan(1e-6);
+    expect(RES_INTEGRALS[0].exact(0)).toBeCloseTo(Math.PI / Math.SQRT2, 14);
+    const pot = RES_INTEGRALS.find((q) => q.id === 'potencia')!; expect(pot.exact(0.25)).toBeCloseTo(pot.exact(0.75), 12);
+  });
+  it('residuos en polos por la fórmula límite', () => {
+    const r1 = residueAtPole((z) => cdiv([1, 0], [z[0] * z[0] - z[1] * z[1] + 1, 2 * z[0] * z[1]]), [0, 1], 1); expect(r1[0]).toBeCloseTo(0, 10); expect(r1[1]).toBeCloseTo(-0.5, 10);
+    const r2 = residueAtPole((z) => cdiv(cexp(z), cmul(z, z)), [0, 0], 2); expect(r2[0]).toBeCloseTo(1, 10);
+    const r3 = residueAtPole((z) => cdiv([1, 0], cmul(z, cmul(z, [z[0] - 1, z[1]]))), [0, 0], 2); expect(r3[0]).toBeCloseTo(-1, 10);
+    // 1/(1+z⁴) en e^{iπ/4}: −z/4
+    const z1: [number, number] = [Math.SQRT1_2, Math.SQRT1_2], r4 = residueAtPole((z) => { const z2 = cmul(z, z); return cdiv([1, 0], [cmul(z2, z2)[0] + 1, cmul(z2, z2)[1]]); }, z1, 1);
+    expect(r4[0]).toBeCloseTo(-z1[0] / 4, 9); expect(r4[1]).toBeCloseTo(-z1[1] / 4, 9);
+  });
+  it('principio del argumento: vueltas = ceros − polos', () => {
+    const roots = polyRoots([1, 3, 0, 0, 0, 1]);
+    for (const z of roots) { const p = [1, 3, 0, 0, 0, 1].reduceRight<[number, number]>((acc, c) => [acc[0] * z[0] - acc[1] * z[1] + c, acc[0] * z[1] + acc[1] * z[0]], [0, 0]); expect(Math.hypot(p[0], p[1])).toBeLessThan(1e-10); }
+    const P = ARG_FAMILIES[0];
+    expect(Math.round(windingOfImage(P.f, [0, 0], 1).winding)).toBe(roots.filter((z) => Math.hypot(z[0], z[1]) < 1).length);
+    expect(Math.round(windingOfImage(P.f, [0, 0], 2).winding)).toBe(5);
+    const R = ARG_FAMILIES[1];
+    expect(windingOfImage(R.f, [0, 0], 1).winding).toBeCloseTo(1, 6); expect(windingOfImage(R.f, [0, 0], 0.4).winding).toBeCloseTo(-1, 6);
+    const E2 = ARG_FAMILIES[2]; expect(windingOfImage(E2.f, [0, 0], 3).winding).toBeCloseTo(1, 6); expect(windingOfImage(E2.f, [0, 0], 0.5).winding).toBeCloseTo(0, 6);
+    // Rouché: z⁷ − 5z³ + 12 tiene 0 ceros en |z| < 1 y 7 en |z| < 2
+    const q = (z: [number, number]): [number, number] => { const z3 = cpow(z, 3), z7 = cpow(z, 7); return [z7[0] - 5 * z3[0] + 12, z7[1] - 5 * z3[1]]; };
+    expect(windingOfImage(q, [0, 0], 1).winding).toBeCloseTo(0, 6); expect(windingOfImage(q, [0, 0], 2).winding).toBeCloseTo(7, 6);
+    // Nyquist: K/(s+1)^3 cruza el eje real negativo en −K/8
+    const L = (w: number, K: number) => cdiv([K, 0], cpow([1, w], 3)); const c = L(Math.sqrt(3), 8); expect(c[0]).toBeCloseTo(-1, 10); expect(c[1]).toBeCloseTo(0, 10);
+  });
+  it('respuestas de los ejercicios numéricos', () => {
+    expect(cn(ex('residuos', 're-e3').check as any, '0.4252').correct).toBe(true);
+    expect(cn(ex('residuos', 're-e3').check as any, '23.21').correct).toBe(false);
+    expect(cn(ex('residuos', 're-e6').check as any, '3.1416').correct).toBe(true);
+    expect(cn(ex('argumento', 'ar-e3').check as any, '7').correct).toBe(true);
+    expect(cn(ex('argumento', 'ar-e3').check as any, '3').correct).toBe(false);
+    expect(cn(ex('argumento', 'ar-e6').check as any, '-1').correct).toBe(true);
+    expect(cn(ex('argumento', 'ar-e6').check as any, '1').correct).toBe(false);
   });
 });
