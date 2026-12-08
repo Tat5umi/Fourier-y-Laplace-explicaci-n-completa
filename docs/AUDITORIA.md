@@ -690,11 +690,46 @@ Playwright sin errores en escritorio y móvil, claro y oscuro.
 
 Playwright sin errores en escritorio y móvil, claro y oscuro.
 
+## 7o. Bloque IX–X: propiedades de Laplace (convolución) y EDO
+
+**Unidades nuevas:** `laplace_prop` (bloque IX) y `edo` (bloque X). Total: 36 unidades completas.
+
+**laplace_prop**
+- Teoremas: convolución (Tonelli + Fubini), transformada de la integral, funciones periódicas, impulso como límite débil, valores inicial y final, transformación término a término de series.
+- Experimento `convolucion`: f∗g por trapecio frente a la inversa exacta de FG en cuatro pares, y sF(s) en s → ∞ y s → 0. El par sin ∗ sin muestra que sF(s) → 0 aunque sin t no tenga límite.
+
+**edo**
+- Teoremas: Picard–Lindelöf (prueba con la norma de Bielecki), Grönwall y dependencia continua, existencia global de sistemas lineales, exponencial de matrices y variación de parámetros, estabilidad por autovalores (prueba por residuos de e^{st}(sI − A)^{−1}).
+- Experimento `edo`: iteraciones de Picard para y′ = y, y′ = y², y′ = √|y| (no unicidad) e y′ = sin y; separación de soluciones frente a la cota de Grönwall.
+
+**Verificación bibliográfica (Boyce por OCR; página del PDF = página impresa)**
+
+| Resultado | Boyce | Nivel | Diferencia con el laboratorio |
+|---|---|---|---|
+| Existencia y unicidad | T2.11.1, p. 112; prueba pp. 113–116 | texto (OCR) | Boyce: escalar, local, iteraciones con serie mayorante. Aquí: sistemas, Banach + norma de Bielecki, versión global. |
+| Sistemas lineales | T7.4.1–7.4.2, pp. 384–385 | texto (OCR) | Igual contenido; la prueba de existencia global se deriva aquí de Picard. |
+| Estabilidad | T9.3.1, p. 495 | texto (OCR) | Boyce: n = 2, por plano fase. Aquí: n arbitrario, cota de ‖e^{tA}‖ por residuos. |
+| Convolución | T6.6.1, p. 345 | texto (OCR) | Boyce: funciones continuas a trozos de orden exponencial. Aquí: L¹ con peso y Fubini. |
+| Escalón e impulso | §6.3–6.5 | índice | — |
+| Exponencial de matrices | §7.5–7.9 | índice (salvo p. 388) | — |
+
+- Schiff: convolución T2.39 (p. 92), periódicas T2.4 (p. 47), valores límite T2.34–2.36 (pp. 88–89), series T1.18 (p. 18), con páginas comprobadas por cabecera.
+- **Corrección de §7n:** allí dije que el texto de Boyce «no contiene Laplace». Era un efecto del escaneo (sin capa de texto). Por OCR, el cap. 6 (p. 309) trata Laplace; la cita retirada en `bromwich` no se repuso porque Boyce no desarrolla la fórmula de Bromwich, sólo fracciones simples.
+- **Se cita sin prueba:** el ejemplo de Vinograd (autovalores negativos con A(t) variable y soluciones no acotadas).
+
+**Pruebas:** 182/182 en Vitest. Las cuatro nuevas cubren:
+- convolución numérica frente a la exacta, conmutatividad y (sin ∗ sin)(π) = π/2;
+- valores inicial y final, y el caso oscilante;
+- Picard: polinomios de Taylor, error decreciente, explosión, iteraciones nulas para √|y|, soluciones exactas, cota de Grönwall;
+- e^{tA} del ejemplo frente a Euler fino, y las respuestas de los ejercicios.
+
+Playwright sin errores de KaTeX ni desbordamiento en escritorio y móvil, claro y oscuro.
+
 ## 8. Pendiente (fases siguientes)
 
 1. Señales: promediado de Welch, señal analítica (Hilbert), wavelets.
 2. Laplace: comparación de inversión con datos ruidosos (mal condicionamiento).
-3. Variable compleja (fase VIII): completa. Siguiente: resto del bloque IX (propiedades, convolución, Laplace en EDO) y fase IX del plan (EDP 2D y FEM). Después: bloque VII de análisis funcional (operadores, teoremas fundamentales, espectral), Laplace y EDP. Variable compleja: fase VIII.
+3. Variable compleja (fase VIII): completa. Bloque IX: falta `laplace_edo`. Bloque X: hecho `edo`; faltan Sturm–Liouville, calor y ondas, Green, numérico y Sobolev. Luego fase IX del plan (EDP 2D y FEM). Después: bloque VII de análisis funcional (operadores, teoremas fundamentales, espectral), Laplace y EDP. Variable compleja: fase VIII.
 4. EDP: dos dimensiones dependientes del tiempo (calor y ondas en el rectángulo), elementos finitos.
 5. Modo examen: problemas con parámetros aleatorios, corrección automática y pistas graduales.
 6. Entrada matemática visual (MathLive), si las pruebas con usuarios lo justifican.

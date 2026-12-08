@@ -798,3 +798,47 @@ export function bromwichResidues(fam: BromFamily, t: number) {
   for (const p of fam.poles) { const r = residueAtPole((s) => cmul(cexp([s[0] * t, s[1] * t]), fam.F(s)), p, fam.id === 'rampa' ? 2 : 1); sum += r[0]; }
   return sum;
 }
+
+// ---------------------------------------------------------------- convolución (Laplace)
+export interface ConvPair { id: string; label: string; tex: string; f: (t: number) => number; g: (t: number) => number; exact: (t: number) => number; sF: (s: number) => number; f0: number; fInf: number | null; note: string }
+const H = (t: number) => (t > 0 ? 1 : t === 0 ? 0.5 : 0);
+export const CONV_PAIRS: ConvPair[] = [
+  { id: 'expo', label: 'e^(−t) ∗ e^(−2t)', tex: 'e^{-t}*e^{-2t}=e^{-t}-e^{-2t}', f: (t) => Math.exp(-t), g: (t) => Math.exp(-2 * t), exact: (t) => Math.exp(-t) - Math.exp(-2 * t), sF: (s) => s / (s + 1), f0: 1, fInf: 0, note: '$FG=\\frac1{(s+1)(s+2)}$; fracciones simples.' },
+  { id: 'senos', label: 'sin ∗ sin', tex: '\\sin*\\sin=\\tfrac12(\\sin t-t\\cos t)', f: Math.sin, g: Math.sin, exact: (t) => (Math.sin(t) - t * Math.cos(t)) / 2, sF: (s) => s / (s * s + 1), f0: 0, fInf: null, note: '$FG=\\frac1{(s^2+1)^2}$: polo doble en $\\pm i$, resonancia (crecimiento lineal). $\\sin t$ no tiene límite en $\\infty$: el valor final no se aplica aunque $sF(s)\\to0$.' },
+  { id: 'escalon', label: '1 ∗ cos', tex: '1*\\cos=\\sin t', f: () => 1, g: Math.cos, exact: Math.sin, sF: () => 1, f0: 1, fInf: 1, note: 'Convolucionar con el escalón es integrar: $FG=\\frac1s\\cdot\\frac{s}{s^2+1}$.' },
+  { id: 'retardo', label: 'H(t−1) ∗ e^(−t)', tex: 'H(t-1)*e^{-t}=H(t-1)\\,(1-e^{-(t-1)})', f: (t) => H(t - 1), g: (t) => Math.exp(-t), exact: (t) => (t > 1 ? 1 - Math.exp(-(t - 1)) : 0), sF: (s) => Math.exp(-s), f0: 0, fInf: 1, note: '$FG=\\frac{e^{-s}}{s(s+1)}$: el retardo se traslada. El salto de $H$ hace que la cuadratura sea sólo $O(h)$.' },
+];
+/** (f∗g)(t) por la regla del trapecio con n subintervalos. */
+export function convolveAt(p: ConvPair, t: number, n = 400) {
+  if (t <= 0) return 0;
+  const h = t / n; let s = 0;
+  for (let i = 0; i <= n; i++) { const tau = i * h, w = i === 0 || i === n ? 0.5 : 1; s += w * p.f(tau) * p.g(t - tau); }
+  return s * h;
+}
+/** sF(s) en s grande y pequeño, frente a f(0⁺) y f(∞). */
+export function valueLimits(p: ConvPair) { return { sBig: p.sF(1e6), sSmall: p.sF(1e-6), f0: p.f0, fInf: p.fInf }; }
+
+// ---------------------------------------------------------------- EDO: Picard
+export interface OdeFamily { id: string; label: string; tex: string; f: (t: number, y: number) => number; y0: number; T: number; exact: (t: number, y0?: number) => number; L: number | null; note: string }
+export const ODE_FAMILIES: OdeFamily[] = [
+  { id: 'lineal', label: "y′ = y, y(0) = 1", tex: "y'=y,\\ y(0)=1", f: (_t, y) => y, y0: 1, T: 1.6, exact: (t, y0 = 1) => y0 * Math.exp(t), L: 1, note: 'Las iteraciones son los polinomios de Taylor de $e^t$.' },
+  { id: 'cuadrado', label: "y′ = y², y(0) = 1", tex: "y'=y^2,\\ y(0)=1", f: (_t, y) => y * y, y0: 1, T: 0.9, exact: (t, y0 = 1) => y0 / (1 - y0 * t), L: null, note: 'Explota en $t=1$. Picard local sólo garantiza $|t|\\le\\frac14$; las iteraciones convergen cada vez más despacio cerca de $1$.' },
+  { id: 'raiz', label: "y′ = √|y|, y(0) = 0", tex: "y'=\\sqrt{|y|},\\ y(0)=0", f: (_t, y) => Math.sqrt(Math.abs(y)), y0: 0, T: 2, exact: (t) => (t * t) / 4, L: null, note: 'No es Lipschitz en $0$: $y\\equiv0$ e $y=\\frac{t^2}4$ son ambas soluciones. Las iteraciones desde $0$ se quedan en $0$; la curva «exacta» dibujada es la otra solución.' },
+  { id: 'seno', label: "y′ = sin y, y(0) = 1", tex: "y'=\\sin y,\\ y(0)=1", f: (_t, y) => Math.sin(y), y0: 1, T: 5, exact: (t, y0 = 1) => 2 * Math.atan(Math.tan(y0 / 2) * Math.exp(t)), L: 1, note: 'Lipschitz con $L=1$; las soluciones tienden al equilibrio estable $\\pi$.' },
+];
+/** Iteraciones de Picard y_0, …, y_k en una malla de n+1 puntos de [0, T] (trapecio acumulado). */
+export function picardIterates(fam: OdeFamily, k: number, n = 800) {
+  const h = fam.T / n, ts = Array.from({ length: n + 1 }, (_, i) => i * h);
+  let y = ts.map(() => fam.y0); const out = [y];
+  for (let j = 0; j < k; j++) {
+    const fv = ts.map((t, i) => fam.f(t, y[i])), ny = [fam.y0];
+    for (let i = 1; i <= n; i++) ny.push(ny[i - 1] + (h / 2) * (fv[i - 1] + fv[i]));
+    y = ny; out.push(y);
+  }
+  return { ts, iterates: out };
+}
+/** Separación de dos soluciones exactas de y′ = sin y frente a la cota de Grönwall δe^t. */
+export function gronwallSeparation(delta: number, ts: number[]) {
+  const s = ODE_FAMILIES.find((q) => q.id === 'seno')!;
+  return ts.map((t) => ({ t, sep: Math.abs(s.exact(t, 1 + delta) - s.exact(t, 1)), bound: delta * Math.exp(t) }));
+}

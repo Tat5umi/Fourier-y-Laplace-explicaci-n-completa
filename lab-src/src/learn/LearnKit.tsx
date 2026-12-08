@@ -25,7 +25,8 @@ import { SUP_FAMILIES, bisectSup, stepsFor, SEQ_FAMILIES, lastExceedance, tailOs
   TEST_FNS, deltaAction, derivativeChecks, weakSin, pvAction, type DeltaApprox, nthRoots, cpow, cmul, cmod, carg, ROOT_TARGETS, HOLO_FAMILIES, directionalQuotients, cauchyRiemann, type C2,
   CX_FAMILIES, circleIntegral, circleExact, cauchyFormula, laurentCoef, LAURENT_FAMILIES, taylorInvPartial, cexp,
   RES_INTEGRALS, residueAtPole, ARG_FAMILIES, windingOfImage, polyRoots, cdiv,
-  L_FAMILIES_T, laplaceTruncated, BROM_FAMILIES, bromwichTruncated, bromwichResidues } from '../curriculum/experiments';
+  L_FAMILIES_T, laplaceTruncated, BROM_FAMILIES, bromwichTruncated, bromwichResidues,
+  CONV_PAIRS, convolveAt, valueLimits, ODE_FAMILIES, picardIterates, gronwallSeparation } from '../curriculum/experiments';
 
 // ---------------------------------------------------------------- referencias
 const VERIF: Record<Ref['verified'], { label: string; title: string }> = {
@@ -197,7 +198,7 @@ export function ExperimentPanel({ x }: { x: Experiment }) {
       <dl className="exp-meta">
         <dt>Qué se estudia</dt><dd><Md as="span">{x.studies}</Md></dd><dt>Hipótesis del cálculo</dt><dd><Md as="span">{x.hypotheses}</Md></dd><dt>Qué puedes cambiar</dt><dd><Md as="span">{x.params}</Md></dd><dt>Qué se espera ver</dt><dd><Md as="span">{x.expected}</Md></dd>
       </dl>
-      {x.id === 'supremo' ? <SupWidget /> : x.id === 'sucesion' ? <SeqWidget /> : x.id === 'serie' ? <SeriesWidget /> : x.id === 'metricas' ? <MetricWidget /> : x.id === 'delta' ? <DeltaWidget /> : x.id === 'uniforme' ? <UniformWidget /> : x.id === 'derivada' ? <DiffWidget /> : x.id === 'riemann' ? <DarbouxWidget /> : x.id === 'intercambio' ? <InterchangeWidget /> : x.id === 'potencias' ? <PowerWidget /> : x.id === 'compacidad' ? <CoverWidget /> : x.id === 'contraccion' ? <FixedPointWidget /> : x.id === 'aproximacion' ? <ApproxWidget /> : x.id === 'medidacero' ? <NullSetWidget /> : x.id === 'lebesgue' ? <LayerWidget /> : x.id === 'convergencia' ? <ConvergenceWidget /> : x.id === 'fubini' ? <FubiniWidget /> : x.id === 'normas' ? <NormsWidget /> : x.id === 'hilbert' ? <HilbertWidget /> : x.id === 'parseval' ? <ParsevalWidget /> : x.id === 'nucleos' ? <KernelsWidget /> : x.id === 'transformada' ? <TransformWidget /> : x.id === 'plancherel' ? <PlancherelWidget /> : x.id === 'dft' ? <DftWidget /> : x.id === 'distribuciones' ? <DistWidget /> : x.id === 'complejos' ? <ComplexWidget /> : x.id === 'cauchyriemann' ? <CRWidget /> : x.id === 'contorno' ? <ContourWidget /> : x.id === 'laurent' ? <LaurentWidget /> : x.id === 'residuos' ? <ResiduesWidget /> : x.id === 'argumento' ? <ArgumentWidget /> : x.id === 'laplace' ? <LaplaceWidget /> : x.id === 'bromwich' ? <BromwichWidget /> : <LpWidget />}
+      {x.id === 'supremo' ? <SupWidget /> : x.id === 'sucesion' ? <SeqWidget /> : x.id === 'serie' ? <SeriesWidget /> : x.id === 'metricas' ? <MetricWidget /> : x.id === 'delta' ? <DeltaWidget /> : x.id === 'uniforme' ? <UniformWidget /> : x.id === 'derivada' ? <DiffWidget /> : x.id === 'riemann' ? <DarbouxWidget /> : x.id === 'intercambio' ? <InterchangeWidget /> : x.id === 'potencias' ? <PowerWidget /> : x.id === 'compacidad' ? <CoverWidget /> : x.id === 'contraccion' ? <FixedPointWidget /> : x.id === 'aproximacion' ? <ApproxWidget /> : x.id === 'medidacero' ? <NullSetWidget /> : x.id === 'lebesgue' ? <LayerWidget /> : x.id === 'convergencia' ? <ConvergenceWidget /> : x.id === 'fubini' ? <FubiniWidget /> : x.id === 'normas' ? <NormsWidget /> : x.id === 'hilbert' ? <HilbertWidget /> : x.id === 'parseval' ? <ParsevalWidget /> : x.id === 'nucleos' ? <KernelsWidget /> : x.id === 'transformada' ? <TransformWidget /> : x.id === 'plancherel' ? <PlancherelWidget /> : x.id === 'dft' ? <DftWidget /> : x.id === 'distribuciones' ? <DistWidget /> : x.id === 'complejos' ? <ComplexWidget /> : x.id === 'cauchyriemann' ? <CRWidget /> : x.id === 'contorno' ? <ContourWidget /> : x.id === 'laurent' ? <LaurentWidget /> : x.id === 'residuos' ? <ResiduesWidget /> : x.id === 'argumento' ? <ArgumentWidget /> : x.id === 'laplace' ? <LaplaceWidget /> : x.id === 'bromwich' ? <BromwichWidget /> : x.id === 'convolucion' ? <ConvolutionWidget /> : x.id === 'edo' ? <PicardWidget /> : <LpWidget />}
       <dl className="exp-meta">
         <dt>Conclusión válida</dt><dd><Md as="span">{x.conclusion}</Md></dd>
         <dt className="warn-dt">Lo que la simulación no permite concluir</dt><dd><Md as="span">{x.cannotConclude}</Md></dd>
@@ -1301,6 +1302,62 @@ function BromwichWidget() {
       <table className="metrics"><tbody>
         <tr><th>t = 1 (Bromwich, R = {R})</th><td>{bromwichTruncated(f, 1, 1, R, 16001).toFixed(5)}</td><td className="note">exacta {f.f(1).toFixed(5)}; Σ residuos {bromwichResidues(f, 1).toFixed(5)}</td></tr>
         <tr><th>máx sobre t de la truncada</th><td>{Math.max(...br).toFixed(4)}</td><td className="note">máx exacto {Math.max(...ts.map(f.f)).toFixed(4)}</td></tr>
+      </tbody></table>
+    </div>
+  );
+}
+
+function ConvolutionWidget() {
+  const [id, setId] = useState('expo'), t = theme();
+  const p = CONV_PAIRS.find((q) => q.id === id)!;
+  const ts = useMemo(() => Array.from({ length: 81 }, (_, i) => i * 0.1), []);
+  const num = useMemo(() => ts.map((tt) => convolveAt(p, tt)), [p, ts]);
+  const err = Math.max(...ts.map((tt, i) => Math.abs(num[i] - p.exact(tt))));
+  const v = valueLimits(p);
+  return (
+    <div className="widget">
+      <div className="row3"><label className="select">par<select value={id} onChange={(e) => setId(e.target.value)}>{CONV_PAIRS.map((q) => <option key={q.id} value={q.id}>{q.label}</option>)}</select></label></div>
+      <p className="note"><Tex tex={p.tex} />. <Md as="span">{p.note}</Md></p>
+      <Plot ariaLabel="convolución numérica y exacta" height={250} data={[
+        { x: ts, y: ts.map(p.exact), mode: 'lines', name: 'inversa de FG', line: { color: t.axis } },
+        { x: ts, y: num, mode: 'markers', name: 'cuadratura de f∗g', marker: { color: t.c1, size: 4 } }]}
+        layout={{ xaxis: { title: 't' } }} />
+      <table className="metrics"><tbody>
+        <tr><th>máx |error| en [0, 8]</th><td>{err.toExponential(2)}</td><td className="note">trapecio con 400 subintervalos</td></tr>
+        <tr><th>sF(s), s = 10⁶</th><td>{v.sBig.toFixed(4)}</td><td className="note">f(0⁺) = {v.f0}</td></tr>
+        <tr><th>sF(s), s = 10⁻⁶</th><td>{v.sSmall.toFixed(4)}</td><td className="note">{v.fInf === null ? 'f(∞) no existe: el valor final no se aplica' : `f(∞) = ${v.fInf}`}</td></tr>
+      </tbody></table>
+    </div>
+  );
+}
+
+function PicardWidget() {
+  const [id, setId] = useState('lineal'), [k, setK] = useState(4), t = theme();
+  const fam = ODE_FAMILIES.find((q) => q.id === id)!;
+  const { ts, iterates } = useMemo(() => picardIterates(fam, 8), [fam]);
+  const step = 8, xs = ts.filter((_, i) => i % step === 0);
+  const pick = (y: number[]) => y.filter((_, i) => i % step === 0);
+  const errs = iterates.map((y) => Math.max(...ts.map((tt, i) => Math.abs(y[i] - fam.exact(tt)))));
+  const gr = useMemo(() => gronwallSeparation(1e-3, Array.from({ length: 51 }, (_, i) => i * 0.1)), []);
+  return (
+    <div className="widget">
+      <div className="row3">
+        <label className="select">ecuación<select value={id} onChange={(e) => setId(e.target.value)}>{ODE_FAMILIES.map((q) => <option key={q.id} value={q.id}>{q.label}</option>)}</select></label>
+        <label className="select">iteración k<select value={k} onChange={(e) => setK(+e.target.value)}>{[0, 1, 2, 3, 4, 6, 8].map((v) => <option key={v} value={v}>{v}</option>)}</select></label>
+      </div>
+      <p className="note"><Tex tex={fam.tex} />. <Md as="span">{fam.note}</Md></p>
+      <div className="row2">
+        <Plot ariaLabel="iteraciones de Picard" height={250} data={[
+          { x: xs, y: xs.map((tt) => fam.exact(tt)), mode: 'lines', name: 'solución exacta', line: { color: t.axis } },
+          ...[1, 2].filter((j) => j < k).map((j) => ({ x: xs, y: pick(iterates[j]), mode: 'lines' as const, name: `y${j}`, line: { color: t.c3, dash: 'dot' as const } })),
+          { x: xs, y: pick(iterates[k]), mode: 'lines', name: `y${k}`, line: { color: t.c1 } }]}
+          layout={{ xaxis: { title: 't' } }} />
+        <Plot ariaLabel="error según la iteración" height={250} data={[{ x: errs.map((_, j) => j), y: errs.map((e) => Math.max(e, 1e-13)), mode: 'lines+markers', name: 'máx |y_k − y|', line: { color: t.c1 } }]}
+          layout={{ xaxis: { title: 'k' }, yaxis: { type: 'log' } }} />
+      </div>
+      <table className="metrics"><tbody>
+        <tr><th>máx |y{k} − y| en [0, {fam.T}]</th><td>{errs[k].toExponential(2)}</td><td className="note">{fam.L === null ? 'f no es globalmente Lipschitz' : `L = ${fam.L}`}</td></tr>
+        <tr><th>Grönwall, y′ = sin y, δ = 10⁻³</th><td>{gr[50].sep.toExponential(2)}</td><td className="note">separación en t = 5; cota δe⁵ = {gr[50].bound.toExponential(2)}</td></tr>
       </tbody></table>
     </div>
   );

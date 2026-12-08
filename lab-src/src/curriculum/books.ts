@@ -35,7 +35,7 @@ export const BOOKS: Record<BookId, Book> = {
   lay: { id: 'lay', author: 'David C. Lay, Steven R. Lay y Judi J. McDonald', title: 'Álgebra lineal y sus aplicaciones', edition: '5.ª ed.', publisher: 'Pearson', level: 'introductorio', access: 'texto',
     accessNote: 'Texto completo.' },
   boyce: { id: 'boyce', author: 'William E. Boyce y Richard C. DiPrima', title: 'Ecuaciones diferenciales y problemas con valores en la frontera', level: 'introductorio', access: 'escaneado',
-    accessNote: 'PDF escaneado; la edición no se leyó. Las secciones citadas se verificaron en una sesión anterior por el índice.' },
+    accessNote: 'PDF escaneado sin capa de texto. Se leyeron por OCR (tesseract) el índice y las páginas 111–116, 309–317, 344–348, 383–388, 413–414, 486–496; en este PDF la página del archivo coincide con la impresa. El resto se cita sólo por el índice.' },
   kreyszig_ing: { id: 'kreyszig_ing', author: 'Erwin Kreyszig', title: 'Matemáticas avanzadas para ingeniería, vol. 1', level: 'introductorio', access: 'escaneado',
     accessNote: 'PDF escaneado; no se citan secciones nuevas.' },
 };

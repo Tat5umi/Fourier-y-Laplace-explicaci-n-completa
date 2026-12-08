@@ -14,7 +14,8 @@ import { bisectSup, stepsFor, SUP_FAMILIES, SEQ_FAMILIES, lastExceedance, SERIES
   TEST_FNS, deltaAction, derivativeChecks, weakSin, pvAction, nthRoots, cpow, cmul, cdiv, cmod, carg, cexp, HOLO_FAMILIES, directionalQuotients, cauchyRiemann,
   CX_FAMILIES, circleIntegral, circleExact, cauchyFormula, laurentCoef, LAURENT_FAMILIES, taylorInvPartial,
   RES_INTEGRALS, residueAtPole, ARG_FAMILIES, windingOfImage, polyRoots,
-  L_FAMILIES_T, laplaceTruncated, BROM_FAMILIES, bromwichTruncated, bromwichResidues } from '../src/curriculum/experiments';
+  L_FAMILIES_T, laplaceTruncated, BROM_FAMILIES, bromwichTruncated, bromwichResidues,
+  CONV_PAIRS, convolveAt, valueLimits, ODE_FAMILIES, picardIterates, gronwallSeparation } from '../src/curriculum/experiments';
 import { checkNumber as cn } from '../src/curriculum/check';
 
 describe('Sistema pedagógico: integridad', () => {
@@ -642,5 +643,58 @@ describe('fase VIII–IX: Laplace y Bromwich', () => {
     expect(cn(ex('bromwich', 'br-e3').check as any, '0.4559').correct).toBe(true);
     expect(cn(ex('bromwich', 'br-e3').check as any, '1').correct).toBe(false);
     expect(cn(ex('bromwich', 'br-e6').check as any, '0.5').correct).toBe(true);
+  });
+});
+
+describe('fase IX–X: convolución y EDO', () => {
+  const ex = (u: string, id: string) => UNITS.find((x) => x.id === u)!.exercises.find((e) => e.id === id)!;
+  it('la convolución por cuadratura coincide con la inversa de FG', () => {
+    for (const p of CONV_PAIRS) for (const t of [0.5, 2, 5]) {
+      expect(Math.abs(convolveAt(p, t) - p.exact(t))).toBeLessThan(p.id === 'retardo' ? 1e-2 : 1e-4);
+    }
+    const s = CONV_PAIRS.find((p) => p.id === 'senos')!;
+    expect(convolveAt(s, Math.PI, 2000)).toBeCloseTo(Math.PI / 2, 5);
+    // conmutatividad numérica
+    const e = CONV_PAIRS[0]; const swapped = { ...e, f: e.g, g: e.f };
+    expect(convolveAt(swapped, 1.7)).toBeCloseTo(convolveAt(e, 1.7), 10);
+  });
+  it('valor inicial y final: se cumplen salvo en el caso oscilante', () => {
+    for (const p of CONV_PAIRS) {
+      const v = valueLimits(p);
+      expect(v.sBig).toBeCloseTo(p.f0, 4);
+      if (p.fInf !== null) expect(v.sSmall).toBeCloseTo(p.fInf, 4);
+    }
+    const s = valueLimits(CONV_PAIRS.find((p) => p.id === 'senos')!); expect(s.sSmall).toBeCloseTo(0, 4); // pero sin t no tiene límite
+  });
+  it('Picard: Taylor de e^t, explosión, no unicidad y Grönwall', () => {
+    const F = (id: string) => ODE_FAMILIES.find((f) => f.id === id)!;
+    const lin = picardIterates(F('lineal'), 6);
+    const i1 = lin.ts.findIndex((t) => Math.abs(t - 1) < 1e-9);
+    expect(lin.iterates[4][i1]).toBeCloseTo(1 + 1 + 0.5 + 1 / 6 + 1 / 24, 5);
+    const errs = lin.iterates.map((y) => Math.abs(y[lin.ts.length - 1] - Math.exp(1.6)));
+    for (let k = 1; k < errs.length; k++) expect(errs[k]).toBeLessThan(errs[k - 1]);
+    // y′ = y²: la iteración 8 aún falla por > 0,5 en t = 0,9 pero acierta en t = 0,2
+    const sq = picardIterates(F('cuadrado'), 8), n = sq.ts.length - 1;
+    expect(Math.abs(sq.iterates[8][n] - 10)).toBeGreaterThan(0.5); expect(Math.abs(sq.iterates[2][n] - 10)).toBeGreaterThan(5);
+    const i2 = sq.ts.findIndex((t) => t >= 0.2 - 1e-9); expect(sq.iterates[8][i2]).toBeCloseTo(1.25, 3);
+    // √|y| desde 0: las iteraciones se quedan en 0, aunque t²/4 también es solución
+    const r = picardIterates(F('raiz'), 5); expect(Math.max(...r.iterates[5].map(Math.abs))).toBe(0);
+    const ts = [0.5, 1, 2], fr = F('raiz');
+    for (const t of ts) { const h = 1e-6; expect((fr.exact(t + h) - fr.exact(t - h)) / (2 * h)).toBeCloseTo(Math.sqrt(fr.exact(t)), 6); }
+    // sin y: solución exacta cumple la ecuación; separación ≤ δe^t
+    const se = F('seno'); for (const t of [0.3, 2]) { const h = 1e-6; expect((se.exact(t + h) - se.exact(t - h)) / (2 * h)).toBeCloseTo(Math.sin(se.exact(t)), 6); }
+    for (const g of gronwallSeparation(1e-3, [0, 1, 2, 5])) expect(g.sep).toBeLessThanOrEqual(g.bound * (1 + 1e-9));
+  });
+  it('e^{tA} del ejemplo y respuestas de los ejercicios', () => {
+    // A = [[0,1],[−2,−3]]: e^{tA}x₀ resuelve x′ = Ax (comprobado con Euler fino)
+    const eA = (t: number) => [[2 * Math.exp(-t) - Math.exp(-2 * t), Math.exp(-t) - Math.exp(-2 * t)], [-2 * Math.exp(-t) + 2 * Math.exp(-2 * t), -Math.exp(-t) + 2 * Math.exp(-2 * t)]];
+    let x = [1, 0]; const h = 1e-5; for (let i = 0; i < 100000; i++) x = [x[0] + h * x[1], x[1] + h * (-2 * x[0] - 3 * x[1])];
+    expect(x[0]).toBeCloseTo(eA(1)[0][0], 4); expect(x[1]).toBeCloseTo(eA(1)[1][0], 4);
+    expect(cn(ex('laplace_prop', 'lp-e3').check as any, '2.5').correct).toBe(true);
+    expect(cn(ex('laplace_prop', 'lp-e6').check as any, String(Math.PI / 2)).correct).toBe(true);
+    expect(cn(ex('edo', 'edo-e3').check as any, '1').correct).toBe(true);
+    expect(cn(ex('edo', 'edo-e3').check as any, '0.25').correct).toBe(false);
+    expect(cn(ex('edo', 'edo-e6').check as any, '0.00995').correct).toBe(true);
+    expect(cn(ex('edo', 'edo-e6').check as any, '0.00833').correct).toBe(false);
   });
 });
