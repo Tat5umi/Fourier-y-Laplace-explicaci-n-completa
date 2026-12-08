@@ -919,6 +919,34 @@ El teorema de la divergencia se supone (cálculo vectorial); no se demuestra en 
 
 **Pruebas:** 205/205.
 
+## 7y. Bloque XI: sistemas LTI
+
+**Unidad nueva:** `lti`. Total: 46 unidades.
+- Teoremas:
+  - todo sistema LTI acotado en c₀ es una convolución con h ∈ ℓ¹ y ‖T‖ = ‖h‖₁ (prueba propia; Oppenheim no exige continuidad);
+  - BIBO ⇔ h ∈ L¹, y causalidad ⇔ h = 0 en t < 0;
+  - las exponenciales son autofunciones;
+  - el paso bajo ideal no es causal ni BIBO-estable: ∫|h| ≥ (4/π²) log(WT/π). Su sobreimpulso es 1,0895.
+- Experimento `lti`: RC con τ = 0,2 frente al paso bajo ideal con W = 5.
+  - Ganancia y fase medidas iguales a H(ω), con 4 decimales.
+  - La respuesta al escalón del ideal tiene máximo 1,0895.
+  - ∫|h| crece como (4/π²) log T.
+
+**Bibliografía:** Oppenheim, comprobado en el texto; impresa = PDF − 31.
+
+| Sección | Páginas | Contenido |
+|---|---|---|
+| §2.1 | 75–90 | Convolución discreta |
+| §2.3.6–2.3.7 | 112–114 | Ecuaciones (2.86)–(2.87) |
+| §3.2 | 182 | Autofunciones |
+| §4.4 | 314 | Propiedad de convolución |
+| §6.2 | 427–436 | Fase y retardo de grupo |
+| §6.3–6.4 | 439–447 | Filtros ideales |
+
+El teorema de Paley–Wiener se cita sin prueba.
+
+**Pruebas:** 207/207.
+
 ## 8. Pendiente (fases siguientes)
 
 1. Señales: promediado de Welch, señal analítica (Hilbert), wavelets.

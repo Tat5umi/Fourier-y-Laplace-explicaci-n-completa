@@ -1062,3 +1062,21 @@ export function femBar(N: number) {
   }
   return { xs: nodal.map((_, j) => j * h), nodal, nodalErr, energyErr: Math.sqrt(e2) };
 }
+
+// ---------------------------------------------------------------- sistemas LTI: RC frente a paso bajo ideal
+export const RC_TAU = 0.2, IDEAL_W = 5;
+export const rcH = (w: number) => ({ mag: 1 / Math.sqrt(1 + (w * RC_TAU) ** 2), phase: -Math.atan(w * RC_TAU) });
+export const rcImpulse = (t: number) => (t >= 0 ? Math.exp(-t / RC_TAU) / RC_TAU : 0);
+export const idealImpulse = (t: number) => (Math.abs(t) < 1e-12 ? IDEAL_W / Math.PI : Math.sin(IDEAL_W * t) / (Math.PI * t));
+export const sineIntegral = (x: number) => integralSimpson((u) => (Math.abs(u) < 1e-12 ? 1 : Math.sin(u) / u), 0, x, 2 * Math.max(200, Math.ceil(Math.abs(x) * 40)) + 1);
+export const idealStep = (t: number) => 0.5 + sineIntegral(IDEAL_W * t) / Math.PI;
+export const rcStep = (t: number) => (t > 0 ? 1 - Math.exp(-t / RC_TAU) : 0);
+/** Respuesta en régimen permanente a cos(ωt): convolución numérica y ajuste de amplitud y fase en t = 0. */
+export function measuredResponse(filter: 'rc' | 'ideal', w: number) {
+  const h = filter === 'rc' ? rcImpulse : idealImpulse, [a, b] = filter === 'rc' ? [0, 6] : [-60, 60];
+  const n = filter === 'rc' ? 6001 : 60001;
+  const c = integralSimpson((s) => h(s) * Math.cos(-w * s), a, b, n), sn = integralSimpson((s) => h(s) * Math.sin(-w * s), a, b, n);
+  // y(t) = Re(H e^{iωt}) con H = c + i·sn
+  return { mag: Math.hypot(c, sn), phase: Math.atan2(sn, c) };
+}
+export const absIntegral = (filter: 'rc' | 'ideal', T: number) => filter === 'rc' ? 1 - Math.exp(-T / RC_TAU) : 2 * integralSimpson((t) => Math.abs(idealImpulse(t)), 0, T, 2 * Math.ceil(T * 200) + 1);

@@ -19,7 +19,8 @@ import { bisectSup, stepsFor, SUP_FAMILIES, SEQ_FAMILIES, lastExceedance, SERIES
   stepExact, stepRK4, overshootFormula, loopRoots, hurwitz3, neumannErrors, lambdaOnSignApprox, lebesgueAsymptotic,
   jacobiEigen, greenSpectrum, greenKernel, SPEC_FUNCS, spectralReconstruction, SL_PROBLEMS, slEigenvalues, slEigenfunction, robinExact,
   PDE_DATA, sineCoeffs, heatSol, waveSol, dalembert, heatL2, waveEnergy, erfNum, poissonStep, heatStep, poissonLaplacian,
-  heatExplicit, amplification, thomas, fem1d, femBar, barExact, barExactD, barFlux } from '../src/curriculum/experiments';
+  heatExplicit, amplification, thomas, fem1d, femBar, barExact, barExactD, barFlux,
+  rcH, idealStep, sineIntegral, measuredResponse, absIntegral } from '../src/curriculum/experiments';
 import { checkNumber as cn } from '../src/curriculum/check';
 
 describe('Sistema pedagógico: integridad', () => {
@@ -932,5 +933,24 @@ describe('fase X: Sobolev y solución débil', () => {
     expect(cn(ex('sobolev', 'so-e3').check as any, '0.29545').correct).toBe(true);
     expect(cn(ex('sobolev', 'so-e3').check as any, '0.5').correct).toBe(false);
     expect(cn(ex('sobolev', 'so-e6').check as any, '0.5').correct).toBe(true);
+  });
+});
+
+describe('fase XI: sistemas LTI', () => {
+  const ex = (u: string, id: string) => UNITS.find((x) => x.id === u)!.exercises.find((e) => e.id === id)!;
+  it('RC: ganancia y fase medidas = H(ω); ideal: Gibbs y ∫|h| logarítmica', () => {
+    for (const w of [1, 5, 15]) { const m = measuredResponse('rc', w), h = rcH(w); expect(m.mag).toBeCloseTo(h.mag, 4); expect(m.phase).toBeCloseTo(h.phase, 4); }
+    expect(rcH(5).mag).toBeCloseTo(1 / Math.SQRT2, 12); expect(rcH(5).phase).toBeCloseTo(-Math.PI / 4, 12);
+    expect(measuredResponse('ideal', 2).mag).toBeCloseTo(1, 1); expect(measuredResponse('ideal', 10).mag).toBeLessThan(0.05);
+    expect(sineIntegral(Math.PI)).toBeCloseTo(1.851937052, 7);
+    expect(idealStep(Math.PI / 5)).toBeCloseTo(0.5 + 1.851937052 / Math.PI, 6);
+    expect(absIntegral('rc', 40)).toBeCloseTo(1, 10);
+    const a = absIntegral('ideal', 10), b = absIntegral('ideal', 100);
+    expect(b - a).toBeCloseTo((4 / Math.PI ** 2) * Math.log(10), 1); expect(a).toBeGreaterThan((4 / Math.PI ** 2) * Math.log(50 / Math.PI));
+  });
+  it('respuestas', () => {
+    expect(cn(ex('lti', 'lt-e3').check as any, '0.4472').correct).toBe(true);
+    expect(cn(ex('lti', 'lt-e3').check as any, '0.3333').correct).toBe(false);
+    expect(cn(ex('lti', 'lt-e6').check as any, '1.0895').correct).toBe(true);
   });
 });

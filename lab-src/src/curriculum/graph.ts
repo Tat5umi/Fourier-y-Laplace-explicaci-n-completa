@@ -193,7 +193,7 @@ export const CONCEPTS: Concept[] = [
     refs: [X(EXTERNAL.brezis, 'caps. 8–9', 'espacios de Sobolev y formulación variacional', 'La biblioteca no trata espacios de Sobolev.')] },
 
   // ------------------------------------------------------------ XI. Señales
-  { id: 'lti', title: 'Sistemas LTI, respuesta impulsional y filtros', block: 'XI', status: 'planificado', prereqs: ['transformada_l1', 'distribuciones'],
+  { id: 'lti', title: 'Sistemas LTI, respuesta impulsional y filtros', block: 'XI', status: 'completo', prereqs: ['transformada_l1', 'distribuciones', 'laplace_edo', 'plancherel'],
     summary: 'Convolución como sistema LTI, respuesta en frecuencia, filtros ideales y causales.',
     refs: [R('oppenheim', 'caps. 2–6', 'sistemas LTI, series y transformadas, filtrado'), R('osgood', 'cap. 7', 'sistemas LTI', 'indice', 'complementaria')] },
   { id: 'muestreo', title: 'Muestreo, aliasing y ventanas', block: 'XI', status: 'planificado', prereqs: ['dft', 'distribuciones'],
