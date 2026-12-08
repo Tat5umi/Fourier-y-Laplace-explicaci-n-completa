@@ -997,3 +997,16 @@ export function dalembert(f: (x: number) => number, x: number, t: number) { cons
 /** ∫₀¹ u² para el calor (Parseval) y energía de la cuerda ½∫(u_t² + u_x²) (constante). */
 export const heatL2 = (b: number[], t: number) => 0.5 * b.reduce((s, bn, k) => s + bn * bn * Math.exp(-2 * (((k + 1) * Math.PI) ** 2) * t), 0);
 export const waveEnergy = (b: number[]) => 0.25 * b.reduce((s, bn, k) => s + ((k + 1) * Math.PI) ** 2 * bn * bn, 0);
+
+// ---------------------------------------------------------------- Green: núcleos de Poisson (semiplano) y de calor
+export function erfNum(x: number) { const s = Math.sign(x), a = Math.min(Math.abs(x), 8); return (s * 2 / Math.sqrt(Math.PI)) * integralSimpson((u) => Math.exp(-u * u), 0, a, 4001); }
+export const poissonHalf = (x: number, y: number) => y / (Math.PI * (x * x + y * y));
+export const heatKernel = (x: number, t: number) => Math.exp(-(x * x) / (4 * t)) / Math.sqrt(4 * Math.PI * t);
+/** u = P_y ∗ 1_[−1,1] y S_t ∗ 1_[−1,1]: numérica (Simpson) y cerrada. */
+export function poissonStep(x: number, y: number) { return { num: integralSimpson((s) => poissonHalf(x - s, y), -1, 1, 4001), exact: (Math.atan((1 - x) / y) + Math.atan((1 + x) / y)) / Math.PI }; }
+export function heatStep(x: number, t: number) { return { num: integralSimpson((s) => heatKernel(x - s, t), -1, 1, 4001), exact: 0.5 * (erfNum((1 - x) / (2 * Math.sqrt(t))) + erfNum((1 + x) / (2 * Math.sqrt(t)))) }; }
+/** Laplaciano discreto de u(x, y) = P_y ∗ 1_[−1,1] (fórmula cerrada) con paso h. */
+export function poissonLaplacian(x: number, y: number, h = 1e-3) {
+  const u = (a: number, b: number) => poissonStep(a, b).exact;
+  return (u(x + h, y) + u(x - h, y) + u(x, y + h) + u(x, y - h) - 4 * u(x, y)) / (h * h);
+}

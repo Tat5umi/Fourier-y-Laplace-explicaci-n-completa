@@ -18,7 +18,7 @@ import { bisectSup, stepsFor, SUP_FAMILIES, SEQ_FAMILIES, lastExceedance, SERIES
   CONV_PAIRS, convolveAt, valueLimits, ODE_FAMILIES, picardIterates, gronwallSeparation,
   stepExact, stepRK4, overshootFormula, loopRoots, hurwitz3, neumannErrors, lambdaOnSignApprox, lebesgueAsymptotic,
   jacobiEigen, greenSpectrum, greenKernel, SPEC_FUNCS, spectralReconstruction, SL_PROBLEMS, slEigenvalues, slEigenfunction, robinExact,
-  PDE_DATA, sineCoeffs, heatSol, waveSol, dalembert, heatL2, waveEnergy } from '../src/curriculum/experiments';
+  PDE_DATA, sineCoeffs, heatSol, waveSol, dalembert, heatL2, waveEnergy, erfNum, poissonStep, heatStep, poissonLaplacian } from '../src/curriculum/experiments';
 import { checkNumber as cn } from '../src/curriculum/check';
 
 describe('Sistema pedagógico: integridad', () => {
@@ -859,5 +859,23 @@ describe('fase X: calor y ondas', () => {
     expect(cn(ex('calor_ondas', 'co-e3').check as any, '1.2732').correct).toBe(true);
     expect(cn(ex('calor_ondas', 'co-e3').check as any, '0.6366').correct).toBe(false);
     expect(cn(ex('calor_ondas', 'co-e6').check as any, '0.4745').correct).toBe(true);
+  });
+});
+
+describe('fase X: funciones de Green', () => {
+  const ex = (u: string, id: string) => UNITS.find((x) => x.id === u)!.exercises.find((e) => e.id === id)!;
+  it('Poisson del semiplano y calor en la recta: numérico = cerrado, armónica, masa, límite', () => {
+    expect(erfNum(0.5)).toBeCloseTo(0.5204998778, 9); expect(erfNum(-1)).toBeCloseTo(-0.8427007929, 9);
+    for (const y of [0.05, 0.5, 2]) for (const x of [-1.5, 0, 0.7]) { const p = poissonStep(x, y); expect(p.num).toBeCloseTo(p.exact, 6); }
+    for (const t of [0.01, 0.2, 1]) for (const x of [-1.5, 0, 0.7]) { const h = heatStep(x, t); expect(h.num).toBeCloseTo(h.exact, 8); }
+    expect(Math.abs(poissonLaplacian(0.3, 0.5))).toBeLessThan(1e-4);
+    expect(poissonStep(0, 1).exact).toBeCloseTo(0.5, 12); expect(heatStep(0, 1).exact).toBeCloseTo(0.5204998778, 8);
+    expect(integralSimpson((x) => heatStep(x, 0.7).exact, -30, 30, 1201)).toBeCloseTo(2, 6);
+    expect(Math.abs(poissonStep(0, 0.01).exact - 1)).toBeLessThan(0.01); expect(poissonStep(1, 1e-4).exact).toBeCloseTo(0.5, 3);
+  });
+  it('respuestas', () => {
+    expect(cn(ex('green', 'gr-e3').check as any, '0.5').correct).toBe(true);
+    expect(cn(ex('green', 'gr-e6').check as any, '0.5205').correct).toBe(true);
+    expect(cn(ex('green', 'gr-e6').check as any, '1').correct).toBe(false);
   });
 });

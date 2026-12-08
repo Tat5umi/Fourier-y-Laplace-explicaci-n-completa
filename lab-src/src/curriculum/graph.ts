@@ -181,7 +181,7 @@ export const CONCEPTS: Concept[] = [
     summary: 'Soluciones en serie, principio del máximo, energía, d\'Alembert, problema de Dirichlet.',
     labs: [{ href: '#/edp', label: 'EDP' }],
     refs: [R('strauss', 'caps. 2, 4, 5 y 6', 'ondas, difusión, problemas de frontera, series de Fourier, funciones armónicas')] },
-  { id: 'green', title: 'Funciones de Green y transformadas aplicadas a EDP', block: 'X', status: 'planificado', prereqs: ['calor_ondas', 'distribuciones'],
+  { id: 'green', title: 'Funciones de Green y transformadas aplicadas a EDP', block: 'X', status: 'completo', prereqs: ['calor_ondas', 'distribuciones', 'transformada_l1'],
     summary: 'Identidades de Green, funciones de Green, transformada de Fourier en EDP.',
     refs: [R('strauss', 'cap. 7 y cap. 12', 'identidades y funciones de Green, distribuciones y transformadas'), R('stein', 'cap. 5 §2', 'aplicaciones a EDP', 'indice', 'complementaria')] },
   { id: 'numerico_edp', title: 'Diferencias finitas y elementos finitos', block: 'X', status: 'planificado', prereqs: ['calor_ondas'],

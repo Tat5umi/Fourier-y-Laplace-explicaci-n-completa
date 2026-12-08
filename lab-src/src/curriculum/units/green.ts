@@ -1,0 +1,138 @@
+import type { Unit, Ref } from '../types';
+
+const STR = (where: string, page: string, covers: string, role: Ref['role'] = 'principal', difference?: string): Ref => ({ book: 'strauss', where, page, covers, verified: 'texto', role, difference });
+const ST = (where: string, page: string, covers: string, role: Ref['role'] = 'principal', difference?: string): Ref => ({ book: 'stein', where, page, covers, verified: 'texto', role, difference });
+
+export const GREEN: Unit = {
+  id: 'green', concept: 'green', block: 'X', title: 'Funciones de Green, soluciones fundamentales y transformadas en EDP',
+  motivation: [
+    'Una **solución fundamental** es la respuesta a una fuente puntual: $LE=\\delta$. Por superposición (convolución), la respuesta a una fuente $f$ es $E*f$. Es la misma idea que la respuesta al impulso de un sistema LTI, ahora en el espacio.',
+    'En un dominio con frontera, la **función de Green** corrige la solución fundamental para que cumpla las condiciones de contorno; con las **identidades de Green** se obtiene una fórmula para la solución en términos de los datos. En dominios simétricos (semiplano, disco) se construye por **imágenes**, y la transformada de Fourier da el mismo resultado por otro camino.',
+    'El hilo conductor del laboratorio reaparece: el núcleo de Poisson del semiplano y el núcleo de calor son **núcleos buenos**, y su convergencia a $\\delta$ es la que garantiza que se recupera el dato de frontera o el dato inicial.',
+  ],
+  prereqs: [
+    { id: 'calor_ondas', why: 'Ecuaciones del calor y de Laplace; principio del máximo.' },
+    { id: 'distribuciones', why: 'δ, derivadas débiles y convergencia de núcleos buenos.' },
+    { id: 'transformada_l1', why: 'Transformada de la gaussiana, convolución e inversión.' },
+  ],
+  goals: {
+    concepts: ['solución fundamental', 'identidades de Green', 'función de Green', 'método de imágenes', 'núcleo de Poisson del semiplano', 'núcleo de calor', 'principio de Duhamel'],
+    results: ['fórmula de representación', 'solución del problema de Dirichlet con G', 'simetría de G', 'Poisson del semiplano por imágenes y por Fourier', 'calor en la recta por convolución con la gaussiana'],
+    proofs: ['excisión de una bola y límite ε → 0', 'reflexión', 'transformada en x', 'núcleos buenos'],
+    enables: ['formulación débil (Sobolev)', 'elementos finitos', 'sistemas LTI'],
+  },
+  notation: ['En $\\mathbb R^2$: $\\Phi(x)=\\frac1{2\\pi}\\log|x|$ (con $\\Delta\\Phi=\\delta$). $\\partial_n$ derivada normal exterior. $S(x,t)=\\frac1{\\sqrt{4\\pi t}}e^{-x^2/4t}$. $P_y(x)=\\frac1\\pi\\frac{y}{x^2+y^2}$. Transformada con la convención de Stein: $\\hat f(\\xi)=\\int f(x)e^{-2\\pi ix\\xi}dx$.'],
+  definitions: [
+    { id: 'gr-fundamental', name: 'Solución fundamental; función de Green', statement: 'Una **solución fundamental** de un operador $L$ con coeficientes constantes es una distribución $E$ con $LE=\\delta$. Para un dominio acotado $D\\subset\\mathbb R^2$ con frontera regular, la **función de Green** de $\\Delta$ con Dirichlet es $G(x,x_0)=\\Phi(x-x_0)+H(x,x_0)$, donde $H(\\cdot,x_0)$ es armónica en $D$ y $G(\\cdot,x_0)=0$ en $\\partial D$.', interpretation: ['$G(\\cdot,x_0)$ es el potencial de una carga puntual en $x_0$ dentro de un conductor puesto a tierra.', 'En una dimensión, para $-u\'\'$ en $[0,1]$, $G=\\min(x,y)(1-\\max(x,y))$ (unidad espectral) con el signo opuesto por convenio.'],
+      refs: [STR('§7.2–7.3', '185–190', 'solución fundamental (potencial newtoniano) y función de Green'), STR('§12.2', '339–342', 'funciones de Green como distribuciones', 'complementaria')] },
+  ],
+  theorems: [
+    { id: 'gr-representacion', kind: 'teorema', name: 'Fórmula de representación', provenance: 'libro', statement: 'Si $u\\in C^2(\\overline D)$, para $x_0\\in D$: $u(x_0)=\\int_{\\partial D}\\left(u\\,\\partial_n\\Phi(x-x_0)-\\Phi(x-x_0)\\,\\partial_nu\\right)dS+\\int_D\\Phi(x-x_0)\\Delta u\\,dx$. En particular, una armónica queda determinada por $u$ y $\\partial_nu$ en la frontera.', hypotheses: ['$u\\in C^2(\\overline D)$', 'teorema de la divergencia en $D$'], conclusion: 'representación de $u$ por datos de frontera', uses: ['dist-debil', 'ri-tfc1'],
+      proof: { goal: 'Aplicar la segunda identidad de Green fuera de un disco pequeño.', strategy: 'Excisión de $B(x_0,\\varepsilon)$ y límite.',
+        steps: [
+          { claim: 'Segunda identidad de Green (de la divergencia): $\\int_\\Omega(u\\Delta v-v\\Delta u)=\\int_{\\partial\\Omega}(u\\partial_nv-v\\partial_nu)$. Se aplica en $\\Omega=D\\setminus B(x_0,\\varepsilon)$ con $v=\\Phi(\\cdot-x_0)$, armónica allí.', justification: 'Teorema de la divergencia (cálculo vectorial, se supone).' },
+          { claim: 'Sobre $|x-x_0|=\\varepsilon$ con normal hacia $x_0$: $\\partial_n\\Phi=-\\frac1{2\\pi\\varepsilon}$, así que $\\int u\\partial_n\\Phi\\,dS=-\\frac1{2\\pi\\varepsilon}\\int u\\,dS\\to-u(x_0)$.', justification: 'Continuidad de $u$ (media sobre círculos pequeños).' },
+          { claim: '$\\left|\\int\\Phi\\partial_nu\\,dS\\right|\\le\\frac{|\\log\\varepsilon|}{2\\pi}\\max|\\nabla u|\\cdot2\\pi\\varepsilon\\to0$; y $\\int_{B_\\varepsilon}|\\Phi\\Delta u|\\to0$ porque $\\Phi$ es localmente integrable.', justification: 'Cotas directas.' },
+          { claim: 'Pasando al límite se obtiene la fórmula (el signo de $u(x_0)$ aparece al pasar el término del círculo al otro lado).', justification: 'Límite $\\varepsilon\\to0$.' },
+        ], conclusion: 'Es la versión rigurosa de «$\\Delta\\Phi=\\delta$».' },
+      refs: [STR('§7.2', '185–187', 'segunda identidad de Green y fórmula de representación', 'principal', 'Strauss la prueba en ℝ³ con −1/(4π|x|); aquí se hace en ℝ² con (1/2π)log|x|.')] },
+    { id: 'gr-dirichlet', kind: 'teorema', name: 'Solución del problema de Dirichlet con la función de Green; simetría', provenance: 'libro', statement: 'Si existe la función de Green $G$ y $u\\in C^2(\\overline D)$ cumple $\\Delta u=f$ en $D$, $u=h$ en $\\partial D$, entonces $u(x_0)=\\int_{\\partial D}h\\,\\partial_nG(x,x_0)dS+\\int_DfG(x,x_0)dx$. Además $G(x,x_0)=G(x_0,x)$.', hypotheses: ['existe $G$', '$u\\in C^2(\\overline D)$'], conclusion: 'fórmula de la solución', uses: ['gr-representacion'],
+      proof: { goal: 'Restar a la representación la identidad de Green con la parte regular $H$.', strategy: 'El término con $\\partial_nu$ (desconocido) desaparece porque $G=0$ en la frontera.',
+        steps: [
+          { claim: 'Segunda identidad con $u$ y $H(\\cdot,x_0)$ (armónica, regular): $0=\\int_{\\partial D}(u\\partial_nH-H\\partial_nu)-\\int_DH\\Delta u$.', justification: 'Green sin singularidad.' },
+          { claim: 'Sumando a la fórmula de representación: $u(x_0)=\\int_{\\partial D}(u\\partial_nG-G\\partial_nu)+\\int_DG\\Delta u$, y $G=0$ en $\\partial D$.', justification: 'Linealidad.', uses: ['gr-representacion'] },
+          { claim: 'Simetría: segunda identidad para $G(\\cdot,a)$ y $G(\\cdot,b)$ excluyendo discos alrededor de $a$ y $b$; los límites dan $G(b,a)-G(a,b)=0$.', justification: 'Mismo cálculo que en la representación.' },
+        ], conclusion: 'La existencia de $G$ (y de solución) para dominios generales requiere más teoría (método variacional: unidad de Sobolev).' },
+      refs: [STR('§7.3, teoremas 7.3.1–7.3.2', '188–190', 'solución del problema de Dirichlet con G y simetría de G')] },
+    { id: 'gr-semiplano', kind: 'teorema', name: 'Núcleo de Poisson del semiplano: por imágenes y por Fourier', provenance: 'libro', statement: 'En $\\{y>0\\}$, la función de Green es $G(x,x_0)=\\Phi(x-x_0)-\\Phi(x-x_0^*)$ con $x_0^*$ el reflejado de $x_0$, y $\\partial_nG$ en $y=0$ es $-P_{y_0}(x-x_0)$ con el signo del convenio, de modo que $u=P_y*h$, $P_y(x)=\\frac1\\pi\\frac y{x^2+y^2}$. Equivalentemente, $\\hat P_y(\\xi)=e^{-2\\pi|\\xi|y}$, y $u=P_y*h$ es armónica, acotada si $h$ lo es, y tiende a $h$ en los puntos de continuidad cuando $y\\to0$.', hypotheses: ['$h$ continua y acotada'], conclusion: '$u=P_y*h$', uses: ['gr-dirichlet', 'tf-inversion', 'dist-debil'],
+      proof: { goal: 'Dos caminos: reflexión y transformada en $x$.', strategy: 'Imágenes cancelan $\\Phi$ en la frontera; Fourier convierte $\\Delta u=0$ en una EDO en $y$.',
+        steps: [
+          { claim: 'Para $x\\in\\{y=0\\}$, $|x-x_0|=|x-x_0^*|$, luego $G=0$ allí; y $\\Phi(\\cdot-x_0^*)$ es armónica en $y>0$.', justification: 'Simetría de la reflexión.' },
+          { claim: 'Derivando en $y$ en $y=0$: $\\partial_yG=\\frac1{2\\pi}\\left(\\frac{-y_0}{r^2}-\\frac{y_0}{r^2}\\right)=-\\frac{y_0}{\\pi r^2}$ con $r^2=(x-x_0)^2+y_0^2$; con la normal exterior $-\\partial_y$ queda $P_{y_0}(x-x_0)$.', justification: 'Derivación.', uses: ['gr-dirichlet'] },
+          { claim: 'Por Fourier: transformando en $x$, $-4\\pi^2\\xi^2\\hat u+\\hat u_{yy}=0$; la solución acotada es $\\hat u=\\hat h(\\xi)e^{-2\\pi|\\xi|y}$, y la inversa de $e^{-2\\pi|\\xi|y}$ es $P_y$.', justification: 'Inversión de Fourier.', uses: ['tf-inversion'] },
+          { claim: '$P_y\\ge0$, $\\int P_y=1$ y $\\int_{|x|>\\delta}P_y\\to0$: es un núcleo bueno, y $P_y*h\\to h$ en los puntos de continuidad.', justification: 'Núcleos buenos.', uses: ['dist-debil'] },
+        ], conclusion: 'Las dos construcciones coinciden. La unicidad entre soluciones acotadas requiere un principio del máximo en dominios no acotados (Phragmén–Lindelöf).' },
+      refs: [STR('§7.4', '191–197', 'método de imágenes en el semiespacio y la esfera', 'principal', 'Strauss trabaja en ℝ³; el semiplano es el análogo bidimensional.'), ST('cap. 5, §2.2, lema 2.4', '149–151', 'núcleo de Poisson del semiplano por la transformada de Fourier', 'principal', 'Stein supone h ∈ S(ℝ); aquí basta continua y acotada para la convergencia puntual.')] },
+    { id: 'gr-calor', kind: 'teorema', name: 'Calor en la recta: convolución con el núcleo gaussiano', provenance: 'libro', statement: 'Si $\\varphi$ es continua y acotada, $u(x,t)=(S(\\cdot,t)*\\varphi)(x)$ es $C^\\infty$ en $t>0$, cumple $u_t=u_{xx}$, $\\inf\\varphi\\le u\\le\\sup\\varphi$, y $u(x,t)\\to\\varphi(x)$ cuando $t\\to0^+$, uniformemente en compactos. Con fuente: $u_t-u_{xx}=f$ se resuelve con $\\int_0^tS(\\cdot,t-s)*f(\\cdot,s)ds$ (Duhamel).', hypotheses: ['$\\varphi$ continua y acotada'], conclusion: 'solución por convolución', uses: ['tf-gauss', 'i-derivada', 'dist-debil'],
+      proof: { goal: 'Obtener $S$ por Fourier y verificar sus propiedades de núcleo bueno.', strategy: 'Transformar en $x$: $\\hat u_t=-4\\pi^2\\xi^2\\hat u$.',
+        steps: [
+          { claim: 'Formalmente $\\hat u(\\xi,t)=\\hat\\varphi(\\xi)e^{-4\\pi^2\\xi^2t}$, y $e^{-4\\pi^2\\xi^2t}$ es la transformada de $S(\\cdot,t)$ (gaussiana con dilatación).', justification: 'La gaussiana es su propia transformada + dilatación.', uses: ['tf-gauss'] },
+          { claim: 'Verificación directa: $S_t=S_{xx}$ (cálculo), y las derivadas de $S$ son integrables con decaimiento gaussiano: se puede derivar bajo el signo integral en $t\\ge t_0>0$.', justification: 'Derivación bajo la integral.', uses: ['i-derivada'] },
+          { claim: '$S>0$, $\\int S=1$, $\\int_{|x|>\\delta}S(x,t)dx\\to0$: núcleo bueno; de ahí la convergencia al dato y las cotas $\\inf\\varphi\\le u\\le\\sup\\varphi$.', justification: 'Núcleos buenos.', uses: ['dist-debil'] },
+          { claim: 'Duhamel: cada «rebanada» de fuente $f(\\cdot,s)ds$ evoluciona como un dato inicial en el tiempo $s$; la suma (integral) cumple la ecuación no homogénea con dato nulo.', justification: 'Linealidad y derivación de la integral con límite variable.' },
+        ], conclusion: 'La velocidad de propagación es infinita: $S(x,t)>0$ para todo $x$ si $t>0$.' },
+      refs: [STR('§2.4 y §3.3', '47–53, 67–70', 'difusión en la recta (núcleo de calor) y difusión con fuente (Duhamel)', 'principal', 'Strauss obtiene S por invariancias (dilatación) y prueba la convergencia en §3.5; aquí se usa Fourier y núcleos buenos.'), ST('cap. 5, §2.1, teorema 2.1', '145–148', 'ecuación del calor en la recta con dato en S(ℝ)', 'complementaria', 'Stein supone f ∈ S(ℝ).')] },
+  ],
+  examples: [
+    { title: 'Green de −u″ por imágenes discretas', level: 1, statement: 'Obtener la función de Green de $-u\'\'$ en $(0,\\infty)$ con $u(0)=0$ a partir de la solución fundamental $-\\frac12|x|$.', solution: ['$G(x,y)=-\\frac12|x-y|+\\frac12|x+y|=\\min(x,y)$.', 'Se anula en $x=0$ y $-G_{xx}=\\delta_y$.'], why: 'El método de imágenes en una dimensión.' },
+    { title: 'Escalón en la frontera del semiplano', level: 2, statement: 'Resolver $\\Delta u=0$ en $y>0$ con $u(x,0)=\\mathbf 1_{[-1,1]}(x)$.', solution: ['$u=P_y*h=\\frac1\\pi\\left(\\arctan\\frac{1-x}y+\\arctan\\frac{1+x}y\\right)$.', 'Es $\\frac1\\pi$ por el ángulo con que se ve el segmento desde $(x,y)$.'], why: 'Interpretación geométrica del núcleo de Poisson.' },
+    { title: 'Calor con dato escalón en la recta', level: 3, statement: 'Resolver $u_t=u_{xx}$ con $u(x,0)=\\mathbf 1_{[-1,1]}$.', solution: ['$u=\\frac12\\left[\\operatorname{erf}\\frac{1-x}{2\\sqrt t}+\\operatorname{erf}\\frac{1+x}{2\\sqrt t}\\right]$.', 'La masa $\\int u=2$ se conserva.'], why: 'Velocidad infinita: $u>0$ en todo punto para $t>0$.' },
+    { title: 'Green del disco por inversión', level: 4, statement: 'Escribir la función de Green del disco unidad.', solution: ['$G(x,x_0)=\\frac1{2\\pi}\\left(\\log|x-x_0|-\\log\\left(|x_0|\\,|x-x_0^*|\\right)\\right)$ con $x_0^*=x_0/|x_0|^2$.', 'Su derivada normal es el núcleo de Poisson $\\frac1{2\\pi}\\frac{1-|x_0|^2}{|x-x_0|^2}$.'], why: 'Recupera el núcleo de Poisson del disco (Stein, cap. 2).' },
+    { title: 'Duhamel para una fuente constante', level: 5, statement: 'Resolver $u_t-u_{xx}=1$ en $\\mathbb R$ con $u(x,0)=0$.', solution: ['$u=\\int_0^t(S(\\cdot,t-s)*1)ds=\\int_0^t1\\,ds=t$.'], why: 'Comprobación sencilla del principio de Duhamel.' },
+  ],
+  counterexamples: [
+    { title: 'Unicidad en el semiplano sin acotación', violates: 'acotación', statement: '$u=y$ es armónica en $y>0$ y vale $0$ en la frontera, igual que $u=0$.', analysis: ['La fórmula de Poisson da la única solución **acotada**.'] },
+    { title: 'Sin condición de crecimiento, el calor no es único', violates: 'crecimiento', statement: 'El ejemplo de Tychonoff: solución no nula con dato $0$ en la recta, de crecimiento superior a $e^{x^2}$.', analysis: ['La fórmula de convolución da la única solución con crecimiento a lo sumo $e^{ax^2}$. Se cita sin prueba.'] },
+    { title: 'Φ no es una solución clásica', violates: 'regularidad', statement: '$\\Phi=\\frac1{2\\pi}\\log|x|$ no es $C^2$ en $0$; $\\Delta\\Phi=0$ fuera de $0$, pero $\\Delta\\Phi=\\delta$ como distribución.', analysis: ['Por eso la fórmula de representación necesita la excisión de una bola.'] },
+    { title: 'Las imágenes sólo funcionan con simetría', violates: 'dominio simétrico', statement: 'En un dominio genérico (por ejemplo, un cuadrado) hay que reflejar infinitas veces y la serie de imágenes puede ser difícil de sumar.', analysis: ['Para dominios generales se usan métodos variacionales o numéricos.'] },
+  ],
+  experiments: [
+    { id: 'green', title: 'Núcleos de Poisson y de calor como núcleos buenos', studies: 'la convolución numérica $P_y*h$ y $S(\\cdot,t)*\\varphi$ con $h=\\varphi=\\mathbf 1_{[-1,1]}$ frente a las fórmulas cerradas (arcotangentes y funciones de error), el laplaciano discreto de $u$ (debe ser $\\approx0$), la conservación de la masa en el calor y la convergencia al dato cuando $y\\to0$ o $t\\to0$',
+      hypotheses: 'integrales por Simpson; erf por cuadratura de la gaussiana; laplaciano por diferencias centradas con paso $10^{-3}$',
+      params: 'el problema y $y$ (o $t$)', expected: 'acuerdo a $10^{-8}$; laplaciano discreto $\\sim10^{-6}$; masa $2$; error en $x=0$ que tiende a $0$, salvo en los saltos, donde $u\\to\\frac12$',
+      conclusion: 'las dos construcciones (imágenes y Fourier) producen el mismo núcleo, y ambos núcleos son identidades aproximadas',
+      cannotConclude: 'la unicidad en dominios no acotados no se comprueba numéricamente: depende de la condición de crecimiento.' },
+  ],
+  exercises: [
+    { id: 'gr-e1', skill: 'comprension', difficulty: 1, prompt: '¿Qué es una solución fundamental?',
+      check: { type: 'opcion', options: [
+        { text: 'Una distribución E con LE = δ: la respuesta a una fuente puntual.', correct: true, feedback: 'Exacto.' },
+        { text: 'La solución con dato inicial 1.', correct: false, feedback: 'No.' },
+        { text: 'Una autofunción del operador.', correct: false, feedback: 'No.' },
+        { text: 'La solución de energía mínima.', correct: false, feedback: 'No.' }] },
+      hints: ['Respuesta al impulso.', 'Convolución con E resuelve LE∗f = f.'], solution: ['$LE=\\delta$.'] },
+    { id: 'gr-e2', skill: 'definicion', difficulty: 2, prompt: 'Marca las propiedades de núcleo bueno de $P_y$.',
+      check: { type: 'multiple', options: [
+        { text: 'P_y ≥ 0', correct: true, feedback: 'Sí.' },
+        { text: '∫P_y = 1', correct: true, feedback: 'Sí (arcotangente).' },
+        { text: 'La masa fuera de (−δ, δ) tiende a 0 cuando y → 0', correct: true, feedback: 'Sí.' },
+        { text: 'P_y tiene soporte compacto', correct: false, feedback: 'Decae como 1/x².' }] },
+      hints: ['∫ y/(x² + y²) dx = π.', 'Cambia x = y·s.'], solution: ['Las tres primeras.'] },
+    { id: 'gr-e3', skill: 'calculo', difficulty: 2, prompt: 'Para $h=\\mathbf 1_{[-1,1]}$, calcula $u(0,1)=(P_1*h)(0)$.',
+      check: { type: 'numero', value: 0.5, tol: 1e-6, misconceptions: [{ value: 1, tol: 1e-6, feedback: 'Eso es h(0); el valor en y = 1 es el ángulo/π.' }] },
+      hints: ['u = (1/π)(arctan(1/y) + arctan(1/y)).', 'arctan 1 = π/4.'], solution: ['$\\frac1\\pi\\cdot\\frac\\pi2=\\frac12$.'] },
+    { id: 'gr-e4', skill: 'demostracion', difficulty: 3, prompt: 'Ordena los pasos de la prueba de la fórmula de representación.',
+      check: { type: 'orden', steps: [
+        'Se excluye un disco B(x₀, ε) y se aplica la segunda identidad de Green con v = Φ(· − x₀).',
+        'En el círculo pequeño, ∫u ∂ₙΦ → −u(x₀) por continuidad.',
+        'Los términos ∫Φ ∂ₙu y ∫_{B_ε} Φ Δu tienden a 0.',
+        'Se pasa al límite ε → 0.'], feedbackWrong: 'Excisión → término singular → términos pequeños → límite.' },
+      hints: ['¿Dónde es singular Φ?', 'ε log ε → 0.'], solution: ['Ver la prueba del teorema.'] },
+    { id: 'gr-e5', skill: 'contraejemplo', difficulty: 2, prompt: '¿Qué función muestra que la solución del problema de Dirichlet en el semiplano no es única sin acotación?',
+      check: { type: 'opcion', options: [
+        { text: 'u = y', correct: true, feedback: 'Armónica, nula en y = 0, no acotada.' },
+        { text: 'u = x', correct: false, feedback: 'No se anula en la frontera.' },
+        { text: 'u = x² − y²', correct: false, feedback: 'No se anula en y = 0.' },
+        { text: 'u = 0', correct: false, feedback: 'Es la solución trivial.' }] },
+      hints: ['Busca una armónica nula en y = 0.', 'Lineal.'], solution: ['$u=y$.'] },
+    { id: 'gr-e6', skill: 'computacional', difficulty: 3, prompt: 'En el experimento (calor en la recta con dato $\\mathbf 1_{[-1,1]}$), ¿cuánto vale $u(0,1)$?',
+      check: { type: 'numero', value: 0.5204998778, tol: 1e-5, misconceptions: [{ value: 1, tol: 1e-5, feedback: 'El máximo decrece desde t = 0.' }] },
+      hints: ['u(0, t) = erf(1/(2√t)).', 'erf(1/2) ≈ 0,5205.'], solution: ['$\\operatorname{erf}(\\tfrac12)\\approx0{,}5205$.'] },
+    { id: 'gr-e7', skill: 'demostracion', difficulty: 4, prompt: 'Demuestra que $S(x,t)=\\frac1{\\sqrt{4\\pi t}}e^{-x^2/4t}$ cumple $S_t=S_{xx}$ y $\\int S\\,dx=1$. Escríbelo y compáralo con la solución.',
+      check: { type: 'autoevaluacion', checklist: ['Calculé S_t = S(−1/(2t) + x²/(4t²)).', 'Calculé S_xx = S(x²/(4t²) − 1/(2t)).', 'Para la integral cambié x = 2√t·s y usé ∫e^{−s²} = √π.'] },
+      hints: ['Deriva el logaritmo de S.', 'Integral de Gauss.'], solution: ['$\\log S=-\\frac12\\log(4\\pi t)-\\frac{x^2}{4t}$; ambas derivadas dan $S\\left(\\frac{x^2}{4t^2}-\\frac1{2t}\\right)$. $\\int S=\\frac1{\\sqrt\\pi}\\int e^{-s^2}ds=1$.'] },
+    { id: 'gr-e8', skill: 'integrador', difficulty: 5, prompt: 'Relaciona tres «respuestas al impulso»: $h(t)$ de un sistema LTI (unidad de Laplace en EDO), $G(x,y)$ de $-u\'\'$ en $[0,1]$ (unidad espectral) y $S(x,t)$ del calor. ¿Qué tienen en común, en qué difieren (invariancia por traslación, condiciones de frontera, causalidad) y qué transformada diagonaliza cada una? Escríbelo y compáralo con la solución.',
+      check: { type: 'autoevaluacion', checklist: ['Las tres resuelven L(·) = δ con condiciones adecuadas.', 'h y S son invariantes por traslación (convolución); G no lo es por la frontera.', 'Laplace diagonaliza h; Fourier, S; la base de senos (Sturm–Liouville), G.', 'h y S son causales en t; G es simétrica.'] },
+      hints: ['¿Dónde hay convolución?', '¿Qué operador conmuta con las traslaciones?'], solution: ['Las tres son núcleos de $L^{-1}$. Invariancia por traslación ⇒ convolución ⇒ Fourier/Laplace; con frontera, la base adecuada es la de autofunciones del problema.'] },
+  ],
+  connections: [
+    '**Sistemas LTI:** solución fundamental = respuesta al impulso.',
+    '**Núcleos buenos:** Poisson y calor son identidades aproximadas, igual que Fejér.',
+    '**Sobolev:** la existencia de $G$ en dominios generales se obtiene con el método variacional.',
+    '**Variable compleja:** la función de Green del semiplano es $\\frac1{2\\pi}\\log\\left|\\frac{z-z_0}{z-\\bar z_0}\\right|$; transformaciones conformes la trasladan a otros dominios.',
+  ],
+  refs: [
+    STR('§2.4, §3.3, cap. 7 y §12.2', '47–53, 67–70, 179–197, 339–342', 'núcleo de calor, Duhamel, identidades y funciones de Green, imágenes'),
+    ST('cap. 5, §2', '145–151', 'calor en la recta y Laplace en el semiplano por la transformada de Fourier', 'complementaria'),
+  ],
+};

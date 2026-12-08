@@ -852,11 +852,42 @@ Playwright sin errores de KaTeX ni desbordamiento en escritorio y móvil, claro 
 
 **Pruebas:** 197/197.
 
+## 7v. Bloque X: funciones de Green
+
+**Unidad nueva:** `green`. Total: 43 unidades.
+- Teoremas:
+  - fórmula de representación en ℝ², con excisión de una bola;
+  - solución de Dirichlet con G y simetría de G;
+  - núcleo de Poisson del semiplano, por imágenes y por Fourier;
+  - calor en la recta por convolución con la gaussiana, y Duhamel.
+- Experimento `green`: convoluciones numéricas frente a fórmulas cerradas (arcotangentes y erf), con error ≤ 10⁻¹².
+  - Laplaciano discreto ≈ 10⁻⁶.
+  - La masa del calor se conserva (= 2).
+  - Convergencia al dato:
+
+| Núcleo | Error en x = 0 | Motivo |
+|---|---|---|
+| Poisson | O(y) | Colas 1/x² |
+| Calor | Superexponencial | Colas gaussianas |
+
+**Bibliografía**
+
+| Fuente | Contenido | Diferencia |
+|---|---|---|
+| Strauss §7.2–7.4, pp. 185–197 | Representación, T7.3.1–7.3.2, imágenes | Strauss trabaja en ℝ³; aquí, ℝ² |
+| Strauss §2.4, pp. 47–53 | Núcleo de calor | Lo obtiene por invariancias |
+| Strauss §3.3, pp. 67–70 | Duhamel | — |
+| Stein cap. 5 §2.1–2.2, pp. 145–151 | T2.1 y lema 2.4 | Stein supone datos en S(ℝ); aquí, continuos y acotados |
+
+El teorema de la divergencia se supone (cálculo vectorial); no se demuestra en el laboratorio.
+
+**Pruebas:** 199/199.
+
 ## 8. Pendiente (fases siguientes)
 
 1. Señales: promediado de Welch, señal analítica (Hilbert), wavelets.
 2. Laplace: comparación de inversión con datos ruidosos (mal condicionamiento).
-3. Variable compleja (fase VIII): completa. Bloque IX: completo. Bloque VII: completo. Bloque X: hechos `edo`, `sturm` y `calor_ondas`; faltan Green, numérico y Sobolev. Luego fase IX del plan (EDP 2D y FEM). Después: bloque VII de análisis funcional (operadores, teoremas fundamentales, espectral), Laplace y EDP. Variable compleja: fase VIII.
+3. Variable compleja (fase VIII): completa. Bloque IX: completo. Bloque VII: completo. Bloque X: hechos `edo`, `sturm`, `calor_ondas` y `green`; faltan numérico y Sobolev. Luego fase IX del plan (EDP 2D y FEM). Después: bloque VII de análisis funcional (operadores, teoremas fundamentales, espectral), Laplace y EDP. Variable compleja: fase VIII.
 4. EDP: dos dimensiones dependientes del tiempo (calor y ondas en el rectángulo), elementos finitos.
 5. Modo examen: problemas con parámetros aleatorios, corrección automática y pistas graduales.
 6. Entrada matemática visual (MathLive), si las pruebas con usuarios lo justifican.
