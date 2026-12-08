@@ -324,11 +324,61 @@ Diferencia declarada: Apostol y Stein enuncian Fejér para f integrable y conver
 
 **Pruebas:** 145/145 en Vitest. Las 4 nuevas incluyen comprobaciones numéricas de las integrales interiores de Fubini y Monte Carlo de las integrales truncadas. Playwright sin errores, en escritorio claro y en móvil oscuro.
 
+## 7h. Fase VII (continuación): espacios de Hilbert y series de Fourier en L²
+
+**Implementado.** Dos unidades más; ya son veintiuna completas. Con ellas se cierra el bloque V y empieza el VI (Fourier riguroso).
+
+- **Producto interior y espacios de Hilbert.** Contenido:
+  - Cauchy–Schwarz, ley del paralelogramo, mejor aproximación con fórmula exacta del error, Bessel.
+  - Riesz–Fischer abstracto y proyección sobre un subespacio cerrado (vía paralelogramo y completitud).
+  - Equivalencias de completitud de un sistema ortonormal: ortogonal a todo ⇒ 0, desarrollo, Parseval, densidad.
+  - Ejemplos: Gram–Schmidt → Legendre; la mejor recta para eˣ frente a Taylor (0,0527 frente a 0,1212); L¹ no es Hilbert; sin completitud no hay mínimo.
+- **Series de Fourier en L².** Contenido:
+  - Densidad de las continuas periódicas en L² (truncamiento, escalonadas y trapecios, con convergencia dominada).
+  - Completitud del sistema trigonométrico (Fejér + mejor aproximación), Parseval y su forma polarizada, L² ≅ ℓ²(ℤ).
+  - Riemann–Lebesgue en L¹ por densidad de escalonadas.
+  - Ejemplos: ζ(2), π²/8, ζ(4), Wirtinger y tasas del error L² según la regularidad.
+  - Ejercicio integrador: la ecuación del calor en el círculo con dato en L².
+- **Dos experimentos nuevos:**
+  - Gram–Schmidt exacto sobre monomios y error cuadrático de la proyección frente a Taylor (eˣ, |x|, sgn x);
+  - sumas parciales de Parseval con coeficientes exactos y el error L² frente al error uniforme (Gibbs: el uniforme no baja de ≈ 1 en la onda cuadrada).
+- **Error corregido en la ruta.** El enrutador de unidades sólo aceptaba `[a-z_]` y rechazaba `fourier_l2` (y habría rechazado `transformada_l1`). Ahora usa `unitIdFromHash`, con `[a-z0-9_]`, y una prueba recorre todos los conceptos del mapa.
+
+**Verificación bibliográfica y limitaciones.**
+
+- **Apostol, cap. 11 (texto completo):**
+  - definiciones 11.1 y 11.3 (pp. 374, 376);
+  - teorema 11.2, óptima aproximación (§11.3, p. 375);
+  - teorema 11.4, Bessel y Parseval (§11.5, p. 377);
+  - teorema 11.5, Riesz–Fischer (§11.6, p. 379);
+  - teorema 11.6, Riemann–Lebesgue (§11.8, p. 381);
+  - teorema 11.16, consecuencias de Fejér (§11.14, pp. 391–392).
+- **Stein:**
+  - cap. 3: teorema 1.1 (p. 70), lema 1.2 (p. 78), teoremas 1.3 y 1.4 (p. 80), lema 1.5 (p. 81);
+  - cap. 2: lema 3.2 (p. 47).
+- **Lay:** §6.3, teoremas 8–9 (pp. 350–352); §6.7, teoremas 16–17 (pp. 381–382); §6.8 (pp. 388–389).
+- **Marsden:** §10.1–10.3, verificado sólo por el índice.
+- **Diferencias de hipótesis, señaladas en cada referencia:**
+  - Apostol prueba Parseval para f continua; Stein, para f integrable Riemann. La extensión a toda f ∈ L² (densidad con la integral de Lebesgue) es del laboratorio.
+  - Apostol toma Parseval como definición de sistema completo; la equivalencia con las otras tres condiciones es del laboratorio.
+  - El teorema de proyección abstracto no está en la biblioteca: lo demuestra el laboratorio, con Kreyszig como referencia externa citada sólo por capítulo.
+- **Sin prueba, declarados como tales:** el contraejemplo sobre la falta de velocidad en Riemann–Lebesgue, y Kolmogórov y Carleson, que se mencionan sólo como contexto.
+
+**Pruebas:** 151/151 en Vitest. Las seis nuevas cubren:
+- la ortonormalidad de Gram–Schmidt y la normalización de Legendre (eₙ(1) = √((2n+1)/2));
+- el error exacto de la proyección y su coincidencia con la cuadratura;
+- las identidades de Parseval y las tasas N⁻¹ y N⁻³;
+- que ‖S_N f‖² por cuadratura coincide con la suma de Parseval, y que Gibbs persiste;
+- el enrutador;
+- las respuestas de los ejercicios numéricos.
+
+Playwright sin errores de consola ni de KaTeX, sin desbordamiento horizontal, en escritorio y móvil, claro y oscuro. Las capturas sirvieron para corregir dos cosas: exponentes sin renderizar en «Qué se espera ver» y el suelo artificial de 10⁻¹⁶ en la gráfica de error, que ahora oculta los valores bajo la precisión de la cuadratura.
+
 ## 8. Pendiente (fases siguientes)
 
 1. Señales: promediado de Welch, señal analítica (Hilbert), wavelets.
-3. Laplace: comparación de inversión con datos ruidosos (mal condicionamiento).
-4. Análisis: siguientes unidades de la fase VII ( Hilbert, Fourier riguroso). Variable compleja: fase VIII.
-5. EDP: dos dimensiones dependientes del tiempo (calor y ondas en el rectángulo), elementos finitos.
-6. Modo examen: problemas con parámetros aleatorios, corrección automática y pistas graduales.
-7. Entrada matemática visual (MathLive), si las pruebas con usuarios lo justifican.
+2. Laplace: comparación de inversión con datos ruidosos (mal condicionamiento).
+3. Análisis: resto del bloque VI (núcleos de Dirichlet y Fejér, transformada en L¹, Plancherel, distribuciones, DFT). Variable compleja: fase VIII.
+4. EDP: dos dimensiones dependientes del tiempo (calor y ondas en el rectángulo), elementos finitos.
+5. Modo examen: problemas con parámetros aleatorios, corrección automática y pistas graduales.
+6. Entrada matemática visual (MathLive), si las pruebas con usuarios lo justifican.

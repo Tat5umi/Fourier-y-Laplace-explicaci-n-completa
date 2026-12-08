@@ -1,6 +1,6 @@
 /** Página de una unidad de estudio: motivación → prerrequisitos → definiciones → teoremas → ejemplos → contraejemplos → experimentos → ejercicios → conexiones → bibliografía. */
 import { useEffect, useState } from 'react';
-import { UNIT_BY_ID, CONCEPT_BY_ID, dependents } from '../curriculum';
+import { UNIT_BY_ID, CONCEPT_BY_ID, dependents, unitIdFromHash } from '../curriculum';
 import { BLOCKS } from '../curriculum/types';
 import { exerciseCredit, unitMastery, type Attempt } from '../curriculum/check';
 import { attemptsFor, resetUnit } from '../storage/progress';
@@ -10,7 +10,7 @@ import { ExerciseCard, ExperimentPanel, MasteryBar, RefList, TheoremCard, usePro
 const SECTIONS = [['motivacion', 'Motivación'], ['prerrequisitos', 'Prerrequisitos'], ['definiciones', 'Definiciones'], ['teoremas', 'Resultados y demostraciones'], ['ejemplos', 'Ejemplos resueltos'], ['contraejemplos', 'Contraejemplos y errores'], ['experimentos', 'Experimentación'], ['ejercicios', 'Ejercicios'], ['conexiones', 'Conexiones'], ['bibliografia', 'Bibliografía']] as const;
 
 export default function Unidad() {
-  const id = location.hash.match(/^#\/u\/([a-z_]+)/)?.[1] ?? '';
+  const id = unitIdFromHash(location.hash);
   const u = UNIT_BY_ID.get(id);
   const tick = useProgressTick();
   const [att, setAtt] = useState<Attempt[]>([]);

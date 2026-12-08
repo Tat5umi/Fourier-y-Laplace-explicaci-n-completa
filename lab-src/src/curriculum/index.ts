@@ -23,8 +23,10 @@ import { CONVERGENCIA_LEBESGUE } from './units/convergencia_lebesgue';
 import { FUBINI } from './units/fubini';
 import { NORMADOS } from './units/normados';
 import { LP } from './units/lp';
+import { HILBERT } from './units/hilbert';
+import { FOURIER_L2 } from './units/fourier_l2';
 
-export const UNITS: Unit[] = [REALES, SUCESIONES, SERIES, METRICOS, CONTINUIDAD, CONV_UNIFORME, DERIVADA, RIEMANN, INTERCAMBIO, POTENCIAS, COMPACIDAD, COMPLETITUD, DENSIDAD, MEDIDA, LEBESGUE, CONVERGENCIA_LEBESGUE, FUBINI, NORMADOS, LP];
+export const UNITS: Unit[] = [REALES, SUCESIONES, SERIES, METRICOS, CONTINUIDAD, CONV_UNIFORME, DERIVADA, RIEMANN, INTERCAMBIO, POTENCIAS, COMPACIDAD, COMPLETITUD, DENSIDAD, MEDIDA, LEBESGUE, CONVERGENCIA_LEBESGUE, FUBINI, NORMADOS, LP, HILBERT, FOURIER_L2];
 export const UNIT_BY_ID = new Map(UNITS.map((u) => [u.id, u]));
 export { CONCEPTS, CONCEPT_BY_ID };
 
@@ -124,3 +126,6 @@ export function layoutGraph(concepts: Concept[] = CONCEPTS): { nodes: LayoutNode
   });
   return { nodes: concepts.map((c) => ({ id: c.id, layer: layer.get(c.id)!, y: layer.get(c.id)!, x: pos.get(c.id)! })), layers: nLayers };
 }
+
+/** Id de unidad a partir del hash `#/u/<id>` (los ids pueden llevar dígitos: fourier_l2, transformada_l1). */
+export const unitIdFromHash = (hash: string) => hash.match(/^#\/u\/([a-z0-9_]+)/)?.[1] ?? '';

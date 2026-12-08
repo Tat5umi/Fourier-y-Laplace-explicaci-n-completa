@@ -460,3 +460,45 @@ export function holderPowers(alpha: number, beta: number, p: number) {
   const q = p / (p - 1), lhs = 1 / (1 - alpha - beta), nf = (1 / (1 - alpha * p)) ** (1 / p), ng = (1 / (1 - beta * q)) ** (1 / q);
   return { q, lhs, rhs: nf * ng, valid: alpha * p < 1 && beta * q < 1 };
 }
+
+// ---------------------------------------------------------------- Hilbert: Gram–Schmidt y mejor aproximación en L²[−1, 1]
+/** Polinomios como arreglos de coeficientes (índice = grado). ⟨p, q⟩ = ∫_{−1}^{1} p q, exacto. */
+export const polyInner = (p: number[], q: number[]) => { let s = 0; for (let i = 0; i < p.length; i++) for (let j = 0; j < q.length; j++) if ((i + j) % 2 === 0) s += (p[i] * q[j] * 2) / (i + j + 1); return s; };
+export const polyEval = (p: number[], x: number) => p.reduceRight((acc, c) => acc * x + c, 0);
+/** Gram–Schmidt sobre 1, x, x², …, xⁿ en L²[−1, 1]: devuelve la base ortonormal (múltiplos de los polinomios de Legendre). */
+export function gramSchmidtMonomials(n: number) {
+  const basis: number[][] = [];
+  for (let k = 0; k <= n; k++) {
+    let v = Array(k + 1).fill(0); v[k] = 1;
+    for (const e of basis) { const c = polyInner(v, e); v = v.map((x, i) => x - c * (e[i] ?? 0)); }
+    const nv = Math.sqrt(polyInner(v, v)); basis.push(v.map((x) => x / nv));
+  }
+  return basis;
+}
+export interface HFamily { id: string; label: string; tex: string; f: (x: number) => number; norm2: number; taylor: ((n: number) => number[]) | null; note: string }
+export const H_FAMILIES: HFamily[] = [
+  { id: 'exp', label: 'eˣ', tex: 'f(x)=e^x', f: Math.exp, norm2: (Math.exp(2) - Math.exp(-2)) / 2, taylor: (n) => Array.from({ length: n + 1 }, (_, k) => 1 / Array.from({ length: k }, (_, j) => j + 1).reduce((a, b) => a * b, 1)), note: 'La mejor aproximación en L² reparte el error en todo [−1, 1]; Taylor lo concentra lejos de 0.' },
+  { id: 'abs', label: '|x|', tex: 'f(x)=|x|', f: Math.abs, norm2: 2 / 3, taylor: null, note: 'Sin serie de Taylor en 0 (no es derivable), pero con mejor aproximación polinómica en L²: el error decrece como una potencia de n.' },
+  { id: 'signo', label: 'sgn x', tex: 'f(x)=\\operatorname{sgn}x', f: Math.sign, norm2: 2, taylor: null, note: 'Discontinua: la aproximación en L² converge (lentamente) aunque la uniforme sea imposible.' },
+];
+/** Coeficientes ⟨f, eₖ⟩ con Simpson (8001 nodos) y error ‖f − Σ⟨f, eₖ⟩eₖ‖² = ‖f‖² − Σ|⟨f, eₖ⟩|² (Bessel/Pitágoras). */
+export function bestPolyApprox(fam: HFamily, n: number, N = 8001) {
+  const basis = gramSchmidtMonomials(n);
+  const coef = basis.map((e) => integralSimpson((x) => fam.f(x) * polyEval(e, x), -1, 1, N));
+  const err2 = fam.norm2 - coef.reduce((s, c) => s + c * c, 0);
+  const approx = (x: number) => basis.reduce((s, e, k) => s + coef[k] * polyEval(e, x), 0);
+  return { coef, err2: Math.max(0, err2), approx };
+}
+
+// ---------------------------------------------------------------- Parseval
+export interface PvFamily { id: string; label: string; tex: string; f: (x: number) => number; /** |f̂(n)|² (normalización 1/2π) */ c2: (n: number) => number; /** suma parcial S_N f(x) en forma real */ S: (N: number, x: number) => number; norm2: number; continuous: boolean; /** identidad que da Parseval (TeX) */ identity: string; note: string }
+export const PV_FAMILIES: PvFamily[] = [
+  { id: 'sierra', label: 'diente de sierra x', tex: 'f(x)=x', f: (x) => x, c2: (n) => (n === 0 ? 0 : 1 / (n * n)), S: (N, x) => { let t = 0; for (let n = 1; n <= N; n++) t += (2 * (n % 2 ? 1 : -1) * Math.sin(n * x)) / n; return t; }, norm2: (Math.PI * Math.PI) / 3, continuous: false, identity: '\\sum_{n\\ne0}\\frac1{n^2}=\\frac{\\pi^2}3\\ \\Rightarrow\\ \\zeta(2)=\\frac{\\pi^2}6', note: 'f̂(n) = i(−1)ⁿ/n (n ≠ 0).' },
+  { id: 'cuadrada', label: 'onda cuadrada sgn x', tex: 'f(x)=\\operatorname{sgn}x', f: Math.sign, c2: (n) => (n % 2 ? 4 / (Math.PI * Math.PI * n * n) : 0), S: (N, x) => { let t = 0; for (let n = 1; n <= N; n += 2) t += Math.sin(n * x) / n; return (4 / Math.PI) * t; }, norm2: 1, continuous: false, identity: '\\sum_{n\\ \\text{impar}\\ge1}\\frac1{n^2}=\\frac{\\pi^2}8', note: '|f̂(n)| = 2/(π|n|) para n impar. Converge en L² aunque el error máximo no tienda a 0: junto al salto es ≈ 1 y el sobrepico de Gibbs ronda 0,18.' },
+  { id: 'triangulo', label: 'triángulo |x|', tex: 'f(x)=|x|', f: Math.abs, c2: (n) => (n === 0 ? (Math.PI * Math.PI) / 4 : n % 2 ? 4 / (Math.PI * Math.PI * n ** 4) : 0), S: (N, x) => { let t = 0; for (let n = 1; n <= N; n += 2) t += Math.cos(n * x) / (n * n); return Math.PI / 2 - (4 / Math.PI) * t; }, norm2: (Math.PI * Math.PI) / 3, continuous: true, identity: '\\sum_{n\\ \\text{impar}\\ge1}\\frac1{n^4}=\\frac{\\pi^4}{96}', note: 'f̂(0) = π/2, f̂(n) = −2/(πn²) para n impar.' },
+  { id: 'parabola', label: 'x²', tex: 'f(x)=x^2', f: (x) => x * x, c2: (n) => (n === 0 ? Math.PI ** 4 / 9 : 4 / n ** 4), S: (N, x) => { let t = Math.PI ** 2 / 3; for (let n = 1; n <= N; n++) t += (4 * (n % 2 ? -1 : 1) * Math.cos(n * x)) / (n * n); return t; }, norm2: Math.PI ** 4 / 5, continuous: true, identity: '\\zeta(4)=\\sum_{n\\ge1}\\frac1{n^4}=\\frac{\\pi^4}{90}', note: 'f̂(0) = π²/3, f̂(n) = 2(−1)ⁿ/n².' },
+];
+/** Suma parcial de Parseval Σ_{|n|≤N}|f̂(n)|² y error cuadrático medio ‖f − S_N f‖² = ‖f‖² − suma (normalización 1/2π). */
+export function parsevalPartial(fam: PvFamily, N: number) { let s = fam.c2(0); for (let n = 1; n <= N; n++) s += 2 * fam.c2(n); return { sum: s, err2: fam.norm2 - s }; }
+/** Error uniforme max|f − S_N f| en M puntos medios de (−π, π) (no exacto junto a los saltos). */
+export function supErrorFourier(fam: PvFamily, N: number, M = 4001) { let m = 0; for (let i = 0; i < M; i++) { const x = -Math.PI + ((i + 0.5) * 2 * Math.PI) / M; m = Math.max(m, Math.abs(fam.f(x) - fam.S(N, x))); } return m; }

@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { integrityProblems, layoutGraph, CONCEPTS, UNITS, ancestors } from '../src/curriculum';
+import { integrityProblems, layoutGraph, CONCEPTS, UNITS, ancestors, unitIdFromHash } from '../src/curriculum';
 import { checkNumber, checkChoices, checkOrder, exerciseCredit, unitMastery, shuffled, parseNumber } from '../src/curriculum/check';
 import { bisectSup, stepsFor, SUP_FAMILIES, SEQ_FAMILIES, lastExceedance, SERIES_FAMILIES, partialSums, riemannRearrangement,
   pNorm, pDist, unitSphere, triangleWorst, tentDistances, UC_FAMILIES, deltaFor, modulusOfContinuity, U_FAMILIES, supDistance, integralSimpson, firstUniformN,
@@ -7,7 +7,8 @@ import { bisectSup, stepsFor, SUP_FAMILIES, SEQ_FAMILIES, lastExceedance, SERIES
   P_FAMILIES, powerPartial, radiusEstimates, COVER_FAMILIES, greedyCover, FP_FAMILIES, iterateFP, picardExp,
   B_FAMILIES, bernstein, FEJER_FAMILIES, fourierApprox, fejerKernel, dirichletKernel,
   rationalsInUnit, unionLength, coverRationals, cantorStage, L_FAMILIES, layerSum, C_FAMILIES,
-  FUB_FAMILIES, iterated, absIntegralAntisym, doubleSeriesOrders, normConstant, sampledRatio, operatorNorms, truncPowerIntegral, holderPowers, pNorm as pN } from '../src/curriculum/experiments';
+  FUB_FAMILIES, iterated, absIntegralAntisym, doubleSeriesOrders, normConstant, sampledRatio, operatorNorms, truncPowerIntegral, holderPowers, pNorm as pN,
+  polyInner, polyEval, gramSchmidtMonomials, H_FAMILIES, bestPolyApprox, PV_FAMILIES, parsevalPartial, supErrorFourier } from '../src/curriculum/experiments';
 import { checkNumber as cn } from '../src/curriculum/check';
 
 describe('Sistema pedagógico: integridad', () => {
@@ -293,5 +294,63 @@ describe('Fase VII: Fubini, normados, Lᵖ', () => {
     expect(truncPowerIntegral(0.5, 2, 1e6)).toBeCloseTo(1 + 2 * Math.log(1e6), 9);
     const h = holderPowers(0.25, 0.25, 2); expect(h.lhs).toBeCloseTo(h.rhs, 12);
     for (const [a, b, p] of [[0.1, 0.4, 1.5], [0.25, 0.1, 3], [0, 0.4, 1.25]]) { const r = holderPowers(a, b, p); if (r.valid) expect(r.lhs).toBeLessThanOrEqual(r.rhs * (1 + 1e-12)); }
+  });
+});
+
+describe('fase VII: Hilbert y Fourier en L²', () => {
+  const ex = (u: string, id: string) => UNITS.find((x) => x.id === u)!.exercises.find((e) => e.id === id)!;
+  it('Gram–Schmidt sobre monomios da una base ortonormal proporcional a Legendre', () => {
+    const b = gramSchmidtMonomials(8);
+    for (let i = 0; i < b.length; i++) for (let j = 0; j <= i; j++) expect(polyInner(b[i], b[j])).toBeCloseTo(i === j ? 1 : 0, 9);
+    // e₂ ∝ (3x² − 1)/2 y e₂ = √(5/2)·P₂
+    const e2 = b[2]; expect(e2[1]).toBeCloseTo(0, 12); expect(e2[2] / e2[0]).toBeCloseTo(-3, 9);
+    expect(polyEval(e2, 1)).toBeCloseTo(Math.sqrt(5 / 2), 9);
+    expect(polyEval(b[3], 1)).toBeCloseTo(Math.sqrt(7 / 2), 9);
+  });
+  it('mejor aproximación: Bessel, error decreciente y valores exactos', () => {
+    const exp = H_FAMILIES.find((h) => h.id === 'exp')!;
+    const e1 = bestPolyApprox(exp, 1).err2, e = Math.E;
+    expect(e1).toBeCloseTo((e * e - e ** -2) / 2 - (e - 1 / e) ** 2 / 2 - 6 / e ** 2, 6);
+    for (const f of H_FAMILIES) { let prev = Infinity; for (const n of [0, 1, 2, 4, 8]) { const r = bestPolyApprox(f, n).err2; expect(r).toBeLessThanOrEqual(prev + 1e-9); expect(r).toBeGreaterThanOrEqual(0); prev = r; } }
+    // la proyección es mejor que Taylor en L²
+    const taylor1 = integralSimpson((x) => (Math.exp(x) - 1 - x) ** 2, -1, 1, 4001);
+    expect(e1).toBeLessThan(taylor1); expect(taylor1).toBeCloseTo(0.12120453525, 6);
+    // |x|: la proyección de grado 0 es la media 1/2, error 2/3 − 1/2
+    expect(bestPolyApprox(H_FAMILIES.find((h) => h.id === 'abs')!, 0).err2).toBeCloseTo(2 / 3 - 0.5, 6);
+    // la aproximación numérica coincide con la fórmula del error
+    const b3 = bestPolyApprox(exp, 3); expect(integralSimpson((x) => (Math.exp(x) - b3.approx(x)) ** 2, -1, 1, 8001)).toBeCloseTo(b3.err2, 7);
+  });
+  it('Parseval: ζ(2), π²/8, π⁴/96 y ζ(4); tasas del error', () => {
+    for (const f of PV_FAMILIES) { const r = parsevalPartial(f, 200000); expect(Math.abs(r.err2)).toBeLessThan(1e-4); }
+    const sierra = PV_FAMILIES.find((p) => p.id === 'sierra')!; expect(parsevalPartial(sierra, 10).err2).toBeCloseTo(0.19033, 4);
+    const tri = PV_FAMILIES.find((p) => p.id === 'triangulo')!, par = PV_FAMILIES.find((p) => p.id === 'parabola')!;
+    // tasa N^{-3} para el error cuadrático de las continuas, N^{-1} para las discontinuas
+    expect(parsevalPartial(par, 100).err2 * 100 ** 3).toBeCloseTo(8 / 3, 1);
+    expect(parsevalPartial(sierra, 1000).err2 * 1000).toBeCloseTo(2, 2);
+    expect(parsevalPartial(tri, 0).sum).toBeCloseTo(Math.PI ** 2 / 4, 12);
+  });
+  it('sumas parciales reales coinciden con las funciones y Gibbs no desaparece', () => {
+    for (const f of PV_FAMILIES) {
+      const x = 1.1, N = 4000; expect(f.S(N, x)).toBeCloseTo(f.f(x), f.continuous ? 6 : 3);
+      // la norma L² de S_N (Simpson) coincide con la suma parcial de Parseval
+      const n2 = integralSimpson((t) => f.S(12, t) ** 2, -Math.PI, Math.PI, 4001) / (2 * Math.PI);
+      expect(n2).toBeCloseTo(parsevalPartial(f, 12).sum, 5);
+    }
+    const sq = PV_FAMILIES.find((p) => p.id === 'cuadrada')!, tri = PV_FAMILIES.find((p) => p.id === 'triangulo')!;
+    expect(supErrorFourier(sq, 64)).toBeGreaterThan(0.5); expect(supErrorFourier(sq, 256)).toBeGreaterThan(0.5);
+    expect(supErrorFourier(tri, 256)).toBeLessThan(0.01);
+  });
+  it('el enrutador reconoce todas las unidades, incluidas las que llevan dígitos', () => {
+    for (const u of UNITS) expect(unitIdFromHash('#/u/' + u.id + '?ver=x')).toBe(u.id);
+    for (const c of CONCEPTS) expect(unitIdFromHash('#/u/' + c.id)).toBe(c.id);
+  });
+  it('respuestas de los ejercicios numéricos', () => {
+    expect(cn(ex('hilbert', 'h-e3').check as any, '0.27').correct).toBe(true);
+    expect(cn(ex('hilbert', 'h-e6').check as any, '0.0527').correct).toBe(true);
+    expect(cn(ex('hilbert', 'h-e6').check as any, '0.8647').correct).toBe(false);
+    expect(cn(ex('fourier_l2', 'fl-e3').check as any, '1.0147').correct).toBe(true);
+    expect(cn(ex('fourier_l2', 'fl-e3').check as any, '1.0823').correct).toBe(false);
+    expect(cn(ex('fourier_l2', 'fl-e6').check as any, '0.1903').correct).toBe(true);
+    expect(cn(ex('fourier_l2', 'fl-e6').check as any, '0.0952').correct).toBe(false);
   });
 });

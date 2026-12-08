@@ -89,12 +89,12 @@ export const CONCEPTS: Concept[] = [
     summary: 'Igualdad casi en todas partes, Lᵖ como espacio de clases, desigualdades de Hölder y Minkowski, completitud.',
     refs: [R('apostol_am', '§10.21–10.25', 'L²(I), seminorma, teorema de Riesz–Fischer', 'indice', 'principal', 'Apostol trabaja sólo L² y lo presenta como espacio semimétrico (sin cocientar por igualdad c.t.p.).'),
       X(EXTERNAL.folland, 'cap. 6', 'Lᵖ general, Hölder, Minkowski')] },
-  { id: 'hilbert', title: 'Producto interno y espacios de Hilbert', block: 'V', status: 'planificado', prereqs: ['lp'],
+  { id: 'hilbert', title: 'Producto interno y espacios de Hilbert', block: 'V', status: 'completo', prereqs: ['lp'],
     summary: 'Cauchy–Schwarz, ortogonalidad, proyección ortogonal, teorema de la mejor aproximación, bases ortonormales.',
     refs: [R('apostol_am', '§10.21 y §11.2–11.3', 'productos interiores, sistemas ortonormales, óptima aproximación'), R('lay', '§6.7–6.8', 'espacios con producto interior, aproximación de Fourier', 'indice', 'complementaria'), R('marsden', '§10.1–10.3', 'espacios con producto interno, familias ortogonales, completitud')] },
 
   // ------------------------------------------------------------ VI. Fourier
-  { id: 'fourier_l2', title: 'Series de Fourier en L²: Bessel, Parseval, Riesz–Fischer', block: 'VI', status: 'planificado', prereqs: ['hilbert'],
+  { id: 'fourier_l2', title: 'Series de Fourier en L²: Bessel, Parseval, Riesz–Fischer', block: 'VI', status: 'completo', prereqs: ['hilbert', 'densidad', 'convergencia_lebesgue'],
     summary: 'Coeficientes como proyecciones, desigualdad de Bessel, completitud del sistema trigonométrico, Parseval.',
     labs: [{ href: '#/constructor', label: 'Constructor · serie' }],
     refs: [R('apostol_am', '§11.2–11.6', 'óptima aproximación, coeficientes, Riesz–Fischer'), R('stein', 'cap. 3 §1', 'convergencia en media cuadrática'), R('marsden', '§10.2–10.3', 'familias ortogonales, completitud'), R('osgood', '§1.9–1.12, 1.17', 'ortogonalidad, Cauchy–Schwarz, mejor aproximación L², base de L²', 'indice', 'complementaria')] },

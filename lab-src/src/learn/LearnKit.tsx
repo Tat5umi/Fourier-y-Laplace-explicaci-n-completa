@@ -18,7 +18,8 @@ import { SUP_FAMILIES, bisectSup, stepsFor, SEQ_FAMILIES, lastExceedance, tailOs
   P_FAMILIES, powerPartial, radiusEstimates, COVER_FAMILIES, greedyCover, FP_FAMILIES, iterateFP, picardExp,
   B_FAMILIES, bernstein, FEJER_FAMILIES, fourierApprox, fejerKernel, dirichletKernel,
   coverRationals, unionLength, cantorStage, L_FAMILIES, layerSum, C_FAMILIES,
-  FUB_FAMILIES, iterated, absIntegralAntisym, doubleSeriesOrders, normConstant, sampledRatio, operatorNorms, truncPowerIntegral, holderPowers } from '../curriculum/experiments';
+  FUB_FAMILIES, iterated, absIntegralAntisym, doubleSeriesOrders, normConstant, sampledRatio, operatorNorms, truncPowerIntegral, holderPowers,
+  gramSchmidtMonomials, H_FAMILIES, bestPolyApprox, PV_FAMILIES, parsevalPartial, supErrorFourier } from '../curriculum/experiments';
 
 // ---------------------------------------------------------------- referencias
 const VERIF: Record<Ref['verified'], { label: string; title: string }> = {
@@ -190,7 +191,7 @@ export function ExperimentPanel({ x }: { x: Experiment }) {
       <dl className="exp-meta">
         <dt>Qué se estudia</dt><dd><Md as="span">{x.studies}</Md></dd><dt>Hipótesis del cálculo</dt><dd><Md as="span">{x.hypotheses}</Md></dd><dt>Qué puedes cambiar</dt><dd><Md as="span">{x.params}</Md></dd><dt>Qué se espera ver</dt><dd><Md as="span">{x.expected}</Md></dd>
       </dl>
-      {x.id === 'supremo' ? <SupWidget /> : x.id === 'sucesion' ? <SeqWidget /> : x.id === 'serie' ? <SeriesWidget /> : x.id === 'metricas' ? <MetricWidget /> : x.id === 'delta' ? <DeltaWidget /> : x.id === 'uniforme' ? <UniformWidget /> : x.id === 'derivada' ? <DiffWidget /> : x.id === 'riemann' ? <DarbouxWidget /> : x.id === 'intercambio' ? <InterchangeWidget /> : x.id === 'potencias' ? <PowerWidget /> : x.id === 'compacidad' ? <CoverWidget /> : x.id === 'contraccion' ? <FixedPointWidget /> : x.id === 'aproximacion' ? <ApproxWidget /> : x.id === 'medidacero' ? <NullSetWidget /> : x.id === 'lebesgue' ? <LayerWidget /> : x.id === 'convergencia' ? <ConvergenceWidget /> : x.id === 'fubini' ? <FubiniWidget /> : x.id === 'normas' ? <NormsWidget /> : <LpWidget />}
+      {x.id === 'supremo' ? <SupWidget /> : x.id === 'sucesion' ? <SeqWidget /> : x.id === 'serie' ? <SeriesWidget /> : x.id === 'metricas' ? <MetricWidget /> : x.id === 'delta' ? <DeltaWidget /> : x.id === 'uniforme' ? <UniformWidget /> : x.id === 'derivada' ? <DiffWidget /> : x.id === 'riemann' ? <DarbouxWidget /> : x.id === 'intercambio' ? <InterchangeWidget /> : x.id === 'potencias' ? <PowerWidget /> : x.id === 'compacidad' ? <CoverWidget /> : x.id === 'contraccion' ? <FixedPointWidget /> : x.id === 'aproximacion' ? <ApproxWidget /> : x.id === 'medidacero' ? <NullSetWidget /> : x.id === 'lebesgue' ? <LayerWidget /> : x.id === 'convergencia' ? <ConvergenceWidget /> : x.id === 'fubini' ? <FubiniWidget /> : x.id === 'normas' ? <NormsWidget /> : x.id === 'hilbert' ? <HilbertWidget /> : x.id === 'parseval' ? <ParsevalWidget /> : <LpWidget />}
       <dl className="exp-meta">
         <dt>Conclusión válida</dt><dd><Md as="span">{x.conclusion}</Md></dd>
         <dt className="warn-dt">Lo que la simulación no permite concluir</dt><dd><Md as="span">{x.cannotConclude}</Md></dd>
@@ -781,6 +782,76 @@ function LpWidget() {
       <table className="metrics"><tbody>
         <tr><th>∫ f g</th><td>{h.lhs.toPrecision(6)}</td><td className="note">q = {h.q.toPrecision(4)}</td></tr>
         <tr><th>‖f‖ₚ ‖g‖_q</th><td>{h.valid ? h.rhs.toPrecision(6) : '∞'}</td><td className="note">{h.valid ? `cociente ${(h.lhs / h.rhs).toPrecision(6)} (= 1 si αp = βq)` : 'f ∉ Lᵖ o g ∉ L^q: Hölder no aplica'}</td></tr>
+      </tbody></table>
+    </div>
+  );
+}
+
+function HilbertWidget() {
+  const [fam, setFam] = useState('exp'), [n, setN] = useState(3), t = theme();
+  const f = H_FAMILIES.find((h) => h.id === fam)!;
+  const xs = useMemo(() => Array.from({ length: 401 }, (_, i) => -1 + i / 200), []);
+  const best = useMemo(() => bestPolyApprox(f, n), [f, n]);
+  const errs = useMemo(() => Array.from({ length: 21 }, (_, k) => bestPolyApprox(f, k, 4001).err2), [f]);
+  const taylorErr = useMemo(() => f.taylor ? Array.from({ length: 21 }, (_, k) => { const c = f.taylor!(k); return integralSimpson((x) => (f.f(x) - c.reduceRight((a, b) => a * x + b, 0)) ** 2, -1, 1, 4001); }) : null, [f]);
+  const basis = useMemo(() => gramSchmidtMonomials(4), []);
+  const tc = f.taylor ? f.taylor(n) : null;
+  return (
+    <div className="widget">
+      <div className="row3">
+        <label className="select">Función<select value={fam} onChange={(e) => setFam(e.target.value)}>{H_FAMILIES.map((h) => <option key={h.id} value={h.id}>{h.label}</option>)}</select></label>
+        <label className="select">Grado n<select value={n} onChange={(e) => setN(+e.target.value)}>{[0, 1, 2, 3, 4, 6, 8, 12, 16, 20].map((v) => <option key={v} value={v}>{v}</option>)}</select></label>
+      </div>
+      <p className="note"><Md as="span">{f.note}</Md></p>
+      <div className="row2">
+        <Plot ariaLabel="función y mejor aproximación" height={240} data={[
+          { x: xs, y: xs.map(f.f), mode: 'lines', name: f.label, line: { color: t.axis } },
+          { x: xs, y: xs.map(best.approx), mode: 'lines', name: `proyección grado ${n}`, line: { color: t.c1 } },
+          ...(tc ? [{ x: xs, y: xs.map((x) => tc.reduceRight((a, b) => a * x + b, 0)), mode: 'lines', name: `Taylor grado ${n}`, line: { color: t.c3, dash: 'dot' } }] : [])]}
+          layout={{ xaxis: { title: 'x' } }} />
+        <Plot ariaLabel="error cuadrático según el grado" height={240} data={[
+          { x: errs.map((_, k) => k), y: errs.map((e) => (e > 1e-13 ? e : null)), mode: 'lines+markers', name: '‖f − Pₙf‖²', line: { color: t.c1 } },
+          ...(taylorErr ? [{ x: taylorErr.map((_, k) => k), y: taylorErr.map((e) => (e > 1e-13 ? e : null)), mode: 'lines+markers', name: '‖f − Tₙf‖²', line: { color: t.c3, dash: 'dot' } }] : [])]}
+          layout={{ xaxis: { title: 'grado' }, yaxis: { type: 'log' } }} />
+      </div>
+      <table className="metrics"><tbody>
+        <tr><th>‖f‖²</th><td>{f.norm2.toPrecision(6)}</td><td className="note">exacto</td></tr>
+        <tr><th>Σ|⟨f, eₖ⟩|², k ≤ {n}</th><td>{(f.norm2 - best.err2).toPrecision(6)}</td><td className="note">Bessel: nunca supera ‖f‖²</td></tr>
+        <tr><th>error² de la proyección</th><td>{best.err2 < 1e-10 ? '< 10⁻¹⁰' : best.err2.toExponential(3)}</td><td className="note">{best.err2 < 1e-10 ? 'por debajo de la precisión de la cuadratura; ' : ''}{taylorErr ? `Taylor del mismo grado: ${taylorErr[Math.min(n, 20)].toExponential(3)}` : 'sin Taylor en 0'}</td></tr>
+      </tbody></table>
+      <p className="note">Base de Gram–Schmidt (proporcional a Legendre): {basis.slice(0, 3).map((e, k) => <Tex key={k} tex={`e_${k}=${e.map((c, i) => Math.abs(c) < 1e-12 ? '' : `${c >= 0 && e.slice(0, i).some((d) => Math.abs(d) >= 1e-12) ? '+' : ''}${c.toFixed(4)}${i ? (i === 1 ? 'x' : `x^${i}`) : ''}`).join('')}` + (k < 2 ? ',\\ ' : '')} />)}</p>
+    </div>
+  );
+}
+
+function ParsevalWidget() {
+  const [fam, setFam] = useState('sierra'), [N, setN] = useState(10), t = theme();
+  const f = PV_FAMILIES.find((p) => p.id === fam)!;
+  const xs = useMemo(() => Array.from({ length: 801 }, (_, i) => -Math.PI + (i + 0.5) * (2 * Math.PI) / 801), []);
+  const Ns = [1, 2, 4, 8, 16, 32, 64, 128, 256];
+  const rows = useMemo(() => Ns.map((m) => ({ m, l2: Math.sqrt(Math.max(parsevalPartial(f, m).err2, 0)), sup: supErrorFourier(f, m, 2001) })), [f]);
+  const pp = parsevalPartial(f, N);
+  return (
+    <div className="widget">
+      <div className="row3">
+        <label className="select">Función<select value={fam} onChange={(e) => setFam(e.target.value)}>{PV_FAMILIES.map((p) => <option key={p.id} value={p.id}>{p.label}</option>)}</select></label>
+        <label className="select">N<select value={N} onChange={(e) => setN(+e.target.value)}>{[1, 3, 5, 10, 20, 50, 100].map((v) => <option key={v} value={v}>{v}</option>)}</select></label>
+      </div>
+      <p className="note"><Tex tex={f.tex} />. <Md as="span">{f.note}</Md></p>
+      <div className="row2">
+        <Plot ariaLabel="función y suma parcial" height={240} data={[
+          { x: xs, y: xs.map(f.f), mode: 'lines', name: 'f', line: { color: t.axis } },
+          { x: xs, y: xs.map((x) => f.S(N, x)), mode: 'lines', name: `S_${N}f`, line: { color: t.c1 } }]}
+          layout={{ xaxis: { title: 'x' } }} />
+        <Plot ariaLabel="error L2 y error uniforme" height={240} data={[
+          { x: rows.map((r) => r.m), y: rows.map((r) => r.l2), mode: 'lines+markers', name: '‖f − S_Nf‖₂', line: { color: t.c1 } },
+          { x: rows.map((r) => r.m), y: rows.map((r) => r.sup), mode: 'lines+markers', name: 'máx |f − S_Nf|', line: { color: t.c3, dash: 'dot' } }]}
+          layout={{ xaxis: { title: 'N', type: 'log' }, yaxis: { type: 'log' } }} />
+      </div>
+      <table className="metrics"><tbody>
+        <tr><th>‖f‖₂²</th><td>{f.norm2.toPrecision(8)}</td><td className="note"><Tex tex={f.identity} /></td></tr>
+        <tr><th>Σ |f̂(n)|², |n| ≤ N</th><td>{pp.sum.toPrecision(8)}</td><td className="note">suma parcial de Parseval</td></tr>
+        <tr><th>‖f − S_Nf‖₂²</th><td>{pp.err2.toExponential(3)}</td><td className="note">= cola Σ |f̂(n)|², |n| {'>'} N</td></tr>
       </tbody></table>
     </div>
   );
