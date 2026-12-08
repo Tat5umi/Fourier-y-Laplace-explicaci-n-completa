@@ -127,7 +127,7 @@ export const CONCEPTS: Concept[] = [
   { id: 'teoremas_af', title: 'Hahn–Banach, Banach–Steinhaus, aplicación abierta', block: 'VII', status: 'completo', prereqs: ['operadores', 'completitud', 'nucleos'],
     summary: 'Los tres principios fundamentales y su uso (p. ej., existencia de funciones continuas con serie de Fourier divergente).',
     refs: [X(EXTERNAL.kreyszigFA, 'cap. 4', 'teoremas fundamentales de espacios normados'), X(EXTERNAL.brezis, 'caps. 1–2', 'Hahn–Banach, Baire, Banach–Steinhaus, gráfico cerrado')] },
-  { id: 'espectral', title: 'Operadores compactos, autoadjuntos y teorema espectral', block: 'VII', status: 'planificado', prereqs: ['operadores'],
+  { id: 'espectral', title: 'Operadores compactos, autoadjuntos y teorema espectral', block: 'VII', status: 'completo', prereqs: ['operadores', 'compacidad', 'fourier_l2', 'fubini'],
     summary: 'Diagonalización de operadores compactos autoadjuntos; base de autofunciones.',
     refs: [X(EXTERNAL.kreyszigFA, 'cap. 8–9', 'operadores compactos y autoadjuntos'), R('strauss', 'cap. 11', 'problemas de autovalores, completitud, operadores simétricos', 'indice', 'complementaria', 'Strauss lo trata para operadores diferenciales concretos, sin el teorema espectral abstracto.')] },
 

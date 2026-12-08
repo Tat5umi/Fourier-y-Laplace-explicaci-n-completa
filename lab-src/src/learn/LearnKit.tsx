@@ -27,7 +27,7 @@ import { SUP_FAMILIES, bisectSup, stepsFor, SEQ_FAMILIES, lastExceedance, tailOs
   RES_INTEGRALS, residueAtPole, ARG_FAMILIES, windingOfImage, polyRoots, cdiv,
   L_FAMILIES_T, laplaceTruncated, BROM_FAMILIES, bromwichTruncated, bromwichResidues,
   CONV_PAIRS, convolveAt, valueLimits, ODE_FAMILIES, picardIterates, gronwallSeparation,
-  stepExact, stepRK4, overshootFormula, loopRoots, hurwitz3, neumannErrors, lambdaOnSignApprox, lebesgueAsymptotic } from '../curriculum/experiments';
+  stepExact, stepRK4, overshootFormula, loopRoots, hurwitz3, neumannErrors, lambdaOnSignApprox, lebesgueAsymptotic, greenSpectrum, SPEC_FUNCS, spectralReconstruction } from '../curriculum/experiments';
 
 // ---------------------------------------------------------------- referencias
 const VERIF: Record<Ref['verified'], { label: string; title: string }> = {
@@ -199,7 +199,7 @@ export function ExperimentPanel({ x }: { x: Experiment }) {
       <dl className="exp-meta">
         <dt>Qué se estudia</dt><dd><Md as="span">{x.studies}</Md></dd><dt>Hipótesis del cálculo</dt><dd><Md as="span">{x.hypotheses}</Md></dd><dt>Qué puedes cambiar</dt><dd><Md as="span">{x.params}</Md></dd><dt>Qué se espera ver</dt><dd><Md as="span">{x.expected}</Md></dd>
       </dl>
-      {x.id === 'supremo' ? <SupWidget /> : x.id === 'sucesion' ? <SeqWidget /> : x.id === 'serie' ? <SeriesWidget /> : x.id === 'metricas' ? <MetricWidget /> : x.id === 'delta' ? <DeltaWidget /> : x.id === 'uniforme' ? <UniformWidget /> : x.id === 'derivada' ? <DiffWidget /> : x.id === 'riemann' ? <DarbouxWidget /> : x.id === 'intercambio' ? <InterchangeWidget /> : x.id === 'potencias' ? <PowerWidget /> : x.id === 'compacidad' ? <CoverWidget /> : x.id === 'contraccion' ? <FixedPointWidget /> : x.id === 'aproximacion' ? <ApproxWidget /> : x.id === 'medidacero' ? <NullSetWidget /> : x.id === 'lebesgue' ? <LayerWidget /> : x.id === 'convergencia' ? <ConvergenceWidget /> : x.id === 'fubini' ? <FubiniWidget /> : x.id === 'normas' ? <NormsWidget /> : x.id === 'hilbert' ? <HilbertWidget /> : x.id === 'parseval' ? <ParsevalWidget /> : x.id === 'nucleos' ? <KernelsWidget /> : x.id === 'transformada' ? <TransformWidget /> : x.id === 'plancherel' ? <PlancherelWidget /> : x.id === 'dft' ? <DftWidget /> : x.id === 'distribuciones' ? <DistWidget /> : x.id === 'complejos' ? <ComplexWidget /> : x.id === 'cauchyriemann' ? <CRWidget /> : x.id === 'contorno' ? <ContourWidget /> : x.id === 'laurent' ? <LaurentWidget /> : x.id === 'residuos' ? <ResiduesWidget /> : x.id === 'argumento' ? <ArgumentWidget /> : x.id === 'laplace' ? <LaplaceWidget /> : x.id === 'bromwich' ? <BromwichWidget /> : x.id === 'convolucion' ? <ConvolutionWidget /> : x.id === 'edo' ? <PicardWidget /> : x.id === 'transferencia' ? <TransferWidget /> : x.id === 'neumann' ? <NeumannWidget /> : x.id === 'baire' ? <BaireWidget /> : <LpWidget />}
+      {x.id === 'supremo' ? <SupWidget /> : x.id === 'sucesion' ? <SeqWidget /> : x.id === 'serie' ? <SeriesWidget /> : x.id === 'metricas' ? <MetricWidget /> : x.id === 'delta' ? <DeltaWidget /> : x.id === 'uniforme' ? <UniformWidget /> : x.id === 'derivada' ? <DiffWidget /> : x.id === 'riemann' ? <DarbouxWidget /> : x.id === 'intercambio' ? <InterchangeWidget /> : x.id === 'potencias' ? <PowerWidget /> : x.id === 'compacidad' ? <CoverWidget /> : x.id === 'contraccion' ? <FixedPointWidget /> : x.id === 'aproximacion' ? <ApproxWidget /> : x.id === 'medidacero' ? <NullSetWidget /> : x.id === 'lebesgue' ? <LayerWidget /> : x.id === 'convergencia' ? <ConvergenceWidget /> : x.id === 'fubini' ? <FubiniWidget /> : x.id === 'normas' ? <NormsWidget /> : x.id === 'hilbert' ? <HilbertWidget /> : x.id === 'parseval' ? <ParsevalWidget /> : x.id === 'nucleos' ? <KernelsWidget /> : x.id === 'transformada' ? <TransformWidget /> : x.id === 'plancherel' ? <PlancherelWidget /> : x.id === 'dft' ? <DftWidget /> : x.id === 'distribuciones' ? <DistWidget /> : x.id === 'complejos' ? <ComplexWidget /> : x.id === 'cauchyriemann' ? <CRWidget /> : x.id === 'contorno' ? <ContourWidget /> : x.id === 'laurent' ? <LaurentWidget /> : x.id === 'residuos' ? <ResiduesWidget /> : x.id === 'argumento' ? <ArgumentWidget /> : x.id === 'laplace' ? <LaplaceWidget /> : x.id === 'bromwich' ? <BromwichWidget /> : x.id === 'convolucion' ? <ConvolutionWidget /> : x.id === 'edo' ? <PicardWidget /> : x.id === 'transferencia' ? <TransferWidget /> : x.id === 'neumann' ? <NeumannWidget /> : x.id === 'baire' ? <BaireWidget /> : x.id === 'espectral' ? <SpectralWidget /> : <LpWidget />}
       <dl className="exp-meta">
         <dt>Conclusión válida</dt><dd><Md as="span">{x.conclusion}</Md></dd>
         <dt className="warn-dt">Lo que la simulación no permite concluir</dt><dd><Md as="span">{x.cannotConclude}</Md></dd>
@@ -1444,6 +1444,38 @@ function BaireWidget() {
       <table className="metrics"><tbody>
         <tr><th>L(N) con N = {N}</th><td>{lebesgueConstant(N).toFixed(4)}</td><td className="note">Λ_N f_N = {lambdaOnSignApprox(N).toFixed(4)}</td></tr>
         <tr><th>L_500 − (4/π²) log 500</th><td>{(L[8] - lebesgueAsymptotic(500)).toFixed(4)}</td><td className="note">tiende a una constante ≈ 1,27</td></tr>
+      </tbody></table>
+    </div>
+  );
+}
+
+function SpectralWidget() {
+  const [fid, setFid] = useState('tienda'), [n, setN] = useState(5), t = theme();
+  const sp = useMemo(() => greenSpectrum(80), []);
+  const F = SPEC_FUNCS.find((q) => q.id === fid)!;
+  const r = useMemo(() => spectralReconstruction(sp, F.f, n), [sp, F, n]);
+  const ns = Array.from({ length: 12 }, (_, i) => i + 1);
+  const hs = sp.mu.reduce((a, m) => a + m * m, 0);
+  return (
+    <div className="widget">
+      <div className="row3">
+        <label className="select">función<select value={fid} onChange={(e) => setFid(e.target.value)}>{SPEC_FUNCS.map((q) => <option key={q.id} value={q.id}>{q.label}</option>)}</select></label>
+        <label className="select">autovectores n<select value={n} onChange={(e) => setN(+e.target.value)}>{[1, 2, 3, 5, 10, 20, 40].map((v) => <option key={v} value={v}>{v}</option>)}</select></label>
+      </div>
+      <p className="note"><Tex tex={'G(x,y)=\\min(x,y)\\,(1-\\max(x,y)),\\qquad \\mu_n=\\frac1{n^2\\pi^2},\\ \\varphi_n=\\sqrt2\\sin n\\pi x'} /></p>
+      <div className="row2">
+        <Plot ariaLabel="n²π² por el autovalor numérico" height={250} data={[{ x: ns, y: ns.map((k) => k * k * Math.PI * Math.PI * sp.mu[k - 1]), mode: 'lines+markers', name: 'n²π² μₙ (Nyström)', line: { color: t.c1 } }]}
+          layout={{ xaxis: { title: 'n' }, yaxis: { range: [0.9, 1.02] } }} />
+        <Plot ariaLabel="reconstrucción espectral" height={250} data={[
+          { x: sp.xs, y: sp.xs.map(F.f), mode: 'lines', name: 'f', line: { color: t.axis } },
+          { x: sp.xs, y: r.rec, mode: 'lines', name: `${n} autovectores`, line: { color: t.c1 } },
+          { x: sp.xs, y: sp.phi[1], mode: 'lines', name: 'φ₂ numérico', line: { color: t.c3, dash: 'dot' } }]}
+          layout={{ xaxis: { title: 'x' } }} />
+      </div>
+      <table className="metrics"><tbody>
+        <tr><th>error L² con n = {n}</th><td>{r.err.toExponential(2)}</td><td className="note">disminuye con n (Parseval)</td></tr>
+        <tr><th>Σ μₙ² (80 autovalores)</th><td>{hs.toFixed(6)}</td><td className="note">∬G² = 1/90 = {(1 / 90).toFixed(6)}</td></tr>
+        <tr><th>π² μ₁</th><td>{(Math.PI * Math.PI * sp.mu[0]).toFixed(6)}</td><td className="note">exacto: 1</td></tr>
       </tbody></table>
     </div>
   );

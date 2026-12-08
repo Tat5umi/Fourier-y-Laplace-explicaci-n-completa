@@ -892,3 +892,44 @@ export function lambdaOnSignApprox(N: number, eps = 0.05) {
   return integralSimpson((x) => { const d = dirichletAt(N, x); return Math.tanh(d / eps) * d; }, 0, Math.PI, M) / Math.PI;
 }
 export const lebesgueAsymptotic = (N: number) => (4 / (Math.PI * Math.PI)) * Math.log(N);
+
+// ---------------------------------------------------------------- teorema espectral: Green de −u″
+/** Autovalores y autovectores de una matriz simétrica por el método de Jacobi cíclico. */
+export function jacobiEigen(A0: number[][], sweeps = 60) {
+  const n = A0.length, A = A0.map((r) => r.slice()), V: number[][] = A0.map((_, i) => A0.map((__, j) => (i === j ? 1 : 0)));
+  for (let s = 0; s < sweeps; s++) {
+    let off = 0; for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) off += A[i][j] * A[i][j];
+    if (off < 1e-30) break;
+    for (let p = 0; p < n; p++) for (let q = p + 1; q < n; q++) {
+      if (Math.abs(A[p][q]) < 1e-300) continue;
+      const th = (A[q][q] - A[p][p]) / (2 * A[p][q]), t = Math.sign(th || 1) / (Math.abs(th) + Math.sqrt(th * th + 1)), c = 1 / Math.sqrt(t * t + 1), sn = t * c;
+      for (let k = 0; k < n; k++) { const akp = A[k][p], akq = A[k][q]; A[k][p] = c * akp - sn * akq; A[k][q] = sn * akp + c * akq; }
+      for (let k = 0; k < n; k++) { const apk = A[p][k], aqk = A[q][k]; A[p][k] = c * apk - sn * aqk; A[q][k] = sn * apk + c * aqk; }
+      for (let k = 0; k < n; k++) { const vkp = V[k][p], vkq = V[k][q]; V[k][p] = c * vkp - sn * vkq; V[k][q] = sn * vkp + c * vkq; }
+    }
+  }
+  const idx = A.map((_, i) => i).sort((a, b) => A[b][b] - A[a][a]);
+  return { values: idx.map((i) => A[i][i]), vectors: idx.map((i) => V.map((r) => r[i])) };
+}
+export const greenKernel = (x: number, y: number) => Math.min(x, y) * (1 - Math.max(x, y));
+/** Nyström en el punto medio con N nodos: autovalores μ_n y autovectores normalizados en L²(0, 1). */
+export function greenSpectrum(N = 80) {
+  const h = 1 / N, xs = Array.from({ length: N }, (_, i) => (i + 0.5) * h);
+  const A = xs.map((x) => xs.map((y) => h * greenKernel(x, y)));
+  const { values, vectors } = jacobiEigen(A);
+  const fns = vectors.map((v) => { const s = Math.sign(v[0]) || 1; return v.map((c) => (s * c) / Math.sqrt(h)); });
+  return { xs, mu: values, phi: fns };
+}
+export const SPEC_FUNCS: { id: string; label: string; f: (x: number) => number }[] = [
+  { id: 'tienda', label: 'tienda: 1 − |2x − 1|', f: (x) => 1 - Math.abs(2 * x - 1) },
+  { id: 'escalon', label: 'escalón en x = 0,3', f: (x) => (x < 0.3 ? 1 : 0) },
+  { id: 'parabola', label: 'x(1 − x)', f: (x) => x * (1 - x) },
+];
+/** Error L² de la reconstrucción con los primeros n autovectores discretos. */
+export function spectralReconstruction(sp: ReturnType<typeof greenSpectrum>, f: (x: number) => number, n: number) {
+  const h = 1 / sp.xs.length, fx = sp.xs.map(f);
+  const rec = sp.xs.map(() => 0);
+  for (let k = 0; k < n; k++) { const c = sp.phi[k].reduce((s, v, i) => s + h * v * fx[i], 0); sp.phi[k].forEach((v, i) => { rec[i] += c * v; }); }
+  const err = Math.sqrt(sp.xs.reduce((s, _, i) => s + h * (fx[i] - rec[i]) ** 2, 0));
+  return { rec, err };
+}

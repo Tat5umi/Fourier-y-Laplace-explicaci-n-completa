@@ -16,7 +16,8 @@ import { bisectSup, stepsFor, SUP_FAMILIES, SEQ_FAMILIES, lastExceedance, SERIES
   RES_INTEGRALS, residueAtPole, ARG_FAMILIES, windingOfImage, polyRoots,
   L_FAMILIES_T, laplaceTruncated, BROM_FAMILIES, bromwichTruncated, bromwichResidues,
   CONV_PAIRS, convolveAt, valueLimits, ODE_FAMILIES, picardIterates, gronwallSeparation,
-  stepExact, stepRK4, overshootFormula, loopRoots, hurwitz3, neumannErrors, lambdaOnSignApprox, lebesgueAsymptotic } from '../src/curriculum/experiments';
+  stepExact, stepRK4, overshootFormula, loopRoots, hurwitz3, neumannErrors, lambdaOnSignApprox, lebesgueAsymptotic,
+  jacobiEigen, greenSpectrum, greenKernel, SPEC_FUNCS, spectralReconstruction } from '../src/curriculum/experiments';
 import { checkNumber as cn } from '../src/curriculum/check';
 
 describe('Sistema pedagógico: integridad', () => {
@@ -772,5 +773,37 @@ describe('fase VII: teoremas fundamentales', () => {
     expect(cn(ex('teoremas_af', 'af-e3').check as any, '1.436').correct).toBe(true);
     expect(cn(ex('teoremas_af', 'af-e6').check as any, '3.14').correct).toBe(true);
     expect(cn(ex('teoremas_af', 'af-e6').check as any, '1.87').correct).toBe(false);
+  });
+});
+
+describe('fase VII: teorema espectral', () => {
+  const ex = (u: string, id: string) => UNITS.find((x) => x.id === u)!.exercises.find((e) => e.id === id)!;
+  it('Jacobi diagonaliza matrices simétricas', () => {
+    const A = [[4, 1, 2], [1, 3, 0], [2, 0, 5]];
+    const { values, vectors } = jacobiEigen(A);
+    values.forEach((l, k) => { const v = vectors[k]; const Av = A.map((r) => r.reduce((s, a, j) => s + a * v[j], 0)); Av.forEach((x, i) => expect(x).toBeCloseTo(l * v[i], 10)); });
+    expect(values.reduce((a, b) => a + b, 0)).toBeCloseTo(12, 10);
+  });
+  it('Nyström del Green: μₙ ≈ 1/(n²π²), φₙ ≈ √2 sin nπx, Σμ² ≈ 1/90, Σμ ≈ 1/6', () => {
+    const sp = greenSpectrum(80);
+    for (let n = 1; n <= 6; n++) expect(n * n * Math.PI ** 2 * sp.mu[n - 1]).toBeCloseTo(1, 2);
+    expect(Math.PI ** 2 * sp.mu[0]).toBeCloseTo(1, 3);
+    for (let n = 1; n <= 3; n++) { const e = Math.max(...sp.xs.map((x, i) => Math.abs(sp.phi[n - 1][i] - Math.sqrt(2) * Math.sin(n * Math.PI * x)))); expect(e).toBeLessThan(5e-3); }
+    expect(sp.mu.reduce((a, m) => a + m * m, 0)).toBeCloseTo(1 / 90, 4);
+    expect(sp.mu.reduce((a, m) => a + m, 0)).toBeCloseTo(1 / 6, 4);
+    // ortonormalidad discreta
+    const h = 1 / 80; expect(sp.phi[0].reduce((s, v, i) => s + h * v * sp.phi[1][i], 0)).toBeCloseTo(0, 10);
+    // reconstrucción
+    const f = SPEC_FUNCS[0].f; const e5 = spectralReconstruction(sp, f, 5).err, e40 = spectralReconstruction(sp, f, 40).err;
+    expect(e40).toBeLessThan(e5); expect(spectralReconstruction(sp, f, 80).err).toBeLessThan(1e-10);
+    // ∬G² = 1/90 por cuadratura
+    let I = 0; const M = 400; for (let i = 0; i < M; i++) for (let j = 0; j < M; j++) I += greenKernel((i + 0.5) / M, (j + 0.5) / M) ** 2 / (M * M);
+    expect(I).toBeCloseTo(1 / 90, 5);
+  });
+  it('respuestas', () => {
+    expect(cn(ex('espectral', 'es-e3').check as any, '10').correct).toBe(true);
+    expect(cn(ex('espectral', 'es-e3').check as any, String(Math.PI ** 2)).correct).toBe(false);
+    expect(cn(ex('espectral', 'es-e6').check as any, '0.011111').correct).toBe(true);
+    expect(cn(ex('espectral', 'es-e6').check as any, '0.1666667').correct).toBe(false);
   });
 });

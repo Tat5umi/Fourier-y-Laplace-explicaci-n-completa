@@ -770,6 +770,26 @@ Playwright sin errores de KaTeX ni desbordamiento en escritorio y móvil, claro 
 
 **Pruebas:** 189/189.
 
+## 7s. Bloque VII cerrado: compactos autoadjuntos y teorema espectral
+
+**Unidad nueva:** `espectral`. Total: 40 unidades.
+- Teoremas: Hilbert–Schmidt ⇒ compacto, ±‖T‖ es autovalor (Rayleigh), teorema espectral, máximo de Rayleigh y minimax, alternativa de Fredholm.
+- Experimento `espectral`: método de Nyström para el operador de Green de −u″ y autovalores por Jacobi.
+  - n²π²μₙ ≈ 1, con error 1,3·10⁻⁴ para n = 1.
+  - Σμₙ² ≈ 1/90 y Σμₙ ≈ 1/6.
+  - Reconstrucción espectral de f.
+
+**Bibliografía (Strauss, comprobado en el texto; impresa = PDF − 12)**
+
+| Resultado | Strauss | Diferencia |
+|---|---|---|
+| Principio de mínimo | T11.1.1–11.1.2, pp. 301–303 | Strauss **supone** que existe el minimizador. Aquí se prueba con la compacidad del operador de Green. |
+| Minimax | T11.2.1, p. 307 | Igual |
+| Completitud | T11.3.2, pp. 310–313 | Strauss supone la existencia de los mínimos y λₙ → ∞ (que prueba en §11.6). Aquí sale del teorema espectral. |
+| Alternativa de Fredholm | T11.5.1, pp. 318–319 | Strauss la prueba a partir de la completitud |
+
+**Pruebas:** 192/192.
+
 ## 8. Pendiente (fases siguientes)
 
 1. Señales: promediado de Welch, señal analítica (Hilbert), wavelets.
