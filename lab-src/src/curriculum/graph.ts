@@ -188,7 +188,7 @@ export const CONCEPTS: Concept[] = [
     summary: 'Consistencia, estabilidad (von Neumann, CFL), convergencia (Lax), método de elementos finitos.',
     labs: [{ href: '#/edp', label: 'EDP' }],
     refs: [R('strauss', 'cap. 8 (§8.1–8.5)', 'diferencias finitas para difusión, ondas y Laplace; elementos finitos')] },
-  { id: 'sobolev', title: 'Soluciones débiles y espacios de Sobolev', block: 'X', status: 'planificado', prereqs: ['lp', 'distribuciones', 'operadores'],
+  { id: 'sobolev', title: 'Soluciones débiles y espacios de Sobolev', block: 'X', status: 'completo', prereqs: ['lp', 'distribuciones', 'operadores', 'numerico_edp'],
     summary: 'Derivada débil, H¹, formulación variacional (fundamento de los elementos finitos).',
     refs: [X(EXTERNAL.brezis, 'caps. 8–9', 'espacios de Sobolev y formulación variacional', 'La biblioteca no trata espacios de Sobolev.')] },
 

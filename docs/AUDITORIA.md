@@ -900,11 +900,30 @@ El teorema de la divergencia se supone (cálculo vectorial); no se demuestra en 
 
 **Pruebas:** 202/202.
 
+## 7x. Bloque X cerrado: Sobolev y formulación variacional
+
+**Unidad nueva:** `sobolev`. Total: 45 unidades.
+- Teoremas:
+  - H¹ es de Hilbert;
+  - en 1D, H¹ ⊂ C^{1/2} (con el lema de du Bois-Reymond);
+  - Poincaré con constante 1/√2; la óptima es 1/π, por Parseval;
+  - Lax–Milgram, probado con Riesz y rango cerrado;
+  - solución débil de −(pu′)′ + qu = f, su regularidad y el lema de Céa.
+- Experimento `sobolev`: barra con p = 1 | 10.
+  - La solución débil exacta tiene flujo continuo y u′ salta.
+  - Elementos finitos con N par: nodos exactos (10⁻¹⁷) y orden 1,000.
+  - Con N impar: orden 0,503, como predice Céa.
+- **Corrección de código:** el error en energía evaluaba p y u′ justo en la interfaz, en el extremo del elemento, y daba un orden falso de 0,55. Ahora se integra en el interior abierto de cada elemento.
+
+**Limitación bibliográfica.** La biblioteca no trata Sobolev. Cito Brezis por capítulo (5 y 8) y Strauss §12.1 y §14.3, pp. 333–338 y 397–400, como complemento.
+
+**Pruebas:** 205/205.
+
 ## 8. Pendiente (fases siguientes)
 
 1. Señales: promediado de Welch, señal analítica (Hilbert), wavelets.
 2. Laplace: comparación de inversión con datos ruidosos (mal condicionamiento).
-3. Variable compleja (fase VIII): completa. Bloque IX: completo. Bloque VII: completo. Bloque X: hechos `edo`, `sturm`, `calor_ondas`, `green` y `numerico_edp`; falta Sobolev. Luego fase IX del plan (EDP 2D y FEM). Después: bloque VII de análisis funcional (operadores, teoremas fundamentales, espectral), Laplace y EDP. Variable compleja: fase VIII.
+3. Variable compleja (fase VIII): completa. Bloque IX: completo. Bloque VII: completo. Bloque X: hechos `edo`, `sturm`, completo. Siguiente: bloque XI (señales). Luego fase IX del plan (EDP 2D y FEM). Después: bloque VII de análisis funcional (operadores, teoremas fundamentales, espectral), Laplace y EDP. Variable compleja: fase VIII.
 4. EDP: dos dimensiones dependientes del tiempo (calor y ondas en el rectángulo), elementos finitos.
 5. Modo examen: problemas con parámetros aleatorios, corrección automática y pistas graduales.
 6. Entrada matemática visual (MathLive), si las pruebas con usuarios lo justifican.

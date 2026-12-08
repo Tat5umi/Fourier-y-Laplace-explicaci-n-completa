@@ -19,7 +19,7 @@ import { bisectSup, stepsFor, SUP_FAMILIES, SEQ_FAMILIES, lastExceedance, SERIES
   stepExact, stepRK4, overshootFormula, loopRoots, hurwitz3, neumannErrors, lambdaOnSignApprox, lebesgueAsymptotic,
   jacobiEigen, greenSpectrum, greenKernel, SPEC_FUNCS, spectralReconstruction, SL_PROBLEMS, slEigenvalues, slEigenfunction, robinExact,
   PDE_DATA, sineCoeffs, heatSol, waveSol, dalembert, heatL2, waveEnergy, erfNum, poissonStep, heatStep, poissonLaplacian,
-  heatExplicit, amplification, thomas, fem1d } from '../src/curriculum/experiments';
+  heatExplicit, amplification, thomas, fem1d, femBar, barExact, barExactD, barFlux } from '../src/curriculum/experiments';
 import { checkNumber as cn } from '../src/curriculum/check';
 
 describe('Sistema pedagógico: integridad', () => {
@@ -907,5 +907,30 @@ describe('fase X: diferencias finitas y elementos finitos', () => {
     expect(cn(ex('numerico_edp', 'nu-e3').check as any, '-1.4').correct).toBe(true);
     expect(cn(ex('numerico_edp', 'nu-e3').check as any, '1.4').correct).toBe(false);
     expect(cn(ex('numerico_edp', 'nu-e6').check as any, '1').correct).toBe(true);
+  });
+});
+
+describe('fase X: Sobolev y solución débil', () => {
+  const ex = (u: string, id: string) => UNITS.find((x) => x.id === u)!.exercises.find((e) => e.id === id)!;
+  it('solución débil de la barra: condiciones, flujo continuo, salto de u′', () => {
+    expect(barExact(0)).toBe(0); expect(barExact(1)).toBeCloseTo(0, 12);
+    expect(barExact(0.5 - 1e-12)).toBeCloseTo(barExact(0.5 + 1e-12), 9);
+    expect(barExactD(0.4999) * 1).toBeCloseTo(barExactD(0.5001) * 10, 3);
+    expect(barFlux).toBeCloseTo(0.1625 / 0.55, 12);
+    // satisface la forma débil con v = sin(πx): ∫p u′ v′ = ∫ v
+    const lhs = integralSimpson((x) => (x < 0.5 ? 1 : 10) * barExactD(x) * Math.PI * Math.cos(Math.PI * x), 0, 0.5, 2001) + integralSimpson((x) => 10 * barExactD(x) * Math.PI * Math.cos(Math.PI * x), 0.5, 1, 2001);
+    expect(lhs).toBeCloseTo(2 / Math.PI, 8);
+  });
+  it('elementos finitos: N par nodos exactos y orden 1; N impar orden ½', () => {
+    [8, 16, 32].forEach((N) => expect(femBar(N).nodalErr).toBeLessThan(1e-12));
+    expect(femBar(9).nodalErr).toBeGreaterThan(1e-6);
+    const e = [32, 64, 128].map((N) => femBar(N).energyErr); expect(Math.log2(e[1] / e[2])).toBeCloseTo(1, 1);
+    const o = [33, 65, 129].map((N) => femBar(N).energyErr); const ord = Math.log(o[1] / o[2]) / Math.log(129 / 65);
+    expect(ord).toBeGreaterThan(0.4); expect(ord).toBeLessThan(0.65);
+  });
+  it('respuestas', () => {
+    expect(cn(ex('sobolev', 'so-e3').check as any, '0.29545').correct).toBe(true);
+    expect(cn(ex('sobolev', 'so-e3').check as any, '0.5').correct).toBe(false);
+    expect(cn(ex('sobolev', 'so-e6').check as any, '0.5').correct).toBe(true);
   });
 });

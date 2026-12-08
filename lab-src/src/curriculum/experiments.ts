@@ -1038,3 +1038,27 @@ export function fem1d(N: number, f: (x: number) => number, u: (x: number) => num
   let e2 = 0; for (let j = 0; j < N; j++) { const slope = (nodal[j + 1] - nodal[j]) / h; e2 += integralSimpson((x) => (du(x) - slope) ** 2, j * h, (j + 1) * h, 41); }
   return { xs: nodal.map((_, j) => j * h), nodal, nodalErr, energyErr: Math.sqrt(e2) };
 }
+
+// ---------------------------------------------------------------- Sobolev: barra con dos materiales
+const P_L = 1, P_R = 10, C_FLUX = (0.125 / P_L + 0.375 / P_R) / (0.5 / P_L + 0.5 / P_R);
+export const barP = (x: number) => (x < 0.5 ? P_L : P_R);
+export const barFlux = C_FLUX;
+export const barExact = (x: number) => (x <= 0.5 ? (C_FLUX * x - (x * x) / 2) / P_L : (C_FLUX * 0.5 - 0.125) / P_L + (C_FLUX * (x - 0.5) - (x * x - 0.25) / 2) / P_R);
+export const barExactD = (x: number) => (C_FLUX - x) / barP(x);
+/** Elementos finitos lineales para −(pu′)′ = 1 con la p de la barra; rigidez exacta ∫_e p / h². */
+export function femBar(N: number) {
+  const h = 1 / N, n = N - 1;
+  const pe = Array.from({ length: N }, (_, e) => { const a = e * h, b = a + h; const left = Math.max(0, Math.min(b, 0.5) - a), right = h - left; return (left * P_L + right * P_R) / h; });
+  const diag = Array.from({ length: n }, (_, k) => (pe[k] + pe[k + 1]) / h), off = Array.from({ length: n }, (_, k) => -pe[k + 1] / h);
+  const U = thomas([0, ...off.slice(0, n - 1)], diag, [...off.slice(0, n - 1), 0], Array(n).fill(h));
+  const nodal = [0, ...U, 0];
+  const nodalErr = Math.max(...nodal.map((v, j) => Math.abs(v - barExact(j * h))));
+  let e2 = 0;
+  for (let e = 0; e < N; e++) {
+    const a = e * h, b = a + h, slope = (nodal[e + 1] - nodal[e]) / h;
+    const g = (x: number) => barP(x) * (barExactD(x) - slope) ** 2;
+    const eps = 1e-12;
+    if (a < 0.5 - eps && b > 0.5 + eps) e2 += integralSimpson(g, a + eps, 0.5 - eps, 41) + integralSimpson(g, 0.5 + eps, b - eps, 41); else e2 += integralSimpson(g, a + eps, b - eps, 41);
+  }
+  return { xs: nodal.map((_, j) => j * h), nodal, nodalErr, energyErr: Math.sqrt(e2) };
+}
