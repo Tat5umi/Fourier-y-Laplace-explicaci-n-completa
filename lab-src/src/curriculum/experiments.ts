@@ -597,3 +597,76 @@ export function dftCoefficients(f: (t: number) => number, N: number) {
   const x = Array.from({ length: N }, (_, n) => ({ re: f(n / N), im: 0 }));
   return fftRecursive(x).X.map((z) => ({ re: z.re / N, im: z.im / N }));
 }
+
+// ---------------------------------------------------------------- distribuciones
+export interface TestFn { id: string; label: string; tex: string; phi: (x: number) => number; dphi: (x: number) => number; d2phi: (x: number) => number; L: number }
+const bump = (x: number) => (Math.abs(x) < 1 ? Math.exp(-1 / (1 - x * x)) : 0);
+const dbump = (x: number) => (Math.abs(x) < 1 ? bump(x) * (-2 * x) / (1 - x * x) ** 2 : 0);
+const d2bump = (x: number) => { if (Math.abs(x) >= 1) return 0; const u = 1 - x * x, g = (-2 * x) / (u * u), dg = (-2 * u * u - (-2 * x) * 2 * u * (-2 * x)) / u ** 4; return bump(x) * (g * g + dg); };
+export const TEST_FNS: TestFn[] = [
+  { id: 'gauss', label: 'e^(−x²)', tex: '\\varphi(x)=e^{-x^2}', phi: (x) => Math.exp(-x * x), dphi: (x) => -2 * x * Math.exp(-x * x), d2phi: (x) => (4 * x * x - 2) * Math.exp(-x * x), L: 9 },
+  { id: 'bump', label: 'meseta e^(−1/(1−x²)) en (−1, 1)', tex: '\\varphi(x)=e^{-1/(1-x^2)}\\mathbf 1_{|x|<1}', phi: bump, dphi: dbump, d2phi: d2bump, L: 1 },
+  { id: 'desplazada', label: 'e^(−(x−0,3)²)·cos 2x', tex: '\\varphi(x)=e^{-(x-0.3)^2}\\cos2x', phi: (x) => Math.exp(-((x - 0.3) ** 2)) * Math.cos(2 * x), dphi: (x) => Math.exp(-((x - 0.3) ** 2)) * (-2 * (x - 0.3) * Math.cos(2 * x) - 2 * Math.sin(2 * x)), d2phi: (x) => { const e = Math.exp(-((x - 0.3) ** 2)), u = x - 0.3; return e * ((4 * u * u - 2) * Math.cos(2 * x) + 8 * u * Math.sin(2 * x) - 4 * Math.cos(2 * x)); }, L: 9.3 },
+];
+export type DeltaApprox = 'gauss' | 'caja' | 'dirichlet';
+/** ∫ K(x)φ(x)dx para aproximaciones de δ: Gauss K_ε (varianza ~ε²), caja 1/(2ε)·𝟙[−ε, ε], Dirichlet sin(x/ε)/(πx). */
+export function deltaAction(kind: DeltaApprox, eps: number, t: TestFn, N = 200001) {
+  const K = kind === 'gauss' ? (x: number) => Math.exp(-(x * x) / (2 * eps * eps)) / (eps * Math.sqrt(2 * Math.PI))
+    : kind === 'caja' ? (x: number) => (Math.abs(x) <= eps ? 1 / (2 * eps) : 0)
+    : (x: number) => (Math.abs(x) < 1e-14 ? 1 / (Math.PI * eps) : Math.sin(x / eps) / (Math.PI * x));
+  if (kind === 'caja') return integralSimpson((x) => t.phi(x), -eps, eps, 4001) / (2 * eps);
+  return integralSimpson((x) => K(x) * t.phi(x), -t.L, t.L, N);
+}
+/** Acciones de las derivadas distribucionales: H′ = δ, |x|″ = 2δ, (sgn)′ = 2δ, comparadas con los valores de φ en 0. */
+export function derivativeChecks(t: TestFn) {
+  const L = t.L;
+  return {
+    Hprime: -integralSimpson(t.dphi, 0, L, 40001),
+    absSecond: integralSimpson((x) => Math.abs(x) * t.d2phi(x), -L, L, 40001),
+    sgnPrime: -integralSimpson((x) => Math.sign(x) * t.dphi(x), -L, L, 40001),
+    phi0: t.phi(0),
+  };
+}
+/** ⟨sin(nx), φ⟩ → 0 (convergencia débil sin límite puntual). */
+export const weakSin = (n: number, t: TestFn) => integralSimpson((x) => Math.sin(n * x) * t.phi(x), -t.L, t.L, 200001);
+/** Valor principal ⟨p.v. 1/x, φ⟩ = ∫_0^L (φ(x) − φ(−x))/x dx. */
+export const pvAction = (t: TestFn) => integralSimpson((x) => (x === 0 ? 2 * t.dphi(0) : (t.phi(x) - t.phi(-x)) / x), 0, t.L, 40001);
+
+// ---------------------------------------------------------------- números complejos
+export type C2 = [number, number];
+export const cmul = (a: C2, b: C2): C2 => [a[0] * b[0] - a[1] * b[1], a[0] * b[1] + a[1] * b[0]];
+export const cdiv = (a: C2, b: C2): C2 => { const d = b[0] * b[0] + b[1] * b[1]; return [(a[0] * b[0] + a[1] * b[1]) / d, (a[1] * b[0] - a[0] * b[1]) / d]; };
+export const cmod = (a: C2) => Math.hypot(a[0], a[1]);
+export const carg = (a: C2) => Math.atan2(a[1], a[0]);
+export const cexp = (a: C2): C2 => [Math.exp(a[0]) * Math.cos(a[1]), Math.exp(a[0]) * Math.sin(a[1])];
+/** Las n raíces n-ésimas de z ≠ 0: r^{1/n} e^{i(Arg z + 2πk)/n}. */
+export function nthRoots(z: C2, n: number): C2[] { const r = cmod(z) ** (1 / n), t = carg(z); return Array.from({ length: n }, (_, k) => [r * Math.cos((t + 2 * Math.PI * k) / n), r * Math.sin((t + 2 * Math.PI * k) / n)] as C2); }
+/** Potencia entera por multiplicación repetida (para comparar con De Moivre). */
+export function cpow(z: C2, n: number): C2 { let w: C2 = [1, 0]; for (let k = 0; k < Math.abs(n); k++) w = cmul(w, z); return n < 0 ? cdiv([1, 0], w) : w; }
+export const ROOT_TARGETS: { id: string; label: string; z: C2 }[] = [
+  { id: 'uno', label: '1 (raíces de la unidad)', z: [1, 0] },
+  { id: 'menos8', label: '−8', z: [-8, 0] },
+  { id: 'i', label: 'i', z: [0, 1] },
+  { id: 'unomasi', label: '1 + i', z: [1, 1] },
+];
+
+// ---------------------------------------------------------------- derivabilidad compleja
+export interface HoloFamily { id: string; label: string; tex: string; f: (z: C2) => C2; analytic: string }
+export const HOLO_FAMILIES: HoloFamily[] = [
+  { id: 'cuadrado', label: 'z²', tex: 'f(z)=z^2', f: (z) => cmul(z, z), analytic: 'entera: f′(z) = 2z' },
+  { id: 'exp', label: 'e^z', tex: 'f(z)=e^z', f: cexp, analytic: 'entera: f′ = f' },
+  { id: 'conj', label: 'z̄ (conjugado)', tex: 'f(z)=\\bar z', f: (z) => [z[0], -z[1]], analytic: 'no derivable en ningún punto' },
+  { id: 'modulo2', label: '|z|²', tex: 'f(z)=|z|^2', f: (z) => [z[0] * z[0] + z[1] * z[1], 0], analytic: 'derivable sólo en 0; no es analítica en ningún abierto' },
+  { id: 'raizxy', label: '√|xy| (Cauchy–Riemann sin derivada)', tex: 'f(z)=\\sqrt{|xy|}', f: (z) => [Math.sqrt(Math.abs(z[0] * z[1])), 0], analytic: 'cumple Cauchy–Riemann en 0 pero no es derivable allí' },
+];
+/** Cocientes incrementales (f(z₀ + h e^{iθ}) − f(z₀))/(h e^{iθ}) para M direcciones. */
+export function directionalQuotients(fam: HoloFamily, z0: C2, h = 1e-5, M = 72) {
+  const f0 = fam.f(z0);
+  return Array.from({ length: M }, (_, k) => { const th = (2 * Math.PI * k) / M, dz: C2 = [h * Math.cos(th), h * Math.sin(th)], f1 = fam.f([z0[0] + dz[0], z0[1] + dz[1]]); return { th, q: cdiv([f1[0] - f0[0], f1[1] - f0[1]], dz) }; });
+}
+/** Residuos de Cauchy–Riemann u_x − v_y y u_y + v_x por diferencias centradas. */
+export function cauchyRiemann(fam: HoloFamily, z0: C2, h = 1e-6) {
+  const fx1 = fam.f([z0[0] + h, z0[1]]), fx0 = fam.f([z0[0] - h, z0[1]]), fy1 = fam.f([z0[0], z0[1] + h]), fy0 = fam.f([z0[0], z0[1] - h]);
+  const ux = (fx1[0] - fx0[0]) / (2 * h), vx = (fx1[1] - fx0[1]) / (2 * h), uy = (fy1[0] - fy0[0]) / (2 * h), vy = (fy1[1] - fy0[1]) / (2 * h);
+  return { ux, uy, vx, vy, r1: ux - vy, r2: uy + vx };
+}

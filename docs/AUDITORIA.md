@@ -484,11 +484,74 @@ Playwright sin errores en escritorio y móvil, claro y oscuro. En móvil la tabl
 
 Playwright sin errores en escritorio y móvil, claro y oscuro.
 
+## 7k. Cierre de la fase VII (distribuciones) e inicio de la fase VIII (variable compleja)
+
+**Implementado.** Tres unidades más; ya son veintiocho completas.
+
+- **Distribuciones y delta de Dirac.** Con esta unidad termina el bloque VI y, con él, la fase VII. Contenido:
+  - D, S, D′ y S′; derivada, traslación y producto por funciones suaves; transformada por dualidad.
+  - L¹_loc ⊂ D′, con identificación c.t.p. demostrada por regularización.
+  - Saltos ⇒ deltas: H′ = δ y |x|″ = 2δ.
+  - Convergencia débil: núcleos buenos → δ y Σ e^{inx} = 2πδ.
+  - Lema ξT = 0 ⇒ T = cδ (prueba completa).
+  - δ̂ = 1, 1̂ = δ, y (sgn)^ = p.v. 1/(πiξ) deducida de sgn′ = 2δ.
+  - Peine de Dirac: Ш^ = Ш (Poisson).
+  - Ejercicio integrador: función de Green de −u″ + k²u.
+- **Números complejos y su geometría.** Contenido:
+  - ℂ es un cuerpo no ordenable; desigualdad triangular.
+  - Exponencial (núcleo 2πiℤ); forma polar; raíces n-ésimas.
+  - Logaritmo multivaluado, con prueba de que no existe un argumento continuo en la circunferencia (valor intermedio).
+  - Completitud de ℂ.
+  - Ejercicio integrador: los polos de un sistema de segundo orden.
+- **Derivabilidad compleja y Cauchy–Riemann.** Contenido:
+  - Reglas de derivación; Cauchy–Riemann necesarias y, con parciales continuas, suficientes.
+  - La diferencial es girar y escalar (conformidad).
+  - Derivada nula, o u, v, |f| constantes, ⇒ f constante.
+  - Armonicidad y armónicas conjugadas.
+  - Contraejemplos: √|xy|, z̄, |z|², ln|z| sin conjugada global, y la ausencia de valor medio complejo.
+- **Tres experimentos nuevos:**
+  - aproximaciones de δ y derivadas distribucionales sobre funciones de prueba;
+  - raíces, producto (−1)ⁿ⁺¹z, De Moivre frente a multiplicar, y el salto de Arg;
+  - cocientes incrementales en 72 direcciones y residuos de Cauchy–Riemann.
+
+**Auditoría de páginas de Apostol.**
+
+- Escribí un verificador que localiza cada «teorema X.Y» o «definición X.Y» citado de Apostol en el texto completo y lee el número de página en el encabezado impreso. No asume un desfase fijo entre PDF y página.
+- **Resultado:** 322 citas correctas. Hubo tres errores, ya corregidos:
+  - unidad de reales: teorema 1.10 en la p. 8, no en la p. 3 (el OCR del encabezado decía «3»);
+  - unidad de núcleos: definición 6.4 y teorema 6.13 en las pp. 154 y 159, no en la 160 y la 165 (yo había supuesto un desfase de 8 páginas, pero en los caps. 5 y 6 es de 14).
+- **Falsos positivos explicados:** el teorema 5.19, cuyo título está dañado por el OCR (la p. 136 se comprobó a mano), y la definición 8.1, cuyo encabezado de página falta (p. 223, comprobada por la página vecina).
+
+**Verificación bibliográfica y limitaciones.**
+
+- **Strauss, cap. 12:** §12.1 (pp. 331–336) y §12.3, tabla (p. 345), comprobados en el texto.
+- **Osgood:** cap. 4 (pp. 137–215) y §5.2–5.3, comprobados en el texto.
+- **Stein:** teorema 3.1 del cap. 5.
+- **Apostol:**
+  - cap. 1, §1.21–1.30 (pp. 19–28), definiciones y teoremas 1.26–1.53;
+  - cap. 5, definición 5.21 y teoremas 5.22–5.23 (pp. 141–145).
+- **Churchill (texto completo):** cap. 1, cap. 2 §11–21 y cap. 3 §22–27. El PDF tiene dos páginas impresas por página escaneada, así que las páginas se dan como rangos.
+- **Diferencias señaladas:**
+  - Strauss trabaja en D′ y con e^{−ikx}.
+  - Osgood no prueba que S sea invariante por la transformada.
+  - Apostol deja la suficiencia de Cauchy–Riemann para el cap. 12; se sigue la prueba de Churchill.
+  - Las convenciones de Arg y arg difieren entre Apostol y Churchill.
+- **Sin prueba, declarado:** la imposibilidad de un producto de distribuciones (Schwartz).
+
+**Pruebas:** 166/166 en Vitest. Las cuatro nuevas cubren:
+- δ y las derivadas distribucionales sobre tres funciones de prueba;
+- el valor principal calculado como límite;
+- raíces, producto, De Moivre y salto de Arg;
+- cocientes direccionales y residuos de Cauchy–Riemann;
+- las respuestas de los ejercicios.
+
+Playwright sin errores en escritorio y móvil, claro y oscuro.
+
 ## 8. Pendiente (fases siguientes)
 
 1. Señales: promediado de Welch, señal analítica (Hilbert), wavelets.
 2. Laplace: comparación de inversión con datos ruidosos (mal condicionamiento).
-3. Análisis: distribuciones y delta de Dirac (último del bloque VI); después, los bloques VII en adelante (operadores, EDO, Sturm–Liouville). Variable compleja: fase VIII.
+3. Variable compleja (fase VIII): integración y teorema de Cauchy, Taylor y Laurent, residuos, principio del argumento, Bromwich. Después: bloque VII de análisis funcional (operadores, teoremas fundamentales, espectral), Laplace y EDP. Variable compleja: fase VIII.
 4. EDP: dos dimensiones dependientes del tiempo (calor y ondas en el rectángulo), elementos finitos.
 5. Modo examen: problemas con parámetros aleatorios, corrección automática y pistas graduales.
 6. Entrada matemática visual (MathLive), si las pruebas con usuarios lo justifican.

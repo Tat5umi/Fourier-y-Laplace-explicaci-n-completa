@@ -112,7 +112,7 @@ export const CONCEPTS: Concept[] = [
     summary: 'Isometría en L¹∩L², extensión por densidad, incertidumbre de Heisenberg.',
     labs: [{ href: '#/incertidumbre', label: 'Incertidumbre' }],
     refs: [R('stein', 'cap. 5 §1.6 y §4', 'Plancherel, Heisenberg'), R('osgood', '§3.11', 'Heisenberg', 'indice', 'complementaria')] },
-  { id: 'distribuciones', title: 'Distribuciones y delta de Dirac', block: 'VI', status: 'planificado', prereqs: ['transformada_l1'],
+  { id: 'distribuciones', title: 'Distribuciones y delta de Dirac', block: 'VI', status: 'completo', prereqs: ['transformada_l1', 'plancherel', 'nucleos'],
     summary: 'Funciones de prueba, distribuciones temperadas, δ, derivadas y transformada de distribuciones.',
     refs: [R('osgood', 'cap. 4', 'distribuciones temperadas y su transformada'), R('strauss', 'cap. 12', 'distribuciones y transformadas'), R('marsden', '§8.7', 'introducción a las distribuciones', 'indice', 'complementaria')] },
   { id: 'dft', title: 'Transformada discreta y FFT', block: 'VI', status: 'completo', prereqs: ['fourier_l2', 'nucleos'],
@@ -132,10 +132,10 @@ export const CONCEPTS: Concept[] = [
     refs: [X(EXTERNAL.kreyszigFA, 'cap. 8–9', 'operadores compactos y autoadjuntos'), R('strauss', 'cap. 11', 'problemas de autovalores, completitud, operadores simétricos', 'indice', 'complementaria', 'Strauss lo trata para operadores diferenciales concretos, sin el teorema espectral abstracto.')] },
 
   // ------------------------------------------------------------ VIII. Variable compleja
-  { id: 'complejos', title: 'Números complejos y su geometría', block: 'VIII', status: 'planificado', prereqs: ['reales'],
+  { id: 'complejos', title: 'Números complejos y su geometría', block: 'VIII', status: 'completo', prereqs: ['reales', 'completitud', 'continuidad'],
     summary: 'Forma polar y exponencial, raíces, regiones del plano.',
     refs: [R('churchill', 'cap. 1 (§1–8)', 'números complejos'), R('apostol_am', '§1.21–1.33', 'números complejos', 'indice', 'complementaria')] },
-  { id: 'holomorfas', title: 'Derivabilidad compleja y Cauchy–Riemann', block: 'VIII', status: 'planificado', prereqs: ['complejos', 'continuidad', 'derivada'],
+  { id: 'holomorfas', title: 'Derivabilidad compleja y Cauchy–Riemann', block: 'VIII', status: 'completo', prereqs: ['complejos', 'continuidad', 'derivada'],
     summary: 'Límites, derivada compleja, ecuaciones de Cauchy–Riemann, funciones analíticas y armónicas.',
     labs: [{ href: '#/plano', label: 'Plano complejo' }],
     refs: [R('churchill', 'cap. 2 (§9–21)', 'funciones analíticas'), R('apostol_am', '§5.15–5.16', 'derivación compleja, Cauchy–Riemann', 'indice', 'complementaria')] },

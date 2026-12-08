@@ -10,7 +10,8 @@ import { bisectSup, stepsFor, SUP_FAMILIES, SEQ_FAMILIES, lastExceedance, SERIES
   FUB_FAMILIES, iterated, absIntegralAntisym, doubleSeriesOrders, normConstant, sampledRatio, operatorNorms, truncPowerIntegral, holderPowers, pNorm as pN,
   polyInner, polyEval, gramSchmidtMonomials, H_FAMILIES, bestPolyApprox, PV_FAMILIES, parsevalPartial, supErrorFourier,
   lebesgueConstant, gibbsPeak, GIBBS_LIMIT, FT_FAMILIES, numericHat, gaussInversion, truncatedInversion,
-  plancherelCheck, HZ_FAMILIES, heisenberg, dftNaive, fftRecursive, cabs, DFT_SIGNALS, dftCoefficients } from '../src/curriculum/experiments';
+  plancherelCheck, HZ_FAMILIES, heisenberg, dftNaive, fftRecursive, cabs, DFT_SIGNALS, dftCoefficients,
+  TEST_FNS, deltaAction, derivativeChecks, weakSin, pvAction, nthRoots, cpow, cmul, cdiv, cmod, carg, cexp, HOLO_FAMILIES, directionalQuotients, cauchyRiemann } from '../src/curriculum/experiments';
 import { checkNumber as cn } from '../src/curriculum/check';
 
 describe('Sistema pedagógico: integridad', () => {
@@ -455,5 +456,60 @@ describe('fase VII: Plancherel y DFT', () => {
     expect(cn(ex('dft', 'dft-e3').check as any, '64').correct).toBe(false);
     expect(cn(ex('dft', 'dft-e6').check as any, '5120').correct).toBe(true);
     expect(cn(ex('dft', 'dft-e6').check as any, '10240').correct).toBe(false);
+  });
+});
+
+describe('fase VII–VIII: distribuciones, complejos y Cauchy–Riemann', () => {
+  const ex = (u: string, id: string) => UNITS.find((x) => x.id === u)!.exercises.find((e) => e.id === id)!;
+  it('aproximaciones de δ y derivadas distribucionales', () => {
+    for (const T of TEST_FNS) {
+      for (const k of ['gauss', 'caja', 'dirichlet'] as const) expect(deltaAction(k, 0.01, T)).toBeCloseTo(T.phi(0), 2);
+      const d = derivativeChecks(T);
+      expect(d.Hprime).toBeCloseTo(T.phi(0), 8); expect(d.absSecond).toBeCloseTo(2 * T.phi(0), 8); expect(d.sgnPrime).toBeCloseTo(2 * T.phi(0), 8);
+    }
+    const g = TEST_FNS[0];
+    for (const e of [0.3, 0.1]) expect(deltaAction('gauss', e, g)).toBeCloseTo(1 / Math.sqrt(1 + 2 * e * e), 8);
+    const sh = TEST_FNS[2]; expect(Math.abs(weakSin(32, sh))).toBeLessThan(1e-10); expect(Math.abs(weakSin(1, sh))).toBeGreaterThan(0.05);
+    expect(pvAction(g)).toBeCloseTo(0, 12); expect(Math.abs(pvAction(sh))).toBeGreaterThan(0.1);
+    // ⟨p.v. 1/x, φ⟩ por el límite de ∫_{|x|>ε} φ/x
+    const lim = integralSimpson((x) => sh.phi(x) / x, 1e-4, sh.L, 400001) + integralSimpson((x) => sh.phi(x) / x, -sh.L, -1e-4, 400001);
+    expect(lim).toBeCloseTo(pvAction(sh), 3);
+  });
+  it('números complejos: raíces, De Moivre, producto, exponencial', () => {
+    for (const z of [[1, 0], [-8, 0], [0, 1], [1, 1]] as [number, number][]) for (const n of [2, 3, 5, 8]) {
+      const r = nthRoots(z, n);
+      for (const w of r) { const p = cpow(w, n); expect(Math.hypot(p[0] - z[0], p[1] - z[1])).toBeLessThan(1e-12 * (1 + cmod(z))); }
+      const s = r.reduce((a, w) => [a[0] + w[0], a[1] + w[1]], [0, 0]); expect(Math.hypot(s[0], s[1])).toBeLessThan(1e-12);
+      const p = r.reduce((a, w) => cmul(a, w), [1, 0] as [number, number]), sg = n % 2 ? 1 : -1;
+      expect(p[0]).toBeCloseTo(sg * z[0], 10); expect(p[1]).toBeCloseTo(sg * z[1], 10);
+    }
+    expect(cpow([1, 1], 8)[0]).toBeCloseTo(16, 12); expect(cmod(cpow([1, 1], 10))).toBeCloseTo(32, 10);
+    const a: [number, number] = [0.3, -1.2], b: [number, number] = [-0.7, 2.5], e1 = cexp([a[0] + b[0], a[1] + b[1]]), e2 = cmul(cexp(a), cexp(b));
+    expect(e1[0]).toBeCloseTo(e2[0], 12); expect(e1[1]).toBeCloseTo(e2[1], 12);
+    const q = cdiv(cmul(a, b), b); expect(q[0]).toBeCloseTo(a[0], 12);
+    expect(carg([-1, 1e-9]) - carg([-1, -1e-9])).toBeCloseTo(2 * Math.PI, 8);
+    const w: [number, number] = [Math.cos(3 * Math.PI / 4), Math.sin(3 * Math.PI / 4)]; expect(carg(cmul(w, w))).toBeCloseTo(-Math.PI / 2, 12);
+  });
+  it('Cauchy–Riemann y cocientes direccionales', () => {
+    const F = (id: string) => HOLO_FAMILIES.find((f) => f.id === id)!;
+    const spread = (id: string, z: [number, number]) => { const q = directionalQuotients(F(id), z); return Math.max(...q.map((a) => Math.max(...q.map((b) => Math.hypot(a.q[0] - b.q[0], a.q[1] - b.q[1]))))); };
+    expect(spread('cuadrado', [1, 1])).toBeLessThan(1e-4); expect(spread('exp', [-0.5, 2])).toBeLessThan(1e-4);
+    expect(spread('conj', [1, 1])).toBeCloseTo(2, 6); expect(spread('modulo2', [0, 0])).toBeLessThan(1e-4); expect(spread('modulo2', [1, 1])).toBeGreaterThan(1);
+    expect(spread('raizxy', [0, 0])).toBeGreaterThan(0.5);
+    const c0 = cauchyRiemann(F('raizxy'), [0, 0]); expect(Math.abs(c0.r1) + Math.abs(c0.r2)).toBeLessThan(1e-2);
+    const c1 = cauchyRiemann(F('exp'), [-0.5, 2]); expect(Math.abs(c1.r1) + Math.abs(c1.r2)).toBeLessThan(1e-8); expect(c1.ux).toBeCloseTo(Math.exp(-0.5) * Math.cos(2), 8);
+    const c2 = cauchyRiemann(F('conj'), [1, 1]); expect(c2.r1).toBeCloseTo(2, 8);
+    const q = directionalQuotients(F('conj'), [1, 1], 1e-5, 8)[1].q; expect(q[1]).toBeCloseTo(-1, 8);
+  });
+  it('respuestas de los ejercicios numéricos', () => {
+    expect(cn(ex('distribuciones', 'dist-e3').check as any, '1.8279').correct).toBe(true);
+    expect(cn(ex('distribuciones', 'dist-e3').check as any, '0.9139').correct).toBe(false);
+    expect(cn(ex('distribuciones', 'dist-e6').check as any, '0.92057').correct).toBe(true);
+    expect(cn(ex('complejos', 'cx-e3').check as any, '32').correct).toBe(true);
+    expect(cn(ex('complejos', 'cx-e3').check as any, '1024').correct).toBe(false);
+    expect(cn(ex('complejos', 'cx-e6').check as any, '1').correct).toBe(true);
+    expect(cn(ex('holomorfas', 'ho-e3').check as any, '5').correct).toBe(true);
+    expect(cn(ex('holomorfas', 'ho-e6').check as any, '-1').correct).toBe(true);
+    expect(cn(ex('holomorfas', 'ho-e6').check as any, '1').correct).toBe(false);
   });
 });

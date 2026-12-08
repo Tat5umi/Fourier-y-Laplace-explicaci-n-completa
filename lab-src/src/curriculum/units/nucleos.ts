@@ -29,7 +29,7 @@ export const NUCLEOS: Unit = {
       refs: [ST('cap. 2, §1.3 y §3', '37, 44–45', 'núcleo de Dirichlet y sumas parciales como convolución'), AM('§11.10', '386–387', 'representación integral de las sumas parciales', 'principal', APNORM)] },
     { id: 'nu-vb', name: 'Variación acotada', statement: '$f$ es **de variación acotada** en $[a,b]$ si existe $M$ con $\\sum_k|f(x_k)-f(x_{k-1})|\\le M$ para toda partición $a=x_0<\\dots<x_n=b$. Equivalentemente, $f$ es diferencia de dos funciones crecientes.',
       interpretation: ['Monótonas, Lipschitz y $C^1$ son de variación acotada; $x\\sin\\frac1x$ en $[0,1]$ no lo es (aunque es continua).', 'Una función de variación acotada tiene límites laterales en todo punto.'],
-      refs: [AM('definición 6.4 (§6.3) y teorema 6.13', '160, 165', 'funciones de variación acotada y descomposición de Jordan')] },
+      refs: [AM('definición 6.4 (§6.3) y teorema 6.13', '154, 159', 'funciones de variación acotada y descomposición de Jordan')] },
   ],
   theorems: [
     { id: 'nu-conv', kind: 'lema', name: 'Sₙf = f ∗ Dₙ y forma cerrada de Dₙ', provenance: 'libro', statement: 'Si $f\\in L^1(-\\pi,\\pi)$ es $2\\pi$-periódica, $S_Nf(x)=(f*D_N)(x)=\\frac1{2\\pi}\\int_{-\\pi}^{\\pi}f(x-t)D_N(t)\\,dt$, con $D_N(t)=\\frac{\\sin((N+\\frac12)t)}{\\sin(t/2)}$ y $\\frac1{2\\pi}\\int D_N=1$.', hypotheses: ['$f$ integrable y periódica'], conclusion: '$S_Nf=f*D_N$', uses: ['nu-dirichlet-def', 'fl-sistema'],
@@ -163,7 +163,7 @@ export const NUCLEOS: Unit = {
     AM('cap. 11, §11.9–11.14 (teoremas 11.8–11.16)', '383–392', 'integrales de Dirichlet, representación de sₙ, localización, Jordan, Dini, Cesàro y Fejér', 'principal', APNORM),
     ST('cap. 2, §3–5', '44–54', 'convolución, núcleos buenos, Dirichlet, Fejér, Cesàro'),
     ST('cap. 3, §2', '81–84', 'convergencia puntual: diferenciabilidad, localización, una continua con serie divergente', 'complementaria'),
-    AM('cap. 6, §6.3–6.8 (definición 6.4, teorema 6.13)', '160–165', 'variación acotada', 'complementaria'),
+    AM('cap. 6, §6.3–6.8 (definición 6.4, teorema 6.13)', '153–159', 'variación acotada', 'complementaria'),
     { book: 'marsden', where: '§10.4', covers: 'variación acotada y teoría de Fejér', verified: 'indice', role: 'complementaria' },
   ],
 };

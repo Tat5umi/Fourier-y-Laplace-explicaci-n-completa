@@ -21,7 +21,8 @@ import { SUP_FAMILIES, bisectSup, stepsFor, SEQ_FAMILIES, lastExceedance, tailOs
   FUB_FAMILIES, iterated, absIntegralAntisym, doubleSeriesOrders, normConstant, sampledRatio, operatorNorms, truncPowerIntegral, holderPowers,
   gramSchmidtMonomials, H_FAMILIES, bestPolyApprox, PV_FAMILIES, parsevalPartial, supErrorFourier,
   lebesgueConstant, gibbsPeak, GIBBS_LIMIT, FT_FAMILIES, numericHat, gaussInversion, truncatedInversion,
-  plancherelCheck, HZ_FAMILIES, heisenberg, dftNaive, fftRecursive, cabs, DFT_SIGNALS, dftCoefficients } from '../curriculum/experiments';
+  plancherelCheck, HZ_FAMILIES, heisenberg, dftNaive, fftRecursive, cabs, DFT_SIGNALS, dftCoefficients,
+  TEST_FNS, deltaAction, derivativeChecks, weakSin, pvAction, type DeltaApprox, nthRoots, cpow, cmul, cmod, carg, ROOT_TARGETS, HOLO_FAMILIES, directionalQuotients, cauchyRiemann, type C2 } from '../curriculum/experiments';
 
 // ---------------------------------------------------------------- referencias
 const VERIF: Record<Ref['verified'], { label: string; title: string }> = {
@@ -193,7 +194,7 @@ export function ExperimentPanel({ x }: { x: Experiment }) {
       <dl className="exp-meta">
         <dt>Qué se estudia</dt><dd><Md as="span">{x.studies}</Md></dd><dt>Hipótesis del cálculo</dt><dd><Md as="span">{x.hypotheses}</Md></dd><dt>Qué puedes cambiar</dt><dd><Md as="span">{x.params}</Md></dd><dt>Qué se espera ver</dt><dd><Md as="span">{x.expected}</Md></dd>
       </dl>
-      {x.id === 'supremo' ? <SupWidget /> : x.id === 'sucesion' ? <SeqWidget /> : x.id === 'serie' ? <SeriesWidget /> : x.id === 'metricas' ? <MetricWidget /> : x.id === 'delta' ? <DeltaWidget /> : x.id === 'uniforme' ? <UniformWidget /> : x.id === 'derivada' ? <DiffWidget /> : x.id === 'riemann' ? <DarbouxWidget /> : x.id === 'intercambio' ? <InterchangeWidget /> : x.id === 'potencias' ? <PowerWidget /> : x.id === 'compacidad' ? <CoverWidget /> : x.id === 'contraccion' ? <FixedPointWidget /> : x.id === 'aproximacion' ? <ApproxWidget /> : x.id === 'medidacero' ? <NullSetWidget /> : x.id === 'lebesgue' ? <LayerWidget /> : x.id === 'convergencia' ? <ConvergenceWidget /> : x.id === 'fubini' ? <FubiniWidget /> : x.id === 'normas' ? <NormsWidget /> : x.id === 'hilbert' ? <HilbertWidget /> : x.id === 'parseval' ? <ParsevalWidget /> : x.id === 'nucleos' ? <KernelsWidget /> : x.id === 'transformada' ? <TransformWidget /> : x.id === 'plancherel' ? <PlancherelWidget /> : x.id === 'dft' ? <DftWidget /> : <LpWidget />}
+      {x.id === 'supremo' ? <SupWidget /> : x.id === 'sucesion' ? <SeqWidget /> : x.id === 'serie' ? <SeriesWidget /> : x.id === 'metricas' ? <MetricWidget /> : x.id === 'delta' ? <DeltaWidget /> : x.id === 'uniforme' ? <UniformWidget /> : x.id === 'derivada' ? <DiffWidget /> : x.id === 'riemann' ? <DarbouxWidget /> : x.id === 'intercambio' ? <InterchangeWidget /> : x.id === 'potencias' ? <PowerWidget /> : x.id === 'compacidad' ? <CoverWidget /> : x.id === 'contraccion' ? <FixedPointWidget /> : x.id === 'aproximacion' ? <ApproxWidget /> : x.id === 'medidacero' ? <NullSetWidget /> : x.id === 'lebesgue' ? <LayerWidget /> : x.id === 'convergencia' ? <ConvergenceWidget /> : x.id === 'fubini' ? <FubiniWidget /> : x.id === 'normas' ? <NormsWidget /> : x.id === 'hilbert' ? <HilbertWidget /> : x.id === 'parseval' ? <ParsevalWidget /> : x.id === 'nucleos' ? <KernelsWidget /> : x.id === 'transformada' ? <TransformWidget /> : x.id === 'plancherel' ? <PlancherelWidget /> : x.id === 'dft' ? <DftWidget /> : x.id === 'distribuciones' ? <DistWidget /> : x.id === 'complejos' ? <ComplexWidget /> : x.id === 'cauchyriemann' ? <CRWidget /> : <LpWidget />}
       <dl className="exp-meta">
         <dt>Conclusión válida</dt><dd><Md as="span">{x.conclusion}</Md></dd>
         <dt className="warn-dt">Lo que la simulación no permite concluir</dt><dd><Md as="span">{x.cannotConclude}</Md></dd>
@@ -996,6 +997,112 @@ function DftWidget() {
         <tr><th>máx |FFT − DFT|</th><td>{res.diff.toExponential(2)}</td><td className="note">misma transformada, distinto algoritmo</td></tr>
         <tr><th>multiplicaciones</th><td>{res.naive} / {res.fast}</td><td className="note">definición N² frente a FFT (N/2)·log₂N</td></tr>
         <tr><th>Σ|xₙ|² y (1/N)Σ|X_k|²</th><td>{res.e1.toFixed(6)} / {res.e2.toFixed(6)}</td><td className="note">Parseval discreto</td></tr>
+      </tbody></table>
+    </div>
+  );
+}
+
+function DistWidget() {
+  const [tf, setTf] = useState('desplazada'), [kind, setKind] = useState<DeltaApprox>('gauss'), t = theme();
+  const T = TEST_FNS.find((q) => q.id === tf)!;
+  const eps = [0.5, 0.3, 0.2, 0.1, 0.05, 0.02, 0.01];
+  const acts = useMemo(() => eps.map((e) => deltaAction(kind, e, T)), [kind, T]);
+  const der = useMemo(() => derivativeChecks(T), [T]);
+  const ns = [1, 2, 4, 8, 16, 32];
+  const ws = useMemo(() => ns.map((n) => weakSin(n, T)), [T]);
+  const pv = useMemo(() => pvAction(T), [T]);
+  const xs = useMemo(() => Array.from({ length: 401 }, (_, i) => -2 + i * 0.01), []);
+  return (
+    <div className="widget">
+      <div className="row3">
+        <label className="select">Función de prueba φ<select value={tf} onChange={(e) => setTf(e.target.value)}>{TEST_FNS.map((q) => <option key={q.id} value={q.id}>{q.label}</option>)}</select></label>
+        <label className="select">Aproximación de δ<select value={kind} onChange={(e) => setKind(e.target.value as DeltaApprox)}><option value="gauss">gaussiana</option><option value="caja">caja 1/(2ε)·𝟙[−ε, ε]</option><option value="dirichlet">Dirichlet sin(x/ε)/(πx)</option></select></label>
+      </div>
+      <p className="note"><Tex tex={T.tex} />; <Tex tex={`\\varphi(0)=${T.phi(0).toFixed(6)}`} /></p>
+      <div className="row2">
+        <Plot ariaLabel="acción de la aproximación de delta" height={240} data={[
+          { x: eps, y: acts, mode: 'lines+markers', name: '⟨K_ε, φ⟩', line: { color: t.c1 } },
+          { x: [eps[eps.length - 1], eps[0]], y: [T.phi(0), T.phi(0)], mode: 'lines', name: 'φ(0)', line: { color: t.axis, dash: 'dash' } }]}
+          layout={{ xaxis: { title: 'ε', type: 'log', autorange: 'reversed' } }} />
+        <Plot ariaLabel="función de prueba" height={240} data={[{ x: xs, y: xs.map(T.phi), mode: 'lines', name: 'φ', line: { color: t.c1 } }, { x: xs, y: xs.map((x) => Math.sin(16 * x) * T.phi(x)), mode: 'lines', name: 'sin(16x)·φ', line: { color: t.c3 } }]}
+          layout={{ xaxis: { title: 'x' } }} />
+      </div>
+      <table className="metrics"><tbody>
+        <tr><th>⟨H′, φ⟩ = −∫Hφ′</th><td>{der.Hprime.toFixed(8)}</td><td className="note">φ(0) = {der.phi0.toFixed(8)}</td></tr>
+        <tr><th>⟨|x|″, φ⟩ = ∫|x|φ″</th><td>{der.absSecond.toFixed(8)}</td><td className="note">2φ(0) = {(2 * der.phi0).toFixed(8)}</td></tr>
+        <tr><th>⟨sgn′, φ⟩ = −∫sgn·φ′</th><td>{der.sgnPrime.toFixed(8)}</td><td className="note">2φ(0)</td></tr>
+        <tr><th>⟨sin nx, φ⟩, n = 1 … 32</th><td colSpan={2}>{ws.map((v) => v.toExponential(1)).join(' · ')}</td></tr>
+        <tr><th>⟨p.v. 1/x, φ⟩</th><td>{pv.toFixed(6)}</td><td className="note">0 si φ es par</td></tr>
+      </tbody></table>
+    </div>
+  );
+}
+
+function ComplexWidget() {
+  const [tg, setTg] = useState('menos8'), [n, setN] = useState(3), t = theme();
+  const z = ROOT_TARGETS.find((q) => q.id === tg)!.z;
+  const roots = useMemo(() => nthRoots(z, n), [z, n]);
+  const sum = roots.reduce<C2>((a, w) => [a[0] + w[0], a[1] + w[1]], [0, 0]);
+  const prod = roots.reduce<C2>((a, w) => cmul(a, w), [1, 0]);
+  const back = Math.max(...roots.map((w) => { const p = cpow(w, n); return Math.hypot(p[0] - z[0], p[1] - z[1]); }));
+  const w0: C2 = [0.95 * Math.cos(0.5), 0.95 * Math.sin(0.5)];
+  const spiral = Array.from({ length: 25 }, (_, k) => cpow(w0, k));
+  const moivre = Math.max(...spiral.map((p, k) => Math.hypot(p[0] - 0.95 ** k * Math.cos(0.5 * k), p[1] - 0.95 ** k * Math.sin(0.5 * k))));
+  const circ = Array.from({ length: 201 }, (_, i) => (2 * Math.PI * i) / 200), R = cmod(roots[0]);
+  const eps = [1e-1, 1e-3, 1e-6];
+  return (
+    <div className="widget">
+      <div className="row3">
+        <label className="select">Número z<select value={tg} onChange={(e) => setTg(e.target.value)}>{ROOT_TARGETS.map((q) => <option key={q.id} value={q.id}>{q.label}</option>)}</select></label>
+        <label className="select">n<select value={n} onChange={(e) => setN(+e.target.value)}>{[2, 3, 4, 5, 6, 8, 12].map((v) => <option key={v} value={v}>{v}</option>)}</select></label>
+      </div>
+      <div className="row2">
+        <Plot ariaLabel="raíces n-ésimas" height={260} data={[
+          { x: circ.map((a) => R * Math.cos(a)), y: circ.map((a) => R * Math.sin(a)), mode: 'lines', name: `|w| = ${R.toFixed(3)}`, line: { color: t.axis, dash: 'dot' } },
+          { x: [...roots.map((w) => w[0]), roots[0][0]], y: [...roots.map((w) => w[1]), roots[0][1]], mode: 'lines+markers', name: 'raíces', line: { color: t.c1 } },
+          { x: [z[0]], y: [z[1]], mode: 'markers', name: 'z', marker: { color: t.c3, size: 10 } }]}
+          layout={{ xaxis: { title: 'Re', scaleanchor: 'y' }, yaxis: { title: 'Im' } }} />
+        <Plot ariaLabel="espiral de potencias" height={260} data={[{ x: spiral.map((p) => p[0]), y: spiral.map((p) => p[1]), mode: 'lines+markers', name: 'w⁰ … w²⁴, w = 0,95·e^(0,5i)', line: { color: t.c1 } }]}
+          layout={{ xaxis: { title: 'Re', scaleanchor: 'y' }, yaxis: { title: 'Im' } }} />
+      </div>
+      <table className="metrics"><tbody>
+        <tr><th>Σ raíces</th><td>{Math.hypot(...sum).toExponential(2)}</td><td className="note">= 0 para n ≥ 2</td></tr>
+        <tr><th>Π raíces</th><td>{prod[0].toFixed(6)} {prod[1] >= 0 ? '+' : '−'} {Math.abs(prod[1]).toFixed(6)}i</td><td className="note">(−1)ⁿ⁺¹·z = {(((n + 1) % 2 ? -1 : 1) * z[0]).toFixed(3)} {(((n + 1) % 2 ? -1 : 1) * z[1]) >= 0 ? '+' : '−'} {Math.abs(z[1]).toFixed(3)}i</td></tr>
+        <tr><th>máx |wₖⁿ − z|</th><td>{back.toExponential(2)}</td><td className="note">comprobación por multiplicación repetida</td></tr>
+        <tr><th>máx |wᵏ − rᵏe^(ikθ)|</th><td>{moivre.toExponential(2)}</td><td className="note">De Moivre frente a multiplicar</td></tr>
+        <tr><th>Arg(−1 + iε) / Arg(−1 − iε)</th><td colSpan={2}>{eps.map((e) => `${carg([-1, e]).toFixed(5)} / ${carg([-1, -e]).toFixed(5)}`).join('   ·   ')} (salto 2π)</td></tr>
+      </tbody></table>
+    </div>
+  );
+}
+
+function CRWidget() {
+  const [fam, setFam] = useState('conj'), [pt, setPt] = useState('1+i'), t = theme();
+  const f = HOLO_FAMILIES.find((q) => q.id === fam)!;
+  const P: Record<string, C2> = { '0': [0, 0], '1+i': [1, 1], '−0,5+2i': [-0.5, 2] };
+  const z0 = P[pt];
+  const qs = useMemo(() => directionalQuotients(f, z0), [f, z0]);
+  const cr = useMemo(() => cauchyRiemann(f, z0), [f, z0]);
+  const spread = Math.max(...qs.map((a) => Math.max(...qs.map((b) => Math.hypot(a.q[0] - b.q[0], a.q[1] - b.q[1])))));
+  return (
+    <div className="widget">
+      <div className="row3">
+        <label className="select">Función<select value={fam} onChange={(e) => setFam(e.target.value)}>{HOLO_FAMILIES.map((q) => <option key={q.id} value={q.id}>{q.label}</option>)}</select></label>
+        <label className="select">Punto z₀<select value={pt} onChange={(e) => setPt(e.target.value)}>{Object.keys(P).map((k) => <option key={k} value={k}>{k}</option>)}</select></label>
+      </div>
+      <p className="note"><Tex tex={f.tex} />: {f.analytic}.</p>
+      <div className="row2">
+        <Plot ariaLabel="cociente según la dirección" height={240} data={[
+          { x: qs.map((q) => q.th), y: qs.map((q) => q.q[0]), mode: 'lines', name: 'Re cociente', line: { color: t.c1 } },
+          { x: qs.map((q) => q.th), y: qs.map((q) => q.q[1]), mode: 'lines', name: 'Im cociente', line: { color: t.c3 } }]}
+          layout={{ xaxis: { title: 'dirección θ' } }} />
+        <Plot ariaLabel="cocientes en el plano" height={240} data={[{ x: qs.map((q) => q.q[0]), y: qs.map((q) => q.q[1]), mode: 'markers', name: 'cocientes', marker: { color: t.c1, size: 5 } }]}
+          layout={{ xaxis: { title: 'Re', scaleanchor: 'y' }, yaxis: { title: 'Im' } }} />
+      </div>
+      <table className="metrics"><tbody>
+        <tr><th>dispersión de los cocientes</th><td>{spread.toExponential(2)}</td><td className="note">≈ 0 ⇔ el límite no depende de la dirección</td></tr>
+        <tr><th>u_x − v_y</th><td>{cr.r1.toExponential(2)}</td><td className="note">u_x = {cr.ux.toFixed(5)}, v_y = {cr.vy.toFixed(5)}</td></tr>
+        <tr><th>u_y + v_x</th><td>{cr.r2.toExponential(2)}</td><td className="note">u_y = {cr.uy.toFixed(5)}, v_x = {cr.vx.toFixed(5)}</td></tr>
       </tbody></table>
     </div>
   );

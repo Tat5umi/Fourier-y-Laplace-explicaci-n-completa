@@ -107,7 +107,7 @@ export const REALES: Unit = {
           { claim: '$4k^2=2r^2$, así que $r^2=2k^2$ y, por lo mismo, $r$ es par.', justification: 'Mismo argumento.' },
           { claim: '$p$ y $r$ son pares: contradice que no tengan factores comunes.', justification: 'Ambos divisibles por $2$.' },
         ], conclusion: 'Junto con el teorema anterior: $\\mathbb R$ tiene un número que $\\mathbb Q$ no tiene. El conjunto $\\{q\\in\\mathbb Q: q>0, q^2<2\\}$ está acotado en $\\mathbb Q$ y no tiene supremo **en** $\\mathbb Q$.' },
-      refs: [AM('§1.9, teorema 1.10', '3', 'irracionalidad de $\\sqrt n$ si $n$ no es cuadrado perfecto (resultado más general)', 'principal', 'Apostol prueba el caso general con descomposición en primos; aquí se da la prueba por paridad para n = 2.')] },
+      refs: [AM('§1.9, teorema 1.10', '8', 'irracionalidad de $\\sqrt n$ si $n$ no es cuadrado perfecto (resultado más general)', 'principal', 'Apostol prueba el caso general con descomposición en primos; aquí se da la prueba por paridad para n = 2.')] },
     { id: 'r-inf', kind: 'proposicion', name: 'El ínfimo a partir del supremo', provenance: 'laboratorio',
       statement: 'Si $A\\neq\\emptyset$ está acotado inferiormente, entonces $-A=\\{-a: a\\in A\\}$ está acotado superiormente y $\\inf A=-\\sup(-A)$. En particular, todo conjunto no vacío acotado inferiormente tiene ínfimo.',
       hypotheses: ['$A\\neq\\emptyset$', '$A$ acotado inferiormente'], conclusion: '$\\inf A$ existe y vale $-\\sup(-A)$', uses: ['r-completitud', 'r-sup'],

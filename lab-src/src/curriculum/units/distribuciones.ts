@@ -1,0 +1,163 @@
+import type { Unit, Ref } from '../types';
+
+const ST = (where: string, page: string, covers: string, role: Ref['role'] = 'principal', difference?: string): Ref => ({ book: 'stein', where, page, covers, verified: 'texto', role, difference });
+const STR = (where: string, page: string, covers: string, role: Ref['role'] = 'principal', difference?: string): Ref => ({ book: 'strauss', where, page, covers, verified: 'texto', role, difference });
+const OS = (where: string, page: string, covers: string, role: Ref['role'] = 'principal', difference?: string): Ref => ({ book: 'osgood', where, page, covers, verified: 'texto', role, difference });
+const STRDIF = 'Strauss usa funciones de prueba de soporte compacto (distribuciones en D′) y la convención e^{−ikx} sin 2π; aquí, para la transformada, se usan distribuciones temperadas (S′) con la convención e^{−2πixξ}.';
+const OSDIF = 'Osgood presenta la teoría con estilo de ingeniería: define la continuidad en S de forma intuitiva y no prueba que S sea invariante por la transformada; aquí se cita Stein para eso.';
+
+export const DISTRIBUCIONES: Unit = {
+  id: 'distribuciones', concept: 'distribuciones', block: 'VI', title: 'Distribuciones y delta de Dirac',
+  motivation: [
+    'Ingeniería y física usan objetos que no son funciones: el impulso $\\delta$, cuya «integral» es $1$ y que vale $0$ fuera del origen; la derivada de un escalón; la transformada de una constante o de un coseno. Ninguna de estas cosas existe en $L^1$ ni en $L^2$, y sin embargo los cálculos con ellas dan resultados correctos.',
+    'La idea de Schwartz es no preguntar qué **vale** un objeto en cada punto, sino qué **hace** al integrarlo contra funciones muy buenas: $\\delta$ es la regla $\\varphi\\mapsto\\varphi(0)$. Las operaciones (derivar, trasladar, transformar) se definen pasándolas a la función de prueba, con las mismas fórmulas que da la integración por partes o la fórmula de multiplicación.',
+    'El resultado es un marco en el que **toda** distribución es derivable, toda distribución temperada tiene transformada de Fourier, y fórmulas como $\\hat\\delta=1$, $\\hat1=\\delta$, $H\'=\\delta$ o $\\sum_ne^{inx}=2\\pi\\delta$ son teoremas, no abusos de notación.',
+  ],
+  prereqs: [
+    { id: 'transformada_l1', why: 'Fórmula de multiplicación, núcleos buenos en ℝ, reglas de la transformada.' },
+    { id: 'plancherel', why: 'Transformada unitaria en L²; la extensión a S′ la contiene.' },
+    { id: 'nucleos', why: 'Dirichlet y Fejér como aproximaciones de δ.' },
+  ],
+  goals: {
+    concepts: ['función de prueba', 'clase de Schwartz S', 'distribución (D′) y distribución temperada (S′)', 'δ de Dirac', 'derivada distribucional', 'convergencia débil', 'valor principal', 'transformada de una distribución'],
+    results: ['las funciones localmente integrables son distribuciones (y se identifican c.t.p.)', 'H′ = δ y saltos ⇒ deltas', 'núcleos buenos → δ débilmente', 'ξT = 0 ⇔ T = cδ', 'δ̂ = 1, 1̂ = δ, (sgn)^ = p.v. 1/(πiξ)', 'Σ e^{inx} = 2πδ en (−π, π)'],
+    proofs: ['derivadas por integración por partes', 'convergencia débil de núcleos buenos', 'caracterización de ξT = 0', 'transformada del signo por la ecuación (sgn)′ = 2δ'],
+    enables: ['funciones de Green', 'respuesta al impulso de sistemas LTI', 'soluciones débiles y espacios de Sobolev', 'Laplace de distribuciones'],
+  },
+  notation: ['$\\mathcal D$: funciones $C^\\infty$ de soporte compacto; $\\mathcal S$: funciones $C^\\infty$ con $x^j\\varphi^{(k)}$ acotada para todo $j,k$. $\\langle T,\\varphi\\rangle$ es la acción de $T$ sobre $\\varphi$. $T_f$ es la distribución $\\varphi\\mapsto\\int f\\varphi$; se escribe $f$ en lugar de $T_f$. $\\delta_a$: $\\varphi\\mapsto\\varphi(a)$.'],
+  definitions: [
+    { id: 'dist-prueba', name: 'Funciones de prueba; clase de Schwartz', statement: '$\\varphi\\in\\mathcal D(\\mathbb R)$ si es $C^\\infty$ y se anula fuera de un intervalo acotado. $\\varphi\\in\\mathcal S(\\mathbb R)$ si es $C^\\infty$ y $\\sup_x|x^j\\varphi^{(k)}(x)|<\\infty$ para todo $j,k\\ge0$. Una sucesión $\\varphi_n\\to\\varphi$ **en $\\mathcal D$** si todas se anulan fuera de un mismo intervalo y $\\varphi_n^{(k)}\\to\\varphi^{(k)}$ uniformemente para todo $k$; **en $\\mathcal S$** si $\\sup|x^j(\\varphi_n-\\varphi)^{(k)}|\\to0$ para todo $j,k$.',
+      interpretation: ['Ejemplo en $\\mathcal D$: la meseta $e^{-1/(1-x^2)}$ en $(-1,1)$, $0$ fuera. Ejemplo en $\\mathcal S\\setminus\\mathcal D$: $e^{-x^2}$.', '$\\mathcal D\\subset\\mathcal S\\subset L^1\\cap L^2$. $\\mathcal S$ es invariante por la transformada (Stein, cap. 5, teorema 1.3), y $\\mathcal D$ no: $\\hat\\varphi$ nunca tiene soporte compacto si $\\varphi\\in\\mathcal D$, $\\varphi\\ne0$.'],
+      refs: [STR('§12.1', '331–332', 'funciones de prueba con soporte compacto', 'principal', STRDIF), ST('cap. 5, §1.3', '134–135', 'la clase de Schwartz S(ℝ)', 'principal'), OS('§4.2', '142–148', 'funciones de decrecimiento rápido', 'complementaria', OSDIF)] },
+    { id: 'dist-def', name: 'Distribución; distribución temperada', statement: 'Una **distribución** es una aplicación lineal $T:\\mathcal D\\to\\mathbb C$ continua: $\\varphi_n\\to\\varphi$ en $\\mathcal D$ implica $\\langle T,\\varphi_n\\rangle\\to\\langle T,\\varphi\\rangle$. Es **temperada** si está definida y es continua en $\\mathcal S$. Su **derivada** es $\\langle T\',\\varphi\\rangle=-\\langle T,\\varphi\'\\rangle$; la **traslación**, $\\langle\\tau_aT,\\varphi\\rangle=\\langle T,\\varphi(\\cdot+a)\\rangle$; el producto por $g\\in C^\\infty$ de crecimiento polinómico, $\\langle gT,\\varphi\\rangle=\\langle T,g\\varphi\\rangle$.',
+      interpretation: ['Cada definición se elige para que coincida con la usual cuando $T=T_f$ con $f$ regular (integración por partes, cambio de variable).', 'Toda distribución es infinitamente derivable. El precio: el producto de dos distribuciones no está definido en general.'],
+      refs: [STR('§12.1', '332, 334', 'definición de distribución y de su derivada', 'principal', STRDIF), OS('§4.4 y §4.11–4.15', '152–164, 179–188', 'distribuciones temperadas, operaciones, derivada, traslación y escalado', 'complementaria', OSDIF)] },
+    { id: 'dist-ft', name: 'Transformada de Fourier de una distribución temperada', statement: 'Para $T\\in\\mathcal S\'$, $\\langle\\hat T,\\varphi\\rangle=\\langle T,\\hat\\varphi\\rangle$ para toda $\\varphi\\in\\mathcal S$.', interpretation: ['Está bien definida porque $\\hat\\varphi\\in\\mathcal S$ y la transformada es continua en $\\mathcal S$.', 'Es la fórmula de multiplicación $\\int\\hat f\\varphi=\\int f\\hat\\varphi$ convertida en definición.'], refs: [OS('§4.7 y §4.10', '168–173, 178', 'transformada de una distribución temperada; incluye la clásica', 'principal', OSDIF), STR('§12.3', '343–345', 'tabla de transformadas, incluidas δ, H, signo y constante', 'complementaria', STRDIF)] },
+  ],
+  theorems: [
+    { id: 'dist-regular', kind: 'proposicion', name: 'Las funciones localmente integrables son distribuciones', provenance: 'laboratorio', statement: 'Si $f$ es integrable en cada intervalo acotado, $T_f(\\varphi)=\\int f\\varphi$ es una distribución. Si además $|f(x)|\\le C(1+|x|)^m$ (o $f\\in L^p$), es temperada. Y $T_f=T_g$ si y sólo si $f=g$ c.t.p.', hypotheses: ['$f\\in L^1_{\\mathrm{loc}}$'], conclusion: '$f\\mapsto T_f$ es inyectiva (módulo c.t.p.)', uses: ['dist-def', 'dist-prueba', 'cl-dominada-thm', 'tf-inversion'],
+      proof: { goal: 'Continuidad por acotación; inyectividad aproximando $\\delta$.', strategy: 'Si $\\int f\\varphi=0$ para toda $\\varphi$, las regularizaciones de $f$ son nulas.',
+        steps: [
+          { claim: 'Si $\\varphi_n\\to\\varphi$ en $\\mathcal D$ con soportes en $[-R,R]$: $|T_f(\\varphi_n)-T_f(\\varphi)|\\le\\int_{-R}^R|f|\\cdot\\sup|\\varphi_n-\\varphi|\\to0$.', justification: 'Acotación de la integral.' },
+          { claim: 'Si $T_f=0$, tomamos $\\rho$ meseta con $\\int\\rho=1$ y $\\rho_\\varepsilon(x)=\\varepsilon^{-1}\\rho(x/\\varepsilon)$: $(f*\\rho_\\varepsilon)(x)=T_f(\\rho_\\varepsilon(x-\\cdot))=0$ para todo $x$.', justification: '$\\rho_\\varepsilon(x-\\cdot)\\in\\mathcal D$.' },
+          { claim: '$f*\\rho_\\varepsilon\\to f$ en $L^1([-R,R])$ cuando $\\varepsilon\\to0$ (núcleo bueno; continuidad de las traslaciones en $L^1$), luego $f=0$ c.t.p. en cada $[-R,R]$.', justification: 'Mismo argumento que el paso 4 de la inversión.', uses: ['tf-inversion'] },
+        ], conclusion: 'Así $L^1_{\\mathrm{loc}}\\subset\\mathcal D\'$: las distribuciones generalizan a las funciones (salvo igualdad c.t.p.). $\\delta$ no es de esta forma (contraejemplo).' },
+      refs: [STR('§12.1, ejemplo 3 y ejercicio 1', '333', 'una función integrable define una distribución', 'principal', STRDIF)] },
+    { id: 'dist-saltos', kind: 'proposicion', name: 'Derivadas de funciones con saltos: H′ = δ', provenance: 'libro', statement: '$H\'=\\delta$ (con $H=\\mathbf 1_{(0,\\infty)}$), $(x_+)\'=H$, $|x|\'=\\operatorname{sgn}$, $|x|\'\'=2\\delta$. Más en general, si $f$ es $C^1$ salvo en $a$, con salto $s=f(a^+)-f(a^-)$ y $f\'$ integrable, entonces $f\'_{\\text{distr}}=\\{f\'\\}+s\\,\\delta_a$, donde $\\{f\'\\}$ es la derivada clásica fuera de $a$.', hypotheses: ['$f$ $C^1$ a trozos'], conclusion: 'cada salto aporta una delta', uses: ['dist-def', 'ri-tfc2'],
+      proof: { goal: 'Aplicar la definición e integrar por partes a cada lado del salto.', strategy: 'Los términos de borde en $a$ son exactamente el salto.',
+        steps: [
+          { claim: '$\\langle H\',\\varphi\\rangle=-\\int_0^\\infty\\varphi\'=\\varphi(0)$.', justification: 'Teorema fundamental del cálculo; $\\varphi$ se anula en el infinito.', uses: ['ri-tfc2'] },
+          { claim: 'En general: $-\\int f\\varphi\'=-\\int_{-\\infty}^af\\varphi\'-\\int_a^\\infty f\\varphi\'=\\int_{\\mathbb R\\setminus\\{a\\}}f\'\\varphi+\\left(f(a^+)-f(a^-)\\right)\\varphi(a)$.', justification: 'Integración por partes en cada semirrecta.' },
+          { claim: '$|x|\'=\\operatorname{sgn}$ (no hay salto en $0$); $\\operatorname{sgn}\'=2\\delta$ (salto $2$), luego $|x|\'\'=2\\delta$.', justification: 'Caso particular.' },
+        ], conclusion: 'Una EDO con forzamiento impulsivo $y\'\'+y=\\delta$ tiene sentido: su solución causal $H(t)\\sin t$ tiene derivada con un salto de $1$.' },
+      refs: [STR('§12.1, ejemplo 7', '335', 'H′ = δ y (x₊)″ = δ', 'principal', STRDIF), OS('§4.14', '185–186', 'teorema de la derivada', 'complementaria', OSDIF)] },
+    { id: 'dist-debil', kind: 'teorema', name: 'Convergencia débil: los núcleos buenos tienden a δ', provenance: 'laboratorio', statement: '$T_n\\to T$ **débilmente** si $\\langle T_n,\\varphi\\rangle\\to\\langle T,\\varphi\\rangle$ para toda $\\varphi$. Si $(K_\\varepsilon)$ es un núcleo bueno en $\\mathbb R$ ($\\int K_\\varepsilon=1$, $\\int|K_\\varepsilon|\\le M$, $\\int_{|x|>\\eta}|K_\\varepsilon|\\to0$), entonces $K_\\varepsilon\\to\\delta$ débilmente. Además, la derivación es continua: $T_n\\to T$ implica $T_n\'\\to T\'$. En $(-\\pi,\\pi)$, $D_N\\to2\\pi\\delta$ y, por tanto, $\\sum_{n\\in\\mathbb Z}e^{inx}=2\\pi\\delta$ débilmente.', hypotheses: ['$(K_\\varepsilon)$ núcleo bueno'], conclusion: '$K_\\varepsilon\\to\\delta$ en $\\mathcal D\'$', uses: ['den-nucleo', 'nu-dini', 'dist-def'],
+      proof: { goal: 'Reducir a la continuidad de $\\varphi$ en $0$.', strategy: 'La misma división en $|x|<\\eta$ y $|x|\\ge\\eta$ de siempre.',
+        steps: [
+          { claim: '$\\left|\\int K_\\varepsilon\\varphi-\\varphi(0)\\right|\\le\\int_{|x|<\\eta}|K_\\varepsilon||\\varphi(x)-\\varphi(0)|+2\\sup|\\varphi|\\int_{|x|\\ge\\eta}|K_\\varepsilon|$.', justification: '$\\int K_\\varepsilon=1$.' },
+          { claim: 'El primer término es $\\le M\\sup_{|x|<\\eta}|\\varphi(x)-\\varphi(0)|$, pequeño eligiendo $\\eta$; el segundo tiende a $0$ con $\\varepsilon$.', justification: 'Continuidad de $\\varphi$ y propiedad (iii).' },
+          { claim: '$\\langle T_n\',\\varphi\\rangle=-\\langle T_n,\\varphi\'\\rangle\\to-\\langle T,\\varphi\'\\rangle=\\langle T\',\\varphi\\rangle$.', justification: 'Definición de derivada.' },
+          { claim: 'Dirichlet no es un núcleo bueno, pero $\\frac1{2\\pi}\\int_{-\\pi}^{\\pi}D_N\\varphi=S_N\\varphi(0)\\to\\varphi(0)$ para $\\varphi$ derivable en $0$ (Dini). Por eso $D_N=\\sum_{|n|\\le N}e^{inx}\\to2\\pi\\delta$ contra funciones de prueba.', justification: 'Criterio de Dini.', uses: ['nu-dini'] },
+        ], conclusion: 'Una serie divergente en todo punto ($\\sum e^{inx}$) converge como distribución. Derivando: $\\sum in\\,e^{inx}=2\\pi\\delta\'$.' },
+      refs: [STR('§12.1, ejemplos 4, 5 y 9', '333–336', 'convergencia débil; Kₙ → 2πδ; Σ e^{inx} = 2πδ', 'principal', 'Strauss usa el núcleo (de Dirichlet) 1 + 2Σcos nθ, la misma función que Dₙ aquí, con ∫_{−π}^{π} sin el 1/2π.'), OS('§4.6 y §4.9', '165–168, 177', 'límites de distribuciones y aproximaciones de δ', 'complementaria', OSDIF)] },
+    { id: 'dist-xT', kind: 'lema', name: 'Si ξT = 0, entonces T = cδ', provenance: 'laboratorio', statement: 'Si $T\\in\\mathcal S\'$ y $\\xi T=0$, entonces $T=c\\,\\delta$ para alguna constante $c$.', hypotheses: ['$T$ temperada'], conclusion: '$T=c\\delta$', uses: ['dist-def', 'd-taylor'],
+      proof: { goal: 'Ver que $T$ sólo depende de $\\varphi(0)$.', strategy: 'Toda función de prueba que se anula en $0$ es $\\xi$ por otra función de prueba.',
+        steps: [
+          { claim: 'Si $\\psi\\in\\mathcal S$ y $\\psi(0)=0$, entonces $\\psi=\\xi\\,\\theta$ con $\\theta(\\xi)=\\int_0^1\\psi\'(t\\xi)\\,dt\\in\\mathcal S$.', justification: 'Teorema fundamental del cálculo: $\\psi(\\xi)=\\xi\\int_0^1\\psi\'(t\\xi)dt$. Para $|\\xi|\\ge1$, $\\theta=\\psi/\\xi$ decae rápido con todas sus derivadas.', uses: ['d-taylor'] },
+          { claim: 'Fijada $\\chi\\in\\mathcal S$ con $\\chi(0)=1$: $\\varphi-\\varphi(0)\\chi$ se anula en $0$, luego $\\langle T,\\varphi-\\varphi(0)\\chi\\rangle=\\langle T,\\xi\\theta\\rangle=\\langle\\xi T,\\theta\\rangle=0$.', justification: 'Paso 1 y la hipótesis.' },
+          { claim: 'Por tanto $\\langle T,\\varphi\\rangle=\\varphi(0)\\langle T,\\chi\\rangle=c\\,\\varphi(0)$.', justification: 'Linealidad.' },
+        ], conclusion: 'Es la herramienta para «dividir» por $\\xi$: las soluciones de $\\xi S=1$ son $\\mathrm{p.v.}\\frac1\\xi+c\\delta$.' } },
+    { id: 'dist-tf-ejemplos', kind: 'teorema', name: 'Transformadas de δ, constantes, exponenciales y del signo', provenance: 'laboratorio', statement: '(a) $\\hat\\delta=1$ y $\\hat1=\\delta$; $\\widehat{e^{2\\pi iax}}=\\delta_a$ y $\\widehat{\\cos2\\pi ax}=\\frac12(\\delta_a+\\delta_{-a})$. (b) $\\widehat{T\'}=2\\pi i\\xi\\hat T$. (c) $\\widehat{\\operatorname{sgn}}=\\frac1{\\pi i}\\,\\mathrm{p.v.}\\frac1\\xi$ y $\\hat H=\\frac12\\delta+\\frac1{2\\pi i}\\,\\mathrm{p.v.}\\frac1\\xi$, donde $\\langle\\mathrm{p.v.}\\frac1\\xi,\\varphi\\rangle=\\lim_{\\varepsilon\\to0}\\int_{|\\xi|>\\varepsilon}\\frac{\\varphi(\\xi)}\\xi d\\xi$.', hypotheses: ['convención $e^{-2\\pi ix\\xi}$'], conclusion: 'tabla de transformadas de distribuciones', uses: ['dist-ft', 'dist-saltos', 'dist-xT', 'tf-inversion', 'tf-reglas'],
+      proof: { goal: 'Aplicar la definición; para el signo, resolver la ecuación que da su derivada.', strategy: 'Pasar todo a la función de prueba.',
+        steps: [
+          { claim: '$\\langle\\hat\\delta,\\varphi\\rangle=\\hat\\varphi(0)=\\int\\varphi=\\langle1,\\varphi\\rangle$; $\\langle\\hat1,\\varphi\\rangle=\\int\\hat\\varphi=\\varphi(0)$ (inversión en $x=0$, válida en $\\mathcal S$).', justification: 'Definición e inversión.', uses: ['tf-inversion'] },
+          { claim: '$\\langle\\widehat{T\'},\\varphi\\rangle=-\\langle T,(\\hat\\varphi)\'\\rangle=-\\langle T,\\widehat{-2\\pi ix\\varphi}\\rangle=\\langle\\hat T,2\\pi i\\xi\\varphi\\rangle$; la traslación da $\\widehat{e^{2\\pi iax}}=\\delta_a$ del mismo modo.', justification: 'Reglas de la transformada en $\\mathcal S$.', uses: ['tf-reglas'] },
+          { claim: '$\\operatorname{sgn}\'=2\\delta$, luego $2\\pi i\\xi\\,\\widehat{\\operatorname{sgn}}=2$. Como $\\xi\\cdot\\mathrm{p.v.}\\frac1\\xi=1$, la diferencia $\\widehat{\\operatorname{sgn}}-\\frac1{\\pi i}\\mathrm{p.v.}\\frac1\\xi$ cumple $\\xi S=0$, luego $S=c\\delta$.', justification: 'Saltos y lema anterior.', uses: ['dist-saltos', 'dist-xT'] },
+          { claim: '$\\operatorname{sgn}$ es impar, luego su transformada es impar; $\\mathrm{p.v.}\\frac1\\xi$ es impar y $\\delta$ es par: $c=0$. Finalmente $H=\\frac12(1+\\operatorname{sgn})$.', justification: 'Paridad (la transformada conmuta con $x\\mapsto-x$).' },
+        ], conclusion: 'Coincide con la tabla de Strauss en su convención: $\\hat H(k)=\\pi\\delta(k)+\\frac1{ik}$. Es la transformada de Hilbert (fase X) en germen: multiplicar por $-i\\operatorname{sgn}\\xi$.' },
+      refs: [STR('§12.3, tabla (5)–(10)', '345', 'transformadas de δ, pulso, exponencial, Heaviside, signo y constante', 'principal', STRDIF), OS('§4.7 (Fδ = 1, F1 = δ), §4.12 y §4.21 (1/x como valor principal)', '170–171, 179–182, 209–210', 'Fδ = 1, F1 = δ; transformada del signo y valor principal', 'complementaria', OSDIF)] },
+    { id: 'dist-poisson', kind: 'teorema', name: 'Peine de Dirac y fórmula de Poisson', provenance: 'libro', statement: 'Sea $Ш=\\sum_{n\\in\\mathbb Z}\\delta_n$ (temperada). Entonces $\\hat Ш=Ш$, es decir, $\\sum_n\\hat\\varphi(n)=\\sum_n\\varphi(n)$ para toda $\\varphi\\in\\mathcal S$ (fórmula de sumación de Poisson).', hypotheses: ['$\\varphi\\in\\mathcal S$'], conclusion: '$\\hat Ш=Ш$', uses: ['dist-ft', 'nu-dini'],
+      proof: { goal: 'Es la fórmula de Poisson leída como identidad de distribuciones.', strategy: 'Periodizar $\\varphi$ y comparar coeficientes de Fourier.',
+        steps: [
+          { claim: '$F(x)=\\sum_n\\varphi(x+n)$ es $1$-periódica y $C^\\infty$ (convergencia uniforme de todas las derivadas).', justification: 'Decaimiento rápido de $\\varphi$ y sus derivadas; M-test.', uses: ['u-mtest'] },
+          { claim: 'Sus coeficientes son $\\int_0^1F(x)e^{-2\\pi ikx}dx=\\int_{\\mathbb R}\\varphi(x)e^{-2\\pi ikx}dx=\\hat\\varphi(k)$.', justification: 'Intercambio serie–integral (convergencia uniforme) y pegado de los intervalos $[n,n+1]$.' },
+          { claim: '$F$ es suave, así que su serie de Fourier converge en $x=0$: $\\sum_n\\varphi(n)=F(0)=\\sum_k\\hat\\varphi(k)$.', justification: 'Dini (o convergencia absoluta de los coeficientes).', uses: ['nu-dini'] },
+        ], conclusion: 'Muestrear con período $1$ es multiplicar por $Ш$; en frecuencia, convolucionar con $\\hat Ш=Ш$, es decir, periodizar el espectro: es el aliasing de la unidad de DFT.' },
+      refs: [ST('cap. 5, teorema 3.1 (Poisson)', '154', 'Σf(x + n) = Σf̂(n)e^{2πinx} para f ∈ S(ℝ)'), OS('§5.2–5.3', '212–222', 'la distribución Ш (peine de Dirac) y su transformada', 'complementaria', OSDIF)] },
+  ],
+  examples: [
+    { title: 'δ como límite de gaussianas', level: 1, statement: 'Verificar que $\\int K_\\varepsilon(x)e^{-x^2}dx\\to1$ con $K_\\varepsilon(x)=\\frac{e^{-x^2/2\\varepsilon^2}}{\\varepsilon\\sqrt{2\\pi}}$.', solution: ['$\\int K_\\varepsilon e^{-x^2}=\\frac1{\\varepsilon\\sqrt{2\\pi}}\\int e^{-x^2(1+\\frac1{2\\varepsilon^2})}dx=\\frac1{\\sqrt{1+2\\varepsilon^2}}\\to1=\\varphi(0)$.', 'Con $\\varepsilon=0{,}1$: $0{,}99015$ (el experimento lo reproduce).'], why: 'La delta es el límite de pulsos cada vez más estrechos con área $1$.' },
+    { title: 'Derivar dos veces |x|', level: 2, statement: 'Calcular $|x|\'\'$ y comprobarlo con $\\varphi=e^{-x^2}$.', solution: ['$|x|\'\'=2\\delta$ (proposición de los saltos).', '$\\langle|x|\'\',\\varphi\\rangle=\\int|x|\\varphi\'\'=2\\int_0^\\infty x(4x^2-2)e^{-x^2}dx=2(4\\cdot\\tfrac12-2\\cdot\\tfrac12)=2=2\\varphi(0)$.'], why: 'La función de Green de $-\\frac{d^2}{dx^2}$ en $\\mathbb R$ es $-\\frac{|x|}2$.' },
+    { title: 'Espectro de un coseno', level: 3, statement: 'Transformada de $\\cos(2\\pi\\cdot5x)$.', solution: ['$\\cos(2\\pi5x)=\\frac12(e^{2\\pi i5x}+e^{-2\\pi i5x})$; $\\widehat{\\ }=\\frac12(\\delta_5+\\delta_{-5})$.', 'Dos líneas espectrales: lo que la DFT mostraba con dos picos exactos.'], why: 'Las señales periódicas tienen espectros de líneas, no funciones.' },
+    { title: 'Serie de Fourier de la delta periódica', level: 4, statement: 'Interpretar $\\sum_ne^{inx}=2\\pi\\delta$ en $(-\\pi,\\pi)$ y derivar término a término.', solution: ['Los «coeficientes» de $\\delta$ con la normalización $\\frac1{2\\pi}$ son $\\frac1{2\\pi}\\langle\\delta,e^{-inx}\\rangle=\\frac1{2\\pi}$ para todo $n$: no decaen (no es $L^2$ ni $L^1$).', 'La serie diverge en todo punto, pero sus sumas parciales $D_N$ convergen débilmente.', 'Derivando: $\\sum in\\,e^{inx}=2\\pi\\delta\'$, legítimo porque la derivación es continua en $\\mathcal D\'$.'], why: 'Coeficientes que no decaen ↔ objetos que no son funciones.' },
+    { title: 'Respuesta al impulso y convolución', level: 5, statement: 'Un sistema LTI causal está descrito por $y\'+ay=x$ ($a>0$). Hallar su respuesta al impulso y escribir la salida para una entrada general.', solution: ['$h$ debe cumplir $h\'+ah=\\delta$ con $h=0$ para $t<0$. Probando $h=H(t)e^{-at}$: $h\'=\\delta\\cdot e^{0}+H(t)(-a)e^{-at}$, luego $h\'+ah=\\delta$.', 'Para $x\\in L^1$: $y=h*x$ cumple $y\'+ay=(h\'+ah)*x=\\delta*x=x$.', 'En frecuencia: $\\hat h(\\xi)=\\frac1{a+2\\pi i\\xi}$, la respuesta en frecuencia.'], why: 'Así se definen y calculan las respuestas al impulso de las páginas de sistemas y de Laplace.' },
+  ],
+  counterexamples: [
+    { title: 'δ no es una función', violates: 'identificar distribuciones con funciones', statement: 'No existe $f\\in L^1_{\\mathrm{loc}}$ con $\\int f\\varphi=\\varphi(0)$ para toda $\\varphi\\in\\mathcal D$.', analysis: ['Si existiera, para $\\varphi$ con soporte en $(0,\\infty)$ o en $(-\\infty,0)$ daría $0$, así que $f=0$ c.t.p. fuera de $0$, luego $f=0$ c.t.p. y $T_f=0\\ne\\delta$.'] },
+    { title: 'El producto de distribuciones no está definido', violates: 'multiplicar como funciones', statement: '$\\delta^2$ no tiene sentido: si $K_\\varepsilon\\to\\delta$, $\\int K_\\varepsilon^2\\varphi\\sim\\frac{\\varphi(0)}{2\\varepsilon\\sqrt\\pi}\\to\\infty$ (para la gaussiana). Y $H\\cdot\\delta$ dependería de cuánto valga $H(0)$.', analysis: ['Schwartz probó que no hay un producto asociativo en $\\mathcal D\'$ que extienda el de funciones continuas y respete las derivadas.'] },
+    { title: 'Convergencia débil sin límite puntual', violates: 'confundir modos de convergencia', statement: '$\\sin(nx)\\to0$ débilmente (Riemann–Lebesgue), pero $\\sin(nx)$ no converge en casi ningún punto, y $\\|\\sin(nx)\\|_{L^2(-\\pi,\\pi)}=\\sqrt\\pi$ no tiende a $0$.', analysis: ['La convergencia débil sólo controla promedios contra funciones suaves.'] },
+    { title: 'No toda distribución es temperada', violates: 'esperar transformada para toda distribución', statement: '$e^x$ define una distribución en $\\mathcal D\'$ pero no se extiende continuamente a $\\mathcal S$: si $\\varphi_0\\in\\mathcal D$ con $\\int e^y\\varphi_0(y)dy=1$ y $\\varphi_n(x)=e^{-n}\\varphi_0(x-n)$, entonces $\\varphi_n\\to0$ en $\\mathcal S$ (el factor $e^{-n}$ vence a cualquier potencia de $x$) y, sin embargo, $\\int e^x\\varphi_n(x)dx=1$ para todo $n$.', analysis: ['Crecimiento exponencial ⇒ no hay transformada de Fourier: hace falta la de Laplace (fase IX), que multiplica por $e^{-\\sigma t}$.'] },
+  ],
+  experiments: [
+    { id: 'distribuciones', title: 'Aproximaciones de δ, derivadas distribucionales y convergencia débil', studies: 'la acción $\\int K_\\varepsilon\\varphi$ de tres aproximaciones de $\\delta$ (gaussiana, caja, Dirichlet) frente a $\\varphi(0)$; las acciones de $H\'$, $\\operatorname{sgn}\'$ y $|x|\'\'$ calculadas como $-\\int H\\varphi\'$, $-\\int\\operatorname{sgn}\\varphi\'$ y $\\int|x|\\varphi\'\'$; y $\\langle\\sin nx,\\varphi\\rangle\\to0$',
+      hypotheses: 'tres funciones de prueba explícitas (gaussiana, meseta de soporte compacto y una no par); integrales por Simpson; las derivadas de $\\varphi$ son exactas',
+      params: 'la función de prueba, la aproximación y $\\varepsilon$', expected: 'las tres aproximaciones tienden a $\\varphi(0)$ (Dirichlet, oscilando); $-\\int H\\varphi\'=\\varphi(0)$ y las otras dos $=2\\varphi(0)$ hasta el redondeo; $\\langle\\sin nx,\\varphi\\rangle$ decae muy rápido para $\\varphi$ suave',
+      conclusion: 'las fórmulas $H\'=\\delta$ y $|x|\'\'=2\\delta$ son identidades numéricas sobre funciones de prueba, no metáforas',
+      cannotConclude: 'tres funciones de prueba no prueban la identidad para todas; y el experimento no muestra que δ no sea una función (eso es un argumento, en los contraejemplos).' },
+  ],
+  exercises: [
+    { id: 'dist-e1', skill: 'comprension', difficulty: 1, prompt: '¿Cómo se define la derivada de una distribución $T$?',
+      check: { type: 'opcion', options: [
+        { text: '⟨T′, φ⟩ = −⟨T, φ′⟩', correct: true, feedback: 'Integración por partes convertida en definición.' },
+        { text: '⟨T′, φ⟩ = ⟨T, φ′⟩', correct: false, feedback: 'Falta el signo menos.' },
+        { text: 'Como el límite de cocientes incrementales de T en cada punto.', correct: false, feedback: 'Una distribución no tiene valores puntuales.' },
+        { text: 'Sólo existe si T es una función derivable.', correct: false, feedback: 'Toda distribución es derivable.' }] },
+      hints: ['Integra por partes ∫f′φ.', 'φ se anula en el infinito.'], solution: ['$\\langle T\',\\varphi\\rangle=-\\langle T,\\varphi\'\\rangle$.'] },
+    { id: 'dist-e2', skill: 'definicion', difficulty: 2, prompt: 'Marca las distribuciones **temperadas**.',
+      check: { type: 'multiple', options: [
+        { text: 'δ', correct: true, feedback: '|φ(0)| ≤ sup|φ|.' },
+        { text: 'x²', correct: true, feedback: 'Crecimiento polinómico.' },
+        { text: 'e^x', correct: false, feedback: 'Crecimiento exponencial: no actúa continuamente sobre S.' },
+        { text: 'sgn x', correct: true, feedback: 'Acotada.' },
+        { text: 'p.v. 1/x', correct: true, feedback: '|⟨p.v. 1/x, φ⟩| ≤ 2 sup|φ′| + 2 sup|xφ|.' }] },
+      hints: ['¿Crece más rápido que un polinomio?', 'p.v. 1/x: simetriza cerca de 0.'], solution: ['Todas salvo $e^x$.'] },
+    { id: 'dist-e3', skill: 'calculo', difficulty: 2, prompt: 'Para $\\varphi(x)=e^{-(x-0{,}3)^2}\\cos2x$, calcula $\\langle|x|\'\',\\varphi\\rangle$.',
+      check: { type: 'numero', value: 2 * Math.exp(-0.09), tol: 1e-4, misconceptions: [{ value: Math.exp(-0.09), tol: 1e-4, feedback: 'Eso es φ(0); |x|″ = 2δ.' }, { value: 0, tol: 1e-6, feedback: '|x|″ no es 0 como distribución: hay un cambio de pendiente de 2 en el origen.' }] },
+      hints: ['|x|″ = 2δ.', 'φ(0) = e^{−0,09}.'], solution: ['$2\\varphi(0)=2e^{-0{,}09}\\approx1{,}8279$.'] },
+    { id: 'dist-e4', skill: 'demostracion', difficulty: 3, prompt: 'Ordena los pasos para obtener $\\widehat{\\operatorname{sgn}}$.',
+      check: { type: 'orden', steps: [
+        'sgn′ = 2δ (salto de 2 en el origen).',
+        'Transformando: 2πiξ·(sgn)^ = 2.',
+        '(sgn)^ − (1/πi)·p.v. 1/ξ es una S con ξS = 0, luego S = cδ.',
+        'Por imparidad, c = 0: (sgn)^ = (1/πi)·p.v. 1/ξ.'], feedbackWrong: 'Derivada → transformada → lema ξS = 0 → paridad.' },
+      hints: ['Empieza derivando el signo.', 'La paridad fija la constante.'], solution: ['Ver la prueba del teorema.'] },
+    { id: 'dist-e5', skill: 'contraejemplo', difficulty: 2, prompt: '¿Qué sucesión converge débilmente a 0 sin converger puntualmente?',
+      check: { type: 'opcion', options: [
+        { text: 'sin(nx)', correct: true, feedback: 'Riemann–Lebesgue frente a oscilación permanente.' },
+        { text: 'e^{−nx²}', correct: false, feedback: 'Converge puntualmente (a 0 salvo en x = 0).' },
+        { text: 'x/n', correct: false, feedback: 'Converge puntualmente a 0.' },
+        { text: 'n·𝟙[0, 1/n]', correct: false, feedback: 'Converge débilmente a δ, no a 0.' }] },
+      hints: ['Piensa en oscilaciones cada vez más rápidas.', 'Riemann–Lebesgue.'], solution: ['$\\sin(nx)$.'] },
+    { id: 'dist-e6', skill: 'computacional', difficulty: 3, prompt: 'En el experimento, con $\\varphi=e^{-x^2}$ y la aproximación gaussiana de varianza $\\varepsilon^2$, $\\int K_\\varepsilon\\varphi=\\frac1{\\sqrt{1+2\\varepsilon^2}}$. Calcúlalo para $\\varepsilon=0{,}3$.',
+      check: { type: 'numero', value: 1 / Math.sqrt(1.18), tol: 1e-4, misconceptions: [{ value: 1, tol: 1e-6, feedback: 'Ése es el límite ε → 0.' }] },
+      hints: ['1 + 2·0,09 = 1,18.', 'Toma la raíz y el inverso.'], solution: ['$\\frac1{\\sqrt{1{,}18}}\\approx0{,}92057$.'] },
+    { id: 'dist-e7', skill: 'demostracion', difficulty: 4, prompt: 'Demuestra que $\\mathrm{p.v.}\\frac1x$ es una distribución temperada: $|\\langle\\mathrm{p.v.}\\frac1x,\\varphi\\rangle|\\le2\\sup|\\varphi\'|+2\\sup|x\\varphi|$. Escríbelo y compáralo con la solución.',
+      check: { type: 'autoevaluacion', checklist: ['Escribí el límite como ∫_0^∞ (φ(x) − φ(−x))/x dx (simetrizando).', 'En [0, 1] usé |φ(x) − φ(−x)| ≤ 2x·sup|φ′| (valor medio).', 'En [1, ∞) usé |φ(x)|/x ≤ |xφ(x)|/x² e integré 1/x².', 'Concluí la continuidad en S a partir de la cota.'] },
+      hints: ['Simetriza: la parte singular se cancela.', 'Valor medio cerca de 0; decaimiento lejos.'], solution: ['$\\int_{|x|>\\varepsilon}\\frac{\\varphi}x=\\int_\\varepsilon^\\infty\\frac{\\varphi(x)-\\varphi(-x)}xdx$. En $[0,1]$: $\\le2\\sup|\\varphi\'|$. En $[1,\\infty)$: $\\le\\int_1^\\infty\\frac{2\\sup|x\\varphi|}{x^2}=2\\sup|x\\varphi|$. El límite existe por convergencia dominada y la cota da la continuidad.'] },
+    { id: 'dist-e8', skill: 'integrador', difficulty: 5, prompt: 'Halla la función de Green de $-u\'\'+k^2u=f$ en $\\mathbb R$ ($k>0$): una $G$ con $-G\'\'+k^2G=\\delta$ que decae en $\\pm\\infty$. Usa la transformada de distribuciones y verifica el resultado con la proposición de los saltos. Escríbelo y compáralo con la solución.',
+      check: { type: 'autoevaluacion', checklist: ['Transformé: (4π²ξ² + k²)Ĝ = 1.', 'Reconocí 1/(k² + 4π²ξ²) como la transformada de e^{−k|x|}/(2k).', 'Verifiqué: G′ tiene un salto de −1 en 0, luego −G″ aporta +δ, y fuera de 0 se cumple −G″ + k²G = 0.', 'Escribí u = G ∗ f y lo relacioné con la unidad de funciones de Green.'] },
+      hints: ['La segunda derivada se vuelve −4π²ξ².', 'Recuerda la transformada de e^{−|x|}.'], solution: ['$\\hat G=\\frac1{k^2+4\\pi^2\\xi^2}$ y $\\widehat{e^{-k|x|}}=\\frac{2k}{k^2+4\\pi^2\\xi^2}$, luego $G=\\frac{e^{-k|x|}}{2k}$. Comprobación: $G\'=-\\frac12\\operatorname{sgn}(x)e^{-k|x|}$ salta de $\\frac12$ a $-\\frac12$ en $0$, así que $G\'\'=\\{G\'\'\\}-\\delta=k^2G-\\delta$, es decir, $-G\'\'+k^2G=\\delta$. La solución es $u=G*f$.'] },
+  ],
+  connections: [
+    '**Sistemas y Laplace del laboratorio:** la respuesta al impulso es la solución con entrada $\\delta$; la convolución con ella da la salida para cualquier entrada.',
+    '**Funciones de Green (bloque X):** resolver $Lu=\\delta$ y convolucionar es el método general para EDP lineales; el ejercicio integrador es el caso más simple.',
+    '**Transformada de Hilbert (fase X):** multiplicar el espectro por $-i\\operatorname{sgn}\\xi$ es convolucionar con $\\frac1\\pi\\mathrm{p.v.}\\frac1x$; la tabla de esta unidad lo contiene.',
+    '**Muestreo y DFT:** $\\hat Ш=Ш$ explica el aliasing: muestrear periodiza el espectro.',
+  ],
+  refs: [
+    STR('cap. 12, §12.1 y §12.3', '331–336, 343–345', 'distribuciones, convergencia débil, derivadas, transformadas', 'principal', STRDIF),
+    OS('cap. 4', '137–215', 'distribuciones temperadas y su transformada, δ, derivadas, convolución, valor principal', 'principal', OSDIF),
+    ST('cap. 5, §1.3 y teorema 3.1', '134–135, 154', 'la clase de Schwartz y la fórmula de Poisson', 'complementaria'),
+    { book: 'marsden', where: '§8.7', covers: 'introducción a las distribuciones', verified: 'indice', role: 'complementaria' },
+  ],
+};
