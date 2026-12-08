@@ -9,7 +9,8 @@ import { bisectSup, stepsFor, SUP_FAMILIES, SEQ_FAMILIES, lastExceedance, SERIES
   rationalsInUnit, unionLength, coverRationals, cantorStage, L_FAMILIES, layerSum, C_FAMILIES,
   FUB_FAMILIES, iterated, absIntegralAntisym, doubleSeriesOrders, normConstant, sampledRatio, operatorNorms, truncPowerIntegral, holderPowers, pNorm as pN,
   polyInner, polyEval, gramSchmidtMonomials, H_FAMILIES, bestPolyApprox, PV_FAMILIES, parsevalPartial, supErrorFourier,
-  lebesgueConstant, gibbsPeak, GIBBS_LIMIT, FT_FAMILIES, numericHat, gaussInversion, truncatedInversion } from '../src/curriculum/experiments';
+  lebesgueConstant, gibbsPeak, GIBBS_LIMIT, FT_FAMILIES, numericHat, gaussInversion, truncatedInversion,
+  plancherelCheck, HZ_FAMILIES, heisenberg, dftNaive, fftRecursive, cabs, DFT_SIGNALS, dftCoefficients } from '../src/curriculum/experiments';
 import { checkNumber as cn } from '../src/curriculum/check';
 
 describe('Sistema pedagógico: integridad', () => {
@@ -396,5 +397,63 @@ describe('fase VII: núcleos y transformada en L¹', () => {
     expect(cn(ex('transformada_l1', 'tf-e3').check as any, '0.1843').correct).toBe(true);
     expect(cn(ex('transformada_l1', 'tf-e3').check as any, '1.6').correct).toBe(false);
     expect(cn(ex('transformada_l1', 'tf-e6').check as any, '1.0402').correct).toBe(true);
+  });
+});
+
+describe('fase VII: Plancherel y DFT', () => {
+  const ex = (u: string, id: string) => UNITS.find((x) => x.id === u)!.exercises.find((e) => e.id === id)!;
+  it('Plancherel: la energía espectral converge a la temporal con colas 1/R y 1/R³', () => {
+    const [box, tri, ex1, gauss] = FT_FAMILIES;
+    expect(plancherelCheck(box, 50).energy).toBeCloseTo(1, 4);
+    expect(plancherelCheck(box, 50).tail).toBeCloseTo(1 / (Math.PI ** 2 * 50), 4);
+    expect(plancherelCheck(tri, 5).energy).toBeCloseTo(2 / 3, 10);
+    expect(Math.abs(plancherelCheck(tri, 50).tail)).toBeLessThan(1e-7);
+    expect(plancherelCheck(ex1, 50).energy).toBeCloseTo(1, 8);
+    expect(Math.abs(plancherelCheck(gauss, 5).tail)).toBeLessThan(1e-12);
+    expect(plancherelCheck(gauss, 5).spec).toBeCloseTo(1 / Math.SQRT2, 12);
+  });
+  it('Heisenberg: 1 para la gaussiana, 2 para e^{−|x|}, 6/5 para el triángulo, sin depender de a', () => {
+    const want: Record<string, number> = { gauss: 1, exponencial: 2, triangulo: 1.2 };
+    for (const f of HZ_FAMILIES) for (const a of [0.25, 1, 4]) { const r = heisenberg(f, a); expect(r.product * 16 * Math.PI ** 2).toBeCloseTo(want[f.id], 3); expect(r.product).toBeGreaterThanOrEqual(r.bound * (1 - 1e-6)); }
+    // la varianza en frecuencia por Plancherel coincide con la calculada directamente con ψ̂ (gaussiana)
+    const g = HZ_FAMILIES[0], a = 2, hat = g.hat(a);
+    const direct = integralSimpson((xi) => xi * xi * hat(xi) ** 2, -20, 20, 40001) / integralSimpson((xi) => hat(xi) ** 2, -20, 20, 40001);
+    expect(heisenberg(g, a).vxi).toBeCloseTo(direct, 8);
+  });
+  it('FFT = DFT, recuento de multiplicaciones y Parseval discreto', () => {
+    for (const N of [2, 8, 64, 256]) {
+      const x = Array.from({ length: N }, (_, n) => ({ re: Math.cos(1.3 * n) + 0.2 * n, im: Math.sin(0.7 * n * n) }));
+      const a = dftNaive(x), b = fftRecursive(x);
+      expect(Math.max(...a.X.map((z, k) => cabs({ re: z.re - b.X[k].re, im: z.im - b.X[k].im })))).toBeLessThan(1e-9 * N);
+      expect(a.mults).toBe(N * N); expect(b.mults).toBe((N / 2) * Math.log2(N));
+      const e1 = x.reduce((s, z) => s + z.re ** 2 + z.im ** 2, 0), e2 = b.X.reduce((s, z) => s + cabs(z) ** 2, 0) / N;
+      expect(e2).toBeCloseTo(e1, 6);
+    }
+    expect(() => fftRecursive([{ re: 1, im: 0 }, { re: 1, im: 0 }, { re: 1, im: 0 }])).toThrow();
+  });
+  it('señales: picos exactos, alias y fuga', () => {
+    const N = 64, spec = (id: string) => fftRecursive(Array.from({ length: N }, (_, n) => ({ re: DFT_SIGNALS.find((s) => s.id === id)!.x(n, N), im: 0 }))).X.map(cabs);
+    const e = spec('entera'); expect(e[5]).toBeCloseTo(32, 9); expect(e[59]).toBeCloseTo(32, 9); expect(Math.max(...e.filter((_, k) => k !== 5 && k !== 59))).toBeLessThan(1e-9);
+    const al = spec('alias'); expect(al[3]).toBeCloseTo(32, 9);
+    const fu = spec('fuga'); expect(Math.min(...fu)).toBeGreaterThan(0.1);
+    expect(Math.max(...spec('impulso').map((v) => Math.abs(v - 1)))).toBeLessThan(1e-12);
+  });
+  it('aliasing: X_k/N = Σ f̂(k + jN) para la onda triangular', () => {
+    const tri = (u: number) => Math.abs(u - Math.round(u));
+    for (const N of [16, 64]) {
+      const c = dftCoefficients(tri, N);
+      let pred = 0; for (let j = -2000; j <= 2000; j++) { const m = 1 + j * N; if (m % 2) pred += -1 / (Math.PI ** 2 * m * m); }
+      expect(c[1].re).toBeCloseTo(pred, 6); expect(c[0].re).toBeCloseTo(0.25, 1);
+      expect(Math.abs(c[1].re + 1 / Math.PI ** 2) * 3 * N * N).toBeCloseTo(1, 1);
+    }
+  });
+  it('respuestas de los ejercicios numéricos', () => {
+    expect(cn(ex('plancherel', 'pl-e3').check as any, '0.6667').correct).toBe(true);
+    expect(cn(ex('plancherel', 'pl-e3').check as any, '1').correct).toBe(false);
+    expect(cn(ex('plancherel', 'pl-e6').check as any, '2').correct).toBe(true);
+    expect(cn(ex('dft', 'dft-e3').check as any, '32').correct).toBe(true);
+    expect(cn(ex('dft', 'dft-e3').check as any, '64').correct).toBe(false);
+    expect(cn(ex('dft', 'dft-e6').check as any, '5120').correct).toBe(true);
+    expect(cn(ex('dft', 'dft-e6').check as any, '10240').correct).toBe(false);
   });
 });

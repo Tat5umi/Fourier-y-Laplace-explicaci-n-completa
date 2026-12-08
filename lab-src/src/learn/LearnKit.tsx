@@ -20,7 +20,8 @@ import { SUP_FAMILIES, bisectSup, stepsFor, SEQ_FAMILIES, lastExceedance, tailOs
   coverRationals, unionLength, cantorStage, L_FAMILIES, layerSum, C_FAMILIES,
   FUB_FAMILIES, iterated, absIntegralAntisym, doubleSeriesOrders, normConstant, sampledRatio, operatorNorms, truncPowerIntegral, holderPowers,
   gramSchmidtMonomials, H_FAMILIES, bestPolyApprox, PV_FAMILIES, parsevalPartial, supErrorFourier,
-  lebesgueConstant, gibbsPeak, GIBBS_LIMIT, FT_FAMILIES, numericHat, gaussInversion, truncatedInversion } from '../curriculum/experiments';
+  lebesgueConstant, gibbsPeak, GIBBS_LIMIT, FT_FAMILIES, numericHat, gaussInversion, truncatedInversion,
+  plancherelCheck, HZ_FAMILIES, heisenberg, dftNaive, fftRecursive, cabs, DFT_SIGNALS, dftCoefficients } from '../curriculum/experiments';
 
 // ---------------------------------------------------------------- referencias
 const VERIF: Record<Ref['verified'], { label: string; title: string }> = {
@@ -192,7 +193,7 @@ export function ExperimentPanel({ x }: { x: Experiment }) {
       <dl className="exp-meta">
         <dt>Qué se estudia</dt><dd><Md as="span">{x.studies}</Md></dd><dt>Hipótesis del cálculo</dt><dd><Md as="span">{x.hypotheses}</Md></dd><dt>Qué puedes cambiar</dt><dd><Md as="span">{x.params}</Md></dd><dt>Qué se espera ver</dt><dd><Md as="span">{x.expected}</Md></dd>
       </dl>
-      {x.id === 'supremo' ? <SupWidget /> : x.id === 'sucesion' ? <SeqWidget /> : x.id === 'serie' ? <SeriesWidget /> : x.id === 'metricas' ? <MetricWidget /> : x.id === 'delta' ? <DeltaWidget /> : x.id === 'uniforme' ? <UniformWidget /> : x.id === 'derivada' ? <DiffWidget /> : x.id === 'riemann' ? <DarbouxWidget /> : x.id === 'intercambio' ? <InterchangeWidget /> : x.id === 'potencias' ? <PowerWidget /> : x.id === 'compacidad' ? <CoverWidget /> : x.id === 'contraccion' ? <FixedPointWidget /> : x.id === 'aproximacion' ? <ApproxWidget /> : x.id === 'medidacero' ? <NullSetWidget /> : x.id === 'lebesgue' ? <LayerWidget /> : x.id === 'convergencia' ? <ConvergenceWidget /> : x.id === 'fubini' ? <FubiniWidget /> : x.id === 'normas' ? <NormsWidget /> : x.id === 'hilbert' ? <HilbertWidget /> : x.id === 'parseval' ? <ParsevalWidget /> : x.id === 'nucleos' ? <KernelsWidget /> : x.id === 'transformada' ? <TransformWidget /> : <LpWidget />}
+      {x.id === 'supremo' ? <SupWidget /> : x.id === 'sucesion' ? <SeqWidget /> : x.id === 'serie' ? <SeriesWidget /> : x.id === 'metricas' ? <MetricWidget /> : x.id === 'delta' ? <DeltaWidget /> : x.id === 'uniforme' ? <UniformWidget /> : x.id === 'derivada' ? <DiffWidget /> : x.id === 'riemann' ? <DarbouxWidget /> : x.id === 'intercambio' ? <InterchangeWidget /> : x.id === 'potencias' ? <PowerWidget /> : x.id === 'compacidad' ? <CoverWidget /> : x.id === 'contraccion' ? <FixedPointWidget /> : x.id === 'aproximacion' ? <ApproxWidget /> : x.id === 'medidacero' ? <NullSetWidget /> : x.id === 'lebesgue' ? <LayerWidget /> : x.id === 'convergencia' ? <ConvergenceWidget /> : x.id === 'fubini' ? <FubiniWidget /> : x.id === 'normas' ? <NormsWidget /> : x.id === 'hilbert' ? <HilbertWidget /> : x.id === 'parseval' ? <ParsevalWidget /> : x.id === 'nucleos' ? <KernelsWidget /> : x.id === 'transformada' ? <TransformWidget /> : x.id === 'plancherel' ? <PlancherelWidget /> : x.id === 'dft' ? <DftWidget /> : <LpWidget />}
       <dl className="exp-meta">
         <dt>Conclusión válida</dt><dd><Md as="span">{x.conclusion}</Md></dd>
         <dt className="warn-dt">Lo que la simulación no permite concluir</dt><dd><Md as="span">{x.cannotConclude}</Md></dd>
@@ -926,6 +927,75 @@ function TransformWidget() {
         <tr><th>error de cuadratura</th><td>{numErr.toExponential(2)}</td><td className="note">máx |f̂ numérica − exacta| en 5 frecuencias</td></tr>
         <tr><th>|f̂| en ξ = 1,5 · 8,5 · 64,5</th><td>{[dec[0], dec[3], dec[6]].map((d) => d.h.toExponential(2)).join(' · ')}</td><td className="note">decaimiento {f.decay}</td></tr>
         <tr><th>máx truncada / máx Gauss</th><td>{Math.max(...trunc).toFixed(4)} / {Math.max(...gauss).toFixed(4)}</td><td className="note">máx f = {Math.max(...xs.map(f.f)).toFixed(4)}; {Math.max(...trunc) > Math.max(...xs.map(f.f)) + 0.02 ? 'la truncada sobrepasa: Gibbs' : 'sin sobrepico apreciable'}</td></tr>
+      </tbody></table>
+    </div>
+  );
+}
+
+function PlancherelWidget() {
+  const [fam, setFam] = useState('caja'), [hz, setHz] = useState('gauss'), [a, setA] = useState(1), t = theme();
+  const f = FT_FAMILIES.find((q) => q.id === fam)!, h = HZ_FAMILIES.find((q) => q.id === hz)!;
+  const Rs = [1, 2, 5, 10, 20, 50];
+  const rows = useMemo(() => Rs.map((R) => ({ R, ...plancherelCheck(f, R, 20001) })), [f]);
+  const hzr = useMemo(() => [0.25, 0.5, 1, 2, 4].map((v) => ({ a: v, ...heisenberg(h, v) })), [h]);
+  const cur = useMemo(() => heisenberg(h, a), [h, a]);
+  const xs = useMemo(() => Array.from({ length: 401 }, (_, i) => -4 + i * 0.02), []);
+  const pa = h.psi(a), ha = h.hat(a);
+  return (
+    <div className="widget">
+      <div className="row3">
+        <label className="select">Plancherel: función<select value={fam} onChange={(e) => setFam(e.target.value)}>{FT_FAMILIES.map((q) => <option key={q.id} value={q.id}>{q.label}</option>)}</select></label>
+        <label className="select">Incertidumbre: familia<select value={hz} onChange={(e) => setHz(e.target.value)}>{HZ_FAMILIES.map((q) => <option key={q.id} value={q.id}>{q.label}</option>)}</select></label>
+        <label className="select">Anchura a<select value={a} onChange={(e) => setA(+e.target.value)}>{[0.25, 0.5, 1, 2, 4].map((v) => <option key={v} value={v}>{v}</option>)}</select></label>
+      </div>
+      <div className="row2">
+        <Plot ariaLabel="cola de Plancherel" height={240} data={[{ x: rows.map((r) => r.R), y: rows.map((r) => Math.max(Math.abs(r.tail), 1e-16)), mode: 'lines+markers', name: 'energía fuera de |ξ| ≤ R', line: { color: t.c1 } }]}
+          layout={{ xaxis: { title: 'R', type: 'log' }, yaxis: { type: 'log' } }} />
+        <Plot ariaLabel="señal y espectro" height={240} data={[
+          { x: xs, y: xs.map(pa), mode: 'lines', name: 'ψ(x)', line: { color: t.c1 } },
+          { x: xs, y: xs.map(ha), mode: 'lines', name: 'ψ̂(ξ)', line: { color: t.c3, dash: 'dot' } }]}
+          layout={{ xaxis: { title: 'x  /  ξ' } }} />
+      </div>
+      <table className="metrics"><tbody>
+        <tr><th>∫|f|²</th><td>{rows[0].energy.toPrecision(7)}</td><td className="note">cola con R = 50: {rows[rows.length - 1].tail.toExponential(2)}</td></tr>
+        <tr><th>16π²·Δx²·Δξ² (a = {a})</th><td>{(cur.product * 16 * Math.PI ** 2).toFixed(5)}</td><td className="note">Δx² = {cur.vx.toPrecision(4)}, Δξ² = {cur.vxi.toPrecision(4)}; cota: 1</td></tr>
+        <tr><th>para a = 0,25 · 0,5 · 1 · 2 · 4</th><td colSpan={2}>{hzr.map((r) => (r.product * 16 * Math.PI ** 2).toFixed(4)).join(' · ')}</td></tr>
+      </tbody></table>
+      <p className="note"><Md as="span">{h.note}</Md></p>
+    </div>
+  );
+}
+
+function DftWidget() {
+  const [sig, setSig] = useState('entera'), [N, setN] = useState(64), t = theme();
+  const s = DFT_SIGNALS.find((q) => q.id === sig)!;
+  const res = useMemo(() => {
+    const x = Array.from({ length: N }, (_, n) => ({ re: s.x(n, N), im: 0 }));
+    const a = dftNaive(x), b = fftRecursive(x);
+    const diff = Math.max(...a.X.map((z, k) => cabs({ re: z.re - b.X[k].re, im: z.im - b.X[k].im })));
+    const e1 = x.reduce((acc, z) => acc + z.re * z.re, 0), e2 = b.X.reduce((acc, z) => acc + cabs(z) ** 2, 0) / N;
+    return { X: b.X, diff, naive: a.mults, fast: b.mults, e1, e2 };
+  }, [s, N]);
+  const alias = useMemo(() => [8, 16, 32, 64, 128, 256].map((M) => ({ M, err: Math.abs(dftCoefficients((u) => Math.abs(u - Math.round(u)), M)[1].re + 1 / Math.PI ** 2) })), []);
+  return (
+    <div className="widget">
+      <div className="row3">
+        <label className="select">Señal<select value={sig} onChange={(e) => setSig(e.target.value)}>{DFT_SIGNALS.map((q) => <option key={q.id} value={q.id}>{q.label}</option>)}</select></label>
+        <label className="select">N<select value={N} onChange={(e) => setN(+e.target.value)}>{[16, 32, 64, 128, 256].map((v) => <option key={v} value={v}>{v}</option>)}</select></label>
+      </div>
+      <p className="note"><Md as="span">{s.note}</Md></p>
+      <div className="row2">
+        <Plot ariaLabel="espectro de la DFT" height={240} data={[{ x: res.X.map((_, k) => k), y: res.X.map(cabs), type: 'bar', name: '|X_k|', marker: { color: t.c1 } }]}
+          layout={{ xaxis: { title: 'k' } }} />
+        <Plot ariaLabel="error de aliasing" height={240} data={[
+          { x: alias.map((r) => r.M), y: alias.map((r) => r.err), mode: 'lines+markers', name: '|X₁/N − f̂(1)|', line: { color: t.c1 } },
+          { x: alias.map((r) => r.M), y: alias.map((r) => 1 / (3 * r.M ** 2)), mode: 'lines', name: '1/(3N²)', line: { color: t.axis, dash: 'dash' } }]}
+          layout={{ xaxis: { title: 'N (onda triangular)', type: 'log' }, yaxis: { type: 'log' } }} />
+      </div>
+      <table className="metrics"><tbody>
+        <tr><th>máx |FFT − DFT|</th><td>{res.diff.toExponential(2)}</td><td className="note">misma transformada, distinto algoritmo</td></tr>
+        <tr><th>multiplicaciones</th><td>{res.naive} / {res.fast}</td><td className="note">definición N² frente a FFT (N/2)·log₂N</td></tr>
+        <tr><th>Σ|xₙ|² y (1/N)Σ|X_k|²</th><td>{res.e1.toFixed(6)} / {res.e2.toFixed(6)}</td><td className="note">Parseval discreto</td></tr>
       </tbody></table>
     </div>
   );

@@ -1,0 +1,143 @@
+import type { Unit, Ref } from '../types';
+
+const AM = (where: string, page: string, covers: string, role: Ref['role'] = 'principal', difference?: string): Ref => ({ book: 'apostol_am', where, page, covers, verified: 'texto', role, difference });
+const ST = (where: string, page: string, covers: string, role: Ref['role'] = 'principal', difference?: string): Ref => ({ book: 'stein', where, page, covers, verified: 'texto', role, difference });
+const SCH = 'Stein prueba Plancherel y Heisenberg en la clase de Schwartz S(ℝ); la versión en L¹ ∩ L² y la extensión a L² por densidad son del laboratorio.';
+
+export const PLANCHEREL: Unit = {
+  id: 'plancherel', concept: 'plancherel', block: 'VI', title: 'Plancherel, la transformada en L² e incertidumbre',
+  motivation: [
+    'En el círculo, Parseval dice que la energía se conserva al pasar a coeficientes. En la recta, el análogo es **Plancherel**: $\\int|\\hat f|^2=\\int|f|^2$. Con eso la transformada se extiende a todo $L^2(\\mathbb R)$, incluidas funciones como $\\frac{\\sin\\pi x}{\\pi x}$ que no están en $L^1$, y resulta ser una **isometría biyectiva** (unitaria): una rotación del espacio de señales de energía finita.',
+    'La extensión es necesaria en la práctica: el filtro paso bajo ideal tiene respuesta al impulso $\\operatorname{sinc}$, que no es integrable; la transformada en $L^1$ ni siquiera la define.',
+    'La consecuencia más famosa es el **principio de incertidumbre**: $\\Delta x\\cdot\\Delta\\xi\\ge\\frac1{4\\pi}$. Una señal no puede estar concentrada a la vez en tiempo y en frecuencia, y la gaussiana es la única que alcanza la cota.',
+  ],
+  prereqs: [
+    { id: 'transformada_l1', why: 'Fórmula de multiplicación, gaussiana, inversión con el núcleo de Gauss.' },
+    { id: 'fourier_l2', why: 'Parseval, densidad en L², isometrías L² → ℓ².' },
+    { id: 'hilbert', why: 'Polarización, extensión de isometrías, operadores unitarios.' },
+  ],
+  goals: {
+    concepts: ['energía de una señal', 'transformada en L² (límite en media)', 'operador unitario', 'dispersión Δx, Δξ', 'señal de banda limitada'],
+    results: ['Plancherel en L¹ ∩ L²', 'extensión única a L²', 'biyectividad e inversión en L²', 'Parseval polarizado', 'desigualdad de Heisenberg'],
+    proofs: ['Plancherel con h = f ∗ f̃ y el núcleo de Gauss', 'extensión de una isometría densa', 'Heisenberg por Cauchy–Schwarz'],
+    enables: ['muestreo de Shannon', 'distribuciones temperadas', 'mecánica cuántica (posición/momento)', 'espectrogramas y ventanas'],
+  },
+  notation: ['$\\|f\\|_2^2=\\int_{\\mathbb R}|f|^2$; $\\tilde f(x)=\\overline{f(-x)}$; $\\mathcal F$ es la transformada extendida a $L^2$. Para $\\|\\psi\\|_2=1$: $\\Delta x^2=\\int x^2|\\psi|^2$, $\\Delta\\xi^2=\\int\\xi^2|\\hat\\psi|^2$ (dispersiones respecto de $0$; con medias $x_0$, $\\xi_0$ el resultado es el mismo).'],
+  definitions: [
+    { id: 'pl-def', name: 'Transformada de Fourier en L²(ℝ)', statement: 'Para $f\\in L^2(\\mathbb R)$, $\\mathcal Ff$ es el límite en $L^2$ de $\\hat f_R(\\xi)=\\int_{-R}^Rf(x)e^{-2\\pi ix\\xi}dx$ cuando $R\\to\\infty$ (o de $\\hat f_k$ para cualquier sucesión $f_k\\in L^1\\cap L^2$ con $f_k\\to f$ en $L^2$). Se escribe también $\\hat f$.',
+      interpretation: ['$\\hat f$ queda definida c.t.p., no en cada punto: para $f\\in L^2\\setminus L^1$ la integral puede no converger en ningún $\\xi$ concreto.', 'Si $f\\in L^1\\cap L^2$, coincide c.t.p. con la transformada de la unidad anterior.'],
+      refs: [ST('cap. 5, §1.6', '143–144', 'Plancherel en S(ℝ) y comentario sobre la extensión', 'principal', SCH)] },
+  ],
+  theorems: [
+    { id: 'pl-plancherel', kind: 'teorema', name: 'Plancherel en L¹ ∩ L²', provenance: 'laboratorio', statement: 'Si $f\\in L^1(\\mathbb R)\\cap L^2(\\mathbb R)$, entonces $\\hat f\\in L^2$ y $\\int|\\hat f(\\xi)|^2d\\xi=\\int|f(x)|^2dx$.', hypotheses: ['$f\\in L^1\\cap L^2$'], conclusion: '$\\|\\hat f\\|_2=\\|f\\|_2$', uses: ['tf-convolucion', 'tf-multiplicacion', 'tf-gauss', 'cl-levi', 'h-cs'],
+      proof: { goal: 'Aplicar la inversión a $h=f*\\tilde f$ en $x=0$, que vale $\\|f\\|_2^2$.', strategy: 'Es la prueba de Stein; en lugar de pedir $\\hat h\\in L^1$, se usa el factor de Gauss y convergencia monótona.',
+        steps: [
+          { claim: '$h=f*\\tilde f\\in L^1$, con $\\hat h=\\hat f\\,\\overline{\\hat f}=|\\hat f|^2\\ge0$ y $h(0)=\\int f(y)\\overline{f(y)}dy=\\|f\\|_2^2$.', justification: 'Teorema de convolución y $\\hat{\\tilde f}=\\overline{\\hat f}$.', uses: ['tf-convolucion'] },
+          { claim: '$h$ es continua: $|h(x+t)-h(x)|\\le\\|f(\\cdot+t)-f\\|_2\\|f\\|_2\\to0$.', justification: 'Cauchy–Schwarz y continuidad de las traslaciones en $L^2$ (aproximando $f$ por escalonadas).', uses: ['h-cs'] },
+          { claim: '$\\int|\\hat f(\\xi)|^2e^{-\\pi\\delta\\xi^2}d\\xi=(h*K_\\delta)(0)$.', justification: 'Paso 1 de la prueba de la inversión (fórmula de multiplicación con la gaussiana).', uses: ['tf-multiplicacion', 'tf-gauss'] },
+          { claim: 'Cuando $\\delta\\downarrow0$: el lado izquierdo crece hacia $\\int|\\hat f|^2$ (convergencia monótona) y el derecho tiende a $h(0)$ ($h$ continua en $0$ y $K_\\delta$ núcleo bueno). Por tanto $\\int|\\hat f|^2=h(0)=\\|f\\|_2^2<\\infty$.', justification: 'Levi y núcleo bueno.', uses: ['cl-levi'], hintConcept: 'La positividad de $|\\hat f|^2$ permite usar convergencia monótona sin saber de antemano que $\\hat f\\in L^2$.' },
+        ], conclusion: 'Por polarización, $\\int\\hat f\\,\\overline{\\hat g}=\\int f\\bar g$ para $f,g\\in L^1\\cap L^2$.' },
+      refs: [ST('cap. 5, teorema 1.12 (Plancherel)', '143', 'la misma prueba con h = f ∗ f♭, para f ∈ S(ℝ)', 'principal', SCH), AM('§11.21, teorema 11.22', '401', 'la convolución de dos funciones de L² está acotada', 'complementaria')] },
+    { id: 'pl-extension', kind: 'teorema', name: 'Extensión de la transformada a L²', provenance: 'laboratorio', statement: 'Existe un único operador lineal $\\mathcal F:L^2(\\mathbb R)\\to L^2(\\mathbb R)$ continuo que coincide con $f\\mapsto\\hat f$ en $L^1\\cap L^2$. Cumple $\\|\\mathcal Ff\\|_2=\\|f\\|_2$, y $\\mathcal Ff=\\lim_{R\\to\\infty}\\widehat{f\\mathbf 1_{[-R,R]}}$ en $L^2$.', hypotheses: ['$f\\in L^2(\\mathbb R)$'], conclusion: 'isometría $\\mathcal F$ en $L^2$', uses: ['pl-plancherel', 'lp-riesz-fischer', 'cl-dominada-thm'],
+      proof: { goal: 'Extender una isometría definida en un subespacio denso.', strategy: 'Cauchy en el dominio ⇒ Cauchy en la imagen ⇒ converge por completitud.',
+        steps: [
+          { claim: '$L^1\\cap L^2$ es denso en $L^2$: $f\\mathbf 1_{[-R,R]}\\in L^1\\cap L^2$ (Cauchy–Schwarz en un intervalo acotado) y $\\|f-f\\mathbf 1_{[-R,R]}\\|_2\\to0$ por convergencia dominada.', justification: 'Convergencia dominada con dominante $|f|^2$.', uses: ['cl-dominada-thm'] },
+          { claim: 'Si $f_k\\to f$ en $L^2$ con $f_k\\in L^1\\cap L^2$, entonces $\\|\\hat f_k-\\hat f_j\\|_2=\\|f_k-f_j\\|_2$: $(\\hat f_k)$ es de Cauchy en $L^2$ y converge (Riesz–Fischer).', justification: 'Plancherel aplicado a $f_k-f_j$ y completitud de $L^2$.', uses: ['pl-plancherel', 'lp-riesz-fischer'] },
+          { claim: 'El límite no depende de la sucesión (intercalar dos sucesiones da otra sucesión de Cauchy), es lineal, y $\\|\\mathcal Ff\\|_2=\\lim\\|\\hat f_k\\|_2=\\|f\\|_2$.', justification: 'Continuidad de la norma.' },
+        ], conclusion: 'Unicidad: dos operadores continuos que coinciden en un denso coinciden. Es el mismo esquema que convierte $L^2\\cong\\ell^2$ en el círculo.' },
+      refs: [ST('cap. 5, §1.6–1.7', '143–144', 'Plancherel en S(ℝ) y su extensión a funciones de decrecimiento moderado', 'principal', 'Stein extiende a funciones de decrecimiento moderado (continuas), no a todo L²; la extensión a L² por densidad está en textos de análisis real (Folland, cap. 8, externa).'), { book: 'externa', citation: 'G. B. Folland, Real Analysis, 2.ª ed., Wiley 1999', where: 'cap. 8', covers: 'teorema de Plancherel en L²', verified: 'externa', role: 'complementaria' }] },
+    { id: 'pl-unitario', kind: 'teorema', name: 'ℱ es unitaria; inversión en L²', provenance: 'laboratorio', statement: '$\\mathcal F$ es biyectiva en $L^2(\\mathbb R)$, $\\mathcal F^{-1}g(x)=\\lim_R\\int_{-R}^Rg(\\xi)e^{2\\pi ix\\xi}d\\xi$ (en $L^2$), $(\\mathcal F^2f)(x)=f(-x)$ y $\\langle\\mathcal Ff,\\mathcal Fg\\rangle=\\langle f,g\\rangle$ (Parseval).', hypotheses: ['$f,g\\in L^2$'], conclusion: '$\\mathcal F$ unitaria', uses: ['pl-extension', 'tf-inversion', 'tf-gauss', 'h-cs'],
+      proof: { goal: 'Probar $\\mathcal F^2f=f(-\\cdot)$ en un denso y extender por continuidad.', strategy: 'En el denso $D=\\{f*K_\\delta\\}$ vale la inversión clásica.',
+        steps: [
+          { claim: 'Para $f\\in L^1\\cap L^2$ y $\\delta>0$, $g=f*K_\\delta$ cumple $\\hat g=\\hat f\\,e^{-\\pi\\delta\\xi^2}\\in L^1$ (Cauchy–Schwarz: producto de dos funciones de $L^2$).', justification: 'Teorema de convolución, gaussiana y Plancherel.', uses: ['tf-gauss', 'h-cs'] },
+          { claim: 'Para esas $g$, la inversión clásica da $\\mathcal F(\\mathcal Fg)(x)=\\int\\hat g(\\xi)e^{-2\\pi ix\\xi}d\\xi=g(-x)$.', justification: 'Fórmula de inversión.', uses: ['tf-inversion'] },
+          { claim: 'Esas $g$ son densas en $L^2$ ($\\|f*K_\\delta-f\\|_2\\to0$, como en $L^1$). Por continuidad, $\\mathcal F^2f=f(-\\cdot)$ para toda $f\\in L^2$: así $\\mathcal F^4=I$ y $\\mathcal F$ es biyectiva con inversa $\\mathcal F^3$.', justification: 'Densidad y continuidad de $\\mathcal F$.', uses: ['pl-extension'] },
+          { claim: 'Una isometría lineal conserva el producto interior (polarización).', justification: 'Identidad de polarización.' },
+        ], conclusion: 'Los autovalores posibles de $\\mathcal F$ son $1,-i,-1,i$; las funciones de Hermite son sus autovectores.' },
+      refs: [ST('cap. 5, teorema 1.9 y teorema 1.12', '141, 143', 'inversión y Plancherel en S(ℝ)', 'principal', SCH)] },
+    { id: 'pl-heisenberg', kind: 'teorema', name: 'Principio de incertidumbre de Heisenberg', provenance: 'libro', statement: 'Si $\\psi\\in\\mathcal S(\\mathbb R)$ y $\\int|\\psi|^2=1$, entonces $\\left(\\int x^2|\\psi(x)|^2dx\\right)\\left(\\int\\xi^2|\\hat\\psi(\\xi)|^2d\\xi\\right)\\ge\\frac1{16\\pi^2}$, con igualdad si y sólo si $\\psi(x)=Ae^{-Bx^2}$, $B>0$, $|A|^2=\\sqrt{2B/\\pi}$.', hypotheses: ['$\\psi$ de Schwartz (basta: $\\psi,x\\psi,\\psi\'\\in L^2$ y $x|\\psi|^2\\to0$)', '$\\|\\psi\\|_2=1$'], conclusion: '$\\Delta x\\,\\Delta\\xi\\ge\\frac1{4\\pi}$', uses: ['pl-plancherel', 'tf-reglas', 'h-cs'],
+      proof: { goal: 'Escribir $1=\\int|\\psi|^2$ con una integración por partes y aplicar Cauchy–Schwarz.', strategy: 'El factor $x$ aparece al integrar por partes; el factor $\\xi$, al pasar $\\psi\'$ a frecuencia.',
+        steps: [
+          { claim: '$1=\\int|\\psi|^2dx=-\\int x\\frac d{dx}|\\psi|^2dx=-\\int x\\left(\\psi\'\\bar\\psi+\\psi\\overline{\\psi\'}\\right)dx$.', justification: 'Integración por partes; el término de borde $x|\\psi|^2$ se anula en $\\pm\\infty$.' },
+          { claim: '$1\\le2\\int|x\\psi||\\psi\'|\\le2\\left(\\int x^2|\\psi|^2\\right)^{1/2}\\left(\\int|\\psi\'|^2\\right)^{1/2}$.', justification: 'Cauchy–Schwarz.', uses: ['h-cs'] },
+          { claim: '$\\int|\\psi\'|^2=\\int|2\\pi i\\xi\\hat\\psi(\\xi)|^2d\\xi=4\\pi^2\\int\\xi^2|\\hat\\psi|^2$.', justification: 'Regla de la derivada y Plancherel.', uses: ['tf-reglas', 'pl-plancherel'] },
+          { claim: 'Elevando al cuadrado: $1\\le16\\pi^2\\left(\\int x^2|\\psi|^2\\right)\\left(\\int\\xi^2|\\hat\\psi|^2\\right)$. Igualdad en Cauchy–Schwarz ⇔ $\\psi\'=\\lambda x\\psi$ con $\\lambda$ real negativo ⇔ $\\psi$ gaussiana.', justification: 'Caso de igualdad y EDO lineal.' },
+        ], conclusion: 'Concentrar $\\psi$ (escalar $x\\to ax$) dispersa $\\hat\\psi$ en el mismo factor: el producto no cambia. En señales: duración × ancho de banda $\\ge$ constante.' },
+      refs: [ST('cap. 5, §4, teorema 4.1', '158–159', 'Heisenberg en S(ℝ) con la misma prueba'), { book: 'osgood', where: '§3.11 (apéndice: desigualdad de Heisenberg)', covers: 'Heisenberg en notación de señales', verified: 'indice', role: 'complementaria' }] },
+  ],
+  examples: [
+    { title: '∫ sinc² = 1', level: 1, statement: 'Calcular $\\int_{\\mathbb R}\\left(\\frac{\\sin\\pi\\xi}{\\pi\\xi}\\right)^2d\\xi$.', solution: ['Es $\\int|\\hat f|^2$ con $f=\\mathbf 1_{[-1/2,1/2]}\\in L^1\\cap L^2$.', 'Plancherel: $=\\int|f|^2=1$.'], why: 'Una integral impropia calculada midiendo energía.' },
+    { title: 'Una integral racional', level: 2, statement: 'Calcular $\\int\\frac{d\\xi}{(1+4\\pi^2\\xi^2)^2}$.', solution: ['$\\widehat{e^{-|x|}}=\\frac2{1+4\\pi^2\\xi^2}$.', 'Plancherel: $\\int\\frac4{(1+4\\pi^2\\xi^2)^2}=\\int e^{-2|x|}dx=1$, luego la integral vale $\\frac14$.'], why: 'Comprobable con el teorema de los residuos (variable compleja, fase VIII).' },
+    { title: 'La gaussiana iguala la cota', level: 3, statement: 'Para $\\psi=2^{1/4}e^{-\\pi x^2}$, calcular $\\Delta x^2\\Delta\\xi^2$.', solution: ['$\\int|\\psi|^2=\\sqrt2\\int e^{-2\\pi x^2}=1$.', '$\\Delta x^2=\\sqrt2\\int x^2e^{-2\\pi x^2}dx=\\frac1{4\\pi}$; como $\\hat\\psi=\\psi$, $\\Delta\\xi^2=\\frac1{4\\pi}$ también.', 'Producto: $\\frac1{16\\pi^2}$: igualdad.'], why: 'Estados coherentes: la gaussiana es la señal «mínimamente incierta».' },
+    { title: 'La caja tiene dispersión en frecuencia infinita', level: 4, statement: 'Mostrar que para $f=\\mathbf 1_{[-1/2,1/2]}$, $\\int\\xi^2|\\hat f|^2=\\infty$.', solution: ['$\\xi^2\\frac{\\sin^2\\pi\\xi}{\\pi^2\\xi^2}=\\frac{\\sin^2\\pi\\xi}{\\pi^2}$, que no es integrable en $\\mathbb R$.', 'Coherente con Heisenberg: $f\\notin\\mathcal S$ y $f\'$ no está en $L^2$ (es una diferencia de deltas).'], why: 'Los saltos cuestan ancho de banda infinito.' },
+    { title: 'El filtro paso bajo ideal', level: 5, statement: 'Sea $P_Bf=\\mathcal F^{-1}(\\mathbf 1_{[-B,B]}\\mathcal Ff)$. Probar que $P_B$ es la proyección ortogonal de $L^2$ sobre las señales de banda limitada a $[-B,B]$ y que $P_Bf=f*h_B$ con $h_B(x)=\\frac{\\sin2\\pi Bx}{\\pi x}$.', solution: ['$\\mathcal F$ es unitaria y la multiplicación por $\\mathbf 1_{[-B,B]}$ es la proyección ortogonal en frecuencia; conjugar con un unitario conserva «proyección ortogonal».', '$h_B=\\mathcal F^{-1}\\mathbf 1_{[-B,B]}=\\int_{-B}^Be^{2\\pi ix\\xi}d\\xi=\\frac{\\sin2\\pi Bx}{\\pi x}\\in L^2\\setminus L^1$.', 'La fórmula $P_Bf=f*h_B$ vale punto a punto porque $h_B\\in L^2$ y $f\\in L^2$ (la convolución $L^2*L^2$ es acotada, Apostol 11.22); que coincide con $\\mathcal F^{-1}(\\mathbf 1\\hat f)$ es un ejercicio de Plancherel polarizado.'], why: 'La transformada en $L^2$ hace falta para el filtro más básico de la ingeniería.' },
+  ],
+  counterexamples: [
+    { title: 'La integral de Fourier no existe para f ∈ L² \\ L¹', violates: 'definir f̂ punto a punto en L²', statement: '$f(x)=\\frac1{1+|x|}\\in L^2\\setminus L^1$: $\\int f(x)\\,dx=\\infty$, así que $\\hat f(0)$ no está definido como integral; $\\mathcal Ff$ sí existe como límite en $L^2$.', analysis: ['Por eso $\\mathcal Ff$ es una clase de funciones iguales c.t.p.'] },
+    { title: 'No hay Plancherel en L¹', violates: 'confundir normas', statement: 'Para $f=\\mathbf 1_{[-1/2,1/2]}$, $\\|f\\|_1=1$ y $\\|\\hat f\\|_1=\\infty$. En $L^1$ sólo vale $\\|\\hat f\\|_\\infty\\le\\|f\\|_1$.', analysis: ['El único $L^p$ donde la transformada es una isometría es $L^2$.'] },
+    { title: 'Heisenberg sin normalización o sin momentos finitos', violates: 'las hipótesis de la desigualdad', statement: 'Para $f=\\mathbf 1_{[-1/2,1/2]}$ el producto es $\\Delta x^2\\cdot\\infty$; la desigualdad es trivial pero no informativa. Para una función con $\\int x^2|f|^2=\\infty$, igual.', analysis: ['Heisenberg sólo dice algo cuando ambos momentos son finitos.'] },
+    { title: 'Ninguna señal no nula está limitada en tiempo y en banda', violates: 'esperar concentración total en ambos dominios', statement: 'Si $f\\in L^2$ se anula fuera de un intervalo acotado y $\\hat f$ también, entonces $f=0$.', analysis: ['La prueba usa que $\\hat f$ es entera (analítica en $\\mathbb C$) cuando $f$ tiene soporte compacto: queda para variable compleja (fase VIII). Osgood la discute en §5.11 (verificado sólo por el índice).'] },
+  ],
+  experiments: [
+    { id: 'plancherel', title: 'Plancherel con la cola truncada y el producto de incertidumbre', studies: 'la energía $\\int|f|^2$ frente a $\\int_{-R}^R|\\hat f|^2$ (la cola mide lo que se pierde por truncar la banda), y el producto $\\Delta x^2\\Delta\\xi^2$ multiplicado por $16\\pi^2$ para tres familias con un parámetro de anchura $a$',
+      hypotheses: 'transformadas exactas; integrales por Simpson; $\\Delta\\xi^2$ se calcula como $\\frac{\\int|\\psi\'|^2}{4\\pi^2\\int|\\psi|^2}$ (Plancherel), con $\\psi\'$ exacta',
+      params: 'la función, R, la familia de incertidumbre y su anchura $a$', expected: 'cola que decae como $1/R$ para la caja y como $1/R^3$ para triángulo y $e^{-|x|}$; producto $=1$ para la gaussiana, $=2$ para $e^{-|x|}$ y $=1{,}2$ para el triángulo, independiente de $a$',
+      conclusion: 'la energía se conserva entre dominios, y estrechar una señal ensancha su espectro en la misma proporción',
+      cannotConclude: 'el experimento no prueba que la gaussiana sea la única que alcanza la cota; sólo compara tres familias.' },
+  ],
+  exercises: [
+    { id: 'pl-e1', skill: 'comprension', difficulty: 1, prompt: '¿Por qué hace falta extender la transformada a $L^2$?',
+      check: { type: 'opcion', options: [
+        { text: 'Porque funciones de energía finita como sinc no están en L¹ y la integral no las define.', correct: true, feedback: 'Exacto: el filtro ideal es el ejemplo clave.' },
+        { text: 'Porque en L¹ la transformada no es continua.', correct: false, feedback: 'En L¹ sí es continua.' },
+        { text: 'Porque L¹ no es completo.', correct: false, feedback: 'L¹ es completo.' },
+        { text: 'Porque Riemann–Lebesgue falla en L¹.', correct: false, feedback: 'Vale en L¹.' }] },
+      hints: ['Piensa en sin(πx)/(πx).', '¿Es integrable en valor absoluto?'], solution: ['$L^2\\not\\subseteq L^1$ en $\\mathbb R$.'] },
+    { id: 'pl-e2', skill: 'definicion', difficulty: 2, prompt: 'Marca las propiedades de $\\mathcal F$ en $L^2(\\mathbb R)$.',
+      check: { type: 'multiple', options: [
+        { text: '‖ℱf‖₂ = ‖f‖₂', correct: true, feedback: 'Plancherel.' },
+        { text: 'ℱ es biyectiva', correct: true, feedback: 'ℱ⁴ = I.' },
+        { text: 'ℱf es continua', correct: false, feedback: 'Sólo si f ∈ L¹ (o similar); en general es una clase c.t.p.' },
+        { text: '⟨ℱf, ℱg⟩ = ⟨f, g⟩', correct: true, feedback: 'Polarización.' },
+        { text: 'ℱf(ξ) = ∫ f(x)e^{−2πixξ}dx para todo ξ', correct: false, feedback: 'La integral puede no existir.' }] },
+      hints: ['Unitaria = isometría + biyectiva.', 'En L² no hay valores puntuales.'], solution: ['Isometría, biyectiva y conserva el producto interior.'] },
+    { id: 'pl-e3', skill: 'calculo', difficulty: 2, prompt: 'Usa Plancherel para calcular $\\int_{\\mathbb R}\\left(\\frac{\\sin\\pi\\xi}{\\pi\\xi}\\right)^4d\\xi$ (es $\\int|\\hat T|^2$ con $T=(1-|x|)_+$).',
+      check: { type: 'numero', value: 2 / 3, tol: 1e-3, misconceptions: [{ value: 1, tol: 1e-6, feedback: 'Ése es ∫sinc² (la caja).' }, { value: 1 / 3, tol: 1e-6, feedback: 'Revisa ∫(1−|x|)²: es 2·∫₀¹(1−x)² dx.' }] },
+      hints: ['T̂ = sinc².', '∫T² = 2∫₀¹(1 − x)²dx.'], solution: ['$\\int_{-1}^1(1-|x|)^2dx=\\frac23$.'] },
+    { id: 'pl-e4', skill: 'demostracion', difficulty: 3, prompt: 'Ordena los pasos de la prueba de Heisenberg.',
+      check: { type: 'orden', steps: [
+        '1 = ∫|ψ|² = −∫ x (|ψ|²)′ dx (integración por partes).',
+        '1 ≤ 2 (∫x²|ψ|²)^{1/2} (∫|ψ′|²)^{1/2} (Cauchy–Schwarz).',
+        '∫|ψ′|² = 4π² ∫ξ²|ψ̂|² (derivada + Plancherel).',
+        'Se eleva al cuadrado y se obtiene el producto ≥ 1/(16π²).'], feedbackWrong: 'Integración por partes, luego Cauchy–Schwarz, luego Plancherel.' },
+      hints: ['¿De dónde sale el factor x?', '¿Cómo aparece ξ?'], solution: ['Partes → Cauchy–Schwarz → Plancherel → cuadrado.'] },
+    { id: 'pl-e5', skill: 'contraejemplo', difficulty: 2, prompt: '¿Qué ejemplo muestra que la transformada no es una isometría de $L^1$?',
+      check: { type: 'opcion', options: [
+        { text: 'La caja: ‖f‖₁ = 1 y ‖f̂‖₁ = ∞.', correct: true, feedback: 'sinc no es integrable.' },
+        { text: 'La gaussiana.', correct: false, feedback: 'Para ella ‖f‖₁ = ‖f̂‖₁ = 1: coincidencia.' },
+        { text: 'e^{−|x|}: ‖f‖₁ = ‖f̂‖₁.', correct: false, feedback: '‖f‖₁ = 2 y ‖f̂‖₁ = 1.' },
+        { text: 'Ninguno: sí lo es.', correct: false, feedback: 'No lo es.' }] },
+      hints: ['Busca una f̂ no integrable.', 'Saltos ⇒ decaimiento 1/|ξ|.'], solution: ['La caja.'] },
+    { id: 'pl-e6', skill: 'computacional', difficulty: 3, prompt: 'En el experimento, la familia $e^{-a|x|}$ da $16\\pi^2\\Delta x^2\\Delta\\xi^2$ independiente de $a$. Calcúlalo con $\\Delta x^2=\\frac1{2a^2}$ y $\\Delta\\xi^2=\\frac{a^2}{4\\pi^2}$.',
+      check: { type: 'numero', value: 2, tol: 1e-3, misconceptions: [{ value: 1, tol: 1e-3, feedback: 'Ése es el mínimo, que sólo alcanza la gaussiana.' }] },
+      hints: ['Multiplica las dos varianzas.', 'Luego por 16π².'], solution: ['$\\frac1{2a^2}\\cdot\\frac{a^2}{4\\pi^2}\\cdot16\\pi^2=2$.'] },
+    { id: 'pl-e7', skill: 'demostracion', difficulty: 4, prompt: 'Demuestra la versión trasladada de Heisenberg: para todo $x_0,\\xi_0$, $\\int(x-x_0)^2|\\psi|^2\\cdot\\int(\\xi-\\xi_0)^2|\\hat\\psi|^2\\ge\\frac1{16\\pi^2}$. Escríbelo y compáralo con la solución.',
+      check: { type: 'autoevaluacion', checklist: ['Definí φ(x) = e^{−2πixξ₀}ψ(x + x₀).', 'Comprobé que ‖φ‖₂ = 1 y que φ̂(ξ) = e^{2πi(ξ+ξ₀)x₀}ψ̂(ξ + ξ₀) (salvo fase de módulo 1).', 'Apliqué Heisenberg a φ y cambié variables.'] },
+      hints: ['Traslación y modulación.', 'Las fases de módulo 1 no afectan |·|².'], solution: ['Con $\\varphi(x)=e^{-2\\pi ix\\xi_0}\\psi(x+x_0)$: $|\\hat\\varphi(\\xi)|=|\\hat\\psi(\\xi+\\xi_0)|$, y las dos integrales de $\\varphi$ son las trasladadas de $\\psi$.'] },
+    { id: 'pl-e8', skill: 'integrador', difficulty: 5, prompt: 'Teorema de muestreo (esbozo): si $f\\in L^2$ y $\\hat f=0$ fuera de $[-\\frac12,\\frac12]$, entonces $f(x)=\\sum_nf(n)\\frac{\\sin\\pi(x-n)}{\\pi(x-n)}$ en $L^2$. Demuéstralo con la unidad de series en $L^2$ y Plancherel. Escríbelo y compáralo con la solución.',
+      check: { type: 'autoevaluacion', checklist: ['Desarrollé ĝ = f̂ en serie de Fourier en [−½, ½] con la base e^{−2πinξ} (completa en L²).', 'Identifiqué los coeficientes: ∫f̂(ξ)e^{2πinξ}dξ = f(n) (inversión; f̂ ∈ L¹ por estar en L² de un intervalo acotado).', 'Transformé de vuelta: ℱ^{−1}(e^{−2πinξ}𝟙) = sinc(x − n), con Plancherel para pasar la convergencia en L².', 'Mencioné el aliasing si la banda excede [−½, ½].'] },
+      hints: ['f̂ vive en un intervalo de longitud 1: desarróllala en serie de Fourier.', 'Cada exponencial truncada se transforma en un sinc trasladado.'], solution: ['$\\hat f=\\sum_nc_ne^{-2\\pi in\\xi}$ en $L^2[-\\frac12,\\frac12]$, con $c_n=\\int\\hat f(\\xi)e^{2\\pi in\\xi}d\\xi=f(n)$. Como $\\mathcal F^{-1}$ es unitaria, se puede aplicar término a término (convergencia en $L^2$): $\\mathcal F^{-1}(e^{-2\\pi in\\xi}\\mathbf 1_{[-1/2,1/2]})=\\frac{\\sin\\pi(x-n)}{\\pi(x-n)}$. Es el teorema de Shannon–Whittaker–Kotelnikov; con banda mayor, las copias se superponen (aliasing, unidad de DFT).'] },
+  ],
+  connections: [
+    '**Laboratorio de incertidumbre:** mide $\\Delta t\\,\\Delta f$ para pulsos; esta unidad demuestra la cota que allí se observa.',
+    '**DFT (siguiente):** Parseval discreto y el muestreo conectan $L^2(\\mathbb R)$ con $\\mathbb C^N$; el aliasing es la versión finita de lo que falla en el teorema de muestreo.',
+    '**Distribuciones:** $\\mathcal F$ se extiende aún más (a distribuciones temperadas) por dualidad, usando la fórmula de multiplicación.',
+    '**Mecánica cuántica:** posición y momento son $x$ y $\\xi$ (salvo $\\hbar$); la desigualdad es la de Heisenberg.',
+  ],
+  refs: [
+    ST('cap. 5, §1.6–1.7 y §4', '143–144, 158–159', 'Plancherel, extensión y principio de incertidumbre', 'principal', SCH),
+    AM('§11.21, teorema 11.22', '401', 'convolución de funciones de L² acotada', 'complementaria'),
+    { book: 'osgood', where: '§3.11 y §5.11', covers: 'Heisenberg; señales limitadas en tiempo frente a en banda', verified: 'indice', role: 'complementaria' },
+    { book: 'externa', citation: 'G. B. Folland, Real Analysis, 2.ª ed., Wiley 1999', where: 'cap. 8', covers: 'Plancherel en L²', verified: 'externa', role: 'complementaria' },
+  ],
+};

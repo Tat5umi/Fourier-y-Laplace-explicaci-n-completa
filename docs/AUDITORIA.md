@@ -434,11 +434,61 @@ Playwright sin errores de consola ni de KaTeX, sin desbordamiento horizontal, en
 
 Playwright sin errores en escritorio y móvil, claro y oscuro. En móvil la tabla de constantes de Lebesgue desbordaba su contenedor: se transpuso.
 
+## 7j. Fase VII (continuación): Plancherel e incertidumbre; DFT y FFT
+
+**Implementado.** Dos unidades más; ya son veinticinco completas. El bloque VI queda completo salvo distribuciones.
+
+- **Plancherel, transformada en L² e incertidumbre.** Contenido:
+  - Plancherel en L¹ ∩ L². La prueba es la de Stein con h = f ∗ f̃, pero sustituye la hipótesis ĥ ∈ L¹ por el factor de Gauss y convergencia monótona.
+  - Extensión de 𝓕 a L² por densidad.
+  - 𝓕 es unitaria: 𝓕² f = f(−·) en el denso {f ∗ K_δ}, luego 𝓕⁴ = I.
+  - Heisenberg, con caso de igualdad.
+  - Ejemplos: ∫sinc² = 1, ∫(1+4π²ξ²)⁻² = ¼, la gaussiana mínima, la caja con Δξ = ∞, el filtro paso bajo ideal como proyección.
+  - Ejercicio integrador: el teorema de muestreo.
+- **DFT y FFT.** Contenido:
+  - Ortogonalidad discreta, inversión y Parseval.
+  - Convolución circular, y cuándo coincide con la lineal (relleno con ceros).
+  - Fórmula exacta de aliasing X_k/N = Σ f̂(k + jN) para f periódica con coeficientes sumables.
+  - FFT radix 2 con m(N) = (N/2) log₂N multiplicaciones.
+  - Ejercicio integrador: método espectral para el calor periódico.
+- **Experimentos:**
+  - cola de Plancherel (1/R para la caja, 1/R³ para las continuas);
+  - 16π²Δx²Δξ² = 1, 2 y 6/5, independiente de la anchura;
+  - FFT recursiva propia frente a la DFT directa, con recuento de multiplicaciones, picos, fuga y alias;
+  - error de aliasing ≈ 1/(3N²) para la onda triangular.
+- **Error propio detectado por las pruebas.** El primer borrador de la unidad DFT estimaba el error de aliasing como 2/(π²N²). Lo correcto es Σ_{j≠0} 1/(π²(1+jN)²) ≈ 1/(3N²). Está corregido en el ejemplo, en la gráfica y en la prueba.
+- **Etiquetas corregidas.** Las etiquetas de varias familias (transformada, incertidumbre y Fubini) mostraban `e^{…}` sin renderizar. Ahora usan `e^(…)`.
+
+**Verificación bibliográfica y limitaciones.**
+
+- **Stein:**
+  - cap. 5: teorema 1.12, Plancherel (p. 143); §1.7 (p. 144); teorema 4.1, Heisenberg (pp. 158–159);
+  - cap. 7: lema 1.1 (p. 222), teorema 1.2 (p. 223), teorema 1.3 y lema 1.4, FFT (pp. 224–225).
+- **Apostol:** teorema 11.22 (p. 401).
+- **Oppenheim:** §5.1, DTFT (pp. 358–366, comprobado en el texto).
+- **Brigham:** caps. 6–8 y 10 (pp. 89–166 y 204). Las secciones y páginas están comprobadas en el índice; el enunciado interno, no.
+- **Osgood:** §3.11, §5.11 y cap. 6, comprobados sólo en el índice.
+- **Diferencias señaladas:**
+  - Stein trabaja en S(ℝ), y su extensión llega a funciones de decrecimiento moderado, no a L². La extensión a L² es del laboratorio, con Folland como referencia externa.
+  - Stein pone el 1/N en la DFT directa; el laboratorio y numpy lo ponen en la inversa.
+  - Stein cuenta todas las operaciones de la FFT; aquí se cuentan sólo los factores de giro.
+- **Sin prueba, declarado:** que ninguna señal no nula esté limitada en tiempo y en banda. Requiere analiticidad y queda para variable compleja.
+
+**Pruebas:** 162/162 en Vitest. Las seis nuevas cubren:
+- las colas de Plancherel y las energías exactas;
+- los productos de Heisenberg, y la varianza en frecuencia por Plancherel comparada con el cálculo directo;
+- FFT = DFT para N = 2…256, con los recuentos N² y (N/2) log₂N y Parseval discreto;
+- picos, alias, fuga e impulso;
+- la fórmula de aliasing contra la suma explícita de coeficientes;
+- las respuestas de los ejercicios.
+
+Playwright sin errores en escritorio y móvil, claro y oscuro.
+
 ## 8. Pendiente (fases siguientes)
 
 1. Señales: promediado de Welch, señal analítica (Hilbert), wavelets.
 2. Laplace: comparación de inversión con datos ruidosos (mal condicionamiento).
-3. Análisis: resto del bloque VI (Plancherel y Heisenberg, distribuciones, DFT/FFT). Variable compleja: fase VIII.
+3. Análisis: distribuciones y delta de Dirac (último del bloque VI); después, los bloques VII en adelante (operadores, EDO, Sturm–Liouville). Variable compleja: fase VIII.
 4. EDP: dos dimensiones dependientes del tiempo (calor y ondas en el rectángulo), elementos finitos.
 5. Modo examen: problemas con parámetros aleatorios, corrección automática y pistas graduales.
 6. Entrada matemática visual (MathLive), si las pruebas con usuarios lo justifican.

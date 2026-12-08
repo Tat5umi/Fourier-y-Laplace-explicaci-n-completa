@@ -405,10 +405,10 @@ export const FUB_FAMILIES: FubFamily[] = [
   { id: 'antisim', label: '(x² − y²)/(x² + y²)² en [0, 1]²', tex: 'f(x,y)=\\frac{x^2-y^2}{(x^2+y^2)^2}', f: (x, y) => (x * x - y * y) / (x * x + y * y) ** 2, a: 0, b: 1,
     innerY: (x) => 1 / (1 + x * x), innerX: (y) => -1 / (1 + y * y), iterYX: Math.PI / 4, iterXY: -Math.PI / 4, absFinite: false,
     note: 'Las dos integrales iteradas existen y valen π/4 y −π/4. No se contradice Fubini: ∫∫|f| = ∞ (crece como ln(1/δ) al excluir el disco de radio δ).' },
-  { id: 'gauss', label: 'e^{−(x² + y²)} en [0, 3]²', tex: 'f(x,y)=e^{-(x^2+y^2)}', f: (x, y) => Math.exp(-(x * x + y * y)), a: 0, b: 3,
+  { id: 'gauss', label: 'e^(−x² − y²) en [0, 3]²', tex: 'f(x,y)=e^{-(x^2+y^2)}', f: (x, y) => Math.exp(-(x * x + y * y)), a: 0, b: 3,
     innerY: (x) => Math.exp(-x * x) * G3, innerX: (y) => Math.exp(-y * y) * G3, iterYX: G3 * G3, iterXY: G3 * G3, absFinite: true,
     note: 'Positiva e integrable: Tonelli y Fubini dan el mismo valor en los dos órdenes, (∫₀³ e^{−t²} dt)².' },
-  { id: 'producto', label: 'x·y·e^{−x−y} en [0, 10]²', tex: 'f(x,y)=xy\\,e^{-x-y}', f: (x, y) => x * y * Math.exp(-x - y), a: 0, b: 10,
+  { id: 'producto', label: 'x·y·e^(−x−y) en [0, 10]²', tex: 'f(x,y)=xy\\,e^{-x-y}', f: (x, y) => x * y * Math.exp(-x - y), a: 0, b: 10,
     innerY: (x) => x * Math.exp(-x) * (1 - 11 * Math.exp(-10)), innerX: (y) => y * Math.exp(-y) * (1 - 11 * Math.exp(-10)), iterYX: (1 - 11 * Math.exp(-10)) ** 2, iterXY: (1 - 11 * Math.exp(-10)) ** 2, absFinite: true,
     note: 'Variables separadas: la integral doble es el producto de dos integrales simples.' },
 ];
@@ -520,13 +520,13 @@ export const GIBBS_LIMIT = (2 / Math.PI) * integralSimpson((t) => (t === 0 ? 1 :
 
 // ---------------------------------------------------------------- transformada de Fourier en L¹(ℝ)
 /** Convención de Stein: f̂(ξ) = ∫ f(x) e^{−2πixξ} dx; todas las familias son pares, así que f̂ es real. */
-export interface FTFamily { id: string; label: string; tex: string; hatTex: string; f: (x: number) => number; hat: (xi: number) => number; support: number; decay: string; note: string }
+export interface FTFamily { id: string; label: string; tex: string; hatTex: string; f: (x: number) => number; hat: (xi: number) => number; support: number; /** ∫|f|² exacta */ energy: number; decay: string; note: string }
 const sincPi = (x: number) => (Math.abs(x) < 1e-12 ? 1 : Math.sin(Math.PI * x) / (Math.PI * x));
 export const FT_FAMILIES: FTFamily[] = [
-  { id: 'caja', label: 'caja 𝟙[−½, ½]', tex: 'f=\\mathbf 1_{[-1/2,1/2]}', hatTex: '\\hat f(\\xi)=\\frac{\\sin\\pi\\xi}{\\pi\\xi}', f: (x) => (Math.abs(x) < 0.5 ? 1 : Math.abs(x) === 0.5 ? 0.5 : 0), hat: sincPi, support: 0.5, decay: '|ξ|⁻¹', note: 'Con saltos: f̂ ∉ L¹ y decae como 1/|ξ|. En el salto x = ½ la inversión da ½.' },
-  { id: 'triangulo', label: 'triángulo (1 − |x|)₊', tex: 'f=(1-|x|)_+', hatTex: '\\hat f(\\xi)=\\left(\\frac{\\sin\\pi\\xi}{\\pi\\xi}\\right)^2', f: (x) => Math.max(0, 1 - Math.abs(x)), hat: (xi) => sincPi(xi) ** 2, support: 1, decay: '|ξ|⁻²', note: 'Es la caja convolucionada consigo misma: f̂ es el cuadrado (teorema de convolución).' },
-  { id: 'exponencial', label: 'e^{−|x|}', tex: 'f=e^{-|x|}', hatTex: '\\hat f(\\xi)=\\frac{2}{1+4\\pi^2\\xi^2}', f: (x) => Math.exp(-Math.abs(x)), hat: (xi) => 2 / (1 + 4 * Math.PI ** 2 * xi * xi), support: 30, decay: '|ξ|⁻²', note: 'Continua con un pico (derivada con salto en 0): decaimiento 1/ξ².' },
-  { id: 'gauss', label: 'gaussiana e^{−πx²}', tex: 'f=e^{-\\pi x^2}', hatTex: '\\hat f(\\xi)=e^{-\\pi\\xi^2}', f: (x) => Math.exp(-Math.PI * x * x), hat: (xi) => Math.exp(-Math.PI * xi * xi), support: 8, decay: 'más rápido que cualquier potencia', note: 'Es su propia transformada: el punto fijo de la teoría.' },
+  { id: 'caja', label: 'caja 𝟙[−½, ½]', tex: 'f=\\mathbf 1_{[-1/2,1/2]}', hatTex: '\\hat f(\\xi)=\\frac{\\sin\\pi\\xi}{\\pi\\xi}', f: (x) => (Math.abs(x) < 0.5 ? 1 : Math.abs(x) === 0.5 ? 0.5 : 0), hat: sincPi, support: 0.5, energy: 1, decay: '|ξ|⁻¹', note: 'Con saltos: f̂ ∉ L¹ y decae como 1/|ξ|. En el salto x = ½ la inversión da ½.' },
+  { id: 'triangulo', label: 'triángulo (1 − |x|)₊', tex: 'f=(1-|x|)_+', hatTex: '\\hat f(\\xi)=\\left(\\frac{\\sin\\pi\\xi}{\\pi\\xi}\\right)^2', f: (x) => Math.max(0, 1 - Math.abs(x)), hat: (xi) => sincPi(xi) ** 2, support: 1, energy: 2 / 3, decay: '|ξ|⁻²', note: 'Es la caja convolucionada consigo misma: f̂ es el cuadrado (teorema de convolución).' },
+  { id: 'exponencial', label: 'exponencial e^(−|x|)', tex: 'f=e^{-|x|}', hatTex: '\\hat f(\\xi)=\\frac{2}{1+4\\pi^2\\xi^2}', f: (x) => Math.exp(-Math.abs(x)), hat: (xi) => 2 / (1 + 4 * Math.PI ** 2 * xi * xi), support: 30, energy: 1, decay: '|ξ|⁻²', note: 'Continua con un pico (derivada con salto en 0): decaimiento 1/ξ².' },
+  { id: 'gauss', label: 'gaussiana e^(−πx²)', tex: 'f=e^{-\\pi x^2}', hatTex: '\\hat f(\\xi)=e^{-\\pi\\xi^2}', f: (x) => Math.exp(-Math.PI * x * x), hat: (xi) => Math.exp(-Math.PI * xi * xi), support: 8, energy: Math.SQRT1_2, decay: 'más rápido que cualquier potencia', note: 'Es su propia transformada: el punto fijo de la teoría.' },
 ];
 /** f̂(ξ) numérica: ∫_{−L}^{L} f(x) cos(2πxξ) dx con Simpson (f par). */
 export function numericHat(fam: FTFamily, xi: number, N = 20001) { const L = fam.support; return integralSimpson((x) => fam.f(x) * Math.cos(2 * Math.PI * x * xi), -L, L, N); }
@@ -537,3 +537,63 @@ export function gaussInversion(fam: FTFamily, x: number, delta: number, N = 4000
 }
 /** Inversión truncada (Dirichlet en ℝ): ∫_{−R}^{R} f̂(ξ) e^{2πixξ} dξ. */
 export function truncatedInversion(fam: FTFamily, x: number, R: number, N = 40001) { return integralSimpson((xi) => fam.hat(xi) * Math.cos(2 * Math.PI * x * xi), -R, R, N); }
+
+// ---------------------------------------------------------------- Plancherel y Heisenberg
+/** ∫|f|² (exacta o por cuadratura) frente a ∫_{−R}^{R}|f̂|² (cuadratura): Plancherel con la cola truncada. */
+export function plancherelCheck(fam: FTFamily, R: number, N = 40001) {
+  const energy = fam.energy;
+  const spec = integralSimpson((xi) => fam.hat(xi) ** 2, -R, R, N);
+  return { energy, spec, tail: energy - spec };
+}
+export interface HzFamily { id: string; label: string; tex: string; psi: (a: number) => (x: number) => number; hat: (a: number) => (xi: number) => number; /** ψ′ (en los puntos de quiebre se toma un lado: medida cero) */ dpsi: (a: number) => (x: number) => number; xmax: (a: number) => number; note: string }
+/** Familias con parámetro de anchura a (sin normalizar; la normalización se hace numéricamente). */
+export const HZ_FAMILIES: HzFamily[] = [
+  { id: 'gauss', label: 'gaussiana e^(−πax²)', tex: '\\psi(x)=e^{-\\pi ax^2}', psi: (a) => (x) => Math.exp(-Math.PI * a * x * x), hat: (a) => (xi) => Math.exp((-Math.PI * xi * xi) / a) / Math.sqrt(a), dpsi: (a) => (x) => -2 * Math.PI * a * x * Math.exp(-Math.PI * a * x * x), xmax: (a) => 8 / Math.sqrt(a), note: 'Alcanza la igualdad: el producto es 1/(16π²) para todo a.' },
+  { id: 'exponencial', label: 'exponencial e^(−a|x|)', tex: '\\psi(x)=e^{-a|x|}', psi: (a) => (x) => Math.exp(-a * Math.abs(x)), hat: (a) => (xi) => (2 * a) / (a * a + 4 * Math.PI ** 2 * xi * xi), dpsi: (a) => (x) => -a * (Math.sign(x) || 1) * Math.exp(-a * Math.abs(x)), xmax: (a) => 40 / a, note: 'Producto 1/(8π²): el doble del mínimo, independiente de a.' },
+  { id: 'triangulo', label: 'triángulo (1 − |x|/a)₊', tex: '\\psi(x)=(1-|x|/a)_+', psi: (a) => (x) => Math.max(0, 1 - Math.abs(x) / a), hat: (a) => (xi) => { const s = Math.abs(a * xi) < 1e-12 ? 1 : Math.sin(Math.PI * a * xi) / (Math.PI * a * xi); return a * s * s; }, dpsi: (a) => (x) => (Math.abs(x) < a ? -(Math.sign(x) || 1) / a : 0), xmax: (a) => a, note: 'Producto 3/(40π²) = 1,2 veces el mínimo: ψ′ ∈ L² aunque ψ no sea derivable en tres puntos.' },
+];
+/** Varianzas Δx² = ∫x²|ψ|²/∫|ψ|² y Δξ² = ∫ξ²|ψ̂|²/∫|ψ̂|² (ésta vía Plancherel: ∫|ψ′|² = 4π²∫ξ²|ψ̂|², con ψ′ exacta). */
+export function heisenberg(fam: HzFamily, a: number) {
+  const p = fam.psi(a), dp = fam.dpsi(a), L = fam.xmax(a);
+  const n2 = integralSimpson((x) => p(x) ** 2, -L, L, 40001);
+  const vx = integralSimpson((x) => x * x * p(x) ** 2, -L, L, 40001) / n2;
+  const d1 = integralSimpson((x) => dp(x) ** 2, -L, L, 40001);
+  const vxi = d1 / (4 * Math.PI ** 2 * n2);
+  return { vx, vxi, product: vx * vxi, bound: 1 / (16 * Math.PI ** 2) };
+}
+
+// ---------------------------------------------------------------- DFT y FFT
+export interface Cplx { re: number; im: number }
+/** DFT por la definición X_k = Σ x_n e^{−2πikn/N}; cuenta multiplicaciones complejas. */
+export function dftNaive(x: Cplx[]) {
+  const N = x.length, X: Cplx[] = []; let mults = 0;
+  for (let k = 0; k < N; k++) { let re = 0, im = 0; for (let n = 0; n < N; n++) { const a = (-2 * Math.PI * ((k * n) % N)) / N, c = Math.cos(a), s = Math.sin(a); re += x[n].re * c - x[n].im * s; im += x[n].re * s + x[n].im * c; mults++; } X.push({ re, im }); }
+  return { X, mults };
+}
+/** FFT radix 2 recursiva (Cooley–Tukey, decimación en el tiempo); cuenta multiplicaciones complejas por factores de giro. */
+export function fftRecursive(x: Cplx[]): { X: Cplx[]; mults: number } {
+  const N = x.length;
+  if (N === 1) return { X: [{ ...x[0] }], mults: 0 };
+  if (N % 2) throw new Error('N debe ser potencia de 2');
+  const E = fftRecursive(x.filter((_, i) => i % 2 === 0)), O = fftRecursive(x.filter((_, i) => i % 2 === 1));
+  const X: Cplx[] = Array(N); let mults = E.mults + O.mults;
+  for (let k = 0; k < N / 2; k++) {
+    const a = (-2 * Math.PI * k) / N, c = Math.cos(a), s = Math.sin(a), o = O.X[k];
+    const t = { re: o.re * c - o.im * s, im: o.re * s + o.im * c }; mults++;
+    X[k] = { re: E.X[k].re + t.re, im: E.X[k].im + t.im }; X[k + N / 2] = { re: E.X[k].re - t.re, im: E.X[k].im - t.im };
+  }
+  return { X, mults };
+}
+export const cabs = (z: Cplx) => Math.hypot(z.re, z.im);
+export interface DftSignal { id: string; label: string; x: (n: number, N: number) => number; note: string }
+export const DFT_SIGNALS: DftSignal[] = [
+  { id: 'entera', label: 'cos(2π·5n/N) (frecuencia entera)', x: (n, N) => Math.cos((2 * Math.PI * 5 * n) / N), note: 'Dos picos exactos en k = 5 y k = N − 5, de altura N/2: el resto es 0 (salvo redondeo).' },
+  { id: 'fuga', label: 'cos(2π·5,5n/N) (no entera: fuga)', x: (n, N) => Math.cos((2 * Math.PI * 5.5 * n) / N), note: 'La frecuencia no cae en la malla: la energía se reparte en todos los k (fuga espectral).' },
+  { id: 'alias', label: 'cos(2π·(N − 3)n/N) (alias de 3)', x: (n, N) => Math.cos((2 * Math.PI * (N - 3) * n) / N), note: 'Muestras idénticas a cos(2π·3n/N): la DFT no distingue k de k ± N.' },
+  { id: 'impulso', label: 'impulso δ_n', x: (n) => (n === 0 ? 1 : 0), note: 'X_k = 1 para todo k: un impulso contiene todas las frecuencias por igual.' },
+];
+/** Coeficientes de Fourier de una función 1-periódica aproximados por la DFT de N muestras: X_k/N = Σ_m f̂(k + mN) (aliasing). */
+export function dftCoefficients(f: (t: number) => number, N: number) {
+  const x = Array.from({ length: N }, (_, n) => ({ re: f(n / N), im: 0 }));
+  return fftRecursive(x).X.map((z) => ({ re: z.re / N, im: z.im / N }));
+}
