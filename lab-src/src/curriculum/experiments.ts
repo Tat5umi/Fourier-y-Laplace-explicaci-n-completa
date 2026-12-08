@@ -502,3 +502,38 @@ export const PV_FAMILIES: PvFamily[] = [
 export function parsevalPartial(fam: PvFamily, N: number) { let s = fam.c2(0); for (let n = 1; n <= N; n++) s += 2 * fam.c2(n); return { sum: s, err2: fam.norm2 - s }; }
 /** Error uniforme max|f − S_N f| en M puntos medios de (−π, π) (no exacto junto a los saltos). */
 export function supErrorFourier(fam: PvFamily, N: number, M = 4001) { let m = 0; for (let i = 0; i < M; i++) { const x = -Math.PI + ((i + 0.5) * 2 * Math.PI) / M; m = Math.max(m, Math.abs(fam.f(x) - fam.S(N, x))); } return m; }
+
+// ---------------------------------------------------------------- núcleos y convergencia puntual
+/** Constante de Lebesgue L_N = (1/2π)∫_{−π}^{π}|D_N| = (1/π)∫_0^π |sin((N+½)x)/sin(x/2)| dx (Simpson con ~60 nodos por lóbulo). */
+export function lebesgueConstant(N: number) {
+  const M = 2 * Math.max(200, 60 * (N + 1)) + 1;
+  const g = (x: number) => (x === 0 ? 2 * N + 1 : Math.abs(Math.sin((N + 0.5) * x) / Math.sin(x / 2)));
+  return integralSimpson(g, 0, Math.PI, M) / Math.PI;
+}
+/** Máximo de S_N(sgn) en (0, π): el sobrepico de Gibbs; tiende a (2/π)·Si(π) ≈ 1,178980. */
+export function gibbsPeak(N: number) {
+  let m = -Infinity, arg = 0;
+  for (let i = 1; i <= 4000; i++) { const x = (i / 4000) * (3 * Math.PI) / (N + 1); let s = 0; for (let n = 1; n <= N; n += 2) s += Math.sin(n * x) / n; s *= 4 / Math.PI; if (s > m) { m = s; arg = x; } }
+  return { peak: m, at: arg };
+}
+export const GIBBS_LIMIT = (2 / Math.PI) * integralSimpson((t) => (t === 0 ? 1 : Math.sin(t) / t), 0, Math.PI, 20001);
+
+// ---------------------------------------------------------------- transformada de Fourier en L¹(ℝ)
+/** Convención de Stein: f̂(ξ) = ∫ f(x) e^{−2πixξ} dx; todas las familias son pares, así que f̂ es real. */
+export interface FTFamily { id: string; label: string; tex: string; hatTex: string; f: (x: number) => number; hat: (xi: number) => number; support: number; decay: string; note: string }
+const sincPi = (x: number) => (Math.abs(x) < 1e-12 ? 1 : Math.sin(Math.PI * x) / (Math.PI * x));
+export const FT_FAMILIES: FTFamily[] = [
+  { id: 'caja', label: 'caja 𝟙[−½, ½]', tex: 'f=\\mathbf 1_{[-1/2,1/2]}', hatTex: '\\hat f(\\xi)=\\frac{\\sin\\pi\\xi}{\\pi\\xi}', f: (x) => (Math.abs(x) < 0.5 ? 1 : Math.abs(x) === 0.5 ? 0.5 : 0), hat: sincPi, support: 0.5, decay: '|ξ|⁻¹', note: 'Con saltos: f̂ ∉ L¹ y decae como 1/|ξ|. En el salto x = ½ la inversión da ½.' },
+  { id: 'triangulo', label: 'triángulo (1 − |x|)₊', tex: 'f=(1-|x|)_+', hatTex: '\\hat f(\\xi)=\\left(\\frac{\\sin\\pi\\xi}{\\pi\\xi}\\right)^2', f: (x) => Math.max(0, 1 - Math.abs(x)), hat: (xi) => sincPi(xi) ** 2, support: 1, decay: '|ξ|⁻²', note: 'Es la caja convolucionada consigo misma: f̂ es el cuadrado (teorema de convolución).' },
+  { id: 'exponencial', label: 'e^{−|x|}', tex: 'f=e^{-|x|}', hatTex: '\\hat f(\\xi)=\\frac{2}{1+4\\pi^2\\xi^2}', f: (x) => Math.exp(-Math.abs(x)), hat: (xi) => 2 / (1 + 4 * Math.PI ** 2 * xi * xi), support: 30, decay: '|ξ|⁻²', note: 'Continua con un pico (derivada con salto en 0): decaimiento 1/ξ².' },
+  { id: 'gauss', label: 'gaussiana e^{−πx²}', tex: 'f=e^{-\\pi x^2}', hatTex: '\\hat f(\\xi)=e^{-\\pi\\xi^2}', f: (x) => Math.exp(-Math.PI * x * x), hat: (xi) => Math.exp(-Math.PI * xi * xi), support: 8, decay: 'más rápido que cualquier potencia', note: 'Es su propia transformada: el punto fijo de la teoría.' },
+];
+/** f̂(ξ) numérica: ∫_{−L}^{L} f(x) cos(2πxξ) dx con Simpson (f par). */
+export function numericHat(fam: FTFamily, xi: number, N = 20001) { const L = fam.support; return integralSimpson((x) => fam.f(x) * Math.cos(2 * Math.PI * x * xi), -L, L, N); }
+/** Inversión con el núcleo de Gauss: ∫ f̂(ξ) e^{−πδξ²} e^{2πixξ} dξ = (f ∗ K_δ)(x), K_δ(x) = δ^{−1/2}e^{−πx²/δ}. */
+export function gaussInversion(fam: FTFamily, x: number, delta: number, N = 40001) {
+  const R = Math.sqrt(40 / (Math.PI * delta));
+  return integralSimpson((xi) => fam.hat(xi) * Math.exp(-Math.PI * delta * xi * xi) * Math.cos(2 * Math.PI * x * xi), -R, R, N);
+}
+/** Inversión truncada (Dirichlet en ℝ): ∫_{−R}^{R} f̂(ξ) e^{2πixξ} dξ. */
+export function truncatedInversion(fam: FTFamily, x: number, R: number, N = 40001) { return integralSimpson((xi) => fam.hat(xi) * Math.cos(2 * Math.PI * x * xi), -R, R, N); }

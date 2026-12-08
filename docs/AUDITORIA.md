@@ -374,11 +374,71 @@ Diferencia declarada: Apostol y Stein enuncian Fejér para f integrable y conver
 
 Playwright sin errores de consola ni de KaTeX, sin desbordamiento horizontal, en escritorio y móvil, claro y oscuro. Las capturas sirvieron para corregir dos cosas: exponentes sin renderizar en «Qué se espera ver» y el suelo artificial de 10⁻¹⁶ en la gráfica de error, que ahora oculta los valores bajo la precisión de la cuadratura.
 
+## 7i. Fase VII (continuación): convergencia puntual y transformada en L¹(ℝ)
+
+**Implementado.** Dos unidades más; ya son veintitrés completas.
+
+- **Núcleos de Dirichlet y Fejér; convergencia puntual.** Contenido:
+  - S_N f = f ∗ D_N y la forma cerrada de D_N.
+  - Constantes de Lebesgue, con la prueba de L_N ≥ (4/π²) log(N + 1).
+  - Localización de Riemann y criterio de Dini, ambos con Riemann–Lebesgue.
+  - Criterio de Jordan: reducción a monótonas; el lema de Dirichlet–Bonnet se cita, no se demuestra.
+  - Fejér en un punto para f ∈ L¹.
+  - Gibbs con prueba completa: S_N sgn(π/(N+1)) → (2/π)Si(π) por convergencia dominada.
+  - Ejemplos: Leibniz, π²/8 por convergencia puntual, el valor en un salto, y divergencia para continuas vía Banach–Steinhaus.
+- **Transformada de Fourier en L¹(ℝ).** Contenido:
+  - f̂ continua y acotada, Riemann–Lebesgue, reglas operacionales.
+  - Gaussiana autodual (por una EDO).
+  - Teorema de convolución en L¹ (Tonelli + Fubini) y fórmula de multiplicación.
+  - Inversión cuando f̂ ∈ L¹ (en puntos de continuidad y c.t.p.) y unicidad, con el núcleo de Gauss.
+  - Ejercicio integrador: la ecuación del calor en ℝ.
+- **Dos experimentos nuevos:**
+  - núcleos D_N y F_N, tabla de L_N con incrementos → (4/π²) ln 2, pico de Gibbs, y S_N frente a σ_N en un punto elegido;
+  - transformadas exactas frente a cuadratura, decaimiento según la regularidad, e inversión truncada (Gibbs ≈ 1,09) frente a la gaussiana (sin sobrepico; ½ en el salto).
+
+**Verificación bibliográfica y limitaciones.**
+
+- **Apostol, cap. 11 (texto completo):**
+  - teorema 11.8, Jordan (§11.9, p. 384);
+  - teorema 11.10 (§11.10, pp. 386–387);
+  - teoremas 11.11 y 11.12 (p. 388);
+  - teoremas 11.13 y 11.14 (p. 389) y 11.15, Fejér (p. 390);
+  - teoremas 11.18 y 11.19, integral de Fourier (pp. 394–397);
+  - definición 11.20 (p. 399) y teoremas 11.22 y 11.23 (p. 401);
+  - teorema 11.24, Poisson (pp. 403–404).
+- **Apostol, cap. 6:** definición 6.4 (p. 160) y teorema 6.13 (p. 165).
+- **Stein, cap. 2:** §3–5 (pp. 44–54), con el lema 5.1 y el teorema 5.2 (pp. 52–53).
+- **Stein, cap. 3:** teorema 2.1 (p. 81), teorema 2.2 (p. 83) y el ejercicio de Gibbs (p. 94).
+- **Stein, cap. 5:**
+  - proposición 1.2 (p. 136) y teorema 1.4 (p. 138);
+  - corolario 1.7 y proposición 1.8 (p. 140);
+  - teorema 1.9 (p. 141) y proposición 1.11 (p. 142);
+  - teorema 3.1 (p. 154).
+- **Diferencias de hipótesis, señaladas:**
+  - Stein trabaja en S(ℝ); la extensión a L¹ es del laboratorio.
+  - Apostol exige que f o g sea continua y acotada en el teorema de convolución; aquí basta L¹, con igualdad c.t.p.
+  - La inversión de Apostol es puntual, como integral impropia y bajo variación acotada o Dini; la del laboratorio pide f̂ ∈ L¹.
+  - Convenciones distintas: Apostol usa e^{−ixy}; Stein y esta unidad, e^{−2πixξ}; algunas páginas del laboratorio, ω.
+- **Sin prueba, declarados como tales:**
+  - el ejemplo explícito de du Bois-Reymond (Stein lo construye en el cap. 3);
+  - Banach–Steinhaus;
+  - Carleson;
+  - la versión uniforme de Jordan (Marsden §10.4, verificado sólo por el índice).
+
+**Pruebas:** 156/156 en Vitest. Las cinco nuevas cubren:
+- L₀, L₁ y la cota inferior de las constantes de Lebesgue;
+- el límite y la posición del pico de Gibbs;
+- transformadas exactas frente a cuadratura, y triángulo = caja²;
+- la inversión gaussiana (exacta para la gaussiana, ½ en el salto);
+- el valor de la truncada con Si(5π), el sobrepico, y las respuestas de los ejercicios.
+
+Playwright sin errores en escritorio y móvil, claro y oscuro. En móvil la tabla de constantes de Lebesgue desbordaba su contenedor: se transpuso.
+
 ## 8. Pendiente (fases siguientes)
 
 1. Señales: promediado de Welch, señal analítica (Hilbert), wavelets.
 2. Laplace: comparación de inversión con datos ruidosos (mal condicionamiento).
-3. Análisis: resto del bloque VI (núcleos de Dirichlet y Fejér, transformada en L¹, Plancherel, distribuciones, DFT). Variable compleja: fase VIII.
+3. Análisis: resto del bloque VI (Plancherel y Heisenberg, distribuciones, DFT/FFT). Variable compleja: fase VIII.
 4. EDP: dos dimensiones dependientes del tiempo (calor y ondas en el rectángulo), elementos finitos.
 5. Modo examen: problemas con parámetros aleatorios, corrección automática y pistas graduales.
 6. Entrada matemática visual (MathLive), si las pruebas con usuarios lo justifican.

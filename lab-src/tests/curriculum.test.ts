@@ -8,7 +8,8 @@ import { bisectSup, stepsFor, SUP_FAMILIES, SEQ_FAMILIES, lastExceedance, SERIES
   B_FAMILIES, bernstein, FEJER_FAMILIES, fourierApprox, fejerKernel, dirichletKernel,
   rationalsInUnit, unionLength, coverRationals, cantorStage, L_FAMILIES, layerSum, C_FAMILIES,
   FUB_FAMILIES, iterated, absIntegralAntisym, doubleSeriesOrders, normConstant, sampledRatio, operatorNorms, truncPowerIntegral, holderPowers, pNorm as pN,
-  polyInner, polyEval, gramSchmidtMonomials, H_FAMILIES, bestPolyApprox, PV_FAMILIES, parsevalPartial, supErrorFourier } from '../src/curriculum/experiments';
+  polyInner, polyEval, gramSchmidtMonomials, H_FAMILIES, bestPolyApprox, PV_FAMILIES, parsevalPartial, supErrorFourier,
+  lebesgueConstant, gibbsPeak, GIBBS_LIMIT, FT_FAMILIES, numericHat, gaussInversion, truncatedInversion } from '../src/curriculum/experiments';
 import { checkNumber as cn } from '../src/curriculum/check';
 
 describe('Sistema pedagógico: integridad', () => {
@@ -352,5 +353,48 @@ describe('fase VII: Hilbert y Fourier en L²', () => {
     expect(cn(ex('fourier_l2', 'fl-e3').check as any, '1.0823').correct).toBe(false);
     expect(cn(ex('fourier_l2', 'fl-e6').check as any, '0.1903').correct).toBe(true);
     expect(cn(ex('fourier_l2', 'fl-e6').check as any, '0.0952').correct).toBe(false);
+  });
+});
+
+describe('fase VII: núcleos y transformada en L¹', () => {
+  const ex = (u: string, id: string) => UNITS.find((x) => x.id === u)!.exercises.find((e) => e.id === id)!;
+  it('constantes de Lebesgue: valores exactos, cota inferior y crecimiento logarítmico', () => {
+    expect(lebesgueConstant(0)).toBeCloseTo(1, 8);
+    expect(lebesgueConstant(1)).toBeCloseTo(1 / 3 + (2 * Math.sqrt(3)) / Math.PI, 6);
+    for (const n of [1, 5, 20, 100]) expect(lebesgueConstant(n)).toBeGreaterThanOrEqual((4 / Math.PI ** 2) * Math.log(n + 1));
+    expect(lebesgueConstant(160) - lebesgueConstant(80)).toBeCloseTo((4 / Math.PI ** 2) * Math.log(2), 2);
+  });
+  it('Gibbs: el pico tiende a (2/π)Si(π) y está en π/(N+1)', () => {
+    expect(GIBBS_LIMIT).toBeCloseTo(1.1789797444721674, 9);
+    const g = gibbsPeak(401); expect(g.peak).toBeCloseTo(GIBBS_LIMIT, 4); expect(g.at).toBeCloseTo(Math.PI / 402, 3);
+    expect(gibbsPeak(101).peak).toBeGreaterThan(1.178);
+  });
+  it('transformadas exactas coinciden con la cuadratura; f̂(0) = ∫f', () => {
+    for (const f of FT_FAMILIES) for (const xi of [0, 0.3, 1.7, 5]) expect(Math.abs(numericHat(f, xi) - f.hat(xi))).toBeLessThan(1e-4);
+    for (const f of FT_FAMILIES) expect(f.hat(0)).toBeCloseTo(numericHat(f, 0), 4);
+    // teorema de convolución: triángulo = caja ∗ caja
+    const box = FT_FAMILIES[0], tri = FT_FAMILIES[1];
+    for (const xi of [0.2, 1.3, 2.7]) expect(tri.hat(xi)).toBeCloseTo(box.hat(xi) ** 2, 12);
+  });
+  it('inversión: Gauss da f en puntos de continuidad y ½ en el salto; la truncada tiene Gibbs', () => {
+    const [box, tri, , gauss] = FT_FAMILIES;
+    expect(gaussInversion(box, 0.5, 1e-3)).toBeCloseTo(0.5, 6);
+    expect(gaussInversion(box, 0, 1e-4)).toBeCloseTo(1, 6);
+    expect(gaussInversion(tri, 0.3, 1e-4)).toBeCloseTo(0.7, 2);
+    // f ∗ K_δ explícita para la gaussiana
+    expect(gaussInversion(gauss, 0.7, 0.5)).toBeCloseTo(Math.exp((-Math.PI * 0.49) / 1.5) / Math.sqrt(1.5), 10);
+    expect(truncatedInversion(box, 0.5, 80)).toBeCloseTo(0.5, 2);
+    expect(truncatedInversion(box, 0, 5)).toBeCloseTo((2 / Math.PI) * 1.6339648461, 5);
+    let m = 0; for (let i = 0; i <= 400; i++) m = Math.max(m, truncatedInversion(box, 0.4 + i * 0.00025, 40, 20001));
+    expect(m).toBeGreaterThan(1.07);
+  });
+  it('respuestas de los ejercicios numéricos', () => {
+    expect(cn(ex('nucleos', 'nu-e3').check as any, '1.436').correct).toBe(true);
+    expect(cn(ex('nucleos', 'nu-e3').check as any, '1').correct).toBe(false);
+    expect(cn(ex('nucleos', 'nu-e6').check as any, '1.179').correct).toBe(true);
+    expect(cn(ex('nucleos', 'nu-e6').check as any, '1.852').correct).toBe(false);
+    expect(cn(ex('transformada_l1', 'tf-e3').check as any, '0.1843').correct).toBe(true);
+    expect(cn(ex('transformada_l1', 'tf-e3').check as any, '1.6').correct).toBe(false);
+    expect(cn(ex('transformada_l1', 'tf-e6').check as any, '1.0402').correct).toBe(true);
   });
 });
