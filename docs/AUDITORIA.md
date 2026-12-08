@@ -755,6 +755,21 @@ Playwright sin errores de KaTeX ni desbordamiento en escritorio y móvil, claro 
 
 **Pruebas:** 187/187.
 
+## 7r. Bloque VII: teoremas fundamentales
+
+**Unidad nueva:** `teoremas_af`. Total: 39 unidades.
+- Teoremas: Baire, Banach–Steinhaus, existencia de una f continua con serie de Fourier divergente en 0, aplicación abierta con la inversa acotada y el gráfico cerrado, Hahn–Banach (extensión en una dimensión más Zorn).
+- Experimento `baire`: constantes de Lebesgue y Λ_N f_N con f_N = tanh(D_N/0,05), que es continua y cumple |f_N| ≤ 1.
+  - Λ_N f_N alcanza el 99,9 % de L_N.
+  - L_N − (4/π²) log N → 1,2706.
+- **Corrección numérica:** L₁₀₀ ≈ 3,139, comprobado con NumPy y con el experimento. Lo había estimado mal en un primer borrador (3,0).
+
+**Bibliografía**
+- Stein–Shakarchi, cap. 3, §2.2, pp. 83–87. Comprobado en el texto: construcción explícita de la función continua con serie divergente. Allí se construye; aquí se deduce de Banach–Steinhaus.
+- Kreyszig (análisis funcional) y Brezis solo por capítulo; no están en la biblioteca.
+
+**Pruebas:** 189/189.
+
 ## 8. Pendiente (fases siguientes)
 
 1. Señales: promediado de Welch, señal analítica (Hilbert), wavelets.

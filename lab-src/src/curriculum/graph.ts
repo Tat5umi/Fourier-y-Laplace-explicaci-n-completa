@@ -124,7 +124,7 @@ export const CONCEPTS: Concept[] = [
   { id: 'operadores', title: 'Operadores lineales acotados y dualidad', block: 'VII', status: 'completo', prereqs: ['normados', 'hilbert', 'lp'],
     summary: 'Norma de operador, espacio dual, representación de Riesz en Hilbert.',
     refs: [X(EXTERNAL.kreyszigFA, 'caps. 2–3', 'operadores acotados, dual, Riesz', 'La biblioteca no contiene un texto de análisis funcional.')] },
-  { id: 'teoremas_af', title: 'Hahn–Banach, Banach–Steinhaus, aplicación abierta', block: 'VII', status: 'planificado', prereqs: ['operadores'],
+  { id: 'teoremas_af', title: 'Hahn–Banach, Banach–Steinhaus, aplicación abierta', block: 'VII', status: 'completo', prereqs: ['operadores', 'completitud', 'nucleos'],
     summary: 'Los tres principios fundamentales y su uso (p. ej., existencia de funciones continuas con serie de Fourier divergente).',
     refs: [X(EXTERNAL.kreyszigFA, 'cap. 4', 'teoremas fundamentales de espacios normados'), X(EXTERNAL.brezis, 'caps. 1–2', 'Hahn–Banach, Baire, Banach–Steinhaus, gráfico cerrado')] },
   { id: 'espectral', title: 'Operadores compactos, autoadjuntos y teorema espectral', block: 'VII', status: 'planificado', prereqs: ['operadores'],

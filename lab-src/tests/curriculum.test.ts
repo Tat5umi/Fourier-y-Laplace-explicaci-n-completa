@@ -16,7 +16,7 @@ import { bisectSup, stepsFor, SUP_FAMILIES, SEQ_FAMILIES, lastExceedance, SERIES
   RES_INTEGRALS, residueAtPole, ARG_FAMILIES, windingOfImage, polyRoots,
   L_FAMILIES_T, laplaceTruncated, BROM_FAMILIES, bromwichTruncated, bromwichResidues,
   CONV_PAIRS, convolveAt, valueLimits, ODE_FAMILIES, picardIterates, gronwallSeparation,
-  stepExact, stepRK4, overshootFormula, loopRoots, hurwitz3, neumannErrors } from '../src/curriculum/experiments';
+  stepExact, stepRK4, overshootFormula, loopRoots, hurwitz3, neumannErrors, lambdaOnSignApprox, lebesgueAsymptotic } from '../src/curriculum/experiments';
 import { checkNumber as cn } from '../src/curriculum/check';
 
 describe('Sistema pedagógico: integridad', () => {
@@ -753,5 +753,24 @@ describe('fase VII: operadores y serie de Neumann', () => {
     expect(cn(ex('operadores', 'op-e3').check as any, '0.5').correct).toBe(false);
     expect(cn(ex('operadores', 'op-e6').check as any, '4').correct).toBe(true);
     expect(cn(ex('operadores', 'op-e6').check as any, '2').correct).toBe(false);
+  });
+});
+
+describe('fase VII: teoremas fundamentales', () => {
+  const ex = (u: string, id: string) => UNITS.find((x) => x.id === u)!.exercises.find((e) => e.id === id)!;
+  it('Λ_N f_N con |f_N| ≤ 1 casi alcanza L_N, y L_N − (4/π²) log N → 1,27', () => {
+    expect(lebesgueConstant(1)).toBeCloseTo(1 / 3 + (2 * Math.sqrt(3)) / Math.PI, 5);
+    expect(lebesgueConstant(100)).toBeCloseTo(3.1388, 3);
+    for (const N of [5, 20, 100]) {
+      const a = lambdaOnSignApprox(N), L = lebesgueConstant(N);
+      expect(a).toBeLessThanOrEqual(L + 1e-9); expect(a).toBeGreaterThan(0.97 * L);
+    }
+    expect(lebesgueConstant(500) - lebesgueAsymptotic(500)).toBeCloseTo(1.27, 1);
+    expect(lambdaOnSignApprox(200)).toBeGreaterThan(lambdaOnSignApprox(20) + 0.8);
+  });
+  it('respuestas', () => {
+    expect(cn(ex('teoremas_af', 'af-e3').check as any, '1.436').correct).toBe(true);
+    expect(cn(ex('teoremas_af', 'af-e6').check as any, '3.14').correct).toBe(true);
+    expect(cn(ex('teoremas_af', 'af-e6').check as any, '1.87').correct).toBe(false);
   });
 });

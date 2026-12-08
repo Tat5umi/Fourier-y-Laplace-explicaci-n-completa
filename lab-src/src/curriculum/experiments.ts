@@ -883,3 +883,12 @@ export function neumannErrors(kernel: NeumannKernel, lambda: number, K = 30, n =
   }
   return { s, exact, errs, last: sum };
 }
+
+// ---------------------------------------------------------------- Banach–Steinhaus: Λ_N f = S_N f(0)
+const dirichletAt = (N: number, x: number) => (Math.abs(x) < 1e-12 ? 2 * N + 1 : Math.sin((N + 0.5) * x) / Math.sin(x / 2));
+/** Λ_N f_N con f_N = tanh(D_N/ε): continua, |f_N| ≤ 1, casi el signo de D_N. */
+export function lambdaOnSignApprox(N: number, eps = 0.05) {
+  const M = 2 * Math.max(400, 80 * (N + 1)) + 1;
+  return integralSimpson((x) => { const d = dirichletAt(N, x); return Math.tanh(d / eps) * d; }, 0, Math.PI, M) / Math.PI;
+}
+export const lebesgueAsymptotic = (N: number) => (4 / (Math.PI * Math.PI)) * Math.log(N);

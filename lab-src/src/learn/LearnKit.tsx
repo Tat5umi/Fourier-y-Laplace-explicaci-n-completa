@@ -27,7 +27,7 @@ import { SUP_FAMILIES, bisectSup, stepsFor, SEQ_FAMILIES, lastExceedance, tailOs
   RES_INTEGRALS, residueAtPole, ARG_FAMILIES, windingOfImage, polyRoots, cdiv,
   L_FAMILIES_T, laplaceTruncated, BROM_FAMILIES, bromwichTruncated, bromwichResidues,
   CONV_PAIRS, convolveAt, valueLimits, ODE_FAMILIES, picardIterates, gronwallSeparation,
-  stepExact, stepRK4, overshootFormula, loopRoots, hurwitz3, neumannErrors } from '../curriculum/experiments';
+  stepExact, stepRK4, overshootFormula, loopRoots, hurwitz3, neumannErrors, lambdaOnSignApprox, lebesgueAsymptotic } from '../curriculum/experiments';
 
 // ---------------------------------------------------------------- referencias
 const VERIF: Record<Ref['verified'], { label: string; title: string }> = {
@@ -199,7 +199,7 @@ export function ExperimentPanel({ x }: { x: Experiment }) {
       <dl className="exp-meta">
         <dt>Qué se estudia</dt><dd><Md as="span">{x.studies}</Md></dd><dt>Hipótesis del cálculo</dt><dd><Md as="span">{x.hypotheses}</Md></dd><dt>Qué puedes cambiar</dt><dd><Md as="span">{x.params}</Md></dd><dt>Qué se espera ver</dt><dd><Md as="span">{x.expected}</Md></dd>
       </dl>
-      {x.id === 'supremo' ? <SupWidget /> : x.id === 'sucesion' ? <SeqWidget /> : x.id === 'serie' ? <SeriesWidget /> : x.id === 'metricas' ? <MetricWidget /> : x.id === 'delta' ? <DeltaWidget /> : x.id === 'uniforme' ? <UniformWidget /> : x.id === 'derivada' ? <DiffWidget /> : x.id === 'riemann' ? <DarbouxWidget /> : x.id === 'intercambio' ? <InterchangeWidget /> : x.id === 'potencias' ? <PowerWidget /> : x.id === 'compacidad' ? <CoverWidget /> : x.id === 'contraccion' ? <FixedPointWidget /> : x.id === 'aproximacion' ? <ApproxWidget /> : x.id === 'medidacero' ? <NullSetWidget /> : x.id === 'lebesgue' ? <LayerWidget /> : x.id === 'convergencia' ? <ConvergenceWidget /> : x.id === 'fubini' ? <FubiniWidget /> : x.id === 'normas' ? <NormsWidget /> : x.id === 'hilbert' ? <HilbertWidget /> : x.id === 'parseval' ? <ParsevalWidget /> : x.id === 'nucleos' ? <KernelsWidget /> : x.id === 'transformada' ? <TransformWidget /> : x.id === 'plancherel' ? <PlancherelWidget /> : x.id === 'dft' ? <DftWidget /> : x.id === 'distribuciones' ? <DistWidget /> : x.id === 'complejos' ? <ComplexWidget /> : x.id === 'cauchyriemann' ? <CRWidget /> : x.id === 'contorno' ? <ContourWidget /> : x.id === 'laurent' ? <LaurentWidget /> : x.id === 'residuos' ? <ResiduesWidget /> : x.id === 'argumento' ? <ArgumentWidget /> : x.id === 'laplace' ? <LaplaceWidget /> : x.id === 'bromwich' ? <BromwichWidget /> : x.id === 'convolucion' ? <ConvolutionWidget /> : x.id === 'edo' ? <PicardWidget /> : x.id === 'transferencia' ? <TransferWidget /> : x.id === 'neumann' ? <NeumannWidget /> : <LpWidget />}
+      {x.id === 'supremo' ? <SupWidget /> : x.id === 'sucesion' ? <SeqWidget /> : x.id === 'serie' ? <SeriesWidget /> : x.id === 'metricas' ? <MetricWidget /> : x.id === 'delta' ? <DeltaWidget /> : x.id === 'uniforme' ? <UniformWidget /> : x.id === 'derivada' ? <DiffWidget /> : x.id === 'riemann' ? <DarbouxWidget /> : x.id === 'intercambio' ? <InterchangeWidget /> : x.id === 'potencias' ? <PowerWidget /> : x.id === 'compacidad' ? <CoverWidget /> : x.id === 'contraccion' ? <FixedPointWidget /> : x.id === 'aproximacion' ? <ApproxWidget /> : x.id === 'medidacero' ? <NullSetWidget /> : x.id === 'lebesgue' ? <LayerWidget /> : x.id === 'convergencia' ? <ConvergenceWidget /> : x.id === 'fubini' ? <FubiniWidget /> : x.id === 'normas' ? <NormsWidget /> : x.id === 'hilbert' ? <HilbertWidget /> : x.id === 'parseval' ? <ParsevalWidget /> : x.id === 'nucleos' ? <KernelsWidget /> : x.id === 'transformada' ? <TransformWidget /> : x.id === 'plancherel' ? <PlancherelWidget /> : x.id === 'dft' ? <DftWidget /> : x.id === 'distribuciones' ? <DistWidget /> : x.id === 'complejos' ? <ComplexWidget /> : x.id === 'cauchyriemann' ? <CRWidget /> : x.id === 'contorno' ? <ContourWidget /> : x.id === 'laurent' ? <LaurentWidget /> : x.id === 'residuos' ? <ResiduesWidget /> : x.id === 'argumento' ? <ArgumentWidget /> : x.id === 'laplace' ? <LaplaceWidget /> : x.id === 'bromwich' ? <BromwichWidget /> : x.id === 'convolucion' ? <ConvolutionWidget /> : x.id === 'edo' ? <PicardWidget /> : x.id === 'transferencia' ? <TransferWidget /> : x.id === 'neumann' ? <NeumannWidget /> : x.id === 'baire' ? <BaireWidget /> : <LpWidget />}
       <dl className="exp-meta">
         <dt>Conclusión válida</dt><dd><Md as="span">{x.conclusion}</Md></dd>
         <dt className="warn-dt">Lo que la simulación no permite concluir</dt><dd><Md as="span">{x.cannotConclude}</Md></dd>
@@ -1414,6 +1414,36 @@ function NeumannWidget() {
       <table className="metrics"><tbody>
         <tr><th>error con 30 términos</th><td>{r.errs[30].toExponential(2)}</td><td className="note">{ker === 'fredholm' ? (Math.abs(lam) < 3 ? `razón |λ|/3 = ${(lam / 3).toFixed(3)}: converge` : `|λ|/3 = ${(lam / 3).toFixed(3)} ≥ 1: diverge, aunque la ecuación tiene solución`) : 'converge para todo λ (radio espectral 0)'}</td></tr>
         <tr><th>f(1) exacta</th><td>{r.exact[r.exact.length - 1].toFixed(5)}</td><td className="note">suma parcial: {r.last[r.last.length - 1].toPrecision(6)}</td></tr>
+      </tbody></table>
+    </div>
+  );
+}
+
+function BaireWidget() {
+  const [N, setN] = useState(50), t = theme();
+  const Ns = [1, 2, 5, 10, 20, 50, 100, 200, 500];
+  const L = useMemo(() => Ns.map(lebesgueConstant), []);
+  const act = useMemo(() => Ns.map((n) => lambdaOnSignApprox(n)), []);
+  const xs = useMemo(() => Array.from({ length: 801 }, (_, i) => -Math.PI + (2 * Math.PI * i) / 800), []);
+  const D = (x: number) => (Math.abs(x) < 1e-12 ? 2 * N + 1 : Math.sin((N + 0.5) * x) / Math.sin(x / 2));
+  return (
+    <div className="widget">
+      <div className="row3"><label className="select">N<select value={N} onChange={(e) => setN(+e.target.value)}>{[5, 10, 20, 50].map((v) => <option key={v} value={v}>{v}</option>)}</select></label></div>
+      <p className="note"><Tex tex={'\\Lambda_N f=S_Nf(0)=\\frac1{2\\pi}\\int_{-\\pi}^{\\pi}f\\,D_N,\\qquad \\|\\Lambda_N\\|=L_N,\\qquad f_N=\\tanh(D_N/0{,}05)'} /></p>
+      <div className="row2">
+        <Plot ariaLabel="núcleo de Dirichlet y función de prueba" height={250} data={[
+          { x: xs, y: xs.map((x) => D(x) / (2 * N + 1)), mode: 'lines', name: 'D_N/(2N+1)', line: { color: t.axis } },
+          { x: xs, y: xs.map((x) => Math.tanh(D(x) / 0.05)), mode: 'lines', name: 'f_N (continua, |f_N| ≤ 1)', line: { color: t.c1 } }]}
+          layout={{ xaxis: { title: 'x' } }} />
+        <Plot ariaLabel="constantes de Lebesgue" height={250} data={[
+          { x: Ns, y: L, mode: 'lines+markers', name: 'L_N', line: { color: t.c1 } },
+          { x: Ns, y: act, mode: 'markers', name: 'Λ_N f_N', marker: { color: t.c3, size: 7 } },
+          { x: Ns, y: Ns.map((n) => lebesgueAsymptotic(n) + 1.27), mode: 'lines', name: '(4/π²) log N + 1,27', line: { color: t.axis, dash: 'dot' } }]}
+          layout={{ xaxis: { title: 'N', type: 'log' } }} />
+      </div>
+      <table className="metrics"><tbody>
+        <tr><th>L(N) con N = {N}</th><td>{lebesgueConstant(N).toFixed(4)}</td><td className="note">Λ_N f_N = {lambdaOnSignApprox(N).toFixed(4)}</td></tr>
+        <tr><th>L_500 − (4/π²) log 500</th><td>{(L[8] - lebesgueAsymptotic(500)).toFixed(4)}</td><td className="note">tiende a una constante ≈ 1,27</td></tr>
       </tbody></table>
     </div>
   );
