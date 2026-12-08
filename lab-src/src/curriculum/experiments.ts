@@ -1080,3 +1080,26 @@ export function measuredResponse(filter: 'rc' | 'ideal', w: number) {
   return { mag: Math.hypot(c, sn), phase: Math.atan2(sn, c) };
 }
 export const absIntegral = (filter: 'rc' | 'ideal', T: number) => filter === 'rc' ? 1 - Math.exp(-T / RC_TAU) : 2 * integralSimpson((t) => Math.abs(idealImpulse(t)), 0, T, 2 * Math.ceil(T * 200) + 1);
+
+// ---------------------------------------------------------------- muestreo, aliasing y ventanas
+export const sincN = (u: number) => (Math.abs(u) < 1e-12 ? 1 : Math.sin(Math.PI * u) / (Math.PI * u));
+export function aliasFreq(f0: number, fs: number) { const m = Math.round(f0 / fs); return Math.abs(f0 - m * fs); }
+/** Reconstrucción de Shannon de cos(2π f0 t) muestreado a fs con las muestras |k| ≤ K. */
+export function shannonCos(f0: number, fs: number, t: number, K = 400) {
+  const T = 1 / fs; let s = 0; for (let k = -K; k <= K; k++) s += Math.cos(2 * Math.PI * f0 * k * T) * sincN((t - k * T) / T); return s;
+}
+export type WindowKind = 'rect' | 'hann';
+export const windowFn = (kind: WindowKind, n: number, N: number) => (kind === 'rect' ? 1 : Math.sin((Math.PI * n) / N) ** 2);
+/** |DFT| en dB (normalizado al máximo) de N muestras de cos(2π·bin·n/N) con ventana, rellenadas a M. */
+export function windowedSpectrum(kind: WindowKind, bin: number, N = 64, M = 1024) {
+  const x: Cplx[] = Array.from({ length: M }, (_, n) => ({ re: n < N ? windowFn(kind, n, N) * Math.cos((2 * Math.PI * bin * n) / N) : 0, im: 0 }));
+  const X = fftRecursive(x).X.slice(0, M / 2).map((z) => Math.hypot(z.re, z.im));
+  const mx = Math.max(...X); return X.map((v) => 20 * Math.log10(Math.max(v / mx, 1e-12)));
+}
+/** Lóbulo lateral máximo (dB) del espectro de la propia ventana. */
+export function peakSidelobe(kind: WindowKind, N = 64, M = 8192) {
+  const x: Cplx[] = Array.from({ length: M }, (_, n) => ({ re: n < N ? windowFn(kind, n, N) : 0, im: 0 }));
+  const X = fftRecursive(x).X.slice(0, M / 2).map((z) => Math.hypot(z.re, z.im)); const mx = X[0];
+  let i = 1; while (i < X.length - 1 && !(X[i] <= X[i - 1] && X[i] <= X[i + 1])) i++; // primer mínimo
+  return 20 * Math.log10(Math.max(...X.slice(i)) / mx);
+}

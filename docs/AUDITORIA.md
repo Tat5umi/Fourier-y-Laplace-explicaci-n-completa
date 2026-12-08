@@ -947,6 +947,33 @@ El teorema de Paley–Wiener se cita sin prueba.
 
 **Pruebas:** 207/207.
 
+## 7z. Bloque XI: muestreo, aliasing y ventanas
+
+**Unidad nueva:** `muestreo`. Total: 47 unidades.
+- Teoremas:
+  - el espectro de las muestras es la periodización (por coeficientes de Fourier);
+  - Whittaker–Shannon en PW_B, con convergencia en L² y uniforme;
+  - las sinc trasladadas son una base ortonormal;
+  - frecuencia alias;
+  - fuga espectral: si w^{(k)} es de variación acotada, entonces |ŵ| = O(f^{−k−1}). Rectangular: k = 0; Hann: k = 2.
+- Experimento `muestreo`:
+  - La reconstrucción de Shannon de un tono submuestreado coincide con cos(2πf_a t), con error ~2·10⁻⁵ por la truncación.
+  - Lóbulos laterales medidos: −13,25 dB (rectangular) y −31,47 dB (Hann).
+- **Corrección:** en el primer borrador el enunciado de la fuga decía «C^k» y asignaba k = 1 a Hann, lo que habría dado 1/f². Lo reformulé con la regularidad correcta (w′ absolutamente continua, w″ de variación acotada; k = 2, que da 1/f³).
+
+**Bibliografía**
+- Oppenheim §7.1–7.3, pp. 514–531.
+- Osgood cap. 5, comprobado en el texto (impresa = PDF − 6):
+  - III, pp. 212–215;
+  - transformada de III, pp. 216–218;
+  - muestreo e interpolación, pp. 222–228;
+  - ortonormalidad de las sinc, pp. 229–230;
+  - problemas del muestreo, pp. 236–245.
+- Osgood deduce Shannon con distribuciones sin tratar la convergencia; aquí se prueba.
+- Brigham, caps. 6 y 9: solo por el índice.
+
+**Pruebas:** 209/209.
+
 ## 8. Pendiente (fases siguientes)
 
 1. Señales: promediado de Welch, señal analítica (Hilbert), wavelets.

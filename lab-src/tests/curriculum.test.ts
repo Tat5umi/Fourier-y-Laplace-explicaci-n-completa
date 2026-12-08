@@ -20,7 +20,7 @@ import { bisectSup, stepsFor, SUP_FAMILIES, SEQ_FAMILIES, lastExceedance, SERIES
   jacobiEigen, greenSpectrum, greenKernel, SPEC_FUNCS, spectralReconstruction, SL_PROBLEMS, slEigenvalues, slEigenfunction, robinExact,
   PDE_DATA, sineCoeffs, heatSol, waveSol, dalembert, heatL2, waveEnergy, erfNum, poissonStep, heatStep, poissonLaplacian,
   heatExplicit, amplification, thomas, fem1d, femBar, barExact, barExactD, barFlux,
-  rcH, idealStep, sineIntegral, measuredResponse, absIntegral } from '../src/curriculum/experiments';
+  rcH, idealStep, sineIntegral, measuredResponse, absIntegral, aliasFreq, shannonCos, windowedSpectrum, peakSidelobe, sincN } from '../src/curriculum/experiments';
 import { checkNumber as cn } from '../src/curriculum/check';
 
 describe('Sistema pedagógico: integridad', () => {
@@ -952,5 +952,23 @@ describe('fase XI: sistemas LTI', () => {
     expect(cn(ex('lti', 'lt-e3').check as any, '0.4472').correct).toBe(true);
     expect(cn(ex('lti', 'lt-e3').check as any, '0.3333').correct).toBe(false);
     expect(cn(ex('lti', 'lt-e6').check as any, '1.0895').correct).toBe(true);
+  });
+});
+
+describe('fase XI: muestreo y ventanas', () => {
+  const ex = (u: string, id: string) => UNITS.find((x) => x.id === u)!.exercises.find((e) => e.id === id)!;
+  it('alias, reconstrucción de Shannon y ventanas', () => {
+    expect(aliasFreq(7, 10)).toBe(3); expect(aliasFreq(13, 10)).toBe(3); expect(aliasFreq(18, 10)).toBe(2); expect(aliasFreq(4, 10)).toBe(4);
+    for (const [f0, fs] of [[3, 10], [7, 10], [13, 16]]) for (const tt of [0.31, 0.5, 0.77]) expect(shannonCos(f0, fs, tt, 2000)).toBeCloseTo(Math.cos(2 * Math.PI * aliasFreq(f0, fs) * tt), 2);
+    expect(peakSidelobe('rect')).toBeCloseTo(-13.26, 1); expect(peakSidelobe('hann')).toBeCloseTo(-31.47, 1);
+    const r = windowedSpectrum('rect', 10.3), h = windowedSpectrum('hann', 10.3);
+    const far = (s: number[]) => Math.max(...s.slice(16 * 30, 16 * 31)); expect(far(h)).toBeLessThan(far(r) - 30);
+    // energía por muestras de sinc con T = 1/2
+    let e = 0; for (let k = -20000; k <= 20000; k++) e += 0.5 * sincN(k / 2) ** 2; expect(e).toBeCloseTo(1, 4);
+  });
+  it('respuestas', () => {
+    expect(cn(ex('muestreo', 'mu-e3').check as any, '3').correct).toBe(true);
+    expect(cn(ex('muestreo', 'mu-e3').check as any, '7').correct).toBe(false);
+    expect(cn(ex('muestreo', 'mu-e6').check as any, '-31.5').correct).toBe(true);
   });
 });

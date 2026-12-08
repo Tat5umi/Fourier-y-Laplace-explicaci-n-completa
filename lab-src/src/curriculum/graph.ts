@@ -196,7 +196,7 @@ export const CONCEPTS: Concept[] = [
   { id: 'lti', title: 'Sistemas LTI, respuesta impulsional y filtros', block: 'XI', status: 'completo', prereqs: ['transformada_l1', 'distribuciones', 'laplace_edo', 'plancherel'],
     summary: 'Convolución como sistema LTI, respuesta en frecuencia, filtros ideales y causales.',
     refs: [R('oppenheim', 'caps. 2–6', 'sistemas LTI, series y transformadas, filtrado'), R('osgood', 'cap. 7', 'sistemas LTI', 'indice', 'complementaria')] },
-  { id: 'muestreo', title: 'Muestreo, aliasing y ventanas', block: 'XI', status: 'planificado', prereqs: ['dft', 'distribuciones'],
+  { id: 'muestreo', title: 'Muestreo, aliasing y ventanas', block: 'XI', status: 'completo', prereqs: ['dft', 'distribuciones', 'plancherel', 'lti'],
     summary: 'Teorema de muestreo, fuga espectral, ventanas, resolución.',
     labs: [{ href: '#/senales', label: 'Señales' }],
     refs: [R('oppenheim', 'cap. 7 (§7.1–7.3)', 'muestreo y aliasing'), R('osgood', 'cap. 5', 'III, muestreo e interpolación'), R('brigham', 'cap. 9', 'aplicaciones de la FFT', 'indice', 'complementaria')] },
