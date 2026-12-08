@@ -27,7 +27,7 @@ import { SUP_FAMILIES, bisectSup, stepsFor, SEQ_FAMILIES, lastExceedance, tailOs
   RES_INTEGRALS, residueAtPole, ARG_FAMILIES, windingOfImage, polyRoots, cdiv,
   L_FAMILIES_T, laplaceTruncated, BROM_FAMILIES, bromwichTruncated, bromwichResidues,
   CONV_PAIRS, convolveAt, valueLimits, ODE_FAMILIES, picardIterates, gronwallSeparation,
-  stepExact, stepRK4, overshootFormula, loopRoots, hurwitz3, neumannErrors, lambdaOnSignApprox, lebesgueAsymptotic, greenSpectrum, SPEC_FUNCS, spectralReconstruction, SL_PROBLEMS, slEigenvalues, slEigenfunction, robinExact, PDE_DATA, sineCoeffs, heatSol, waveSol, dalembert, heatL2, waveEnergy, poissonStep, heatStep, poissonLaplacian, heatKernel, poissonHalf, heatExplicit, amplification, fem1d, femBar, barExact, barExactD, barP, barFlux, rcH, rcImpulse, idealImpulse, idealStep, rcStep, measuredResponse, absIntegral, IDEAL_W, aliasFreq, shannonCos, windowedSpectrum, peakSidelobe } from '../curriculum/experiments';
+  stepExact, stepRK4, overshootFormula, loopRoots, hurwitz3, neumannErrors, lambdaOnSignApprox, lebesgueAsymptotic, greenSpectrum, SPEC_FUNCS, spectralReconstruction, SL_PROBLEMS, slEigenvalues, slEigenfunction, robinExact, PDE_DATA, sineCoeffs, heatSol, waveSol, dalembert, heatL2, waveEnergy, poissonStep, heatStep, poissonLaplacian, heatKernel, poissonHalf, heatExplicit, amplification, fem1d, femBar, barExact, barExactD, barP, barFlux, rcH, rcImpulse, idealImpulse, idealStep, rcStep, measuredResponse, absIntegral, IDEAL_W, aliasFreq, shannonCos, windowedSpectrum, peakSidelobe, arProcess, welch, ratioStd, arPSD } from '../curriculum/experiments';
 
 // ---------------------------------------------------------------- referencias
 const VERIF: Record<Ref['verified'], { label: string; title: string }> = {
@@ -199,7 +199,7 @@ export function ExperimentPanel({ x }: { x: Experiment }) {
       <dl className="exp-meta">
         <dt>Qué se estudia</dt><dd><Md as="span">{x.studies}</Md></dd><dt>Hipótesis del cálculo</dt><dd><Md as="span">{x.hypotheses}</Md></dd><dt>Qué puedes cambiar</dt><dd><Md as="span">{x.params}</Md></dd><dt>Qué se espera ver</dt><dd><Md as="span">{x.expected}</Md></dd>
       </dl>
-      {x.id === 'supremo' ? <SupWidget /> : x.id === 'sucesion' ? <SeqWidget /> : x.id === 'serie' ? <SeriesWidget /> : x.id === 'metricas' ? <MetricWidget /> : x.id === 'delta' ? <DeltaWidget /> : x.id === 'uniforme' ? <UniformWidget /> : x.id === 'derivada' ? <DiffWidget /> : x.id === 'riemann' ? <DarbouxWidget /> : x.id === 'intercambio' ? <InterchangeWidget /> : x.id === 'potencias' ? <PowerWidget /> : x.id === 'compacidad' ? <CoverWidget /> : x.id === 'contraccion' ? <FixedPointWidget /> : x.id === 'aproximacion' ? <ApproxWidget /> : x.id === 'medidacero' ? <NullSetWidget /> : x.id === 'lebesgue' ? <LayerWidget /> : x.id === 'convergencia' ? <ConvergenceWidget /> : x.id === 'fubini' ? <FubiniWidget /> : x.id === 'normas' ? <NormsWidget /> : x.id === 'hilbert' ? <HilbertWidget /> : x.id === 'parseval' ? <ParsevalWidget /> : x.id === 'nucleos' ? <KernelsWidget /> : x.id === 'transformada' ? <TransformWidget /> : x.id === 'plancherel' ? <PlancherelWidget /> : x.id === 'dft' ? <DftWidget /> : x.id === 'distribuciones' ? <DistWidget /> : x.id === 'complejos' ? <ComplexWidget /> : x.id === 'cauchyriemann' ? <CRWidget /> : x.id === 'contorno' ? <ContourWidget /> : x.id === 'laurent' ? <LaurentWidget /> : x.id === 'residuos' ? <ResiduesWidget /> : x.id === 'argumento' ? <ArgumentWidget /> : x.id === 'laplace' ? <LaplaceWidget /> : x.id === 'bromwich' ? <BromwichWidget /> : x.id === 'convolucion' ? <ConvolutionWidget /> : x.id === 'edo' ? <PicardWidget /> : x.id === 'transferencia' ? <TransferWidget /> : x.id === 'neumann' ? <NeumannWidget /> : x.id === 'baire' ? <BaireWidget /> : x.id === 'espectral' ? <SpectralWidget /> : x.id === 'sturm' ? <SturmWidget /> : x.id === 'calorondas' ? <HeatWaveWidget /> : x.id === 'green' ? <GreenWidget /> : x.id === 'numerico' ? <NumericWidget /> : x.id === 'sobolev' ? <SobolevWidget /> : x.id === 'lti' ? <LtiWidget /> : x.id === 'muestreo' ? <SamplingWidget /> : <LpWidget />}
+      {x.id === 'supremo' ? <SupWidget /> : x.id === 'sucesion' ? <SeqWidget /> : x.id === 'serie' ? <SeriesWidget /> : x.id === 'metricas' ? <MetricWidget /> : x.id === 'delta' ? <DeltaWidget /> : x.id === 'uniforme' ? <UniformWidget /> : x.id === 'derivada' ? <DiffWidget /> : x.id === 'riemann' ? <DarbouxWidget /> : x.id === 'intercambio' ? <InterchangeWidget /> : x.id === 'potencias' ? <PowerWidget /> : x.id === 'compacidad' ? <CoverWidget /> : x.id === 'contraccion' ? <FixedPointWidget /> : x.id === 'aproximacion' ? <ApproxWidget /> : x.id === 'medidacero' ? <NullSetWidget /> : x.id === 'lebesgue' ? <LayerWidget /> : x.id === 'convergencia' ? <ConvergenceWidget /> : x.id === 'fubini' ? <FubiniWidget /> : x.id === 'normas' ? <NormsWidget /> : x.id === 'hilbert' ? <HilbertWidget /> : x.id === 'parseval' ? <ParsevalWidget /> : x.id === 'nucleos' ? <KernelsWidget /> : x.id === 'transformada' ? <TransformWidget /> : x.id === 'plancherel' ? <PlancherelWidget /> : x.id === 'dft' ? <DftWidget /> : x.id === 'distribuciones' ? <DistWidget /> : x.id === 'complejos' ? <ComplexWidget /> : x.id === 'cauchyriemann' ? <CRWidget /> : x.id === 'contorno' ? <ContourWidget /> : x.id === 'laurent' ? <LaurentWidget /> : x.id === 'residuos' ? <ResiduesWidget /> : x.id === 'argumento' ? <ArgumentWidget /> : x.id === 'laplace' ? <LaplaceWidget /> : x.id === 'bromwich' ? <BromwichWidget /> : x.id === 'convolucion' ? <ConvolutionWidget /> : x.id === 'edo' ? <PicardWidget /> : x.id === 'transferencia' ? <TransferWidget /> : x.id === 'neumann' ? <NeumannWidget /> : x.id === 'baire' ? <BaireWidget /> : x.id === 'espectral' ? <SpectralWidget /> : x.id === 'sturm' ? <SturmWidget /> : x.id === 'calorondas' ? <HeatWaveWidget /> : x.id === 'green' ? <GreenWidget /> : x.id === 'numerico' ? <NumericWidget /> : x.id === 'sobolev' ? <SobolevWidget /> : x.id === 'lti' ? <LtiWidget /> : x.id === 'muestreo' ? <SamplingWidget /> : x.id === 'welch' ? <WelchWidget /> : <LpWidget />}
       <dl className="exp-meta">
         <dt>Conclusión válida</dt><dd><Md as="span">{x.conclusion}</Md></dd>
         <dt className="warn-dt">Lo que la simulación no permite concluir</dt><dd><Md as="span">{x.cannotConclude}</Md></dd>
@@ -1724,6 +1724,35 @@ function SamplingWidget() {
         <tr><th>frecuencia alias</th><td>{fa} Hz</td><td className="note">{f0 < fs / 2 ? 'sin aliasing' : `f₀ = ${f0} > f_s/2 = ${fs / 2}: se pliega`}</td></tr>
         <tr><th>máx |reconstrucción − cos(2π f_a t)|</th><td>{err.toExponential(2)}</td><td className="note">400 muestras a cada lado (truncación)</td></tr>
         <tr><th>lóbulo lateral máximo</th><td>{(win === 'rect' ? sl.rect : sl.hann).toFixed(2)} dB</td><td className="note">rectangular {sl.rect.toFixed(2)} · Hann {sl.hann.toFixed(2)}</td></tr>
+      </tbody></table>
+    </div>
+  );
+}
+
+function WelchWidget() {
+  const [K, setK] = useState(16), [win, setWin] = useState<'rect' | 'hann'>('rect'), t = theme();
+  const y = useMemo(() => arProcess(4096), []);
+  const raw = useMemo(() => welch(y, 1, 'rect'), [y]);
+  const est = useMemo(() => welch(y, K, win), [y, K, win]);
+  const st = ratioStd(est.fs, est.est), stRaw = ratioStd(raw.fs, raw.est);
+  const fine = Array.from({ length: 200 }, (_, i) => 0.0025 + i * 0.0025);
+  const db = (v: number) => 10 * Math.log10(Math.max(v, 1e-12));
+  return (
+    <div className="widget">
+      <div className="row3">
+        <label className="select">segmentos K<select value={K} onChange={(e) => setK(+e.target.value)}>{[1, 4, 16, 64, 256].map((v) => <option key={v} value={v}>{v}</option>)}</select></label>
+        <label className="select">ventana<select value={win} onChange={(e) => setWin(e.target.value as 'rect' | 'hann')}><option value="rect">rectangular</option><option value="hann">Hann</option></select></label>
+      </div>
+      <p className="note"><Tex tex={'y[n]=0{,}9\\,y[n-1]+x[n],\\qquad S(f)=\\frac{1}{1-1{,}8\\cos 2\\pi f+0{,}81},\\qquad N=4096=K\\cdot L'} /></p>
+      <Plot ariaLabel="periodograma y Welch" height={260} data={[
+        { x: raw.fs, y: raw.est.map(db), mode: 'lines', name: 'periodograma (K = 1)', line: { color: t.muted, width: 1 } },
+        { x: est.fs, y: est.est.map(db), mode: 'lines+markers', name: `Welch, K = ${K}`, line: { color: t.c1 }, marker: { size: 3 } },
+        { x: fine, y: fine.map((f) => db(arPSD(f))), mode: 'lines', name: 'S exacta', line: { color: t.axis, dash: 'dash' } }]}
+        layout={{ xaxis: { title: 'f (ciclos/muestra)' }, yaxis: { title: 'dB' } }} />
+      <table className="metrics"><tbody>
+        <tr><th>desv. típica de Ŝ/S (f ≥ 0,05)</th><td>{st.std.toFixed(3)}</td><td className="note">teórica 1/√K = {(1 / Math.sqrt(K)).toFixed(3)}{win === 'hann' ? ' (Hann: algo mayor)' : ''}</td></tr>
+        <tr><th>media de Ŝ/S</th><td>{st.mean.toFixed(3)}</td><td className="note">≈ 1 lejos del pico</td></tr>
+        <tr><th>Ŝ en el primer bin / S</th><td>{(est.est[0] / arPSD(est.fs[0])).toFixed(3)}</td><td className="note">f = {est.fs[0].toFixed(4)}: sesgo por el pico (resolución 1/L = {(K / 4096).toFixed(4)}); periodograma: desv. {stRaw.std.toFixed(2)}</td></tr>
       </tbody></table>
     </div>
   );

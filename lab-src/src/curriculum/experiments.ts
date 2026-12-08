@@ -1103,3 +1103,23 @@ export function peakSidelobe(kind: WindowKind, N = 64, M = 8192) {
   let i = 1; while (i < X.length - 1 && !(X[i] <= X[i - 1] && X[i] <= X[i + 1])) i++; // primer mínimo
   return 20 * Math.log10(Math.max(...X.slice(i)) / mx);
 }
+
+// ---------------------------------------------------------------- densidad espectral y Welch
+export function mulberry32(seed: number) { let a = seed >>> 0; return () => { a = (a + 0x6d2b79f5) >>> 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+export function gaussianNoise(n: number, seed = 12345) { const r = mulberry32(seed), out: number[] = []; while (out.length < n) { const u = Math.max(r(), 1e-300), v = r(), m = Math.sqrt(-2 * Math.log(u)); out.push(m * Math.cos(2 * Math.PI * v), m * Math.sin(2 * Math.PI * v)); } return out.slice(0, n); }
+export const AR_A = 0.9;
+export const arPSD = (f: number) => 1 / (1 - 2 * AR_A * Math.cos(2 * Math.PI * f) + AR_A * AR_A);
+export function arProcess(N: number, seed = 12345, burn = 500) { const x = gaussianNoise(N + burn, seed); const y: number[] = []; let prev = 0; for (const v of x) { prev = AR_A * prev + v; y.push(prev); } return y.slice(burn); }
+/** Welch con K segmentos disjuntos de longitud L = N/K (potencia de 2) y ventana; devuelve f_k = k/L, k = 1..L/2−1. */
+export function welch(y: number[], K: number, kind: WindowKind = 'rect') {
+  const N = y.length, L = Math.floor(N / K), w = Array.from({ length: L }, (_, n) => windowFn(kind, n, L));
+  const U = w.reduce((s, v) => s + v * v, 0) / L, acc = new Array(L).fill(0);
+  for (let i = 0; i < K; i++) {
+    const seg: Cplx[] = Array.from({ length: L }, (_, n) => ({ re: w[n] * y[i * L + n], im: 0 }));
+    fftRecursive(seg).X.forEach((z, k) => { acc[k] += (z.re * z.re + z.im * z.im) / (L * U); });
+  }
+  const fs: number[] = [], est: number[] = [];
+  for (let k = 1; k < L / 2; k++) { fs.push(k / L); est.push(acc[k] / K); }
+  return { fs, est };
+}
+export function ratioStd(fs: number[], est: number[], fmin = 0.05) { const r = fs.map((f, i) => (f >= fmin ? est[i] / arPSD(f) : NaN)).filter((v) => !Number.isNaN(v)); const m = r.reduce((a, b) => a + b, 0) / r.length; return { mean: m, std: Math.sqrt(r.reduce((a, b) => a + (b - m) ** 2, 0) / r.length) }; }

@@ -20,7 +20,8 @@ import { bisectSup, stepsFor, SUP_FAMILIES, SEQ_FAMILIES, lastExceedance, SERIES
   jacobiEigen, greenSpectrum, greenKernel, SPEC_FUNCS, spectralReconstruction, SL_PROBLEMS, slEigenvalues, slEigenfunction, robinExact,
   PDE_DATA, sineCoeffs, heatSol, waveSol, dalembert, heatL2, waveEnergy, erfNum, poissonStep, heatStep, poissonLaplacian,
   heatExplicit, amplification, thomas, fem1d, femBar, barExact, barExactD, barFlux,
-  rcH, idealStep, sineIntegral, measuredResponse, absIntegral, aliasFreq, shannonCos, windowedSpectrum, peakSidelobe, sincN } from '../src/curriculum/experiments';
+  rcH, idealStep, sineIntegral, measuredResponse, absIntegral, aliasFreq, shannonCos, windowedSpectrum, peakSidelobe, sincN,
+  gaussianNoise, arProcess, welch, ratioStd, arPSD } from '../src/curriculum/experiments';
 import { checkNumber as cn } from '../src/curriculum/check';
 
 describe('Sistema pedagógico: integridad', () => {
@@ -970,5 +971,26 @@ describe('fase XI: muestreo y ventanas', () => {
     expect(cn(ex('muestreo', 'mu-e3').check as any, '3').correct).toBe(true);
     expect(cn(ex('muestreo', 'mu-e3').check as any, '7').correct).toBe(false);
     expect(cn(ex('muestreo', 'mu-e6').check as any, '-31.5').correct).toBe(true);
+  });
+});
+
+describe('fase XI: densidad espectral y Welch', () => {
+  const ex = (u: string, id: string) => UNITS.find((x) => x.id === u)!.exercises.find((e) => e.id === id)!;
+  it('ruido gaussiano, periodograma inconsistente y Welch 1/√K', () => {
+    const g = gaussianNoise(200000, 7); const m = g.reduce((a, b) => a + b, 0) / g.length, v = g.reduce((a, b) => a + (b - m) ** 2, 0) / g.length;
+    expect(Math.abs(m)).toBeLessThan(0.01); expect(v).toBeCloseTo(1, 1);
+    const y = arProcess(4096);
+    const r1 = ratioStd(...Object.values(welch(y, 1)) as [number[], number[]]);
+    expect(r1.std).toBeGreaterThan(0.75); expect(r1.std).toBeLessThan(1.3);
+    for (const K of [16, 64]) { const r = ratioStd(...Object.values(welch(y, K)) as [number[], number[]]); expect(r.std).toBeGreaterThan(0.6 / Math.sqrt(K)); expect(r.std).toBeLessThan(1.6 / Math.sqrt(K)); expect(r.mean).toBeCloseTo(1, 0); }
+    // con ruido blanco: E P = σ² y Var P = σ⁴ en la rejilla (promedio sobre frecuencias)
+    const x = gaussianNoise(8192, 99); const p = welch(x, 1).est; const mp = p.reduce((a, b) => a + b, 0) / p.length, vp = p.reduce((a, b) => a + (b - mp) ** 2, 0) / p.length;
+    expect(mp).toBeCloseTo(1, 1); expect(vp).toBeGreaterThan(0.8); expect(vp).toBeLessThan(1.2);
+    expect(arPSD(0)).toBeCloseTo(100, 10);
+  });
+  it('respuestas', () => {
+    expect(cn(ex('psd', 'psd-e3').check as any, '4').correct).toBe(true);
+    expect(cn(ex('psd', 'psd-e3').check as any, '2').correct).toBe(false);
+    expect(cn(ex('psd', 'psd-e6').check as any, '0.25').correct).toBe(true);
   });
 });

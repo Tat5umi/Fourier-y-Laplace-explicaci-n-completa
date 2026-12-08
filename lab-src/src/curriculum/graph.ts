@@ -200,7 +200,7 @@ export const CONCEPTS: Concept[] = [
     summary: 'Teorema de muestreo, fuga espectral, ventanas, resolución.',
     labs: [{ href: '#/senales', label: 'Señales' }],
     refs: [R('oppenheim', 'cap. 7 (§7.1–7.3)', 'muestreo y aliasing'), R('osgood', 'cap. 5', 'III, muestreo e interpolación'), R('brigham', 'cap. 9', 'aplicaciones de la FFT', 'indice', 'complementaria')] },
-  { id: 'psd', title: 'Densidad espectral de potencia y Welch', block: 'XI', status: 'planificado', prereqs: ['muestreo'],
+  { id: 'psd', title: 'Densidad espectral de potencia y Welch', block: 'XI', status: 'completo', prereqs: ['muestreo', 'dft', 'densidad'],
     summary: 'Periodograma, su varianza, promediado de Welch.',
     refs: [X(EXTERNAL.welch, 'artículo original', 'método de Welch', 'Brigham sólo lo cita en bibliografía.')] },
   { id: 'hilbert_t', title: 'Transformada de Hilbert y señal analítica', block: 'XI', status: 'planificado', prereqs: ['distribuciones', 'lti'],

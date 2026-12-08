@@ -974,6 +974,28 @@ El teorema de Paley–Wiener se cita sin prueba.
 
 **Pruebas:** 209/209.
 
+## 7aa. Bloque XI: densidad espectral y Welch
+
+**Unidad nueva:** `psd`. Total: 48 unidades.
+- Teoremas:
+  - Wiener–Khinchin para medias móviles;
+  - la media del periodograma es S ∗ Fejér (asintóticamente insesgado);
+  - el periodograma es inconsistente: Var = σ⁴ en la rejilla (ruido gaussiano, χ²₂);
+  - Welch: varianza σ⁴/K a cambio de resolución 1/L.
+- Experimento `welch`: AR(1) con a = 0,9 y N = 4096.
+
+| K | Desviación de Ŝ/S medida | Teórica |
+|---|---|---|
+| 1 | 0,998 | 1 |
+| 16 | 0,233 | 0,25 |
+| 64 | 0,128 | 0,125 |
+
+  - Con K = 64 y ventana rectangular, la media sube a 1,13 lejos del pico. Es fuga desde el pico de S(0) = 100, el sesgo que predice el teorema; con Hann disminuye.
+
+**Limitación bibliográfica.** La biblioteca no trata la estimación espectral; Brigham solo cita a Cooley–Lewis–Welch. Cito el artículo de Welch (1967) sin comprobar páginas. Las pruebas son del laboratorio y se limitan a procesos de media móvil y ruido gaussiano.
+
+**Pruebas:** 211/211.
+
 ## 8. Pendiente (fases siguientes)
 
 1. Señales: promediado de Welch, señal analítica (Hilbert), wavelets.
