@@ -865,3 +865,21 @@ export const overshootFormula = (zeta: number) => Math.exp((-zeta * Math.PI) / M
 /** Raíces de s³ + 3s² + 3s + 1 + K y su máxima parte real. */
 export function loopRoots(K: number) { const r = polyRoots([1 + K, 3, 3, 1]); return { roots: r, maxRe: Math.max(...r.map((z) => z[0])) }; }
 export const hurwitz3 = (a: number, b: number, c: number) => a > 0 && b > 0 && c > 0 && a * b > c;
+
+// ---------------------------------------------------------------- operadores: serie de Neumann
+export type NeumannKernel = 'fredholm' | 'volterra';
+/** Sumas parciales f_k = Σ_{j≤k} (λK)^j 1 en una malla de n+1 nodos de [0, 1]; devuelve el error máximo frente a la exacta para cada k. */
+export function neumannErrors(kernel: NeumannKernel, lambda: number, K = 30, n = 200) {
+  const h = 1 / n, s = Array.from({ length: n + 1 }, (_, i) => i * h);
+  const apply = (f: number[]) => {
+    if (kernel === 'fredholm') { let I = 0; for (let i = 0; i <= n; i++) I += (i === 0 || i === n ? 0.5 : 1) * s[i] * f[i]; I *= h; return s.map((x) => x * I); }
+    const out = [0]; for (let i = 1; i <= n; i++) out.push(out[i - 1] + (h / 2) * (f[i - 1] + f[i])); return out;
+  };
+  const exact = s.map((x) => (kernel === 'fredholm' ? 1 + lambda * x * (0.5 / (1 - lambda / 3)) : Math.exp(lambda * x)));
+  let term = s.map(() => 1), sum = term.slice(); const errs: number[] = [];
+  for (let k = 0; k <= K; k++) {
+    errs.push(Math.max(...sum.map((v, i) => Math.abs(v - exact[i]))));
+    term = apply(term).map((v) => lambda * v); sum = sum.map((v, i) => v + term[i]);
+  }
+  return { s, exact, errs, last: sum };
+}

@@ -743,6 +743,18 @@ Playwright sin errores de KaTeX ni desbordamiento en escritorio y móvil, claro 
 
 **Pruebas:** 185/185. Incluyen 300 polinomios cúbicos aleatorios en los que el criterio de Hurwitz se compara con las raíces calculadas.
 
+## 7q. Bloque VII: operadores acotados, dual y Riesz
+
+**Unidad nueva:** `operadores`. Total: 38 unidades.
+- Teoremas: B(X, Y) es de Banach, serie de Neumann (en la versión con Σ‖Tᵏ‖ < ∞), dual de ℓᵖ, representación de Riesz, existencia y norma del adjunto (‖T*T‖ = ‖T‖²).
+- Experimento `neumann`: serie de Neumann para f − λKf = 1.
+  - Núcleo de Fredholm st: razón |λ|/3; diverge si λ = 4, aunque haya solución.
+  - Núcleo de Volterra: converge para todo λ.
+
+**Limitación bibliográfica.** La biblioteca no tiene un texto de análisis funcional. Cito Kreyszig (*Introductory Functional Analysis*) y Brezis solo por capítulo o sección, sin números de teorema, porque no pude comprobarlos contra el texto. Todas las pruebas son del laboratorio.
+
+**Pruebas:** 187/187.
+
 ## 8. Pendiente (fases siguientes)
 
 1. Señales: promediado de Welch, señal analítica (Hilbert), wavelets.

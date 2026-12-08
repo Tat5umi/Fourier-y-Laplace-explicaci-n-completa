@@ -121,7 +121,7 @@ export const CONCEPTS: Concept[] = [
     refs: [R('stein', 'cap. 7 §1', 'análisis de Fourier en ℤ(N), FFT'), R('brigham', 'caps. 6 y 8', 'DFT y FFT'), R('osgood', 'cap. 6', 'DFT', 'indice', 'complementaria')] },
 
   // ------------------------------------------------------------ VII. Análisis funcional
-  { id: 'operadores', title: 'Operadores lineales acotados y dualidad', block: 'VII', status: 'planificado', prereqs: ['normados', 'hilbert'],
+  { id: 'operadores', title: 'Operadores lineales acotados y dualidad', block: 'VII', status: 'completo', prereqs: ['normados', 'hilbert', 'lp'],
     summary: 'Norma de operador, espacio dual, representación de Riesz en Hilbert.',
     refs: [X(EXTERNAL.kreyszigFA, 'caps. 2–3', 'operadores acotados, dual, Riesz', 'La biblioteca no contiene un texto de análisis funcional.')] },
   { id: 'teoremas_af', title: 'Hahn–Banach, Banach–Steinhaus, aplicación abierta', block: 'VII', status: 'planificado', prereqs: ['operadores'],

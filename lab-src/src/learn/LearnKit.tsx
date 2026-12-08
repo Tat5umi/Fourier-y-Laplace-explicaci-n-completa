@@ -27,7 +27,7 @@ import { SUP_FAMILIES, bisectSup, stepsFor, SEQ_FAMILIES, lastExceedance, tailOs
   RES_INTEGRALS, residueAtPole, ARG_FAMILIES, windingOfImage, polyRoots, cdiv,
   L_FAMILIES_T, laplaceTruncated, BROM_FAMILIES, bromwichTruncated, bromwichResidues,
   CONV_PAIRS, convolveAt, valueLimits, ODE_FAMILIES, picardIterates, gronwallSeparation,
-  stepExact, stepRK4, overshootFormula, loopRoots, hurwitz3 } from '../curriculum/experiments';
+  stepExact, stepRK4, overshootFormula, loopRoots, hurwitz3, neumannErrors } from '../curriculum/experiments';
 
 // ---------------------------------------------------------------- referencias
 const VERIF: Record<Ref['verified'], { label: string; title: string }> = {
@@ -199,7 +199,7 @@ export function ExperimentPanel({ x }: { x: Experiment }) {
       <dl className="exp-meta">
         <dt>Qué se estudia</dt><dd><Md as="span">{x.studies}</Md></dd><dt>Hipótesis del cálculo</dt><dd><Md as="span">{x.hypotheses}</Md></dd><dt>Qué puedes cambiar</dt><dd><Md as="span">{x.params}</Md></dd><dt>Qué se espera ver</dt><dd><Md as="span">{x.expected}</Md></dd>
       </dl>
-      {x.id === 'supremo' ? <SupWidget /> : x.id === 'sucesion' ? <SeqWidget /> : x.id === 'serie' ? <SeriesWidget /> : x.id === 'metricas' ? <MetricWidget /> : x.id === 'delta' ? <DeltaWidget /> : x.id === 'uniforme' ? <UniformWidget /> : x.id === 'derivada' ? <DiffWidget /> : x.id === 'riemann' ? <DarbouxWidget /> : x.id === 'intercambio' ? <InterchangeWidget /> : x.id === 'potencias' ? <PowerWidget /> : x.id === 'compacidad' ? <CoverWidget /> : x.id === 'contraccion' ? <FixedPointWidget /> : x.id === 'aproximacion' ? <ApproxWidget /> : x.id === 'medidacero' ? <NullSetWidget /> : x.id === 'lebesgue' ? <LayerWidget /> : x.id === 'convergencia' ? <ConvergenceWidget /> : x.id === 'fubini' ? <FubiniWidget /> : x.id === 'normas' ? <NormsWidget /> : x.id === 'hilbert' ? <HilbertWidget /> : x.id === 'parseval' ? <ParsevalWidget /> : x.id === 'nucleos' ? <KernelsWidget /> : x.id === 'transformada' ? <TransformWidget /> : x.id === 'plancherel' ? <PlancherelWidget /> : x.id === 'dft' ? <DftWidget /> : x.id === 'distribuciones' ? <DistWidget /> : x.id === 'complejos' ? <ComplexWidget /> : x.id === 'cauchyriemann' ? <CRWidget /> : x.id === 'contorno' ? <ContourWidget /> : x.id === 'laurent' ? <LaurentWidget /> : x.id === 'residuos' ? <ResiduesWidget /> : x.id === 'argumento' ? <ArgumentWidget /> : x.id === 'laplace' ? <LaplaceWidget /> : x.id === 'bromwich' ? <BromwichWidget /> : x.id === 'convolucion' ? <ConvolutionWidget /> : x.id === 'edo' ? <PicardWidget /> : x.id === 'transferencia' ? <TransferWidget /> : <LpWidget />}
+      {x.id === 'supremo' ? <SupWidget /> : x.id === 'sucesion' ? <SeqWidget /> : x.id === 'serie' ? <SeriesWidget /> : x.id === 'metricas' ? <MetricWidget /> : x.id === 'delta' ? <DeltaWidget /> : x.id === 'uniforme' ? <UniformWidget /> : x.id === 'derivada' ? <DiffWidget /> : x.id === 'riemann' ? <DarbouxWidget /> : x.id === 'intercambio' ? <InterchangeWidget /> : x.id === 'potencias' ? <PowerWidget /> : x.id === 'compacidad' ? <CoverWidget /> : x.id === 'contraccion' ? <FixedPointWidget /> : x.id === 'aproximacion' ? <ApproxWidget /> : x.id === 'medidacero' ? <NullSetWidget /> : x.id === 'lebesgue' ? <LayerWidget /> : x.id === 'convergencia' ? <ConvergenceWidget /> : x.id === 'fubini' ? <FubiniWidget /> : x.id === 'normas' ? <NormsWidget /> : x.id === 'hilbert' ? <HilbertWidget /> : x.id === 'parseval' ? <ParsevalWidget /> : x.id === 'nucleos' ? <KernelsWidget /> : x.id === 'transformada' ? <TransformWidget /> : x.id === 'plancherel' ? <PlancherelWidget /> : x.id === 'dft' ? <DftWidget /> : x.id === 'distribuciones' ? <DistWidget /> : x.id === 'complejos' ? <ComplexWidget /> : x.id === 'cauchyriemann' ? <CRWidget /> : x.id === 'contorno' ? <ContourWidget /> : x.id === 'laurent' ? <LaurentWidget /> : x.id === 'residuos' ? <ResiduesWidget /> : x.id === 'argumento' ? <ArgumentWidget /> : x.id === 'laplace' ? <LaplaceWidget /> : x.id === 'bromwich' ? <BromwichWidget /> : x.id === 'convolucion' ? <ConvolutionWidget /> : x.id === 'edo' ? <PicardWidget /> : x.id === 'transferencia' ? <TransferWidget /> : x.id === 'neumann' ? <NeumannWidget /> : <LpWidget />}
       <dl className="exp-meta">
         <dt>Conclusión válida</dt><dd><Md as="span">{x.conclusion}</Md></dd>
         <dt className="warn-dt">Lo que la simulación no permite concluir</dt><dd><Md as="span">{x.cannotConclude}</Md></dd>
@@ -1393,6 +1393,27 @@ function TransferWidget() {
         <tr><th>máx |RK4 − exacta|</th><td>{diff.toExponential(2)}</td><td className="note">paso 0,01</td></tr>
         <tr><th>sobreimpulso medido</th><td>{Mp.toFixed(4)}</td><td className="note">e^(−ζπ/√(1−ζ²)) = {overshootFormula(zeta).toFixed(4)}</td></tr>
         <tr><th>K = {K}: máx Re de las raíces</th><td>{lr.maxRe.toFixed(4)}</td><td className="note">Hurwitz (9 {'>'} 1 + K): {hurwitz3(3, 3, 1 + K) ? 'estable' : 'no estable'}</td></tr>
+      </tbody></table>
+    </div>
+  );
+}
+
+function NeumannWidget() {
+  const [ker, setKer] = useState<'fredholm' | 'volterra'>('fredholm'), [lam, setLam] = useState(2), t = theme();
+  const r = useMemo(() => neumannErrors(ker, lam), [ker, lam]);
+  const ks = r.errs.map((_, k) => k);
+  return (
+    <div className="widget">
+      <div className="row3">
+        <label className="select">núcleo<select value={ker} onChange={(e) => setKer(e.target.value as 'fredholm' | 'volterra')}><option value="fredholm">Fredholm k(s, t) = st</option><option value="volterra">Volterra k = 1 si t {'<'} s</option></select></label>
+        <label className="select">λ<select value={lam} onChange={(e) => setLam(+e.target.value)}>{[1, 2, 2.9, 4, 10].map((v) => <option key={v} value={v}>{v}</option>)}</select></label>
+      </div>
+      <p className="note"><Tex tex={ker === 'fredholm' ? 'f-\\lambda\\int_0^1 st\\,f(t)\\,dt=1,\\quad \\|K\\|=\\tfrac13' : 'f-\\lambda\\int_0^s f(t)\\,dt=1,\\quad f=e^{\\lambda s},\\ \\|V^k\\|=\\tfrac1{k!}'} /></p>
+      <Plot ariaLabel="error de la serie de Neumann" height={250} data={[{ x: ks, y: r.errs.map((e) => Math.min(Math.max(e, 1e-13), 1e8)), mode: 'lines+markers', name: 'máx |f_k − f|', line: { color: t.c1 } }]}
+        layout={{ xaxis: { title: 'k (términos)' }, yaxis: { type: 'log' } }} />
+      <table className="metrics"><tbody>
+        <tr><th>error con 30 términos</th><td>{r.errs[30].toExponential(2)}</td><td className="note">{ker === 'fredholm' ? (Math.abs(lam) < 3 ? `razón |λ|/3 = ${(lam / 3).toFixed(3)}: converge` : `|λ|/3 = ${(lam / 3).toFixed(3)} ≥ 1: diverge, aunque la ecuación tiene solución`) : 'converge para todo λ (radio espectral 0)'}</td></tr>
+        <tr><th>f(1) exacta</th><td>{r.exact[r.exact.length - 1].toFixed(5)}</td><td className="note">suma parcial: {r.last[r.last.length - 1].toPrecision(6)}</td></tr>
       </tbody></table>
     </div>
   );

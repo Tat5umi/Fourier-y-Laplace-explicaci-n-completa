@@ -16,7 +16,7 @@ import { bisectSup, stepsFor, SUP_FAMILIES, SEQ_FAMILIES, lastExceedance, SERIES
   RES_INTEGRALS, residueAtPole, ARG_FAMILIES, windingOfImage, polyRoots,
   L_FAMILIES_T, laplaceTruncated, BROM_FAMILIES, bromwichTruncated, bromwichResidues,
   CONV_PAIRS, convolveAt, valueLimits, ODE_FAMILIES, picardIterates, gronwallSeparation,
-  stepExact, stepRK4, overshootFormula, loopRoots, hurwitz3 } from '../src/curriculum/experiments';
+  stepExact, stepRK4, overshootFormula, loopRoots, hurwitz3, neumannErrors } from '../src/curriculum/experiments';
 import { checkNumber as cn } from '../src/curriculum/check';
 
 describe('Sistema pedagógico: integridad', () => {
@@ -732,5 +732,26 @@ describe('fase IX: Laplace en EDO', () => {
     expect(cn(ex('laplace_edo', 'le-e6').check as any, '1.163').correct).toBe(false);
     // ejemplo 5: ζ para 10 % de sobreimpulso
     const z = Math.log(10) / Math.sqrt(Math.PI ** 2 + Math.log(10) ** 2); expect(overshootFormula(z)).toBeCloseTo(0.1, 10); expect(z).toBeCloseTo(0.591, 3);
+  });
+});
+
+describe('fase VII: operadores y serie de Neumann', () => {
+  const ex = (u: string, id: string) => UNITS.find((x) => x.id === u)!.exercises.find((e) => e.id === id)!;
+  it('Neumann: Fredholm converge con razón |λ|/3 y diverge si |λ| ≥ 3; Volterra converge siempre', () => {
+    const a = neumannErrors('fredholm', 2); expect(a.errs[30]).toBeLessThan(1e-4);
+    const ratio = a.errs[8] / a.errs[7]; expect(ratio).toBeCloseTo(2 / 3, 2);
+    const b = neumannErrors('fredholm', 4); expect(b.errs[30]).toBeGreaterThan(b.errs[10]);
+    expect(b.exact[200]).toBeCloseTo(1 + 4 * (0.5 / (1 - 4 / 3)), 10);
+    const v = neumannErrors('volterra', 10, 60); expect(v.errs[5] / Math.exp(10)).toBeGreaterThan(0.1);
+    expect(v.errs[60] / Math.exp(10)).toBeLessThan(1e-2); expect(neumannErrors('volterra', 1, 30).errs[30]).toBeLessThan(1e-5);
+  });
+  it('normas y respuestas', () => {
+    // ‖K‖ = 1/3: Kf = ⟨f,u⟩u; con f = u se alcanza
+    const n = 2000, h = 1 / n; let uu = 0; for (let i = 0; i <= n; i++) uu += (i === 0 || i === n ? 0.5 : 1) * (i * h) ** 2; uu *= h;
+    expect(uu).toBeCloseTo(1 / 3, 6);
+    expect(cn(ex('operadores', 'op-e3').check as any, '0.33333').correct).toBe(true);
+    expect(cn(ex('operadores', 'op-e3').check as any, '0.5').correct).toBe(false);
+    expect(cn(ex('operadores', 'op-e6').check as any, '4').correct).toBe(true);
+    expect(cn(ex('operadores', 'op-e6').check as any, '2').correct).toBe(false);
   });
 });
