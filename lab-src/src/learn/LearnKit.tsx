@@ -27,7 +27,7 @@ import { SUP_FAMILIES, bisectSup, stepsFor, SEQ_FAMILIES, lastExceedance, tailOs
   RES_INTEGRALS, residueAtPole, ARG_FAMILIES, windingOfImage, polyRoots, cdiv,
   L_FAMILIES_T, laplaceTruncated, BROM_FAMILIES, bromwichTruncated, bromwichResidues,
   CONV_PAIRS, convolveAt, valueLimits, ODE_FAMILIES, picardIterates, gronwallSeparation,
-  stepExact, stepRK4, overshootFormula, loopRoots, hurwitz3, neumannErrors, lambdaOnSignApprox, lebesgueAsymptotic, greenSpectrum, SPEC_FUNCS, spectralReconstruction, SL_PROBLEMS, slEigenvalues, slEigenfunction, robinExact } from '../curriculum/experiments';
+  stepExact, stepRK4, overshootFormula, loopRoots, hurwitz3, neumannErrors, lambdaOnSignApprox, lebesgueAsymptotic, greenSpectrum, SPEC_FUNCS, spectralReconstruction, SL_PROBLEMS, slEigenvalues, slEigenfunction, robinExact, PDE_DATA, sineCoeffs, heatSol, waveSol, dalembert, heatL2, waveEnergy } from '../curriculum/experiments';
 
 // ---------------------------------------------------------------- referencias
 const VERIF: Record<Ref['verified'], { label: string; title: string }> = {
@@ -199,7 +199,7 @@ export function ExperimentPanel({ x }: { x: Experiment }) {
       <dl className="exp-meta">
         <dt>Qué se estudia</dt><dd><Md as="span">{x.studies}</Md></dd><dt>Hipótesis del cálculo</dt><dd><Md as="span">{x.hypotheses}</Md></dd><dt>Qué puedes cambiar</dt><dd><Md as="span">{x.params}</Md></dd><dt>Qué se espera ver</dt><dd><Md as="span">{x.expected}</Md></dd>
       </dl>
-      {x.id === 'supremo' ? <SupWidget /> : x.id === 'sucesion' ? <SeqWidget /> : x.id === 'serie' ? <SeriesWidget /> : x.id === 'metricas' ? <MetricWidget /> : x.id === 'delta' ? <DeltaWidget /> : x.id === 'uniforme' ? <UniformWidget /> : x.id === 'derivada' ? <DiffWidget /> : x.id === 'riemann' ? <DarbouxWidget /> : x.id === 'intercambio' ? <InterchangeWidget /> : x.id === 'potencias' ? <PowerWidget /> : x.id === 'compacidad' ? <CoverWidget /> : x.id === 'contraccion' ? <FixedPointWidget /> : x.id === 'aproximacion' ? <ApproxWidget /> : x.id === 'medidacero' ? <NullSetWidget /> : x.id === 'lebesgue' ? <LayerWidget /> : x.id === 'convergencia' ? <ConvergenceWidget /> : x.id === 'fubini' ? <FubiniWidget /> : x.id === 'normas' ? <NormsWidget /> : x.id === 'hilbert' ? <HilbertWidget /> : x.id === 'parseval' ? <ParsevalWidget /> : x.id === 'nucleos' ? <KernelsWidget /> : x.id === 'transformada' ? <TransformWidget /> : x.id === 'plancherel' ? <PlancherelWidget /> : x.id === 'dft' ? <DftWidget /> : x.id === 'distribuciones' ? <DistWidget /> : x.id === 'complejos' ? <ComplexWidget /> : x.id === 'cauchyriemann' ? <CRWidget /> : x.id === 'contorno' ? <ContourWidget /> : x.id === 'laurent' ? <LaurentWidget /> : x.id === 'residuos' ? <ResiduesWidget /> : x.id === 'argumento' ? <ArgumentWidget /> : x.id === 'laplace' ? <LaplaceWidget /> : x.id === 'bromwich' ? <BromwichWidget /> : x.id === 'convolucion' ? <ConvolutionWidget /> : x.id === 'edo' ? <PicardWidget /> : x.id === 'transferencia' ? <TransferWidget /> : x.id === 'neumann' ? <NeumannWidget /> : x.id === 'baire' ? <BaireWidget /> : x.id === 'espectral' ? <SpectralWidget /> : x.id === 'sturm' ? <SturmWidget /> : <LpWidget />}
+      {x.id === 'supremo' ? <SupWidget /> : x.id === 'sucesion' ? <SeqWidget /> : x.id === 'serie' ? <SeriesWidget /> : x.id === 'metricas' ? <MetricWidget /> : x.id === 'delta' ? <DeltaWidget /> : x.id === 'uniforme' ? <UniformWidget /> : x.id === 'derivada' ? <DiffWidget /> : x.id === 'riemann' ? <DarbouxWidget /> : x.id === 'intercambio' ? <InterchangeWidget /> : x.id === 'potencias' ? <PowerWidget /> : x.id === 'compacidad' ? <CoverWidget /> : x.id === 'contraccion' ? <FixedPointWidget /> : x.id === 'aproximacion' ? <ApproxWidget /> : x.id === 'medidacero' ? <NullSetWidget /> : x.id === 'lebesgue' ? <LayerWidget /> : x.id === 'convergencia' ? <ConvergenceWidget /> : x.id === 'fubini' ? <FubiniWidget /> : x.id === 'normas' ? <NormsWidget /> : x.id === 'hilbert' ? <HilbertWidget /> : x.id === 'parseval' ? <ParsevalWidget /> : x.id === 'nucleos' ? <KernelsWidget /> : x.id === 'transformada' ? <TransformWidget /> : x.id === 'plancherel' ? <PlancherelWidget /> : x.id === 'dft' ? <DftWidget /> : x.id === 'distribuciones' ? <DistWidget /> : x.id === 'complejos' ? <ComplexWidget /> : x.id === 'cauchyriemann' ? <CRWidget /> : x.id === 'contorno' ? <ContourWidget /> : x.id === 'laurent' ? <LaurentWidget /> : x.id === 'residuos' ? <ResiduesWidget /> : x.id === 'argumento' ? <ArgumentWidget /> : x.id === 'laplace' ? <LaplaceWidget /> : x.id === 'bromwich' ? <BromwichWidget /> : x.id === 'convolucion' ? <ConvolutionWidget /> : x.id === 'edo' ? <PicardWidget /> : x.id === 'transferencia' ? <TransferWidget /> : x.id === 'neumann' ? <NeumannWidget /> : x.id === 'baire' ? <BaireWidget /> : x.id === 'espectral' ? <SpectralWidget /> : x.id === 'sturm' ? <SturmWidget /> : x.id === 'calorondas' ? <HeatWaveWidget /> : <LpWidget />}
       <dl className="exp-meta">
         <dt>Conclusión válida</dt><dd><Md as="span">{x.conclusion}</Md></dd>
         <dt className="warn-dt">Lo que la simulación no permite concluir</dt><dd><Md as="span">{x.cannotConclude}</Md></dd>
@@ -1502,6 +1502,40 @@ function SturmWidget() {
         <tr><th>λ{k} (disparo)</th><td>{ev[k - 1]?.toFixed(5)}</td><td className="note">{P.id === 'variable' ? 'Liouville' : 'exacto'}: {ex[k - 1]?.toFixed(5)}</td></tr>
         <tr><th>ceros interiores de φ{k}</th><td>{cur?.zeros}</td><td className="note">oscilación de Sturm: n − 1 = {k - 1}</td></tr>
         <tr><th>⟨φ₁, φ₂⟩ en L²_r</th><td>{(() => { const h = 1 / 400; return efs[0].phi.reduce((s, v, i) => s + (i === 0 || i === 400 ? 0.5 : 1) * h * P.r(i * h) * v * efs[1].phi[i], 0).toExponential(1); })()}</td><td className="note">ortogonalidad con peso r</td></tr>
+      </tbody></table>
+    </div>
+  );
+}
+
+function HeatWaveWidget() {
+  const [did, setDid] = useState('triangulo'), [tt, setTt] = useState(0.1), t = theme();
+  const D = PDE_DATA.find((q) => q.id === did)!;
+  const b = useMemo(() => sineCoeffs(D.f), [D]);
+  const xs = useMemo(() => Array.from({ length: 201 }, (_, i) => i / 200), []);
+  const heat = xs.map((x) => heatSol(b, x, tt)), wave = xs.map((x) => waveSol(b, x, tt)), dal = xs.map((x) => dalembert(D.f, x, tt));
+  const ts = [0, 0.02, 0.05, 0.1, 0.2, 0.3, 0.5];
+  const maxHeat = ts.map((s) => Math.max(...xs.map((x) => Math.abs(s === 0 ? D.f(x) : heatSol(b, x, s)))));
+  return (
+    <div className="widget">
+      <div className="row3">
+        <label className="select">dato<select value={did} onChange={(e) => setDid(e.target.value)}>{PDE_DATA.map((q) => <option key={q.id} value={q.id}>{q.label}</option>)}</select></label>
+        <label className="select">t<select value={tt} onChange={(e) => setTt(+e.target.value)}>{[0.01, 0.05, 0.1, 0.25, 0.4, 0.75].map((v) => <option key={v} value={v}>{v}</option>)}</select></label>
+      </div>
+      <p className="note"><Tex tex={'u_t=u_{xx}\\quad\\text{frente a}\\quad u_{tt}=u_{xx},\\qquad u(0,t)=u(1,t)=0,\\ u(x,0)=\\varphi,\\ u_t(x,0)=0'} /></p>
+      <div className="row2">
+        <Plot ariaLabel="perfiles en el tiempo t" height={250} data={[
+          { x: xs, y: xs.map(D.f), mode: 'lines', name: 'φ', line: { color: t.muted, dash: 'dot' } },
+          { x: xs, y: heat, mode: 'lines', name: 'calor', line: { color: t.c1 } },
+          { x: xs, y: wave, mode: 'lines', name: 'ondas (serie)', line: { color: t.c3 } },
+          { x: xs, y: dal, mode: 'lines', name: 'd’Alembert', line: { color: t.axis, dash: 'dash', width: 1 } }]}
+          layout={{ xaxis: { title: 'x' } }} />
+        <Plot ariaLabel="máximo del calor según el tiempo" height={250} data={[{ x: ts, y: maxHeat, mode: 'lines+markers', name: 'max |u| (calor)', line: { color: t.c1 } }]}
+          layout={{ xaxis: { title: 't' } }} />
+      </div>
+      <table className="metrics"><tbody>
+        <tr><th>∫u² (calor) en t = {tt}</th><td>{heatL2(b, tt).toFixed(5)}</td><td className="note">en t = 0: {heatL2(b, 0).toFixed(5)} (decrece)</td></tr>
+        <tr><th>energía de la cuerda</th><td>{waveEnergy(b).toFixed(4)}</td><td className="note">{did === 'escalon' ? 'infinita para el escalón: la serie diverge (el dato no es H¹)' : 'constante en t'}</td></tr>
+        <tr><th>máx |serie − d’Alembert|</th><td>{Math.max(...xs.map((_, i) => Math.abs(wave[i] - dal[i]))).toExponential(2)}</td><td className="note">200 términos</td></tr>
       </tbody></table>
     </div>
   );

@@ -17,7 +17,8 @@ import { bisectSup, stepsFor, SUP_FAMILIES, SEQ_FAMILIES, lastExceedance, SERIES
   L_FAMILIES_T, laplaceTruncated, BROM_FAMILIES, bromwichTruncated, bromwichResidues,
   CONV_PAIRS, convolveAt, valueLimits, ODE_FAMILIES, picardIterates, gronwallSeparation,
   stepExact, stepRK4, overshootFormula, loopRoots, hurwitz3, neumannErrors, lambdaOnSignApprox, lebesgueAsymptotic,
-  jacobiEigen, greenSpectrum, greenKernel, SPEC_FUNCS, spectralReconstruction, SL_PROBLEMS, slEigenvalues, slEigenfunction, robinExact } from '../src/curriculum/experiments';
+  jacobiEigen, greenSpectrum, greenKernel, SPEC_FUNCS, spectralReconstruction, SL_PROBLEMS, slEigenvalues, slEigenfunction, robinExact,
+  PDE_DATA, sineCoeffs, heatSol, waveSol, dalembert, heatL2, waveEnergy } from '../src/curriculum/experiments';
 import { checkNumber as cn } from '../src/curriculum/check';
 
 describe('Sistema pedagógico: integridad', () => {
@@ -830,5 +831,33 @@ describe('fase X: Sturm–Liouville', () => {
     expect(cn(ex('sturm', 'st-e3').check as any, '-3.939').correct).toBe(true);
     expect(cn(ex('sturm', 'st-e3').check as any, '3.939').correct).toBe(false);
     expect(cn(ex('sturm', 'st-e6').check as any, '3').correct).toBe(true);
+  });
+});
+
+describe('fase X: calor y ondas', () => {
+  const ex = (u: string, id: string) => UNITS.find((x) => x.id === u)!.exercises.find((e) => e.id === id)!;
+  const D = (id: string) => PDE_DATA.find((d) => d.id === id)!;
+  it('coeficientes, serie del calor, máximo y energía', () => {
+    const b = sineCoeffs(D('escalon').f); expect(b[0]).toBeCloseTo(4 / Math.PI, 8); expect(b[1]).toBeCloseTo(0, 8);
+    expect(heatSol(b, 0.5, 0.1)).toBeCloseTo(0.47448, 4);
+    const tri = sineCoeffs(D('triangulo').f); expect(tri[0]).toBeCloseTo(8 / Math.PI ** 2, 8);
+    const xs = Array.from({ length: 101 }, (_, i) => i / 100);
+    let prev = Infinity; for (const t of [0.01, 0.05, 0.1, 0.3]) { const m = Math.max(...xs.map((x) => Math.abs(heatSol(tri, x, t)))); expect(m).toBeLessThanOrEqual(prev); expect(m).toBeLessThanOrEqual(1 + 1e-9); prev = m; }
+    expect(heatL2(tri, 0)).toBeCloseTo(1 / 3, 4); expect(heatL2(tri, 0.1)).toBeLessThan(heatL2(tri, 0.05));
+    // energía de la cuerda pulsada: ½∫φ′² = ½·4 = 2
+    expect(waveEnergy(tri)).toBeCloseTo(2, 1);
+  });
+  it('serie de ondas = d’Alembert con extensión impar; periodo 2', () => {
+    for (const id of ['triangulo', 'asimetrico']) {
+      const f = D(id).f, b = sineCoeffs(f);
+      for (const t of [0.1, 0.37, 0.8]) for (const x of [0.13, 0.5, 0.77]) expect(waveSol(b, x, t)).toBeCloseTo(dalembert(f, x, t), 2);
+      for (const x of [0.2, 0.6]) expect(dalembert(f, x, 2)).toBeCloseTo(f(x), 12);
+      for (const x of [0.2, 0.6]) expect(dalembert(f, x, 1)).toBeCloseTo(-f(1 - x), 12);
+    }
+  });
+  it('respuestas', () => {
+    expect(cn(ex('calor_ondas', 'co-e3').check as any, '1.2732').correct).toBe(true);
+    expect(cn(ex('calor_ondas', 'co-e3').check as any, '0.6366').correct).toBe(false);
+    expect(cn(ex('calor_ondas', 'co-e6').check as any, '0.4745').correct).toBe(true);
   });
 });

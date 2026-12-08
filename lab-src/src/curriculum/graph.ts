@@ -177,7 +177,7 @@ export const CONCEPTS: Concept[] = [
   { id: 'sturm', title: 'Problemas de frontera y Sturm–Liouville', block: 'X', status: 'completo', prereqs: ['edo', 'hilbert', 'espectral'],
     summary: 'Autovalores, ortogonalidad de autofunciones, completitud; conexión con el teorema espectral.',
     refs: [R('strauss', 'cap. 4 y cap. 11', 'separación de variables, problemas de autovalores generales'), R('boyce', 'cap. 11, §11.3', 'problemas de Sturm–Liouville (OCR)', 'indice', 'complementaria')] },
-  { id: 'calor_ondas', title: 'Calor, ondas y Laplace por separación de variables', block: 'X', status: 'planificado', prereqs: ['sturm', 'fourier_l2'],
+  { id: 'calor_ondas', title: 'Calor, ondas y Laplace por separación de variables', block: 'X', status: 'completo', prereqs: ['sturm', 'fourier_l2', 'intercambio'],
     summary: 'Soluciones en serie, principio del máximo, energía, d\'Alembert, problema de Dirichlet.',
     labs: [{ href: '#/edp', label: 'EDP' }],
     refs: [R('strauss', 'caps. 2, 4, 5 y 6', 'ondas, difusión, problemas de frontera, series de Fourier, funciones armónicas')] },

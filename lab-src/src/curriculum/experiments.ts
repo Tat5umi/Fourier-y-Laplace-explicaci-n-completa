@@ -980,3 +980,20 @@ export function robinExact(m = 5) {
   for (let i = 0; i < 20000 && out.length < m; i++) { const lo = 1e-6 + i * 0.002, hi = lo + 0.002; if (f(lo) * f(hi) < 0) out.push(bis(f, lo, hi) ** 2); }
   return out;
 }
+
+// ---------------------------------------------------------------- calor y ondas en (0, 1) con Dirichlet
+export const PDE_DATA: { id: string; label: string; f: (x: number) => number }[] = [
+  { id: 'escalon', label: 'escalón: φ = 1', f: () => 1 },
+  { id: 'triangulo', label: 'triángulo centrado (cuerda pulsada)', f: (x) => 1 - Math.abs(2 * x - 1) },
+  { id: 'asimetrico', label: 'triángulo con pico en 0,3', f: (x) => (x < 0.3 ? x / 0.3 : (1 - x) / 0.7) },
+];
+export function sineCoeffs(f: (x: number) => number, N = 200) {
+  return Array.from({ length: N }, (_, k) => 2 * integralSimpson((x) => f(x) * Math.sin((k + 1) * Math.PI * x), 0, 1, 4001));
+}
+export const heatSol = (b: number[], x: number, t: number) => b.reduce((s, bn, k) => s + bn * Math.exp(-(((k + 1) * Math.PI) ** 2) * t) * Math.sin((k + 1) * Math.PI * x), 0);
+export const waveSol = (b: number[], x: number, t: number) => b.reduce((s, bn, k) => s + bn * Math.cos((k + 1) * Math.PI * t) * Math.sin((k + 1) * Math.PI * x), 0);
+export function oddPeriodic(f: (x: number) => number) { return (x: number) => { const y = ((x % 2) + 2) % 2; return y <= 1 ? f(y) : -f(2 - y); }; }
+export function dalembert(f: (x: number) => number, x: number, t: number) { const F = oddPeriodic(f); return 0.5 * (F(x - t) + F(x + t)); }
+/** ∫₀¹ u² para el calor (Parseval) y energía de la cuerda ½∫(u_t² + u_x²) (constante). */
+export const heatL2 = (b: number[], t: number) => 0.5 * b.reduce((s, bn, k) => s + bn * bn * Math.exp(-2 * (((k + 1) * Math.PI) ** 2) * t), 0);
+export const waveEnergy = (b: number[]) => 0.25 * b.reduce((s, bn, k) => s + ((k + 1) * Math.PI) ** 2 * bn * bn, 0);

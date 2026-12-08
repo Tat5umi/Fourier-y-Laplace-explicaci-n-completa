@@ -824,11 +824,39 @@ Playwright sin errores de KaTeX ni desbordamiento en escritorio y móvil, claro 
 
 **Pruebas:** 194/194.
 
+## 7u. Bloque X: calor, ondas y Laplace
+
+**Unidad nueva:** `calor_ondas`. Total: 42 unidades.
+- Teoremas y prueba de cada uno:
+
+| Teorema | Prueba |
+|---|---|
+| Serie del calor: C^∞ para t > 0 y convergencia a φ en L² | Criterio M con el factor e^{−n²π²t} |
+| Máximo débil, unicidad y estabilidad | Perturbación εx² |
+| Energía: decae para el calor y se conserva para las ondas | — |
+| Fórmula de d'Alembert y velocidad finita | Con extensión impar periódica |
+| Propiedad de la media y máximo para armónicas | Laplaciano en polares; no depende de la fórmula de Poisson |
+
+- Experimento `calorondas`: el mismo dato evoluciona con el calor y con las ondas.
+  - La serie de ondas coincide con d'Alembert (error 10⁻³ con 200 términos en la cuerda pulsada).
+  - La energía de la cuerda es 2, igual a ½∫φ′²².
+  - Con el dato escalón, la energía truncada crece con N: el dato no está en H¹.
+
+**Bibliografía**
+- Strauss: §2.1–2.5 (pp. 35–58; máximo en pp. 42–45; tabla comparativa en p. 54), §4.1 (pp. 84–88), §6.1 (pp. 153–156), §6.3 (pp. 169–170).
+- Diferencias:
+  - Strauss deduce la media de la fórmula de Poisson; aquí se obtiene directamente.
+  - Strauss deriva la serie formalmente; aquí se justifica con el criterio M.
+- Schiff, cap. 5, pp. 175–192: EDP con la transformada de Laplace.
+- **Corrección:** u(½; 0,1) = 0,4745, no 0,4757 como en el primer borrador.
+
+**Pruebas:** 197/197.
+
 ## 8. Pendiente (fases siguientes)
 
 1. Señales: promediado de Welch, señal analítica (Hilbert), wavelets.
 2. Laplace: comparación de inversión con datos ruidosos (mal condicionamiento).
-3. Variable compleja (fase VIII): completa. Bloque IX: completo. Bloque VII: completo. Bloque X: hechos `edo` y `sturm`; faltan calor y ondas, Green, numérico y Sobolev. Luego fase IX del plan (EDP 2D y FEM). Después: bloque VII de análisis funcional (operadores, teoremas fundamentales, espectral), Laplace y EDP. Variable compleja: fase VIII.
+3. Variable compleja (fase VIII): completa. Bloque IX: completo. Bloque VII: completo. Bloque X: hechos `edo`, `sturm` y `calor_ondas`; faltan Green, numérico y Sobolev. Luego fase IX del plan (EDP 2D y FEM). Después: bloque VII de análisis funcional (operadores, teoremas fundamentales, espectral), Laplace y EDP. Variable compleja: fase VIII.
 4. EDP: dos dimensiones dependientes del tiempo (calor y ondas en el rectángulo), elementos finitos.
 5. Modo examen: problemas con parámetros aleatorios, corrección automática y pistas graduales.
 6. Entrada matemática visual (MathLive), si las pruebas con usuarios lo justifican.
