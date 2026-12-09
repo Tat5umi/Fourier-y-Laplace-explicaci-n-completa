@@ -203,7 +203,7 @@ export const CONCEPTS: Concept[] = [
   { id: 'psd', title: 'Densidad espectral de potencia y Welch', block: 'XI', status: 'completo', prereqs: ['muestreo', 'dft', 'densidad'],
     summary: 'Periodograma, su varianza, promediado de Welch.',
     refs: [X(EXTERNAL.welch, 'artículo original', 'método de Welch', 'Brigham sólo lo cita en bibliografía.')] },
-  { id: 'hilbert_t', title: 'Transformada de Hilbert y señal analítica', block: 'XI', status: 'planificado', prereqs: ['distribuciones', 'lti'],
+  { id: 'hilbert_t', title: 'Transformada de Hilbert y señal analítica', block: 'XI', status: 'completo', prereqs: ['distribuciones', 'lti', 'plancherel', 'green', 'cauchy'],
     summary: 'Hilbert como filtro, señal analítica, envolvente y frecuencia instantánea.',
     refs: [R('osgood', '§7.11–7.12', 'transformada de Hilbert')] },
   { id: 'wavelets', title: 'Wavelets y análisis tiempo-frecuencia', block: 'XI', status: 'planificado', prereqs: ['plancherel', 'muestreo'],

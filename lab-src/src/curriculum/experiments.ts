@@ -1123,3 +1123,27 @@ export function welch(y: number[], K: number, kind: WindowKind = 'rect') {
   return { fs, est };
 }
 export function ratioStd(fs: number[], est: number[], fmin = 0.05) { const r = fs.map((f, i) => (f >= fmin ? est[i] / arPSD(f) : NaN)).filter((v) => !Number.isNaN(v)); const m = r.reduce((a, b) => a + b, 0) / r.length; return { mean: m, std: Math.sqrt(r.reduce((a, b) => a + (b - m) ** 2, 0) / r.length) }; }
+
+// ---------------------------------------------------------------- transformada de Hilbert por FFT
+export function fftC(x: Cplx[]) { return fftRecursive(x).X; }
+export function ifftC(X: Cplx[]) { const N = X.length; return fftRecursive(X.map((z) => ({ re: z.re, im: -z.im }))).X.map((z) => ({ re: z.re / N, im: -z.im / N })); }
+/** Transformada de Hilbert periódica (multiplicador −i·sgn) de muestras reales; N potencia de 2. */
+export function hilbertFFT(x: number[]) {
+  const N = x.length, X = fftC(x.map((v) => ({ re: v, im: 0 })));
+  const Y = X.map((z, k) => (k === 0 || k === N / 2 ? { re: 0, im: 0 } : k < N / 2 ? { re: z.im, im: -z.re } : { re: -z.im, im: z.re }));
+  return ifftC(Y).map((z) => z.re);
+}
+export const HT_SIGNALS: { id: string; label: string; x: (t: number) => number; env: (t: number) => number; freq: (t: number) => number }[] = [
+  { id: 'am', label: 'AM: (1 + ½cos 2πt)·cos(2π·20t)', x: (t) => (1 + 0.5 * Math.cos(2 * Math.PI * t)) * Math.cos(2 * Math.PI * 20 * t), env: (t) => 1 + 0.5 * Math.cos(2 * Math.PI * t), freq: () => 20 },
+  { id: 'baja', label: 'gaussiana con portadora baja (1,5 Hz)', x: (t) => Math.exp(-(((t - 2) / 0.3) ** 2)) * Math.cos(2 * Math.PI * 1.5 * t), env: (t) => Math.exp(-(((t - 2) / 0.3) ** 2)), freq: () => 1.5 },
+  { id: 'chirp', label: 'chirp: 15 + 5(t − 2) Hz con envolvente de Hann', x: (t) => Math.sin((Math.PI * t) / 4) ** 2 * Math.cos(2 * Math.PI * (15 * t + 2.5 * (t - 2) ** 2)), env: (t) => Math.sin((Math.PI * t) / 4) ** 2, freq: (t) => 15 + 5 * (t - 2) },
+];
+/** Envolvente y frecuencia instantánea; errores máximos en [1, 3]. */
+export function analyticSignal(id: string, N = 4096, L = 4) {
+  const S = HT_SIGNALS.find((q) => q.id === id)!, dt = L / N, ts = Array.from({ length: N }, (_, i) => i * dt);
+  const x = ts.map(S.x), h = hilbertFFT(x), env = x.map((v, i) => Math.hypot(v, h[i]));
+  const ph = x.map((v, i) => Math.atan2(h[i], v)); for (let i = 1; i < N; i++) { while (ph[i] - ph[i - 1] > Math.PI) ph[i] -= 2 * Math.PI; while (ph[i] - ph[i - 1] < -Math.PI) ph[i] += 2 * Math.PI; }
+  const fi = ph.map((_, i) => (i === 0 || i === N - 1 ? NaN : (ph[i + 1] - ph[i - 1]) / (4 * Math.PI * dt)));
+  let eEnv = 0, eFreq = 0; ts.forEach((t, i) => { if (t >= 1 && t <= 3) { eEnv = Math.max(eEnv, Math.abs(env[i] - S.env(t))); if (S.env(t) > 0.05) eFreq = Math.max(eFreq, Math.abs(fi[i] - S.freq(t))); } });
+  return { ts, x, h, env, fi, eEnv, eFreq };
+}

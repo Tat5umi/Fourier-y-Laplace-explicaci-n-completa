@@ -1,0 +1,143 @@
+import type { Unit, Ref } from '../types';
+
+const OS = (where: string, page: string, covers: string, role: Ref['role'] = 'principal', difference?: string): Ref => ({ book: 'osgood', where, page, covers, verified: 'texto', role, difference });
+const SIGNO = 'Osgood define la transformada con el signo opuesto (su multiplicador es i·sgn s); aquí se usa la convención de Stein y la mayoría de textos: multiplicador −i·sgn ξ.';
+
+export const HILBERT_T: Unit = {
+  id: 'hilbert_t', concept: 'hilbert_t', block: 'XI', title: 'Transformada de Hilbert, señal analítica y envolvente',
+  motivation: [
+    'Para una señal real $x(t)=a(t)\\cos\\phi(t)$, ¿qué son la **amplitud instantánea** $a(t)$ y la **frecuencia instantánea** $\\phi\'(t)/2\\pi$? La respuesta de Gabor (1946) fue completar $x$ con una parte imaginaria que «gire»: la **señal analítica** $z=x+i\\mathcal Hx$, cuyo espectro sólo tiene frecuencias positivas. Entonces $a=|z|$ y $\\phi=\\arg z$.',
+    'El operador $\\mathcal H$ es el sistema LTI con respuesta en frecuencia $-i\\operatorname{sgn}\\xi$: desfasa $90^\\circ$ cada componente. Su respuesta al impulso es $\\frac1{\\pi t}$, que no es integrable: hay que interpretarla como **valor principal** (unidad de distribuciones), y el sistema no es BIBO-estable, aunque sí es unitario en $L^2$.',
+    'La misma idea aparece en tres sitios ya vistos: la armónica conjugada (variable compleja), el núcleo de Poisson del semiplano (Green) y la relación entre parte real e imaginaria de la respuesta de un sistema **causal** (Kramers–Kronig).',
+  ],
+  prereqs: [
+    { id: 'distribuciones', why: 'Valor principal de 1/x y su transformada.' },
+    { id: 'lti', why: 'Sistemas como multiplicadores en frecuencia; estabilidad BIBO.' },
+    { id: 'plancherel', why: 'Isometría de L².' },
+  ],
+  goals: {
+    concepts: ['valor principal', 'multiplicador −i·sgn ξ', 'señal analítica', 'envolvente', 'fase y frecuencia instantáneas', 'relaciones de Kramers–Kronig'],
+    results: ['H es unitario en L² y H² = −I', 'el espectro de la señal analítica es unilateral', 'teorema de Bedrosian', 'Kramers–Kronig para sistemas causales', 'H no es acotado en L^∞'],
+    proofs: ['transformada de vp(1/x)', 'Plancherel', 'soportes de convoluciones', 'paridad de la parte causal'],
+    enables: ['modulación y demodulación', 'análisis tiempo-frecuencia (wavelets)'],
+  },
+  notation: ['$\\hat f(\\xi)=\\int f(x)e^{-2\\pi ix\\xi}dx$. $\\mathcal Hf=\\operatorname{vp}\\frac1{\\pi x}*f$, es decir $\\widehat{\\mathcal Hf}=-i\\operatorname{sgn}(\\xi)\\hat f$. $z=f+i\\mathcal Hf$.'],
+  definitions: [
+    { id: 'ht-def', name: 'Transformada de Hilbert; señal analítica', statement: 'Para $f\\in L^2(\\mathbb R)$, $\\mathcal Hf$ es la función con $\\widehat{\\mathcal Hf}(\\xi)=-i\\operatorname{sgn}(\\xi)\\hat f(\\xi)$. Si además $f$ es suave y decae, $\\mathcal Hf(x)=\\frac1\\pi\\lim_{\\varepsilon\\to0}\\int_{|t|>\\varepsilon}\\frac{f(x-t)}tdt$. La **señal analítica** es $z=f+i\\mathcal Hf$; si $z=Ae^{i\\phi}$, $A$ es la **envolvente** y $\\frac{\\phi\'}{2\\pi}$ la **frecuencia instantánea**.', interpretation: ['$\\mathcal H\\cos=\\sin$, $\\mathcal H\\sin=-\\cos$ (en el sentido de distribuciones temperadas).', '$z(t)=2\\int_0^\\infty\\hat f(\\xi)e^{2\\pi i\\xi t}d\\xi$: se quedan sólo las frecuencias positivas, duplicadas.'],
+      refs: [OS('§7.11', '314–316', 'la transformada de Hilbert como sistema LTI; núcleo 1/(πx) como valor principal', 'principal', SIGNO)] },
+  ],
+  theorems: [
+    { id: 'ht-multiplicador', kind: 'teorema', name: 'El núcleo vp(1/πx) tiene transformada −i·sgn ξ', provenance: 'laboratorio', statement: 'Como distribución temperada, $\\widehat{\\operatorname{vp}\\frac1{\\pi x}}=-i\\operatorname{sgn}\\xi$. En consecuencia, para $f\\in\\mathcal S(\\mathbb R)$ las dos definiciones de $\\mathcal H$ coinciden.', hypotheses: ['$f\\in\\mathcal S$'], conclusion: 'multiplicador $-i\\operatorname{sgn}\\xi$', uses: ['dist-tf-ejemplos', 'dist-def'],
+      proof: { goal: 'Usar la transformada del signo de la unidad de distribuciones.', strategy: 'Dualidad: $\\widehat{\\operatorname{sgn}}=\\operatorname{vp}\\frac1{i\\pi\\xi}$.',
+        steps: [
+          { claim: '$\\widehat{\\operatorname{sgn}}(\\xi)=\\frac1{i\\pi}\\operatorname{vp}\\frac1\\xi$.', justification: 'Transformada del signo.', uses: ['dist-tf-ejemplos'] },
+          { claim: 'Aplicando la transformada otra vez y usando $\\hat{\\hat g}(x)=g(-x)$: $\\widehat{\\operatorname{vp}\\frac1x}=i\\pi\\,\\operatorname{sgn}(-\\xi)=-i\\pi\\operatorname{sgn}\\xi$.', justification: 'Inversión en $\\mathcal S\'$; el signo es impar.', uses: ['dist-def'] },
+          { claim: 'Dividiendo por $\\pi$: $\\widehat{\\operatorname{vp}\\frac1{\\pi x}}=-i\\operatorname{sgn}\\xi$; para $f\\in\\mathcal S$, la transformada de la convolución con una distribución temperada es el producto.', justification: 'Convolución en $\\mathcal S\'$.' },
+        ], conclusion: '$|-i\\operatorname{sgn}\\xi|=1$: $\\mathcal H$ no cambia el módulo del espectro, sólo gira la fase $\\mp90^\\circ$.' },
+      refs: [OS('§7.11 y §4.9', '177, 314–315', 'transformada de 1/x y del signo; multiplicador de la transformada de Hilbert', 'principal', SIGNO)] },
+    { id: 'ht-unitario', kind: 'teorema', name: 'H es unitario en L², H² = −I, H* = −H', provenance: 'libro', statement: '$\\|\\mathcal Hf\\|_2=\\|f\\|_2$ si $\\hat f(0)$ no carga masa (siempre en $L^2$), $\\mathcal H^2=-I$, $\\langle\\mathcal Hf,g\\rangle=-\\langle f,\\mathcal Hg\\rangle$, y $\\langle f,\\mathcal Hf\\rangle=0$ para $f$ real.', hypotheses: ['$f,g\\in L^2$'], conclusion: '$\\mathcal H$ unitario y antiautoadjunto', uses: ['pl-unitario', 'ht-multiplicador'],
+      proof: { goal: 'Todo se lee en frecuencia.', strategy: 'Multiplicador de módulo 1, cuadrado $-1$, imaginario puro.',
+        steps: [
+          { claim: '$\\|\\mathcal Hf\\|_2=\\|-i\\operatorname{sgn}\\hat f\\|_2=\\|\\hat f\\|_2=\\|f\\|_2$ ($\\{\\xi=0\\}$ tiene medida nula).', justification: 'Plancherel.', uses: ['pl-unitario'] },
+          { claim: '$(-i\\operatorname{sgn}\\xi)^2=-1$ c.t.p.: $\\mathcal H^2=-I$.', justification: 'Multiplicadores.' },
+          { claim: '$\\langle\\mathcal Hf,g\\rangle=\\langle-i\\operatorname{sgn}\\hat f,\\hat g\\rangle=-\\langle\\hat f,-i\\operatorname{sgn}\\hat g\\rangle$; con $f$ real y $g=f$, $\\langle f,\\mathcal Hf\\rangle$ es real e imaginario puro a la vez: $0$.', justification: 'Plancherel polarizado.', uses: ['ht-multiplicador'] },
+        ], conclusion: '$f$ y $\\mathcal Hf$ son ortogonales con la misma energía: la parte real e imaginaria de la señal analítica están «en cuadratura».' },
+      refs: [OS('§7.11', '316–317', 'H es invertible con H⁻¹ = −H y es una isometría de L²', 'principal', SIGNO)] },
+    { id: 'ht-analitica', kind: 'teorema', name: 'La señal analítica tiene espectro unilateral y se extiende al semiplano superior', provenance: 'laboratorio', statement: 'Si $f\\in L^2$ es real, $\\hat z=2\\hat f\\mathbf 1_{\\xi>0}$, $\\operatorname{Re}z=f$, y $z(t+iy)=2\\int_0^\\infty\\hat f(\\xi)e^{2\\pi i\\xi(t+iy)}d\\xi$ es holomorfa en $y>0$ y tiende a $z$ en $L^2$ cuando $y\\to0^+$. Su parte real es la extensión armónica de $f$ por el núcleo de Poisson, y $\\mathcal Hf$ es el valor en la frontera de la armónica conjugada.', hypotheses: ['$f\\in L^2$ real'], conclusion: 'espectro en $\\xi\\ge0$; holomorfía en el semiplano', uses: ['ht-multiplicador', 'ca-morera', 'gr-semiplano'],
+      proof: { goal: 'Sumar multiplicadores y verificar holomorfía bajo la integral.', strategy: '$1+i(-i\\operatorname{sgn}\\xi)=1+\\operatorname{sgn}\\xi$.',
+        steps: [
+          { claim: '$\\hat z=\\hat f+i(-i\\operatorname{sgn}\\xi)\\hat f=(1+\\operatorname{sgn}\\xi)\\hat f=2\\hat f\\mathbf 1_{\\xi>0}$.', justification: 'Linealidad.', uses: ['ht-multiplicador'] },
+          { claim: 'Para $y\\ge y_0>0$, $|\\hat f(\\xi)e^{-2\\pi\\xi y}|\\le|\\hat f|e^{-2\\pi\\xi y_0}$, integrable en $\\xi>0$ (Cauchy–Schwarz); la integral es continua y su integral sobre triángulos se anula (Fubini): holomorfa por Morera.', justification: 'Morera.', uses: ['ca-morera'] },
+          { claim: '$\\|z(\\cdot+iy)-z\\|_2^2=4\\int_0^\\infty|\\hat f|^2(1-e^{-2\\pi\\xi y})^2\\to0$ (convergencia dominada).', justification: 'Plancherel.' },
+          { claim: '$\\operatorname{Re}z(t+iy)=\\int\\hat f(\\xi)e^{-2\\pi|\\xi|y}e^{2\\pi i\\xi t}d\\xi=(P_y*f)(t)$, la extensión de Poisson; $\\operatorname{Im}$ es su armónica conjugada.', justification: 'Núcleo de Poisson del semiplano: $\\hat P_y=e^{-2\\pi|\\xi|y}$.', uses: ['gr-semiplano'] },
+        ], conclusion: 'Por eso se llama «analítica».' },
+      refs: [OS('§7.11', '318–319', 'señal analítica: espectro sin frecuencias negativas', 'principal', SIGNO), { book: 'stein', where: 'cap. 5, §2.2', page: '149–151', covers: 'núcleo de Poisson del semiplano y su transformada e^{−2π|ξ|y}', verified: 'texto', role: 'complementaria' }] },
+    { id: 'ht-bedrosian', kind: 'teorema', name: 'Teorema de Bedrosian: envolvente de una señal modulada', provenance: 'laboratorio', statement: 'Si $a\\in L^2$ es real con $\\hat a=0$ fuera de $[-W,W]$ y $f_0>W$, entonces $\\mathcal H(a\\cos2\\pi f_0t)=a\\sin2\\pi f_0t$; así $z=ae^{2\\pi if_0t}$, la envolvente es $|a|$ y la frecuencia instantánea es $f_0$.', hypotheses: ['$a$ de banda limitada a $W<f_0$'], conclusion: 'demodulación exacta', uses: ['ht-multiplicador', 'tf-reglas'],
+      proof: { goal: 'Ver dónde vive el espectro de cada mitad de la modulación.', strategy: '$a\\cos=\\frac12(ae^{2\\pi if_0t}+ae^{-2\\pi if_0t})$ y la modulación traslada el espectro.',
+        steps: [
+          { claim: '$\\widehat{ae^{2\\pi if_0t}}=\\hat a(\\xi-f_0)$, con soporte en $[f_0-W,f_0+W]\\subset(0,\\infty)$; el otro término, en $(-\\infty,0)$.', justification: 'Modulación.', uses: ['tf-reglas'] },
+          { claim: '$\\mathcal H$ multiplica el primero por $-i$ y el segundo por $i$: $\\mathcal H(a\\cos)=\\frac12(-iae^{2\\pi if_0t}+iae^{-2\\pi if_0t})=a\\sin2\\pi f_0t$.', justification: 'Multiplicador constante en cada semieje.', uses: ['ht-multiplicador'] },
+        ], conclusion: 'Si $f_0<W$, las bandas se solapan con $\\xi=0$ y la «envolvente» $|z|$ ya no es $|a|$: es lo que muestra el experimento.' },
+      refs: [{ book: 'externa', citation: 'E. Bedrosian, «A product theorem for Hilbert transforms», Proc. IEEE 51 (1963), 868–869', where: 'artículo', covers: 'transformada de Hilbert de un producto de señales con espectros separados', verified: 'externa', role: 'complementaria', difference: 'Sin acceso al artículo; se cita por su resultado. La prueba es del laboratorio.' }, OS('§7.11', '319–320', 'amplitud y frecuencia instantáneas', 'complementaria', SIGNO)] },
+    { id: 'ht-kramers', kind: 'teorema', name: 'Kramers–Kronig: causalidad ⇔ parte real e imaginaria son transformadas de Hilbert', provenance: 'laboratorio', statement: 'Si $h\\in L^1\\cap L^2$ es real y causal ($h=0$ en $t<0$), con $H=\\hat h=R+iX$, entonces $X=-\\mathcal HR$ (aplicando $\\mathcal H$ en la variable $\\xi$), es decir, $X=-\\operatorname{vp}\\frac1{\\pi\\xi}*R$. Así la respuesta en fase de un sistema causal está determinada por su parte real.', hypotheses: ['$h$ causal, real, en $L^1\\cap L^2$'], conclusion: 'parte imaginaria determinada por la real', uses: ['dist-tf-ejemplos', 'tf-convolucion'],
+      proof: { goal: 'Escribir la causalidad como $h=\\operatorname{sgn}\\cdot h_{\\text{par}}$ en la parte impar.', strategy: 'Descomposición par/impar.',
+        steps: [
+          { claim: 'Con $h_p=\\frac{h(t)+h(-t)}2$ y $h_i=\\frac{h(t)-h(-t)}2$, la causalidad equivale a $h_i=\\operatorname{sgn}(t)h_p$ (c.t.p.).', justification: 'Para $t>0$ ambas valen $h/2$; para $t<0$, $\\mp h(-t)/2$.' },
+          { claim: '$\\hat h_p=R$ (par real ⇒ transformada real) y $\\hat h_i=iX$ (impar real ⇒ transformada imaginaria pura).', justification: 'Paridad.' },
+          { claim: '$iX=\\widehat{\\operatorname{sgn}\\cdot h_p}=\\widehat{\\operatorname{sgn}}*R=\\frac1{i\\pi}\\operatorname{vp}\\frac1\\xi*R$, luego $X=-\\operatorname{vp}\\frac1{\\pi\\xi}*R$.', justification: 'Transformada de un producto = convolución de transformadas (en $\\mathcal S\'$).', uses: ['dist-tf-ejemplos', 'tf-convolucion'] },
+        ], conclusion: 'Ejemplo: $h=e^{-t}H(t)$, $\\hat h=\\frac1{1+2\\pi i\\xi}$: $R=\\frac1{1+4\\pi^2\\xi^2}$, $X=\\frac{-2\\pi\\xi}{1+4\\pi^2\\xi^2}$, y en efecto $\\mathcal HR=\\frac{2\\pi\\xi}{1+4\\pi^2\\xi^2}=-X$.' },
+      refs: [OS('§7.11', '314–315', 'la transformada de Hilbert aparece al estudiar sistemas causales', 'principal', SIGNO)] },
+  ],
+  examples: [
+    { title: 'Hilbert de cos y sin', level: 1, statement: 'Calcular $\\mathcal H\\cos(2\\pi f_0t)$ con $f_0>0$.', solution: ['Componentes en $\\pm f_0$ multiplicadas por $\\mp i$: $\\mathcal H\\cos=\\sin$.', 'Señal analítica: $e^{2\\pi if_0t}$; envolvente $1$.'], why: 'El caso más simple.' },
+    { title: 'Hilbert de una indicatriz', level: 2, statement: 'Calcular $\\mathcal H\\mathbf 1_{[-1,1]}$.', solution: ['$\\frac1\\pi\\operatorname{vp}\\int_{-1}^1\\frac{dt}{x-t}=\\frac1\\pi\\log\\left|\\frac{x+1}{x-1}\\right|$.', 'Singularidades logarítmicas en $\\pm1$: $\\mathcal H$ no envía $L^\\infty$ en $L^\\infty$.'], why: 'Mismo fenómeno que la no estabilidad BIBO.' },
+    { title: 'Señal AM', level: 3, statement: 'Envolvente de $x=(1+0{,}5\\cos2\\pi t)\\cos(2\\pi\\cdot20t)$.', solution: ['$a=1+0{,}5\\cos2\\pi t$ tiene espectro en $\\{-1,0,1\\}$; $f_0=20>1$.', 'Por Bedrosian, $|z|=1+0{,}5\\cos2\\pi t$.'], why: 'Demodulación por señal analítica.' },
+    { title: 'Kramers–Kronig para el RC', level: 4, statement: 'Comprobar Kramers–Kronig con $h=e^{-t}H(t)$.', solution: ['$R=\\frac1{1+4\\pi^2\\xi^2}$ (lorentziana), $X=-\\frac{2\\pi\\xi}{1+4\\pi^2\\xi^2}$.', 'La transformada de Hilbert de una lorentziana es su «dispersión».'], why: 'Absorción y dispersión en óptica.' },
+    { title: 'Frecuencia instantánea de un chirp', level: 5, statement: 'Para $x=\\cos(2\\pi(5t+10t^2))$ con una envolvente lenta, ¿qué frecuencia instantánea da la señal analítica?', solution: ['$\\phi=2\\pi(5t+10t^2)$, $\\frac{\\phi\'}{2\\pi}=5+20t$.', 'Bedrosian no se aplica exactamente (no es una modulación de frecuencia fija), pero si la variación es lenta frente a la frecuencia, la aproximación es buena.'], why: 'Base del análisis tiempo-frecuencia.' },
+  ],
+  counterexamples: [
+    { title: 'H no es acotado en L^∞', violates: 'estabilidad BIBO', statement: '$\\mathcal H\\mathbf 1_{[-1,1]}=\\frac1\\pi\\log|\\frac{x+1}{x-1}|$ no es acotada.', analysis: ['El núcleo $\\frac1{\\pi t}$ no es integrable: como el paso bajo ideal.'] },
+    { title: 'H no es acotado en L¹', violates: '$p>1$', statement: 'Si $f\\in L^1$ con $\\int f\\ne0$, $\\mathcal Hf(x)\\sim\\frac{\\int f}{\\pi x}$ en el infinito: no integrable.', analysis: ['$\\mathcal H$ es acotado en $L^p$ para $1<p<\\infty$ (teorema de M. Riesz, citado sin prueba).'] },
+    { title: 'Bedrosian falla si se solapan los espectros', violates: '$f_0>W$', statement: 'Con portadora $f_0=3$ y envolvente gaussiana de ancho espectral comparable, $|z|$ oscila y no coincide con $a$.', analysis: ['La señal analítica sólo separa bien amplitud y fase si las escalas están separadas.'] },
+    { title: 'Envolvente de una suma de tonos', violates: 'una sola componente', statement: 'Para $\\cos2\\pi t+\\cos2\\pi1{,}1t$, $|z|=2|\\cos(0{,}1\\pi t)|$ y la «frecuencia instantánea» es $1{,}05$ salvo saltos donde $|z|=0$.', analysis: ['La frecuencia instantánea de una señal multicomponente no describe ninguna de las componentes.'] },
+  ],
+  experiments: [
+    { id: 'hilbert_t', title: 'Señal analítica, envolvente y frecuencia instantánea', studies: 'la transformada de Hilbert calculada con la FFT (multiplicando por $-i\\operatorname{sgn}$), la envolvente $|z|$ y la frecuencia instantánea $\\frac1{2\\pi}\\frac d{dt}\\arg z$ para una señal AM con portadora alta, otra con portadora baja (Bedrosian falla) y un chirp',
+      hypotheses: 'malla periódica de $4096$ puntos en $[0,4)$; derivada de la fase por diferencias centradas con desenrollado; errores medidos en la zona central $[1,3]$',
+      params: 'la señal', expected: 'AM con $f_0=20$: envolvente y frecuencia exactas ($\\sim10^{-12}$); portadora baja: errores apreciables (envolvente $\\sim10^{-2}$, frecuencia $\\sim1$ Hz); chirp: frecuencia instantánea $\\approx15+5(t-2)$ con error pequeño',
+      conclusion: 'la señal analítica demodula exactamente cuando las escalas de amplitud y portadora están separadas',
+      cannotConclude: 'la FFT calcula la transformada de Hilbert periódica; para señales que no decaen en los extremos aparecen errores de borde.' },
+  ],
+  exercises: [
+    { id: 'ht-e1', skill: 'comprension', difficulty: 1, prompt: '¿Qué hace la transformada de Hilbert en frecuencia?',
+      check: { type: 'opcion', options: [
+        { text: 'Multiplica por −i·sgn ξ: desfasa −90° las frecuencias positivas y +90° las negativas.', correct: true, feedback: 'Exacto.' },
+        { text: 'Elimina las frecuencias negativas.', correct: false, feedback: 'Eso lo hace f + iHf.' },
+        { text: 'Deriva la señal.', correct: false, feedback: 'La derivada multiplica por 2πiξ.' },
+        { text: 'Filtra paso bajo.', correct: false, feedback: '|−i sgn| = 1: no cambia módulos.' }] },
+      hints: ['Multiplicador de módulo 1.', 'cos ↦ sin.'], solution: ['$-i\\operatorname{sgn}\\xi$.'] },
+    { id: 'ht-e2', skill: 'definicion', difficulty: 2, prompt: 'Marca las propiedades de $\\mathcal H$ en $L^2$.',
+      check: { type: 'multiple', options: [
+        { text: 'Es una isometría.', correct: true, feedback: 'Plancherel.' },
+        { text: 'H² = −I.', correct: true, feedback: 'Sí.' },
+        { text: 'Es BIBO-estable.', correct: false, feedback: 'Núcleo 1/(πt) no integrable.' },
+        { text: 'f y Hf son ortogonales si f es real.', correct: true, feedback: 'Sí.' }] },
+      hints: ['Todo en frecuencia.', '(−i sgn)² = −1.'], solution: ['Isometría, $\\mathcal H^2=-I$ y ortogonalidad.'] },
+    { id: 'ht-e3', skill: 'calculo', difficulty: 2, prompt: 'Calcula $\\mathcal H\\mathbf 1_{[-1,1]}(2)$.',
+      check: { type: 'numero', value: Math.log(3) / Math.PI, tol: 1e-4, misconceptions: [{ value: -Math.log(3) / Math.PI, tol: 1e-4, feedback: 'Revisa el signo: (1/π) log|(x + 1)/(x − 1)| con x = 2.' }] },
+      hints: ['(1/π) log|(x + 1)/(x − 1)|.', 'x = 2: log 3.'], solution: ['$\\frac{\\log3}\\pi\\approx0{,}3497$.'] },
+    { id: 'ht-e4', skill: 'demostracion', difficulty: 3, prompt: 'Ordena los pasos de la prueba de Bedrosian.',
+      check: { type: 'orden', steps: [
+        'Se escribe a cos(2πf₀t) = ½(a e^{2πif₀t} + a e^{−2πif₀t}).',
+        'La modulación traslada el espectro de a a [f₀ − W, f₀ + W] y a su simétrico.',
+        'Como f₀ > W, cada trozo está en un semieje, donde el multiplicador es constante (−i o i).',
+        'Se obtiene H(a cos) = a sin.'], feedbackWrong: 'Euler → modulación → semiejes → resultado.' },
+      hints: ['¿Dónde vive cada término?', 'f₀ > W evita tocar ξ = 0.'], solution: ['Ver la prueba del teorema.'] },
+    { id: 'ht-e5', skill: 'contraejemplo', difficulty: 2, prompt: '¿Qué muestra que $\\mathcal H$ no es acotado en $L^\\infty$?',
+      check: { type: 'opcion', options: [
+        { text: 'H 1_{[−1,1]} = (1/π) log|(x + 1)/(x − 1)|.', correct: true, feedback: 'Singularidades logarítmicas.' },
+        { text: 'H cos = sin.', correct: false, feedback: 'Acotada.' },
+        { text: 'H² = −I.', correct: false, feedback: 'No dice nada de L^∞.' },
+        { text: 'La isometría en L².', correct: false, feedback: 'Es en L².' }] },
+      hints: ['Busca una función acotada con transformada no acotada.', 'Saltos.'], solution: ['La indicatriz.'] },
+    { id: 'ht-e6', skill: 'computacional', difficulty: 3, prompt: 'En el experimento, con la señal AM de portadora $20$ Hz, ¿cuál es el máximo de la envolvente $|z|$ (dos decimales)?',
+      check: { type: 'numero', value: 1.5, tol: 0.01, misconceptions: [{ value: 1, tol: 0.01, feedback: 'Ésa es la amplitud media; la modulación del 50 % llega a 1,5.' }] },
+      hints: ['a = 1 + 0,5 cos(2πt).', 'Máximo de a.'], solution: ['$1{,}5$.'] },
+    { id: 'ht-e7', skill: 'demostracion', difficulty: 4, prompt: 'Demuestra que $\\mathcal H\\mathbf 1_{[-1,1]}(x)=\\frac1\\pi\\log\\left|\\frac{x+1}{x-1}\\right|$ para $|x|\\ne1$ a partir de la definición como valor principal. Escríbelo y compáralo con la solución.',
+      check: { type: 'autoevaluacion', checklist: ['Escribí (1/π) vp ∫_{−1}^{1} dt/(x − t).', 'Para |x| > 1 la integral es ordinaria: log|x + 1| − log|x − 1|.', 'Para |x| < 1 quité (x − ε, x + ε) y los logaritmos de ε se cancelan.'] },
+      hints: ['Primitiva de 1/(x − t) en t: −log|x − t|.', 'Simetría alrededor de x.'], solution: ['$\\frac1\\pi[-\\log|x-t|]_{-1}^1=\\frac1\\pi(\\log|x+1|-\\log|x-1|)$; en el caso $|x|<1$ los términos $\\pm\\log\\varepsilon$ se cancelan.'] },
+    { id: 'ht-e8', skill: 'integrador', difficulty: 5, prompt: 'Relaciona la transformada de Hilbert con tres unidades: armónicas conjugadas (variable compleja), Poisson en el semiplano (Green) y filtros ideales (LTI). ¿Qué tienen en común $\\frac1{\\pi t}$, el núcleo conjugado de Poisson y el paso bajo ideal? Escríbelo y compáralo con la solución.',
+      check: { type: 'autoevaluacion', checklist: ['Hf es el valor en la frontera de la armónica conjugada de P_y ∗ f.', 'Núcleo conjugado de Poisson: Q_y = x/(π(x² + y²)) → 1/(πx).', 'Los tres núcleos decaen como 1/t: no integrables, multiplicadores discontinuos.', 'Consecuencias: no BIBO, singularidades logarítmicas, Gibbs.'] },
+      hints: ['Q_y + iP_y = i/(π(x + iy)).', 'Multiplicadores con salto.'], solution: ['Multiplicadores con salto en frecuencia ⇒ núcleos con decaimiento $1/t$ ⇒ acotados en $L^2$ pero no en $L^\\infty$.'] },
+  ],
+  connections: [
+    '**Variable compleja:** $\\mathcal Hf$ es el dato de frontera de la armónica conjugada; la señal analítica es holomorfa en el semiplano.',
+    '**Green:** el núcleo de Poisson del semiplano y su conjugado.',
+    '**LTI:** sistema de fase pura, no causal, no BIBO-estable.',
+    '**Wavelets (siguiente):** las wavelets analíticas (Morlet complejas) usan la misma idea para medir amplitud y fase locales.',
+  ],
+  refs: [
+    OS('§7.11–7.12', '314–321', 'transformada de Hilbert, inversa, isometría, señal analítica, Hilbert de sinc', 'principal', SIGNO),
+    { book: 'stein', where: 'cap. 5, §2.2', page: '149–151', covers: 'núcleo de Poisson del semiplano', verified: 'texto', role: 'complementaria' },
+  ],
+};

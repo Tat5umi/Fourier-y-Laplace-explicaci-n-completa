@@ -996,6 +996,31 @@ El teorema de Paley–Wiener se cita sin prueba.
 
 **Pruebas:** 211/211.
 
+## 7ab. Bloque XI: transformada de Hilbert
+
+**Unidad nueva:** `hilbert_t`. Total: 49 unidades.
+- Teoremas:
+  - el multiplicador de vp(1/πx) es −i·sgn ξ;
+  - H es unitario, H² = −I y antiautoadjunto;
+  - la señal analítica tiene espectro unilateral, es holomorfa en el semiplano superior (Morera) y su parte real es la extensión de Poisson;
+  - Bedrosian;
+  - Kramers–Kronig: X = −HR para sistemas causales.
+- Experimento `hilbert_t`: transformada de Hilbert por FFT.
+
+| Señal | Error de envolvente | Error de frecuencia |
+|---|---|---|
+| AM con portadora de 20 Hz | 10⁻¹³ | 10⁻¹² |
+| Portadora baja (falla Bedrosian) | 2·10⁻² | 1,5 Hz |
+| Chirp | — | 10⁻⁴ |
+
+**Bibliografía**
+- Osgood §7.11–7.12, pp. 314–321, comprobado en el texto. **Diferencia de signo:** Osgood usa el multiplicador i·sgn s; aquí se usa −i·sgn ξ (convención de Stein).
+- Stein cap. 5 §2.2 para el núcleo de Poisson.
+- Bedrosian (1963) se cita sin acceso al artículo.
+- El teorema de M. Riesz (acotación en Lᵖ) se menciona sin prueba.
+
+**Pruebas:** 213/213.
+
 ## 8. Pendiente (fases siguientes)
 
 1. Señales: promediado de Welch, señal analítica (Hilbert), wavelets.

@@ -21,7 +21,7 @@ import { bisectSup, stepsFor, SUP_FAMILIES, SEQ_FAMILIES, lastExceedance, SERIES
   PDE_DATA, sineCoeffs, heatSol, waveSol, dalembert, heatL2, waveEnergy, erfNum, poissonStep, heatStep, poissonLaplacian,
   heatExplicit, amplification, thomas, fem1d, femBar, barExact, barExactD, barFlux,
   rcH, idealStep, sineIntegral, measuredResponse, absIntegral, aliasFreq, shannonCos, windowedSpectrum, peakSidelobe, sincN,
-  gaussianNoise, arProcess, welch, ratioStd, arPSD } from '../src/curriculum/experiments';
+  gaussianNoise, arProcess, welch, ratioStd, arPSD, hilbertFFT, analyticSignal } from '../src/curriculum/experiments';
 import { checkNumber as cn } from '../src/curriculum/check';
 
 describe('Sistema pedagógico: integridad', () => {
@@ -992,5 +992,26 @@ describe('fase XI: densidad espectral y Welch', () => {
     expect(cn(ex('psd', 'psd-e3').check as any, '4').correct).toBe(true);
     expect(cn(ex('psd', 'psd-e3').check as any, '2').correct).toBe(false);
     expect(cn(ex('psd', 'psd-e6').check as any, '0.25').correct).toBe(true);
+  });
+});
+
+describe('fase XI: transformada de Hilbert', () => {
+  const ex = (u: string, id: string) => UNITS.find((x) => x.id === u)!.exercises.find((e) => e.id === id)!;
+  it('H cos = sin, H² = −I, isometría, Bedrosian y su fallo', () => {
+    const N = 1024, ts = Array.from({ length: N }, (_, i) => i / N);
+    const c = ts.map((t) => Math.cos(2 * Math.PI * 5 * t)), h = hilbertFFT(c);
+    ts.forEach((t, i) => expect(h[i]).toBeCloseTo(Math.sin(2 * Math.PI * 5 * t), 10));
+    const f = ts.map((t) => Math.exp(Math.cos(2 * Math.PI * t))), hh = hilbertFFT(hilbertFFT(f)), mean = f.reduce((a, b) => a + b, 0) / N;
+    f.forEach((v, i) => expect(hh[i]).toBeCloseTo(-(v - mean), 9));
+    const hf = hilbertFFT(f), e1 = f.reduce((a, v) => a + (v - mean) ** 2, 0), e2 = hf.reduce((a, v) => a + v * v, 0); expect(e2).toBeCloseTo(e1, 8);
+    expect(f.reduce((a, v, i) => a + (v - mean) * hf[i], 0)).toBeCloseTo(0, 8);
+    const am = analyticSignal('am'); expect(am.eEnv).toBeLessThan(1e-9); expect(am.eFreq).toBeLessThan(1e-6); expect(Math.max(...am.env)).toBeCloseTo(1.5, 6);
+    const low = analyticSignal('baja'); expect(low.eEnv).toBeGreaterThan(0.01);
+    const ch = analyticSignal('chirp'); expect(ch.eFreq).toBeLessThan(0.05);
+  });
+  it('respuestas', () => {
+    expect(cn(ex('hilbert_t', 'ht-e3').check as any, '0.3497').correct).toBe(true);
+    expect(cn(ex('hilbert_t', 'ht-e3').check as any, '-0.3497').correct).toBe(false);
+    expect(cn(ex('hilbert_t', 'ht-e6').check as any, '1.5').correct).toBe(true);
   });
 });
