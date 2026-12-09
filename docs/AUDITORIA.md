@@ -1065,11 +1065,25 @@ El teorema de Paley–Wiener se cita sin prueba.
 
 **Bibliografía:** Strauss §10.1–10.2 (separación en 2D, tambor), §8.2–8.5 (esquemas y elementos finitos). Aubin–Nitsche (orden 2 en L²) se cita sin prueba.
 
+## 7ae. Fase XI del plan: modo examen
+
+**Página nueva:** `#/examen` (`src/labs/Examen.tsx`, plantillas en `src/curriculum/exam.ts`).
+- **35 plantillas** con parámetros aleatorios en 35 unidades de los bloques II–XI.
+  - Cada plantilla trae tres pistas graduales (concepto, método, casi la cuenta), la solución y, cuando procede, los errores típicos con su retroalimentación.
+- **Generador con semilla:** el mismo enlace da el mismo examen. Opciones: selección de unidades por bloque, número de preguntas y límite de tiempo opcional.
+- **Entrega y corrección:** se entrega una sola vez.
+  - Crédito por pregunta: 1, 0,85, 0,6 o 0,4 según las pistas usadas.
+  - Resumen por unidad, con enlace a la unidad y botón para repasar las unidades con menos del 80 %.
+  - El historial se guarda en IndexedDB con identificadores `examen:*`; no cuenta para el dominio de las unidades.
+- **Pruebas nuevas** (`tests/exam.test.ts`, 4):
+  - cada plantilla pertenece a una unidad existente;
+  - **la respuesta coincide con una evaluación numérica independiente** (cuadratura, sumas parciales, raíces de polinomios, diferencias) en 12 semillas;
+  - el corrector acepta la respuesta y nombra los errores típicos;
+  - reproducibilidad y crédito.
+- Playwright con 36 preguntas de todas las unidades y dos semillas: sin errores de KaTeX ni de consola, en escritorio y móvil.
+
 ## 8. Pendiente (fases siguientes)
 
-1. Señales: promediado de Welch, señal analítica (Hilbert), wavelets.
-2. Laplace: comparación de inversión con datos ruidosos (mal condicionamiento).
-3. Variable compleja (fase VIII): completa. Bloque IX: completo. Bloque VII: completo. Bloque X: hechos `edo`, `sturm`, completo. Siguiente: bloque XI (señales). Luego fase IX del plan (EDP 2D y FEM). Después: bloque VII de análisis funcional (operadores, teoremas fundamentales, espectral), Laplace y EDP. Variable compleja: fase VIII.
-4. EDP: dos dimensiones dependientes del tiempo (calor y ondas en el rectángulo), elementos finitos.
-5. Modo examen: problemas con parámetros aleatorios, corrección automática y pistas graduales.
-6. Entrada matemática visual (MathLive), si las pruebas con usuarios lo justifican.
+1. Auditoría final (fase XII): integridad de todo el currículo, auditoría automática de páginas, revisión visual completa y resumen.
+2. Laplace: comparación de la inversión con datos ruidosos (mal condicionamiento).
+3. Entrada matemática visual (MathLive), si las pruebas con usuarios lo justifican.
