@@ -1082,8 +1082,71 @@ El teorema de Paley–Wiener se cita sin prueba.
   - reproducibilidad y crédito.
 - Playwright con 36 preguntas de todas las unidades y dos semillas: sin errores de KaTeX ni de consola, en escritorio y móvil.
 
+## 9. Auditoría final (fase XII)
+
+### 9.1 Contenido del currículo
+
+| Indicador | Valor |
+|---|---|
+| Unidades completas | **50/50** (bloques I–XI); ninguna queda «planificada» en el grafo |
+| Teoremas, lemas y proposiciones | 292: 168 con respaldo en un libro y 124 elaborados en el laboratorio |
+| Pasos de demostración guiada | 944, con justificación, dependencias y pistas |
+| Ejemplos | 250 (5 por unidad, en niveles 1–5) |
+| Contraejemplos | 200 (4 por unidad) |
+| Experimentos interactivos | 50, cada uno con qué se puede y qué no se puede concluir |
+| Ejercicios con corrección | 400 (8 por unidad): comprensión, definición, cálculo, demostración (orden y autoevaluación), contraejemplo, computacional e integrador |
+| Plantillas del modo examen | 35, verificadas numéricamente en 12 semillas cada una |
+
+`integrityProblems()` no informa ningún problema. Comprueba que toda dependencia («usa») de una demostración apunta a un resultado de una unidad antecesora en el grafo, que los ejercicios están bien formados y que las respuestas numéricas son correctas.
+
+### 9.2 Bibliografía
+
+Hay 630 referencias asociadas a unidades, definiciones y teoremas:
+
+| Nivel de verificación | Referencias | Proporción |
+|---|---|---|
+| Texto: enunciado y página comprobados en el PDF | 491 | 78 % |
+| Índice | 59 | 9 % |
+| Encabezados (libro escaneado) | 9 | 1 % |
+| Externas, no comprobables con la biblioteca | 71 | 11 % |
+
+- Catálogo: 17 libros. Durante esta fase se añadió Ogata, *Ingeniería de control moderna*.
+- Auditoría automática de las páginas de Apostol (`tools/audit_am.py`): **365 correctas**. Quedan los 2 falsos positivos conocidos (definición 8.1 y teorema 5.19), revisados a mano.
+- Boyce está escaneado y se leyó por OCR solo en las páginas citadas: §2.11, §6, §7.4–7.5, §9.3 y §11.3. El resto de Boyce y todo Kreyszig (también escaneado) se citan solo por el índice o no se citan.
+- **Unidades sin texto de la biblioteca:** `operadores`, `psd` y `wavelets`. Se citan Kreyszig (análisis funcional), Welch (1967) y Mallat por capítulo, sin números de teorema ni páginas. Todas sus demostraciones son del laboratorio.
+- `teoremas_af` y `sobolev` combinan referencias externas con Stein o Strauss verificados.
+- **Diferencias de hipótesis o de convención anotadas en las referencias.** Ejemplos:
+  - Strauss supone la existencia de los minimizadores (cap. 11).
+  - Schiff y Oppenheim proceden «formalmente».
+  - Osgood usa el signo opuesto en la transformada de Hilbert.
+  - Strauss omite la prueba de convergencia de diferencias finitas.
+  - Boyce omite la prueba del teorema 11.3.3.
+- **Resultados citados sin prueba** (marcados en su unidad): Paley–Wiener, M. Riesz (Lᵖ), Aubin–Nitsche, Daubechies, Mercer, Vinograd, Tychonoff, Carleson y la oscilación de Sturm (solo observada numéricamente). El teorema de la divergencia se supone.
+
+### 9.3 Pruebas y revisión visual
+
+- **Vitest: 223 pruebas.** Cubren currículo, experimentos, EDP 2D, elementos finitos y modo examen. Todas pasan.
+- **Playwright, las 50 unidades** en dos configuraciones (escritorio con tema claro y móvil de 390 px con tema oscuro). En todas:
+  - 0 errores de KaTeX;
+  - 0 desbordamientos horizontales;
+  - 0 fórmulas sin renderizar;
+  - 0 errores de consola;
+  - 8 ejercicios y al menos un gráfico por unidad.
+- **Playwright, las 14 rutas** (inicio, ruta, bibliografía, constructor, verificación, plano complejo, sistemas, señales, convolución, EDP, incertidumbre, examen, cuaderno y pruebas) en las mismas dos configuraciones: sin errores.
+- Compilación de producción: 83 archivos, 9,8 MB (Plotly ocupa 4,6 MB y se carga solo en las páginas que lo usan).
+
+### 9.4 Correcciones registradas en la fase final
+
+Cada corrección está documentada en su sección (7o–7ae):
+- signo de la constante de la función de Green;
+- constante de Lebesgue L₁₀₀;
+- valor u(½; 0,1) del calor;
+- orden de regularidad de la ventana de Hann;
+- número de coeficientes en la compresión con salto;
+- evaluación del error en energía en la interfaz;
+- contraejemplo de condiciones no simétricas en Sturm–Liouville.
+
 ## 8. Pendiente (fases siguientes)
 
-1. Auditoría final (fase XII): integridad de todo el currículo, auditoría automática de páginas, revisión visual completa y resumen.
-2. Laplace: comparación de la inversión con datos ruidosos (mal condicionamiento).
-3. Entrada matemática visual (MathLive), si las pruebas con usuarios lo justifican.
+1. Laplace: comparación de la inversión con datos ruidosos (mal condicionamiento).
+2. Entrada matemática visual (MathLive), si las pruebas con usuarios lo justifican.
