@@ -1147,3 +1147,32 @@ export function analyticSignal(id: string, N = 4096, L = 4) {
   let eEnv = 0, eFreq = 0; ts.forEach((t, i) => { if (t >= 1 && t <= 3) { eEnv = Math.max(eEnv, Math.abs(env[i] - S.env(t))); if (S.env(t) > 0.05) eFreq = Math.max(eFreq, Math.abs(fi[i] - S.freq(t))); } });
   return { ts, x, h, env, fi, eEnv, eFreq };
 }
+
+// ---------------------------------------------------------------- wavelets de Haar
+/** Transformada de Haar ortonormal: [a_final, d_nivel_grueso, …, d_nivel_fino]. */
+export function haarForward(x: number[]) {
+  let a = x.slice(); const details: number[][] = [];
+  while (a.length > 1) { const na: number[] = [], d: number[] = []; for (let k = 0; k < a.length / 2; k++) { na.push((a[2 * k] + a[2 * k + 1]) / Math.SQRT2); d.push((a[2 * k] - a[2 * k + 1]) / Math.SQRT2); } details.unshift(d); a = na; }
+  return { approx: a[0], details };
+}
+export function haarInverse(approx: number, details: number[][]) {
+  let a = [approx]; for (const d of details) { const na: number[] = []; for (let k = 0; k < a.length; k++) { na.push((a[k] + d[k]) / Math.SQRT2, (a[k] - d[k]) / Math.SQRT2); } a = na; } return a;
+}
+export const WV_SIGNALS: { id: string; label: string; f: (t: number) => number }[] = [
+  { id: 'salto', label: 'sin(4πt) + salto en t = 0,37', f: (t) => Math.sin(4 * Math.PI * t) + (t >= 0.37 ? 1 : 0) },
+  { id: 'rafaga', label: 'ráfaga localizada en t = 0,7', f: (t) => Math.exp(-(((t - 0.7) / 0.02) ** 2)) * Math.cos(2 * Math.PI * 60 * t) },
+  { id: 'suave', label: 'suave periódica: e^{cos 2πt}', f: (t) => Math.exp(Math.cos(2 * Math.PI * t)) },
+];
+const relErr = (x: number[], y: number[]) => Math.sqrt(x.reduce((s, v, i) => s + (v - y[i]) ** 2, 0) / x.reduce((s, v) => s + v * v, 0));
+/** Compresión: conservar los M coeficientes de mayor módulo (Haar) o M reales (Fourier). */
+export function compressHaar(x: number[], M: number) {
+  const { approx, details } = haarForward(x); const all = [Math.abs(approx), ...details.flat().map(Math.abs)].sort((a, b) => b - a); const thr = all[Math.min(M, all.length) - 1] ?? Infinity;
+  let kept = 0; const keep = (v: number) => { if (Math.abs(v) >= thr && kept < M) { kept++; return v; } return 0; };
+  const a2 = keep(approx), d2 = details.map((d) => d.map(keep)); return { y: haarInverse(a2, d2), err: relErr(x, haarInverse(a2, d2)) };
+}
+export function compressFourier(x: number[], M: number) {
+  const N = x.length, X = fftC(x.map((v) => ({ re: v, im: 0 })));
+  const half = X.slice(0, N / 2 + 1).map((z, k) => ({ k, m: Math.hypot(z.re, z.im), cost: k === 0 || k === N / 2 ? 1 : 2 })).sort((a, b) => b.m - a.m);
+  const keepSet = new Set<number>(); let used = 0; for (const h of half) { if (used + h.cost > M) continue; keepSet.add(h.k); used += h.cost; }
+  const Y = X.map((z, k) => (keepSet.has(k) || keepSet.has(N - k) ? z : { re: 0, im: 0 })); const y = ifftC(Y).map((z) => z.re); return { y, err: relErr(x, y) };
+}

@@ -1021,6 +1021,29 @@ El teorema de Paley–Wiener se cita sin prueba.
 
 **Pruebas:** 213/213.
 
+## 7ac. Bloque XI cerrado: wavelets
+
+**Unidad nueva:** `wavelets`. Total: 50 unidades. **Todos los bloques del currículo (I–XI) están completos.**
+- Teoremas:
+  - fórmula de Calderón (isometría de la transformada continua), con Plancherel en b y Tonelli;
+  - la base de Haar es ortonormal y completa (proyecciones diádicas; P_j → I y P_j → 0);
+  - decaimiento de coeficientes: 2^{−3j/2} donde la señal es suave, 2^{−j/2} en un salto;
+  - transformada rápida en O(N).
+- Experimento `wavelets`: mapa de coeficientes por nivel y compresión con los M coeficientes más grandes, Haar frente a Fourier (error relativo, Haar / Fourier):
+
+| Señal | M = 16 | M = 64 | M = 256 |
+|---|---|---|---|
+| Salto | 0,154 / 0,113 | 0,039 / 0,052 | 0,009 / 0,025 |
+| Ráfaga | 0,25 / 0,79 | 0,014 / 0,21 | — |
+| Suave periódica | — | 0,014 / 2·10⁻¹⁶ (gana Fourier) | — |
+
+  - Con el salto hay un cruce: con M = 16 gana Fourier; a partir de M = 64, Haar.
+- **Corrección:** la estimación del número de coeficientes para compresión con salto era O(ε^{−1/2}); el cálculo correcto con umbral da O(ε^{−1}).
+
+**Limitación bibliográfica.** La biblioteca no trata wavelets. Cito Mallat por capítulo, sin comprobar contra el texto; las pruebas son del laboratorio.
+
+**Pruebas:** 215/215.
+
 ## 8. Pendiente (fases siguientes)
 
 1. Señales: promediado de Welch, señal analítica (Hilbert), wavelets.

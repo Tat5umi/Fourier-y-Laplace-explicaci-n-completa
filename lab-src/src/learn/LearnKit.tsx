@@ -27,7 +27,7 @@ import { SUP_FAMILIES, bisectSup, stepsFor, SEQ_FAMILIES, lastExceedance, tailOs
   RES_INTEGRALS, residueAtPole, ARG_FAMILIES, windingOfImage, polyRoots, cdiv,
   L_FAMILIES_T, laplaceTruncated, BROM_FAMILIES, bromwichTruncated, bromwichResidues,
   CONV_PAIRS, convolveAt, valueLimits, ODE_FAMILIES, picardIterates, gronwallSeparation,
-  stepExact, stepRK4, overshootFormula, loopRoots, hurwitz3, neumannErrors, lambdaOnSignApprox, lebesgueAsymptotic, greenSpectrum, SPEC_FUNCS, spectralReconstruction, SL_PROBLEMS, slEigenvalues, slEigenfunction, robinExact, PDE_DATA, sineCoeffs, heatSol, waveSol, dalembert, heatL2, waveEnergy, poissonStep, heatStep, poissonLaplacian, heatKernel, poissonHalf, heatExplicit, amplification, fem1d, femBar, barExact, barExactD, barP, barFlux, rcH, rcImpulse, idealImpulse, idealStep, rcStep, measuredResponse, absIntegral, IDEAL_W, aliasFreq, shannonCos, windowedSpectrum, peakSidelobe, arProcess, welch, ratioStd, arPSD, HT_SIGNALS, analyticSignal } from '../curriculum/experiments';
+  stepExact, stepRK4, overshootFormula, loopRoots, hurwitz3, neumannErrors, lambdaOnSignApprox, lebesgueAsymptotic, greenSpectrum, SPEC_FUNCS, spectralReconstruction, SL_PROBLEMS, slEigenvalues, slEigenfunction, robinExact, PDE_DATA, sineCoeffs, heatSol, waveSol, dalembert, heatL2, waveEnergy, poissonStep, heatStep, poissonLaplacian, heatKernel, poissonHalf, heatExplicit, amplification, fem1d, femBar, barExact, barExactD, barP, barFlux, rcH, rcImpulse, idealImpulse, idealStep, rcStep, measuredResponse, absIntegral, IDEAL_W, aliasFreq, shannonCos, windowedSpectrum, peakSidelobe, arProcess, welch, ratioStd, arPSD, HT_SIGNALS, analyticSignal, haarForward, WV_SIGNALS, compressHaar, compressFourier } from '../curriculum/experiments';
 
 // ---------------------------------------------------------------- referencias
 const VERIF: Record<Ref['verified'], { label: string; title: string }> = {
@@ -199,7 +199,7 @@ export function ExperimentPanel({ x }: { x: Experiment }) {
       <dl className="exp-meta">
         <dt>Qué se estudia</dt><dd><Md as="span">{x.studies}</Md></dd><dt>Hipótesis del cálculo</dt><dd><Md as="span">{x.hypotheses}</Md></dd><dt>Qué puedes cambiar</dt><dd><Md as="span">{x.params}</Md></dd><dt>Qué se espera ver</dt><dd><Md as="span">{x.expected}</Md></dd>
       </dl>
-      {x.id === 'supremo' ? <SupWidget /> : x.id === 'sucesion' ? <SeqWidget /> : x.id === 'serie' ? <SeriesWidget /> : x.id === 'metricas' ? <MetricWidget /> : x.id === 'delta' ? <DeltaWidget /> : x.id === 'uniforme' ? <UniformWidget /> : x.id === 'derivada' ? <DiffWidget /> : x.id === 'riemann' ? <DarbouxWidget /> : x.id === 'intercambio' ? <InterchangeWidget /> : x.id === 'potencias' ? <PowerWidget /> : x.id === 'compacidad' ? <CoverWidget /> : x.id === 'contraccion' ? <FixedPointWidget /> : x.id === 'aproximacion' ? <ApproxWidget /> : x.id === 'medidacero' ? <NullSetWidget /> : x.id === 'lebesgue' ? <LayerWidget /> : x.id === 'convergencia' ? <ConvergenceWidget /> : x.id === 'fubini' ? <FubiniWidget /> : x.id === 'normas' ? <NormsWidget /> : x.id === 'hilbert' ? <HilbertWidget /> : x.id === 'parseval' ? <ParsevalWidget /> : x.id === 'nucleos' ? <KernelsWidget /> : x.id === 'transformada' ? <TransformWidget /> : x.id === 'plancherel' ? <PlancherelWidget /> : x.id === 'dft' ? <DftWidget /> : x.id === 'distribuciones' ? <DistWidget /> : x.id === 'complejos' ? <ComplexWidget /> : x.id === 'cauchyriemann' ? <CRWidget /> : x.id === 'contorno' ? <ContourWidget /> : x.id === 'laurent' ? <LaurentWidget /> : x.id === 'residuos' ? <ResiduesWidget /> : x.id === 'argumento' ? <ArgumentWidget /> : x.id === 'laplace' ? <LaplaceWidget /> : x.id === 'bromwich' ? <BromwichWidget /> : x.id === 'convolucion' ? <ConvolutionWidget /> : x.id === 'edo' ? <PicardWidget /> : x.id === 'transferencia' ? <TransferWidget /> : x.id === 'neumann' ? <NeumannWidget /> : x.id === 'baire' ? <BaireWidget /> : x.id === 'espectral' ? <SpectralWidget /> : x.id === 'sturm' ? <SturmWidget /> : x.id === 'calorondas' ? <HeatWaveWidget /> : x.id === 'green' ? <GreenWidget /> : x.id === 'numerico' ? <NumericWidget /> : x.id === 'sobolev' ? <SobolevWidget /> : x.id === 'lti' ? <LtiWidget /> : x.id === 'muestreo' ? <SamplingWidget /> : x.id === 'welch' ? <WelchWidget /> : x.id === 'hilbert_t' ? <HilbertTWidget /> : <LpWidget />}
+      {x.id === 'supremo' ? <SupWidget /> : x.id === 'sucesion' ? <SeqWidget /> : x.id === 'serie' ? <SeriesWidget /> : x.id === 'metricas' ? <MetricWidget /> : x.id === 'delta' ? <DeltaWidget /> : x.id === 'uniforme' ? <UniformWidget /> : x.id === 'derivada' ? <DiffWidget /> : x.id === 'riemann' ? <DarbouxWidget /> : x.id === 'intercambio' ? <InterchangeWidget /> : x.id === 'potencias' ? <PowerWidget /> : x.id === 'compacidad' ? <CoverWidget /> : x.id === 'contraccion' ? <FixedPointWidget /> : x.id === 'aproximacion' ? <ApproxWidget /> : x.id === 'medidacero' ? <NullSetWidget /> : x.id === 'lebesgue' ? <LayerWidget /> : x.id === 'convergencia' ? <ConvergenceWidget /> : x.id === 'fubini' ? <FubiniWidget /> : x.id === 'normas' ? <NormsWidget /> : x.id === 'hilbert' ? <HilbertWidget /> : x.id === 'parseval' ? <ParsevalWidget /> : x.id === 'nucleos' ? <KernelsWidget /> : x.id === 'transformada' ? <TransformWidget /> : x.id === 'plancherel' ? <PlancherelWidget /> : x.id === 'dft' ? <DftWidget /> : x.id === 'distribuciones' ? <DistWidget /> : x.id === 'complejos' ? <ComplexWidget /> : x.id === 'cauchyriemann' ? <CRWidget /> : x.id === 'contorno' ? <ContourWidget /> : x.id === 'laurent' ? <LaurentWidget /> : x.id === 'residuos' ? <ResiduesWidget /> : x.id === 'argumento' ? <ArgumentWidget /> : x.id === 'laplace' ? <LaplaceWidget /> : x.id === 'bromwich' ? <BromwichWidget /> : x.id === 'convolucion' ? <ConvolutionWidget /> : x.id === 'edo' ? <PicardWidget /> : x.id === 'transferencia' ? <TransferWidget /> : x.id === 'neumann' ? <NeumannWidget /> : x.id === 'baire' ? <BaireWidget /> : x.id === 'espectral' ? <SpectralWidget /> : x.id === 'sturm' ? <SturmWidget /> : x.id === 'calorondas' ? <HeatWaveWidget /> : x.id === 'green' ? <GreenWidget /> : x.id === 'numerico' ? <NumericWidget /> : x.id === 'sobolev' ? <SobolevWidget /> : x.id === 'lti' ? <LtiWidget /> : x.id === 'muestreo' ? <SamplingWidget /> : x.id === 'welch' ? <WelchWidget /> : x.id === 'hilbert_t' ? <HilbertTWidget /> : x.id === 'wavelets' ? <WaveletWidget /> : <LpWidget />}
       <dl className="exp-meta">
         <dt>Conclusión válida</dt><dd><Md as="span">{x.conclusion}</Md></dd>
         <dt className="warn-dt">Lo que la simulación no permite concluir</dt><dd><Md as="span">{x.cannotConclude}</Md></dd>
@@ -1782,6 +1782,40 @@ function HilbertTWidget() {
         <tr><th>máx |envolvente − a| en [1, 3]</th><td>{r.eEnv.toExponential(2)}</td><td className="note">{id === 'baja' ? 'Bedrosian no se aplica: espectros solapados' : 'escalas separadas'}</td></tr>
         <tr><th>máx |f_inst − f| en [1, 3]</th><td>{r.eFreq.toExponential(2)}</td><td className="note">donde a {'>'} 0,05</td></tr>
         <tr><th>máximo de |z|</th><td>{Math.max(...r.env).toFixed(4)}</td><td className="note">FFT de 4096 puntos en [0, 4)</td></tr>
+      </tbody></table>
+    </div>
+  );
+}
+
+function WaveletWidget() {
+  const [id, setId] = useState('salto'), [M, setM] = useState(64), t = theme();
+  const S = WV_SIGNALS.find((q) => q.id === id)!;
+  const N = 1024, ts = useMemo(() => Array.from({ length: N }, (_, i) => i / N), []);
+  const x = useMemo(() => ts.map(S.f), [S, ts]);
+  const { details } = useMemo(() => haarForward(x), [x]);
+  const levels = details.slice(3); // niveles 3..9
+  const z = levels.map((d) => Array.from({ length: 128 }, (_, i) => { const k = Math.floor((i * d.length) / 128); return Math.log10(Math.abs(d[k]) + 1e-8); }));
+  const h = useMemo(() => compressHaar(x, M), [x, M]), f = useMemo(() => compressFourier(x, M), [x, M]);
+  const Ms = [8, 16, 32, 64, 128, 256];
+  const curves = useMemo(() => ({ h: Ms.map((m) => compressHaar(x, m).err), f: Ms.map((m) => compressFourier(x, m).err) }), [x]);
+  return (
+    <div className="widget">
+      <div className="row3">
+        <label className="select">señal<select value={id} onChange={(e) => setId(e.target.value)}>{WV_SIGNALS.map((q) => <option key={q.id} value={q.id}>{q.label}</option>)}</select></label>
+        <label className="select">coeficientes M<select value={M} onChange={(e) => setM(+e.target.value)}>{Ms.map((v) => <option key={v} value={v}>{v}</option>)}</select></label>
+      </div>
+      <p className="note"><Tex tex={'\\psi_{j,k}(t)=2^{j/2}\\psi(2^jt-k),\\qquad |\\langle f,\\psi_{j,k}\\rangle|\\le\\tfrac14\\max|f\'|\\,2^{-3j/2}\\ \\text{donde }f\\text{ es suave}'} /></p>
+      <div className="row2">
+        <Plot ariaLabel="mapa de coeficientes de Haar" height={250} data={[{ z, x: Array.from({ length: 128 }, (_, i) => i / 128), y: levels.map((_, i) => `j = ${i + 3}`), type: 'heatmap', colorscale: 'Viridis', showscale: false } as any]}
+          layout={{ xaxis: { title: 't' }, yaxis: { title: 'nivel' } }} />
+        <Plot ariaLabel="error de compresión" height={250} data={[
+          { x: Ms, y: curves.h, mode: 'lines+markers', name: 'Haar', line: { color: t.c1 } },
+          { x: Ms, y: curves.f, mode: 'lines+markers', name: 'Fourier', line: { color: t.c3 } }]}
+          layout={{ xaxis: { title: 'M', type: 'log' }, yaxis: { type: 'log', title: 'error relativo' } }} />
+      </div>
+      <table className="metrics"><tbody>
+        <tr><th>error con M = {M}: Haar</th><td>{h.err.toExponential(2)}</td><td className="note">Fourier: {f.err.toExponential(2)} · {h.err < f.err ? 'gana Haar' : 'gana Fourier'}</td></tr>
+        <tr><th>energía conservada (transformada ortonormal)</th><td>{(() => { const hf = haarForward(x); const e = hf.approx ** 2 + hf.details.flat().reduce((s, v) => s + v * v, 0); return (e / x.reduce((s, v) => s + v * v, 0)).toFixed(12); })()}</td><td className="note">Σ coef² / Σ x²</td></tr>
       </tbody></table>
     </div>
   );

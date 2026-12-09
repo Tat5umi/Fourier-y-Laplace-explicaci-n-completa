@@ -21,7 +21,7 @@ import { bisectSup, stepsFor, SUP_FAMILIES, SEQ_FAMILIES, lastExceedance, SERIES
   PDE_DATA, sineCoeffs, heatSol, waveSol, dalembert, heatL2, waveEnergy, erfNum, poissonStep, heatStep, poissonLaplacian,
   heatExplicit, amplification, thomas, fem1d, femBar, barExact, barExactD, barFlux,
   rcH, idealStep, sineIntegral, measuredResponse, absIntegral, aliasFreq, shannonCos, windowedSpectrum, peakSidelobe, sincN,
-  gaussianNoise, arProcess, welch, ratioStd, arPSD, hilbertFFT, analyticSignal } from '../src/curriculum/experiments';
+  gaussianNoise, arProcess, welch, ratioStd, arPSD, hilbertFFT, analyticSignal, haarForward, haarInverse, WV_SIGNALS, compressHaar, compressFourier } from '../src/curriculum/experiments';
 import { checkNumber as cn } from '../src/curriculum/check';
 
 describe('Sistema pedagógico: integridad', () => {
@@ -1013,5 +1013,25 @@ describe('fase XI: transformada de Hilbert', () => {
     expect(cn(ex('hilbert_t', 'ht-e3').check as any, '0.3497').correct).toBe(true);
     expect(cn(ex('hilbert_t', 'ht-e3').check as any, '-0.3497').correct).toBe(false);
     expect(cn(ex('hilbert_t', 'ht-e6').check as any, '1.5').correct).toBe(true);
+  });
+});
+
+describe('fase XI: wavelets de Haar', () => {
+  const ex = (u: string, id: string) => UNITS.find((x) => x.id === u)!.exercises.find((e) => e.id === id)!;
+  it('transformada rápida ortonormal, ejemplo de 4 muestras, decaimiento y compresión', () => {
+    const r = haarForward([4, 2, 5, 5]); expect(r.approx).toBeCloseTo(8, 12); expect(r.details[0][0]).toBeCloseTo(-2, 12); expect(r.details[1][0]).toBeCloseTo(Math.SQRT2, 12); expect(r.details[1][1]).toBeCloseTo(0, 12);
+    const x = Array.from({ length: 1024 }, (_, i) => WV_SIGNALS[0].f(i / 1024));
+    const h = haarForward(x); const back = haarInverse(h.approx, h.details); back.forEach((v, i) => expect(v).toBeCloseTo(x[i], 10));
+    expect(h.approx ** 2 + h.details.flat().reduce((s, v) => s + v * v, 0)).toBeCloseTo(x.reduce((s, v) => s + v * v, 0), 8);
+    // nivel fino: el coeficiente sobre el salto domina; los suaves ~ 2^{−3j/2} (escalados por 2^{J/2} en la versión discreta)
+    const fine = h.details[9].map(Math.abs); const jumpIdx = Math.floor(0.37 * 512);
+    expect(Math.max(...fine)).toBeCloseTo(fine[jumpIdx], 12); const smooth = Math.max(...fine.filter((_, k) => Math.abs(k - jumpIdx) > 2)); expect(fine[jumpIdx] / smooth).toBeGreaterThan(20);
+    expect(compressHaar(x, 64).err).toBeLessThan(compressFourier(x, 64).err);
+    const s = Array.from({ length: 1024 }, (_, i) => WV_SIGNALS[2].f(i / 1024)); expect(compressFourier(s, 32).err).toBeLessThan(compressHaar(s, 32).err / 100);
+  });
+  it('respuestas', () => {
+    expect(cn(ex('wavelets', 'wv-e3').check as any, String(-Math.SQRT2 / 16)).correct).toBe(true);
+    expect(cn(ex('wavelets', 'wv-e3').check as any, '-0.25').correct).toBe(false);
+    expect(cn(ex('wavelets', 'wv-e6').check as any, '1').correct).toBe(true);
   });
 });

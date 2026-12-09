@@ -206,7 +206,7 @@ export const CONCEPTS: Concept[] = [
   { id: 'hilbert_t', title: 'Transformada de Hilbert y señal analítica', block: 'XI', status: 'completo', prereqs: ['distribuciones', 'lti', 'plancherel', 'green', 'cauchy'],
     summary: 'Hilbert como filtro, señal analítica, envolvente y frecuencia instantánea.',
     refs: [R('osgood', '§7.11–7.12', 'transformada de Hilbert')] },
-  { id: 'wavelets', title: 'Wavelets y análisis tiempo-frecuencia', block: 'XI', status: 'planificado', prereqs: ['plancherel', 'muestreo'],
+  { id: 'wavelets', title: 'Wavelets y análisis tiempo-frecuencia', block: 'XI', status: 'completo', prereqs: ['plancherel', 'muestreo', 'hilbert'],
     summary: 'Transformada wavelet continua y discreta, análisis multirresolución.',
     refs: [X(EXTERNAL.mallat, 'caps. 4 y 7', 'wavelets continuas y bases ortogonales', 'La biblioteca no desarrolla wavelets.')] },
 ];
