@@ -89,7 +89,7 @@ export function talbot(F: CxFn, t: number, M = 32): number {
 }
 
 const stehCache = new Map<number, number[]>();
-function stehfestWeights(N: number): number[] {
+export function stehfestWeights(N: number): number[] {
   const c = stehCache.get(N); if (c) return c;
   const fact = (n: number) => { let r = 1; for (let i = 2; i <= n; i++) r *= i; return r; };
   const V: number[] = [], H = N / 2;

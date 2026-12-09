@@ -7,13 +7,15 @@ import { compute } from '../worker/client';
 import { Plot, theme } from '../viz/Plot';
 import { REF } from '../content/refs';
 import { compileReal, compileComplex } from '../core/expr';
+import { noisyError, noisyF, runMethod, stehfestAmplification, NOISE_LEVELS, type NoisyMethod } from '../transforms/noisy';
 import { Actions, Block, Busy, Failure, LabHeader, LevelTabs, MathInput, Md, Metrics, NumField, Refs, Select, Tex, Warnings, useCompute, useHashState, type Level } from '../ui/kit';
 
-type Exp = 'cuadratura' | 'series' | 'inversion' | 'fft';
+type Exp = 'cuadratura' | 'series' | 'inversion' | 'ruido' | 'fft';
 const DEF = {
   exp: 'cuadratura' as Exp, level: 'visual' as Level,
   qf: 'exp(t)*cos(t)', qa: 0, qb: 2, qexact: '',
   F: '1/((s+1)^2+4)', Fexact: 'exp(-t)*sin(2*t)/2', tMax: 10, talbotM: 32, stehfestN: 16, bromK: 4000, bromGamma: 1,
+  nzPreset: 1, nzEps: 1e-6, nzM: 32, nzN: 16,
 };
 const QPRESETS = [
   { label: 'Suave: eᵗ cos t en [0, 2]', f: 'exp(t)*cos(t)', a: 0, b: 2, exact: '' },
@@ -39,7 +41,7 @@ export default function Verificacion() {
         problem="Todo resultado numérico es una aproximación. ¿Con qué velocidad converge cada método, de qué hipótesis depende esa velocidad, y qué pasa cuando no se cumplen?"
         objective="Medir errores contra valores exactos, estimar órdenes de convergencia en escala log-log y contrastar métodos independientes sobre el mismo problema." />
       <div className="seg big" role="radiogroup" aria-label="Experimento">
-        {([['cuadratura', 'Cuadratura numérica'], ['series', 'Hipótesis de convergencia de series'], ['inversion', 'Inversión de Laplace: 4 métodos'], ['fft', 'FFT frente a DFT']] as [Exp, string][]).map(([k, l]) => (
+        {([['cuadratura', 'Cuadratura numérica'], ['series', 'Hipótesis de convergencia de series'], ['inversion', 'Inversión de Laplace: 4 métodos'], ['ruido', 'Inversión con datos ruidosos'], ['fft', 'FFT frente a DFT']] as [Exp, string][]).map(([k, l]) => (
           <button key={k} role="radio" aria-checked={st.exp === k} className={st.exp === k ? 'on' : ''} onClick={() => set({ exp: k })}>{l}</button>
         ))}
       </div>
@@ -47,6 +49,7 @@ export default function Verificacion() {
       {st.exp === 'cuadratura' && <Quadrature st={st} set={set} reset={reset} />}
       {st.exp === 'series' && <SeriesHyp st={st} reset={reset} />}
       {st.exp === 'inversion' && <Inversion st={st} set={set} reset={reset} />}
+      {st.exp === 'ruido' && <NoisyInversion st={st} set={set} />}
       {st.exp === 'fft' && <FFTBench st={st} reset={reset} />}
     </div>
   );
@@ -261,5 +264,54 @@ function FFTBench({ st, reset }: any) {
           csv={() => ({ columns: ['N', 'fft_ms', 'dft_ms', 'max_err'], rows: rows.map((q: any) => [q.n, q.fft, q.dft, q.err]) })} onReset={reset} />
       </>}
     </>
+  );
+}
+
+// -------------------------------------------------------------- inversión con ruido
+const sciTex = (x: number) => { const [m, e] = x.toExponential(1).split('e'); return `${m.replace('.', '{,}')}\\cdot10^{${Number(e)}}`; };
+const NZ_PRESETS = IPRESETS.filter((p) => !p.F.includes('s-0.5') && !p.F.includes('exp(-2'));
+function NoisyInversion({ st, set }: any) {
+  const P = NZ_PRESETS[st.nzPreset] ?? NZ_PRESETS[0];
+  const Fc = useMemo(() => compileComplex(P.F, 's'), [P]), fx = useMemo(() => compileReal(P.exact), [P]);
+  const F = (z: [number, number]) => Fc.f(z) as [number, number], f = (t: number) => fx.f(t);
+  const ts = [0.5, 1, 2, 3, 4], names: Record<NoisyMethod, string> = { talbot: `Talbot (M = ${st.nzM})`, stehfest: `Stehfest (N = ${st.nzN})`, bromwich: 'Bromwich (K = 2000)' };
+  const opts = { M: st.nzM, N: st.nzN };
+  const curves = useMemo(() => (['talbot', 'stehfest', 'bromwich'] as NoisyMethod[]).map((m) => ({ m, errs: NOISE_LEVELS.map((e) => noisyError(m, F, f, ts, e, 6, opts)) })), [P, st.nzM, st.nzN]); // eslint-disable-line react-hooks/exhaustive-deps
+  const grid = useMemo(() => Array.from({ length: 60 }, (_, i) => 0.1 + (i * 4.9) / 59), []);
+  const Fn = useMemo(() => noisyF(F, st.nzEps, 77), [P, st.nzEps]); // eslint-disable-line react-hooks/exhaustive-deps
+  const inv = useMemo(() => (['talbot', 'stehfest', 'bromwich'] as NoisyMethod[]).map((m) => grid.map((t) => runMethod(m, Fn, t, opts))), [Fn, st.nzM, st.nzN]); // eslint-disable-line react-hooks/exhaustive-deps
+  const t = theme(), cols = [t.c1, t.c3, t.c2];
+  const amp = (errs: number[]) => errs[5] / 1e-6;
+  return (
+    <div className="lab-grid">
+      <aside className="controls-panel">
+        <Block title="Problema">
+          <Select id="nzp" label="Transformada" value={String(st.nzPreset)} onChange={(v) => set({ nzPreset: Number(v) })} options={NZ_PRESETS.map((p, i) => ({ value: String(i), label: p.label }))} />
+          <div className="result-tex"><Tex display tex={'\\tilde F(s)=F(s)\\,(1+\\varepsilon g),\\quad g\\sim N(0,1)'} /></div>
+        </Block>
+        <Block title="Ruido y métodos">
+          <Select id="nze" label="ε para la gráfica de inversas" value={String(st.nzEps)} onChange={(v) => set({ nzEps: Number(v) })} options={[0, 1e-10, 1e-6, 1e-3, 1e-2].map((v) => ({ value: String(v), label: v === 0 ? '0 (sin ruido)' : v.toExponential(0).replace('e', '·10^') }))} />
+          <Select id="nzm" label="Talbot: M" value={String(st.nzM)} onChange={(v) => set({ nzM: Number(v) })} options={['8', '16', '32', '48'].map((v) => ({ value: v, label: v }))} />
+          <Select id="nzn" label="Stehfest: N" value={String(st.nzN)} onChange={(v) => set({ nzN: Number(v) })} options={['6', '8', '12', '16', '20'].map((v) => ({ value: v, label: v }))} />
+          <div className="hint">Con datos exactos, más términos es mejor; con datos ruidosos, no. El valor óptimo de M o N depende de ε.</div>
+        </Block>
+      </aside>
+      <div className="results-panel">
+        <Block title="Error máximo en t ∈ {0,5; 1; 2; 3; 4} según el nivel de ruido">
+          <Plot ariaLabel="error frente al ruido" height={320} data={curves.map((c, i) => ({ x: NOISE_LEVELS.map((e) => Math.max(e, 1e-16)), y: c.errs.map((v) => Math.max(v, 1e-17)), mode: 'lines+markers', name: names[c.m], line: { color: cols[i] } }))}
+            layout={{ xaxis: { title: 'ε (ruido relativo en F)', type: 'log', exponentformat: 'power' }, yaxis: { type: 'log', exponentformat: 'power', title: 'error' } }} />
+        </Block>
+        <Block title={`Inversas con ε = ${st.nzEps === 0 ? 0 : Number(st.nzEps).toExponential(0)}`}>
+          <Plot ariaLabel="inversas con ruido" height={300} data={[{ x: grid, y: grid.map(f), name: 'exacta', line: { color: t.axis, width: 4 } }, ...inv.map((v, i) => ({ x: grid, y: v.map((y) => (Math.abs(y) < 50 ? y : NaN)), name: names[(['talbot', 'stehfest', 'bromwich'] as NoisyMethod[])[i]], line: { color: cols[i] } }))]}
+            layout={{ xaxis: { title: 't' } }} />
+        </Block>
+        <Block title="Factores de amplificación">
+          <Md>{`Error/ε medido con $\\varepsilon=10^{-6}$: Talbot $${sciTex(amp(curves[0].errs))}$, Stehfest $${sciTex(amp(curves[1].errs))}$, Bromwich $${sciTex(amp(curves[2].errs))}$. Pesos de Stehfest: $\\sum|V_k|=${sciTex(stehfestAmplification(st.nzN))}$ para $N=${st.nzN}$.`}</Md>
+        </Block>
+        <Block title="Teoría: la inversión de Laplace es un problema mal planteado">
+          <Md>{'Sea $f_n(t)=\\sin nt$. Entonces $F_n(s)=\\frac{n}{s^2+n^2}\\le\\frac1n$ para todo $s>0$: los datos **reales** de $F$ tienden a $0$ mientras $\\|f_n\\|_\\infty=1$. Ningún método que use sólo $F$ en el eje real (Stehfest) puede ser estable: el operador inverso no es acotado (mismo fenómeno que en la unidad de teoremas fundamentales: un operador compacto inyectivo tiene inversa no acotada). En la recta de Bromwich, en cambio, $|F_n(\\gamma+in)|\\approx\\frac1{2\\gamma}$ no se hace pequeño: los datos complejos conservan la información de alta frecuencia, y el ruido se amplifica a lo sumo por $\\frac{e^{\\gamma t}}{T}$ por término (aunque converge lentamente). Talbot está en medio: sus pesos crecen como $e^{rt}=e^{2M/5}$, y por eso el $M$ óptimo baja cuando $\\varepsilon$ sube. Stehfest combina cancelaciones de pesos $|V_k|$ de hasta $10^{10}$ ($N=16$): con datos de doble precisión ($\\varepsilon\\approx10^{-16}$) sobrevive; con medidas reales ($\\varepsilon\\sim10^{-3}$) hay que usar $N\\le8$ o regularizar.'}</Md>
+        </Block>
+      </div>
+    </div>
   );
 }

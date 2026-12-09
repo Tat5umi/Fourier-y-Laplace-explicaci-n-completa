@@ -1146,7 +1146,22 @@ Cada corrección está documentada en su sección (7o–7ae):
 - evaluación del error en energía en la interfaz;
 - contraejemplo de condiciones no simétricas en Sturm–Liouville.
 
+### 9.5 Posterior a la auditoría: inversión de Laplace con datos ruidosos
+
+Pestaña nueva en Verificación (`#/verificacion?exp=ruido`; código en `src/transforms/noisy.ts`). Cada evaluación de F(s) se multiplica por (1 + εg), con g gaussiana y semilla fija, y se mide el error de cada método según ε.
+
+Factor de amplificación (error/ε) medido para 1/(s+1)² con ε = 10⁻⁶:
+
+| Método | Error/ε | Comentario |
+|---|---|---|
+| Bromwich (K = 2000) | ≈ 15 | El más estable, pero con suelo de truncamiento 10⁻⁵ |
+| Talbot (M = 32) | ≈ 3·10³ | Sus pesos crecen como e^{2M/5} |
+| Stehfest (N = 16) | ≈ 2·10⁸ | Σ\|V_k\| = 1,5·10¹⁰. Con ruido 10⁻⁶ conviene N = 8 (error 5·10⁻³ frente a 180 con N = 16) |
+
+Teoría: con f_n = sin nt, F_n(s) ≤ 1/n en el eje real mientras ‖f_n‖_∞ = 1. Por eso la inversión a partir de datos reales es inestable (operador inverso no acotado). En la recta de Bromwich, |F_n(γ + in)| ≈ 1/(2γ) no decae.
+
+Pruebas: 225/225 (2 nuevas en `tests/noisy.test.ts`). Playwright sin errores en escritorio y móvil.
+
 ## 8. Pendiente (fases siguientes)
 
-1. Laplace: comparación de la inversión con datos ruidosos (mal condicionamiento).
-2. Entrada matemática visual (MathLive), si las pruebas con usuarios lo justifican.
+1. Entrada matemática visual (MathLive), si las pruebas con usuarios lo justifican.
