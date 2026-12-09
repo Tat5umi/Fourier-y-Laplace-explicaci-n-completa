@@ -15,6 +15,9 @@ export const CAUCHY: Unit = {
     { id: 'holomorfas', why: 'Derivada compleja, Cauchy–Riemann, reglas de derivación.' },
     { id: 'riemann', why: 'Integral de Riemann, teorema fundamental del cálculo.' },
     { id: 'compacidad', why: 'Encaje de compactos (triángulos anidados) y continuidad uniforme.' },
+    { id: 'conv_uniforme', why: 'Series de funciones uniformemente convergentes (desarrollo del núcleo de Cauchy).' },
+    { id: 'series', why: 'Serie geométrica.' },
+    { id: 'intercambio', why: 'Paso al límite bajo la integral (derivadas de todos los órdenes).' },
   ],
   goals: {
     concepts: ['camino regular a trozos', 'integral de contorno', 'longitud', 'primitiva', 'índice (número de vueltas)', 'dominio convexo y simplemente conexo'],

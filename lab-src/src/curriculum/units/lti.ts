@@ -13,6 +13,7 @@ export const LTI: Unit = {
     { id: 'transformada_l1', why: 'Transformada de Fourier y teorema de convolución.' },
     { id: 'distribuciones', why: 'Impulso δ y su transformada.' },
     { id: 'laplace_edo', why: 'Función de transferencia y BIBO para sistemas racionales.' },
+    { id: 'operadores', why: 'B(X, Y) es de Banach: un sistema LTI acotado es un operador.' },
   ],
   goals: {
     concepts: ['linealidad e invariancia', 'respuesta al impulso', 'respuesta en frecuencia', 'causalidad', 'estabilidad BIBO', 'fase lineal y retardo de grupo', 'filtro ideal'],

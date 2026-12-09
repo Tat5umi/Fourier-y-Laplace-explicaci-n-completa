@@ -10,6 +10,7 @@ import { BOOKS } from '../curriculum/books';
 import { ITEMS } from '../curriculum';
 import type { Ref, Theorem, Exercise, Experiment, Proof } from '../curriculum/types';
 import { SKILL_NAMES } from '../curriculum/types';
+import { proofAudit, chainGaps, STATUS_LABEL, AUDIT_DATE } from '../curriculum/proofAudit';
 import { checkChoices, checkNumber, checkOrder, shuffled, type Verdict } from '../curriculum/check';
 import { saveAttempt } from '../storage/progress';
 import { SUP_FAMILIES, bisectSup, stepsFor, SEQ_FAMILIES, lastExceedance, tailOscillation, SERIES_FAMILIES, partialSums, riemannRearrangement,
@@ -60,6 +61,22 @@ export function ItemLink({ id }: { id: string }) {
   return <a className="itemlink" href={`#/u/${it.unit.id}?ver=${id}`} onClick={(e) => { const el = document.getElementById('item-' + id); if (el) { e.preventDefault(); el.scrollIntoView({ behavior: 'smooth', block: 'center' }); el.classList.add('flash-item'); setTimeout(() => el.classList.remove('flash-item'), 1600); } }}>{(it.item as any).name}</a>;
 }
 
+// ---------------------------------------------------------------- estado de la prueba (fase XIII-A)
+/** Estado de la prueba propia y de la cadena de resultados de la que depende. Es independiente de la verificación bibliográfica. */
+function ProofStatusBox({ t }: { t: Theorem }) {
+  const a = proofAudit(t);
+  const chain = chainGaps(t.id).filter((g) => g !== t.id);
+  if (a.status === 'completa' && !chain.length) return <div className="pstatus ok" title={`Revisada paso a paso el ${AUDIT_DATE}; no es una verificación formal.`}>Prueba completa; toda la cadena de resultados que usa está probada en el laboratorio.</div>;
+  return (
+    <div className={'pstatus ' + a.status}>
+      <b>{STATUS_LABEL[a.status][0].toUpperCase() + STATUS_LABEL[a.status].slice(1)}.</b>
+      {a.gaps.length ? <ul>{a.gaps.map((g, i) => <li key={i}><Md as="span">{g}</Md></li>)}</ul> : null}
+      {chain.length ? <div>La cadena de resultados que usa depende de pruebas no completas: {chain.map((g, i) => <span key={g}>{i ? ', ' : ''}<ItemLink id={g} /></span>)}.</div> : null}
+      {a.plan ? <div className="pstatus-plan">Pendiente: {a.plan}</div> : null}
+    </div>
+  );
+}
+
 // ---------------------------------------------------------------- teoremas y demostraciones
 const KIND: Record<Theorem['kind'], string> = { teorema: 'Teorema', proposicion: 'Proposición', lema: 'Lema', corolario: 'Corolario', axioma: 'Axioma' };
 export function TheoremCard({ t }: { t: Theorem }) {
@@ -77,11 +94,12 @@ export function TheoremCard({ t }: { t: Theorem }) {
         {t.uses?.length ? <><dt>Usa</dt><dd>{t.uses.map((u, i) => <span key={u}>{i ? ', ' : ''}<ItemLink id={u} /></span>)}</dd></> : null}
       </dl>
       {t.note && <div className="note-box"><Md as="span">{t.note}</Md></div>}
+      <ProofStatusBox t={t} />
       {t.proof && <>
         <div className="seg" role="tablist">
           <button className={mode === 'enunciado' ? 'on' : ''} onClick={() => setMode('enunciado')}>Sólo el enunciado</button>
           <button className={mode === 'guiada' ? 'on' : ''} onClick={() => setMode('guiada')}>Estudiar la demostración</button>
-          <button className={mode === 'completa' ? 'on' : ''} onClick={() => setMode('completa')}>Demostración completa</button>
+          <button className={mode === 'completa' ? 'on' : ''} onClick={() => setMode('completa')}>Leer la demostración</button>
         </div>
         {mode !== 'enunciado' && t.alternatives?.length ? <div className="seg small">Estrategia: <button className={alt < 0 ? 'on' : ''} onClick={() => setAlt(-1)}>{t.proof.strategy.split(/[.:]/)[0].slice(0, 40)}</button>{t.alternatives.map((a, i) => a.proof.steps.length ? <button key={i} className={alt === i ? 'on' : ''} onClick={() => setAlt(i)}>{a.name}</button> : null)}</div> : null}
         {mode === 'guiada' && proof && <ProofStudy key={alt} p={proof} />}

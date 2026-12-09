@@ -15,6 +15,7 @@ export const LAPLACE_DEF: Unit = {
     { id: 'series', why: 'Criterios de comparación y convergencia absoluta.' },
     { id: 'transformada_l1', why: 'Laplace es Fourier de e^{−σt}f(t)𝟙_{t≥0}; unicidad por inversión.' },
     { id: 'cauchy', why: 'Analiticidad (Morera, derivación bajo la integral) y teorema de identidad.' },
+    { id: 'laurent', why: 'Ceros aislados y teorema de identidad (unicidad de Lerch).' },
   ],
   goals: {
     concepts: ['transformada de Laplace', 'orden exponencial', 'abscisa de convergencia σ_c', 'abscisa de convergencia absoluta σ_a', 'convergencia uniforme de la integral'],

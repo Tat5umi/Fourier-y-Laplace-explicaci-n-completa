@@ -10,7 +10,13 @@ export const COMPLEJOS: Unit = {
     'Las transformadas de Fourier y de Laplace viven en $\\mathbb C$: $e^{2\\pi ix\\xi}$, polos en el semiplano izquierdo, la integral de Bromwich. Hasta ahora $\\mathbb C$ se usó como notación; el bloque VIII lo convierte en el escenario de un análisis nuevo, en el que la derivabilidad es mucho más rígida que en $\\mathbb R$.',
     'Esta unidad fija los cimientos: $\\mathbb C$ es un cuerpo que no se puede ordenar, con un módulo que lo hace espacio métrico completo; multiplicar es **girar y escalar** (forma polar), y por eso las potencias y raíces tienen una geometría limpia. También aparece el primer fenómeno genuinamente complejo: el argumento y el logaritmo son **multivaluados**, y ninguna elección continua de ellos existe alrededor del origen.',
   ],
-  prereqs: [{ id: 'reales', why: 'Axiomas de cuerpo y de orden; completitud de ℝ.' }],
+  prereqs: [
+    { id: 'reales', why: 'Axiomas de cuerpo y de orden; completitud de ℝ.' },
+    { id: 'metricos', why: 'La distancia |z − w| es una métrica (desigualdad triangular).' },
+    { id: 'series', why: 'Serie geométrica (suma de las raíces de la unidad).' },
+    { id: 'continuidad', why: 'Caracterización secuencial y Bolzano (no hay argumento continuo).' },
+    { id: 'completitud', why: 'ℝⁿ es completo, luego ℂ también.' },
+  ],
   goals: {
     concepts: ['número complejo como par ordenado', 'conjugado y módulo', 'forma polar', 'exponencial compleja', 'argumento principal Arg y multivaluado arg', 'raíces n-ésimas', 'logaritmo y sus ramas'],
     results: ['ℂ es un cuerpo no ordenable', 'desigualdad triangular', 'eᶻ⁺ʷ = eᶻeʷ y periodicidad 2πi', 'multiplicar = girar y escalar', 'n raíces n-ésimas distintas', 'Log no es continuo en el semieje negativo', 'ℂ es completo'],

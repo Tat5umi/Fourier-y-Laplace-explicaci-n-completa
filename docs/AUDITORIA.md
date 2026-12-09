@@ -1165,3 +1165,7 @@ Pruebas: 225/225 (2 nuevas en `tests/noisy.test.ts`). Playwright sin errores en 
 ## 8. Pendiente (fases siguientes)
 
 1. Entrada matemática visual (MathLive), si las pruebas con usuarios lo justifican.
+
+## 10. Fase XIII
+
+La auditoría matemática de la fase XIII (hallazgos, estado de las demostraciones y correcciones) está en [AUDITORIA_XIII.md](AUDITORIA_XIII.md).

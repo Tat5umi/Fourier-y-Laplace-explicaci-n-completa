@@ -343,3 +343,10 @@ table.books td{vertical-align:top}
 .exam-bar .bad { color: var(--bad, #c0392b); font-weight: 600; }
 
 .exam-bar button { font: 500 .84rem/1 var(--sans); padding: 9px 13px; border-radius: 7px; border: 1px solid var(--rule); }
+/* Estado de la prueba (fase XIII-A): eje independiente de la verificación bibliográfica */
+.pstatus{font:400 .84rem/1.5 var(--sans);border-left:3px solid var(--warn);padding:6px 12px;margin:8px 0;color:var(--ink-2)}
+.pstatus.ok{border-left-color:var(--ok);color:var(--muted)}
+.pstatus.axioma{border-left-color:var(--c4)}
+.pstatus.parcial,.pstatus.condensada{border-left-color:var(--bad)}
+.pstatus ul{margin:4px 0 4px 18px;padding:0}
+.pstatus-plan{color:var(--muted);font-size:.78rem}

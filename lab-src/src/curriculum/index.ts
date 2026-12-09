@@ -111,6 +111,12 @@ export function integrityProblems(): string[] {
       if (t.kind !== 'axioma' && !t.proof) p.push(`${u.id}/${t.id}: teorema sin demostración`);
       if (!t.hypotheses || !t.conclusion) p.push(`${u.id}/${t.id}: faltan hipótesis o conclusión`);
       for (const s of t.proof?.steps ?? []) { if (!s.justification) p.push(`${u.id}/${t.id}: paso sin justificación`); for (const x of s.uses ?? []) if (!ITEMS.has(x)) p.push(`${u.id}/${t.id}: un paso usa ${x}, que no existe`); }
+      // Un resultado sólo puede usar resultados de su unidad o de unidades que el mapa declara como prerrequisito (fase XIII-A).
+      const anc = new Set(ancestors(u.concept));
+      for (const x of new Set([...(t.uses ?? []), ...(t.proof?.steps ?? []).flatMap((s) => s.uses ?? [])])) {
+        const w = ITEMS.get(x)?.unit;
+        if (w && w.id !== u.id && !anc.has(w.concept)) p.push(`${u.id}/${t.id}: usa ${x} (unidad ${w.id}), que el mapa no declara como prerrequisito`);
+      }
       for (const r of t.refs ?? []) if (r.verified === 'texto' && !r.page) p.push(`${u.id}/${t.id}: referencia verificada en el texto sin página`);
     }
     for (const e of u.exercises) p.push(...exerciseProblems(u.id, e));

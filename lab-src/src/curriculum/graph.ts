@@ -139,7 +139,7 @@ export const CONCEPTS: Concept[] = [
     summary: 'Límites, derivada compleja, ecuaciones de Cauchy–Riemann, funciones analíticas y armónicas.',
     labs: [{ href: '#/plano', label: 'Plano complejo' }],
     refs: [R('churchill', 'cap. 2 (§9–21)', 'funciones analíticas'), R('apostol_am', '§5.15–5.16', 'derivación compleja, Cauchy–Riemann', 'indice', 'complementaria')] },
-  { id: 'cauchy', title: 'Integración compleja y teorema de Cauchy', block: 'VIII', status: 'completo', prereqs: ['holomorfas', 'riemann', 'compacidad', 'conv_uniforme'],
+  { id: 'cauchy', title: 'Integración compleja y teorema de Cauchy', block: 'VIII', status: 'completo', prereqs: ['holomorfas', 'riemann', 'compacidad', 'conv_uniforme', 'intercambio'],
     summary: 'Contornos, integrales de línea, Cauchy–Goursat, fórmula integral de Cauchy, Liouville.',
     refs: [R('churchill', 'cap. 4 (§30–43)', 'integrales, Cauchy–Goursat, fórmula integral'), R('apostol_am', '§16.1–16.14', 'teorema de Cauchy, fórmula integral, Liouville', 'indice', 'principal', 'Apostol formula Cauchy con homotopías (§16.6–16.8); Brown–Churchill, para dominios simplemente conexos vía Goursat.')] },
   { id: 'laurent', title: 'Series de Taylor y Laurent; singularidades', block: 'VIII', status: 'completo', prereqs: ['cauchy', 'potencias'],
@@ -158,7 +158,7 @@ export const CONCEPTS: Concept[] = [
     refs: [R('churchill', '§62', 'transformadas inversas de Laplace'), R('apostol_am', '§16.26', 'fórmula de inversión por residuos'), R('schiff', 'cap. 4', 'fórmula de inversión compleja')] },
 
   // ------------------------------------------------------------ IX. Laplace
-  { id: 'laplace_def', title: 'Transformada de Laplace: existencia y convergencia', block: 'IX', status: 'completo', prereqs: ['riemann', 'series', 'transformada_l1', 'cauchy', 'fubini', 'convergencia_lebesgue'],
+  { id: 'laplace_def', title: 'Transformada de Laplace: existencia y convergencia', block: 'IX', status: 'completo', prereqs: ['riemann', 'series', 'transformada_l1', 'cauchy', 'laurent', 'fubini', 'convergencia_lebesgue'],
     summary: 'Definición, convergencia absoluta, orden exponencial, abscisa y semiplano de convergencia.',
     labs: [{ href: '#/constructor', label: 'Constructor · Laplace' }],
     refs: [R('schiff', '§1.1–1.5', 'transformada, convergencia, continuidad, orden exponencial, la clase L'), R('oppenheim', 'cap. 9 §9.2', 'región de convergencia', 'indice', 'complementaria')] },
@@ -193,7 +193,7 @@ export const CONCEPTS: Concept[] = [
     refs: [X(EXTERNAL.brezis, 'caps. 8–9', 'espacios de Sobolev y formulación variacional', 'La biblioteca no trata espacios de Sobolev.')] },
 
   // ------------------------------------------------------------ XI. Señales
-  { id: 'lti', title: 'Sistemas LTI, respuesta impulsional y filtros', block: 'XI', status: 'completo', prereqs: ['transformada_l1', 'distribuciones', 'laplace_edo', 'plancherel'],
+  { id: 'lti', title: 'Sistemas LTI, respuesta impulsional y filtros', block: 'XI', status: 'completo', prereqs: ['transformada_l1', 'distribuciones', 'laplace_edo', 'plancherel', 'operadores'],
     summary: 'Convolución como sistema LTI, respuesta en frecuencia, filtros ideales y causales.',
     refs: [R('oppenheim', 'caps. 2–6', 'sistemas LTI, series y transformadas, filtrado'), R('osgood', 'cap. 7', 'sistemas LTI', 'indice', 'complementaria')] },
   { id: 'muestreo', title: 'Muestreo, aliasing y ventanas', block: 'XI', status: 'completo', prereqs: ['dft', 'distribuciones', 'plancherel', 'lti'],

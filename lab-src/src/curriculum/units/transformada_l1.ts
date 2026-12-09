@@ -128,7 +128,7 @@ export const TRANSFORMADA_L1: Unit = {
       hints: ['Piensa en la caja.', 'Revisa qué da la convergencia dominada y qué da Riemann–Lebesgue.'], solution: ['Continua, acotada y nula en el infinito: $\\hat f\\in C_0(\\mathbb R)$.'] },
     { id: 'tf-e3', skill: 'calculo', difficulty: 2, prompt: 'Con la convención $\\hat f(\\xi)=\\int f(x)e^{-2\\pi ix\\xi}dx$, calcula $\\hat f(\\frac12)$ para $f=e^{-|x|}$.',
       check: { type: 'numero', value: 2 / (1 + Math.PI ** 2), tol: 1e-3, misconceptions: [{ value: 2 / (1 + 0.25), tol: 1e-3, feedback: 'Ésa es la fórmula 2/(1 + ω²) con ω = ξ: olvidaste el 2π de la convención.' }, { value: 1 / (1 + Math.PI ** 2), tol: 1e-3, feedback: 'Falta la mitad x < 0: el factor es 2.' }] },
-      hints: ['f̂(ξ) = 2/(1 + 4π²ξ²).', 'Con ξ = ½: 2/(1 + π²).'], solution: ['$\\frac2{1+\\pi^2}\\approx0{,}1843$.'] },
+      hints: ['f̂(ξ) = 2/(1 + 4π²ξ²).', 'Con ξ = ½: 2/(1 + π²).'], solution: ['$\\frac2{1+\\pi^2}\\approx0{,}1840$.'] },
     { id: 'tf-e4', skill: 'demostracion', difficulty: 3, prompt: 'Ordena los pasos de la prueba de la fórmula de inversión.',
       check: { type: 'orden', steps: [
         'Fórmula de multiplicación con g(ξ) = e^{2πixξ}e^{−πδξ²}: ∫ f̂(ξ)e^{−πδξ²}e^{2πixξ}dξ = (f ∗ K_δ)(x).',

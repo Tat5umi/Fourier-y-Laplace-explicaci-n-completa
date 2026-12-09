@@ -116,10 +116,10 @@ export const CONVERGENCIA_LEBESGUE: Unit = {
       check: { type: 'multiple', options: [
         { text: 'xⁿ', correct: true, feedback: 'Dominada por 1.' },
         { text: 'n·𝟏_(0,1/n)', correct: false, feedback: 'La menor dominante es ≈ 1/x, no integrable.' },
-        { text: 'x^{−1/2}·sin(nx)', correct: true, feedback: 'Dominada por x^{−1/2}, integrable.' },
+        { text: 'x^{−1/2}·sin(nx)', correct: false, feedback: 'Está dominada por x^{−1/2}, integrable, pero sin(nx) no converge en casi ningún punto: falta la hipótesis fₙ → f c.t.p. Que ∫₀¹ x^{−1/2} sin(nx) dx → 0 es cierto, pero lo da Riemann–Lebesgue, no la convergencia dominada.' },
         { text: 'n²x·e^{−nx}', correct: false, feedback: 'Para x fijo, el máximo en n (n ≈ 2/x) es ≈ 4/(e²x): la envolvente no es integrable cerca de 0.' },
         { text: '1/(1 + x^n)', correct: true, feedback: 'Dominada por 1.' }] },
-      hints: ['Busca la menor dominante: sup_n |fₙ(x)|.', 'Comprueba si es integrable cerca de 0.'], solution: ['Sí: $x^n$, $x^{-1/2}\\sin nx$, $\\frac1{1+x^n}$. No: $n\\mathbf 1_{(0,1/n)}$, $n^2xe^{-nx}$.'] },
+      hints: ['Son dos hipótesis: convergencia c.t.p. y una dominante integrable. Comprueba las dos.', 'Para la dominante, mira sup_n |fₙ(x)| cerca de 0; para la convergencia, fija x y estudia la sucesión fₙ(x).'], solution: ['Sí: $x^n$ y $\\frac1{1+x^n}$ (convergen c.t.p. y están dominadas por $1$). No: $n\\mathbf 1_{(0,1/n)}$ y $n^2xe^{-nx}$ (convergen a $0$, pero su menor dominante no es integrable cerca de $0$), y $x^{-1/2}\\sin nx$, que está dominada por $x^{-1/2}$ pero **no converge** en casi ningún punto. Para esta última, $\\int_0^1x^{-1/2}\\sin nx\\,dx\\to0$ por el lema de Riemann–Lebesgue.'] },
     { id: 'cl-e3', skill: 'calculo', difficulty: 2, prompt: 'Calcula $\\displaystyle\\lim_{n\\to\\infty}\\int_0^1\\frac{x}{1+n^2x^2}\\,dx$, justificando con convergencia dominada.',
       check: { type: 'numero', value: 0, tol: 1e-12, misconceptions: [{ value: 0.5, tol: 1e-9, feedback: 'Eso es ∫₀¹ x dx: olvidaste que el integrando tiende a 0 para x > 0.' }] },
       hints: ['El integrando tiende a 0 para cada x > 0.', '|x/(1 + n²x²)| ≤ x ≤ 1.'], solution: ['Tiende a $0$ c.t.p. y está dominado por $1$: el límite es $0$. (De hecho $\\int_0^1=\\frac{\\ln(1+n^2)}{2n^2}\\to0$.)'] },

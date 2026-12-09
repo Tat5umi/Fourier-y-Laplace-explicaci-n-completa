@@ -14,6 +14,7 @@ export const HILBERT_T: Unit = {
     { id: 'distribuciones', why: 'Valor principal de 1/x y su transformada.' },
     { id: 'lti', why: 'Sistemas como multiplicadores en frecuencia; estabilidad BIBO.' },
     { id: 'plancherel', why: 'Isometría de L².' },
+    { id: 'green', why: 'Núcleo de Poisson del semiplano (extensión armónica).' },
   ],
   goals: {
     concepts: ['valor principal', 'multiplicador −i·sgn ξ', 'señal analítica', 'envolvente', 'fase y frecuencia instantáneas', 'relaciones de Kramers–Kronig'],
