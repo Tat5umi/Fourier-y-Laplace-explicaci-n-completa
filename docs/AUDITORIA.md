@@ -1044,6 +1044,27 @@ El teorema de Paley–Wiener se cita sin prueba.
 
 **Pruebas:** 215/215.
 
+## 7ad. Fase IX del plan: EDP en 2D y elementos finitos
+
+**Pestañas nuevas** en el laboratorio de EDP (`#/edp`): «Calor y ondas en 2D» y «Elementos finitos 2D». Código en `src/core/edp2d.ts` y `src/labs/Edp2D.tsx`.
+- Calor y ondas en el cuadrado con Dirichlet: esquema de cinco puntos (calor explícito; ondas con salto de rana) frente a la serie doble de senos de 30 × 30 modos.
+  - Condición de estabilidad: s ≤ ¼ (peor modo 1 − 8s).
+  - CFL: ν ≤ 1/√2.
+  - Energía exacta de la membrana.
+- Elementos finitos P1 para −Δu = f en una malla estructurada de triángulos, con gradiente conjugado.
+  - Tres soluciones exactas: seno, polinomio y pico gaussiano.
+  - Órdenes medidos entre N = 32 y 64: L² 2,00, H¹ 1,00, nodal 2,00.
+  - En 2D los nodos **no** son exactos, a diferencia de 1D.
+  - En esta malla la rigidez coincide con el laplaciano de cinco puntos; lo que cambia frente a diferencias finitas es la carga.
+
+**Pruebas nuevas** (`tests/edp2d.test.ts`, 4):
+- coeficientes y serie;
+- calor: orden 2, explosión con s = 0,3 y máximo decreciente;
+- ondas: CFL y energía;
+- elementos finitos: órdenes 2 y 1, nodos no exactos, laplaciano de la solución con pico.
+
+**Bibliografía:** Strauss §10.1–10.2 (separación en 2D, tambor), §8.2–8.5 (esquemas y elementos finitos). Aubin–Nitsche (orden 2 en L²) se cita sin prueba.
+
 ## 8. Pendiente (fases siguientes)
 
 1. Señales: promediado de Welch, señal analítica (Hilbert), wavelets.

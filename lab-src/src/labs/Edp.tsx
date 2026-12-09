@@ -8,9 +8,10 @@ import { compute } from '../worker/client';
 import { Plot, theme } from '../viz/Plot';
 import { REF } from '../content/refs';
 import { compileReal } from '../core/expr';
+import { Edp2DTime, Fem2D } from './Edp2D';
 import { Actions, Block, Busy, Failure, LabHeader, LevelTabs, MathInput, Md, Metrics, NumField, ParamSliders, Refs, Select, Slider, Tex, Warnings, useCompute, useHashState, type Level } from '../ui/kit';
 
-type Mode = 'calor' | 'ondas' | 'laplace';
+type Mode = 'calor' | 'ondas' | 'laplace' | 'dos_d' | 'fem2d';
 const DEF = {
   mode: 'calor' as Mode, level: 'visual' as Level, params: {} as Record<string, number>,
   // calor
@@ -19,6 +20,9 @@ const DEF = {
   wf: '0.1*(x<0.3 ? x/0.3 : (1-x)/0.7)', wg: '0', c: 1, wL: 1, wT: 2, wN: 100, nu: 0.9,
   // laplace
   lh: 'sin(pi*x) + 0.5*sin(3*pi*x)', lN: 32, method: 'sor' as 'jacobi' | 'gs' | 'sor', omega: 0, tol: 1e-10,
+  // 2D
+  p2kind: 'calor' as 'calor' | 'ondas', p2data: 'gauss', p2N: 32, p2s: 0.2, p2nu: 0.5, p2T: 0.02,
+  femP: 'seno', femN: 16,
 };
 const HEAT_PRESETS = [
   { label: 'Escalón (bloque caliente)', f: 'u(x-0.3)*u(0.6-x)' },
@@ -51,11 +55,11 @@ export default function Edp() {
     <div className="lab-page">
       <LabHeader kicker="Laboratorio 8 · Ecuaciones en derivadas parciales" title="Diferencias finitas frente a la solución exacta"
         problem="Un esquema de diferencias finitas reemplaza derivadas por cocientes. ¿Cuándo converge a la solución verdadera? ¿Por qué un paso de tiempo apenas mayor hace explotar el cálculo, y por qué un esquema «incondicionalmente estable» puede dar oscilaciones falsas?"
-        objective="Resolver calor, ondas y Laplace con varios esquemas, compararlos con la serie de Fourier o la fórmula de d'Alembert, y medir órdenes de convergencia, estabilidad (von Neumann, CFL), conservación de energía, dispersión y velocidad de las iteraciones." />
+        objective="Resolver calor, ondas y Laplace con varios esquemas, compararlos con la serie de Fourier o la fórmula de d'Alembert, y medir órdenes de convergencia, estabilidad (von Neumann, CFL), conservación de energía, dispersión y velocidad de las iteraciones; en dos dimensiones, calor y ondas en el cuadrado y elementos finitos lineales." />
       <div className="seg big" role="tablist" aria-label="Ecuación">
-        {(['calor', 'ondas', 'laplace'] as const).map((m) => <button key={m} role="tab" aria-selected={st.mode === m} className={st.mode === m ? 'on' : ''} onClick={() => set({ mode: m })}>{m === 'calor' ? 'Calor  uₜ = α uₓₓ' : m === 'ondas' ? 'Ondas  uₜₜ = c² uₓₓ' : 'Laplace  Δu = 0'}</button>)}
+        {(['calor', 'ondas', 'laplace', 'dos_d', 'fem2d'] as const).map((m) => <button key={m} role="tab" aria-selected={st.mode === m} className={st.mode === m ? 'on' : ''} onClick={() => set({ mode: m })}>{m === 'calor' ? 'Calor  uₜ = α uₓₓ' : m === 'ondas' ? 'Ondas  uₜₜ = c² uₓₓ' : m === 'laplace' ? 'Laplace  Δu = 0' : m === 'dos_d' ? 'Calor y ondas en 2D' : 'Elementos finitos 2D'}</button>)}
       </div>
-      {st.mode === 'calor' ? <Calor st={st} set={set} reset={reset} /> : st.mode === 'ondas' ? <Ondas st={st} set={set} reset={reset} /> : <LaplaceLab st={st} set={set} reset={reset} />}
+      {st.mode === 'calor' ? <Calor st={st} set={set} reset={reset} /> : st.mode === 'ondas' ? <Ondas st={st} set={set} reset={reset} /> : st.mode === 'laplace' ? <LaplaceLab st={st} set={set} reset={reset} /> : st.mode === 'dos_d' ? <Edp2DTime st={st} set={set} /> : <Fem2D st={st} set={set} />}
     </div>
   );
 }
