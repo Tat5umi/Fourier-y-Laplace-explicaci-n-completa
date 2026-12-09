@@ -73,21 +73,22 @@ describe('XIII-A · estado de las demostraciones (eje independiente de la biblio
     for (const u of UNITS) for (const t of u.theorems) {
       const s = proofAudit(t).status;
       if (s === 'axioma') expect(t.kind).toBe('axioma');
+      else if (s === 'citado') { expect(t.proof, t.id).toBeFalsy(); expect(t.cited, t.id).toBeTruthy(); }
       else expect(t.proof, t.id).toBeTruthy();
     }
   });
 
-  it('recuento tras la revisión de XIII-A', () => {
+  it('recuento tras XIII-B (en XIII-A era 292 resultados: 276 completas, 9 condicionadas, 5 condensadas, 1 parcial; cadena completa en 185)', () => {
     const s = proofAuditSummary();
-    expect(s.total).toBe(292);
-    expect(s.counts).toEqual({ axioma: 1, completa: 276, condicionada: 9, condensada: 5, parcial: 1 });
+    expect(s.total).toBe(312);
+    expect(s.counts).toEqual({ axioma: 1, completa: 298, condicionada: 1, condensada: 3, parcial: 0, citado: 9 });
     // Cadena completa hasta los axiomas según las dependencias declaradas (cota superior).
-    expect(s.chainComplete).toBe(185);
+    expect(s.chainComplete).toBe(296);
   });
 
-  it('las lagunas de la base de Lebesgue se propagan: Plancherel depende de pruebas condicionadas', () => {
-    const g = chainGaps('pl-plancherel');
-    expect(g.some((x) => ['leb-L-bien', 'cl-levi', 'fub-tonelli', 'fub-cortes'].includes(x))).toBe(true);
+  it('las lagunas se propagan por la cadena: tras XIII-B Plancherel queda completo y la representación de Green depende del teorema de la divergencia citado', () => {
+    expect(chainGaps('pl-plancherel')).toEqual([]);
+    expect(chainGaps('gr-representacion')).toContain('gr-divergencia');
     expect(chainGaps('r-arquimedes')).toEqual([]);
   });
 });

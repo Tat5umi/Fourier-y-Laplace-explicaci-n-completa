@@ -54,7 +54,7 @@
 > - un cuaderno de investigación exportable;
 > - 86 pruebas automáticas que se ejecutan en tu navegador.
 >
-> **Estado de las demostraciones (auditoría XIII-A).** Cada teorema muestra ahora el estado de su prueba, que es independiente de la verificación bibliográfica. De los 292 resultados: 276 tienen prueba propia completa, 9 dependen de lemas citados y no probados, 5 tienen pasos sin justificar, 1 es parcial y 1 es un axioma. Siguiendo las dependencias declaradas, 185 tienen la cadena completa probada en el laboratorio. Las lagunas de la base de la integral de Lebesgue se propagan a casi todo el análisis de Fourier en L², y se cierran en la fase XIII-B.
+> **Estado de las demostraciones (auditorías XIII-A y XIII-B).** Cada teorema muestra el estado de su prueba, que es independiente de la verificación bibliográfica. De los 312 resultados: 298 tienen prueba completa, 9 son resultados citados (enunciado exacto, versión usada, prerrequisitos que faltan y ruta de estudio, sin prueba), 3 tienen pasos sin justificar, 1 depende de un citado (el teorema de la divergencia) y 1 es un axioma. Siguiendo las dependencias declaradas, 296 tienen la cadena completa probada en el laboratorio (en XIII-A eran 185 de 292).
 >
 > Detalles en [docs/ARQUITECTURA.md](docs/ARQUITECTURA.md), [docs/AUDITORIA.md](docs/AUDITORIA.md) y [docs/AUDITORIA_XIII.md](docs/AUDITORIA_XIII.md).
 

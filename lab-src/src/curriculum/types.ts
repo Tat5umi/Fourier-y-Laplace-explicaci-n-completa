@@ -79,6 +79,11 @@ export interface Theorem {
   note?: string;
   refs?: Ref[];
   provenance: 'libro' | 'laboratorio';  // contenido respaldado por la fuente o elaboración pedagógica propia
+  /**
+   * Resultado citado: el laboratorio fija el enunciado exacto y la versión que usa, pero no lo demuestra.
+   * Un teorema con `cited` no lleva `proof`; su estado de prueba es «citado» y se propaga a quien lo use.
+   */
+  cited?: { version: string; why: string; missing: string[]; route: string[]; proofIdea?: string };
 }
 
 export interface Example { title: string; level: 1 | 2 | 3 | 4 | 5; statement: string; solution: string[]; why: string }

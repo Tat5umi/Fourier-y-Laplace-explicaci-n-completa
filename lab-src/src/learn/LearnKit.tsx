@@ -70,9 +70,9 @@ function ProofStatusBox({ t }: { t: Theorem }) {
   return (
     <div className={'pstatus ' + a.status}>
       <b>{STATUS_LABEL[a.status][0].toUpperCase() + STATUS_LABEL[a.status].slice(1)}.</b>
-      {a.gaps.length ? <ul>{a.gaps.map((g, i) => <li key={i}><Md as="span">{g}</Md></li>)}</ul> : null}
+      {a.gaps.length ? <>{a.status === 'citado' ? <div>Lo que haría falta para demostrarlo aquí:</div> : null}<ul>{a.gaps.map((g, i) => <li key={i}><Md as="span">{g}</Md></li>)}</ul></> : null}
       {chain.length ? <div>La cadena de resultados que usa depende de pruebas no completas: {chain.map((g, i) => <span key={g}>{i ? ', ' : ''}<ItemLink id={g} /></span>)}.</div> : null}
-      {a.plan ? <div className="pstatus-plan">Pendiente: {a.plan}</div> : null}
+      {a.plan && a.status !== 'citado' ? <div className="pstatus-plan">Pendiente: {a.plan}</div> : null}
     </div>
   );
 }
@@ -94,6 +94,12 @@ export function TheoremCard({ t }: { t: Theorem }) {
         {t.uses?.length ? <><dt>Usa</dt><dd>{t.uses.map((u, i) => <span key={u}>{i ? ', ' : ''}<ItemLink id={u} /></span>)}</dd></> : null}
       </dl>
       {t.note && <div className="note-box"><Md as="span">{t.note}</Md></div>}
+      {t.cited && <div className="cited-box">
+        <Md as="p">{`**Versión que usa el laboratorio.** ${t.cited.version}`}</Md>
+        <Md as="p">{`**Por qué no se demuestra aquí.** ${t.cited.why}`}</Md>
+        {t.cited.proofIdea ? <Md as="p">{`**Idea de la prueba (esbozo, no es una demostración).** ${t.cited.proofIdea}`}</Md> : null}
+        <div><b>Ruta de estudio</b><ol>{t.cited.route.map((r, i) => <li key={i}><Md as="span">{r}</Md></li>)}</ol></div>
+      </div>}
       <ProofStatusBox t={t} />
       {t.proof && <>
         <div className="seg" role="tablist">

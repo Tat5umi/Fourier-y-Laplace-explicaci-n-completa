@@ -108,7 +108,9 @@ export function integrityProblems(): string[] {
     for (const s of ['comprension', 'definicion', 'calculo', 'demostracion', 'contraejemplo', 'computacional', 'integrador']) if (!skills.has(s as any)) p.push(`${u.id}: falta un ejercicio de ${s}`);
     for (const t of u.theorems) {
       for (const x of t.uses ?? []) if (!ITEMS.has(x)) p.push(`${u.id}/${t.id}: usa ${x}, que no existe`);
-      if (t.kind !== 'axioma' && !t.proof) p.push(`${u.id}/${t.id}: teorema sin demostración`);
+      if (t.kind !== 'axioma' && !t.proof && !t.cited) p.push(`${u.id}/${t.id}: teorema sin demostración`);
+      if (t.cited && t.proof) p.push(`${u.id}/${t.id}: citado y a la vez con demostración`);
+      if (t.cited && (!t.cited.missing.length || !t.cited.route.length || !t.refs?.length)) p.push(`${u.id}/${t.id}: resultado citado sin prerrequisitos, ruta o referencias`);
       if (!t.hypotheses || !t.conclusion) p.push(`${u.id}/${t.id}: faltan hipótesis o conclusión`);
       for (const s of t.proof?.steps ?? []) { if (!s.justification) p.push(`${u.id}/${t.id}: paso sin justificación`); for (const x of s.uses ?? []) if (!ITEMS.has(x)) p.push(`${u.id}/${t.id}: un paso usa ${x}, que no existe`); }
       // Un resultado sólo puede usar resultados de su unidad o de unidades que el mapa declara como prerrequisito (fase XIII-A).

@@ -41,7 +41,7 @@ export const LP: Unit = {
         steps: [
           { claim: 'Si $\\|f\\|_p=0$, $f=0$ c.t.p. y $fg=0$ c.t.p.: trivial. Igual si $\\|g\\|_q=0$. Caso $p=1$, $q=\\infty$: $|fg|\\le\\|g\\|_\\infty|f|$ c.t.p.', justification: 'Funciones nulas c.t.p.', uses: ['leb-cero'] },
           { claim: 'Si no, $F=\\frac{|f|}{\\|f\\|_p}$ y $G=\\frac{|g|}{\\|g\\|_q}$ tienen $\\int F^p=\\int G^q=1$, y por Young $FG\\le\\frac{F^p}p+\\frac{G^q}q$ en cada punto.', justification: 'Young con $a=F(x)$, $b=G(x)$.', uses: ['lp-young'] },
-          { claim: '$FG$ es medible y está dominada por una integrable: $FG\\in L$, con $\\int FG\\le\\frac1p+\\frac1q=1$.', justification: 'Medible dominada por integrable (Apostol 10.35); monotonía.', uses: ['leb-medible'], hintConcept: 'Después de normalizar, la cota es exactamente 1.' },
+          { claim: '$FG$ es medible y está dominada por una integrable: $FG\\in L$, con $\\int FG\\le\\frac1p+\\frac1q=1$.', justification: 'Medible dominada por integrable; monotonía.', uses: ['leb-medible', 'cl-medible-dominada'], hintConcept: 'Después de normalizar, la cota es exactamente 1.' },
           { claim: 'Deshaciendo la normalización: $\\int|fg|\\le\\|f\\|_p\\|g\\|_q$.', justification: 'Homogeneidad.' },
         ], conclusion: 'Hay igualdad si y sólo si $|f|^p$ y $|g|^q$ son proporcionales c.t.p. El experimento lo verifica con potencias.' },
       refs: [AM('§10.22, teorema 10.55', '358', 'producto interior en L² y desigualdad de Cauchy–Schwarz (caso p = 2)', 'principal', ONLY2), AM('§1.19, teorema 1.23', '17', 'Cauchy–Schwarz para sumas', 'complementaria'), { ...FOL, where: 'cap. 6, §6.1', covers: 'Hölder y Minkowski' }] },

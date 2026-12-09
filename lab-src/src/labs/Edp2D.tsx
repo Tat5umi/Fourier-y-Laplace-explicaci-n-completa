@@ -87,7 +87,7 @@ export function Fem2D({ st, set }: any) {
           <Md>{`Órdenes entre $N=32$ y $N=64$: $L^2$ ${ord(study[2].eL2, study[3].eL2)}, $H^1$ ${ord(study[2].eH1, study[3].eH1)}, nodal ${ord(study[2].eNod, study[3].eNod)}. Con $N=${st.femN}$: ${r.iterations} iteraciones de gradiente conjugado.`}</Md>
         </Block>
         <Block title="Teoría">
-          <Md>{'Por el lema de Céa, el error en la seminorma $H^1$ es a lo sumo el de la mejor aproximación lineal a trozos: $O(h)$ si $u\\in H^2$. El argumento de dualidad de Aubin–Nitsche (no demostrado aquí) da $O(h^2)$ en $L^2$. A diferencia de 1D, los valores nodales **no** son exactos: la función de Green en 2D tiene una singularidad logarítmica y no está en el espacio de elementos finitos. En esta malla, la matriz de rigidez coincide con el laplaciano de cinco puntos; lo que cambia frente a diferencias finitas es la carga. Ver Strauss §8.5 y las unidades de Sobolev y de diferencias finitas.'}</Md>
+          <Md>{'Por el lema de Céa, el error en la seminorma $H^1$ es a lo sumo el de la mejor aproximación lineal a trozos: $O(h)$ si $u\\in H^2$. El argumento de dualidad de Aubin–Nitsche da $O(h^2)$ en $L^2$: está demostrado en 1D en la unidad de Sobolev; en el cuadrado necesita además la regularidad $H^2$ del problema dual (dominio convexo), que se cita sin prueba. A diferencia de 1D, los valores nodales **no** son exactos: la función de Green en 2D tiene una singularidad logarítmica y no está en el espacio de elementos finitos. En esta malla, la matriz de rigidez coincide con el laplaciano de cinco puntos; lo que cambia frente a diferencias finitas es la carga. Ver Strauss §8.5 y las unidades de Sobolev y de diferencias finitas.'}</Md>
         </Block>
       </div>
     </div>

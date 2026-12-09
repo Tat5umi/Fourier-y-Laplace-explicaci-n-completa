@@ -50,4 +50,13 @@ export const EXTERNAL = {
   mallat: 'S. Mallat, *A Wavelet Tour of Signal Processing*, Academic Press',
   welch: 'P. D. Welch, "The use of fast Fourier transform for the estimation of power spectra", *IEEE Trans. Audio Electroacoust.* 15(2), 70–73, 1967',
   carleson: 'L. Carleson, "On convergence and growth of partial sums of Fourier series", *Acta Mathematica* 116, 135–157, 1966',
+  kolmogorov: 'A. Kolmogoroff, "Une série de Fourier–Lebesgue divergente partout", *C. R. Acad. Sci. Paris* 183, 1327–1328, 1926',
+  riesz: 'M. Riesz, "Sur les fonctions conjuguées", *Mathematische Zeitschrift* 27, 218–244, 1928',
+  paleyWiener: 'R. E. A. C. Paley y N. Wiener, *Fourier Transforms in the Complex Domain*, AMS Colloquium Publications 19, 1934 (teorema XII)',
+  mercer: 'J. Mercer, "Functions of positive and negative type, and their connection with the theory of integral equations", *Phil. Trans. R. Soc. A* 209, 415–446, 1909',
+  daubechies: 'I. Daubechies, "Orthonormal bases of compactly supported wavelets", *Comm. Pure Appl. Math.* 41(7), 909–996, 1988',
+  tychonoff: 'A. Tychonoff, "Théorèmes d\'unicité pour l\'équation de la chaleur", *Mat. Sbornik* 42(2), 199–216, 1935',
+  nitsche: 'J. Nitsche, "Ein Kriterium für die Quasi-Optimalität des Ritzschen Verfahrens", *Numer. Math.* 11, 346–348, 1968',
+  markusYamabe: 'L. Markus y H. Yamabe, "Global stability criteria for differential systems", *Osaka Math. J.* 12(2), 305–317, 1960',
+  coddington: 'E. A. Coddington y N. Levinson, *Theory of Ordinary Differential Equations*, McGraw-Hill, 1955',
 };

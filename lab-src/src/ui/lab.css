@@ -346,7 +346,9 @@ table.books td{vertical-align:top}
 /* Estado de la prueba (fase XIII-A): eje independiente de la verificación bibliográfica */
 .pstatus{font:400 .84rem/1.5 var(--sans);border-left:3px solid var(--warn);padding:6px 12px;margin:8px 0;color:var(--ink-2)}
 .pstatus.ok{border-left-color:var(--ok);color:var(--muted)}
-.pstatus.axioma{border-left-color:var(--c4)}
+.pstatus.axioma,.pstatus.citado{border-left-color:var(--c4)}
+.cited-box{font:400 .86rem/1.55 var(--sans);background:var(--card);border:1px dashed var(--line);padding:8px 12px;margin:8px 0}
+.cited-box p{margin:4px 0}.cited-box ol{margin:4px 0 4px 18px;padding:0}
 .pstatus.parcial,.pstatus.condensada{border-left-color:var(--bad)}
 .pstatus ul{margin:4px 0 4px 18px;padding:0}
 .pstatus-plan{color:var(--muted);font-size:.78rem}

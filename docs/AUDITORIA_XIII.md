@@ -258,3 +258,100 @@ XIII-B:
 2. añadir el teorema de la divergencia como prerrequisito, con su enunciado preciso y la versión usada;
 3. escribir los pasos de las cinco pruebas condensadas;
 4. crear nodos para los resultados citados (Paley–Wiener, M. Riesz, Aubin–Nitsche, Daubechies, Mercer, Vinograd, Tychonoff, Carleson, Kolmogórov, oscilación de Sturm), cada uno con su enunciado exacto, hipótesis, prerrequisitos que faltan y el tipo de prueba que se da (completa, de un caso particular o bosquejo).
+
+---
+
+## 6. Fase XIII-B: demostraciones pendientes
+
+Fecha: 9 de diciembre de 2026. Objetivo: cerrar las lagunas de §3.2 y convertir los resultados citados en nodos con enunciado exacto. Se mantiene la regla: lo que no se demuestra se marca como tal; ningún esbozo se presenta como prueba.
+
+### 6.1 Problemas encontrados
+
+1. Los seis lemas de base de Apostol (7.47, 10.6, 10.9, 10.16, 10.19, 10.23, 10.30/10.35, 15.3) se citaban dentro de pasos de prueba. Al reescribirlos aparecieron dos lagunas que XIII-A no había listado:
+   - el paso 1 de la convergencia dominada decía «el máximo de finitas integrables es integrable» sin prueba (Apostol 10.9 y 10.16);
+   - la observación «toda $f\in L(I)$ es medible» de la definición de medible no tenía prueba.
+2. `fub-convolucion` admitía la medibilidad de $(x,y)\mapsto f(x-y)g(y)$. Probarla exige que el límite c.t.p. de medibles sea medible (Apostol 10.37). Apostol, al probar 10.36, llama escalonada a $\varphi(s_n,t_n)$, lo que falla en intervalos no acotados si $\varphi(0,0)\ne0$; aquí se recorta con $\chi_{[-n,n]}$.
+3. `nu-jordan` citaba el segundo teorema del valor medio (Bonnet) y Apostol 11.8; la versión uniforme del enunciado no tenía prueba. Además, la definición de variación acotada afirma «equivalentemente, diferencia de crecientes», que no se probaba (sólo se usaba en esta prueba).
+4. **Corrección a XIII-A (§2, A-6):** escribí que «R. E. Vinograd, 1952» era la atribución correcta. No pude comprobarlo y lo retiro: el contraejemplo se reemplaza por el de Markus y Yamabe (1960), cuya referencia sí verifiqué y cuyo cálculo está demostrado y probado numéricamente.
+
+### 6.2 Correcciones realizadas
+
+**Lemas nuevos con prueba completa** (9 resultados; todos `libro` salvo uno):
+
+| Id | Resultado | Fuente |
+|---|---|---|
+| `mz-cerrado` | $J_\varepsilon=\{\omega_f\ge\varepsilon\}$ es cerrado; contraejemplo explícito para $\{\omega_f>\varepsilon\}$ | Apostol 7.47, p. 208 |
+| `leb-U-algebra` | suma, $c\ge0$, monotonía, máx/mín y resta de escalonadas en $U(I)$ | Apostol 10.6 y 10.9, pp. 314–315 |
+| `leb-L-reticulo` | monotonía en $L(I)$; $f^\pm$, $\lvert f\rvert$, máx, mín integrables | Apostol 10.14 y 10.16, pp. 319–320 |
+| `leb-aprox-U` | $f=u-v$ con $v\ge0$, $\int v<\varepsilon$ | Apostol 10.19(a), p. 322 |
+| `cl-levi-U` | Levi para funciones superiores (sucesión diagonal) | Apostol 10.23, pp. 325–326 |
+| `cl-medible-dominada` | medible dominada por integrable es integrable | Apostol 10.30 y 10.35, pp. 334 y 341 |
+| `cl-medibles` | $L\subset$ medibles; $\varphi(f,g)$, cocientes y límites c.t.p. de medibles | Apostol 10.36–10.37, pp. 341–342 |
+| `fub-cero-caract` | medida cero en $\mathbb R^2$ ⇔ recubrimiento de área finita que cubre cada punto infinitas veces | Apostol 15.3, p. 499 |
+| `fub-traslacion-medible` | medibilidad de $f(x-y)$, $g(y)$ y su producto; la franja $\{x-y\in N\}$ es nula | laboratorio |
+
+**Pruebas reescritas:** `mz-criterio`, `leb-L-bien`, `cl-levi` (ahora con todos los pasos: series, aproximación, Levi en $U$), `cl-dominada-thm`, `fub-cortes`, `fub-tonelli`, `lp-holder`, `fub-convolucion`.
+
+**Pruebas condensadas y parciales completadas:**
+- `af-abierta`: el paso «por simetría y convexidad» se escribe (Baire → bola en $\overline{T(B_k)}$ → bola centrada en $0$ → escalado), y se añade el paso final «contiene una bola ⇒ abierto».
+- `st-completitud`: desigualdad de traza $\lvert\varphi(a)\rvert^2\le\varepsilon\int\varphi'^2+(\frac1\ell+\frac1\varepsilon)\int\varphi^2$ demostrada (teorema fundamental, promedio, Young), y la cota inferior de los autovalores con constantes explícitas.
+- `ca-homotopia`: prueba completa con primitivas locales y poligonales de los vértices de la malla; ya no se integra sobre curvas intermedias que sólo son continuas.
+- `nu-jordan`: prueba completa, puntual y uniforme. El segundo teorema del valor medio se sustituye por un lema propio («capas horizontales»: una creciente es, salvo $\varepsilon/k$, una suma de indicatrices de intervalos con el mismo extremo derecho) más la cota uniforme $B\le\pi R+4S$ de $\int_c^dD_N$. La descomposición de Jordan y la continuidad de la variación se prueban dentro de la demostración.
+
+**Nueva categoría `citado`** (campo `cited` del teorema): enunciado exacto, versión que usa el laboratorio, por qué no se demuestra, prerrequisitos que faltan, ruta de estudio y, cuando ayuda, una idea de prueba rotulada «esbozo, no es una demostración». Un citado no puede tener `proof`, y quien lo use hereda la laguna en su cadena.
+
+| Id | Resultado | Versión usada | Referencia |
+|---|---|---|---|
+| `lti-paley-wiener` | criterio de Paley–Wiener para filtros causales | $L^2$; sólo la necesidad | Paley–Wiener 1934, teorema XII (externa) |
+| `ht-riesz` | M. Riesz: $\mathcal H$ acotada en $L^p$, $1<p<\infty$ | recta; $p=2$ sí se prueba | M. Riesz 1928 (externa) |
+| `wv-daubechies` | wavelets con soporte compacto y $N$ momentos nulos | existencia y momentos | Daubechies 1988 (externa) |
+| `es-mercer` | Mercer | núcleo de Green de $-u''$ | Mercer 1909 (externa) |
+| `co-tychonoff` | unicidad con crecimiento $e^{ax^2}$ y no unicidad sin él | ambas partes | Stein–Shakarchi cap. 5, problemas 4–6, pp. 171–173 (texto) |
+| `nu-carleson` | Carleson | $L^2$, c.t.p. | Carleson 1966 (externa) |
+| `nu-kolmogorov` | $f\in L^1$ con serie divergente en todo punto | — | Kolmogórov 1926 (externa) |
+| `gr-divergencia` | teorema de la divergencia y 2.ª identidad de Green | $D\setminus\overline{B(x_0,\varepsilon)}$ | Strauss, apéndice A.3, p. 423 (texto) |
+| `st-oscilacion` | oscilación de Sturm ($n-1$ ceros) | conteo de ceros en el experimento | Coddington–Levinson, cap. 8 (externa) |
+
+**Resultados citados que pasaron a tener prueba completa:**
+- `so-aubin-nitsche`: error $O(h^2)$ en $L^2$ de los elementos finitos lineales en 1D, para $-u''+qu=f$ con $q\ge0$ continua, con constantes explícitas. La extensión a 2D (que usa el experimento del cuadrado) necesita regularidad $H^2$ del problema dual y queda citada en el texto del experimento.
+- `edo-markus-yamabe`: el contraejemplo de autovalores negativos con $A(t)$ variable, demostrado por cálculo directo.
+
+### 6.3 Resultados matemáticos afectados
+
+| | XIII-A | XIII-B |
+|---|---|---|
+| resultados | 292 | 312 |
+| completas | 276 | 298 |
+| condicionadas | 9 | 1 (`gr-representacion`, por el teorema de la divergencia) |
+| condensadas | 5 | 3 (`mu-ventana`, `mu-alias`, `ht-kramers`: se tratan en XIII-C) |
+| parciales | 1 | 0 |
+| citados | — | 9 |
+| axiomas | 1 | 1 |
+| **cadena completa hasta los axiomas** | **185 (63 %)** | **296 (95 %)** |
+
+La cadena completa sigue siendo una cota superior: depende de que los `uses` declarados estén completos.
+
+### 6.4 Referencias verificadas
+
+- Apostol, *Análisis matemático*: teoremas 7.47, 10.6, 10.9, 10.14, 10.16, 10.19, 10.23, 10.30, 10.35–10.37 y 15.3 leídos en el texto del PDF, con número de página. Teoremas 6.13–6.14 (pp. 159–160) para Jordan.
+- Strauss, apéndice A.3, p. 423 (teorema de la divergencia, enunciado sin prueba).
+- Stein–Shakarchi, cap. 5, problemas 4–6, pp. 171–173 (Tychonoff).
+- Externas, comprobadas sólo en sus datos bibliográficos (revista, volumen, páginas, año) mediante búsqueda: Markus–Yamabe 1960, Carleson 1966, M. Riesz 1928, Daubechies 1988, Nitsche 1968, Mercer 1909, Tychonoff 1935, Paley–Wiener 1934 (teorema XII). Kolmogórov 1926 y Coddington–Levinson cap. 8 se citan sin comprobación de página.
+
+### 6.5 Pruebas ejecutadas
+
+- `tests/audit13b.test.ts` (nuevo, 15 pruebas): órdenes observados 2 y 1 de elementos finitos (independientes del código del laboratorio); las cotas (i) y (ii) de Aubin–Nitsche con sus constantes en 20 mallas no uniformes aleatorias; una prueba de mutación que comprueba que $\text{error}/h^2$ se estabiliza (la cota no es pesimista); Markus–Yamabe con traza, determinante y un RK4 independiente hasta $t=10$ (error relativo $<10^{-9}$); la cota $B\le\pi R+4S$ de Jordan; el lema de capas horizontales; la desigualdad de traza en 200 polinomios aleatorios; los nueve nodos citados; las cadenas cerradas; la integridad.
+- `tests/audit13.test.ts`: recuentos actualizados; los citados no pueden tener prueba.
+- Suite completa: 248 pruebas, `tsc` limpio, compilación correcta. Todas las tarjetas de teorema se renderizan en servidor sin errores.
+
+### 6.6 Limitaciones que permanecen
+
+- Las pruebas de $\mathbb R^2$ (Fubini, Tonelli, medibles) remiten a «la misma prueba que en $\mathbb R$», como Apostol. No se reescriben en dos dimensiones.
+- `es-mercer` es citado aunque su prueba está al alcance del laboratorio; queda pendiente escribirla.
+- La regla del producto en $H^1$ no está probada; por eso Aubin–Nitsche se demuestra con $p$ constante.
+- Las tres pruebas condensadas restantes son de análisis de señales y distribuciones; pasan a XIII-C.
+- La revisión de las pruebas nuevas es mía, paso a paso; no es una verificación formal.
+
+### 6.7 Próximos pasos
+
+XIII-C: convergencia de Fourier (puntual, uniforme, $L^p$, $L^2$) con un experimento que compare los tres modos sobre la misma función; inversión, Plancherel, Parseval, distribuciones, DFT/FFT, muestreo, incertidumbre; Laplace (existencia, ROC, analiticidad, unicidad, Bromwich, Talbot, Stehfest, amplificación del ruido) y las tres pruebas condensadas.
