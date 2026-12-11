@@ -98,7 +98,7 @@ export const CONCEPTS: Concept[] = [
     summary: 'Coeficientes como proyecciones, desigualdad de Bessel, completitud del sistema trigonométrico, Parseval.',
     labs: [{ href: '#/constructor', label: 'Constructor · serie' }],
     refs: [R('apostol_am', '§11.2–11.6', 'óptima aproximación, coeficientes, Riesz–Fischer'), R('stein', 'cap. 3 §1', 'convergencia en media cuadrática'), R('marsden', '§10.2–10.3', 'familias ortogonales, completitud'), R('osgood', '§1.9–1.12, 1.17', 'ortogonalidad, Cauchy–Schwarz, mejor aproximación L², base de L²', 'indice', 'complementaria')] },
-  { id: 'nucleos', title: 'Núcleos de Dirichlet y Fejér; convergencia puntual', block: 'VI', status: 'completo', prereqs: ['fourier_l2', 'conv_uniforme'],
+  { id: 'nucleos', title: 'Núcleos de Dirichlet y Fejér; convergencia puntual', block: 'VI', status: 'completo', prereqs: ['fourier_l2', 'conv_uniforme', 'fubini'],
     summary: 'Sumas parciales como convolución, buenos núcleos, Fejér, Dirichlet, Gibbs; alcance de Carleson.',
     labs: [{ href: '#/constructor', label: 'Constructor · serie (Gibbs, Fejér)' }],
     refs: [R('stein', 'cap. 2 §3–5 y cap. 3 §2', 'convolución, buenos núcleos, Cesàro y Abel, convergencia puntual'), R('apostol_am', '§11.9–11.14', 'integrales de Dirichlet, condiciones de convergencia, Fejér'), R('marsden', '§10.4', 'variación acotada y teoría de Fejér', 'indice', 'complementaria'),

@@ -78,12 +78,12 @@ describe('XIII-A · estado de las demostraciones (eje independiente de la biblio
     }
   });
 
-  it('recuento tras XIII-B (en XIII-A era 292 resultados: 276 completas, 9 condicionadas, 5 condensadas, 1 parcial; cadena completa en 185)', () => {
+  it('recuento tras XIII-C (XIII-A: 292 resultados, 276 completas, cadena completa 185; XIII-B: 312, 298, 296)', () => {
     const s = proofAuditSummary();
-    expect(s.total).toBe(312);
-    expect(s.counts).toEqual({ axioma: 1, completa: 298, condicionada: 1, condensada: 3, parcial: 0, citado: 9 });
+    expect(s.total).toBe(320);
+    expect(s.counts).toEqual({ axioma: 1, completa: 307, condicionada: 1, condensada: 0, parcial: 0, citado: 11 });
     // Cadena completa hasta los axiomas según las dependencias declaradas (cota superior).
-    expect(s.chainComplete).toBe(296);
+    expect(s.chainComplete).toBe(305);
   });
 
   it('las lagunas se propagan por la cadena: tras XIII-B Plancherel queda completo y la representación de Green depende del teorema de la divergencia citado', () => {

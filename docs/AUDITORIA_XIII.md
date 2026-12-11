@@ -355,3 +355,120 @@ La cadena completa sigue siendo una cota superior: depende de que los `uses` dec
 ### 6.7 Próximos pasos
 
 XIII-C: convergencia de Fourier (puntual, uniforme, $L^p$, $L^2$) con un experimento que compare los tres modos sobre la misma función; inversión, Plancherel, Parseval, distribuciones, DFT/FFT, muestreo, incertidumbre; Laplace (existencia, ROC, analiticidad, unicidad, Bromwich, Talbot, Stehfest, amplificación del ruido) y las tres pruebas condensadas.
+
+---
+
+## 7. Fase XIII-C: Fourier y Laplace en profundidad
+
+Fecha: 11 de diciembre de 2026.
+
+### 7.1 Problemas encontrados
+
+Primero revisé qué existía. Inversión, Plancherel, Parseval, distribuciones, DFT/FFT, muestreo e incertidumbre ya tenían teoremas con prueba. En Laplace ya estaban la existencia, la región de convergencia, la analiticidad, la unicidad (Lerch) y Bromwich, y Talbot y Stehfest tenían comparación numérica en la página de verificación. Los vacíos eran estos:
+
+1. **Modos de convergencia.** No había ningún resultado que relacionara convergencia puntual, uniforme y en norma, ni un criterio probado de convergencia uniforme por regularidad (coeficientes sumables). Tampoco había un experimento que comparara los modos sobre una misma función.
+2. **Inversión numérica.** Talbot y Stehfest se implementaban y se comparaban, pero ningún teorema decía cuándo funcionan, por qué fallan ni por qué el ruido crece. La afirmación «Stehfest falla con funciones oscilantes» no estaba justificada.
+3. **Tres pruebas condensadas** (de XIII-A):
+   - `mu-ventana` se apoyaba en Riemann–Stieltjes, que el laboratorio no desarrolla.
+   - `mu-alias` aplicaba Shannon a sinusoides, que no están en $L^2$.
+   - `ht-kramers` usaba productos y convoluciones en $\mathcal S'$ sin justificarlos.
+
+### 7.2 Correcciones realizadas
+
+**Fourier (unidad de núcleos), con prueba completa:**
+- `fl-abs-uniforme`: si $f\in L^2$ y $\sum|\hat f(n)|<\infty$, la serie converge uniformemente a un representante continuo de $f$.
+- `fl-c1-abs`: si $f$ es periódica y primitiva de una $g\in L^2$, entonces $\sum|\hat f(n)|\le|\hat f(0)|+2\|g\|_2$. La integración por partes se hace con Fubini, sin pedir $C^1$.
+- `fl-modos`:
+  - $\|h\|_1\le\|h\|_2\le\|h\|_\infty$, de modo que uniforme ⇒ $L^2$ ⇒ $L^1$;
+  - convergencia en $L^2$ ⇒ convergencia c.t.p. de una subsucesión (con Levi);
+  - un contraejemplo probado para cada recíproco: la onda cuadrada, y la función de $L^2$ con $\hat f(n)=\frac1{2|n|}$, cuya suma parcial en $0$ es el número armónico.
+- Mapa de prerrequisitos: núcleos ← Fubini.
+
+**Laplace (unidad de Bromwich):**
+- `br-mal-puesto` (prueba completa). La inversa no es continua respecto de los valores reales de $F$: $\|\sin\omega t\|_\infty=1$ mientras $\sup_{s>0}|F_\omega|\le\frac1\omega$. En la recta de Bromwich, en cambio, $|F_\omega(\gamma+i\omega)|\to\frac1{2\gamma}$.
+- `br-gaver` (prueba completa). El funcional de Gaver es $\int K_nf$ con un núcleo positivo de integral $1$; en la variable $x=e^{-au}$ es una densidad beta concentrada en $u=t$, y Chebyshev da la convergencia cuando $f$ es acotada y continua en $t$.
+- `br-amplificacion` (prueba completa). La amplificación exacta del ruido es $A_n=a\frac{(2n)!}{n!(n-1)!}2^n\ge\frac{a\,n\,8^n}{2n+1}$, y se alcanza.
+- `br-stehfest` (citado; Kuznetsov 2013): convergencia de Gaver–Stehfest en aritmética exacta.
+- `br-talbot` (citado; Talbot 1979, Abate–Valkó 2004): deformación del contorno y convergencia geométrica del trapecio, con hipótesis explícitas.
+
+**Pruebas condensadas completadas:**
+- `mu-ventana`: traslación de medio período, $2\hat h=\widehat{h(\cdot)-h(\cdot+\tau)}$, más «las diferencias de una función de variación acotada son $O(\tau)$ en $L^1$». La cota resultante es $|\hat w(f)|\le V/(4|f|)^{k+1}$. El nivel de $-31{,}5$ dB queda declarado como dato numérico.
+- `mu-alias`: los números $\operatorname{sinc}(u-k)$ son los coeficientes de Fourier de $\nu\mapsto e^{2\pi i\nu u}$, y la reconstrucción con sumas simétricas converge por Dini. En $f_a=f_s/2$ el límite es el promedio del salto, $\cos\phi\cos(\pi f_st)$, lo que demuestra la dependencia de la fase.
+- `ht-kramers`: se trabaja todo en $L^2$ con $\mathcal F^2f(x)=f(-x)$ y la definición de $\mathcal H$ por multiplicador.
+
+**Experimentos nuevos:**
+- `modos`: cuatro errores (norma $L^2$ por Parseval exacta, norma $L^1$, supremo total y lejos de las singularidades, error en $x_0$) y su orden observado, sobre las mismas tres funciones.
+- `inversion`: Talbot, Gaver–Stehfest, Gaver sin acelerar y Bromwich discretizado, sobre cinco transformadas y con tres niveles de ruido.
+
+### 7.3 Resultados afectados
+
+| | XIII-B | XIII-C |
+|---|---|---|
+| resultados | 312 | 320 |
+| completas | 298 | 307 |
+| condensadas | 3 | **0** |
+| citados | 9 | 11 |
+| condicionadas | 1 | 1 |
+| cadena completa | 296 | **305 (95 %)** |
+
+### 7.4 Lo que muestran los experimentos (evidencia, no demostración)
+
+**Inversión** (error máximo en 4 instantes, sin ruido):
+
+| | Talbot | Stehfest | Gaver $n=8$ | Bromwich |
+|---|---|---|---|---|
+| $e^{-t}$ | $2\cdot10^{-11}$ | $1\cdot10^{-5}$ | $3\cdot10^{-2}$ | $6\cdot10^{-2}$ |
+| $1/\sqrt{\pi t}$ | $6\cdot10^{-11}$ | $4\cdot10^{-7}$ | $2\cdot10^{-2}$ | $4\cdot10^{-1}$ |
+| $\sin t$ | $4\cdot10^{-12}$ | $7\cdot10^{-2}$ | $8\cdot10^{-1}$ | $3\cdot10^{-4}$ |
+| $H(t-1)$ | no aplica | $5\cdot10^{-2}$ | $9\cdot10^{-2}$ | $3\cdot10^{-2}$ |
+| $e^{-t}\sin10t/10$ | $5\cdot10^{-4}$ | $2\cdot10^{-2}$ | $4\cdot10^{-2}$ | $8\cdot10^{-5}$ |
+
+Con ruido relativo $10^{-6}$, Stehfest da errores entre $20$ y $1500$, Talbot se degrada a $10^{-3}$–$10^{-1}$ y Bromwich no cambia. Lectura:
+- Talbot es el mejor cuando se cumplen sus hipótesis, pero no aplica a $e^{-s}/s$ (allí $F$ no tiende a $0$ a la izquierda).
+- Bromwich es lento, pero robusto al ruido y a los polos lejanos.
+- Stehfest sirve sólo para funciones regulares no oscilantes y sin ruido.
+- **Ningún método es superior en todos los casos.**
+
+**Modos de convergencia** (pendientes log–log, $N=4$–$256$):
+
+| función | $L^2$ | supremo total | supremo lejos de las singularidades |
+|---|---|---|---|
+| triangular | $-1{,}5$ | $\approx-1$ | $-1{,}9$ |
+| cuadrada | $-0{,}5$ | $0$ (vale $1$ para todo $N$) | $-0{,}9$ |
+| logarítmica | $-0{,}5$ | infinito | $-0{,}9$ |
+
+### 7.5 Referencias verificadas
+
+- Stein–Shakarchi:
+  - cap. 2, corolario 2.3 (p. 41) y corolario 2.4 con su comentario (pp. 42–43), en el texto del PDF;
+  - cap. 3, §1–2 (pp. 70–84), en el índice y los encabezados.
+- Apostol §11.12–11.14, pp. 388–391.
+- Externas, verificadas por búsqueda en sus datos bibliográficos: Gaver 1966, Stehfest 1970, Kuznetsov 2013, Talbot 1979, Abate–Valkó 2004 y Abate–Whitt 2006.
+
+### 7.6 Pruebas ejecutadas
+
+`tests/audit13c.test.ts` (15 pruebas):
+- la cola de Parseval contrastada con una integración numérica independiente;
+- los coeficientes de la función logarítmica calculados numéricamente;
+- los órdenes observados $-0{,}5$ y $-1{,}5$;
+- el supremo de la onda cuadrada $\ge1$ para todo $N$;
+- el núcleo de Gaver: integral $1$ e identidad con $\int K_nf$ para $f=\cos$;
+- convergencia $O(1/n)$ de Gaver;
+- la amplificación alcanzada exactamente por una perturbación alternada;
+- los pesos de Stehfest ($\sum V_k/k=1$, $\sum|V_k|$ exponencial);
+- la tabla de «ningún método gana»;
+- la robustez de Bromwich;
+- `br-mal-puesto`.
+
+Suite completa: 263 pruebas, `tsc` limpio y compilación correcta.
+
+### 7.7 Limitaciones
+
+- Los widgets nuevos no se pudieron renderizar en servidor, porque el tema de los gráficos lee estilos del DOM. Se probaron sus funciones de cálculo; la interfaz no se revisó visualmente.
+- Las tasas de Talbot ($10^{-0{,}6M}$) y la convergencia de Stehfest siguen citadas.
+- La convergencia en $L^p$ de las series ($1<p<\infty$) depende del teorema de M. Riesz, que está citado.
+- El supremo de los experimentos se calcula en una malla, así que es una cota inferior del supremo verdadero.
+
+### 7.8 Próximo paso
+
+Sigue XIII-D: tipos de solución de EDP (analítica, clásica, débil, numérica, discreta), condiciones de estabilidad y su origen, derivación de los órdenes de convergencia, estudios de convergencia en malla y auditoría del calor y la onda en 2D y de los elementos finitos.

@@ -28,10 +28,6 @@ export const PROOF_AUDIT: Record<string, ProofAudit> = {
   'r-completitud': { status: 'axioma', gaps: [] },
   // ---------------------------------------------------------------- condicionadas a resultados citados
   'gr-representacion': { status: 'condicionada', gaps: ['Usa el teorema de la divergencia (segunda identidad de Green) en $D\\setminus B(x_0,\\varepsilon)$, que el laboratorio enuncia con precisión pero no demuestra (nodo «Teorema de la divergencia y segunda identidad de Green»).'] },
-  // ---------------------------------------------------------------- condensadas
-  'mu-ventana': { status: 'condensada', gaps: ['Paso 2: la cota $|\\widehat{w^{(k)}}(f)|\\le V(w^{(k)})/(2\\pi|f|)$ usa integración por partes de Riemann–Stieltjes, que el laboratorio no desarrolla.'], plan: 'XIII-C.' },
-  'mu-alias': { status: 'condensada', gaps: ['Paso 2: aplica la reconstrucción de Shannon a sinusoides, que no están en $L^2$; esa versión (en distribuciones) no se prueba.'], plan: 'XIII-C.' },
-  'ht-kramers': { status: 'condensada', gaps: ['Paso 3: escribe la transformada de $\\operatorname{sgn}\\cdot h_p$ como convolución de distribuciones sin justificar que ese producto y esa convolución estén definidos.'], plan: 'XIII-C.' },
 };
 
 const BY_ID = new Map<string, Theorem>();

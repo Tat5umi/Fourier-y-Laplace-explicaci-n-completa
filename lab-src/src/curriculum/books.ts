@@ -58,5 +58,11 @@ export const EXTERNAL = {
   tychonoff: 'A. Tychonoff, "Théorèmes d\'unicité pour l\'équation de la chaleur", *Mat. Sbornik* 42(2), 199–216, 1935',
   nitsche: 'J. Nitsche, "Ein Kriterium für die Quasi-Optimalität des Ritzschen Verfahrens", *Numer. Math.* 11, 346–348, 1968',
   markusYamabe: 'L. Markus y H. Yamabe, "Global stability criteria for differential systems", *Osaka Math. J.* 12(2), 305–317, 1960',
+  gaver: 'D. P. Gaver, "Observing stochastic processes, and approximate transform inversion", *Operations Research* 14(3), 444–459, 1966',
+  stehfest: 'H. Stehfest, "Algorithm 368: Numerical inversion of Laplace transforms", *Communications of the ACM* 13(1), 47–49, 1970',
+  kuznetsov: 'A. Kuznetsov, "On the convergence of the Gaver–Stehfest algorithm", *SIAM J. Numer. Anal.* 51(6), 2984–2998, 2013',
+  talbot: 'A. Talbot, "The accurate numerical inversion of Laplace transforms", *IMA J. Appl. Math.* 23(1), 97, 1979',
+  abateValko: 'J. Abate y P. P. Valkó, "Multi-precision Laplace transform inversion", *Int. J. Numer. Meth. Engng.* 60, 979–993, 2004',
+  abateWhitt: 'J. Abate y W. Whitt, "A unified framework for numerically inverting Laplace transforms", *INFORMS J. Computing* 18(4), 408–421, 2006',
   coddington: 'E. A. Coddington y N. Levinson, *Theory of Ordinary Differential Equations*, McGraw-Hill, 1955',
 };
