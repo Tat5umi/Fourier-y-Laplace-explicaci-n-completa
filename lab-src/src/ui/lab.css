@@ -358,3 +358,5 @@ table.books td{vertical-align:top}
 .rebuild .choice{display:block;margin:2px 0 2px 8px}
 .diag{border:1px solid var(--line);padding:8px 12px;margin:8px 0;font:400 .88rem/1.5 var(--sans)}.diag ul{margin:4px 0 4px 18px;padding:0}
 .openprob{border-left:4px solid var(--c5);padding:6px 12px;margin:10px 0}
+.support{display:inline-block;margin-left:6px;padding:0 6px;border:1px solid var(--line);border-radius:3px;font:500 .72rem/1.5 var(--sans)}.support.s-enuncia,.support.s-menciona,.support.s-ejercicio{border-style:dashed}
+.studytools{display:flex;gap:12px;align-items:flex-start;flex-wrap:wrap;margin:4px 0;font:400 .85rem/1.4 var(--sans)}.studytools textarea{display:block;width:100%;min-height:70px;margin:4px 0}.studytools .on{font-weight:700}

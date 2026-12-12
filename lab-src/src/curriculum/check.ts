@@ -53,7 +53,9 @@ export function shuffled(n: number, seed: number): number[] {
 }
 
 // ---------------------------------------------------------------- dominio
-export interface Attempt { exerciseId: string; unitId: string; correct: boolean; hints: number; sawSolution: boolean; self?: number; at: number }
+export interface Attempt { exerciseId: string; unitId: string; correct: boolean; hints: number; sawSolution: boolean; self?: number; at: number;
+  /** Retroalimentación mostrada cuando la respuesta fue incorrecta (para el registro de errores). */
+  feedback?: string }
 
 /**
  * Crédito de un ejercicio a partir de sus intentos (el mejor intento válido):

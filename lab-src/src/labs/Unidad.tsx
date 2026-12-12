@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react';
 import { UNIT_BY_ID, CONCEPT_BY_ID, dependents, unitIdFromHash } from '../curriculum';
 import { diagnose } from '../curriculum/diagnosis';
 import { allAttempts } from '../storage/progress';
+import { pushHistory, kv } from '../storage/study';
 import { BLOCKS } from '../curriculum/types';
 import { exerciseCredit, unitMastery, type Attempt } from '../curriculum/check';
 import { attemptsFor, resetUnit } from '../storage/progress';
@@ -18,6 +19,7 @@ export default function Unidad() {
   const [att, setAtt] = useState<Attempt[]>([]);
   const [all, setAll] = useState<Attempt[]>([]);
   useEffect(() => { if (u) attemptsFor(u.id).then(setAtt); allAttempts().then(setAll); }, [u, tick]);
+  useEffect(() => { if (u) pushHistory(kv(), u.id); }, [u]);
   useEffect(() => { const v = new URLSearchParams(location.hash.split('?')[1] ?? '').get('ver'); if (v) setTimeout(() => document.getElementById('item-' + v)?.scrollIntoView({ block: 'center' }), 300); }, [id]);
   if (!u) {
     const c = CONCEPT_BY_ID.get(id);

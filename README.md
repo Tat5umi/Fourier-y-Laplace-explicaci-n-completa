@@ -52,9 +52,11 @@
 > - el principio de incertidumbre medido por dos caminos;
 > - calor, ondas y Laplace por diferencias finitas frente a la solución exacta (estabilidad, CFL, energía, dispersión, SOR), también en dos dimensiones, y elementos finitos en triángulos;
 > - un cuaderno de investigación exportable;
+> - una página de estudio: búsqueda en definiciones y resultados, marcadores, notas, historial, registro de errores, progreso y exportación de tus datos;
+> - demostraciones en tres modos (lectura, guiado y reconstrucción corregida automáticamente), diagnóstico de dominio por unidad y evaluación acumulativa entre bloques;
 > - 86 pruebas automáticas que se ejecutan en tu navegador.
 >
-> **Estado de las demostraciones (auditorías XIII-A y XIII-B).** Cada teorema muestra el estado de su prueba, que es independiente de la verificación bibliográfica. De los 312 resultados: 298 tienen prueba completa, 9 son resultados citados (enunciado exacto, versión usada, prerrequisitos que faltan y ruta de estudio, sin prueba), 3 tienen pasos sin justificar, 1 depende de un citado (el teorema de la divergencia) y 1 es un axioma. Siguiendo las dependencias declaradas, 296 tienen la cadena completa probada en el laboratorio (en XIII-A eran 185 de 292).
+> **Estado de las demostraciones y de las fuentes (fase XIII).** Cada teorema muestra el estado de su prueba, independiente de la bibliografía: de 325 resultados, 311 tienen prueba completa, 12 son resultados citados (enunciado exacto, versión usada, prerrequisitos que faltan y ruta de estudio, sin prueba aquí), 1 depende de un citado y 1 es un axioma; 309 tienen la cadena completa probada en el laboratorio. Cada referencia indica, además de si se verificó en el texto, qué hace la fuente con el enunciado (demuestra, sólo enuncia, menciona, define, lo plantea como ejercicio): 240 de los 313 resultados no citados tienen una fuente que los demuestra, 213 de ellos verificada en el texto del PDF. Detalle en [`docs/AUDITORIA_XIII.md`](docs/AUDITORIA_XIII.md).
 >
 > Detalles en [docs/ARQUITECTURA.md](docs/ARQUITECTURA.md), [docs/AUDITORIA.md](docs/AUDITORIA.md) y [docs/AUDITORIA_XIII.md](docs/AUDITORIA_XIII.md).
 

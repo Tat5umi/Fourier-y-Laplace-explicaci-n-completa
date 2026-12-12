@@ -2,6 +2,7 @@
  * Registro del sistema pedagógico y comprobaciones de integridad (usadas por las pruebas):
  * grafo acíclico, prerrequisitos existentes, referencias cruzadas resueltas, correctores válidos.
  */
+import { refSupport } from './refSupport';
 import type { Concept, Unit, Theorem, Definition, Exercise } from './types';
 import { CONCEPTS, CONCEPT_BY_ID } from './graph';
 import { REALES } from './units/reales';
@@ -56,6 +57,14 @@ import { HILBERT_T } from './units/hilbert_t';
 import { WAVELETS } from './units/wavelets';
 
 export const UNITS: Unit[] = [REALES, SUCESIONES, SERIES, METRICOS, CONTINUIDAD, CONV_UNIFORME, DERIVADA, RIEMANN, INTERCAMBIO, POTENCIAS, COMPACIDAD, COMPLETITUD, DENSIDAD, MEDIDA, LEBESGUE, CONVERGENCIA_LEBESGUE, FUBINI, NORMADOS, LP, HILBERT, FOURIER_L2, NUCLEOS, TRANSFORMADA_L1, PLANCHEREL, DFT, DISTRIBUCIONES, COMPLEJOS, HOLOMORFAS, CAUCHY, LAURENT, RESIDUOS, ARGUMENTO, LAPLACE_DEF, BROMWICH, LAPLACE_PROP, EDO, LAPLACE_EDO, OPERADORES, TEOREMAS_AF, ESPECTRAL, STURM, CALOR_ONDAS, GREEN, NUMERICO_EDP, SOBOLEV, LTI, MUESTREO, PSD, HILBERT_T, WAVELETS];
+
+// XIII-F: anota en cada referencia qué hace la fuente con el enunciado (demuestra, enuncia, menciona…).
+for (const u of UNITS) {
+  for (const r of u.refs ?? []) r.support = refSupport(r, 'unidad', u.id);
+  for (const d of u.definitions) for (const r of d.refs ?? []) r.support = refSupport(r, 'definicion', d.id);
+  for (const t of u.theorems) for (const r of t.refs ?? []) r.support = refSupport(r, t.cited ? 'citado' : 'teorema', t.id);
+  for (const o of u.openProblems ?? []) for (const r of o.refs) r.support = refSupport(r, 'abierto', o.id);
+}
 export const UNIT_BY_ID = new Map(UNITS.map((u) => [u.id, u]));
 export { CONCEPTS, CONCEPT_BY_ID };
 

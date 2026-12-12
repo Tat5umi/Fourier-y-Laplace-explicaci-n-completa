@@ -48,7 +48,7 @@ export const SUCESIONES: Unit = {
           { claim: 'Con $\\varepsilon=1$ hay $N$ tal que $|a_n-L|<1$ para $n\\ge N$; entonces $|a_n|<|L|+1$ para $n\\ge N$.', justification: 'Definición y desigualdad triangular: $|a_n|\\le|a_n-L|+|L|$.', uses: ['s-limite'] },
           { claim: '$M=\\max\\{|a_1|,\\dots,|a_{N-1}|,|L|+1\\}$ acota a todos.', justification: 'Un máximo de una cantidad finita de números siempre existe.' },
         ], conclusion: 'El recíproco es falso: $(-1)^n$ es acotada y diverge.' } },
-    { id: 's-algebra', kind: 'teorema', name: 'Álgebra de límites (suma y producto)', provenance: 'libro', statement: 'Si $a_n\\to a$ y $b_n\\to b$, entonces $a_n+b_n\\to a+b$ y $a_nb_n\\to ab$.', hypotheses: ['$a_n\\to a$', '$b_n\\to b$'], conclusion: '$a_n+b_n\\to a+b$, $a_nb_n\\to ab$', uses: ['s-limite', 's-acotacion'],
+    { id: 's-algebra', kind: 'teorema', name: 'Álgebra de límites (suma y producto)', provenance: 'laboratorio', statement: 'Si $a_n\\to a$ y $b_n\\to b$, entonces $a_n+b_n\\to a+b$ y $a_nb_n\\to ab$.', hypotheses: ['$a_n\\to a$', '$b_n\\to b$'], conclusion: '$a_n+b_n\\to a+b$, $a_nb_n\\to ab$', uses: ['s-limite', 's-acotacion'],
       proof: { goal: 'Para el producto: acotar $|a_nb_n-ab|$ por algo que se puede hacer pequeño.', strategy: 'Sumar y restar $a_nb$: $a_nb_n-ab=a_n(b_n-b)+b(a_n-a)$. El primer sumando necesita que $a_n$ esté acotada.',
         steps: [
           { claim: '(Suma) $|(a_n+b_n)-(a+b)|\\le|a_n-a|+|b_n-b|$; con tolerancia $\\varepsilon/2$ en cada uno y $N=\\max(N_1,N_2)$ queda $<\\varepsilon$.', justification: 'Desigualdad triangular y la técnica de ε/2.', uses: ['s-limite'] },

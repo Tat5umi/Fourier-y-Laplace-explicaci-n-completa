@@ -33,6 +33,13 @@ export interface Ref {
   verified: Verification;
   covers: string;          // qué se estudia ahí
   role: 'principal' | 'complementaria' | 'ampliacion';
+  /**
+   * Qué hace la fuente con el enunciado del laboratorio (XIII-F), independiente de `verified`:
+   * demuestra · enuncia (sin prueba o con prueba omitida) · menciona (sólo lo usa o lo nombra) ·
+   * define · ejercicio (lo plantea como problema) · contexto (referencia de toda la unidad) ·
+   * relacionado (complementaria sin relación de prueba). Si falta, lo asigna `refSupport`.
+   */
+  support?: 'demuestra' | 'enuncia' | 'menciona' | 'define' | 'ejercicio' | 'contexto' | 'relacionado';
   /** Diferencias de hipótesis, enfoque o notación respecto del laboratorio. */
   difference?: string;
 }

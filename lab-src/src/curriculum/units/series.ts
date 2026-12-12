@@ -27,7 +27,7 @@ export const SERIES: Unit = {
     { id: 'se-reordenacion', name: 'Reordenación', statement: 'Si $\\sigma:\\mathbb N\\to\\mathbb N$ es biyectiva, $\\sum a_{\\sigma(n)}$ es una **reordenación** de $\\sum a_n$: los mismos términos, cada uno exactamente una vez, en otro orden.' },
   ],
   theorems: [
-    { id: 'se-necesaria', kind: 'proposicion', name: 'Si la serie converge, su término general tiende a 0', provenance: 'libro', logic: 'condición necesaria, no suficiente', statement: 'Si $\\sum a_n$ converge, entonces $a_n\\to0$.', hypotheses: ['$\\sum a_n$ converge'], conclusion: '$a_n\\to0$', uses: ['se-serie', 's-algebra'],
+    { id: 'se-necesaria', kind: 'proposicion', name: 'Si la serie converge, su término general tiende a 0', provenance: 'laboratorio', logic: 'condición necesaria, no suficiente', statement: 'Si $\\sum a_n$ converge, entonces $a_n\\to0$.', hypotheses: ['$\\sum a_n$ converge'], conclusion: '$a_n\\to0$', uses: ['se-serie', 's-algebra'],
       proof: { goal: 'Escribir $a_n$ con sumas parciales.', strategy: '$a_n=s_n-s_{n-1}$ y ambas tienden a la misma suma.',
         steps: [
           { claim: 'Para $n\\ge2$, $a_n=s_n-s_{n-1}$.', justification: 'Definición de suma parcial.', uses: ['se-serie'] },

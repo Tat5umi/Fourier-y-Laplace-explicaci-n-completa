@@ -665,3 +665,132 @@ Suite completa: 288 pruebas, `tsc` limpio y compilación correcta.
 ### 9.7 Próximo paso
 
 XIII-F: clasificación de las 630 referencias (con atención a las de operadores, densidad espectral de potencia y wavelets), separación entre «menciona» y «demuestra», pruebas de mutación del propio conjunto de pruebas, y funciones de estudio (notas, marcadores, historial, registro de errores, búsqueda, exportación, progreso).
+
+---
+
+## 10. Fase XIII-F: bibliografía, validación y experiencia de estudio
+
+Fecha: 11 de diciembre de 2026.
+
+### 10.1 Problemas encontrados
+
+1. **«Verificada» no es «demostrada».** Las 680 referencias tenían un nivel de verificación (texto, índice, encabezados, externa), pero nada decía si el pasaje citado **demuestra** el enunciado del laboratorio, sólo lo enuncia, lo menciona o lo deja como ejercicio. Es la misma confusión que el usuario señaló al comienzo de la fase XIII, ahora del lado de las fuentes.
+2. **Cuatro resultados marcados como «libro» sin una fuente que los demuestre:** `s-algebra`, `se-necesaria`, `cx-completo` y `psd-welch`. La fuente sólo es complementaria o sólo enuncia.
+3. **Unidades sin libro en la biblioteca.** Operadores (Kreyszig, Brezis), densidad espectral (Welch, 1967) y wavelets (Mallat) tienen las 24 referencias `externa`. La regla general «fuente principal ⇒ demuestra» no basta para ellas.
+   - **Hallazgo concreto:** el artículo de Welch **no** demuestra el teorema de Wiener–Khinchin (sólo lo usa) ni la inconsistencia del periodograma (la da por conocida), aunque las dos referencias lo sugerían.
+4. **Pruebas sin control de calidad.** No había forma de saber si las pruebas detectan errores reales.
+5. **Estudio.** Ya existían el cuaderno de investigación, la exportación del cuaderno y el historial de exámenes. Faltaba:
+   - búsqueda;
+   - marcadores;
+   - notas por resultado;
+   - historial de unidades;
+   - registro de errores;
+   - un resumen de progreso;
+   - la exportación e importación de los datos de estudio.
+
+### 10.2 Correcciones
+
+- **Nuevo eje `support` en cada referencia** (`curriculum/refSupport.ts`): demuestra, sólo enuncia, sólo menciona, define, lo plantea como ejercicio, contexto de la unidad o relacionado.
+  - Se asigna con reglas explícitas y documentadas en el código. Una regla se corrigió durante la fase: «Apostol lo enuncia para…» describe la forma del enunciado, no la falta de prueba, y no cuenta como «sólo enuncia».
+  - Las 16 referencias de operadores, densidad espectral y wavelets que no son de contexto ni de definición tienen **anotación manual**, con una nota de por qué.
+  - La etiqueta se muestra junto al nivel de verificación en cada lista de referencias.
+- **Distribución (680 referencias):**
+
+| apoyo | texto | índice | encabezados | externa |
+|---|---|---|---|---|
+| demuestra | 224 | 6 | — | 36 |
+| define | 98 | 2 | — | 9 |
+| sólo enuncia | 12 | — | — | 7 |
+| sólo menciona | — | — | — | 1 |
+| ejercicio | 6 | — | — | — |
+| relacionado | 86 | 14 | — | 26 |
+| contexto | 90 | 37 | 9 | 17 |
+
+- **La cifra que importa.**
+  - De los 313 resultados no citados, **240 tienen una fuente que los demuestra** y **213 tienen esa fuente verificada en el texto del PDF**.
+  - Los 73 restantes tienen prueba propia del laboratorio y referencias que sólo tratan el tema. Se marcan así; no se presentan como respaldados.
+  - Son dos criterios distintos de «prueba completa en el laboratorio», que se mide aparte: 311 completas y 309 con la cadena completa.
+- **Procedencia corregida a «laboratorio»** en los cuatro resultados sin fuente que los demuestre. Una prueba nueva impide que reaparezca un «libro» sin fuente que demuestre.
+- **Verificación independiente de las 260 citas de teoremas y definiciones de Apostol** con `tools/verificar_apostol.py`, que lee el texto del PDF (no incluido en el repositorio):
+  - localiza cada enunciado, tolerando los daños del OCR («Teorema 8,22», «Deñnición»);
+  - calcula su página a partir de los encabezados, incluidas las primeras páginas de capítulo con el número al pie;
+  - **resultado: 259 de 260 encontradas con página compatible (±1).** La que falta (teorema 7.15) no aparece en el OCR y ya estaba declarada como verificada sólo por el índice.
+  - Cuatro enunciados con el número destruido por el OCR se localizaron a mano; están listados en el script.
+- **Pruebas de mutación** (`lab-src/tools/mutacion.mjs`): 11 mutantes, cada uno con un solo cambio:
+  - factor $1-8s$;
+  - laplaciano de cinco puntos;
+  - arranque del salto de rana;
+  - normalización de Gaver;
+  - cola de Parseval;
+  - crédito con una pista;
+  - puntaje de la reconstrucción;
+  - aviso de dependencia de pistas;
+  - estado de un citado;
+  - respuesta de una plantilla;
+  - clasificación de una definición.
+
+  **El primer pase detectó 10 de 11.** Sobrevivió el cambio del crédito con una pista de 0,85 a 0,9: ninguna prueba fijaba ese valor. Se añadió la prueba, y el segundo pase detectó **11 de 11**.
+- **Página «Estudio»** (`#/estudio`). La lógica es pura, en `storage/study.ts`, y está probada sin navegador. Incluye:
+  - búsqueda en 418 definiciones y resultados, sin distinguir mayúsculas ni tildes, que exige todas las palabras y da más peso al nombre;
+  - marcadores y nota personal en cada tarjeta de resultado;
+  - historial de las 50 últimas unidades visitadas;
+  - registro de errores, con la retroalimentación que se mostró (que ahora se guarda con el intento) y si el ejercicio se acertó después;
+  - progreso por unidad;
+  - exportación e importación en JSON, que fusiona sin duplicar intentos y conserva la nota más reciente.
+
+  No se añadió nada decorativo.
+
+### 10.3 Resultados afectados
+
+- Cambia la procedencia de cuatro resultados (de «libro» a «laboratorio»). Ningún enunciado ni demostración cambia.
+- Pruebas: 288 → 299.
+
+### 10.4 Referencias verificadas
+
+- Apostol: 259 de 260 citas comprobadas automáticamente contra el texto.
+- No se repitió la comprobación automática para Stein, Strauss, Churchill y los demás libros. Sus niveles siguen siendo los de las fases anteriores, verificados pasaje por pasaje al escribirlos.
+- Las anotaciones manuales de Kreyszig, Brezis, Mallat y Welch se basan en el contenido conocido de esas obras, sin texto en la biblioteca. Por eso siguen como `externa`.
+
+### 10.5 Pruebas ejecutadas
+
+`tests/audit13f.test.ts` (13 pruebas):
+- todas las referencias clasificadas;
+- las reglas, incluido el caso «lo enuncia para…»;
+- la revisión manual completa en las tres unidades;
+- el recuento 313 / 240 / 213;
+- ningún «libro» sin fuente que demuestre;
+- notas, marcadores, historial, registro de errores, búsqueda con resultados reales, exportación e importación de ida y vuelta, y rechazo de un archivo de otra versión;
+- el crédito exacto, que cierra el hueco hallado por mutación.
+
+Suite completa: 299 pruebas. Mutación: 11 de 11. `tsc` limpio y compilación correcta.
+
+### 10.6 Limitaciones
+
+- La clasificación por reglas es una presunción, revisada a mano sólo en tres unidades. Una revisión pasaje por pasaje de las 266 marcadas «demuestra» requeriría leer cada una contra el PDF, y no se hizo.
+- El verificador de páginas cubre sólo Apostol.
+- La página «Estudio» y las herramientas de las tarjetas no se probaron en un navegador.
+
+---
+
+## 11. Cierre de la fase XIII
+
+| | antes de XIII | después de XIII |
+|---|---|---|
+| resultados | 292 | 325 |
+| prueba completa | sin medir | 311 |
+| citados (sin prueba aquí, con ruta) | sin distinguir | 12 |
+| cadena completa hasta los axiomas | 185 (medida en XIII-A) | 309 (95 %) |
+| referencias con apoyo clasificado | 0 | 680 |
+| resultados con fuente que los demuestra y verificada en texto | sin medir | 213 de 313 |
+| ejercicios | 400 | 413 |
+| pruebas automáticas (Vitest) | 225 | 299 |
+| mutantes detectados | sin medir | 11 de 11 |
+
+**Lo que sigue abierto (no se hizo y se dice):**
+- convergencia del salto de rana en 2D;
+- teoría de elementos finitos en 2D;
+- Mercer;
+- Talbot y Gaver–Stehfest acelerado;
+- las pruebas en $\mathbb R^2$ que remiten a «la misma prueba»;
+- la revisión pasaje por pasaje de las fuentes que no son Apostol;
+- la prueba en navegador de la interfaz nueva.

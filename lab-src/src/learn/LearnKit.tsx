@@ -12,9 +12,11 @@ import type { Ref, Theorem, Exercise, Experiment, Proof } from '../curriculum/ty
 import { SKILL_NAMES } from '../curriculum/types';
 import { proofAudit, chainGaps, STATUS_LABEL, AUDIT_DATE } from '../curriculum/proofAudit';
 import { ModesWidget, InversionWidget, MeshWidget } from './WidgetsXIII';
+import { SUPPORT_LABEL } from '../curriculum/refSupport';
 import { MODE_STRATEGY, rebuildTask, gradeRebuild, rebuildable, type ProofMode } from '../curriculum/proofModes';
 import { checkChoices, checkNumber, checkOrder, shuffled, type Verdict } from '../curriculum/check';
 import { saveAttempt } from '../storage/progress';
+import { getMarks, getNotes, setNote, toggleMark, kv } from '../storage/study';
 import { SUP_FAMILIES, bisectSup, stepsFor, SEQ_FAMILIES, lastExceedance, tailOscillation, SERIES_FAMILIES, partialSums, riemannRearrangement,
   unitSphere, triangleWorst, tentDistances, tent, UC_FAMILIES, deltaFor, U_FAMILIES, supDistance, integralSimpson, firstUniformN,
   DIFF_FAMILIES, quotientTable, R_FAMILIES, darbouxSums, I_FAMILIES, interchangeStats,
@@ -48,7 +50,7 @@ export function RefList({ refs }: { refs: Ref[] }) {
         <li key={i}>
           <span className={'role r-' + r.role}>{r.role === 'principal' ? 'Principal' : r.role === 'complementaria' ? 'Complementaria' : 'Ampliación'}</span>{' '}
           {b ? <Md as="span">{`**${b.author}**, *${b.title}*${b.edition ? `, ${b.edition}` : ''} — ${r.where}${r.page ? `, p. ${r.page}` : ''}.`}</Md> : <Md as="span">{`${r.citation} — ${r.where}.`}</Md>}{' '}
-          <VerifBadge v={r.verified} />
+          <VerifBadge v={r.verified} />{r.support && r.support !== 'contexto' ? <span className={'support s-' + r.support} title="Qué hace la fuente con este enunciado (independiente de si se verificó en el texto)">{SUPPORT_LABEL[r.support]}</span> : null}
           <div className="refcov"><Md as="span">{r.covers}</Md></div>
           {r.difference && <div className="refdiff"><b>Diferencia con el laboratorio:</b> <Md as="span">{r.difference}</Md></div>}
         </li>);
@@ -95,6 +97,7 @@ export function TheoremCard({ t }: { t: Theorem }) {
         {t.logic && <><dt>Tipo</dt><dd>{t.logic}</dd></>}
         {t.uses?.length ? <><dt>Usa</dt><dd>{t.uses.map((u, i) => <span key={u}>{i ? ', ' : ''}<ItemLink id={u} /></span>)}</dd></> : null}
       </dl>
+      <StudyTools id={t.id} />
       {t.note && <div className="note-box"><Md as="span">{t.note}</Md></div>}
       {t.cited && <div className="cited-box">
         <Md as="p">{`**Versión que usa el laboratorio.** ${t.cited.version}`}</Md>
@@ -119,6 +122,22 @@ export function TheoremCard({ t }: { t: Theorem }) {
       {t.alternatives?.some((a) => !a.proof.steps.length) && <div className="note">{t.alternatives.filter((a) => !a.proof.steps.length).map((a) => <Md key={a.name} as="div">{`**Otra vía: ${a.name}.** ${a.idea}`}</Md>)}</div>}
       {t.refs?.length ? <details className="thmrefs"><summary>Dónde está en la bibliografía</summary><RefList refs={t.refs} /></details> : null}
     </article>
+  );
+}
+
+/** Marcador y nota personal de un resultado (se guardan en este navegador; se exportan desde «Estudio»). */
+function StudyTools({ id }: { id: string }) {
+  const [marked, setMarked] = useState(() => getMarks(kv()).includes(id));
+  const [note, setNoteText] = useState(() => getNotes(kv())[id]?.text ?? '');
+  const [saved, setSaved] = useState(true);
+  return (
+    <div className="studytools">
+      <button className={'link' + (marked ? ' on' : '')} aria-pressed={marked} onClick={() => setMarked(toggleMark(kv(), id))}>{marked ? '★ Marcado' : '☆ Marcar'}</button>
+      <details><summary>Nota personal{note ? ' (hay una)' : ''}</summary>
+        <textarea value={note} onChange={(e) => { setNoteText(e.target.value); setSaved(false); }} placeholder="Tus observaciones sobre este resultado." />
+        <button onClick={() => { setNote(kv(), id, note); setSaved(true); }} disabled={saved}>{saved ? 'Guardada' : 'Guardar nota'}</button>
+      </details>
+    </div>
   );
 }
 
@@ -220,7 +239,7 @@ export function ExerciseCard({ e, unitId, credit }: { e: Exercise; unitId: strin
     else if (c.type === 'orden') v = checkOrder(c.steps, order, c.feedbackWrong);
     else return;
     setVerdict(v);
-    await saveAttempt({ exerciseId: e.id, unitId, correct: v.correct, hints, sawSolution: saw });
+    await saveAttempt({ exerciseId: e.id, unitId, correct: v.correct, hints, sawSolution: saw, ...(v.correct ? {} : { feedback: v.feedback.join(' ').slice(0, 400) }) });
   };
   const selfEval = async () => { const f = checks.filter(Boolean).length / checks.length; setVerdict({ correct: f === 1, feedback: [`Autoevaluación: ${Math.round(100 * f)} % de la lista cumplida. Cuenta como evidencia débil (máximo 50 % del crédito).`] }); await saveAttempt({ exerciseId: e.id, unitId, correct: f === 1, hints, sawSolution: saw, self: f }); };
   const c = e.check;
