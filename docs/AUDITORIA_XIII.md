@@ -472,3 +472,89 @@ Suite completa: 263 pruebas, `tsc` limpio y compilación correcta.
 ### 7.8 Próximo paso
 
 Sigue XIII-D: tipos de solución de EDP (analítica, clásica, débil, numérica, discreta), condiciones de estabilidad y su origen, derivación de los órdenes de convergencia, estudios de convergencia en malla y auditoría del calor y la onda en 2D y de los elementos finitos.
+
+---
+
+## 8. Fase XIII-D: EDP y métodos numéricos
+
+Fecha: 11 de diciembre de 2026. Revisé las unidades de calor y ondas, esquemas numéricos y Sobolev, la página de EDP en 2D y su código (`core/edp2d.ts`).
+
+### 8.1 Problemas encontrados
+
+1. **Tipos de solución sin separar.** El laboratorio hablaba de «solución» sin distinguir clásica, en serie, débil, discreta y numérica. En la página 2D, el error máximo de la membrana con el dato «bloque» (discontinuo) se presentaba como si midiera la convergencia del esquema. Con ese dato no hay solución clásica: la referencia es una solución débil con saltos, y el error máximo no puede tender a $0$.
+2. **Resultados 2D sin prueba.**
+   - Las condiciones $s\le\frac14$ y $\nu\le\frac1{\sqrt2}$ sólo aparecían en textos de la página.
+   - El texto de la membrana atribuía $\frac1{\sqrt2}$ («porque») sólo al argumento geométrico de dependencia, que es una condición necesaria. La estabilidad la decide von Neumann.
+   - El orden $h^2$ del calor en 2D no estaba demostrado.
+3. **Elementos finitos en 2D.**
+   - La igualdad «rigidez P1 = laplaciano de cinco puntos» se afirmaba sin prueba.
+   - Los órdenes $h$ y $h^2$ dependían implícitamente de estimaciones de interpolación en triángulos y de regularidad $H^2$, que no estaban ni probadas ni citadas como tales.
+   - El error se mide con una sola cuadratura (puntos medios de las aristas), que no se había contrastado.
+4. **Referencia truncada.** La serie de referencia de la página 2D usa $30\times30$ modos con coeficientes calculados por punto medio. Para datos discontinuos eso introduce un error del orden del $1\,\%$, y no estaba dicho.
+
+No encontré errores en el código de los esquemas: el arranque de segundo orden del salto de rana, el factor $1-8s$ y la cuadratura de la carga son correctos.
+
+### 8.2 Correcciones
+
+- **`co-tipos-solucion`** (definición): clásica, en serie, débil, discreta y numérica, con sus relaciones.
+- **`co-onda-debil`** (prueba completa): para $f\in L^2$, la serie de la cuerda converge en $L^2$ uniformemente en $t$ a $\frac12[F(x+t)+F(x-t)]$ y es solución débil. Con $f=\chi_{(a,b)}$ tiene saltos de $\frac12$ en $a\pm t$ y $b\pm t$, así que no es clásica.
+- **`nu-convergencia-2d`** (prueba completa):
+  - con $s\le\frac14$, principio del máximo discreto y $\|e^n\|_\infty\le t_n(\frac{\Delta t}2\max|u_{tt}|+\frac{h^2}{12}(\max|u_{xxxx}|+\max|u_{yyyy}|))$;
+  - con $s>\frac14$, el modo $m=N-1$ crece;
+  - en $d$ dimensiones la condición es $s\le\frac1{2d}$.
+- **`nu-cfl-2d`** (prueba completa): recurrencia de tres términos por modo; las raíces tienen módulo $1$ si y sólo si $\nu^2\sigma\le1$, con $\sigma<2$. Se aclara que la condición geométrica da el mismo número pero tiene otro papel. **No** demuestro la convergencia de orden $h^2$ de la membrana, y lo digo explícitamente.
+- **`nu-fem-cinco-puntos`** (prueba completa): rigideces locales de los dos tipos de triángulo y ensamblado.
+- **`nu-fem-2d`** (citado; Brenner–Scott caps. 4–5): órdenes $h$ en $H^1$ y $h^2$ en $L^2$ en polígonos convexos, con su ruta de estudio.
+- **Experimento `malla`**: calor, membrana y elementos finitos para $N=8,\dots,64$, con un dato de dos modos cuya solución exacta es cerrada (no se trunca ninguna serie). La tabla indica qué orden está demostrado, cuál es citado y cuál sólo se observa.
+- **Textos de la página 2D:** papel de von Neumann frente a la condición geométrica; solución débil del «bloque»; error de la referencia truncada; referencia al teorema citado de elementos finitos.
+
+### 8.3 Resultados afectados
+
+| | XIII-C | XIII-D |
+|---|---|---|
+| resultados | 320 | 325 |
+| completas | 307 | 311 |
+| citados | 11 | 12 |
+| cadena completa | 305 | 309 |
+
+### 8.4 Lo que muestra el estudio de malla (evidencia, no demostración)
+
+| error | órdenes observados (8→16→32→64) | estado del orden |
+|---|---|---|
+| calor, máximo nodal ($s=0{,}2$) | 2,18 · 1,97 · 2,01 | demostrado (2) |
+| membrana, máximo nodal ($\nu=0{,}5$) | 2,14 · 2,04 · 2,01 | no demostrado aquí |
+| elementos finitos, $L^2$ | 1,98 · 1,99 · 2,00 | citado en 2D, probado en 1D |
+| elementos finitos, $H^1$ | 0,99 · 1,00 · 1,00 | citado en 2D, probado en 1D |
+| elementos finitos, nodal | 2,00 · 2,00 · 2,00 | ninguno garantizado (propiedad de esta malla) |
+
+### 8.5 Referencias verificadas
+
+- Strauss en el texto del PDF:
+  - §8.3, p. 215: el esquema aproxima mal datos con salto;
+  - §8.5, pp. 222–225: rigidez;
+  - §1.5 (pp. 25–28) y §8.1 (pp. 199–202).
+- Strauss no trata los esquemas en 2D: las pruebas 2D son del laboratorio y llevan a Strauss sólo como referencia complementaria de la versión 1D.
+- Brenner–Scott: citado por capítulos, sin comprobar páginas.
+
+### 8.6 Pruebas ejecutadas
+
+`tests/audit13d.test.ts` (13 pruebas):
+- órdenes observados;
+- la cota explícita del teorema 2D del calor, comprobada con las derivadas del dato;
+- mutaciones de estabilidad: con $s=0{,}26$ explota y con $0{,}25$ no; con $\nu=0{,}75$ explota y con $0{,}7$ no;
+- el factor $1-8s\sin^2$ comparado con un paso del código;
+- el error $L^2$ de elementos finitos medido con otra cuadratura (64 subtriángulos por triángulo), que confirma el orden 2;
+- la rigidez ensamblada de forma independiente igual a la de cinco puntos;
+- d'Alembert para el dato discontinuo: convergencia $L^2$ de la serie, saltos de $\frac12$ y la identidad débil verificada numéricamente.
+
+Suite completa: 276 pruebas, `tsc` limpio y compilación correcta.
+
+### 8.7 Limitaciones
+
+- La convergencia del salto de rana en 2D y la teoría de elementos finitos en 2D no se demuestran.
+- La página 1D de EDP (`labs/Edp.tsx`) no se revisó línea a línea en esta fase; sus teoremas sí se auditaron en XIII-A.
+- No hay esquemas implícitos (Crank–Nicolson) en 2D.
+
+### 8.8 Próximo paso
+
+XIII-E: tres modos de demostración (lectura, guiado, reconstrucción) con estrategias, sistema de diagnóstico de dominio, auditoría y profundización de ejercicios, evaluaciones acumulativas entre bloques y problemas abiertos marcados aparte.

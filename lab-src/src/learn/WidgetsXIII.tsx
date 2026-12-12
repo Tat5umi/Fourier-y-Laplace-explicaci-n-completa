@@ -5,7 +5,7 @@
 import { useMemo, useState } from 'react';
 import { Md, Tex } from '../ui/kit';
 import { Plot, theme } from '../viz/Plot';
-import { MODE_FAMILIES, modeErrors, logSlope, INV_FAMILIES, INV_METHODS, inversionTable, type InvMethod } from '../curriculum/experiments_xiii';
+import { MODE_FAMILIES, modeErrors, logSlope, INV_FAMILIES, INV_METHODS, inversionTable, meshStudy, observedOrders, type InvMethod } from '../curriculum/experiments_xiii';
 
 const fmt = (x: number) => (Number.isFinite(x) ? x.toExponential(1).replace('.', ',') : '∞');
 const slopeTxt = (x: number) => (Number.isFinite(x) ? x.toFixed(2).replace('.', ',') : '—');
@@ -61,6 +61,28 @@ export function InversionWidget() {
         layout={{ barmode: 'group', yaxis: { type: 'log', title: 'error máximo', exponentformat: 'power' } }} />
       <Md>{'Error máximo en cuatro instantes por función (en negrita, el menor de cada fila). Con ruido, cada valor de $F$ se multiplica por $1+\\varepsilon g$ con $g$ gaussiana (media de tres semillas). «No aplica» significa que el método produjo valores no finitos: para $e^{-s}/s$, $F$ no tiende a $0$ a la izquierda y el contorno de Talbot viola su hipótesis.'}</Md>
       <ul className="note">{INV_FAMILIES.map((q) => <li key={q.id}><Tex tex={`F=${q.Ftex}`} />: <Md as="span">{q.note}</Md></li>)}</ul>
+    </div>
+  );
+}
+
+export function MeshWidget() {
+  const t = theme();
+  const rows = useMemo(() => meshStudy(), []);
+  const cols = [
+    { key: 'heat', name: 'calor, máx nodal (s = 0,2)', color: t.c1 },
+    { key: 'wave', name: 'membrana, máx nodal (ν = 0,5)', color: t.c2 },
+    { key: 'femL2', name: 'elementos finitos, L²', color: t.c3 },
+    { key: 'femH1', name: 'elementos finitos, H¹', color: t.c4 },
+    { key: 'femNod', name: 'elementos finitos, máx nodal', color: t.axis },
+  ] as const;
+  return (
+    <div className="widget">
+      <Plot ariaLabel="error frente a h en escala logarítmica" height={300} data={cols.map((c) => ({ x: rows.map((r) => r.h), y: rows.map((r) => r[c.key]), mode: 'lines+markers', name: c.name, line: { color: c.color } }))}
+        layout={{ xaxis: { title: 'h', type: 'log' }, yaxis: { type: 'log', exponentformat: 'power' } }} />
+      <table className="metrics"><thead><tr><th>error</th>{rows.map((r) => <th key={r.N}>N = {r.N}</th>)}<th>órdenes observados</th><th>orden demostrado</th></tr></thead>
+        <tbody>{cols.map((c) => <tr key={c.key}><th>{c.name}</th>{rows.map((r) => <td key={r.N}>{fmt(r[c.key])}</td>)}<td>{observedOrders(rows.map((r) => r[c.key])).map((v) => v.toFixed(2).replace('.', ',')).join(' · ')}</td>
+          <td>{c.key === 'heat' ? '2 (teorema de la unidad)' : c.key === 'wave' ? 'no demostrado aquí' : c.key === 'femNod' ? 'ninguno garantizado' : c.key === 'femL2' ? '2 (citado en 2D; probado en 1D)' : '1 (citado en 2D; probado en 1D)'}</td></tr>)}</tbody></table>
+      <Md>{'Dato de dos modos, $f=\\sin\\pi x\\sin\\pi y+\\frac12\\sin3\\pi x\\sin2\\pi y$, cuya solución exacta es una suma de dos términos: el error medido es el del esquema, sin truncar ninguna serie de referencia. Elementos finitos con $u=\\sin\\pi x\\sin\\pi y$. Un orden observado igual al teórico es **consistente** con el teorema, no una prueba; y el error nodal de orden $2$ de los elementos finitos es un fenómeno de esta malla, no una consecuencia del teorema general.'}</Md>
     </div>
   );
 }

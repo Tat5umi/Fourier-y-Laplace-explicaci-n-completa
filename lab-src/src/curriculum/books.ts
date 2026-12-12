@@ -64,5 +64,6 @@ export const EXTERNAL = {
   talbot: 'A. Talbot, "The accurate numerical inversion of Laplace transforms", *IMA J. Appl. Math.* 23(1), 97, 1979',
   abateValko: 'J. Abate y P. P. Valkó, "Multi-precision Laplace transform inversion", *Int. J. Numer. Meth. Engng.* 60, 979–993, 2004',
   abateWhitt: 'J. Abate y W. Whitt, "A unified framework for numerically inverting Laplace transforms", *INFORMS J. Computing* 18(4), 408–421, 2006',
+  brennerScott: 'S. C. Brenner y L. R. Scott, *The Mathematical Theory of Finite Element Methods*, 3.ª ed., Springer, 2008',
   coddington: 'E. A. Coddington y N. Levinson, *Theory of Ordinary Differential Equations*, McGraw-Hill, 1955',
 };
