@@ -5,12 +5,14 @@
 import { useEffect, useMemo, useState } from 'react';
 import { UNITS } from '../curriculum';
 import { BLOCKS } from '../curriculum/types';
-import { TEMPLATES, buildExam, examCredit, type ExamItem } from '../curriculum/exam';
+import { TEMPLATES, buildExam, buildCumulative, examCredit, type ExamItem } from '../curriculum/exam';
 import { checkNumber, type Verdict } from '../curriculum/check';
 import { saveAttempt, allAttempts } from '../storage/progress';
 import { Block, LabHeader, Md, useHashState } from '../ui/kit';
 
-const DEF = { seed: 0, units: '', count: 8, minutes: 0 };
+const DEF = { seed: 0, units: '', count: 8, minutes: 0, upTo: 'VI' };
+const BLOCK_IDS = Object.keys(BLOCKS);
+const blockOf = (u: string) => UNITS.find((x) => x.id === u)?.block as string | undefined;
 const unitTitle = (id: string) => UNITS.find((u) => u.id === id)?.title ?? id;
 const examUnits = [...new Set(TEMPLATES.map((t) => t.unit))];
 const byBlock = Object.entries(BLOCKS).map(([b, name]) => ({ b, name, units: UNITS.filter((u) => u.block === b && examUnits.includes(u.id)).map((u) => u.id) })).filter((x) => x.units.length);
@@ -33,10 +35,10 @@ export default function Examen() {
   useEffect(() => { if (phase !== 'run' || !deadline) return; const id = setInterval(() => setNow(Date.now()), 1000); return () => clearInterval(id); }, [phase, deadline]);
   useEffect(() => { if (phase === 'run' && deadline && now >= deadline) submit(); }, [now]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  const start = () => {
+  const start = (cumulative = false) => {
     const seed = st.seed || Math.floor(Math.random() * 1e6) + 1;
     if (!st.seed) set({ seed });
-    const ex = buildExam(seed, chosen, st.count);
+    const ex = cumulative ? buildCumulative(seed, st.upTo, BLOCK_IDS, blockOf) : buildExam(seed, chosen, st.count);
     setItems(ex); setAns(ex.map(() => '')); setHints(ex.map(() => 0)); setResults([]);
     setDeadline(st.minutes ? Date.now() + st.minutes * 60000 : null); setNow(Date.now()); setPhase('run'); window.scrollTo(0, 0);
   };
@@ -69,7 +71,12 @@ export default function Examen() {
             <label className="select">Tiempo<select value={st.minutes} onChange={(e) => set({ minutes: Number(e.target.value) })}><option value={0}>sin límite</option>{[15, 30, 60, 90].map((v) => <option key={v} value={v}>{v} min</option>)}</select></label>
             <label className="select">Semilla<input type="number" value={st.seed || ''} placeholder="aleatoria" onChange={(e) => set({ seed: Number(e.target.value) || 0 })} /></label>
           </div>
-          <div className="actions"><button className="primary" disabled={!chosen.filter((u) => examUnits.includes(u)).length} onClick={start}>Empezar examen</button>{st.seed ? <button onClick={() => set({ seed: 0 })}>Semilla aleatoria</button> : null}</div>
+          <div className="actions"><button className="primary" disabled={!chosen.filter((u) => examUnits.includes(u)).length} onClick={() => start(false)}>Empezar examen</button>{st.seed ? <button onClick={() => set({ seed: 0 })}>Semilla aleatoria</button> : null}</div>
+        </Block>
+        <Block title="Evaluación acumulativa">
+          <p className="note">Una pregunta de cada bloque hasta el elegido, más las preguntas transversales que combinan unidades de bloques distintos (por ejemplo, Parseval para sumar una serie, o la aproximación de Gaver con su núcleo positivo). Sirve para comprobar que lo aprendido antes sigue disponible.</p>
+          <div className="row3"><label className="select">Hasta el bloque<select value={st.upTo} onChange={(e) => set({ upTo: e.target.value })}>{BLOCK_IDS.map((b) => <option key={b} value={b}>{b} · {(BLOCKS as any)[b]}</option>)}</select></label></div>
+          <div className="actions"><button className="primary" onClick={() => start(true)}>Empezar evaluación acumulativa</button></div>
         </Block>
         {history.length > 0 && <Block title="Exámenes recientes"><ul>{history.map((h) => <li key={h.at}>{new Date(h.at).toLocaleString('es-CO')}: {h.n} preguntas, {Math.round(100 * h.score)} %</li>)}</ul></Block>}
       </>}
@@ -77,7 +84,7 @@ export default function Examen() {
         <div className="exam-bar" role="status"><span>Semilla {st.seed} · {items.length} preguntas</span>{left !== null && <span className={left < 60 ? 'bad' : ''}>⏱ {Math.floor(left / 60)}:{String(left % 60).padStart(2, '0')}</span>}<button className="primary" onClick={() => { if (confirm('¿Entregar el examen? No podrás cambiar las respuestas.')) submit(); }}>Entregar</button></div>
         {items.map((q, i) => (
           <article key={i} className="excard">
-            <header><span className="skill">{i + 1}. {q.title}</span><span className="diff" aria-label={`dificultad ${q.difficulty} de 3`}>{'●'.repeat(q.difficulty)}{'○'.repeat(3 - q.difficulty)}</span><span className="note">{unitTitle(q.unit)}</span></header>
+            <header><span className="skill">{i + 1}. {q.title}</span><span className="diff" aria-label={`dificultad ${q.difficulty} de 3`}>{'●'.repeat(q.difficulty)}{'○'.repeat(3 - q.difficulty)}</span><span className="note">{q.cross ? 'transversal: ' + q.cross.map(unitTitle).join(' + ') : unitTitle(q.unit)}</span></header>
             <Md as="div">{q.prompt}</Md>
             <div className="answer"><input value={ans[i]} onChange={(e) => { const a = [...ans]; a[i] = e.target.value; setAns(a); }} placeholder="tu respuesta (p. ej. 3/2, sqrt(2), pi/4)" aria-label={`respuesta ${i + 1}`} /></div>
             <div className="actions">{hints[i] < 3 && <button onClick={() => { const h = [...hints]; h[i]++; setHints(h); }}>Pista {hints[i] + 1} de 3 (crédito máximo {Math.round(100 * examCredit(true, hints[i] + 1))} %)</button>}</div>

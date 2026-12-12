@@ -115,6 +115,9 @@ export interface Exercise {
   solution: string[];
 }
 
+/** Problema abierto de investigación relacionado con la unidad. No es un ejercicio: nadie conoce la respuesta. */
+export interface OpenProblem { id: string; title: string; statement: string; known: string; whyHere: string; refs: Ref[] }
+
 export interface Unit {
   id: string; concept: string; title: string; block: Block;
   motivation: string[];
@@ -129,4 +132,5 @@ export interface Unit {
   connections: string[];
   refs: Ref[];
   notation?: string[];
+  openProblems?: OpenProblem[];
 }

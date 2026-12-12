@@ -177,6 +177,14 @@ export const CONVERGENCIA_LEBESGUE: Unit = {
     { id: 'cl-e8', skill: 'integrador', difficulty: 5, prompt: 'Sea $f\\in L(\\mathbb R)$ con $xf(x)\\in L(\\mathbb R)$. Demuestra que $\\hat f(\\xi)=\\int f(x)e^{-ix\\xi}dx$ es derivable y $\\hat f\\,\'(\\xi)=\\int(-ix)f(x)e^{-ix\\xi}dx$. ¿Qué dice esto del decaimiento de $f$ frente a la suavidad de $\\hat f$? Escríbelo y compáralo con la solución.',
       check: { type: 'autoevaluacion', checklist: ['Apliqué derivación bajo el signo integral a f(x)e^{−ixξ} (partes real e imaginaria).', 'Usé la dominante |x f(x)|, integrable e independiente de ξ.', 'Concluí la fórmula y la continuidad de ĥ′ por convergencia dominada.', 'Expliqué el principio: decaimiento de f ⇔ suavidad de f̂ (dual de: suavidad de f ⇔ decaimiento de f̂).'] },
       hints: ['|∂_ξ(f(x)e^{−ixξ})| = |x f(x)|.', 'Es la versión continua del ejercicio integrador de la unidad de derivada.'], solution: ['$|\\partial_\\xi(f(x)e^{-ix\\xi})|=|xf(x)|$, integrable y sin $\\xi$: por el teorema, $\\hat f$ es derivable con la fórmula dada, y $\\hat f\\,\'$ es continua por convergencia dominada.', 'Si $x^kf\\in L$, $\\hat f\\in C^k$. Simétricamente, si $f$ es suave, $\\hat f$ decae. Es el principio que relaciona suavidad y decaimiento en todo el análisis de Fourier (página de incertidumbre del laboratorio).'] },
+    { id: 'cl-e9', skill: 'contraejemplo', difficulty: 5, prompt: '¿Por qué el teorema «medible dominada por integrable es integrable» necesita que $f$ sea medible? Elige la afirmación correcta.',
+      check: { type: 'opcion', options: [
+        { text: 'Si $A\\subset[0,1]$ no es medible, $f=\\chi_A-\\chi_{[0,1]\\setminus A}$ cumple $|f|=1$, integrable, pero $f\\notin L$: si lo fuera, $\\chi_A=\\frac{f+1}2$ sería medible.', correct: true, feedback: 'Exacto. La dominación sólo controla el tamaño; la medibilidad es una condición de estructura independiente.' },
+        { text: 'No la necesita: toda función acotada en un intervalo acotado es integrable Lebesgue.', correct: false, feedback: 'Falso si se admite el axioma de elección: existen conjuntos no medibles y su indicatriz es acotada pero no integrable.' },
+        { text: 'La necesita sólo para intervalos no acotados.', correct: false, feedback: 'El ejemplo con un conjunto no medible ya vive en [0, 1].' },
+      ] },
+      hints: ['Piensa en una función acotada que no es límite c.t.p. de escalonadas.', 'Si $f\\in L$, entonces $f$ es medible (teorema de operaciones con medibles), y combinaciones de medibles son medibles.'],
+      solution: ['El contraejemplo usa un conjunto no medible (Vitali, con el axioma de elección).', 'Si $f$ fuera integrable, $\\chi_A=\\frac{f+1}2$ sería medible, contradicción.'] },
   ],
   connections: [
     '**Lᵖ (bloque V):** la completitud de $L^p$ (Riesz–Fischer, Apostol 10.57) se prueba con Levi para series: una serie con $\\sum\\|g_n\\|<\\infty$ converge c.t.p. y en norma.',

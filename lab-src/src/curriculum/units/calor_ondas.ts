@@ -143,6 +143,10 @@ export const CALOR_ONDAS: Unit = {
     { id: 'co-e8', skill: 'integrador', difficulty: 5, prompt: 'Compara calor y ondas en cinco aspectos: velocidad de propagación, regularidad, comportamiento en $t\\to\\infty$, reversibilidad y principio del máximo. Justifica cada uno con un teorema o un ejemplo de esta unidad. Escríbelo y compáralo con la solución.',
       check: { type: 'autoevaluacion', checklist: ['Velocidad: infinita (núcleo positivo) frente a finita (d’Alembert).', 'Regularidad: C^∞ para t > 0 frente a la del dato.', 't → ∞: decae a 0 frente a energía constante.', 'Reversibilidad: no frente a sí.', 'Máximo: sí frente a no (sin x sin t).'] },
       hints: ['Strauss tiene una tabla así en §2.5.', 'Usa los factores temporales de la serie.'], solution: ['Ver la tabla de Strauss §2.5 (p. 54) y los teoremas de esta unidad.'] },
+    { id: 'co-e9', skill: 'contraejemplo', difficulty: 4, prompt: 'La cuerda $u_{tt}=u_{xx}$ en $(0,1)$ con Dirichlet nulo tiene dato $f=\\chi_{(0{,}3;\\,0{,}6)}$ y $u_t(\\cdot,0)=0$. Según la solución débil $u=\\frac12[F(x+t)+F(x-t)]$, ¿cuánto mide el salto de $u(\\cdot,0{,}1)$ en $x=0{,}4$?',
+      check: { type: 'numero', value: 0.5, tol: 1e-9, misconceptions: [{ value: 1, tol: 1e-9, feedback: 'El salto del dato es 1, pero se reparte en dos ondas de altura ½ que viajan en sentidos opuestos.' }, { value: 0, tol: 1e-9, feedback: 'La onda no suaviza los saltos: el de x = 0,3 viaja a x = 0,3 ± t.' }] },
+      hints: ['$x=0{,}4=0{,}3+t$ con $t=0{,}1$: es el salto de $F(x-t)$.', 'Cada término lleva el factor $\\frac12$.'],
+      solution: ['$F(x-0{,}1)$ salta de $0$ a $1$ en $x=0{,}4$; $F(x+0{,}1)$ es continua allí. El salto de $u$ es $\\frac12$.', 'Por eso no existe solución clásica con este dato: la serie es sólo solución débil.'] },
   ],
   connections: [
     '**Funciones de Green (siguiente):** el núcleo de calor y la función de Green de Laplace son las soluciones fundamentales.',

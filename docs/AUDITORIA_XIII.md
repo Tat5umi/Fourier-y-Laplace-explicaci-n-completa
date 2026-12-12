@@ -558,3 +558,110 @@ Suite completa: 276 pruebas, `tsc` limpio y compilación correcta.
 ### 8.8 Próximo paso
 
 XIII-E: tres modos de demostración (lectura, guiado, reconstrucción) con estrategias, sistema de diagnóstico de dominio, auditoría y profundización de ejercicios, evaluaciones acumulativas entre bloques y problemas abiertos marcados aparte.
+
+---
+
+## 9. Fase XIII-E: aprendizaje
+
+Fecha: 11 de diciembre de 2026.
+
+### 9.1 Problemas encontrados
+
+1. **Modos de demostración.** Había dos: «Estudiar la demostración» (guiado, con pistas) y «Leer la demostración». No había un modo que **comprobara** que el estudiante puede reconstruir una prueba, ni estrategias explícitas de estudio para cada modo.
+2. **Dominio sin diagnóstico.** El criterio de dominio por unidad (≥ 80 % ponderado, ≥ 5 habilidades, ≥ 1 demostración) daba un sí o un no con razones, pero no decía *qué* falla. Tres huecos concretos:
+   - no separaba la evidencia automática de la autoevaluación (el 50 % de los ejercicios de demostración son autoevaluados);
+   - no miraba los prerrequisitos;
+   - no detectaba la dependencia de las pistas.
+3. **Auditoría de los 400 ejercicios** (recuento automático):
+   - Distribución: 100 de opción, 51 múltiples, 103 numéricos, 50 de orden y 96 de autoevaluación; 8 por unidad; todas las unidades tienen 5 o más habilidades, al menos una demostración y dificultad ≥ 4; ningún ejercicio sin pistas ni solución; todos los numéricos tienen errores típicos.
+   - **Hallazgo:** los ids `nu-e1`…`nu-e8` se repiten en las unidades de núcleos y de esquemas numéricos. No corrompe el progreso, que se guarda por unidad, pero los identificadores no son globales. No los renombré, porque eso borraría los intentos ya guardados; los ejercicios nuevos de esquemas usan el prefijo `ne-`.
+   - **Hallazgo:** ningún ejercicio cubría los resultados nuevos de XIII-B a XIII-D.
+4. **Sin evaluación acumulativa.** El examen elegía unidades sueltas y ninguna plantilla combinaba bloques. Hay 37 plantillas que cubren 35 de 50 unidades.
+5. **Sin problemas abiertos** marcados como tales.
+
+### 9.2 Correcciones
+
+- **Tres modos de demostración** en cada teorema, cada uno con estrategias de estudio:
+  - *Lectura*: la prueba completa, con estrategia de lectura activa (localizar dónde se usa cada hipótesis).
+  - *Guiado*: paso a paso con pistas conceptual y técnica.
+  - *Reconstrucción* (nuevo; en las pruebas de 3 o más pasos):
+    - el estudiante ordena los pasos barajados (orden determinista por teorema);
+    - luego elige la justificación de cada paso entre tres opciones (los distractores salen de la misma prueba y de otras de la unidad);
+    - se corrige automáticamente y, si es perfecta, queda registrada como evidencia de dominio.
+- **Diagnóstico de dominio** (`curriculum/diagnosis.ts`, panel en cada unidad). Es una regla explícita y rastreable, no un modelo estadístico. Indica:
+  - el estado de la unidad;
+  - las habilidades débiles y las no intentadas;
+  - los ejercicios fallidos;
+  - la dependencia de la pista técnica;
+  - las demostraciones acreditadas sólo por autoevaluación;
+  - las reconstrucciones correctas;
+  - los prerrequisitos directos sin evidencia;
+  - y acciones ordenadas por prioridad.
+- **13 ejercicios nuevos**, de dificultad 3 a 5, sobre los resultados de XIII-B a XIII-D. Todos tienen corrección automática salvo la reconstrucción de orden, y los numéricos incluyen errores típicos. Por unidad:
+  - **Medida.** El contraejemplo $\{\omega_f>\varepsilon\}$.
+  - **Lebesgue.** La aproximación por superiores.
+  - **Convergencia de Lebesgue.** Por qué hace falta la medibilidad.
+  - **Núcleos.** $\sum|\hat f(n)|=\pi$ para $|x|$, y la verdad o falsedad de los modos de convergencia.
+  - **Bromwich.** La aproximación de Gaver, la amplificación $A_5\approx27\,948$, y qué hacer con datos reales y una $f$ oscilante.
+  - **Esquemas numéricos.** $s\le\frac16$ en 3D y $\Delta t\le h/\sqrt2$ en la membrana.
+  - **Calor y ondas.** El salto $\frac12$ de la cuerda.
+  - **Sobolev.** La constante 6 de Aubin–Nitsche.
+  - **Muestreo.** El alias de 80 Hz.
+- **Evaluación acumulativa** en el modo examen:
+  - una pregunta de cada bloque hasta el elegido;
+  - más 4 plantillas **transversales**, cada una con una comprobación numérica independiente:
+    - Parseval para $\sum\frac1{n^4}$ (series + Fourier);
+    - convolución por Laplace (LTI + Laplace);
+    - aproximación de Gaver (Laplace + Lebesgue + Bromwich);
+    - $\Delta t$ máximo del calor en 2D (calor + esquemas).
+- **Problemas abiertos**, en una sección propia de la unidad, sin crédito y con su estado verificado en la literatura:
+  - convergencia c.t.p. de las sumas esféricas en $L^2(\mathbb T^N)$, $N\ge2$ (núcleos);
+  - conjetura de Bochner–Riesz en $n\ge3$ (núcleos);
+  - conjetura de restricción en $n\ge3$ (transformada en $L^1$).
+
+### 9.3 Resultados afectados
+
+- No cambia ningún teorema; siguen siendo 325 resultados.
+- Ejercicios: 400 → 413. Plantillas de examen: 37 → 41.
+- El criterio de dominio por unidad no cambió. Lo que cambia es el diagnóstico, que ahora explica por qué falta el dominio y qué hacer.
+
+### 9.4 Referencias verificadas (problemas abiertos)
+
+Estado comprobado por búsqueda, sin páginas:
+- Ashurov, arXiv:1901.03028: la conjetura de Luzin para sumas esféricas sigue abierta.
+- Tao, arXiv:math/0311181: revisión de la conjetura de restricción y de su relación con Bochner–Riesz.
+- Wu, arXiv:2008.13043: Bochner–Riesz está abierta en $\mathbb R^3$ y resuelta en el plano por Carleson–Sjölin y Fefferman.
+- Wang–Wu, arXiv:2411.08871: restricción en $\mathbb R^3$ para $p>22/7$.
+
+### 9.5 Pruebas ejecutadas
+
+`tests/audit13e.test.ts` (12 pruebas):
+- **Reconstrucción.**
+  - Las 260 o más pruebas reconstruibles generan permutaciones barajadas, con la opción correcta presente y opciones distintas.
+  - La corrección da «perfecto» con la identidad, y un intercambio baja el puntaje en la cantidad exacta.
+  - La reconstrucción es determinista.
+- **Diagnóstico.** Tres escenarios sintéticos: sin evidencia; habilidades débiles con dependencia de pistas y prerrequisitos sin evidencia; demostración sólo autoevaluada, que deja de señalarse tras una reconstrucción.
+- **Ejercicios.**
+  - La auditoría de ejercicios queda como prueba de regresión (ids por unidad, demostración, dificultad, habilidades, errores típicos).
+  - El hallazgo de los ids repetidos queda fijado: son 8.
+  - Las respuestas nuevas se recalculan de forma independiente (serie, cuadratura del núcleo de Gaver, factoriales).
+- **Evaluación acumulativa:**
+  - es reproducible;
+  - tiene un bloque por pregunta;
+  - incluye las transversales;
+  - respeta el límite de bloque.
+- **Problemas abiertos:** están separados de los ejercicios y tienen referencias.
+- Las plantillas transversales pasan además por la prueba general de exámenes, con 12 semillas comparadas contra la evaluación numérica.
+
+Suite completa: 288 pruebas, `tsc` limpio y compilación correcta.
+
+### 9.6 Limitaciones
+
+- La reconstrucción no comprueba que el estudiante sepa dónde se usa cada hipótesis, porque el currículo no registra esa relación paso a paso. Se pide como estrategia, sin corrección.
+- Los distractores de las justificaciones pueden ser fáciles de descartar cuando las justificaciones de una prueba son muy distintas entre sí.
+- La interfaz nueva (reconstrucción, diagnóstico, evaluación acumulativa) se comprobó con `tsc` y con pruebas de su lógica, **no en un navegador**.
+- 15 unidades siguen sin plantillas de examen.
+
+### 9.7 Próximo paso
+
+XIII-F: clasificación de las 630 referencias (con atención a las de operadores, densidad espectral de potencia y wavelets), separación entre «menciona» y «demuestra», pruebas de mutación del propio conjunto de pruebas, y funciones de estudio (notas, marcadores, historial, registro de errores, búsqueda, exportación, progreso).

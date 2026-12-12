@@ -7,11 +7,12 @@ import { useEffect, useMemo, useState } from 'react';
 import { Md, Tex } from '../ui/kit';
 import { Plot, theme } from '../viz/Plot';
 import { BOOKS } from '../curriculum/books';
-import { ITEMS } from '../curriculum';
+import { ITEMS, UNITS } from '../curriculum';
 import type { Ref, Theorem, Exercise, Experiment, Proof } from '../curriculum/types';
 import { SKILL_NAMES } from '../curriculum/types';
 import { proofAudit, chainGaps, STATUS_LABEL, AUDIT_DATE } from '../curriculum/proofAudit';
 import { ModesWidget, InversionWidget, MeshWidget } from './WidgetsXIII';
+import { MODE_STRATEGY, rebuildTask, gradeRebuild, rebuildable, type ProofMode } from '../curriculum/proofModes';
 import { checkChoices, checkNumber, checkOrder, shuffled, type Verdict } from '../curriculum/check';
 import { saveAttempt } from '../storage/progress';
 import { SUP_FAMILIES, bisectSup, stepsFor, SEQ_FAMILIES, lastExceedance, tailOscillation, SERIES_FAMILIES, partialSums, riemannRearrangement,
@@ -81,7 +82,7 @@ function ProofStatusBox({ t }: { t: Theorem }) {
 // ---------------------------------------------------------------- teoremas y demostraciones
 const KIND: Record<Theorem['kind'], string> = { teorema: 'Teorema', proposicion: 'Proposición', lema: 'Lema', corolario: 'Corolario', axioma: 'Axioma' };
 export function TheoremCard({ t }: { t: Theorem }) {
-  const [mode, setMode] = useState<'enunciado' | 'guiada' | 'completa'>('enunciado');
+  const [mode, setMode] = useState<'enunciado' | ProofMode>('enunciado');
   const [alt, setAlt] = useState(-1);
   const proof: Proof | undefined = alt < 0 ? t.proof : t.alternatives?.[alt].proof;
   return (
@@ -105,16 +106,55 @@ export function TheoremCard({ t }: { t: Theorem }) {
       {t.proof && <>
         <div className="seg" role="tablist">
           <button className={mode === 'enunciado' ? 'on' : ''} onClick={() => setMode('enunciado')}>Sólo el enunciado</button>
-          <button className={mode === 'guiada' ? 'on' : ''} onClick={() => setMode('guiada')}>Estudiar la demostración</button>
-          <button className={mode === 'completa' ? 'on' : ''} onClick={() => setMode('completa')}>Leer la demostración</button>
+          <button className={mode === 'lectura' ? 'on' : ''} onClick={() => setMode('lectura')}>Lectura</button>
+          <button className={mode === 'guiado' ? 'on' : ''} onClick={() => setMode('guiado')}>Guiado</button>
+          {rebuildable(t) && <button className={mode === 'reconstruccion' ? 'on' : ''} onClick={() => setMode('reconstruccion')}>Reconstrucción</button>}
         </div>
         {mode !== 'enunciado' && t.alternatives?.length ? <div className="seg small">Estrategia: <button className={alt < 0 ? 'on' : ''} onClick={() => setAlt(-1)}>{t.proof.strategy.split(/[.:]/)[0].slice(0, 40)}</button>{t.alternatives.map((a, i) => a.proof.steps.length ? <button key={i} className={alt === i ? 'on' : ''} onClick={() => setAlt(i)}>{a.name}</button> : null)}</div> : null}
-        {mode === 'guiada' && proof && <ProofStudy key={alt} p={proof} />}
-        {mode === 'completa' && proof && <FullProof p={proof} />}
+        {mode !== 'enunciado' && <details className="strategy-box"><summary>Cómo estudiar en este modo</summary><ul>{MODE_STRATEGY[mode].map((x, i) => <li key={i}>{x}</li>)}</ul></details>}
+        {mode === 'guiado' && proof && <ProofStudy key={alt} p={proof} />}
+        {mode === 'lectura' && proof && <FullProof p={proof} />}
+        {mode === 'reconstruccion' && t.proof && <ProofRebuild key={t.id} t={t} />}
       </>}
       {t.alternatives?.some((a) => !a.proof.steps.length) && <div className="note">{t.alternatives.filter((a) => !a.proof.steps.length).map((a) => <Md key={a.name} as="div">{`**Otra vía: ${a.name}.** ${a.idea}`}</Md>)}</div>}
       {t.refs?.length ? <details className="thmrefs"><summary>Dónde está en la bibliografía</summary><RefList refs={t.refs} /></details> : null}
     </article>
+  );
+}
+
+const THM_UNIT = new Map(UNITS.flatMap((u) => u.theorems.map((t) => [t.id, u.id] as const)));
+/** Reconstrucción: ordenar los pasos barajados y elegir la justificación de cada uno; se corrige y se registra. */
+function ProofRebuild({ t }: { t: Theorem }) {
+  const p = t.proof!;
+  const unitId = THM_UNIT.get(t.id) ?? '';
+  const pool = useMemo(() => UNITS.find((u) => u.id === unitId)?.theorems.filter((x) => x.id !== t.id).flatMap((x) => x.proof?.steps.map((s) => s.justification) ?? []) ?? [], [t.id, unitId]);
+  const task = useMemo(() => rebuildTask(p, t.id, pool), [t.id]);
+  const [seq, setSeq] = useState<number[]>(task.order);
+  const [chosen, setChosen] = useState<number[]>(p.steps.map(() => -1));
+  const [phase, setPhase] = useState<'orden' | 'justificar' | 'hecho'>('orden');
+  const [res, setRes] = useState<ReturnType<typeof gradeRebuild> | null>(null);
+  const move = (i: number, d: number) => { const j = i + d; if (j < 0 || j >= seq.length) return; const a = seq.slice(); [a[i], a[j]] = [a[j], a[i]]; setSeq(a); };
+  const finish = () => { const g = gradeRebuild(task, seq, chosen); setRes(g); setPhase('hecho'); if (unitId) saveAttempt({ exerciseId: 'reconstruccion:' + t.id, unitId, correct: g.perfect, hints: 0, sawSolution: false }); };
+  return (
+    <div className="rebuild">
+      <Md as="p">{`**Qué hay que demostrar.** ${p.goal}`}</Md>
+      {phase === 'orden' && <>
+        <b>1. Ordena los pasos</b> (cada uno sólo puede usar lo anterior).
+        <ol className="order-list">{seq.map((k, i) => <li key={k}><Md as="span">{p.steps[k].claim}</Md> <span className="order-btns"><button aria-label="subir" onClick={() => move(i, -1)}>↑</button><button aria-label="bajar" onClick={() => move(i, 1)}>↓</button></span></li>)}</ol>
+        <button className="primary" onClick={() => setPhase('justificar')}>Siguiente: justificar cada paso</button>
+      </>}
+      {phase === 'justificar' && <>
+        <b>2. Elige la justificación de cada paso</b> (los pasos se muestran ya en el orden correcto, para que esta parte no dependa de la anterior).
+        <ol>{p.steps.map((s, j) => <li key={j}><Md as="div">{s.claim}</Md>
+          {task.options[j].texts.map((o, k) => <label key={k} className="choice"><input type="radio" name={`${t.id}-j${j}`} checked={chosen[j] === k} onChange={() => { const c = chosen.slice(); c[j] = k; setChosen(c); }} /> <Md as="span">{o}</Md></label>)}</li>)}</ol>
+        <button className="primary" disabled={chosen.some((c) => c < 0)} onClick={finish}>Corregir</button>
+      </>}
+      {phase === 'hecho' && res && <div className={res.perfect ? 'ok' : 'fail'}>
+        <p>{res.orderOk ? 'Orden correcto.' : `El orden falla desde la posición ${res.firstWrong + 1}.`} Justificaciones correctas: {res.justOk.filter(Boolean).length} de {res.justOk.length}. Puntaje {(100 * res.score).toFixed(0)} %{res.perfect ? ' — queda registrado como evidencia de dominio.' : '.'}</p>
+        {!res.perfect && <p>Compara con la prueba en modo «Lectura» y vuelve a intentarlo más tarde (el orden barajado será el mismo).</p>}
+        <button onClick={() => { setSeq(task.order); setChosen(p.steps.map(() => -1)); setRes(null); setPhase('orden'); }}>Reintentar</button>
+      </div>}
+    </div>
   );
 }
 

@@ -1,20 +1,23 @@
 /** Página de una unidad de estudio: motivación → prerrequisitos → definiciones → teoremas → ejemplos → contraejemplos → experimentos → ejercicios → conexiones → bibliografía. */
 import { useEffect, useState } from 'react';
 import { UNIT_BY_ID, CONCEPT_BY_ID, dependents, unitIdFromHash } from '../curriculum';
+import { diagnose } from '../curriculum/diagnosis';
+import { allAttempts } from '../storage/progress';
 import { BLOCKS } from '../curriculum/types';
 import { exerciseCredit, unitMastery, type Attempt } from '../curriculum/check';
 import { attemptsFor, resetUnit } from '../storage/progress';
 import { Md } from '../ui/kit';
 import { ExerciseCard, ExperimentPanel, MasteryBar, RefList, TheoremCard, useProgressTick } from '../learn/LearnKit';
 
-const SECTIONS = [['motivacion', 'Motivación'], ['prerrequisitos', 'Prerrequisitos'], ['definiciones', 'Definiciones'], ['teoremas', 'Resultados y demostraciones'], ['ejemplos', 'Ejemplos resueltos'], ['contraejemplos', 'Contraejemplos y errores'], ['experimentos', 'Experimentación'], ['ejercicios', 'Ejercicios'], ['conexiones', 'Conexiones'], ['bibliografia', 'Bibliografía']] as const;
+const SECTIONS = [['motivacion', 'Motivación'], ['prerrequisitos', 'Prerrequisitos'], ['definiciones', 'Definiciones'], ['teoremas', 'Resultados y demostraciones'], ['ejemplos', 'Ejemplos resueltos'], ['contraejemplos', 'Contraejemplos y errores'], ['experimentos', 'Experimentación'], ['ejercicios', 'Ejercicios'], ['abiertos', 'Problemas abiertos'], ['conexiones', 'Conexiones'], ['bibliografia', 'Bibliografía']] as const;
 
 export default function Unidad() {
   const id = unitIdFromHash(location.hash);
   const u = UNIT_BY_ID.get(id);
   const tick = useProgressTick();
   const [att, setAtt] = useState<Attempt[]>([]);
-  useEffect(() => { if (u) attemptsFor(u.id).then(setAtt); }, [u, tick]);
+  const [all, setAll] = useState<Attempt[]>([]);
+  useEffect(() => { if (u) attemptsFor(u.id).then(setAtt); allAttempts().then(setAll); }, [u, tick]);
   useEffect(() => { const v = new URLSearchParams(location.hash.split('?')[1] ?? '').get('ver'); if (v) setTimeout(() => document.getElementById('item-' + v)?.scrollIntoView({ block: 'center' }), 300); }, [id]);
   if (!u) {
     const c = CONCEPT_BY_ID.get(id);
@@ -28,6 +31,13 @@ export default function Unidad() {
         <div className="kicker">Bloque {u.block} · {BLOCKS[u.block]}</div>
         <h1>{u.title}</h1>
         <MasteryBar score={m.score} mastered={m.mastered} reasons={m.reasons} />
+        {(() => { const d = diagnose(u, all, u.prereqs.map((c) => UNIT_BY_ID.get(c.id)).filter((x): x is NonNullable<typeof x> => !!x && x.id !== u.id)); return (
+          <details className="diag"><summary><b>Diagnóstico</b>: {d.state === 'sin-evidencia' ? 'sin evidencia todavía' : d.state === 'dominada' ? 'dominada' : 'en progreso'}{d.rebuilds ? ` · ${d.rebuilds} reconstrucciones correctas` : ''}</summary>
+            {d.actions.length ? <ul>{d.actions.map((a, i) => <li key={i}>{a}</li>)}</ul> : null}
+            {d.failed.length ? <p>Ejercicios intentados sin crédito suficiente: {d.failed.join(', ')}.</p> : null}
+            {d.weakPrereqs.length ? <p>Prerrequisitos con poca evidencia: {d.weakPrereqs.map((p) => `${p.id} (${p.score === null ? 'sin intentos' : Math.round(100 * p.score) + ' %'})`).join(', ')}.</p> : null}
+            <p className="note">Regla explícita a partir de tus intentos (no un modelo estadístico). Las autoevaluaciones cuentan como evidencia débil; las reconstrucciones de demostraciones se corrigen automáticamente.</p>
+          </details>); })()}
         <p className="note">El dominio se mide sólo con ejercicios resueltos: abrir la unidad no cuenta. <button className="link" onClick={() => { if (confirm('¿Borrar tus intentos de esta unidad?')) resetUnit(u.id); }}>Reiniciar mi progreso aquí</button></p>
       </header>
       <div className="unit-grid">
@@ -59,6 +69,10 @@ export default function Unidad() {
           <section id="sec-experimentos"><h2>Experimentación</h2><div className="note-box">Un experimento numérico produce evidencia, no demostraciones. Cada uno indica qué se puede concluir y qué no.</div>{u.experiments.map((x) => <ExperimentPanel key={x.id} x={x} />)}</section>
           <section id="sec-ejercicios"><h2>Ejercicios</h2><p className="note">Graduados por habilidad y dificultad. Las pistas reducen el crédito (85 % con la conceptual, 60 % con la técnica); ver la solución lo anula. Las demostraciones se autoevalúan contra una lista de control y valen como máximo la mitad.</p>
             {u.exercises.map((e) => <ExerciseCard key={e.id} e={e} unitId={u.id} credit={exerciseCredit(att.filter((a) => a.exerciseId === e.id))} />)}</section>
+          <section id="sec-abiertos"><h2>Problemas abiertos</h2>{u.openProblems?.length ? <>
+            <p className="note">Preguntas de investigación sin respuesta conocida. No son ejercicios ni cuentan para el dominio: sirven para ver dónde termina lo que se sabe.</p>
+            {u.openProblems.map((o) => <article key={o.id} className="openprob" id={'item-' + o.id}><header><b>{o.title}</b></header><Md as="div">{o.statement}</Md><Md as="p">{`**Qué se sabe.** ${o.known}`}</Md><Md as="p">{`**Relación con la unidad.** ${o.whyHere}`}</Md><RefList refs={o.refs} /></article>)}</>
+            : <p className="note">Esta unidad no lista problemas abiertos.</p>}</section>
           <section id="sec-conexiones"><h2>Conexiones</h2><ul>{u.connections.map((c, i) => <li key={i}><Md as="span">{c}</Md></li>)}</ul>
             {next.length ? <p>En el mapa, esta unidad es prerrequisito de: {next.map((c, i) => <span key={c.id}>{i ? ', ' : ''}<a href={c.status === 'completo' ? `#/u/${c.id}` : `#/ruta?c=${c.id}`}>{c.title}</a></span>)}.</p> : null}</section>
           <section id="sec-bibliografia"><h2>Bibliografía de la unidad</h2><RefList refs={u.refs} /><p className="note">«Verificada en el texto»: enunciado y página comprobados en el PDF de la biblioteca. «En el índice»: la sección existe y trata el tema. «Por encabezados»: libro escaneado, capítulo leído en los encabezados de página. Los resultados marcados «elaboración del laboratorio» se redactaron aquí; sus referencias indican dónde se estudia el tema, no que el libro tenga esa misma demostración.</p></section>

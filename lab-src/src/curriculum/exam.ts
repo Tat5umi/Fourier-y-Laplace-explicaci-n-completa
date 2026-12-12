@@ -8,6 +8,8 @@ import { integralSimpson, mulberry32, polyRoots } from './experiments';
 
 export interface ExamItem {
   templateId: string; unit: string; title: string; difficulty: 1 | 2 | 3;
+  /** Unidades que combina una pregunta transversal (evaluación acumulativa). */
+  cross?: string[];
   prompt: string; answer: number; tol: number;
   hints: [string, string, string]; solution: string[];
   misconceptions?: { value: number; tol: number; feedback: string }[];
@@ -30,7 +32,7 @@ const sum = (f: (k: number) => number, a: number, b: number) => { let s = 0; for
 const harm = (k: number) => sum((j) => 1 / j, 1, k);
 
 type Template = Omit<ExamItem, 'templateId'> & { id: string };
-type Gen = { id: string; unit: string; title: string; difficulty: 1 | 2 | 3; gen: (r: Rng) => Omit<ExamItem, 'templateId' | 'unit' | 'title' | 'difficulty'> };
+type Gen = { id: string; unit: string; title: string; difficulty: 1 | 2 | 3; cross?: string[]; gen: (r: Rng) => Omit<ExamItem, 'templateId' | 'unit' | 'title' | 'difficulty'> };
 
 export const TEMPLATES: Gen[] = [
   { id: 'geometrica', unit: 'series', title: 'Serie geométrica', difficulty: 1, gen: (r) => {
@@ -259,6 +261,35 @@ export const TEMPLATES: Gen[] = [
       hints: [`$Kf=\\langle f,u\\rangle u$ con $u=s^{${a}}$.`, 'La norma de $\\langle\\cdot,u\\rangle u$ es $\\|u\\|^2$.', `$\\int_0^1s^{${2 * a}}ds$.`],
       solution: [`$\\frac1{${2 * a + 1}}$.`], misconceptions: [{ value: Math.sqrt(1 / (2 * a + 1)), tol: 1e-6, feedback: 'Eso es ‖u‖; la norma del operador es ‖u‖².' }] };
   } },
+  // ------------------------------------------------ preguntas transversales (XIII-E): combinan bloques
+  { id: 'cruz_parseval_zeta', unit: 'fourier_l2', cross: ['series', 'fourier_l2'], title: 'Parseval para sumar una serie', difficulty: 3, gen: (r) => {
+    const k = r.int(1, 9), ans = (k * Math.PI ** 4) / 90;
+    return { prompt: `Usando la serie de Fourier de $f(x)=x^2$ en $(-\\pi,\\pi)$ y la igualdad de Parseval, calcula $\\displaystyle ${k}\\sum_{n=1}^\\infty\\frac1{n^4}$.`, answer: ans, tol: 1e-6,
+      hints: ['$x^2=\\frac{\\pi^2}3+\\sum_{n\\ge1}\\frac{4(-1)^n}{n^2}\\cos nx$.', 'Parseval: $\\frac1\\pi\\int_{-\\pi}^\\pi f^2=\\frac{a_0^2}2+\\sum(a_n^2+b_n^2)$ con $a_0=\\frac{2\\pi^2}3$, $a_n=\\frac{4(-1)^n}{n^2}$.', '$\\frac{2\\pi^4}5=\\frac{2\\pi^4}9+16\\sum\\frac1{n^4}$, luego $\\sum\\frac1{n^4}=\\frac{\\pi^4}{90}$.'],
+      solution: [`$${k}\\cdot\\frac{\\pi^4}{90}=${n(+ans.toFixed(6))}$.`], misconceptions: [{ value: (k * Math.PI ** 2) / 6, tol: 1e-6, feedback: 'Eso es ζ(2): Parseval con f(x) = x da Σ1/n²; aquí f(x) = x² da Σ1/n⁴.' }],
+      numeric: () => k * (sum((m) => 1 / m ** 4, 1, 200000) + 1 / (3 * 200000 ** 3)) };
+  } },
+  { id: 'cruz_conv_laplace', unit: 'laplace_prop', cross: ['lti', 'laplace_prop'], title: 'Convolución por Laplace', difficulty: 2, gen: (r) => {
+    const a = r.int(1, 3), b = a + r.int(1, 3), T = r.real(0.5, 2.5, 1), ans = (Math.exp(-a * T) - Math.exp(-b * T)) / (b - a);
+    return { prompt: `Sea $h(t)=e^{-${a}t}$ la respuesta al impulso de un sistema causal y $x(t)=e^{-${b}t}$ la entrada ($t\\ge0$). Calcula la salida $y=h*x$ en $t=${n(T)}$ usando la transformada de Laplace.`, answer: ans, tol: 1e-6,
+      hints: ['La convolución causal se transforma en producto: $Y=HX$.', `$Y(s)=\\frac1{(s+${a})(s+${b})}=\\frac1{${b - a}}\\left(\\frac1{s+${a}}-\\frac1{s+${b}}\\right)$.`, `$y(t)=\\frac{e^{-${a}t}-e^{-${b}t}}{${b - a}}$.`],
+      solution: [`$y(${n(T)})=${n(+ans.toFixed(6))}$.`], misconceptions: [{ value: Math.exp(-a * T) * Math.exp(-b * T), tol: 1e-6, feedback: 'Multiplicaste en el tiempo: el producto se hace en el dominio de s, no en t.' }],
+      numeric: () => integralSimpson((u) => Math.exp(-a * u) * Math.exp(-b * (T - u)), 0, T, 4001) };
+  } },
+  { id: 'cruz_gaver', unit: 'bromwich', cross: ['laplace_def', 'convergencia_lebesgue', 'bromwich'], title: 'Primera aproximación de Gaver', difficulty: 3, gen: (r) => {
+    const c = r.int(1, 3), t = r.pick([0.5, 1, 2]), a = Math.LN2 / t, ans = 2 * a * (1 / (a + c) - 1 / (2 * a + c));
+    return { prompt: `Para $F(s)=\\frac1{s+${c}}$ (es decir, $f(t)=e^{-${c}t}$), calcula la aproximación de Gaver $f_1(t)=2a\\,[F(a)-F(2a)]$ con $a=\\frac{\\ln2}t$, en $t=${n(t)}$. Compárala mentalmente con $f(t)$.`, answer: ans, tol: 1e-6,
+      hints: ['$f_1(t)=\\int_0^\\infty K_1(u)f(u)du$ con $K_1(u)=2a(1-e^{-au})e^{-au}\\ge0$ e $\\int K_1=1$: un promedio de $f$ alrededor de $t$.', `$a=\\frac{\\ln2}{${n(t)}}$; sustituye en $F(a)=\\frac1{a+${c}}$ y $F(2a)=\\frac1{2a+${c}}$.`, `$2a\\left(\\frac1{a+${c}}-\\frac1{2a+${c}}\\right)$.`],
+      solution: [`$f_1(${n(t)})\\approx${n(+ans.toFixed(6))}$, frente a $f(${n(t)})=${n(+Math.exp(-c * t).toFixed(6))}$: el error es del orden de $\\frac1n$ con $n=1$.`], misconceptions: [{ value: a * (1 / (a + c) - 1 / (2 * a + c)), tol: 1e-6, feedback: 'Falta el factor 2 de la normalización (2n)!/(n!(n−1)!) con n = 1.' }],
+      numeric: () => integralSimpson((u) => 2 * a * (1 - Math.exp(-a * u)) * Math.exp(-a * u) * Math.exp(-c * u), 0, 80 / Math.min(a, 1), 40001) };
+  } },
+  { id: 'cruz_calor2d', unit: 'numerico_edp', cross: ['calor_ondas', 'numerico_edp'], title: 'Paso de tiempo máximo del calor en 2D', difficulty: 2, gen: (r) => {
+    const N = r.pick([10, 20, 25, 40, 50]), k = r.pick([0.5, 1, 2]), h = 1 / N, ans = (h * h) / (4 * k);
+    return { prompt: `Para $u_t=${n(k)}\\,\\Delta u$ en el cuadrado unidad con el esquema explícito de cinco puntos y $h=\\frac1{${N}}$, ¿cuál es el mayor $\\Delta t$ que garantiza el principio del máximo discreto?`, answer: ans, tol: 1e-9,
+      hints: ['Escribe el paso como combinación de $u_{ij}$ y sus cuatro vecinos y exige coeficientes no negativos.', `El coeficiente de $u_{ij}$ es $1-4s$ con $s=\\frac{${n(k)}\\,\\Delta t}{h^2}$.`, '$s\\le\\frac14$, es decir, $\\Delta t\\le\\frac{h^2}{4\\kappa}$.'],
+      solution: [`$\\Delta t=\\frac{h^2}{4\\cdot${n(k)}}=${n(+ans.toPrecision(6))}$.`], misconceptions: [{ value: (h * h) / (2 * k), tol: 1e-9, feedback: 'Ésa es la condición en una dimensión (s ≤ 1/2); en 2D hay cuatro vecinos: s ≤ 1/4.' }],
+      numeric: () => { let lo = 0, hi = 1; for (let i = 0; i < 200; i++) { const m = (lo + hi) / 2; if (1 - (4 * k * m) / (h * h) >= 0) lo = m; else hi = m; } return lo; } };
+  } },
 ];
 
 /** Genera un examen reproducible: mismas semillas y unidades ⇒ mismas preguntas. */
@@ -269,7 +300,7 @@ export function buildExam(seed: number, units: string[], count: number): ExamIte
   const out: ExamItem[] = [];
   for (let i = 0; i < count; i++) {
     const t = order[i % order.length], g = t.gen(makeRng(seed * 7919 + i * 104729 + 1));
-    out.push({ templateId: t.id, unit: t.unit, title: t.title, difficulty: t.difficulty, ...g });
+    out.push({ templateId: t.id, unit: t.unit, title: t.title, difficulty: t.difficulty, cross: t.cross, ...g });
   }
   return out;
 }
@@ -278,5 +309,23 @@ export function generate(templateId: string, seed: number): ExamItem {
   const t = TEMPLATES.find((x) => x.id === templateId)!; return { templateId: t.id, unit: t.unit, title: t.title, difficulty: t.difficulty, ...t.gen(makeRng(seed)) };
 }
 /** Crédito de una pregunta: 1 sin pistas; 0,85, 0,6 y 0,4 con 1, 2 o 3 pistas; 0 si es incorrecta o se vio la solución antes. */
+/**
+ * Evaluación acumulativa: una pregunta de cada bloque hasta `upTo` (en el orden I, II, …) que tenga
+ * plantillas, más todas las preguntas transversales cuyas unidades estén en esos bloques.
+ * `blockOf` da el bloque de una unidad.
+ */
+export function buildCumulative(seed: number, upTo: string, blocks: string[], blockOf: (unit: string) => string | undefined): ExamItem[] {
+  const allowed = new Set(blocks.slice(0, blocks.indexOf(upTo) + 1));
+  const r = makeRng(seed), out: ExamItem[] = [];
+  const mk = (t: Gen, i: number): ExamItem => ({ templateId: t.id, unit: t.unit, title: t.title, difficulty: t.difficulty, cross: t.cross, ...t.gen(makeRng(seed * 7919 + i * 104729 + 1)) });
+  let i = 0;
+  for (const b of blocks) {
+    if (!allowed.has(b)) continue;
+    const pool = TEMPLATES.filter((t) => !t.cross && blockOf(t.unit) === b);
+    if (pool.length) out.push(mk(r.pick(pool), i++));
+  }
+  for (const t of TEMPLATES) if (t.cross && t.cross.every((u) => allowed.has(blockOf(u) ?? ''))) out.push(mk(t, i++));
+  return out;
+}
 export const examCredit = (correct: boolean, hints: number) => (correct ? [1, 0.85, 0.6, 0.4][Math.min(hints, 3)] : 0);
 export type { Template };

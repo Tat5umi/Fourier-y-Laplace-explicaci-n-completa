@@ -352,3 +352,9 @@ table.books td{vertical-align:top}
 .pstatus.parcial,.pstatus.condensada{border-left-color:var(--bad)}
 .pstatus ul{margin:4px 0 4px 18px;padding:0}
 .pstatus-plan{color:var(--muted);font-size:.78rem}
+
+.strategy-box{font:400 .85rem/1.5 var(--sans);margin:6px 0}.strategy-box ul{margin:4px 0 4px 18px;padding:0}
+.rebuild .order-list li{margin:4px 0}.rebuild .order-btns button{margin-left:4px;padding:0 6px}
+.rebuild .choice{display:block;margin:2px 0 2px 8px}
+.diag{border:1px solid var(--line);padding:8px 12px;margin:8px 0;font:400 .88rem/1.5 var(--sans)}.diag ul{margin:4px 0 4px 18px;padding:0}
+.openprob{border-left:4px solid var(--c5);padding:6px 12px;margin:10px 0}

@@ -133,6 +133,10 @@ export const MUESTREO: Unit = {
     { id: 'mu-e8', skill: 'integrador', difficulty: 5, prompt: 'Diseña la adquisición de una señal de audio con contenido útil hasta $20$ kHz: elige $f_s$, explica el papel del filtro antialiasing analógico antes del muestreo (y por qué no puede ser ideal), y la elección de ventana para detectar un tono débil cerca de uno fuerte. Escríbelo y compáralo con la solución.',
       check: { type: 'autoevaluacion', checklist: ['f_s > 40 kHz con margen (44,1 o 48 kHz).', 'El filtro antialiasing elimina lo que está por encima de f_s/2 antes de que se pliegue.', 'Un filtro ideal no es causal (unidad LTI): se usa una banda de transición.', 'Ventana: Hann o Blackman para ver un tono débil (fuga baja); rectangular si importa la resolución.'] },
       hints: ['¿Qué pasa con el ruido a 30 kHz si no se filtra?', 'Compromiso resolución/fuga.'], solution: ['$f_s=48$ kHz, antialiasing con transición entre 20 y 24 kHz, ventana con lóbulos bajos para tonos débiles.'] },
+    { id: 'mu-e9', skill: 'calculo', difficulty: 3, prompt: 'Se muestrea $\\cos(2\\pi\\cdot80\\,t)$ a $f_s=100$ Hz y se reconstruye con la fórmula de Shannon (sumas simétricas). ¿Qué frecuencia (en Hz) tiene la señal reconstruida?',
+      check: { type: 'numero', value: 20, tol: 1e-9, misconceptions: [{ value: 80, tol: 1e-9, feedback: '80 Hz supera f_s/2 = 50 Hz: no se puede reconstruir.' }, { value: 180, tol: 1e-9, feedback: 'Se resta el múltiplo de f_s, no se suma.' }] },
+      hints: ['$f_a=|f_0-mf_s|$ con el entero $m$ que lo deja en $[0,\\frac{f_s}2]$.', '$|80-100|=20$.'],
+      solution: ['$f_a=20$ Hz, con la fase cambiada de signo porque $f_0-mf_s<0$.', 'Las muestras de 80 Hz y de 20 Hz coinciden, y la reconstrucción converge a la de 20 Hz por el criterio de Dini aplicado a $\\nu\\mapsto e^{2\\pi i\\nu u}$.'] },
   ],
   connections: [
     '**Distribuciones:** el peine de Dirac y la fórmula de Poisson son el corazón del muestreo.',

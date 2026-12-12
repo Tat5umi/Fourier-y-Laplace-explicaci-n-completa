@@ -144,6 +144,10 @@ export const SOBOLEV: Unit = {
     { id: 'so-e8', skill: 'integrador', difficulty: 5, prompt: 'Recorre la cadena lógica que justifica los elementos finitos para $-(pu\')\'=f$: distribuciones → H¹ → Poincaré → Lax–Milgram → Galerkin → Céa → interpolación. Explica qué aporta cada eslabón y dónde falla si $p$ se anula. Escríbelo y compáralo con la solución.',
       check: { type: 'autoevaluacion', checklist: ['Distribuciones: la derivada débil da sentido a u′ sin regularidad.', 'H¹: espacio de Hilbert.', 'Poincaré: coercividad en H¹₀.', 'Lax–Milgram: existencia y unicidad.', 'Galerkin + Céa: error ≤ (M/α)·mejor aproximación.', 'Interpolación: O(h) si u es regular a trozos.', 'Si p se anula, α → 0 y Céa no da nada.'] },
       hints: ['Cada teorema es una hipótesis del siguiente.', '¿Qué constante depende de p₀?'], solution: ['Ver los teoremas de la unidad y de la unidad numérica.'] },
+    { id: 'so-e9', skill: 'calculo', difficulty: 4, prompt: 'En el teorema de Aubin–Nitsche en 1D, con $q\\equiv0$ se tiene $M=1$ y $\\alpha=\\frac23$. ¿Cuánto vale la constante $C$ de $\\|u-u_h\\|_{L^2}\\le C\\,h^2\\|u\'\'\\|_{L^2}$ que da la prueba?',
+      check: { type: 'numero', value: 6, tol: 1e-9, misconceptions: [{ value: 3, tol: 1e-9, feedback: 'Ésa es la constante de la cota en H¹ (2M/α). Falta el segundo factor de la dualidad.' }] },
+      hints: ['La constante es $\\frac{4M^2}\\alpha\\left(1+\\frac{\\|q\\|_\\infty}\\alpha\\right)$.', 'Con $q=0$: $\\frac4{2/3}$.'],
+      solution: ['$C=\\frac{4\\cdot1}{2/3}=6$.', 'En las pruebas del laboratorio (1D, $u=\\sin\\pi x$) el error real es decenas de veces menor que la cota: es correcta pero no ajustada; lo importante es el exponente $h^2$.'] },
   ],
   connections: [
     '**Distribuciones:** la derivada débil es la derivada distribucional restringida a funciones.',

@@ -65,5 +65,9 @@ export const EXTERNAL = {
   abateValko: 'J. Abate y P. P. Valkó, "Multi-precision Laplace transform inversion", *Int. J. Numer. Meth. Engng.* 60, 979–993, 2004',
   abateWhitt: 'J. Abate y W. Whitt, "A unified framework for numerically inverting Laplace transforms", *INFORMS J. Computing* 18(4), 408–421, 2006',
   brennerScott: 'S. C. Brenner y L. R. Scott, *The Mathematical Theory of Finite Element Methods*, 3.ª ed., Springer, 2008',
+  ashurov: 'R. Ashurov, "Generalized localization for spherical partial sums of multiple Fourier series", arXiv:1901.03028, 2019',
+  taoRestriction: 'T. Tao, "Recent progress on the restriction conjecture", arXiv:math/0311181, 2003',
+  wuBR: 'S. Wu, "On the Bochner–Riesz operator in ℝ³", arXiv:2008.13043, 2020',
+  wangWu: 'H. Wang y S. Wu, "Restriction estimates using decoupling theorems and two-ends Furstenberg inequalities", arXiv:2411.08871, 2024',
   coddington: 'E. A. Coddington y N. Levinson, *Theory of Ordinary Differential Equations*, McGraw-Hill, 1955',
 };
