@@ -783,7 +783,7 @@ Suite completa: 299 pruebas. Mutación: 11 de 11. `tsc` limpio y compilación co
 | referencias con apoyo clasificado | 0 | 680 |
 | resultados con fuente que los demuestra y verificada en texto | sin medir | 213 de 313 |
 | ejercicios | 400 | 413 |
-| pruebas automáticas (Vitest) | 225 | 299 |
+| pruebas automáticas (Vitest) | 235 (al cerrar XIII-A) | 299 |
 | mutantes detectados | sin medir | 11 de 11 |
 
 **Lo que sigue abierto (no se hizo y se dice):**
