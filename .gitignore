@@ -2,3 +2,5 @@ lab-src/node_modules/
 *.log
 .DS_Store
 formal/.lake/
+__pycache__/
+tools/obsidian/creditos.json

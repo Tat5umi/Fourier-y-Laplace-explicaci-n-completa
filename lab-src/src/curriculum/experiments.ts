@@ -39,7 +39,7 @@ export const SEQ_FAMILIES: SeqFamily[] = [
   { id: 'raiz', label: 'a₁ = 0, aₙ₊₁ = √(2 + aₙ)', tex: 'a_1=0,\\ a_{n+1}=\\sqrt{2+a_n}', a: (() => { const memo = [0, 0]; return (n: number) => { while (memo.length <= n) memo.push(Math.sqrt(2 + memo[memo.length - 1])); return memo[n]; }; })(), limit: 2, limitTex: '2', note: 'Creciente y acotada por 2: converge (teorema de la sucesión monótona); el límite resuelve L = √(2+L).' },
   { id: 'alterna', label: '(−1)ⁿ', tex: 'a_n=(-1)^n', a: (n) => (n % 2 ? -1 : 1), limit: null, limitTex: '\\text{no existe}', note: 'Acotada y no convergente: dos subsucesiones con límites distintos.' },
   { id: 'armonica', label: 'Hₙ = 1 + 1/2 + … + 1/n', tex: 'H_n=\\sum_{k=1}^n\\tfrac1k', a: (() => { const memo = [0]; return (n: number) => { while (memo.length <= n) memo.push(memo[memo.length - 1] + 1 / memo.length); return memo[n]; }; })(), limit: null, limitTex: '+\\infty', note: 'Hₙ₊₁ − Hₙ = 1/(n+1) → 0 y sin embargo Hₙ no es de Cauchy: H₂ₙ − Hₙ ≥ 1/2.' },
-  { id: 'sincn', label: 'sin(n)/n', tex: 'a_n=\\tfrac{\\sin n}{n}', a: (n) => Math.sin(n) / n, limit: 0, limitTex: '0', Nth: (e) => Math.floor(1 / e) + 1, note: '|sin n / n| ≤ 1/n: la misma N que para 1/n funciona (comparación).' },
+  { id: 'sincn', label: 'sen(n)/n', tex: 'a_n=\\tfrac{\\sin n}{n}', a: (n) => Math.sin(n) / n, limit: 0, limitTex: '0', Nth: (e) => Math.floor(1 / e) + 1, note: '|sen n / n| ≤ 1/n: la misma N que para 1/n funciona (comparación).' },
 ];
 
 /** Último índice n ≤ nMax con |aₙ − L| ≥ ε (0 si no hay): estimación empírica de N(ε). */
@@ -121,9 +121,9 @@ export const UC_FAMILIES: UCFamily[] = [
     deltaExact: (e, a) => (e * a >= 1 ? 1 - a : Math.min(1 - a, (e * a * a) / (1 - e * a))), note: 'δ(ε) = εa²/(1 − εa) → 0 cuando a → 0: en (0, 1] no hay un δ común.' },
   { id: 'raiz', label: '√x en [0, 1]', tex: 'f(x)=\\sqrt x\\ \\text{en}\\ [0,1]', f: Math.sqrt, dom: () => [0, 1], usesA: false, uc: true,
     deltaExact: (e) => (e >= 1 ? 1 : e * e), note: 'Uniformemente continua sin ser Lipschitz: δ(ε) = ε², no proporcional a ε.' },
-  { id: 'sin1x', label: 'sin(1/x) en [a, 1]', tex: 'f(x)=\\sin\\tfrac1x\\ \\text{en}\\ [a,1]', f: (x) => Math.sin(1 / x), dom: (a) => [a, 1], usesA: true, uc: false,
+  { id: 'sin1x', label: 'sen(1/x) en [a, 1]', tex: 'f(x)=\\sin\\tfrac1x\\ \\text{en}\\ [a,1]', f: (x) => Math.sin(1 / x), dom: (a) => [a, 1], usesA: true, uc: false,
     note: 'Acotada y continua en (0, 1], pero no uniformemente continua: oscila entre −1 y 1 en intervalos cada vez más cortos.' },
-  { id: 'xsin1x', label: 'x·sin(1/x) en [a, 1]', tex: 'f(x)=x\\sin\\tfrac1x\\ \\text{en}\\ [a,1]', f: (x) => x * Math.sin(1 / x), dom: (a) => [a, 1], usesA: true, uc: true,
+  { id: 'xsin1x', label: 'x·sen(1/x) en [a, 1]', tex: 'f(x)=x\\sin\\tfrac1x\\ \\text{en}\\ [a,1]', f: (x) => x * Math.sin(1 / x), dom: (a) => [a, 1], usesA: true, uc: true,
     note: 'Se extiende con continuidad a [0, 1] (vale 0 en 0): es uniformemente continua en (0, 1]; δ(ε) no se anula al bajar a.' },
 ];
 
@@ -163,7 +163,7 @@ export const U_FAMILIES: UFamily[] = [
   { id: 'apostol2', label: 'n²x(1 − x)ⁿ en [0, 1]', tex: 'f_n(x)=n^2x(1-x)^n', fn: (n, x) => n * n * x * (1 - x) ** n, limit: () => 0, limitTex: '0', a: 0, b: 1, uniform: false,
     supExact: (n) => (n * n / (n + 1)) * (n / (n + 1)) ** n, supAttained: true, intExact: (n) => (n * n) / ((n + 1) * (n + 2)), limitInt: 0,
     note: 'Ejemplo 2 de Apostol §9.2: fₙ → 0 en cada punto y ∫fₙ → 1 ≠ 0 = ∫ lím fₙ.' },
-  { id: 'senn', label: 'sin(nx)/√n en [0, π]', tex: 'f_n(x)=\\tfrac{\\sin nx}{\\sqrt n}', fn: (n, x) => Math.sin(n * x) / Math.sqrt(n), limit: () => 0, limitTex: '0', a: 0, b: Math.PI, uniform: true,
+  { id: 'senn', label: 'sen(nx)/√n en [0, π]', tex: 'f_n(x)=\\tfrac{\\sin nx}{\\sqrt n}', fn: (n, x) => Math.sin(n * x) / Math.sqrt(n), limit: () => 0, limitTex: '0', a: 0, b: Math.PI, uniform: true,
     supExact: (n) => 1 / Math.sqrt(n), supAttained: true, note: 'Ejemplo 3 de Apostol §9.2: converge uniformemente a 0, pero fₙ′(x) = √n cos(nx) no converge. La uniformidad no permite derivar término a término.' },
 ];
 /** sup_{x en la rejilla} |fₙ(x) − f(x)|: cota inferior del supremo verdadero. */
@@ -180,9 +180,9 @@ export function firstUniformN(fam: UFamily, eps: number, nMax = 100000) { for (l
 // ---------------------------------------------------------------- cociente incremental (derivada numérica)
 export interface DiffFamily { id: string; label: string; tex: string; f: (x: number) => number; x0: number; deriv: number | null; d2: number | null; note: string }
 export const DIFF_FAMILIES: DiffFamily[] = [
-  { id: 'sen', label: 'sin x en x₀ = 1', tex: 'f(x)=\\sin x,\\ x_0=1', f: Math.sin, x0: 1, deriv: Math.cos(1), d2: -Math.sin(1), note: 'Derivable con f″ acotada: el error del cociente hacia adelante es ≈ |f″|h/2 hasta que el redondeo domina.' },
+  { id: 'sen', label: 'sen x en x₀ = 1', tex: 'f(x)=\\sin x,\\ x_0=1', f: Math.sin, x0: 1, deriv: Math.cos(1), d2: -Math.sin(1), note: 'Derivable con f″ acotada: el error del cociente hacia adelante es ≈ |f″|h/2 hasta que el redondeo domina.' },
   { id: 'exp', label: 'eˣ en x₀ = 0', tex: 'f(x)=e^x,\\ x_0=0', f: Math.exp, x0: 0, deriv: 1, d2: 1, note: 'Mismo comportamiento: truncamiento O(h), redondeo O(ε_máq/h).' },
-  { id: 'x2sin', label: 'x²·sin(1/x) en x₀ = 0', tex: 'f(x)=x^2\\sin\\tfrac1x,\\ f(0)=0', f: (x) => (x === 0 ? 0 : x * x * Math.sin(1 / x)), x0: 0, deriv: 0, d2: null, note: 'f′(0) = 0 existe (el cociente es h·sin(1/h)), pero f′ no es continua en 0.' },
+  { id: 'x2sin', label: 'x²·sen(1/x) en x₀ = 0', tex: 'f(x)=x^2\\sin\\tfrac1x,\\ f(0)=0', f: (x) => (x === 0 ? 0 : x * x * Math.sin(1 / x)), x0: 0, deriv: 0, d2: null, note: 'f′(0) = 0 existe (el cociente es h·sen(1/h)), pero f′ no es continua en 0.' },
   { id: 'abs', label: '|x| en x₀ = 0', tex: 'f(x)=|x|,\\ x_0=0', f: Math.abs, x0: 0, deriv: null, d2: null, note: 'Los cocientes por la derecha valen 1 y por la izquierda −1: no hay derivada, aunque el cociente centrado valga 0.' },
 ];
 export const forwardQuotient = (f: (x: number) => number, x: number, h: number) => (f(x + h) - f(x)) / h;
@@ -199,7 +199,7 @@ export interface RFamily { id: string; label: string; tex: string; a: number; b:
 export function minDenominator(u: number, v: number, qMax = 100000) { for (let q = 1; q <= qMax; q++) if (Math.ceil(u * q - 1e-12) <= Math.floor(v * q + 1e-12)) return q; return Infinity; }
 export const R_FAMILIES: RFamily[] = [
   { id: 'cuad', label: 'x² en [0, 1]', tex: 'f(x)=x^2', a: 0, b: 1, f: (x) => x * x, infSup: (u, v) => [u * u, v * v], integral: 1 / 3, note: 'Creciente: U − L = (f(1) − f(0))·(1/n) = 1/n exactamente.' },
-  { id: 'sen', label: 'sin x en [0, π]', tex: 'f(x)=\\sin x', a: 0, b: Math.PI, f: Math.sin,
+  { id: 'sen', label: 'sen x en [0, π]', tex: 'f(x)=\\sin x', a: 0, b: Math.PI, f: Math.sin,
     infSup: (u, v) => { const lo = Math.min(Math.sin(u), Math.sin(v)); const hi = u <= Math.PI / 2 && Math.PI / 2 <= v ? 1 : Math.max(Math.sin(u), Math.sin(v)); return [lo, hi]; }, integral: 2, note: 'Continua: integrable (Heine controla la oscilación en cada subintervalo).' },
   { id: 'salto', label: 'escalón en [0, 1] (salto en 1/√2)', tex: 'f=\\mathbf 1_{[1/\\sqrt2,\\,1]}', a: 0, b: 1, f: (x) => (x >= Math.SQRT1_2 ? 1 : 0),
     infSup: (u, v) => [u >= Math.SQRT1_2 ? 1 : 0, v >= Math.SQRT1_2 ? 1 : 0], integral: 1 - Math.SQRT1_2, note: 'Una discontinuidad: sólo el subintervalo que contiene el salto aporta a U − L, que vale 1/n.' },
@@ -220,9 +220,9 @@ export interface IFamily { id: string; label: string; tex: string; a: number; b:
   f: (x: number) => number; g: (x: number) => number; intF: number;
   supF: (n: number) => number; intN: (n: number) => number; supD: ((n: number) => number) | null; verdict: string }
 export const I_FAMILIES: IFamily[] = [
-  { id: 'suave', label: 'sin(nx)/n² en [0, π]', tex: 'f_n=\\tfrac{\\sin nx}{n^2}', a: 0, b: Math.PI, fn: (n, x) => Math.sin(n * x) / (n * n), dfn: (n, x) => Math.cos(n * x) / n,
+  { id: 'suave', label: 'sen(nx)/n² en [0, π]', tex: 'f_n=\\tfrac{\\sin nx}{n^2}', a: 0, b: Math.PI, fn: (n, x) => Math.sin(n * x) / (n * n), dfn: (n, x) => Math.cos(n * x) / n,
     f: () => 0, g: () => 0, intF: 0, supF: (n) => 1 / (n * n), intN: (n) => (1 - Math.cos(n * Math.PI)) / (n ** 3), supD: (n) => 1 / n, verdict: 'fₙ → 0 y fₙ′ → 0 uniformemente: se puede integrar y derivar en el límite.' },
-  { id: 'senn', label: 'sin(nx)/√n en [0, π]', tex: 'f_n=\\tfrac{\\sin nx}{\\sqrt n}', a: 0, b: Math.PI, fn: (n, x) => Math.sin(n * x) / Math.sqrt(n), dfn: (n, x) => Math.sqrt(n) * Math.cos(n * x),
+  { id: 'senn', label: 'sen(nx)/√n en [0, π]', tex: 'f_n=\\tfrac{\\sin nx}{\\sqrt n}', a: 0, b: Math.PI, fn: (n, x) => Math.sin(n * x) / Math.sqrt(n), dfn: (n, x) => Math.sqrt(n) * Math.cos(n * x),
     f: () => 0, g: () => 0, intF: 0, supF: (n) => 1 / Math.sqrt(n), intN: (n) => (1 - Math.cos(n * Math.PI)) / n ** 1.5, supD: null, verdict: 'fₙ → 0 uniformemente, pero fₙ′(0) = √n → ∞: las derivadas no convergen.' },
   { id: 'lorentz', label: 'x/(1 + n²x²) en [−1, 1]', tex: 'f_n=\\tfrac{x}{1+n^2x^2}', a: -1, b: 1, fn: (n, x) => x / (1 + n * n * x * x), dfn: (n, x) => (1 - n * n * x * x) / (1 + n * n * x * x) ** 2,
     f: () => 0, g: (x) => (x === 0 ? 1 : 0), intF: 0, supF: (n) => 1 / (2 * n), intN: () => 0, supD: () => 1,
@@ -292,7 +292,7 @@ export function greedyCover(fam: CoverFamily, eps = 0, N = 20001, maxBalls = 500
 // ---------------------------------------------------------------- contracciones y punto fijo de Banach
 export interface FPFamily { id: string; label: string; tex: string; g: (x: number) => number; x0: number; alpha: number | null; fixed: number | null; note: string }
 export const FP_FAMILIES: FPFamily[] = [
-  { id: 'cos', label: 'cos x en [0, 1]', tex: 'g(x)=\\cos x', g: Math.cos, x0: 1, alpha: Math.sin(1), fixed: 0.7390851332151607, note: 'Contracción en [0, 1] con α = sin 1 ≈ 0,84 (cota de |g′|). Converge al punto fijo de Dottie.' },
+  { id: 'cos', label: 'cos x en [0, 1]', tex: 'g(x)=\\cos x', g: Math.cos, x0: 1, alpha: Math.sin(1), fixed: 0.7390851332151607, note: 'Contracción en [0, 1] con α = sen 1 ≈ 0,84 (cota de |g′|). Converge al punto fijo de Dottie.' },
   { id: 'babilonia', label: '(x + 2/x)/2 en [1, 2]', tex: 'g(x)=\\tfrac12\\left(x+\\tfrac2x\\right)', g: (x) => (x + 2 / x) / 2, x0: 2, alpha: 0.5, fixed: Math.SQRT2, note: 'Contracción con α = 1/2 en [1, 2]; de hecho converge cuadráticamente (es Newton para x² − 2).' },
   { id: 'mitad', label: 'x/2 en (0, 1]', tex: 'g(x)=x/2\\ \\text{en}\\ (0,1]', g: (x) => x / 2, x0: 1, alpha: 0.5, fixed: null, note: 'Contracción, pero (0, 1] no es completo: las iteraciones son de Cauchy y su límite 0 no está en el espacio. No hay punto fijo.' },
   { id: 'debil', label: 'x + 1/x en [1, ∞)', tex: 'g(x)=x+\\tfrac1x', g: (x) => x + 1 / x, x0: 1, alpha: null, fixed: null, note: 'Cumple |g(x) − g(y)| < |x − y|, pero no con un α < 1 uniforme. Las iteraciones crecen como √(2n) y no hay punto fijo.' },
@@ -314,7 +314,7 @@ export const B_FAMILIES: BFamily[] = [
   { id: 'cuad', label: 'x²', tex: 'f(x)=x^2', f: (x) => x * x, note: 'Bₙ(x²) = x² + x(1 − x)/n: el error máximo es exactamente 1/(4n).' },
   { id: 'pico', label: '|x − 1/2|', tex: 'f(x)=|x-\\tfrac12|', f: (x) => Math.abs(x - 0.5), note: 'Un pico (no derivable): el error en x = 1/2 decrece sólo como 1/√(2πn).' },
   { id: 'raiz', label: '√x', tex: 'f(x)=\\sqrt x', f: Math.sqrt, note: 'Continua pero no Lipschitz en 0: la convergencia es más lenta cerca de 0.' },
-  { id: 'osc', label: 'x·sin(1/x)', tex: 'f(x)=x\\sin\\tfrac1x', f: (x) => (x === 0 ? 0 : x * Math.sin(1 / x)), note: 'Continua en [0, 1] (vale 0 en 0) con oscilaciones infinitas: Bernstein converge uniformemente, pero muy despacio.' },
+  { id: 'osc', label: 'x·sen(1/x)', tex: 'f(x)=x\\sin\\tfrac1x', f: (x) => (x === 0 ? 0 : x * Math.sin(1 / x)), note: 'Continua en [0, 1] (vale 0 en 0) con oscilaciones infinitas: Bernstein converge uniformemente, pero muy despacio.' },
 ];
 /** Polinomio de Bernstein Bₙf(x) = Σ f(k/n) C(n,k) xᵏ(1 − x)ⁿ⁻ᵏ, con los pesos binomiales calculados en escala logarítmica. */
 export function bernstein(f: (x: number) => number, n: number, x: number) {
@@ -336,7 +336,7 @@ export function fourierApprox(fam: FejerFamily, N: number, x: number, cesaro: bo
   for (let n = 1; n <= M; n++) { const w = cesaro ? 1 - n / N : 1; s += w * (fam.a(n) * Math.cos(n * x) + fam.b(n) * Math.sin(n * x)); }
   return s;
 }
-/** Núcleo de Fejér F_N(x) = (1/N)·sin²(Nx/2)/sin²(x/2) (con F_N(0) = N). */
+/** Núcleo de Fejér F_N(x) = (1/N)·sen²(Nx/2)/sen²(x/2) (con F_N(0) = N). */
 export const fejerKernel = (N: number, x: number) => { const s = Math.sin(x / 2); return Math.abs(s) < 1e-12 ? N : Math.sin((N * x) / 2) ** 2 / (N * s * s); };
 export const dirichletKernel = (N: number, x: number) => { const s = Math.sin(x / 2); return Math.abs(s) < 1e-12 ? 2 * N + 1 : Math.sin((N + 0.5) * x) / s; };
 
@@ -368,7 +368,7 @@ export function cantorStage(n: number) {
 export interface LFamily { id: string; label: string; tex: string; f: (x: number) => number; /** λ(y) = medida de {x ∈ (0, 1] : f(x) > y}, y ≥ 0 */ dist: (y: number) => number; integral: number; bounded: boolean; riemann: boolean; note: string }
 export const L_FAMILIES: LFamily[] = [
   { id: 'cuad', label: 'x² en [0, 1]', tex: 'f(x)=x^2', f: (x) => x * x, dist: (y) => (y >= 1 ? 0 : 1 - Math.sqrt(Math.max(0, y))), integral: 1 / 3, bounded: true, riemann: true, note: 'Riemann y Lebesgue coinciden: ∫ = 1/3.' },
-  { id: 'seno', label: 'sin(πx) en [0, 1]', tex: 'f(x)=\\sin\\pi x', f: (x) => Math.sin(Math.PI * x), dist: (y) => (y >= 1 ? 0 : 1 - (2 / Math.PI) * Math.asin(Math.max(0, y))), integral: 2 / Math.PI, bounded: true, riemann: true, note: 'Cortes horizontales: {sin πx > y} es un intervalo de longitud 1 − (2/π)arcsin y.' },
+  { id: 'seno', label: 'sen(πx) en [0, 1]', tex: 'f(x)=\\sin\\pi x', f: (x) => Math.sin(Math.PI * x), dist: (y) => (y >= 1 ? 0 : 1 - (2 / Math.PI) * Math.asin(Math.max(0, y))), integral: 2 / Math.PI, bounded: true, riemann: true, note: 'Cortes horizontales: {sen πx > y} es un intervalo de longitud 1 − (2/π)arcsen y.' },
   { id: 'raiz', label: '1/√x en (0, 1]', tex: 'f(x)=x^{-1/2}', f: (x) => 1 / Math.sqrt(x), dist: (y) => (y <= 1 ? 1 : 1 / (y * y)), integral: 2, bounded: false, riemann: false, note: 'No acotada: no es integrable Riemann (sólo como integral impropia), pero sí Lebesgue, con ∫ = ∫₀^∞ λ(y) dy = 1 + ∫₁^∞ y⁻² dy = 2.' },
   { id: 'dirichlet', label: '𝟏_ℚ en [0, 1]', tex: 'f=\\mathbf 1_{\\mathbb Q}', f: () => 0, dist: () => 0, integral: 0, bounded: true, riemann: false, note: '{𝟏_ℚ > y} = ℚ ∩ [0, 1] para 0 ≤ y < 1, que tiene medida 0: la integral de Lebesgue es 0. Las sumas de Riemann no ven esto (U = 1, L = 0).' },
   { id: 'log', label: '−ln x en (0, 1]', tex: 'f(x)=-\\ln x', f: (x) => -Math.log(x), dist: (y) => (y <= 0 ? 1 : Math.exp(-y)), integral: 1, bounded: false, riemann: false, note: 'No acotada, con λ(y) = e^{−y}: ∫ = 1.' },
@@ -504,7 +504,7 @@ export function parsevalPartial(fam: PvFamily, N: number) { let s = fam.c2(0); f
 export function supErrorFourier(fam: PvFamily, N: number, M = 4001) { let m = 0; for (let i = 0; i < M; i++) { const x = -Math.PI + ((i + 0.5) * 2 * Math.PI) / M; m = Math.max(m, Math.abs(fam.f(x) - fam.S(N, x))); } return m; }
 
 // ---------------------------------------------------------------- núcleos y convergencia puntual
-/** Constante de Lebesgue L_N = (1/2π)∫_{−π}^{π}|D_N| = (1/π)∫_0^π |sin((N+½)x)/sin(x/2)| dx (Simpson con ~60 nodos por lóbulo). */
+/** Constante de Lebesgue L_N = (1/2π)∫_{−π}^{π}|D_N| = (1/π)∫_0^π |sen((N+½)x)/sen(x/2)| dx (Simpson con ~60 nodos por lóbulo). */
 export function lebesgueConstant(N: number) {
   const M = 2 * Math.max(200, 60 * (N + 1)) + 1;
   const g = (x: number) => (x === 0 ? 2 * N + 1 : Math.abs(Math.sin((N + 0.5) * x) / Math.sin(x / 2)));
@@ -609,7 +609,7 @@ export const TEST_FNS: TestFn[] = [
   { id: 'desplazada', label: 'e^(−(x−0,3)²)·cos 2x', tex: '\\varphi(x)=e^{-(x-0.3)^2}\\cos2x', phi: (x) => Math.exp(-((x - 0.3) ** 2)) * Math.cos(2 * x), dphi: (x) => Math.exp(-((x - 0.3) ** 2)) * (-2 * (x - 0.3) * Math.cos(2 * x) - 2 * Math.sin(2 * x)), d2phi: (x) => { const e = Math.exp(-((x - 0.3) ** 2)), u = x - 0.3; return e * ((4 * u * u - 2) * Math.cos(2 * x) + 8 * u * Math.sin(2 * x) - 4 * Math.cos(2 * x)); }, L: 9.3 },
 ];
 export type DeltaApprox = 'gauss' | 'caja' | 'dirichlet';
-/** ∫ K(x)φ(x)dx para aproximaciones de δ: Gauss K_ε (varianza ~ε²), caja 1/(2ε)·𝟙[−ε, ε], Dirichlet sin(x/ε)/(πx). */
+/** ∫ K(x)φ(x)dx para aproximaciones de δ: Gauss K_ε (varianza ~ε²), caja 1/(2ε)·𝟙[−ε, ε], Dirichlet sen(x/ε)/(πx). */
 export function deltaAction(kind: DeltaApprox, eps: number, t: TestFn, N = 200001) {
   const K = kind === 'gauss' ? (x: number) => Math.exp(-(x * x) / (2 * eps * eps)) / (eps * Math.sqrt(2 * Math.PI))
     : kind === 'caja' ? (x: number) => (Math.abs(x) <= eps ? 1 / (2 * eps) : 0)
@@ -627,7 +627,7 @@ export function derivativeChecks(t: TestFn) {
     phi0: t.phi(0),
   };
 }
-/** ⟨sin(nx), φ⟩ → 0 (convergencia débil sin límite puntual). */
+/** ⟨sen(nx), φ⟩ → 0 (convergencia débil sin límite puntual). */
 export const weakSin = (n: number, t: TestFn) => integralSimpson((x) => Math.sin(n * x) * t.phi(x), -t.L, t.L, 200001);
 /** Valor principal ⟨p.v. 1/x, φ⟩ = ∫_0^L (φ(x) − φ(−x))/x dx. */
 export const pvAction = (t: TestFn) => integralSimpson((x) => (x === 0 ? 2 * t.dphi(0) : (t.phi(x) - t.phi(-x)) / x), 0, t.L, 40001);
@@ -731,10 +731,10 @@ export function residueAtPole(f: (z: C2) => C2, a: C2, m: number, rho = 1e-2): C
 export interface ResIntegral { id: string; label: string; tex: string; param: { name: string; values: number[] }; exact: (p: number) => number; numeric: (p: number) => number; poles: (p: number) => C2[]; note: string }
 const simp = (g: (t: number) => number, a: number, b: number, n = 200001) => integralSimpson(g, a, b, n);
 export const RES_INTEGRALS: ResIntegral[] = [
-  { id: 'cuarta', label: '∫ dx/(1 + x⁴) en ℝ', tex: '\\int_{-\\infty}^{\\infty}\\frac{dx}{1+x^4}=\\frac{\\pi}{\\sqrt2}', param: { name: '—', values: [0] }, exact: () => Math.PI / Math.SQRT2, numeric: () => simp((t) => { const x = Math.tan(t); return (1 + x * x) / (1 + x ** 4); }, -Math.PI / 2 + 1e-9, Math.PI / 2 - 1e-9), poles: () => [[Math.SQRT1_2, Math.SQRT1_2], [-Math.SQRT1_2, Math.SQRT1_2]], note: 'Semicircunferencia superior: polos e^{iπ/4} y e^{3iπ/4}.' },
-  { id: 'coseno', label: '∫ cos(ax)/(1 + x²) en ℝ', tex: '\\int_{-\\infty}^{\\infty}\\frac{\\cos ax}{1+x^2}dx=\\pi e^{-a}', param: { name: 'a', values: [0.5, 1, 2, 4] }, exact: (a) => Math.PI * Math.exp(-a), numeric: (a) => { const L = 200, g = (x: number) => 1 / (1 + x * x), dg = (x: number) => (-2 * x) / (1 + x * x) ** 2; const tail = -Math.sin(a * L) * g(L) / a - Math.cos(a * L) * dg(L) / (a * a); return 2 * (simp((x) => Math.cos(a * x) * g(x), 0, L, 200001) + tail); }, poles: () => [[0, 1]], note: 'Se integra e^{iaz}/(1+z²): el arco superior se anula (lema de Jordan); polo i.' },
-  { id: 'trig', label: '∫₀^{2π} dθ/(a + cos θ)', tex: '\\int_0^{2\\pi}\\frac{d\\theta}{a+\\cos\\theta}=\\frac{2\\pi}{\\sqrt{a^2-1}}', param: { name: 'a', values: [1.1, 1.5, 2, 5] }, exact: (a) => (2 * Math.PI) / Math.sqrt(a * a - 1), numeric: (a) => simp((t) => 1 / (a + Math.cos(t)), 0, 2 * Math.PI, 20001), poles: (a) => [[-a + Math.sqrt(a * a - 1), 0]], note: 'z = e^{iθ}: integral sobre |z| = 1 de 2/(i(z² + 2az + 1)); un polo dentro.' },
-  { id: 'potencia', label: '∫₀^∞ x^{s−1}/(1 + x) dx', tex: '\\int_0^{\\infty}\\frac{x^{s-1}}{1+x}dx=\\frac{\\pi}{\\sin\\pi s}', param: { name: 's', values: [0.25, 0.5, 0.75] }, exact: (s) => Math.PI / Math.sin(Math.PI * s), numeric: (s) => simp((u) => { const x = Math.exp(u); return x ** s / (1 + x); }, -80, 80, 200001), poles: () => [[-1, 0]], note: 'Contorno «ojo de cerradura» alrededor del corte [0, ∞); residuo en −1: e^{iπ(s−1)}.' },
+  { id: 'cuarta', label: '∫ dx/(1 + x⁴) en ℝ', tex: '\\int_{-\\infty}^{\\infty}\\frac{\\dd x}{1+x^4}=\\frac{\\pi}{\\sqrt2}', param: { name: '—', values: [0] }, exact: () => Math.PI / Math.SQRT2, numeric: () => simp((t) => { const x = Math.tan(t); return (1 + x * x) / (1 + x ** 4); }, -Math.PI / 2 + 1e-9, Math.PI / 2 - 1e-9), poles: () => [[Math.SQRT1_2, Math.SQRT1_2], [-Math.SQRT1_2, Math.SQRT1_2]], note: 'Semicircunferencia superior: polos e^{iπ/4} y e^{3iπ/4}.' },
+  { id: 'coseno', label: '∫ cos(ax)/(1 + x²) en ℝ', tex: '\\int_{-\\infty}^{\\infty}\\frac{\\cos ax}{1+x^2}\\dd x=\\pi e^{-a}', param: { name: 'a', values: [0.5, 1, 2, 4] }, exact: (a) => Math.PI * Math.exp(-a), numeric: (a) => { const L = 200, g = (x: number) => 1 / (1 + x * x), dg = (x: number) => (-2 * x) / (1 + x * x) ** 2; const tail = -Math.sin(a * L) * g(L) / a - Math.cos(a * L) * dg(L) / (a * a); return 2 * (simp((x) => Math.cos(a * x) * g(x), 0, L, 200001) + tail); }, poles: () => [[0, 1]], note: 'Se integra e^{iaz}/(1+z²): el arco superior se anula (lema de Jordan); polo i.' },
+  { id: 'trig', label: '∫₀^{2π} dθ/(a + cos θ)', tex: '\\int_0^{2\\pi}\\frac{\\dd\\theta}{a+\\cos\\theta}=\\frac{2\\pi}{\\sqrt{a^2-1}}', param: { name: 'a', values: [1.1, 1.5, 2, 5] }, exact: (a) => (2 * Math.PI) / Math.sqrt(a * a - 1), numeric: (a) => simp((t) => 1 / (a + Math.cos(t)), 0, 2 * Math.PI, 20001), poles: (a) => [[-a + Math.sqrt(a * a - 1), 0]], note: 'z = e^{iθ}: integral sobre |z| = 1 de 2/(i(z² + 2az + 1)); un polo dentro.' },
+  { id: 'potencia', label: '∫₀^∞ x^{s−1}/(1 + x) dx', tex: '\\int_0^{\\infty}\\frac{x^{s-1}}{1+x}\\dd x=\\frac{\\pi}{\\sin\\pi s}', param: { name: 's', values: [0.25, 0.5, 0.75] }, exact: (s) => Math.PI / Math.sin(Math.PI * s), numeric: (s) => simp((u) => { const x = Math.exp(u); return x ** s / (1 + x); }, -80, 80, 200001), poles: () => [[-1, 0]], note: 'Contorno «ojo de cerradura» alrededor del corte [0, ∞); residuo en −1: e^{iπ(s−1)}.' },
 ];
 
 // ---------------------------------------------------------------- principio del argumento
@@ -764,14 +764,14 @@ export function polyRoots(cs: number[], iters = 500): C2[] {
 export interface LapFamily { id: string; label: string; tex: string; f: (t: number) => number; F: ((s: number) => number) | null; sigmaC: number; sigmaA: number; note: string }
 export const L_FAMILIES_T: LapFamily[] = [
   { id: 'exp', label: 'e^(t)', tex: 'f(t)=e^{t}', f: (t) => Math.exp(t), F: (s) => 1 / (s - 1), sigmaC: 1, sigmaA: 1, note: 'Orden exponencial 1: converge (absolutamente) para Re s > 1.' },
-  { id: 'seno', label: 'sin(3t)', tex: 'f(t)=\\sin3t', f: (t) => Math.sin(3 * t), F: (s) => 3 / (s * s + 9), sigmaC: 0, sigmaA: 0, note: 'Acotada: converge para Re s > 0; F(s) = 3/(s² + 9) se extiende a ℂ salvo ±3i.' },
+  { id: 'seno', label: 'sen(3t)', tex: 'f(t)=\\sin3t', f: (t) => Math.sin(3 * t), F: (s) => 3 / (s * s + 9), sigmaC: 0, sigmaA: 0, note: 'Acotada: converge para Re s > 0; F(s) = 3/(s² + 9) se extiende a ℂ salvo ±3i.' },
   { id: 'raiz', label: 't^(−1/2)', tex: 'f(t)=t^{-1/2}', f: (t) => (t > 0 ? 1 / Math.sqrt(t) : 0), F: (s) => Math.sqrt(Math.PI / s), sigmaC: 0, sigmaA: 0, note: 'No está acotada en 0 (no es continua a trozos), pero es integrable: F(s) = √(π/s).' },
-  { id: 'oscila', label: 'eᵗ sin(eᵗ)', tex: 'f(t)=e^t\\sin(e^t)', f: (t) => Math.exp(t) * Math.sin(Math.exp(t)), F: null, sigmaC: 0, sigmaA: 1, note: 'σ_c = 0 < σ_a = 1: la integral converge (por oscilación) para Re s > 0 pero sólo absolutamente para Re s > 1.' },
+  { id: 'oscila', label: 'eᵗ sen(eᵗ)', tex: 'f(t)=e^t\\sin(e^t)', f: (t) => Math.exp(t) * Math.sin(Math.exp(t)), F: null, sigmaC: 0, sigmaA: 1, note: 'σ_c = 0 < σ_a = 1: la integral converge (por oscilación) para Re s > 0 pero sólo absolutamente para Re s > 1.' },
 ];
 /** ∫_0^T e^{−st} f(t) dt para s real (Simpson; con t = u² cerca de 0 para absorber t^{−1/2}). */
 export function laplaceTruncated(fam: LapFamily, s: number, T: number, N = 20001) {
   if (fam.id === 'raiz') return integralSimpson((u) => 2 * Math.exp(-s * u * u), 0, Math.sqrt(T), N);
-  if (fam.id === 'oscila') { // u = e^t: ∫_1^{e^T} u^{−s} sin u du (T se limita a 9 para acotar el coste)
+  if (fam.id === 'oscila') { // u = e^t: ∫_1^{e^T} u^{−s} sen u du (T se limita a 9 para acotar el coste)
     const U = Math.exp(Math.min(T, 9)); return integralSimpson((u) => u ** -s * Math.sin(u), 1, U, Math.max(N, 2 * Math.ceil(U * 10) + 1));
   }
   return integralSimpson((t) => Math.exp(-s * t) * fam.f(t), 0, T, N);
@@ -782,7 +782,7 @@ export interface BromFamily { id: string; label: string; tex: string; F: (s: C2)
 const cinv2 = (z: C2) => cdiv([1, 0], z);
 export const BROM_FAMILIES: BromFamily[] = [
   { id: 'dospolos', label: '1/((s + 1)(s + 2))', tex: 'F(s)=\\frac1{(s+1)(s+2)}', F: (s) => cinv2(cmul([s[0] + 1, s[1]], [s[0] + 2, s[1]])), f: (t) => Math.exp(-t) - Math.exp(-2 * t), alpha: -1, poles: [[-1, 0], [-2, 0]], note: 'Residuos e^{−t} y −e^{−2t}.' },
-  { id: 'seno', label: '1/(s² + 1)', tex: 'F(s)=\\frac1{s^2+1}', F: (s) => cinv2([s[0] * s[0] - s[1] * s[1] + 1, 2 * s[0] * s[1]]), f: (t) => Math.sin(t), alpha: 0, poles: [[0, 1], [0, -1]], note: 'Polos ±i: residuos e^{±it}/(±2i), que suman sin t.' },
+  { id: 'seno', label: '1/(s² + 1)', tex: 'F(s)=\\frac1{s^2+1}', F: (s) => cinv2([s[0] * s[0] - s[1] * s[1] + 1, 2 * s[0] * s[1]]), f: (t) => Math.sin(t), alpha: 0, poles: [[0, 1], [0, -1]], note: 'Polos ±i: residuos e^{±it}/(±2i), que suman sen t.' },
   { id: 'rampa', label: '1/s²', tex: 'F(s)=\\frac1{s^2}', F: (s) => cinv2(cmul(s, s)), f: (t) => t, alpha: 0, poles: [[0, 0]], note: 'Polo doble en 0: Res(e^{st}/s², 0) = t.' },
   { id: 'escalon', label: 'e^(−s)/s', tex: 'F(s)=\\frac{e^{-s}}s', F: (s) => cdiv(cexp([-s[0], -s[1]]), s), f: (t) => (t > 1 ? 1 : t === 1 ? 0.5 : 0), alpha: 0, poles: [[0, 0]], note: 'Escalón retrasado H(t − 1): F decae sólo como 1/|s|; en el salto la integral da ½ y aparece Gibbs.' },
 ];
@@ -804,7 +804,7 @@ export interface ConvPair { id: string; label: string; tex: string; f: (t: numbe
 const H = (t: number) => (t > 0 ? 1 : t === 0 ? 0.5 : 0);
 export const CONV_PAIRS: ConvPair[] = [
   { id: 'expo', label: 'e^(−t) ∗ e^(−2t)', tex: 'e^{-t}*e^{-2t}=e^{-t}-e^{-2t}', f: (t) => Math.exp(-t), g: (t) => Math.exp(-2 * t), exact: (t) => Math.exp(-t) - Math.exp(-2 * t), sF: (s) => s / (s + 1), f0: 1, fInf: 0, note: '$FG=\\frac1{(s+1)(s+2)}$; fracciones simples.' },
-  { id: 'senos', label: 'sin ∗ sin', tex: '\\sin*\\sin=\\tfrac12(\\sin t-t\\cos t)', f: Math.sin, g: Math.sin, exact: (t) => (Math.sin(t) - t * Math.cos(t)) / 2, sF: (s) => s / (s * s + 1), f0: 0, fInf: null, note: '$FG=\\frac1{(s^2+1)^2}$: polo doble en $\\pm i$, resonancia (crecimiento lineal). $\\sin t$ no tiene límite en $\\infty$: el valor final no se aplica aunque $sF(s)\\to0$.' },
+  { id: 'senos', label: 'sen ∗ sen', tex: '\\sin*\\sin=\\tfrac12(\\sin t-t\\cos t)', f: Math.sin, g: Math.sin, exact: (t) => (Math.sin(t) - t * Math.cos(t)) / 2, sF: (s) => s / (s * s + 1), f0: 0, fInf: null, note: '$FG=\\frac1{(s^2+1)^2}$: polo doble en $\\pm i$, resonancia (crecimiento lineal). $\\sin t$ no tiene límite en $\\infty$: el valor final no se aplica aunque $sF(s)\\to0$.' },
   { id: 'escalon', label: '1 ∗ cos', tex: '1*\\cos=\\sin t', f: () => 1, g: Math.cos, exact: Math.sin, sF: () => 1, f0: 1, fInf: 1, note: 'Convolucionar con el escalón es integrar: $FG=\\frac1s\\cdot\\frac{s}{s^2+1}$.' },
   { id: 'retardo', label: 'H(t−1) ∗ e^(−t)', tex: 'H(t-1)*e^{-t}=H(t-1)\\,(1-e^{-(t-1)})', f: (t) => H(t - 1), g: (t) => Math.exp(-t), exact: (t) => (t > 1 ? 1 - Math.exp(-(t - 1)) : 0), sF: (s) => Math.exp(-s), f0: 0, fInf: 1, note: '$FG=\\frac{e^{-s}}{s(s+1)}$: el retardo se traslada. El salto de $H$ hace que la cuadratura sea sólo $O(h)$.' },
 ];
@@ -824,7 +824,7 @@ export const ODE_FAMILIES: OdeFamily[] = [
   { id: 'lineal', label: "y′ = y, y(0) = 1", tex: "y'=y,\\ y(0)=1", f: (_t, y) => y, y0: 1, T: 1.6, exact: (t, y0 = 1) => y0 * Math.exp(t), L: 1, note: 'Las iteraciones son los polinomios de Taylor de $e^t$.' },
   { id: 'cuadrado', label: "y′ = y², y(0) = 1", tex: "y'=y^2,\\ y(0)=1", f: (_t, y) => y * y, y0: 1, T: 0.9, exact: (t, y0 = 1) => y0 / (1 - y0 * t), L: null, note: 'Explota en $t=1$. Picard local sólo garantiza $|t|\\le\\frac14$; las iteraciones convergen cada vez más despacio cerca de $1$.' },
   { id: 'raiz', label: "y′ = √|y|, y(0) = 0", tex: "y'=\\sqrt{|y|},\\ y(0)=0", f: (_t, y) => Math.sqrt(Math.abs(y)), y0: 0, T: 2, exact: (t) => (t * t) / 4, L: null, note: 'No es Lipschitz en $0$: $y\\equiv0$ e $y=\\frac{t^2}4$ son ambas soluciones. Las iteraciones desde $0$ se quedan en $0$; la curva «exacta» dibujada es la otra solución.' },
-  { id: 'seno', label: "y′ = sin y, y(0) = 1", tex: "y'=\\sin y,\\ y(0)=1", f: (_t, y) => Math.sin(y), y0: 1, T: 5, exact: (t, y0 = 1) => 2 * Math.atan(Math.tan(y0 / 2) * Math.exp(t)), L: 1, note: 'Lipschitz con $L=1$; las soluciones tienden al equilibrio estable $\\pi$.' },
+  { id: 'seno', label: "y′ = sen y, y(0) = 1", tex: "y'=\\sin y,\\ y(0)=1", f: (_t, y) => Math.sin(y), y0: 1, T: 5, exact: (t, y0 = 1) => 2 * Math.atan(Math.tan(y0 / 2) * Math.exp(t)), L: 1, note: 'Lipschitz con $L=1$; las soluciones tienden al equilibrio estable $\\pi$.' },
 ];
 /** Iteraciones de Picard y_0, …, y_k en una malla de n+1 puntos de [0, T] (trapecio acumulado). */
 export function picardIterates(fam: OdeFamily, k: number, n = 800) {
@@ -837,7 +837,7 @@ export function picardIterates(fam: OdeFamily, k: number, n = 800) {
   }
   return { ts, iterates: out };
 }
-/** Separación de dos soluciones exactas de y′ = sin y frente a la cota de Grönwall δe^t. */
+/** Separación de dos soluciones exactas de y′ = sen y frente a la cota de Grönwall δe^t. */
 export function gronwallSeparation(delta: number, ts: number[]) {
   const s = ODE_FAMILIES.find((q) => q.id === 'seno')!;
   return ts.map((t) => ({ t, sep: Math.abs(s.exact(t, 1 + delta) - s.exact(t, 1)), bound: delta * Math.exp(t) }));
@@ -938,7 +938,7 @@ export function spectralReconstruction(sp: ReturnType<typeof greenSpectrum>, f: 
 export interface SLProblem { id: string; label: string; tex: string; p: (x: number) => number; q: (x: number) => number; r: (x: number) => number; /** dato inicial (y, p y′) en 0 */ init: [number, number]; /** residuo de la condición en 1 */ bc1: (y: number, py: number) => number; exact?: (n: number) => number; note: string }
 const A0 = -2, AL = 3;
 export const SL_PROBLEMS: SLProblem[] = [
-  { id: 'dirichlet', label: "−y″ = λy, Dirichlet", tex: "-y''=\\lambda y,\\ y(0)=y(1)=0", p: () => 1, q: () => 0, r: () => 1, init: [0, 1], bc1: (y) => y, exact: (n) => (n * Math.PI) ** 2, note: 'λₙ = n²π²; autofunciones sin nπx.' },
+  { id: 'dirichlet', label: "−y″ = λy, Dirichlet", tex: "-y''=\\lambda y,\\ y(0)=y(1)=0", p: () => 1, q: () => 0, r: () => 1, init: [0, 1], bc1: (y) => y, exact: (n) => (n * Math.PI) ** 2, note: 'λₙ = n²π²; autofunciones sen nπx.' },
   { id: 'robin', label: "−y″ = λy, Robin a₀ = −2, a_l = 3", tex: "-y''=\\lambda y,\\ y'(0)-a_0y(0)=0,\\ y'(1)+a_ly(1)=0,\\ a_0=-2,\\ a_l=3", p: () => 1, q: () => 0, r: () => 1, init: [1, A0], bc1: (y, py) => py + AL * y, note: 'Strauss §4.3: con a₀ < 0, a_l > −a₀ y a₀ + a_l < −a₀a_l·l hay exactamente un autovalor negativo.' },
   { id: 'variable', label: "−((1+x)y′)′ = λy, Dirichlet", tex: "-((1+x)y')'=\\lambda y,\\ y(0)=y(1)=0", p: (x) => 1 + x, q: () => 0, r: () => 1, init: [0, 1], bc1: (y) => y, note: 'Sin fórmula cerrada (funciones de Bessel). Asintótica de Liouville: λₙ ≈ (nπ / ∫√(r/p))², con ∫√(r/p) = 2(√2 − 1).' },
 ];
@@ -1159,7 +1159,7 @@ export function haarInverse(approx: number, details: number[][]) {
   let a = [approx]; for (const d of details) { const na: number[] = []; for (let k = 0; k < a.length; k++) { na.push((a[k] + d[k]) / Math.SQRT2, (a[k] - d[k]) / Math.SQRT2); } a = na; } return a;
 }
 export const WV_SIGNALS: { id: string; label: string; f: (t: number) => number }[] = [
-  { id: 'salto', label: 'sin(4πt) + salto en t = 0,37', f: (t) => Math.sin(4 * Math.PI * t) + (t >= 0.37 ? 1 : 0) },
+  { id: 'salto', label: 'sen(4πt) + salto en t = 0,37', f: (t) => Math.sin(4 * Math.PI * t) + (t >= 0.37 ? 1 : 0) },
   { id: 'rafaga', label: 'ráfaga localizada en t = 0,7', f: (t) => Math.exp(-(((t - 0.7) / 0.02) ** 2)) * Math.cos(2 * Math.PI * 60 * t) },
   { id: 'suave', label: 'suave periódica: e^{cos 2πt}', f: (t) => Math.exp(Math.cos(2 * Math.PI * t)) },
 ];

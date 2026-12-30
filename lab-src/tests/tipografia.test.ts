@@ -1,0 +1,108 @@
+/** Páginas y laboratorio componen las fórmulas igual: mismas macros y misma versión de KaTeX. */
+import { describe, expect, it } from 'vitest';
+import katex from 'katex';
+import common from '../../assets/common.js?raw';
+import fuentes from '../../assets/fuentes.css?raw';
+import indiceLab from '../index.html?raw';
+import generar from '../../tools/obsidian/generar.py?raw';
+import { MACROS } from '../src/ui/macros';
+import { UNITS } from '../src/curriculum';
+import { TEMPLATES, generate } from '../src/curriculum/exam';
+import { compileReal, compileComplex } from '../src/core/expr';
+import { laplaceSym } from '../src/symbolic/symbolic';
+
+const PAGINAS = import.meta.glob('../../*.html', { query: '?raw', import: 'default', eager: true }) as Record<string, string>;
+
+const FUENTES = import.meta.glob('../src/**/*.{ts,tsx}', { query: '?raw', import: 'default', eager: true }) as Record<string, string>;
+
+const ALOJADAS = import.meta.glob('../../assets/fonts/*.woff2', { query: '?inline', import: 'default', eager: true }) as Record<string, string>;
+const PAQUETE = import.meta.glob('../node_modules/@fontsource-variable/*/files/*-{latin,latin-ext,greek,extra,cyrillic}-wght-*.woff2', { query: '?inline', import: 'default' }) as Record<string, () => Promise<string>>;
+const LICENCIAS = import.meta.glob('../../assets/fonts/LICENSE-*.txt', { query: '?raw', import: 'default', eager: true }) as Record<string, string>;
+
+/** Diferenciales en cursiva («dx», «d\\xi», «\\frac{d}{dt}») dentro de una fórmula. Quedan fuera las distancias
+ *  d(x,y), los índices d_n, los límites \\int_c^d y los productos como d·p. */
+function cursivas(tex: string): string[] {
+  const t = tex.replace(/\\(?:text|operatorname|mathrm|mathcal|mathbf)\{[^}]*\}/g, '□')
+    .replace(/\\(?:theta|tau|omega|xi|nu|sigma|zeta|eta)(?![a-zA-Z])/g, 'γ').replace(/\\[a-zA-Z]+/g, '□');
+  return [...t.matchAll(/(?<![\^_])d[r-zγ](?![a-z])|□\{?\s?d(?:\^(?:\w|\{[^}]*\}))?\}?\{d/g)].map((m) => t.slice(Math.max(0, m.index - 20), m.index + 12));
+}
+const formulas = (s: string) => (s.match(/\$\$[\s\S]+?\$\$|\$[^$]+?\$/g) ?? []);
+
+describe('tipografía común', () => {
+  it('las macros de assets/common.js y las del laboratorio son las mismas', () => {
+    const m = common.match(/const MACROS=(\{[\s\S]*?\});/)!;
+    expect(JSON.parse(m[1])).toEqual(MACROS);
+  });
+  it('las notas de Obsidian expanden las mismas macros', () => {
+    const bloque = generar.match(/\nMACROS = \{([\s\S]*?)\}\n/)![1];
+    expect(Object.fromEntries([...bloque.matchAll(/r'([^']+)': r'([^']+)'/g)].map((x) => [x[1], x[2]]))).toEqual(MACROS);
+  });
+  it('las páginas cargan la versión de KaTeX instalada en el laboratorio', () => {
+    const v = Object.entries(PAGINAS).flatMap(([p, h]) => [...h.matchAll(/katex@([\d.]+)/g)].map((m) => `${p}:${m[1]}`));
+    expect(v.length).toBeGreaterThanOrEqual(27);
+    expect(v.filter((x) => !x.endsWith(':' + katex.version))).toEqual([]);
+  });
+  it('las fuentes de lectura están en el repo: ninguna página las pide a otro servidor', () => {
+    for (const [p, h] of [...Object.entries(PAGINAS), ['lab-src/index.html', indiceLab]]) {
+      expect(h, p).toMatch(/<link rel="stylesheet" href="(?:\.\.\/)?assets\/fuentes\.css"/);
+      expect(h, p).not.toMatch(/fonts\.(?:googleapis|gstatic)\.com/);
+    }
+    const nombre = (r: string) => r.split('/').pop()!;
+    const pedidas = [...fuentes.matchAll(/url\(fonts\/([\w-]+\.woff2)\)/g)].map((m) => m[1]).sort();
+    expect(pedidas.length).toBe((fuentes.match(/url\(/g) ?? []).length);
+    expect(Object.keys(ALOJADAS).map(nombre).sort()).toEqual(pedidas);
+    expect(Object.values(LICENCIAS).filter((l) => l.includes('SIL Open Font License, Version 1.1'))).toHaveLength(2);
+  });
+  it('los archivos de fuentes son los de los paquetes de npm, sin modificar', async () => {
+    const orig = Object.fromEntries(Object.entries(PAQUETE).map(([r, f]) => [r.split('/').pop()!, f]));
+    for (const [r, datos] of Object.entries(ALOJADAS)) { const n = r.split('/').pop()!; expect(datos.length, n).toBeGreaterThan(1000); expect((await orig[n]()) === datos, n).toBe(true); }
+  });
+  it('\\sin se compone «sen», también con exponente', () => {
+    for (const t of ['\\sin x', '\\sin^2 x', '\\frac{\\sin x}{x}']) {
+      const h = katex.renderToString(t, { macros: { ...MACROS }, output: 'html' }).replace(/<[^>]+>/g, '');
+      expect(h, t).toContain('sen'); expect(h, t).not.toContain('sin');
+    }
+  });
+  it('ningún texto del currículo escribe «sin x» fuera de las fórmulas', () => {
+    const malos: string[] = [];
+    const ver = (x: unknown) => {
+      if (typeof x === 'string') { if (/(?<![\\A-Za-z])(?:arc)?sinh?[²³]?(?:\(|\s?[0-9ωπθγξα]|\s[b-xz](?![\wáéíóúñ]))/.test(x.replace(/\$[^$]*\$/g, ''))) malos.push(x.slice(0, 80)); }
+      else if (x && typeof x === 'object') Object.values(x).forEach(ver);
+    };
+    ver(UNITS);
+    expect(malos).toEqual([]);
+  });
+  it('el analizador acepta sen, senh y arcsen como sinónimos', () => {
+    for (const [a, b] of [['exp(-t)*sen(3*t)', 'exp(-t)*sin(3*t)'], ['senh(t)', 'sinh(t)'], ['arcsen(t)', 'asin(t)']]) expect(compileReal(a).f(0.4)).toBe(compileReal(b).f(0.4));
+    expect(compileComplex('sen(s)').f([1, 1])).toEqual(compileComplex('sin(s)').f([1, 1]));
+    const l = laplaceSym('sen(3*t)'), r = laplaceSym('sin(3*t)');
+    expect(l.ok).toBe(true); expect(l).toEqual(r);
+  });
+  it('el detector de diferenciales distingue dx de una distancia, un índice o un límite', () => {
+    for (const t of ['\\int f\\,dx', '\\int g d\\xi', '\\frac{d}{dt}f', '\\frac d{ds}', '\\frac{d^k}{dx^k}', '\\frac{\\sin x}xdx']) expect(cursivas(t), t).not.toEqual([]);
+    for (const t of ['\\int f\\dd x', '\\frac{\\dd}{\\dd t}', 'd(x,y)\\le d_\\infty', '\\int_c^dD_N', '\\frac1{2d}', '4^{-n}dp', '\\Delta x']) expect(cursivas(t), t).toEqual([]);
+  });
+  it('los diferenciales se escriben con \\dd en el currículo, los exámenes y las páginas', () => {
+    const malos: string[] = [];
+    let n = 0;
+    const ver = (x: unknown) => {
+      if (typeof x === 'string') for (const f of formulas(x)) { n++; malos.push(...cursivas(f)); }
+      else if (x && typeof x === 'object') Object.values(x).forEach(ver);
+    };
+    ver(UNITS);
+    for (const t of TEMPLATES) for (let k = 1; k <= 5; k++) { const q = generate(t.id, k); ver([q.prompt, q.hints, q.solution, q.misconceptions]); }
+    for (const h of Object.values(PAGINAS)) ver(h.replace(/<script[\s\S]*?<\/script>/g, ''));
+    expect(n).toBeGreaterThan(10000);
+    expect(malos).toEqual([]);
+  });
+  it('las fórmulas escritas en los laboratorios tampoco llevan «\\,dx» ni «\\frac{d}{dx}»', () => {
+    const malos = Object.entries(FUENTES).flatMap(([p, s]) => [...s.matchAll(/\\,d(?:[r-z](?![a-z])|\\)|\\int[^'`$\n]*[^A-Za-z\\^_]d[r-z](?![A-Za-z])|frac\s?\{?d\}?\{d/g)].map((m) => `${p}: ${m[0].slice(-50)}`));
+    expect(malos).toEqual([]);
+  });
+  it('\\dd separa el diferencial del integrando y no añade espacio al empezar una fracción', () => {
+    const h = (t: string) => katex.renderToString(t, { macros: { ...MACROS }, output: 'html' });
+    expect(h('f\\dd x')).toContain('margin-right:0.1667em');
+    expect(h('\\dd x').replace(/<[^>]+>/g, '')).toContain('d');
+    expect(h('\\dd x')).toContain('mathrm');
+  });
+});

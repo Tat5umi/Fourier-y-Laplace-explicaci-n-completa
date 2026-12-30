@@ -50,7 +50,7 @@ export const SOBOLEV: Unit = {
       proof: { goal: 'Controlar $u$ por su derivada usando el valor en un extremo.', strategy: 'Cauchy–Schwarz sobre $u(x)=\\int_0^xu\'$.',
         steps: [
           { claim: '$|u(x)|^2=\\left|\\int_0^xu\'\\right|^2\\le x\\|u\'\\|^2$.', justification: 'Cauchy–Schwarz.', uses: ['so-continuidad', 'h-cs'] },
-          { claim: 'Integrando en $[0,1]$: $\\|u\\|^2\\le\\frac12\\|u\'\\|^2$.', justification: '$\\int_0^1x\\,dx=\\frac12$.' },
+          { claim: 'Integrando en $[0,1]$: $\\|u\\|^2\\le\\frac12\\|u\'\\|^2$.', justification: '$\\int_0^1x\\dd x=\\frac12$.' },
           { claim: 'Óptima: con $u=\\sum b_n\\sin n\\pi x$, $\\|u\\|^2=\\frac12\\sum b_n^2$ y $\\|u\'\\|^2=\\frac12\\sum n^2\\pi^2b_n^2\\ge\\pi^2\\|u\\|^2$.', justification: 'Parseval en senos.', uses: ['fl-parseval'] },
         ], conclusion: 'Así $\\|u\'\\|_2$ es una norma equivalente a la de $H^1$ en $H^1_0$: es la coercividad que necesita Lax–Milgram.' },
       refs: [BZ('cap. 8, desigualdad de Poincaré', 'desigualdad de Poincaré en un intervalo acotado'), STR('§11.1', '301–303', 'la constante óptima es el primer autovalor (principio de mínimo)', 'complementaria')] },

@@ -3,14 +3,12 @@
 <meta name="theme-color" content="#f5f7fa" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0e1726" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png"><link rel="manifest" href="assets/site.webmanifest">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=STIX+Two+Text:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&display=swap">
 <title>Fourier y Laplace — explicación completa e interactiva</title>
 <meta name="description" content="Series de Fourier, transformada de Fourier y transformada de Laplace explicadas con animaciones 2D y 3D interactivas.">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
-<link rel="stylesheet" href="assets/style.css"><script src="assets/common.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/contrib/auto-render.min.js"></script>
+<link rel="stylesheet" href="assets/fuentes.css"><link rel="stylesheet" href="assets/tokens.css"><link rel="stylesheet" href="assets/style.css"><script src="assets/common.js"></script>
 </head><body><main>
 
 <header class="cover">
@@ -49,8 +47,8 @@ $$\frac{\dd}{\dd t}e^{st}=s\,e^{st}.$$
 <div class="tablewrap"><table>
 <tr><th>Herramienta</th><th>Señal</th><th>Se descompone en</th><th>Fórmula</th></tr>
 <tr><td><a href="series.html">Serie de Fourier</a></td><td>periódica, periodo $T$</td><td>frecuencias discretas $n\omega_0$</td><td>$c_n=\frac1T\int_0^T f(t)e^{-in\omega_0 t}\dd t$</td></tr>
-<tr><td><a href="fourier.html">Transformada de Fourier</a></td><td>en $\R$, integrable</td><td>todas las frecuencias $\omega\in\R$</td><td>$\hat f(\omega)=\int_{-\infty}^{\infty}f(t)e^{-i\omega t}\dd t$</td></tr>
-<tr><td><a href="fourier.html#dft">DFT / FFT</a></td><td>$N$ muestras</td><td>$N$ frecuencias</td><td>$X_k=\sum_{n=0}^{N-1}x_n e^{-2\pi i kn/N}$</td></tr>
+<tr><td><a href="fourier.html">Transformada de Fourier</a></td><td>en $\R$, integrable</td><td>todas las frecuencias $\omega\in\R$</td><td data-conv="angular">$\hat f(\omega)=\int_{-\infty}^{\infty}f(t)e^{-i\omega t}\dd t$</td></tr>
+<tr><td><a href="fourier.html#dft">DFT / FFT</a></td><td>$N$ muestras</td><td>$N$ frecuencias</td><td data-conv="dft">$X_k=\sum_{n=0}^{N-1}x_n e^{-2\pi i kn/N}$</td></tr>
 <tr><td><a href="laplace.html">Transformada de Laplace</a></td><td>en $[0,\infty)$, orden exponencial</td><td>exponenciales complejas $e^{st}$</td><td>$F(s)=\int_0^\infty f(t)e^{-st}\dd t$</td></tr>
 <tr><td><a href="transformada-z.html">Transformada Z</a></td><td>sucesión $x[n]$</td><td>potencias $z^n$</td><td>$X(z)=\sum_n x[n]z^{-n}$</td></tr>
 </table></div>
@@ -72,10 +70,10 @@ $$\frac{\dd}{\dd t}e^{st}=s\,e^{st}.$$
 
 <h2 id="relacion">3. Cómo se relacionan Fourier y Laplace</h2>
 <p>Si $f(t)=0$ para $t&lt;0$, la transformada de Laplace evaluada en $s=\sigma+i\omega$ es la transformada de Fourier de $f$ amortiguada:</p>
-$$F(\sigma+i\omega)=\int_0^\infty \big(f(t)e^{-\sigma t}\big)e^{-i\omega t}\dd t=\Fou\{f(t)e^{-\sigma t}\,u(t)\}(\omega).$$
+<div data-conv="angular">$$F(\sigma+i\omega)=\int_0^\infty \big(f(t)e^{-\sigma t}\big)e^{-i\omega t}\dd t=\Fou\{f(t)e^{-\sigma t}\,u(t)\}(\omega).$$</div>
 <ul>
 <li>El factor $e^{-\sigma t}$ <b>doma</b> funciones que crecen (como $e^{t}$ o $t^2$), que no tienen transformada de Fourier clásica.</li>
-<li>Si la recta $\sigma=0$ (el eje imaginario) está dentro de la región de convergencia, entonces $\hat f(\omega)=F(i\omega)$: <b>Fourier es Laplace restringida al eje imaginario.</b> Esto se ve en 3D en la <a href="laplace.html#superficie">superficie de Laplace</a>.</li>
+<li data-conv="angular">Si la recta $\sigma=0$ (el eje imaginario) está dentro de la región de convergencia, entonces $\hat f(\omega)=F(i\omega)$: <b>Fourier es Laplace restringida al eje imaginario.</b> Esto se ve en 3D en la <a href="laplace.html#superficie">superficie de Laplace</a>.</li>
 <li>Fourier es la herramienta natural para el <b>régimen permanente</b> y el análisis espectral; Laplace, para <b>transitorios</b> con condiciones iniciales y para la estabilidad.</li>
 </ul>
 
@@ -84,7 +82,7 @@ $$F(\sigma+i\omega)=\int_0^\infty \big(f(t)e^{-\sigma t}\big)e^{-i\omega t}\dd t
   <div><b>1770–1780s.</b> Euler y Laplace usan integrales del tipo $\int f(x)e^{-ax}\dd x$ para resolver ecuaciones diferenciales y en probabilidad.</div>
   <div><b>1807–1822.</b> Joseph Fourier presenta su teoría del calor y afirma que "cualquier" función puede escribirse como serie trigonométrica. Lagrange y otros desconfían; la discusión sobre convergencia se prolonga un siglo.</div>
   <div><b>1829.</b> Dirichlet da las primeras condiciones suficientes de convergencia de la serie de Fourier.</div>
-  <div><b>1880–1890s.</b> Oliver Heaviside resuelve circuitos tratando $\frac{d}{dt}$ como una letra $p$ (cálculo operacional). Funciona, pero sin justificación rigurosa.</div>
+  <div><b>1880–1890s.</b> Oliver Heaviside resuelve circuitos tratando $\frac{\dd}{\dd t}$ como una letra $p$ (cálculo operacional). Funciona, pero sin justificación rigurosa.</div>
   <div><b>1898.</b> Gibbs describe el sobreimpulso de aprox. 9 % en las discontinuidades (lo había notado Wilbraham en 1848).</div>
   <div><b>1916–1930s.</b> Bromwich, Carson y Doetsch justifican el método de Heaviside con la transformada de Laplace y la integral de inversión compleja.</div>
   <div><b>1945–1950.</b> Laurent Schwartz crea la teoría de distribuciones: la delta de Dirac y la transformada de funciones como $1$ o $\cos t$ quedan bien definidas.</div>

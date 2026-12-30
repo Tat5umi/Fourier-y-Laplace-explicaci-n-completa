@@ -30,7 +30,7 @@ export default function Convolucion() {
   return (
     <div className="lab-page">
       <LabHeader kicker="Laboratorio 6 · Convolución" title="Convolución: definición, cálculo y teorema"
-        problem="$(f*g)(t)=\int f(\tau)g(t-\tau)\,d\tau$ promedia $f$ con el peso $g$ invertido y desplazado. ¿Cuándo existe? ¿Por qué la FFT la calcula en $O(N\log N)$ y cuándo da un resultado equivocado?"
+        problem="$(f*g)(t)=\int f(\tau)g(t-\tau)\dd\tau$ promedia $f$ con el peso $g$ invertido y desplazado. ¿Cuándo existe? ¿Por qué la FFT la calcula en $O(N\log N)$ y cuándo da un resultado equivocado?"
         objective="Calcular convoluciones de funciones arbitrarias por cuadratura adaptativa y por FFT, compararlas con formas cerradas, verificar $\widehat{f*g}=\hat f\hat g$, y medir el error de la convolución circular y el costo de cada método." />
       <div className="seg big" role="tablist" aria-label="Modo">
         {(['continua', 'discreta', 'rendimiento'] as const).map((m) => <button key={m} role="tab" aria-selected={st.mode === m} className={st.mode === m ? 'on' : ''} onClick={() => set({ mode: m })}>{m === 'continua' ? 'Funciones' : m === 'discreta' ? 'Secuencias: lineal y circular' : 'Rendimiento'}</button>)}
@@ -186,12 +186,12 @@ function ConvTheory() {
   return (
     <div className="theory">
       <h3>Definición y existencia</h3>
-      <Md>{'Para $f,g:\\mathbb R\\to\\mathbb C$ medibles, $(f*g)(t)=\\int_{\\mathbb R}f(\\tau)g(t-\\tau)\\,d\\tau$ cuando la integral converge.'}</Md>
-      <Md>{'**Teorema.** (i) Si $f,g\\in L^1$, la integral converge absolutamente para casi todo $t$, $f*g\\in L^1$ y $\\|f*g\\|_1\\le\\|f\\|_1\\|g\\|_1$. (ii) Si $f\\in L^1$ y $g$ es acotada y uniformemente continua, $f*g$ es acotada y uniformemente continua. (iii) Si además $g\\in C^1$ con $g\'$ acotada, $(f*g)\'=f*g\'$. *Prueba de (i):* por Tonelli, $\\iint|f(\\tau)||g(t-\\tau)|\\,d\\tau\\,dt=\\|f\\|_1\\|g\\|_1<\\infty$. $\\square$'}</Md>
-      <Md>{'**Contraejemplo** (por qué (i) no da continuidad): $f=g=|t|^{-1/2}\\mathbf 1_{(-1,1)}\\in L^1$, pero $(f*g)(0)=\\int_{-1}^1|\\tau|^{-1}d\\tau=\\infty$. La convolución está en $L^1$ y no es acotada cerca de $0$.'}</Md>
+      <Md>{'Para $f,g:\\mathbb R\\to\\mathbb C$ medibles, $(f*g)(t)=\\int_{\\mathbb R}f(\\tau)g(t-\\tau)\\dd\\tau$ cuando la integral converge.'}</Md>
+      <Md>{'**Teorema.** (i) Si $f,g\\in L^1$, la integral converge absolutamente para casi todo $t$, $f*g\\in L^1$ y $\\|f*g\\|_1\\le\\|f\\|_1\\|g\\|_1$. (ii) Si $f\\in L^1$ y $g$ es acotada y uniformemente continua, $f*g$ es acotada y uniformemente continua. (iii) Si además $g\\in C^1$ con $g\'$ acotada, $(f*g)\'=f*g\'$. *Prueba de (i):* por Tonelli, $\\iint|f(\\tau)||g(t-\\tau)|\\dd\\tau\\dd t=\\|f\\|_1\\|g\\|_1<\\infty$. $\\square$'}</Md>
+      <Md>{'**Contraejemplo** (por qué (i) no da continuidad): $f=g=|t|^{-1/2}\\mathbf 1_{(-1,1)}\\in L^1$, pero $(f*g)(0)=\\int_{-1}^1|\\tau|^{-1}\\dd\\tau=\\infty$. La convolución está en $L^1$ y no es acotada cerca de $0$.'}</Md>
       <h3>Teorema de convolución</h3>
-      <Md>{'**Teorema.** Si $f,g\\in L^1(\\mathbb R)$, entonces $\\widehat{f*g}=\\hat f\\,\\hat g$ (con $\\hat f(\\omega)=\\int f(t)e^{-i\\omega t}dt$).'}</Md>
-      <Md>{'*Prueba.* $\\widehat{f*g}(\\omega)=\\int\\!\\!\\int f(\\tau)g(t-\\tau)e^{-i\\omega t}\\,d\\tau\\,dt$. El integrando es absolutamente integrable en $\\mathbb R^2$ por (i), así que Fubini permite cambiar el orden; con $u=t-\\tau$: $\\int f(\\tau)e^{-i\\omega\\tau}\\left(\\int g(u)e^{-i\\omega u}du\\right)d\\tau=\\hat f(\\omega)\\hat g(\\omega)$. $\\square$'}</Md>
+      <Md>{'**Teorema.** Si $f,g\\in L^1(\\mathbb R)$, entonces $\\widehat{f*g}=\\hat f\\,\\hat g$ (con $\\hat f(\\omega)=\\int f(t)e^{-i\\omega t}\\dd t$).'}</Md>
+      <Md>{'*Prueba.* $\\widehat{f*g}(\\omega)=\\int\\!\\!\\int f(\\tau)g(t-\\tau)e^{-i\\omega t}\\dd\\tau\\dd t$. El integrando es absolutamente integrable en $\\mathbb R^2$ por (i), así que Fubini permite cambiar el orden; con $u=t-\\tau$: $\\int f(\\tau)e^{-i\\omega\\tau}\\left(\\int g(u)e^{-i\\omega u}\\dd u\\right)\\dd\\tau=\\hat f(\\omega)\\hat g(\\omega)$. $\\square$'}</Md>
       <h3>Suavizar: identidades aproximadas</h3>
       <Md>{'Una familia $K_\\varepsilon\\ge0$ con $\\int K_\\varepsilon=1$ y $\\int_{|t|>\\delta}K_\\varepsilon\\to0$ para cada $\\delta>0$ es un **buen núcleo**. **Teorema:** si $f$ es acotada y continua en $t$, $(f*K_\\varepsilon)(t)\\to f(t)$; si $f$ es uniformemente continua, la convergencia es uniforme. El ejemplo «suavizar un salto» usa la gaussiana de desviación $s$: cada $f*K_s$ es $C^\\infty$, y en el salto el límite es el promedio $0$. Es el mismo mecanismo que las medias de Fejér en las series.'}</Md>
       <h3>Convolución discreta y FFT</h3>

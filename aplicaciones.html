@@ -3,13 +3,11 @@
 <meta name="theme-color" content="#f5f7fa" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0e1726" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png"><link rel="manifest" href="assets/site.webmanifest">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=STIX+Two+Text:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&display=swap">
 <title>Aplicaciones — Fourier y Laplace</title>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
-<link rel="stylesheet" href="assets/style.css"><script src="assets/common.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/contrib/auto-render.min.js"></script>
+<link rel="stylesheet" href="assets/fuentes.css"><link rel="stylesheet" href="assets/tokens.css"><link rel="stylesheet" href="assets/style.css"><script src="assets/common.js"></script>
 </head><body><main>
 
 <header class="hero">
@@ -65,10 +63,10 @@ $$u(x,y,t)=\sum_{m,n\ge1}a_{mn}\sin(m\pi x)\sin(n\pi y)\cos(\omega_{mn}t),\qquad
 </div>
 
 <h2 id="calor">4. Calor en la recta y Black–Scholes</h2>
-<p>Para $u_t=\kappa u_{xx}$ en todo $\R$, transformando en $x$ cada frecuencia se vuelve una EDO: $\hat u_t=-\kappa\omega^2\hat u$, así que $\hat u(\omega,t)=\hat f(\omega)e^{-\kappa\omega^2t}$. Invirtiendo (el producto se vuelve convolución):</p>
+<p data-conv="angular">Para $u_t=\kappa u_{xx}$ en todo $\R$, transformando en $x$ cada frecuencia se vuelve una EDO: $\hat u_t=-\kappa\omega^2\hat u$, así que $\hat u(\omega,t)=\hat f(\omega)e^{-\kappa\omega^2t}$. Invirtiendo (el producto se vuelve convolución):</p>
 $$u(x,t)=\big(f*G_t\big)(x),\qquad G_t(x)=\frac{1}{\sqrt{4\pi\kappa t}}e^{-x^2/4\kappa t}.$$
 <p>El calor <b>promedia con una campana gaussiana</b> que se ensancha como $\sqrt t$. La ecuación de Black–Scholes para el precio de una opción se reduce a esta misma ecuación con un cambio de variables ($x=\ln S$ más ajustes de tasa), y por eso su solución contiene la función de distribución normal.</p>
-<div class="lab"><span class="lbl">Laboratorio 2D animado</span>
+<div class="lab" data-conv="angular"><span class="lbl">Laboratorio 2D animado</span>
   <div class="grid2"><canvas id="hx" class="plot"></canvas><canvas id="hw" class="plot"></canvas></div>
   <div class="controls"><label>Perfil inicial <select id="hf"><option value="rect">Barra caliente</option><option value="two">Dos fuentes</option><option value="spike">Muy concentrado</option></select></label><button id="hplay"></button></div>
   <div class="legend"><span style="--k:var(--c2)">$u(x,t)$</span><span style="--k:var(--axis)">$f(x)$</span><span style="--k:var(--c1)">$|\hat u(\omega,t)|=|\hat f(\omega)|e^{-\kappa\omega^2t}$</span></div>
@@ -87,8 +85,8 @@ $$u(x,t)=\big(f*G_t\big)(x),\qquad G_t(x)=\frac{1}{\sqrt{4\pi\kappa t}}e^{-x^2/4
 </div>
 
 <h2 id="clt">6. Probabilidad: el teorema central del límite</h2>
-<p>La densidad de una suma de variables independientes es la <b>convolución</b> de sus densidades. En Fourier, la convolución es un producto: la función característica de $S_n=X_1+\dots+X_n$ es $\varphi_X(\omega)^n$. Normalizando y desarrollando $\varphi$ alrededor de $0$:</p>
-$$\varphi_{(S_n-n\mu)/\sigma\sqrt n}(\omega)=\left(1-\frac{\omega^2}{2n}+o\!\left(\tfrac1n\right)\right)^n\longrightarrow e^{-\omega^2/2},$$
+<p>La densidad de una suma de variables independientes es la <b>convolución</b> de sus densidades. En Fourier, la convolución es un producto: la función característica $\varphi_X(\omega)=\mathbb E\big[e^{i\omega X}\big]$ (la transformada de la densidad con el signo contrario en el exponente) de $S_n=X_1+\dots+X_n$, con las $X_j$ independientes y de la misma ley, es $\varphi_X(\omega)^n$. Normalizando y desarrollando $\varphi$ alrededor de $0$:</p>
+<div data-conv="angular">$$\varphi_{(S_n-n\mu)/\sigma\sqrt n}(\omega)=\left(1-\frac{\omega^2}{2n}+o\!\left(\tfrac1n\right)\right)^n\longrightarrow e^{-\omega^2/2},$$</div>
 <p>que es la función característica de la normal estándar. Esta es la demostración clásica del TCL (vía el teorema de continuidad de Lévy).</p>
 <div class="lab"><span class="lbl">Laboratorio 2D</span>
   <div class="grid2"><canvas id="cltD" class="plot"></canvas><canvas id="cltF" class="plot"></canvas></div>
@@ -101,7 +99,7 @@ $$\varphi_{(S_n-n\mu)/\sigma\sqrt n}(\omega)=\left(1-\frac{\omega^2}{2n}+o\!\lef
 </div>
 
 <h2 id="cuantica">7. Mecánica cuántica: el paquete de ondas</h2>
-<p>Para una partícula libre ($\hbar=m=1$), la ecuación de Schrödinger $i\psi_t=-\frac12\psi_{xx}$ en Fourier es $\hat\psi(k,t)=\hat\psi(k,0)e^{-ik^2t/2}$: <b>cada frecuencia sólo rota su fase</b>, a una velocidad que depende de $k$. Por eso el paquete avanza y a la vez se dispersa. Se resuelve exactamente con una FFT y una FFT inversa por cuadro.</p>
+<p data-conv="angular">Para una partícula libre ($\hbar=m=1$), la ecuación de Schrödinger $i\psi_t=-\frac12\psi_{xx}$ en Fourier es $\hat\psi(k,t)=\hat\psi(k,0)e^{-ik^2t/2}$: <b>cada frecuencia sólo rota su fase</b>, a una velocidad que depende de $k$. Por eso el paquete avanza y a la vez se dispersa. Se resuelve exactamente con una FFT y una FFT inversa por cuadro.</p>
 <div class="lab"><span class="lbl">Laboratorio 2D animado</span>
   <canvas id="qm" class="plot-lg"></canvas>
   <div class="controls">
@@ -148,9 +146,9 @@ $$V_R=RI,\qquad V_L=i\omega L\,I,\qquad V_C=\frac{I}{i\omega C},\qquad Z=R+i\lef
 
 <h2 id="am">10. Radio AM: modular es trasladar el espectro</h2>
 <p>Para transmitir una señal de audio $m(t)$ por radio se multiplica por una portadora de alta frecuencia:</p>
-$$s(t)=\big(1+\mu\,m(t)\big)\cos(2\pi f_ct)\quad\Longrightarrow\quad \hat s=\tfrac12\big[\hat M_1(f-f_c)+\hat M_1(f+f_c)\big],\quad M_1=1+\mu m .$$
+<div data-conv="ordinaria">$$s(t)=\big(1+\mu\,m(t)\big)\cos(2\pi f_ct)\quad\Longrightarrow\quad \hat s=\tfrac12\big[\hat M_1(f-f_c)+\hat M_1(f+f_c)\big],\quad M_1=1+\mu m .$$</div>
 <p>Por la propiedad de modulación, el espectro del audio se <b>copia</b> alrededor de $\pm f_c$. Cada emisora usa un $f_c$ distinto y sus espectros no se pisan (multiplexación por división de frecuencia). Para recuperar el audio se vuelve a multiplicar por la portadora y se filtran las altas frecuencias.</p>
-<div class="lab"><span class="lbl">Laboratorio 2D</span>
+<div class="lab" data-conv="ordinaria"><span class="lbl">Laboratorio 2D</span>
   <canvas id="amT" class="plot"></canvas><canvas id="amF" class="plot-sm"></canvas>
   <div class="controls">
     <label>Portadora $f_c$ (Hz) <input type="range" id="afc" min="20" max="90" step="1" value="45"><output></output></label>
@@ -161,7 +159,7 @@ $$s(t)=\big(1+\mu\,m(t)\big)\cos(2\pi f_ct)\quad\Longrightarrow\quad \hat s=\tfr
 </div>
 
 <h2 id="radar">11. Radar y sonar: encontrar un eco con correlación</h2>
-<p>Un radar emite un pulso $p(t)$ y recibe un eco débil, retrasado y con ruido: $r(t)=a\,p(t-d)+\text{ruido}$. Para encontrar $d$ se calcula la <b>correlación cruzada</b> $c(\tau)=\int r(t)\,p(t-\tau)\dd t$, que tiene un pico en $\tau=d$. En frecuencia es un producto, $\hat c=\hat r\,\overline{\hat p}$, así que se calcula con dos FFT y una FFT inversa. Es el <b>filtro acoplado</b>: la mejor forma de detectar una señal conocida en ruido blanco.</p>
+<p data-conv="ambas">Un radar emite un pulso $p(t)$ y recibe un eco débil, retrasado y con ruido: $r(t)=a\,p(t-d)+\text{ruido}$. Para encontrar $d$ se calcula la <b>correlación cruzada</b> $c(\tau)=\int r(t)\,p(t-\tau)\dd t$, que tiene un pico en $\tau=d$. En frecuencia es un producto, $\hat c=\hat r\,\overline{\hat p}$, así que se calcula con dos FFT y una FFT inversa. Es el <b>filtro acoplado</b>: la mejor forma de detectar una señal conocida en ruido blanco.</p>
 <div class="lab"><span class="lbl">Laboratorio 2D</span>
   <canvas id="rdR" class="plot"></canvas><canvas id="rdC" class="plot-sm"></canvas>
   <div class="controls">
@@ -270,7 +268,7 @@ const PI=Math.PI;
     ctx.fillStyle=cssv('--c2');for(let k=0;k<16;k++){let d=((ph+k*per/16)%per+per)%per,px,py;
       if(d<x1-x0){px=x0+d;py=y0;}else if((d-=x1-x0)<y1-y0){px=x1;py=y0+d;}else if((d-=y1-y0)<x1-x0){px=x1-d;py=y1;}else{d-=x1-x0;px=x0;py=y1-d;}
       ctx.beginPath();ctx.arc(px,py,3,0,7);ctx.fill();}
-    ctx.fillStyle=cssv('--muted');ctx.font='11px system-ui';ctx.textAlign='left';ctx.fillText('corriente i = C·dv/dt',8,14);
+    ctx.fillStyle=cssv('--muted');ctx.font='12px system-ui';ctx.textAlign='left';ctx.fillText('corriente i = C·dv/dt',8,14);
     // Bode
     const ws=Array.from({length:300},(_,i)=>Math.pow(10,-1+1.3*i/299)),mag=ws.map(o=>-20*Math.log10(Math.hypot(1-o*o,R*o)));
     const P=plot($('rlcB'),[{x:ws.map(Math.log10),y:mag,color:cssv('--c1'),width:2.2}],{ymin:-30,ymax:22,xlabel:'log₁₀ ω',ylabel:'|H| (dB)'});
@@ -296,7 +294,7 @@ function cubicRoots(a,b,c){ // raíces de s^3+a s^2+b s+c (Durand–Kerner)
     ctx.fillStyle=cssv('--axis');locus.forEach(z=>{ctx.beginPath();ctx.arc(X(z[0]),Y(z[1]),1.3,0,7);ctx.fill();});
     [0,-1,-3].forEach(p=>{ctx.strokeStyle=cssv('--muted');ctx.lineWidth=1.5;const x=X(p),y=Y(0);ctx.beginPath();ctx.moveTo(x-5,y-5);ctx.lineTo(x+5,y+5);ctx.moveTo(x+5,y-5);ctx.lineTo(x-5,y+5);ctx.stroke();});
     r.forEach(z=>{ctx.fillStyle=cssv('--c2');ctx.beginPath();ctx.arc(X(z[0]),Y(z[1]),6,0,7);ctx.fill();});
-    ctx.fillStyle=cssv('--muted');ctx.font='11px system-ui';ctx.textAlign='left';ctx.fillText('plano s · × = polos de G (K=0)',8,14);
+    ctx.fillStyle=cssv('--muted');ctx.font='12px system-ui';ctx.textAlign='left';ctx.fillText('plano s · × = polos de G (K=0)',8,14);
     const sim=rk4((t,y)=>[y[1],y[2],K*1-K*y[0]-3*y[1]-4*y[2]],[0,0,0],0,25,0.02);
     plot($('rls'),[{x:sim.ts,y:sim.ys.map(q=>clamp(q[0],-3,4)),color:cssv('--c1'),width:2.2},{x:[0,25],y:[1,1],color:cssv('--axis'),width:1,dash:[4,3]}],{ymin:-0.5,ymax:2.2,xlabel:'t',ylabel:'salida (escalón)'});
     const mx=Math.max(...r.map(z=>z[0]));
@@ -439,7 +437,7 @@ function cubicRoots(a,b,c){ // raíces de s^3+a s^2+b s+c (Durand–Kerner)
     const r1=rot(VR),r2=C.add(r1,rot(VL)),r3=C.add(r2,rot(VC));
     arrow([0,0],r1,cssv('--c3'));arrow(r1,r2,cssv('--c1'));arrow(r2,r3,cssv('--c4'));arrow([0,0],rot(V),cssv('--c2'),3.2);
     ctx.setLineDash([3,3]);ctx.strokeStyle=cssv('--muted');ctx.lineWidth=1;const vv=rot(V);ctx.beginPath();ctx.moveTo(cx+vv[0]*S,cy-vv[1]*S);ctx.lineTo(cx+vv[0]*S,cy);ctx.stroke();ctx.setLineDash([]);
-    ctx.fillStyle=cssv('--muted');ctx.font='11px "IBM Plex Sans",system-ui';ctx.textAlign='left';ctx.fillText('fasores girando; la proyección horizontal es el voltaje real',8,14);
+    ctx.fillStyle=cssv('--muted');ctx.font='12px "IBM Plex Sans",system-ui';ctx.textAlign='left';ctx.fillText('fasores girando; la proyección horizontal es el voltaje real',8,14);
     hist.push([tm,r1[0],rot(VL)[0],rot(VC)[0],vv[0]]);while(hist.length&&hist[0][0]<tm-8)hist.shift();
     const t=hist.map(q=>q[0]);
     plot($('phT'),[{x:t,y:hist.map(q=>q[1]),color:cssv('--c3'),width:1.6},{x:t,y:hist.map(q=>q[2]),color:cssv('--c1'),width:1.6},{x:t,y:hist.map(q=>q[3]),color:cssv('--c4'),width:1.6},{x:t,y:hist.map(q=>q[4]),color:cssv('--c2'),width:2.8}],{xmin:Math.max(0,tm-8),xmax:Math.max(8,tm),ymin:-M,ymax:M,xlabel:'t'});
@@ -487,7 +485,7 @@ bindInputs(['rd','rs'],drawRadar);lab(drawRadar);
     const H=new Array(bins).fill(0);let sr=0,si=0;
     for(let n=1;n<=N;n++){const x=(n*a)%1;H[Math.min(bins-1,Math.floor(x*bins))]++;sr+=Math.cos(2*PI*x);si+=Math.sin(2*PI*x);
       const an=2*PI*x;ctx.fillStyle=alpha(cssv('--c1'),n===N?1:0.55);ctx.beginPath();ctx.arc(cx+R*Math.cos(an),cy-R*Math.sin(an),n===N?5:2.2,0,7);ctx.fill();}
-    ctx.fillStyle=cssv('--muted');ctx.font='11px "IBM Plex Sans",system-ui';ctx.textAlign='left';ctx.fillText(`N = ${N} puntos {nα} sobre la circunferencia`,8,14);
+    ctx.fillStyle=cssv('--muted');ctx.font='12px "IBM Plex Sans",system-ui';ctx.textAlign='left';ctx.fillText(`N = ${N} puntos {nα} sobre la circunferencia`,8,14);
     const xs=Array.from({length:bins},(_,i)=>(i+0.5)/bins);
     plot($('wh'),[{x:xs,y:H.map(v=>v/N*bins),color:cssv('--c2'),stems:true,r:3},{x:[0,1],y:[1,1],color:cssv('--axis'),width:1,dash:[4,3]}],{xmin:0,xmax:1,ymin:0,ymax:Math.max(2,Math.max(...H)/N*bins*1.1),xlabel:'{nα}',ylabel:'densidad'});
     const rat=a===0.25||Math.abs(a-2/7)<1e-6;

@@ -3,13 +3,11 @@
 <meta name="theme-color" content="#f5f7fa" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0e1726" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png"><link rel="manifest" href="assets/site.webmanifest">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=STIX+Two+Text:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&display=swap">
 <title>Transformada de Laplace — Fourier y Laplace</title>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
-<link rel="stylesheet" href="assets/style.css"><script src="assets/common.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/contrib/auto-render.min.js"></script>
+<link rel="stylesheet" href="assets/fuentes.css"><link rel="stylesheet" href="assets/tokens.css"><link rel="stylesheet" href="assets/style.css"><script src="assets/common.js"></script>
 </head><body><main>
 
 <header class="hero">
@@ -35,7 +33,7 @@ Si $\sigma=\Real s&gt;\alpha$: $\int_0^\infty|f(t)e^{-st}|\dd t\le M\int_0^\inft
 <div class="lab"><span class="lbl">Laboratorio 2D: el factor de amortiguamiento</span>
   <div class="grid2"><canvas id="cv_a" class="plot"></canvas><canvas id="cv_b" class="plot"></canvas></div>
   <div class="controls">
-    <label>$f(t)$ <select id="cvf"><option value="exp">e^t</option><option value="t2">t²</option><option value="sin">sin 3t</option><option value="osc">e^(0.5t)·cos 4t</option></select></label>
+    <label>$f(t)$ <select id="cvf"><option value="exp">e^t</option><option value="t2">t²</option><option value="sin">sen 3t</option><option value="osc">e^(0.5t)·cos 4t</option></select></label>
     <label>$\sigma$ <input type="range" id="cvs" min="-1" max="3" step="0.02" value="1.5"><output></output></label>
   </div>
   <div class="legend"><span style="--k:var(--axis)">$f(t)$</span><span style="--k:var(--c1)">$f(t)e^{-\sigma t}$</span><span style="--k:var(--c4)">$\int_0^T f e^{-\sigma t}\dd t$ en función de $T$</span></div>
@@ -43,14 +41,14 @@ Si $\sigma=\Real s&gt;\alpha$: $\int_0^\infty|f(t)e^{-st}|\dd t\le M\int_0^\inft
 </div>
 
 <h2 id="superficie">2. La superficie $|F(s)|$ en 3D</h2>
-<p>Como $F$ es una función de variable compleja, se puede dibujar su módulo como una <b>superficie sobre el plano $s$</b>. Los polos aparecen como "volcanes" que suben al infinito; los ceros, como pozos. La recta $\sigma=0$ (en blanco) es el eje imaginario: el corte de la superficie por esa recta es exactamente $|\hat f(\omega)|$, la <b>transformada de Fourier</b>.</p>
-<div class="lab"><span class="lbl">Laboratorio 3D animado</span>
+<p data-conv="angular">Como $F$ es una función de variable compleja, se puede dibujar su módulo como una <b>superficie sobre el plano $s$</b>. Los polos aparecen como "volcanes" que suben al infinito; los ceros, como pozos. La recta $\sigma=0$ (en blanco) es el eje imaginario: el corte de la superficie por esa recta es exactamente $|\hat f(\omega)|$, la <b>transformada de Fourier</b>.</p>
+<div class="lab" data-conv="angular"><span class="lbl">Laboratorio 3D animado</span>
   <canvas id="surf" class="v3d"></canvas>
   <canvas id="slice" class="plot-sm"></canvas>
   <div class="controls">
     <label>$f(t)$ <select id="sf">
       <option value="p1">e^(−at)  →  1/(s+a)</option>
-      <option value="sin" selected>e^(−at)·sin ω₀t  →  ω₀/((s+a)²+ω₀²)</option>
+      <option value="sin" selected>e^(−at)·sen ω₀t  →  ω₀/((s+a)²+ω₀²)</option>
       <option value="cos">e^(−at)·cos ω₀t  →  (s+a)/((s+a)²+ω₀²)</option></select></label>
     <label>$a$ <input type="range" id="sa" min="0.2" max="3" step="0.05" value="1"><output></output></label>
     <label>$\omega_0$ <input type="range" id="sw" min="0.5" max="5" step="0.1" value="3"><output></output></label>
@@ -149,7 +147,7 @@ Un sistema con función de transferencia racional y propia $H(s)$ es estable (to
 </div>
 
 <h2 id="inversion">7. La inversión: fracciones parciales, residuos y Bromwich</h2>
-<p>En la práctica se invierte con tablas y fracciones parciales. La fórmula general viene de Fourier: como $F(\sigma+i\omega)$ es la transformada de Fourier de $f(t)e^{-\sigma t}$, aplicando la inversa de Fourier y multiplicando por $e^{\sigma t}$:</p>
+<p data-conv="angular">En la práctica se invierte con tablas y fracciones parciales. La fórmula general viene de Fourier: como $F(\sigma+i\omega)$ es la transformada de Fourier de $f(t)e^{-\sigma t}$, aplicando la inversa de Fourier y multiplicando por $e^{\sigma t}$:</p>
 <div class="box thm"><span class="lbl">Fórmula de inversión de Bromwich (Mellin–Fourier)</span>
 $$f(t)=\frac{1}{2\pi i}\int_{\gamma-i\infty}^{\gamma+i\infty}F(s)\,e^{st}\dd s,\qquad t&gt;0,$$
 donde $\gamma$ está a la derecha de todas las singularidades de $F$. Si $F$ es racional y propia, cerrando el contorno hacia la izquierda:
@@ -212,7 +210,7 @@ $$u(x,t)=\erfc\!\left(\frac{x}{2\sqrt{\kappa t}}\right),\qquad \erfc(z)=\frac{2}
 </table></div></div>
 
 <h2 id="fourier-vs">10. Laplace vs. Fourier</h2>
-<div class="tablewrap"><table>
+<div class="tablewrap" data-conv="angular"><table>
 <tr><th></th><th>Fourier</th><th>Laplace (unilateral)</th></tr>
 <tr><td>Variable</td><td>$\omega\in\R$</td><td>$s=\sigma+i\omega\in\C$</td></tr>
 <tr><td>Dominio de $f$</td><td>$\R$</td><td>$[0,\infty)$</td></tr>
@@ -317,7 +315,7 @@ lab(function(){const ts=lin(0,6,300),r=rk4((t,y)=>[y[1],6-3*y[1]-2*y[0]],[1,0],0
     ctx.fillStyle=alpha(cssv('--c3'),.08);ctx.fillRect(m.X(S0),10,m.X(0)-m.X(S0),h-30);ctx.fillStyle=alpha(cssv('--c5'),.08);ctx.fillRect(m.X(0),10,m.X(S1)-m.X(0),h-30);
     ctx.strokeStyle=cssv('--grid');ctx.lineWidth=1;for(let s=S0;s<=S1;s++){ctx.beginPath();ctx.moveTo(m.X(s),10);ctx.lineTo(m.X(s),h-20);ctx.stroke();}for(let o=W0;o<=W1;o++){ctx.beginPath();ctx.moveTo(m.X(S0),m.Y(o));ctx.lineTo(m.X(S1),m.Y(o));ctx.stroke();}
     ctx.strokeStyle=cssv('--axis');ctx.beginPath();ctx.moveTo(m.X(0),10);ctx.lineTo(m.X(0),h-20);ctx.moveTo(m.X(S0),m.Y(0));ctx.lineTo(m.X(S1),m.Y(0));ctx.stroke();
-    ctx.fillStyle=cssv('--muted');ctx.font='11px system-ui';ctx.textAlign='left';ctx.fillText('estable',m.X(S0)+6,24);ctx.fillText('inestable',m.X(0)+6,24);ctx.textAlign='center';ctx.fillText('σ',m.X(S1)-8,m.Y(0)-6);ctx.fillText('iω',m.X(0)+12,20);
+    ctx.fillStyle=cssv('--muted');ctx.font='12px system-ui';ctx.textAlign='left';ctx.fillText('estable',m.X(S0)+6,24);ctx.fillText('inestable',m.X(0)+6,24);ctx.textAlign='center';ctx.fillText('σ',m.X(S1)-8,m.Y(0)-6);ctx.fillText('iω',m.X(0)+12,20);
     [[p[0],p[1]],[p[0],-p[1]]].forEach(q=>{const x=m.X(q[0]),y=m.Y(q[1]);ctx.strokeStyle=cssv('--c2');ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(x-7,y-7);ctx.lineTo(x+7,y+7);ctx.moveTo(x+7,y-7);ctx.lineTo(x-7,y+7);ctx.stroke();});
     const ts=lin(0,12,800),sg=p[0],om=Math.abs(p[1]);
     const hf=t=>om<0.05?t*Math.exp(sg*t):Math.exp(sg*t)*Math.sin(om*t)/om;

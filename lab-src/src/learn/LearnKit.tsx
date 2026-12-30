@@ -8,6 +8,7 @@ import { Md, Tex } from '../ui/kit';
 import { Plot, theme } from '../viz/Plot';
 import { BOOKS } from '../curriculum/books';
 import { ITEMS, UNITS } from '../curriculum';
+import { CONVENTION_LABEL, type Convention } from '../curriculum/convention';
 import type { Ref, Theorem, Exercise, Experiment, Proof } from '../curriculum/types';
 import { SKILL_NAMES } from '../curriculum/types';
 import { proofAudit, chainGaps, STATUS_LABEL, AUDIT_DATE } from '../curriculum/proofAudit';
@@ -103,6 +104,15 @@ function ProofStatusBox({ t }: { t: Theorem }) {
 }
 
 // ---------------------------------------------------------------- teoremas y demostraciones
+/** Etiqueta de convención de Fourier, enlazada con la tabla de la página de Fourier. */
+export function ConventionTag({ c, id }: { c?: Convention; id: string }) {
+  const table = '../fourier.html#convenciones';
+  if (id === 'pl-convenciones') return <a className="conv" href={table}>tabla de convenciones del sitio</a>;
+  if (!c || c === 'ambas') return null;
+  const l = CONVENTION_LABEL[c];
+  return <a className="conv" href={table} title={l.detail} aria-label={`Convención de Fourier de este resultado: ${l.short}`}>{l.short}</a>;
+}
+
 const KIND: Record<Theorem['kind'], string> = { teorema: 'Teorema', proposicion: 'Proposición', lema: 'Lema', corolario: 'Corolario', axioma: 'Axioma' };
 export function TheoremCard({ t }: { t: Theorem }) {
   const [mode, setMode] = useState<'enunciado' | ProofMode>('enunciado');
@@ -110,7 +120,7 @@ export function TheoremCard({ t }: { t: Theorem }) {
   const proof: Proof | undefined = alt < 0 ? t.proof : t.alternatives?.[alt].proof;
   return (
     <article className={'thmcard k-' + t.kind} id={'item-' + t.id}>
-      <header><span className="kind">{KIND[t.kind]}</span> <b>{t.name}</b>{t.provenance === 'laboratorio' && <span className="prov" title="Enunciado y demostración redactados por el laboratorio; las referencias indican dónde se trata el tema.">elaboración del laboratorio</span>}</header>
+      <header><span className="kind">{KIND[t.kind]}</span> <b>{t.name}</b>{t.provenance === 'laboratorio' && <span className="prov" title="Enunciado y demostración redactados por el laboratorio; las referencias indican dónde se trata el tema.">elaboración del laboratorio</span>}<ConventionTag c={t.convention} id={t.id} /></header>
       <Md as="div">{t.statement}</Md>
       <dl className="hyp">
         <dt>Hipótesis</dt><dd>{t.hypotheses.length ? <ul>{t.hypotheses.map((h, i) => <li key={i}><Md as="span">{h}</Md></li>)}</ul> : 'ninguna adicional'}</dd>
@@ -1156,7 +1166,7 @@ function DistWidget() {
     <div className="widget">
       <div className="row3">
         <label className="select">Función de prueba φ<select value={tf} onChange={(e) => setTf(e.target.value)}>{TEST_FNS.map((q) => <option key={q.id} value={q.id}>{q.label}</option>)}</select></label>
-        <label className="select">Aproximación de δ<select value={kind} onChange={(e) => setKind(e.target.value as DeltaApprox)}><option value="gauss">gaussiana</option><option value="caja">caja 1/(2ε)·𝟙[−ε, ε]</option><option value="dirichlet">Dirichlet sin(x/ε)/(πx)</option></select></label>
+        <label className="select">Aproximación de δ<select value={kind} onChange={(e) => setKind(e.target.value as DeltaApprox)}><option value="gauss">gaussiana</option><option value="caja">caja 1/(2ε)·𝟙[−ε, ε]</option><option value="dirichlet">Dirichlet sen(x/ε)/(πx)</option></select></label>
       </div>
       <p className="note"><Tex tex={T.tex} />; <Tex tex={`\\varphi(0)=${T.phi(0).toFixed(6)}`} /></p>
       <div className="row2">
@@ -1164,7 +1174,7 @@ function DistWidget() {
           { x: eps, y: acts, mode: 'lines+markers', name: '⟨K_ε, φ⟩', line: { color: t.c1 } },
           { x: [eps[eps.length - 1], eps[0]], y: [T.phi(0), T.phi(0)], mode: 'lines', name: 'φ(0)', line: { color: t.axis, dash: 'dash' } }]}
           layout={{ xaxis: { title: 'ε', type: 'log', autorange: 'reversed' } }} />
-        <Plot ariaLabel="función de prueba" height={240} data={[{ x: xs, y: xs.map(T.phi), mode: 'lines', name: 'φ', line: { color: t.c1 } }, { x: xs, y: xs.map((x) => Math.sin(16 * x) * T.phi(x)), mode: 'lines', name: 'sin(16x)·φ', line: { color: t.c3 } }]}
+        <Plot ariaLabel="función de prueba" height={240} data={[{ x: xs, y: xs.map(T.phi), mode: 'lines', name: 'φ', line: { color: t.c1 } }, { x: xs, y: xs.map((x) => Math.sin(16 * x) * T.phi(x)), mode: 'lines', name: 'sen(16x)·φ', line: { color: t.c3 } }]}
           layout={{ xaxis: { title: 'x' } }} />
       </div>
       <table className="metrics"><tbody>
@@ -1493,7 +1503,7 @@ function PicardWidget() {
       </div>
       <table className="metrics"><tbody>
         <tr><th>máx |y{k} − y| en [0, {fam.T}]</th><td>{errs[k].toExponential(2)}</td><td className="note">{fam.L === null ? 'f no es globalmente Lipschitz' : `L = ${fam.L}`}</td></tr>
-        <tr><th>Grönwall, y′ = sin y, δ = 10⁻³</th><td>{gr[50].sep.toExponential(2)}</td><td className="note">separación en t = 5; cota δe⁵ = {gr[50].bound.toExponential(2)}</td></tr>
+        <tr><th>Grönwall, y′ = sen y, δ = 10⁻³</th><td>{gr[50].sep.toExponential(2)}</td><td className="note">separación en t = 5; cota δe⁵ = {gr[50].bound.toExponential(2)}</td></tr>
       </tbody></table>
     </div>
   );
@@ -1543,7 +1553,7 @@ function NeumannWidget() {
         <label className="select">núcleo<select value={ker} onChange={(e) => setKer(e.target.value as 'fredholm' | 'volterra')}><option value="fredholm">Fredholm k(s, t) = st</option><option value="volterra">Volterra k = 1 si t {'<'} s</option></select></label>
         <label className="select">λ<select value={lam} onChange={(e) => setLam(+e.target.value)}>{[1, 2, 2.9, 4, 10].map((v) => <option key={v} value={v}>{v}</option>)}</select></label>
       </div>
-      <p className="note"><Tex tex={ker === 'fredholm' ? 'f-\\lambda\\int_0^1 st\\,f(t)\\,dt=1,\\quad \\|K\\|=\\tfrac13' : 'f-\\lambda\\int_0^s f(t)\\,dt=1,\\quad f=e^{\\lambda s},\\ \\|V^k\\|=\\tfrac1{k!}'} /></p>
+      <p className="note"><Tex tex={ker === 'fredholm' ? 'f-\\lambda\\int_0^1 st\\,f(t)\\dd t=1,\\quad \\|K\\|=\\tfrac13' : 'f-\\lambda\\int_0^s f(t)\\dd t=1,\\quad f=e^{\\lambda s},\\ \\|V^k\\|=\\tfrac1{k!}'} /></p>
       <Plot ariaLabel="error de la serie de Neumann" height={250} data={[{ x: ks, y: r.errs.map((e) => Math.min(Math.max(e, 1e-13), 1e8)), mode: 'lines+markers', name: 'máx |f_k − f|', line: { color: t.c1 } }]}
         layout={{ xaxis: { title: 'k (términos)' }, yaxis: { type: 'log' } }} />
       <table className="metrics"><tbody>
@@ -1901,7 +1911,7 @@ function HilbertTWidget() {
   return (
     <div className="widget">
       <div className="row3"><label className="select">señal<select value={id} onChange={(e) => setId(e.target.value)}>{HT_SIGNALS.map((q) => <option key={q.id} value={q.id}>{q.label}</option>)}</select></label></div>
-      <p className="note"><Tex tex={'z=x+i\\,\\mathcal Hx,\\quad \\widehat{\\mathcal Hx}=-i\\,\\mathrm{sgn}(\\xi)\\,\\hat x,\\quad A=|z|,\\quad f_{\\text{inst}}=\\frac{1}{2\\pi}\\frac{d}{dt}\\arg z'} /></p>
+      <p className="note"><Tex tex={'z=x+i\\,\\mathcal Hx,\\quad \\widehat{\\mathcal Hx}=-i\\,\\mathrm{sgn}(\\xi)\\,\\hat x,\\quad A=|z|,\\quad f_{\\text{inst}}=\\frac{1}{2\\pi}\\frac{\\dd}{\\dd t}\\arg z'} /></p>
       <div className="row2">
         <Plot ariaLabel="señal y envolvente" height={250} data={[
           { x: idx.map((i) => r.ts[i]), y: idx.map((i) => r.x[i]), mode: 'lines', name: 'x', line: { color: t.muted, width: 1 } },

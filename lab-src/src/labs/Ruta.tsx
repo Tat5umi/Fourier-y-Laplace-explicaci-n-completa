@@ -1,5 +1,5 @@
 /** Mapa de dependencias de toda la ruta: de los números reales a Fourier, Laplace, EDP y señales. */
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useState, type CSSProperties } from 'react';
 import { CONCEPTS, CONCEPT_BY_ID, UNIT_BY_ID, ancestors, dependents, layoutGraph } from '../curriculum';
 import { BLOCKS, type Block } from '../curriculum/types';
 import { unitMastery, type Attempt } from '../curriculum/check';
@@ -7,7 +7,7 @@ import { allAttempts } from '../storage/progress';
 import { Md } from '../ui/kit';
 import { MasteryBar, RefList, useProgressTick } from '../learn/LearnKit';
 
-const BLOCK_COLORS: Record<Block, string> = { I: '#1f4e8c', II: '#2a6fb0', III: '#4c7fa8', IV: '#6a4c93', V: '#8a5fb3', VI: '#c0392b', VII: '#9b6b9e', VIII: '#2e7d5b', IX: '#b03a74', X: '#a15c00', XI: '#5b6b7f' };
+export const BLOCK_COLORS: Record<Block, string> = { I: '#1f4e8c', II: '#2a6fb0', III: '#42719a', IV: '#6a4c93', V: '#8a5fb3', VI: '#b03225', VII: '#875a8a', VIII: '#28704f', IX: '#b03a74', X: '#8f5200', XI: '#5b6b7f' };
 
 export default function Ruta() {
   const tick = useProgressTick();
@@ -47,7 +47,7 @@ export default function Ruta() {
                   <rect x={-88} y={-15} width={176} height={30} rx={x.status === 'completo' ? 15 : 6} style={{ stroke: BLOCK_COLORS[x.block] }} />
                   {m && <rect x={-88} y={11} width={176 * m.score} height={4} rx={2} className={m.mastered ? 'mbar ok' : 'mbar'} />}
                   <text y={4} textAnchor="middle">{label}</text>
-                  <text y={-19} textAnchor="middle" className="blk" style={{ fill: BLOCK_COLORS[x.block] }}>{x.block}</text>
+                  <text y={-19} textAnchor="middle" className="blk" style={{ '--b': BLOCK_COLORS[x.block] } as CSSProperties}>{x.block}</text>
                 </g>);
             })}
           </svg>

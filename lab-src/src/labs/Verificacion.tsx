@@ -107,7 +107,7 @@ function QuadTheory() {
       <h3>Teorema (error del trapecio y de Simpson)</h3>
       <Md>{'**Hipótesis:** $f\\in C^2[a,b]$. **Conclusión:** $T_n-\\int_a^bf=\\frac{(b-a)h^2}{12}f\'\'(\\xi)$ para algún $\\xi$; el error es $O(h^2)=O(n^{-2})$. Si $f\\in C^4$, Simpson tiene error $-\\frac{(b-a)h^4}{180}f^{(4)}(\\xi)=O(n^{-4})$.'}</Md>
       <details><summary>Demostración para el trapecio</summary><div>
-        <Md>{'En un subintervalo $[x_0,x_0+h]$, sea $p$ la recta que interpola $f$ en los extremos. El error de interpolación es $f(x)-p(x)=\\frac{f\'\'(\\eta_x)}{2}(x-x_0)(x-x_0-h)$. Como $(x-x_0)(x-x_0-h)\\le0$ no cambia de signo, el teorema del valor medio integral da $\\int(f-p)=\\frac{f\'\'(\\xi)}{2}\\int_{x_0}^{x_0+h}(x-x_0)(x-x_0-h)dx=-\\frac{h^3}{12}f\'\'(\\xi)$. Sumando los $n$ subintervalos y usando el teorema del valor intermedio para $f\'\'$ continua se obtiene $-\\frac{(b-a)h^2}{12}f\'\'(\\xi)$. ∎'}</Md>
+        <Md>{'En un subintervalo $[x_0,x_0+h]$, sea $p$ la recta que interpola $f$ en los extremos. El error de interpolación es $f(x)-p(x)=\\frac{f\'\'(\\eta_x)}{2}(x-x_0)(x-x_0-h)$. Como $(x-x_0)(x-x_0-h)\\le0$ no cambia de signo, el teorema del valor medio integral da $\\int(f-p)=\\frac{f\'\'(\\xi)}{2}\\int_{x_0}^{x_0+h}(x-x_0)(x-x_0-h)\\dd x=-\\frac{h^3}{12}f\'\'(\\xi)$. Sumando los $n$ subintervalos y usando el teorema del valor intermedio para $f\'\'$ continua se obtiene $-\\frac{(b-a)h^2}{12}f\'\'(\\xi)$. ∎'}</Md>
       </div></details>
       <Md>{'**Qué pasa si falla la hipótesis:** con $f=\\sqrt t$, $f\'\'$ no está acotada en $0$ y el orden observado baja a $1.5$. Con un salto, ambos métodos caen a orden $1$. Esto se ve en los casos de estudio.'}</Md>
       <h3>Teorema (Gauss–Legendre)</h3>
@@ -219,7 +219,7 @@ function InversionTheory() {
   return (
     <div className="theory">
       <h3>Fórmula de Bromwich</h3>
-      <Md>{'Si $f$ es continua a trozos, de orden exponencial $\\alpha$ y de variación acotada cerca de $t$, entonces para $\\gamma>\\alpha$: $\\frac{f(t^+)+f(t^-)}{2}=\\lim_{R\\to\\infty}\\frac{1}{2\\pi i}\\int_{\\gamma-iR}^{\\gamma+iR}F(s)e^{st}ds$. Es la inversión de Fourier aplicada a $f(t)e^{-\\gamma t}$.'}</Md>
+      <Md>{'Si $f$ es continua a trozos, de orden exponencial $\\alpha$ y de variación acotada cerca de $t$, entonces para $\\gamma>\\alpha$: $\\frac{f(t^+)+f(t^-)}{2}=\\lim_{R\\to\\infty}\\frac{1}{2\\pi i}\\int_{\\gamma-iR}^{\\gamma+iR}F(s)e^{st}\\dd s$. Es la inversión de Fourier aplicada a $f(t)e^{-\\gamma t}$.'}</Md>
       <h3>Residuos</h3>
       <Md>{'Si $F$ es racional propia, $F(s)e^{st}\\to0$ sobre semicírculos grandes a la izquierda (lema de Jordan, $t>0$), y el teorema de los residuos da $f(t)=\\sum_k\\mathrm{Res}(F(s)e^{st},p_k)$. El laboratorio calcula cada residuo como integral sobre una circunferencia pequeña con la regla del trapecio, que converge geométricamente porque el integrando es analítico en un anillo; así no hace falta derivar para polos múltiples. **Hipótesis que se usan:** $F$ racional, propia (si no, aparecen deltas), polos conocidos.'}</Md>
       <h3>Talbot fijo (Abate–Valkó)</h3>

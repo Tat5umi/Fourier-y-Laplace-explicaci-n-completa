@@ -3,13 +3,11 @@
 <meta name="theme-color" content="#f5f7fa" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0e1726" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png"><link rel="manifest" href="assets/site.webmanifest">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=STIX+Two+Text:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&display=swap">
 <title>Transformada Z — Fourier y Laplace</title>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
-<link rel="stylesheet" href="assets/style.css"><script src="assets/common.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/contrib/auto-render.min.js"></script>
+<link rel="stylesheet" href="assets/fuentes.css"><link rel="stylesheet" href="assets/tokens.css"><link rel="stylesheet" href="assets/style.css"><script src="assets/common.js"></script>
 </head><body><main>
 
 <header class="hero">
@@ -160,7 +158,7 @@ const PI=Math.PI;
     ctx.fillStyle=alpha(cssv('--c4'),.10);ctx.fillRect(X(S0),Y(PI),X(S1)-X(S0),Y(-PI)-Y(PI));
     ctx.strokeStyle=cssv('--axis');ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(X(S0),Y(0));ctx.lineTo(X(S1),Y(0));ctx.moveTo(X(0),0);ctx.lineTo(X(0),h);ctx.stroke();
     ctx.strokeStyle=alpha(cssv('--c4'),.6);ctx.setLineDash([4,3]);[PI,-PI].forEach(v=>{ctx.beginPath();ctx.moveTo(X(S0),Y(v));ctx.lineTo(X(S1),Y(v));ctx.stroke();});ctx.setLineDash([]);
-    ctx.fillStyle=cssv('--muted');ctx.font='11px system-ui';ctx.textAlign='left';ctx.fillText('plano s (T = 1)',8,14);ctx.fillText('ω = π',X(S1)-40,Y(PI)-4);ctx.fillText('ω = −π',X(S1)-44,Y(-PI)+13);
+    ctx.fillStyle=cssv('--muted');ctx.font='12px system-ui';ctx.textAlign='left';ctx.fillText('plano s (T = 1)',8,14);ctx.fillText('ω = π',X(S1)-40,Y(PI)-4);ctx.fillText('ω = −π',X(S1)-44,Y(-PI)+13);
     ctx.strokeStyle=cssv('--c2');ctx.lineWidth=2;ctx.beginPath();trail.forEach((p,i)=>{const x=X(p[0]),y=Y(p[1]);if(i&&Math.abs(p[1]-trail[i-1][1])<2)ctx.lineTo(x,y);else ctx.moveTo(x,y);});ctx.stroke();
     ctx.fillStyle=cssv('--c2');ctx.beginPath();ctx.arc(X(s),Y(o),5.5,0,7);ctx.fill();
     // plano z
@@ -170,7 +168,7 @@ const PI=Math.PI;
     ctx.strokeStyle=cssv('--fg');ctx.lineWidth=1.4;ctx.beginPath();ctx.arc(cx,cy,R,0,7);ctx.stroke();
     ctx.strokeStyle=cssv('--c2');ctx.lineWidth=2;ctx.beginPath();trail.forEach((p,i)=>{const x=ZX(p[2][0]),y=ZY(p[2][1]);i?ctx.lineTo(x,y):ctx.moveTo(x,y);});ctx.stroke();
     ctx.fillStyle=cssv('--c2');ctx.beginPath();ctx.arc(ZX(z[0]),ZY(z[1]),5.5,0,7);ctx.fill();
-    ctx.fillStyle=cssv('--muted');ctx.font='11px system-ui';ctx.textAlign='left';ctx.fillText('plano z',8,14);ctx.fillText('|z| = 1',ZX(0.72),ZY(0.78));
+    ctx.fillStyle=cssv('--muted');ctx.font='12px system-ui';ctx.textAlign='left';ctx.fillText('plano z',8,14);ctx.fillText('|z| = 1',ZX(0.72),ZY(0.78));
     $('mread').textContent=`s = ${s.toFixed(2)} ${o>=0?'+':'−'} ${Math.abs(o).toFixed(2)}i  →  z = e^s: |z| = ${Math.exp(s).toFixed(3)}, arg z = ${((((o+PI)%(2*PI))+2*PI)%(2*PI)-PI).toFixed(2)} rad`+(path==='v'?(Math.abs(o)>PI?'  (fuera de la franja principal: aliasing, el punto repite una vuelta ya recorrida)':''):(s<0?'  (dentro del disco: estable)':'  (fuera del disco: inestable)'));
   });
 })();
@@ -208,7 +206,7 @@ const PI=Math.PI;
     ctx.fillStyle=alpha(cssv('--c3'),.10);ctx.beginPath();ctx.arc(m.cx,m.cy,m.R,0,7);ctx.fill();
     ctx.strokeStyle=cssv('--axis');ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(0,m.cy);ctx.lineTo(w,m.cy);ctx.moveTo(m.cx,0);ctx.lineTo(m.cx,h);ctx.stroke();
     ctx.strokeStyle=cssv('--fg');ctx.lineWidth=1.4;ctx.beginPath();ctx.arc(m.cx,m.cy,m.R,0,7);ctx.stroke();
-    ctx.fillStyle=cssv('--muted');ctx.font='11px system-ui';ctx.textAlign='left';ctx.fillText('plano z · dentro del disco = estable',8,14);
+    ctx.fillStyle=cssv('--muted');ctx.font='12px system-ui';ctx.textAlign='left';ctx.fillText('plano z · dentro del disco = estable',8,14);
     [[p[0],p[1]],[p[0],-p[1]]].forEach(q=>{const x=m.cx+q[0]*m.R,y=m.cy-q[1]*m.R;ctx.strokeStyle=cssv('--c2');ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(x-7,y-7);ctx.lineTo(x+7,y+7);ctx.moveTo(x+7,y-7);ctx.lineTo(x-7,y+7);ctx.stroke();});
     const r=Math.hypot(p[0],p[1]),th=Math.atan2(Math.abs(p[1]),p[0]);
     const ns=Array.from({length:41},(_,n)=>n),hn=ns.map(n=>Math.abs(Math.sin(th))<1e-3?(n+1)*Math.pow(r,n):Math.pow(r,n)*Math.sin((n+1)*th)/Math.sin(th));

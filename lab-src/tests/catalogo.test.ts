@@ -1,0 +1,69 @@
+/** Las salidas publicadas de la bibliografía coinciden con el catálogo único. Si falla: `npm run bibliografia` y reexportar. */
+import { describe, expect, it } from 'vitest';
+import { CONCEPTS, UNITS } from '../src/curriculum';
+import { BOOKS, BOOK_IDS } from '../src/curriculum/books';
+import { CATALOG, EXTERNAL, WORKS, editionLine } from '../src/curriculum/catalog';
+import type { Ref } from '../src/curriculum/types';
+import { FICHAS } from '../tools/bibliografia/fichas';
+import { bib, paginaBibliografia, readme } from '../tools/bibliografia/render';
+import html from '../../bibliografia.html?raw';
+import md from '../../README.md?raw';
+import bibFile from '../../bibliografia.bib?raw';
+import curriculo from '../../tools/obsidian/curriculo.json';
+
+describe('catálogo único de bibliografía', () => {
+  it('bibliografia.html, README y bibliografia.bib están al día', () => {
+    expect(paginaBibliografia(html)).toBe(html);
+    expect(readme(md)).toBe(md);
+    expect(bibFile).toBe(bib());
+    expect(md).toMatch(/\b\d+ obras\b/);
+    expect(md).not.toMatch(/\b\d+ libros\b/);
+  });
+  it('la exportación para Obsidian lleva el mismo catálogo', () => {
+    expect(curriculo.catalog).toEqual(JSON.parse(JSON.stringify(CATALOG)));
+    expect(curriculo.external).toEqual(EXTERNAL);
+  });
+  it('cada obra está en una ficha y sólo en una', () => {
+    expect(FICHAS.flatMap((f) => f.obras).sort()).toEqual(WORKS.map((w) => w.id).sort());
+    for (const f of FICHAS) if (f.obras.length) expect(f.uso, f.obras[0]).toBeTruthy();
+  });
+  it('«referencia» son exactamente las obras que cita el currículo', () => {
+    const citadas = new Set<string>();
+    for (const c of CONCEPTS) for (const r of c.refs) citadas.add(r.book);
+    for (const u of UNITS) { for (const r of u.refs ?? []) citadas.add(r.book); for (const t of u.theorems) for (const r of t.refs ?? []) citadas.add(r.book); }
+    citadas.delete('externa');
+    expect(WORKS.filter((w) => w.kind === 'referencia').map((w) => w.id).sort()).toEqual([...citadas].sort());
+    expect(Object.keys(BOOKS)).toEqual(BOOK_IDS);
+  });
+  it('lo no comprobado se anuncia y un año o ISBN nunca va sin fuente', () => {
+    for (const w of WORKS) {
+      const l = editionLine(w);
+      expect(w.source, w.id).toBeTruthy();
+      if (!w.checked) { expect(l, w.id).toContain('sin verificar'); expect(w.isbn, w.id).toBeUndefined(); }
+      else if (!w.year) expect(l, w.id).toMatch(/sin (verificar|fecha)/i);
+    }
+  });
+
+  it('ninguna cita «texto» va sin página ni fuera de las páginas leídas', () => {
+    const rangos = (p: string) => [...p.matchAll(/(\d+)(?:–(\d+))?/g)].map((m) => [+m[1], +(m[2] ?? m[1])]);
+    const dentro = (p: string, leidas: string) => rangos(p).every(([a, b]) => rangos(leidas).some(([x, y]) => x <= a && b <= y));
+    expect([dentro('656, 663', '652–663'), dentro('388–428', '383–388'), dentro('272–273; prueba en 299–301', '272–273, 299–301')]).toEqual([true, false, true]);
+    // Recorre todo el currículo: las referencias también cuelgan de definiciones, experimentos y ejercicios.
+    const citas: { de: string; r: Ref }[] = [], vistos = new Set<object>();
+    const andar = (x: unknown, de: string) => {
+      if (!x || typeof x !== 'object' || vistos.has(x)) return;
+      vistos.add(x);
+      const o = x as Record<string, unknown>;
+      if (o.book && o.verified === 'texto') citas.push({ de, r: o as unknown as Ref });
+      for (const v of Object.values(o)) andar(v, typeof o.id === 'string' ? o.id : de);
+    };
+    andar(CONCEPTS, 'concepto'); andar(UNITS, 'unidad');
+    expect(citas.length).toBeGreaterThan(300);
+    const malas = citas.filter(({ r }) => {
+      if (r.book === 'externa' || !r.page || !rangos(r.page).length) return true;
+      const w = CATALOG[r.book];
+      return w.access !== 'texto' && !(w.readPages && dentro(r.page, w.readPages));
+    }).map(({ de, r }) => `${de}: ${r.book} ${r.where} p. ${r.page ?? '—'}`);
+    expect(malas).toEqual([]);
+  });
+});

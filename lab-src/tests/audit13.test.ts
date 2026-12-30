@@ -11,10 +11,10 @@ const ex = (id: string) => UNITS.flatMap((u) => u.exercises).find((e) => e.id ==
 const thm = (id: string) => UNITS.flatMap((u) => u.theorems).find((t) => t.id === id)!;
 
 describe('XIII-A · correcciones de contenido', () => {
-  it('C-1: en cl-e2, x^{−1/2}·sin(nx) NO cumple las hipótesis de convergencia dominada (no converge c.t.p.)', () => {
+  it('C-1: en cl-e2, x^{−1/2}·sen(nx) NO cumple las hipótesis de convergencia dominada (no converge c.t.p.)', () => {
     const c = ex('cl-e2').check;
     if (c.type !== 'multiple') throw new Error('tipo');
-    const o = c.options.find((x) => x.text.includes('sin(nx)'))!;
+    const o = c.options.find((x) => x.text.includes('sen(nx)'))!;
     expect(o.correct).toBe(false);
     expect(o.feedback).toMatch(/Riemann–Lebesgue/);
     // Comprobación independiente: sin(n x) en x = 1 no es de Cauchy (oscila con amplitud ~1).

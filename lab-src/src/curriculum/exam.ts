@@ -79,20 +79,20 @@ export const TEMPLATES: Gen[] = [
   } },
   { id: 'integral_pot', unit: 'riemann', title: 'Integral de una potencia', difficulty: 1, gen: (r) => {
     const k = r.int(2, 6), c = r.int(2, 4), ans = c ** (k + 1) / (k + 1);
-    return { prompt: `Calcula $\\displaystyle\\int_0^{${c}}x^{${k}}\\,dx$.`, answer: ans, tol: 1e-9,
+    return { prompt: `Calcula $\\displaystyle\\int_0^{${c}}x^{${k}}\\dd x$.`, answer: ans, tol: 1e-9,
       hints: ['Teorema fundamental del cálculo.', `Una primitiva es $\\frac{x^{${k + 1}}}{${k + 1}}$.`, `Evalúa en $${c}$ y en $0$.`],
       solution: [`$\\frac{${c}^{${k + 1}}}{${k + 1}}=${n(+ans.toFixed(6))}$.`], numeric: () => integralSimpson((x) => x ** k, 0, c, 2001) };
   } },
   { id: 'fubini_rect', unit: 'fubini', title: 'Integral doble en un rectángulo', difficulty: 2, gen: (r) => {
     const a = r.int(1, 3), b = r.int(1, 3), ans = (a * b * (a * a + b * b)) / 3 + (a * a * b * b) / 2;
-    return { prompt: `Calcula $\\displaystyle\\iint_{[0,${a}]\\times[0,${b}]}(x+y)^2\\,dA$.`, answer: ans, tol: 1e-9,
-      hints: ['Fubini: integra primero en $y$.', 'Desarrolla $(x+y)^2=x^2+2xy+y^2$.', `$\\int_0^{${b}}(x^2+2xy+y^2)dy=${b}x^2+${b * b}x+\\frac{${b ** 3}}{3}$.`],
+    return { prompt: `Calcula $\\displaystyle\\iint_{[0,${a}]\\times[0,${b}]}(x+y)^2\\dd A$.`, answer: ans, tol: 1e-9,
+      hints: ['Fubini: integra primero en $y$.', 'Desarrolla $(x+y)^2=x^2+2xy+y^2$.', `$\\int_0^{${b}}(x^2+2xy+y^2)\\dd y=${b}x^2+${b * b}x+\\frac{${b ** 3}}{3}$.`],
       solution: [`$\\frac{${a}\\cdot${b}(${a}^2+${b}^2)}{3}+\\frac{${a}^2${b}^2}{2}=${n(+ans.toFixed(6))}$.`], numeric: () => integralSimpson((x) => integralSimpson((y) => (x + y) ** 2, 0, b, 201), 0, a, 201) };
   } },
   { id: 'norma_lp', unit: 'lp', title: 'Norma Lᵖ de una potencia', difficulty: 2, gen: (r) => {
     const k = r.int(1, 3), p = r.int(2, 4), ans = (1 / (k * p + 1)) ** (1 / p);
     return { prompt: `Calcula $\\|x^{${k}}\\|_{L^{${p}}(0,1)}$.`, answer: ans, tol: 1e-6,
-      hints: ['$\\|f\\|_p=\\left(\\int|f|^p\\right)^{1/p}$.', `$\\int_0^1x^{${k * p}}dx=\\frac1{${k * p + 1}}$.`, `Eleva a $\\frac1{${p}}$.`],
+      hints: ['$\\|f\\|_p=\\left(\\int|f|^p\\right)^{1/p}$.', `$\\int_0^1x^{${k * p}}\\dd x=\\frac1{${k * p + 1}}$.`, `Eleva a $\\frac1{${p}}$.`],
       solution: [`$(${k * p + 1})^{-1/${p}}\\approx${n(+ans.toFixed(6))}$.`], misconceptions: [{ value: 1 / (k * p + 1), tol: 1e-6, feedback: 'Falta la raíz p-ésima.' }], numeric: () => integralSimpson((x) => x ** (k * p), 0, 1, 2001) ** (1 / p) };
   } },
   { id: 'proyeccion', unit: 'hilbert', title: 'Distancia a las constantes en L²', difficulty: 2, gen: (r) => {
@@ -104,7 +104,7 @@ export const TEMPLATES: Gen[] = [
   { id: 'parseval', unit: 'fourier_l2', title: 'Parseval', difficulty: 2, gen: (r) => {
     const a = r.int(1, 4), ans = (2 * a * a * Math.PI ** 2) / 3;
     return { prompt: `Sea $f(x)=${a}x$ en $(-\\pi,\\pi)$ con serie $\\sum b_n\\sin nx$. Calcula $\\sum_{n\\ge1}b_n^2$.`, answer: ans, tol: 1e-6,
-      hints: ['Parseval para la serie en senos: $\\frac1\\pi\\int_{-\\pi}^{\\pi}f^2=\\sum b_n^2$.', `$\\int_{-\\pi}^{\\pi}${a * a}x^2dx=\\frac{2\\cdot${a * a}\\pi^3}{3}$.`, 'Divide por $\\pi$.'],
+      hints: ['Parseval para la serie en senos: $\\frac1\\pi\\int_{-\\pi}^{\\pi}f^2=\\sum b_n^2$.', `$\\int_{-\\pi}^{\\pi}${a * a}x^2\\dd x=\\frac{2\\cdot${a * a}\\pi^3}{3}$.`, 'Divide por $\\pi$.'],
       solution: [`$\\frac{2\\cdot${a * a}\\pi^2}{3}\\approx${n(+ans.toFixed(5))}$.`], numeric: () => sum((m) => ((2 * a) / m) ** 2, 1, 400000) };
   } },
   { id: 'salto', unit: 'nucleos', title: 'Valor de la serie en un salto', difficulty: 1, gen: (r) => {
@@ -115,13 +115,13 @@ export const TEMPLATES: Gen[] = [
   } },
   { id: 'tf_exp', unit: 'transformada_l1', title: 'Transformada de e^{−a|x|}', difficulty: 2, gen: (r) => {
     const a = r.int(1, 4), xi = r.real(0.1, 1, 1), ans = (2 * a) / (a * a + 4 * Math.PI ** 2 * xi * xi);
-    return { prompt: `Con $\\hat f(\\xi)=\\int f(x)e^{-2\\pi ix\\xi}dx$, calcula $\\hat f(${n(xi)})$ para $f(x)=e^{-${a}|x|}$.`, answer: ans, tol: 1e-6,
-      hints: ['Separa en $x>0$ y $x<0$.', `$\\int_0^\\infty e^{-(${a}+2\\pi i\\xi)x}dx=\\frac1{${a}+2\\pi i\\xi}$.`, '$\\hat f=\\frac{2a}{a^2+4\\pi^2\\xi^2}$.'],
+    return { prompt: `Con $\\hat f(\\xi)=\\int f(x)e^{-2\\pi ix\\xi}\\dd x$, calcula $\\hat f(${n(xi)})$ para $f(x)=e^{-${a}|x|}$.`, answer: ans, tol: 1e-6,
+      hints: ['Separa en $x>0$ y $x<0$.', `$\\int_0^\\infty e^{-(${a}+2\\pi i\\xi)x}\\dd x=\\frac1{${a}+2\\pi i\\xi}$.`, '$\\hat f=\\frac{2a}{a^2+4\\pi^2\\xi^2}$.'],
       solution: [`$\\frac{${2 * a}}{${a * a}+4\\pi^2\\cdot${n(xi)}^2}\\approx${n(+ans.toFixed(6))}$.`], numeric: () => 2 * integralSimpson((x) => Math.exp(-a * x) * Math.cos(2 * Math.PI * x * xi), 0, 40, 40001) };
   } },
   { id: 'sinc2', unit: 'plancherel', title: 'Integral por Plancherel', difficulty: 2, gen: (r) => {
     const a = r.int(1, 5), ans = Math.PI * a;
-    return { prompt: `Calcula $\\displaystyle\\int_{-\\infty}^{\\infty}\\left(\\frac{\\sin ${a}x}{x}\\right)^2dx$.`, answer: ans, tol: 1e-4,
+    return { prompt: `Calcula $\\displaystyle\\int_{-\\infty}^{\\infty}\\left(\\frac{\\sin ${a}x}{x}\\right)^2\\dd x$.`, answer: ans, tol: 1e-4,
       hints: ['Plancherel: la energía se conserva en frecuencia.', '$\\frac{\\sin ax}{x}$ es la transformada (inversa) de un pulso rectangular.', 'Con la convención en $\\omega$: $\\int|f|^2=\\frac1{2\\pi}\\int|F|^2$ y $F=\\pi\\mathbf 1_{|\\omega|<a}$.'],
       solution: [`$\\frac1{2\\pi}\\cdot\\pi^2\\cdot2${a}=${a}\\pi\\approx${n(+ans.toFixed(5))}$.`], numeric: () => 2 * integralSimpson((x) => (x < 1e-9 ? a * a : (Math.sin(a * x) / x) ** 2), 0, 2000, 2000001) + 1 / 2000 };
   } },
@@ -146,21 +146,21 @@ export const TEMPLATES: Gen[] = [
   } },
   { id: 'cauchy_formula', unit: 'cauchy', title: 'Fórmula integral de Cauchy', difficulty: 2, gen: (r) => {
     const c = r.real(-0.8, 0.8, 1) || 0.5, m = r.int(2, 5), ans = c ** m;
-    return { prompt: `Calcula $\\displaystyle\\frac1{2\\pi i}\\oint_{|z|=1}\\frac{z^{${m}}}{z-(${n(c)})}dz$.`, answer: ans, tol: 1e-9,
-      hints: ['¿Está el polo dentro del círculo?', 'Fórmula de Cauchy: $\\frac1{2\\pi i}\\oint\\frac{f(z)}{z-a}dz=f(a)$.', `$f(z)=z^{${m}}$, $a=${n(c)}$.`],
+    return { prompt: `Calcula $\\displaystyle\\frac1{2\\pi i}\\oint_{|z|=1}\\frac{z^{${m}}}{z-(${n(c)})}\\dd z$.`, answer: ans, tol: 1e-9,
+      hints: ['¿Está el polo dentro del círculo?', 'Fórmula de Cauchy: $\\frac1{2\\pi i}\\oint\\frac{f(z)}{z-a}\\dd z=f(a)$.', `$f(z)=z^{${m}}$, $a=${n(c)}$.`],
       solution: [`$(${n(c)})^{${m}}\\approx${n(+ans.toFixed(6))}$.`],
       numeric: () => integralSimpson((t) => { const zr = Math.cos(t), zi = Math.sin(t); let pr = 1, pi = 0; for (let k = 0; k < m; k++) [pr, pi] = [pr * zr - pi * zi, pr * zi + pi * zr]; const dr = zr - c, di = zi; const qr = (pr * dr + pi * di) / (dr * dr + di * di), qi = (pi * dr - pr * di) / (dr * dr + di * di); return qr * zr - qi * zi; }, 0, 2 * Math.PI, 4001) / (2 * Math.PI) };
   } },
   { id: 'res_racional', unit: 'residuos', title: 'Integral impropia por residuos', difficulty: 2, gen: (r) => {
     const a = r.int(1, 4), sq = r.pick([1, 2]), ans = sq === 1 ? Math.PI / a : Math.PI / (2 * a ** 3);
-    return { prompt: `Calcula $\\displaystyle\\int_{-\\infty}^{\\infty}\\frac{dx}{(x^2+${a * a})^{${sq}}}$.`, answer: ans, tol: 1e-6,
+    return { prompt: `Calcula $\\displaystyle\\int_{-\\infty}^{\\infty}\\frac{\\dd x}{(x^2+${a * a})^{${sq}}}$.`, answer: ans, tol: 1e-6,
       hints: ['Cierra por el semiplano superior; el arco no aporta.', `Único polo en $z=${a}i$ (de orden ${sq}).`, sq === 1 ? `Residuo $\\frac1{2\\cdot${a}i}$.` : `Residuo: derivada de $(z+${a}i)^{-2}$ en $${a}i$.`],
       solution: [`$${sq === 1 ? `\\frac{\\pi}{${a}}` : `\\frac{\\pi}{2\\cdot${a}^3}`}\\approx${n(+ans.toFixed(6))}$.`], numeric: () => 2 * integralSimpson((x) => 1 / (x * x + a * a) ** sq, 0, 4000, 400001) + (sq === 1 ? 2 / 4000 : 0) };
   } },
   { id: 'res_trig', unit: 'residuos', title: 'Integral trigonométrica', difficulty: 3, gen: (r) => {
     const b = r.int(1, 3), a = b + r.int(1, 3), ans = (2 * Math.PI) / Math.sqrt(a * a - b * b);
-    return { prompt: `Calcula $\\displaystyle\\int_0^{2\\pi}\\frac{d\\theta}{${a}+${b}\\cos\\theta}$.`, answer: ans, tol: 1e-6,
-      hints: ['Cambio $z=e^{i\\theta}$: el intervalo es el círculo unidad.', `Queda $\\oint\\frac{2\\,dz}{i(${b}z^2+${2 * a}z+${b})}$.`, 'Sólo la raíz de módulo menor que $1$ está dentro.'],
+    return { prompt: `Calcula $\\displaystyle\\int_0^{2\\pi}\\frac{\\dd\\theta}{${a}+${b}\\cos\\theta}$.`, answer: ans, tol: 1e-6,
+      hints: ['Cambio $z=e^{i\\theta}$: el intervalo es el círculo unidad.', `Queda $\\oint\\frac{2\\dd z}{i(${b}z^2+${2 * a}z+${b})}$.`, 'Sólo la raíz de módulo menor que $1$ está dentro.'],
       solution: [`$\\frac{2\\pi}{\\sqrt{${a * a}-${b * b}}}\\approx${n(+ans.toFixed(6))}$.`], numeric: () => integralSimpson((t) => 1 / (a + b * Math.cos(t)), 0, 2 * Math.PI, 4001) };
   } },
   { id: 'rouche', unit: 'argumento', title: 'Ceros en el disco por Rouché', difficulty: 2, gen: (r) => {
@@ -245,7 +245,7 @@ export const TEMPLATES: Gen[] = [
   { id: 'hilbert_ind', unit: 'hilbert_t', title: 'Hilbert de una indicatriz', difficulty: 2, gen: (r) => {
     const a = r.int(1, 3), x = a + r.int(1, 3), ans = Math.log(Math.abs((x + a) / (x - a))) / Math.PI;
     return { prompt: `Calcula $\\mathcal H\\mathbf 1_{[-${a},${a}]}(${x})$ con $\\mathcal Hf=\\operatorname{vp}\\frac1{\\pi x}*f$.`, answer: ans, tol: 1e-6,
-      hints: ['Para $|x|>a$ la integral es ordinaria.', '$\\frac1\\pi\\int_{-a}^a\\frac{dt}{x-t}$.', '$\\frac1\\pi\\log\\left|\\frac{x+a}{x-a}\\right|$.'],
+      hints: ['Para $|x|>a$ la integral es ordinaria.', '$\\frac1\\pi\\int_{-a}^a\\frac{\\dd t}{x-t}$.', '$\\frac1\\pi\\log\\left|\\frac{x+a}{x-a}\\right|$.'],
       solution: [`$\\frac1\\pi\\log\\frac{${x + a}}{${x - a}}\\approx${n(+ans.toFixed(6))}$.`], numeric: () => integralSimpson((t) => 1 / (x - t), -a, a, 4001) / Math.PI };
   } },
   { id: 'haar_rampa', unit: 'wavelets', title: 'Coeficiente de Haar de una rampa', difficulty: 2, gen: (r) => {
@@ -263,13 +263,13 @@ export const TEMPLATES: Gen[] = [
   { id: 'h1_potencia', unit: 'sobolev', title: 'Seminorma H¹ de una potencia', difficulty: 2, gen: (r) => {
     const a = r.pick([0.75, 1, 1.5, 2, 3]), ans = (a * a) / (2 * a - 1);
     return { prompt: `Calcula $\\|u'\\|_{L^2(0,1)}^2$ para $u=x^{${n(a)}}$.`, answer: ans, tol: 1e-6,
-      hints: [`$u'=${n(a)}x^{${n(+(a - 1).toFixed(2))}}$.`, '$\\int_0^1x^{2a-2}dx=\\frac1{2a-1}$ si $2a-1>0$.', `$\\frac{${n(a)}^2}{${n(+(2 * a - 1).toFixed(2))}}$.`],
+      hints: [`$u'=${n(a)}x^{${n(+(a - 1).toFixed(2))}}$.`, '$\\int_0^1x^{2a-2}\\dd x=\\frac1{2a-1}$ si $2a-1>0$.', `$\\frac{${n(a)}^2}{${n(+(2 * a - 1).toFixed(2))}}$.`],
       solution: [`$\\approx${n(+ans.toFixed(6))}$.`], numeric: () => integralSimpson((v) => 4 * a * a * v ** (8 * a - 5), 0, 1, 2001) }; // x = v⁴
   } },
   { id: 'rango_uno', unit: 'operadores', title: 'Norma de un operador de rango uno', difficulty: 2, gen: (r) => {
     const a = r.int(0, 3), ans = 1 / (2 * a + 1);
-    return { prompt: `Calcula la norma en $L^2(0,1)$ de $Kf(s)=\\int_0^1s^{${a}}t^{${a}}f(t)\\,dt$.`, answer: ans, tol: 1e-9,
-      hints: [`$Kf=\\langle f,u\\rangle u$ con $u=s^{${a}}$.`, 'La norma de $\\langle\\cdot,u\\rangle u$ es $\\|u\\|^2$.', `$\\int_0^1s^{${2 * a}}ds$.`],
+    return { prompt: `Calcula la norma en $L^2(0,1)$ de $Kf(s)=\\int_0^1s^{${a}}t^{${a}}f(t)\\dd t$.`, answer: ans, tol: 1e-9,
+      hints: [`$Kf=\\langle f,u\\rangle u$ con $u=s^{${a}}$.`, 'La norma de $\\langle\\cdot,u\\rangle u$ es $\\|u\\|^2$.', `$\\int_0^1s^{${2 * a}}\\dd s$.`],
       solution: [`$\\frac1{${2 * a + 1}}$.`], misconceptions: [{ value: Math.sqrt(1 / (2 * a + 1)), tol: 1e-6, feedback: 'Eso es ‖u‖; la norma del operador es ‖u‖².' }] };
   } },
   // ------------------------------------------------ preguntas transversales (XIII-E): combinan bloques
@@ -290,7 +290,7 @@ export const TEMPLATES: Gen[] = [
   { id: 'cruz_gaver', unit: 'bromwich', cross: ['laplace_def', 'convergencia_lebesgue', 'bromwich'], title: 'Primera aproximación de Gaver', difficulty: 3, gen: (r) => {
     const c = r.int(1, 3), t = r.pick([0.5, 1, 2]), a = Math.LN2 / t, ans = 2 * a * (1 / (a + c) - 1 / (2 * a + c));
     return { prompt: `Para $F(s)=\\frac1{s+${c}}$ (es decir, $f(t)=e^{-${c}t}$), calcula la aproximación de Gaver $f_1(t)=2a\\,[F(a)-F(2a)]$ con $a=\\frac{\\ln2}t$, en $t=${n(t)}$. Compárala mentalmente con $f(t)$.`, answer: ans, tol: 1e-6,
-      hints: ['$f_1(t)=\\int_0^\\infty K_1(u)f(u)du$ con $K_1(u)=2a(1-e^{-au})e^{-au}\\ge0$ e $\\int K_1=1$: un promedio de $f$ alrededor de $t$.', `$a=\\frac{\\ln2}{${n(t)}}$; sustituye en $F(a)=\\frac1{a+${c}}$ y $F(2a)=\\frac1{2a+${c}}$.`, `$2a\\left(\\frac1{a+${c}}-\\frac1{2a+${c}}\\right)$.`],
+      hints: ['$f_1(t)=\\int_0^\\infty K_1(u)f(u)\\dd u$ con $K_1(u)=2a(1-e^{-au})e^{-au}\\ge0$ e $\\int K_1=1$: un promedio de $f$ alrededor de $t$.', `$a=\\frac{\\ln2}{${n(t)}}$; sustituye en $F(a)=\\frac1{a+${c}}$ y $F(2a)=\\frac1{2a+${c}}$.`, `$2a\\left(\\frac1{a+${c}}-\\frac1{2a+${c}}\\right)$.`],
       solution: [`$f_1(${n(t)})\\approx${n(+ans.toFixed(6))}$, frente a $f(${n(t)})=${n(+Math.exp(-c * t).toFixed(6))}$: el error es del orden de $\\frac1n$ con $n=1$.`], misconceptions: [{ value: a * (1 / (a + c) - 1 / (2 * a + c)), tol: 1e-6, feedback: 'Falta el factor 2 de la normalización (2n)!/(n!(n−1)!) con n = 1.' }],
       numeric: () => integralSimpson((u) => 2 * a * (1 - Math.exp(-a * u)) * Math.exp(-a * u) * Math.exp(-c * u), 0, 80 / Math.min(a, 1), 40001) };
   } },

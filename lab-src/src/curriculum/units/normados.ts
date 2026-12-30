@@ -88,7 +88,7 @@ export const NORMADOS: Unit = {
     { id: 'nor-e2', skill: 'definicion', difficulty: 3, prompt: 'Marca los operadores lineales **acotados**.',
       check: { type: 'multiple', options: [
         { text: 'f ↦ ∫₀ˣ f en (C[0, 1], ‖·‖∞)', correct: true, feedback: 'Norma 1.' },
-        { text: 'f ↦ f′ de (C¹[0, π], ‖·‖∞) a (C[0, π], ‖·‖∞)', correct: false, feedback: 'sin(nx): cociente n.' },
+        { text: 'f ↦ f′ de (C¹[0, π], ‖·‖∞) a (C[0, π], ‖·‖∞)', correct: false, feedback: 'sen(nx): cociente n.' },
         { text: 'f ↦ f(0) en (C[0, 1], ‖·‖∞)', correct: true, feedback: '|f(0)| ≤ ‖f‖∞.' },
         { text: 'f ↦ f(0) en (C[0, 1], ‖·‖₁)', correct: false, feedback: 'Tiendas estrechas de altura 1.' },
         { text: 'x ↦ Ax en ℝⁿ (A matriz)', correct: true, feedback: 'Dimensión finita.' }] },
@@ -107,7 +107,7 @@ export const NORMADOS: Unit = {
       check: { type: 'multiple', options: [
         { text: 'Las tiendas Tₙ: ‖Tₙ‖₁ = 1/n, ‖Tₙ‖∞ = 1.', correct: true, feedback: 'No hay C con ‖f‖∞ ≤ C‖f‖₁.' },
         { text: 'f(x) = x: ‖f‖₁ = 1/2, ‖f‖∞ = 1.', correct: false, feedback: 'Una sola función no refuta una desigualdad con constante.' },
-        { text: 'sin(nx): ‖·‖∞ = 1 para todo n.', correct: false, feedback: '‖sin(nx)‖₁ también se queda acotada lejos de 0.' },
+        { text: 'sen(nx): ‖·‖∞ = 1 para todo n.', correct: false, feedback: '‖sen(nx)‖₁ también se queda acotada lejos de 0.' },
         { text: 'xⁿ: ‖xⁿ‖₁ → 0 y ‖xⁿ‖∞ = 1.', correct: true, feedback: 'También sirve: ‖xⁿ‖₁ = 1/(n+1).' }] },
       hints: ['Hace falta una sucesión cuyo cociente de normas no esté acotado.', 'Funciones con altura fija y área que tiende a 0.'], solution: ['Las tiendas o $x^n$: el cociente $\\|f\\|_\\infty/\\|f\\|_1$ no está acotado.'] },
     { id: 'nor-e6', skill: 'computacional', difficulty: 2, prompt: 'En el experimento, ¿cuál es la mejor constante $C$ en $\\|x\\|_1\\le C\\|x\\|_2$ para $n=16$?',
@@ -118,7 +118,7 @@ export const NORMADOS: Unit = {
       hints: ['Una base da un isomorfismo con ℝⁿ.', 'Las normas equivalentes tienen las mismas sucesiones de Cauchy.'], solution: ['Con una base, $V\\cong\\mathbb R^n$ y $\\|\\cdot\\|_V$ es una norma en $\\mathbb R^n$, equivalente a $\\|\\cdot\\|_2$. Una sucesión de Cauchy para una es de Cauchy para la otra; $\\mathbb R^n$ es completo con $\\|\\cdot\\|_2$; el límite sirve para $\\|\\cdot\\|_V$.'] },
     { id: 'nor-e8', skill: 'integrador', difficulty: 4, prompt: 'Sea $S_N:C(\\mathbb T)\\to C(\\mathbb T)$, $S_Nf=f*D_N$ (suma parcial de Fourier), con $\\|\\cdot\\|_\\infty$. Demuestra que $\\|S_N\\|=\\frac1{2\\pi}\\int_{-\\pi}^{\\pi}|D_N|$ (las constantes de Lebesgue) y explica, con el principio de acotación uniforme (Banach–Steinhaus), por qué esto implica que hay funciones continuas cuya serie de Fourier diverge. Escríbelo y compáralo con la solución.',
       check: { type: 'autoevaluacion', checklist: ['Probé |S_Nf(0)| ≤ ‖f‖∞·(1/2π)∫|D_N|, y por traslación la cota en todo punto.', 'Para la igualdad, aproximé sgn(D_N) por funciones continuas de norma ≤ 1 (convergencia dominada).', 'Usé que (1/2π)∫|D_N| → ∞ (crece como (4/π²) log N).', 'Enuncié Banach–Steinhaus: si sup_N |S_Nf(0)| < ∞ para toda f en un Banach, los ‖S_N‖ estarían acotados; como no lo están, existe f con S_Nf(0) no acotada.'] },
-      hints: ['Evalúa en x = 0 y usa la simetría de D_N.', 'El supremo se alcanza (casi) con f = sgn D_N, que no es continua: aproxímala.'], solution: ['$|S_Nf(x)|=\\left|\\frac1{2\\pi}\\int f(x-y)D_N(y)dy\\right|\\le\\|f\\|_\\infty\\frac1{2\\pi}\\int|D_N|$.', 'Con $f_k$ continuas, $|f_k|\\le1$, $f_k\\to\\operatorname{sgn}D_N$ c.t.p., convergencia dominada da $S_Nf_k(0)\\to\\frac1{2\\pi}\\int|D_N|$: es la norma.', 'Las constantes de Lebesgue crecen como $\\frac4{\\pi^2}\\log N$. Banach–Steinhaus en el Banach $C(\\mathbb T)$ da una $f$ con $\\sup_N|S_Nf(0)|=\\infty$: su serie de Fourier diverge en $0$. (Stein, cap. 3, §2.2 da una construcción explícita; Kreyszig, cap. 4, el principio.)'] },
+      hints: ['Evalúa en x = 0 y usa la simetría de D_N.', 'El supremo se alcanza (casi) con f = sgn D_N, que no es continua: aproxímala.'], solution: ['$|S_Nf(x)|=\\left|\\frac1{2\\pi}\\int f(x-y)D_N(y)\\dd y\\right|\\le\\|f\\|_\\infty\\frac1{2\\pi}\\int|D_N|$.', 'Con $f_k$ continuas, $|f_k|\\le1$, $f_k\\to\\operatorname{sgn}D_N$ c.t.p., convergencia dominada da $S_Nf_k(0)\\to\\frac1{2\\pi}\\int|D_N|$: es la norma.', 'Las constantes de Lebesgue crecen como $\\frac4{\\pi^2}\\log N$. Banach–Steinhaus en el Banach $C(\\mathbb T)$ da una $f$ con $\\sup_N|S_Nf(0)|=\\infty$: su serie de Fourier diverge en $0$. (Stein, cap. 3, §2.2 da una construcción explícita; Kreyszig, cap. 4, el principio.)'] },
   ],
   connections: [
     '**Lᵖ:** la unidad siguiente construye los espacios de Banach $L^p$ y prueba su completitud con el criterio de las series.',

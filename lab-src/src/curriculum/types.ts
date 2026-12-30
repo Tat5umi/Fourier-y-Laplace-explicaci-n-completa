@@ -6,6 +6,8 @@
  * dónde se verificó.
  */
 
+import type { Convention } from './convention';
+
 export type BookId =
   | 'apostol_am' | 'apostol_calc' | 'spivak' | 'marsden' | 'rosenlicht' | 'stein' | 'korner'
   | 'churchill' | 'strauss' | 'schiff' | 'osgood' | 'oppenheim' | 'brigham' | 'lay' | 'boyce' | 'kreyszig_ing' | 'ogata';
@@ -19,6 +21,10 @@ export type Verification =
 
 export interface Book {
   id: BookId; author: string; title: string; edition?: string; publisher?: string; year?: string;
+  /** Edición, editorial y año ya redactados, con lo que falta por verificar. */
+  line: string;
+  /** Rótulo de columna. */
+  abbr: string;
   level: 'introductorio' | 'intermedio' | 'avanzado';
   access: 'texto' | 'ocr' | 'parcial' | 'escaneado';
   accessNote: string;
@@ -64,7 +70,12 @@ export interface Concept {
 }
 
 // ---------------------------------------------------------------- contenido de una unidad
-export interface Definition { id: string; name: string; statement: string; symbols?: string[]; interpretation?: string[]; refs?: Ref[] }
+export interface Definition {
+  id: string; name: string; statement: string;
+  /** Convención de Fourier de la que depende el enunciado (ver `Theorem.convention`). */
+  convention?: Convention;
+  symbols?: string[]; interpretation?: string[]; refs?: Ref[];
+}
 
 export interface ProofStep {
   claim: string;            // lo que se afirma en este paso
@@ -79,6 +90,11 @@ export interface Theorem {
   id: string; kind: 'teorema' | 'proposicion' | 'lema' | 'corolario' | 'axioma';
   name: string; statement: string;
   hypotheses: string[]; conclusion: string;
+  /**
+   * Convención de Fourier en la que está escrito el enunciado; si el enunciado no contiene transformadas, la de su
+   * demostración. `ambas`: el enunciado vale igual en las dos. Obligatoria si aparece una transformada (convenciones.test.ts).
+   */
+  convention?: Convention;
   /** Tipo lógico de la condición, cuando aplica. */
   logic?: string;
   uses?: string[];

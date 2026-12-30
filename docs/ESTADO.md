@@ -1,0 +1,80 @@
+# Estado del trabajo
+
+Memoria compartida entre sesiones. Cada sesión la lee al empezar y la actualiza en el mismo commit que su trabajo.
+
+**Rama:** `editorial/obsidian`. Sin merge a `main` hasta que el autor lo apruebe.
+**En curso:** punto 10 — 2026-12-30 10:21 (Bogotá)
+
+## Reglas
+
+1. Antes de cada commit: `npm run typecheck` y `npm test` en `lab-src`. Si cambia `lab-src/src`, también `npm run build`. Con pruebas rojas no hay push.
+2. Ningún dato bibliográfico, página, DOI ni enunciado de memoria. Lo que no se comprobó se marca «sin verificar».
+3. Un punto de la lista por commit, con mensaje en español.
+4. La bibliografía se edita sólo en `lab-src/src/curriculum/catalog.ts` (datos) y `lab-src/tools/bibliografia/fichas.ts` (qué aporta cada obra); después, `npm run bibliografia` en `lab-src`.
+5. Tras cambiar el currículo o la bibliografía: exportarlo y dejar que la tarea de la bóveda copie las notas (`tools/obsidian/README.md`).
+6. Nada de rutas personales, claves ni contenido de los PDF en el repo: es público.
+
+## Decisiones tomadas
+
+- Cada fórmula que dependa de la convención de Fourier lleva su marca; no se unifican las convenciones.
+- El seno se escribe «sen» en todo el sitio, con una macro común.
+- Las «29 obras» del README son correctas: cuentan títulos, no fichas (24). Las cuenta el catálogo.
+- Un dato editorial no leído en el PDF lleva `checked: false` y sale como «sin verificar» en todas partes.
+- Una cita `texto` sólo vale con página dentro de `readPages` (`catalog.ts`). Ese campo se amplía después de leer, no para que pase la prueba.
+- `\dd` se define como `\mathop{}\!\mathrm{d}`: pone el espacio fino sólo donde hace falta. No se escribe `\,` delante.
+- Los colores y las familias se definen sólo en `assets/tokens.css`. Los dos cuerpos de texto (18 px en páginas, 17 px en el laboratorio) se mantienen a propósito: lectura larga frente a controles y tablas.
+- Los coeficientes de las series de Fourier no llevan marca de convención: su normalización está escrita en la propia fórmula.
+- Quedan para el autor: licencias, DOI en Zenodo, artículo en JOSE, piloto en EAFIT, modelo de cobro del tutor de nivel 1, y el merge a `main`.
+- `creditos.json` (nombres y carpetas de los PDF del autor) no va en el repo, por decisión suya: vive en `90 Sistema/creditos.json` de la bóveda. No volver a subirlo ni copiar esos nombres a otros archivos.
+
+## Lista de trabajo (en orden)
+
+Detalle de los puntos 1 a 12 en `EDITORIAL_FASE1_AUDITORIA.md`; del 13 en adelante, en `PROPUESTA_ATLAS.md`.
+[PDF] = necesita los libros del computador del autor.
+
+- [x] 1. Catálogo único de bibliografía (`catalog.ts`) del que salgan `books.ts`, `bibliografia.html`, la tabla del README, `bibliografia.bib` y las fichas, con un test de coincidencia. Incluye Apostol *Teoría analítica* y *Calculus* II, *C++ Primer* y Stroustrup.
+- [x] 1b. [PDF] Créditos de las 13 obras con `checked: false` leídos en los PDF. Quedan sin año Schiff, Boyce, Osgood y la *Teoría analítica*: sus PDF no lo traen.
+- [x] 2. Corregir los datos falsos de A2: Marsden, Schiff, Kreyszig en `fourier.html:39`, número de libros del README.
+- [x] 3. Test de precisión: ninguna referencia `texto` fuera de las páginas leídas declaradas.
+- [x] 4. [PDF] Boyce 383–428, 473–507 y 652–663, y Marsden 272–273 y 299–301, leídos por OCR; las citas de §7.4–7.9, §9.1–9.3 y §11.3 suben a «texto».
+- [x] 5. [PDF] Apostol, *Teoría analítica de los números*: caps. 6 y 8 comprobados en el índice.
+- [x] 6. [PDF] Convención de Fourier leída en Oppenheim, Brigham, Apostol, Marsden y Strauss, con página. Marsden usa una cuarta, con $\frac{1}{2\pi}$ en la directa: añadida a la tabla. Körner no se puede comprobar: su copia no incluye las transformadas.
+- [x] 7. Inventario y marca de convención fórmula por fórmula, enlazada con `pl-convenciones`.
+  - [x] 7a. Páginas: atributo `data-conv`, etiqueta con enlace a la tabla de `fourier.html` y prueba que impide transformadas sin marca.
+  - [x] 7b. Laboratorio: la misma marca en definiciones y teoremas (campo en el currículo), con `pl-convenciones` enlazado de vuelta a `fourier.html#convenciones`, y las propiedades «convención» de las notas de Obsidian a partir de ese campo.
+- [x] 8. «sen» y macros comunes en páginas y laboratorio; KaTeX en la misma versión.
+  - [x] 8a. Macros únicas en páginas, laboratorio y notas, «sen» en fórmulas y texto, KaTeX 0.19.1 en todas partes, con prueba (`tipografia.test.ts`).
+  - [x] 8b. Diferenciales con `\dd` (d recta) en laboratorio, exámenes y páginas, también en `\frac{\dd}{\dd t}`; prueba que distingue diferenciales de distancias, índices y límites.
+- [x] 9. Tokens compartidos en `assets/tokens.css`; mínimo de 12 px; contraste AA en claro y oscuro, con prueba (`estilos.test.ts`).
+- [ ] 10. Fuentes alojadas en el repo, comillas «», coma decimal y estilos de impresión.
+  - [x] 10a. Fuentes en `assets/fonts` (STIX Two Text e IBM Plex Sans variables, OFL, sin modificar) con `npm run fuentes`; prueba de que nadie las pide fuera. KaTeX sigue en jsDelivr hasta el punto 17.
+  - [ ] 10b. Comillas «» y coma decimal en las páginas: texto, fórmulas y lecturas de los laboratorios.
+  - [ ] 10c. Estilos de impresión en las páginas.
+  - [ ] 10d. Comillas, coma decimal e impresión en el laboratorio (`lab-src/src`).
+- [ ] 11. Fuentes externas: estado «consultada» o «no comprobada»; DOI sólo si se verifica.
+- [ ] 12. Separar `seccion` y `resultado` en las referencias.
+- [ ] 13. Eje E: accesibilidad (MathML, teclado, lector de pantalla).
+- [ ] 14. Eje A: comprobar la CI de Lean y exportar a leanblueprint.
+- [ ] 15. Eje D: Pyodide y sonificación de Gibbs y del aliasing.
+- [ ] 16. Eje F: conexiones (Poisson y $\theta$, DCT y JPEG, RMN, $\mathbb Z/N$).
+- [ ] 17. Eje G: PWA sin conexión.
+- [ ] 18. Unidad de la transformada Z en el laboratorio.
+- [ ] 19. Revisión final: enlaces, móvil, modo oscuro, rendimiento y lectura completa. Informe de cierre.
+
+## Bitácora
+
+- 2026-12-30: bóveda creada (261 archivos), PDF de las 17 fichas localizados y sincronizador añadido.
+- 2026-12-30 (07:22): punto 1, catálogo único con generador y 5 pruebas de coincidencia; 12 fichas de libro nuevas para la bóveda. Commit «Catálogo único de la bibliografía». 
+- 2026-12-30 (07:22): punto 2. Kreyszig retirado de la nota de convenciones; Oppenheim y Brigham quedan «sin verificar» (punto 6). Marsden, Schiff y el recuento ya salen del catálogo.
+- 2026-12-30 (07:22): punto 3. `readPages` y prueba de precisión. Las pp. 652–663 de Boyce y las de Marsden sí constaban como leídas (`docs/AUDITORIA.md`, `revisionXIV.ts`): la nota estaba desactualizada. Dos citas de Boyce bajan a «índice» y una se ajusta a 111–117. Sigue el punto 7 (4, 5 y 6 son [PDF]).
+- 2026-12-30 (07:29): punto 7a, marcas de convención en las 6 páginas con transformadas (commit «Marcas de convención de Fourier en las páginas»). También se definió la función característica en el TCL de `aplicaciones.html`. Sigue el 7b.
+- 2026-12-30 (08:12): la tarea de la bóveda no copió nada: las carpetas del computador no estaban conectadas y el permiso sigue por aprobar allí. Quedan 28 notas por copiar (12 nuevas, 16 actualizadas); `sincronizado.json` sin confirmar. Tampoco se pudo avanzar en el grafo ni en los puntos [PDF].
+- 2026-12-30 (08:24): punto 7b, campo `convention` en 52 definiciones y resultados del laboratorio, con etiqueta enlazada a la tabla, prueba y propiedad en Obsidian (commit «Marca de convención de Fourier en el laboratorio»). Las notas de unidad llevan ahora la convención en el cuerpo, porque las propiedades sólo se escriben al crear; hay unas 94 notas por copiar. Sigue el 8.
+- 2026-12-30 (08:28): punto 8a. `\sin` se compone «sen» con una macro común; también en rótulos y textos sueltos. El analizador de expresiones acepta `sen`, `senh` y `arcsen`. Páginas a KaTeX 0.19.1: revisadas en Chromium las 9 páginas y las 50 unidades con los archivos de npm, sin errores; la descarga desde jsDelivr no se pudo probar desde aquí. Sigue el 8b.
+- 2026-12-30 (09:15): la tarea de la bóveda sigue sin acceso: el permiso de las carpetas espera aprobación en el computador. Quedan 88 notas por copiar (12 nuevas, 76 actualizadas); `sincronizado.json` sin confirmar. Grafo y puntos [PDF], sin avance.
+- 2026-12-30 (09:27): punto 8b, 732 diferenciales pasados a `\dd`; al deshacer el cambio se recupera el texto original. Revisadas en Chromium las 9 páginas y las 50 unidades (11 541 fórmulas, sin errores). El comprobador de MathJax no avisaba de macros sin expandir: corregido, y con él tres fichas de libro. Para revisar unidades en navegador, la ruta es `#/u/<id>`. Sigue el 9.
+- 2026-12-30 (09:34): punto 9 (commit «Tokens compartidos…»). Se oscurecen un poco gris, rojo, verde, naranja y ámbar del tema claro, que no llegaban a 4,5:1. Medido en Chromium en 28 vistas, claro y oscuro, a 1280 y 390 px: ningún texto HTML por debajo de 4,5:1 ni de 12 px, sin desbordes; quedan fuera de esa medida las fórmulas, el texto dentro de SVG y las gráficas. El mapa de la ruta tiene ahora un ancho mínimo de 1180 px y se desplaza en horizontal. Sigue el 10; para el 19: en la vista previa del Constructor, los parámetros salen en cursiva y la variable $t$ en redonda.
+- 2026-12-30 (10:15): puntos 1b y 5. El libro citado como «Data Structures and Algorithms in C» es «… in C++» (Goodrich, Tamassia y Mount). Grafo de Obsidian: 7 grupos de color añadidos. Bóveda copiada desde una sesión con acceso; la tarea programada de la bóveda sigue esperando permiso sobre las carpetas.
+- 2026-12-30 (10:21): punto 4, primera ejecución de la tarea programada con acceso a las carpetas. Boyce y Marsden confirman las citas; en Marsden, la prueba de 5.6.2 sólo cubre una implicación, y el desfase de páginas cambia a lo largo del libro (12, 11 y 10). 6 notas copiadas a la bóveda y confirmadas. Sigue el 6 [PDF].
+- Pendiente en Obsidian: los 7 grupos `tag:#fl/…` de `.obsidian/graph.json`. Los añadidos a las 10:09 desaparecieron a las 10:14, con Obsidian abierto; se volvieron a añadir a las 10:21. Quitar este pendiente sólo si siguen ahí en la ejecución siguiente.
+- 2026-12-30 (10:23): punto 6, desde una sesión con acceso a los libros. Tabla de `fourier.html`, catálogo y nota de convenciones actualizados. Con esto no quedan puntos [PDF].

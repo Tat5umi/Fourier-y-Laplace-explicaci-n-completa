@@ -3,13 +3,11 @@
 <meta name="theme-color" content="#f5f7fa" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0e1726" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png"><link rel="manifest" href="assets/site.webmanifest">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=STIX+Two+Text:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&display=swap">
 <title>Ecuaciones en derivadas parciales — Fourier y Laplace</title>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
-<link rel="stylesheet" href="assets/style.css"><script src="assets/common.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/contrib/auto-render.min.js"></script>
+<link rel="stylesheet" href="assets/fuentes.css"><link rel="stylesheet" href="assets/tokens.css"><link rel="stylesheet" href="assets/style.css"><script src="assets/common.js"></script>
 
 </head><body><main>
 
@@ -73,7 +71,7 @@ $$u(x,t)=\frac{f(x-ct)+f(x+ct)}{2}.$$
 
 <h2 id="placa">5. Calor en una placa: píntala y mira cómo se enfría</h2>
 <p>En una placa periódica (un toro), la transformada de Fourier 2D diagonaliza el laplaciano: cada modo $e^{i(k_xx+k_yy)}$ decae como $e^{-\kappa(k_x^2+k_y^2)t}$. La simulación hace exactamente eso en cada cuadro: FFT 2D, multiplicar, FFT inversa. Arrastra sobre la placa para calentarla.</p>
-<div class="lab"><span class="lbl">Laboratorio 2D interactivo</span>
+<div class="lab" data-conv="angular"><span class="lbl">Laboratorio 2D interactivo</span>
   <div class="grid2"><canvas id="plate" style="height:300px;cursor:crosshair"></canvas><canvas id="plateF" style="height:300px"></canvas></div>
   <div class="controls">
     <label>Difusividad $\kappa$ <input type="range" id="pk" min="0.05" max="2" step="0.05" value="0.6"><output></output></label>
@@ -90,7 +88,7 @@ $$u(r,\theta)=\sum_{n\in\Z}c_n\,r^{|n|}e^{in\theta}=\frac{1}{2\pi}\int_{-\pi}^{\
 <div class="lab"><span class="lbl">Laboratorio 3D animado</span>
   <canvas id="pd3" class="v3d"></canvas>
   <div class="controls">
-    <label>Temperatura en el borde <select id="pdg"><option value="spot" selected>Un punto caliente que gira</option><option value="cos3">$\cos3\theta$</option><option value="half">Mitad caliente, mitad fría</option><option value="rand">Aleatoria suave</option></select></label>
+    <label>Temperatura en el borde <select id="pdg"><option value="spot" selected>Un punto caliente que gira</option><option value="cos3">cos 3θ</option><option value="half">Mitad caliente, mitad fría</option><option value="rand">Aleatoria suave</option></select></label>
   </div>
   <div class="readout" id="pdread"></div>
 </div>

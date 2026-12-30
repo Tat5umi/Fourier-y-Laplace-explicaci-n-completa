@@ -19,7 +19,7 @@ export const POTENCIAS: Unit = {
     concepts: ['serie de potencias', 'radio e intervalo de convergencia', 'función analítica real', 'serie de Taylor', 'suma de Abel'],
     results: ['lema de Abel', 'existencia del radio de convergencia', 'radio por el cociente', 'continuidad y derivabilidad de la suma', 'unicidad de los coeficientes', 'convergencia de la serie de Taylor con derivadas acotadas por Mⁿ', 'teorema del límite de Abel'],
     proofs: ['lema de Abel', 'existencia del radio', 'derivación término a término', 'convergencia de Taylor', 'teorema de Abel'],
-    enables: ['funciones elementales (exp, sin, cos, log, arctan)', 'variable compleja (funciones analíticas)', 'sumabilidad de Abel y núcleo de Poisson', 'soluciones de EDO por series'],
+    enables: ['funciones elementales (exp, sen, cos, log, arctan)', 'variable compleja (funciones analíticas)', 'sumabilidad de Abel y núcleo de Poisson', 'soluciones de EDO por series'],
   },
   notation: ['Por traslación basta $x_0=0$. Se escribe $R\\in[0,\\infty]$ para el radio de convergencia.'],
   definitions: [

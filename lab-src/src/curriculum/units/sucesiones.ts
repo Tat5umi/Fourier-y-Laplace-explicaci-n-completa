@@ -153,7 +153,7 @@ export const SUCESIONES: Unit = {
         { text: 'aₙ = (−1)ⁿ', correct: false, feedback: '|aₙ₊₁ − aₙ| = 2 para todo n.' },
         { text: 'aₙ = 1 + 1/2 + … + 1/n', correct: false, feedback: 'H₂ₙ − Hₙ ≥ 1/2: diferencias consecutivas pequeñas no bastan.' },
         { text: 'aₙ = 1 + 1/4 + … + 1/n²', correct: true, feedback: 'Telescópica: |sₘ − sₙ| < 1/n.' },
-        { text: 'aₙ = sin(n)/n', correct: true, feedback: '|aₙ| ≤ 1/n → 0: converge, luego es de Cauchy.' }] },
+        { text: 'aₙ = sen(n)/n', correct: true, feedback: '|aₙ| ≤ 1/n → 0: converge, luego es de Cauchy.' }] },
       hints: ['En ℝ, Cauchy ⇔ convergente.', 'Para la armónica compara H₂ₙ con Hₙ.'], solution: ['Son de Cauchy exactamente las convergentes: $1/n$, $\\sum 1/k^2$ y $\\sin n/n$. $(-1)^n$ y $H_n$ no.'] },
     { id: 's-e4', skill: 'demostracion', difficulty: 3, prompt: 'Ordena los pasos de la prueba de que una sucesión creciente y acotada converge.',
       check: { type: 'orden', steps: [

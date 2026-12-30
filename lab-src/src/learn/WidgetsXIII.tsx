@@ -58,7 +58,7 @@ export function InversionWidget() {
       <Plot ariaLabel="error por método y función" height={360} data={INV_METHODS.map((m, i) => ({
         type: 'bar', name: m.label, x: table.map((r) => INV_FAMILIES.find((q) => q.id === r.fam)!.label),
         y: table.map((r) => (Number.isFinite(r.errs[m.id]) ? r.errs[m.id] : null)), marker: { color: [t.c1, t.c2, t.c3, t.c4][i] } }))}
-        layout={{ barmode: 'group', legend: { orientation: 'h', y: 1.02, yanchor: 'bottom', x: 0, font: { size: 11 } }, margin: { l: 56, r: 14, t: 64, b: 70 }, xaxis: { tickangle: -30, automargin: true }, yaxis: { type: 'log', title: 'error máximo', exponentformat: 'power' } }} />
+        layout={{ barmode: 'group', legend: { orientation: 'h', y: 1.02, yanchor: 'bottom', x: 0, font: { size: 12 } }, margin: { l: 56, r: 14, t: 64, b: 70 }, xaxis: { tickangle: -30, automargin: true }, yaxis: { type: 'log', title: 'error máximo', exponentformat: 'power' } }} />
       <Md>{'Error máximo en cuatro instantes por función (en negrita, el menor de cada fila). Con ruido, cada valor de $F$ se multiplica por $1+\\varepsilon g$ con $g$ gaussiana (media de tres semillas). «No aplica» significa que el método produjo valores no finitos: para $e^{-s}/s$, $F$ no tiende a $0$ a la izquierda y el contorno de Talbot viola su hipótesis.'}</Md>
       <ul className="note">{INV_FAMILIES.map((q) => <li key={q.id}><Tex tex={`F=${q.Ftex}`} />: <Md as="span">{q.note}</Md></li>)}</ul>
     </div>

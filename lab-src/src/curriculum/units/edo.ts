@@ -2,14 +2,14 @@ import type { Unit, Ref } from '../types';
 import { EXTERNAL } from '../books';
 
 const BO = (where: string, page: string, covers: string, role: Ref['role'] = 'principal', difference?: string): Ref => ({ book: 'boyce', where, page, covers, verified: 'texto', role, difference });
-const OCR = 'Boyce es un PDF escaneado: las páginas citadas se leyeron por OCR en esta sesión.';
+const OCR = 'Boyce es un PDF escaneado: las páginas citadas se leyeron por OCR (página del PDF = página impresa).';
 
 export const EDO: Unit = {
   id: 'edo', concept: 'edo', block: 'X', title: 'EDO: existencia, unicidad y estabilidad',
   motivation: [
     'Antes de aplicar Laplace (o cualquier método) a un problema de valor inicial $y\'=f(t,y)$, $y(t_0)=y_0$, hay que saber que **existe** una solución, que es **única** y que **depende continuamente** de los datos: si no, «la» solución calculada podría ser una entre varias, o no representar nada físico.',
-    'La herramienta es la que ya conocemos: escribir el problema como ecuación integral $y(t)=y_0+\\int_{t_0}^tf(s,y(s))ds$ y aplicar el **teorema del punto fijo de Banach** en el espacio completo de funciones continuas. La condición clave es que $f$ sea Lipschitz en $y$; sin ella puede haber varias soluciones ($y\'=\\sqrt{|y|}$), y sin crecimiento lineal la solución puede explotar en tiempo finito ($y\'=y^2$).',
-    'Para sistemas lineales $x\'=Ax+b(t)$ la solución es global y explícita: $x(t)=e^{tA}x_0+\\int_0^te^{(t-\\tau)A}b(\\tau)d\\tau$. Su estabilidad la deciden los autovalores de $A$, y la prueba más limpia usa la unidad de Bromwich: $e^{tA}=\\mathcal L^{-1}[(sI-A)^{-1}]$.',
+    'La herramienta es la que ya conocemos: escribir el problema como ecuación integral $y(t)=y_0+\\int_{t_0}^tf(s,y(s))\\dd s$ y aplicar el **teorema del punto fijo de Banach** en el espacio completo de funciones continuas. La condición clave es que $f$ sea Lipschitz en $y$; sin ella puede haber varias soluciones ($y\'=\\sqrt{|y|}$), y sin crecimiento lineal la solución puede explotar en tiempo finito ($y\'=y^2$).',
+    'Para sistemas lineales $x\'=Ax+b(t)$ la solución es global y explícita: $x(t)=e^{tA}x_0+\\int_0^te^{(t-\\tau)A}b(\\tau)\\dd\\tau$. Su estabilidad la deciden los autovalores de $A$, y la prueba más limpia usa la unidad de Bromwich: $e^{tA}=\\mathcal L^{-1}[(sI-A)^{-1}]$.',
   ],
   prereqs: [
     { id: 'completitud', why: 'Espacios completos y teorema del punto fijo de Banach.' },
@@ -26,19 +26,19 @@ export const EDO: Unit = {
   },
   notation: ['$|\\cdot|$ es una norma en $\\mathbb R^n$; $\\|A\\|$ la norma de operador. $C(I;\\mathbb R^n)$ con $\\|y\\|_\\infty$ es completo. $e^{tA}=\\sum_k\\frac{t^kA^k}{k!}$.'],
   definitions: [
-    { id: 'edo-pvi', name: 'Problema de valor inicial; condición de Lipschitz', statement: 'Dados $f:[t_0-a,t_0+a]\\times\\mathbb R^n\\to\\mathbb R^n$ continua e $y_0\\in\\mathbb R^n$, una **solución** de $y\'=f(t,y)$, $y(t_0)=y_0$ en un intervalo $I\\ni t_0$ es $y\\in C^1(I)$ que cumple ambas. $f$ es **Lipschitz en $y$** si $|f(t,y)-f(t,z)|\\le L|y-z|$.', interpretation: ['Si $f$ es continua, $y$ es solución ⇔ $y$ es continua y $y(t)=y_0+\\int_{t_0}^tf(s,y(s))ds$ (teorema fundamental).', 'Si $\\partial f/\\partial y$ es continua en un compacto convexo, $f$ es Lipschitz allí (valor medio).'], refs: [BO('cap. 2, §2.11', '111–112', 'reducción al problema y′ = f(x, y), y(0) = 0 y forma integral', 'principal', OCR)] },
+    { id: 'edo-pvi', name: 'Problema de valor inicial; condición de Lipschitz', statement: 'Dados $f:[t_0-a,t_0+a]\\times\\mathbb R^n\\to\\mathbb R^n$ continua e $y_0\\in\\mathbb R^n$, una **solución** de $y\'=f(t,y)$, $y(t_0)=y_0$ en un intervalo $I\\ni t_0$ es $y\\in C^1(I)$ que cumple ambas. $f$ es **Lipschitz en $y$** si $|f(t,y)-f(t,z)|\\le L|y-z|$.', interpretation: ['Si $f$ es continua, $y$ es solución ⇔ $y$ es continua y $y(t)=y_0+\\int_{t_0}^tf(s,y(s))\\dd s$ (teorema fundamental).', 'Si $\\partial f/\\partial y$ es continua en un compacto convexo, $f$ es Lipschitz allí (valor medio).'], refs: [BO('cap. 2, §2.11', '111–112', 'reducción al problema y′ = f(x, y), y(0) = 0 y forma integral', 'principal', OCR)] },
   ],
   theorems: [
-    { id: 'edo-picard', kind: 'teorema', name: 'Teorema de Picard–Lindelöf', provenance: 'libro', statement: '(Global) Si $f$ es continua en $[t_0-a,t_0+a]\\times\\mathbb R^n$ y Lipschitz en $y$ con constante $L$, el problema tiene una única solución en todo $[t_0-a,t_0+a]$, y las iteraciones de Picard $y_{k+1}(t)=y_0+\\int_{t_0}^tf(s,y_k(s))ds$ convergen uniformemente a ella. (Local) Si $f$ y $\\partial f/\\partial y$ son continuas en un rectángulo $|t-t_0|\\le a$, $|y-y_0|\\le b$, hay solución única en $|t-t_0|\\le h=\\min(a,b/M)$, $M=\\max|f|$.', hypotheses: ['$f$ continua', 'Lipschitz en $y$'], conclusion: 'existe una única solución', uses: ['cmp-banach', 'cmp-C', 'ri-tfc1', 'ri-tfc2', 'edo-pvi'],
-      proof: { goal: 'Ver que $T y(t)=y_0+\\int_{t_0}^tf(s,y(s))ds$ es una contracción en un espacio completo.', strategy: 'Norma ponderada de Bielecki $\\|y\\|_L=\\sup e^{-2L|t-t_0|}|y(t)|$, equivalente a la uniforme.',
+    { id: 'edo-picard', kind: 'teorema', name: 'Teorema de Picard–Lindelöf', provenance: 'libro', statement: '(Global) Si $f$ es continua en $[t_0-a,t_0+a]\\times\\mathbb R^n$ y Lipschitz en $y$ con constante $L$, el problema tiene una única solución en todo $[t_0-a,t_0+a]$, y las iteraciones de Picard $y_{k+1}(t)=y_0+\\int_{t_0}^tf(s,y_k(s))\\dd s$ convergen uniformemente a ella. (Local) Si $f$ y $\\partial f/\\partial y$ son continuas en un rectángulo $|t-t_0|\\le a$, $|y-y_0|\\le b$, hay solución única en $|t-t_0|\\le h=\\min(a,b/M)$, $M=\\max|f|$.', hypotheses: ['$f$ continua', 'Lipschitz en $y$'], conclusion: 'existe una única solución', uses: ['cmp-banach', 'cmp-C', 'ri-tfc1', 'ri-tfc2', 'edo-pvi'],
+      proof: { goal: 'Ver que $T y(t)=y_0+\\int_{t_0}^tf(s,y(s))\\dd s$ es una contracción en un espacio completo.', strategy: 'Norma ponderada de Bielecki $\\|y\\|_L=\\sup e^{-2L|t-t_0|}|y(t)|$, equivalente a la uniforme.',
         steps: [
           { claim: '$T$ envía $C(I)$ en $C(I)$, y sus puntos fijos son exactamente las soluciones.', justification: 'Teorema fundamental del cálculo (en cada componente).', uses: ['ri-tfc1', 'ri-tfc2'] },
-          { claim: '$|Ty(t)-Tz(t)|\\le L\\left|\\int_{t_0}^t|y-z|ds\\right|\\le L\\|y-z\\|_L\\left|\\int_{t_0}^te^{2L|s-t_0|}ds\\right|\\le\\frac12e^{2L|t-t_0|}\\|y-z\\|_L$.', justification: 'Lipschitz y cálculo de la integral.', hintTech: '$\\int_0^\\tau e^{2Ls}ds=\\frac{e^{2L\\tau}-1}{2L}$.' },
+          { claim: '$|Ty(t)-Tz(t)|\\le L\\left|\\int_{t_0}^t|y-z|\\dd s\\right|\\le L\\|y-z\\|_L\\left|\\int_{t_0}^te^{2L|s-t_0|}\\dd s\\right|\\le\\frac12e^{2L|t-t_0|}\\|y-z\\|_L$.', justification: 'Lipschitz y cálculo de la integral.', hintTech: '$\\int_0^\\tau e^{2Ls}\\dd s=\\frac{e^{2L\\tau}-1}{2L}$.' },
           { claim: 'Así $\\|Ty-Tz\\|_L\\le\\frac12\\|y-z\\|_L$: contracción en $(C(I),\\|\\cdot\\|_L)$, que es completo (norma equivalente a la uniforme).', justification: 'Completitud de $C(I)$.', uses: ['cmp-C'] },
           { claim: 'Por Banach, existe un único punto fijo y las iteraciones convergen. Versión local: se aplica lo anterior a la restricción de $f$ al rectángulo, en el intervalo $h$, donde las iteraciones no salen del rectángulo porque $|Ty-y_0|\\le M|t-t_0|\\le b$.', justification: 'Punto fijo de Banach.', uses: ['cmp-banach'] },
         ], conclusion: 'La norma ponderada evita restringir el intervalo: con la norma uniforme sólo se obtiene una contracción si $La<1$.' },
       refs: [BO('cap. 2, §2.11, teorema 2.11.1', '112–116', 'existencia y unicidad para y′ = f(x, y) con f y ∂f/∂y continuas, por aproximaciones sucesivas', 'principal', 'Boyce prueba el caso escalar local con las iteraciones de Picard y una serie mayorante; la prueba con el punto fijo de Banach y la norma de Bielecki es del laboratorio. ' + OCR)] },
-    { id: 'edo-gronwall', kind: 'teorema', name: 'Desigualdad de Grönwall y dependencia continua', provenance: 'laboratorio', statement: 'Si $u\\ge0$ es continua y $u(t)\\le C+L\\int_{t_0}^tu(s)ds$ para $t\\ge t_0$, entonces $u(t)\\le Ce^{L(t-t_0)}$. En consecuencia, si $f$ es $L$-Lipschitz, dos soluciones con datos $y_0$, $z_0$ cumplen $|y(t)-z(t)|\\le|y_0-z_0|e^{L|t-t_0|}$.', hypotheses: ['$u\\ge0$ continua'], conclusion: '$u\\le Ce^{L(t-t_0)}$', uses: ['d-monotonia', 'ri-tfc1'],
+    { id: 'edo-gronwall', kind: 'teorema', name: 'Desigualdad de Grönwall y dependencia continua', provenance: 'laboratorio', statement: 'Si $u\\ge0$ es continua y $u(t)\\le C+L\\int_{t_0}^tu(s)\\dd s$ para $t\\ge t_0$, entonces $u(t)\\le Ce^{L(t-t_0)}$. En consecuencia, si $f$ es $L$-Lipschitz, dos soluciones con datos $y_0$, $z_0$ cumplen $|y(t)-z(t)|\\le|y_0-z_0|e^{L|t-t_0|}$.', hypotheses: ['$u\\ge0$ continua'], conclusion: '$u\\le Ce^{L(t-t_0)}$', uses: ['d-monotonia', 'ri-tfc1'],
       proof: { goal: 'Factor integrante para la desigualdad integral.', strategy: 'Estudiar $R(t)=C+L\\int_{t_0}^tu$.',
         steps: [
           { claim: '$R\'(t)=Lu(t)\\le LR(t)$.', justification: 'Teorema fundamental e hipótesis.', uses: ['ri-tfc1'] },
@@ -53,15 +53,15 @@ export const EDO: Unit = {
           { claim: 'La aplicación $x_0\\mapsto x(\\cdot)$ (homogéneo) es lineal e inyectiva (unicidad) y sobre el espacio de soluciones: dimensión $n$. $n$ soluciones son independientes ⇔ sus valores en un $t_0$ lo son ⇔ $W(t_0)\\ne0$.', justification: 'Superposición y unicidad.' },
         ], conclusion: 'En los lineales no hay explosión en tiempo finito: el crecimiento es a lo sumo exponencial (Grönwall).' },
       refs: [BO('cap. 7, §7.4, teoremas 7.4.1–7.4.2', '383–385', 'teoría básica de sistemas lineales; principio de superposición y conjunto fundamental', 'principal', OCR)] },
-    { id: 'edo-exponencial', kind: 'teorema', name: 'Exponencial de una matriz y variación de parámetros', provenance: 'laboratorio', statement: 'Para $A$ constante, $e^{tA}=\\sum_k\\frac{t^kA^k}{k!}$ converge absolutamente, $\\frac d{dt}e^{tA}=Ae^{tA}$, $e^{(t+s)A}=e^{tA}e^{sA}$, y la solución de $x\'=Ax+b(t)$, $x(0)=x_0$ es $x(t)=e^{tA}x_0+\\int_0^te^{(t-\\tau)A}b(\\tau)d\\tau$. En Laplace: $X(s)=(sI-A)^{-1}(x_0+B(s))$, y $e^{tA}=\\mathcal L^{-1}[(sI-A)^{-1}]$.', hypotheses: ['$A$ constante', '$b$ continua'], conclusion: 'fórmula de variación de parámetros', uses: ['nor-series', 'p-derivada', 'lp-convolucion', 'ld-reglas'],
+    { id: 'edo-exponencial', kind: 'teorema', name: 'Exponencial de una matriz y variación de parámetros', provenance: 'laboratorio', statement: 'Para $A$ constante, $e^{tA}=\\sum_k\\frac{t^kA^k}{k!}$ converge absolutamente, $\\frac{\\dd}{\\dd t}e^{tA}=Ae^{tA}$, $e^{(t+s)A}=e^{tA}e^{sA}$, y la solución de $x\'=Ax+b(t)$, $x(0)=x_0$ es $x(t)=e^{tA}x_0+\\int_0^te^{(t-\\tau)A}b(\\tau)\\dd\\tau$. En Laplace: $X(s)=(sI-A)^{-1}(x_0+B(s))$, y $e^{tA}=\\mathcal L^{-1}[(sI-A)^{-1}]$.', hypotheses: ['$A$ constante', '$b$ continua'], conclusion: 'fórmula de variación de parámetros', uses: ['nor-series', 'p-derivada', 'lp-convolucion', 'ld-reglas'],
       proof: { goal: 'Serie absolutamente convergente en el espacio de Banach de matrices.', strategy: '$\\|A^k\\|\\le\\|A\\|^k$.',
         steps: [
           { claim: '$\\sum\\frac{|t|^k\\|A\\|^k}{k!}=e^{|t|\\|A\\|}<\\infty$: la serie converge absolutamente (y uniformemente en $t$ acotado).', justification: 'Series absolutamente convergentes en Banach.', uses: ['nor-series'] },
-          { claim: 'Derivando término a término (serie de potencias en $t$ con coeficientes matriciales): $\\frac d{dt}e^{tA}=Ae^{tA}$; y $e^{tA}e^{sA}=e^{(t+s)A}$ por el producto de Cauchy (porque $tA$ y $sA$ conmutan).', justification: 'Derivación de series de potencias.', uses: ['p-derivada'] },
+          { claim: 'Derivando término a término (serie de potencias en $t$ con coeficientes matriciales): $\\frac{\\dd}{\\dd t}e^{tA}=Ae^{tA}$; y $e^{tA}e^{sA}=e^{(t+s)A}$ por el producto de Cauchy (porque $tA$ y $sA$ conmutan).', justification: 'Derivación de series de potencias.', uses: ['p-derivada'] },
           { claim: 'La fórmula de $x$ cumple la ecuación (derivada de la integral con regla de Leibniz) y la condición inicial; por unicidad es la solución.', justification: 'Cálculo directo y unicidad.' },
           { claim: 'Transformando $x\'=Ax+b$: $sX-x_0=AX+B$; como $e^{tA}$ es de orden exponencial $\\|A\\|$ y cumple la misma ecuación con $x_0=I$, $\\mathcal L[e^{tA}]=(sI-A)^{-1}$ (para $\\operatorname{Re}s>\\|A\\|$).', justification: 'Regla de la derivada y teorema de convolución.', uses: ['ld-reglas', 'lp-convolucion'] },
         ], conclusion: 'Variación de parámetros = convolución con la respuesta al impulso $e^{tA}$.' },
-      refs: [BO('cap. 7, §7.5 y §7.8–7.9', '388–428', 'sistemas homogéneos con coeficientes constantes, matrices fundamentales y exponencial, sistemas no homogéneos', 'complementaria', 'Leído por el índice (salvo el arranque de §7.5, p. 388, por OCR).')] },
+      refs: [{ ...BO('cap. 7, §7.5 y §7.8–7.9', '388–398, 413–427', 'sistemas homogéneos con coeficientes constantes, matrices fundamentales y exponencial, sistemas no homogéneos', 'complementaria', 'Boyce define $e^{tA}$ por la serie, afirma sin prueba que converge y la deriva término a término (p. 417); la ley $e^{(t+s)A}=e^{tA}e^{sA}$ y la fórmula con $e^{(t-\\tau)A}$ quedan como problemas (12 de §7.8 y 17 de §7.9). De Laplace sólo dice que sirve para estos sistemas (p. 426). ' + OCR), support: 'deriva' }] },
     { id: 'edo-estabilidad', kind: 'teorema', name: 'Estabilidad de x′ = Ax por los autovalores', provenance: 'laboratorio', statement: 'Sea $\\mu=\\max\\operatorname{Re}\\lambda$ sobre los autovalores de $A$. Para todo $\\varepsilon>0$ existe $C$ con $\\|e^{tA}\\|\\le Ce^{(\\mu+\\varepsilon)t}$ para $t\\ge0$. Por tanto: si $\\mu<0$, todas las soluciones tienden a $0$ exponencialmente (estabilidad asintótica); si algún autovalor tiene $\\operatorname{Re}\\lambda>0$, hay soluciones que crecen exponencialmente.', hypotheses: ['$A$ constante'], conclusion: 'estabilidad ⇔ espectro en $\\operatorname{Re}\\lambda<0$', uses: ['edo-exponencial', 'br-residuos'],
       proof: { goal: 'Escribir $e^{tA}$ como suma de residuos de $e^{st}(sI-A)^{-1}$.', strategy: 'Las entradas de $(sI-A)^{-1}$ son racionales propias con polos en los autovalores (regla de Cramer).',
         steps: [
@@ -111,7 +111,7 @@ export const EDO: Unit = {
       hints: ['¿Qué teorema de punto fijo conoces?', 'Luego piensa en qué espacio vive la incógnita.'], solution: ['Para aplicar Banach en $C(I)$.'] },
     { id: 'edo-e2', skill: 'definicion', difficulty: 2, prompt: 'Marca las funciones $f(y)$ globalmente Lipschitz en $\\mathbb R$.',
       check: { type: 'multiple', options: [
-        { text: 'sin y', correct: true, feedback: 'L = 1.' },
+        { text: 'sen y', correct: true, feedback: 'L = 1.' },
         { text: '3y + 2', correct: true, feedback: 'L = 3.' },
         { text: 'y²', correct: false, feedback: 'Sólo localmente.' },
         { text: '√|y|', correct: false, feedback: 'Ni siquiera localmente en 0.' },
@@ -131,7 +131,7 @@ export const EDO: Unit = {
       check: { type: 'opcion', options: [
         { text: 'y′ = √|y|', correct: true, feedback: 'No es Lipschitz en 0.' },
         { text: 'y′ = y', correct: false, feedback: 'Lipschitz: única (y = 0).' },
-        { text: 'y′ = sin y', correct: false, feedback: 'Lipschitz.' },
+        { text: 'y′ = sen y', correct: false, feedback: 'Lipschitz.' },
         { text: 'y′ = y²', correct: false, feedback: 'Localmente Lipschitz: única.' }] },
       hints: ['Busca una f no Lipschitz.', 'Error = e − suma parcial = Σ_{j≥5} 1/j!.'], solution: ['$y\'=\\sqrt{|y|}$.'] },
     { id: 'edo-e6', skill: 'computacional', difficulty: 3, prompt: 'En el experimento, para $y\'=y$ con $y(0)=1$, la iteración $k=4$ en $t=1$ vale $\\sum_{j\\le4}\\frac1{j!}$. Calcula su error respecto de $e$.',
@@ -151,8 +151,8 @@ export const EDO: Unit = {
     '**Sistemas:** estabilidad = autovalores (polos) en el semiplano izquierdo, igual que en la página de sistemas.',
   ],
   refs: [
-    BO('cap. 2, §2.11', '111–120', 'teorema de existencia y unicidad por aproximaciones sucesivas', 'principal', OCR),
-    BO('cap. 7, §7.4–7.9 y cap. 9, §9.1–9.3', '383–428, 473–507', 'sistemas lineales y estabilidad', 'complementaria', 'Las páginas 383–385 y 495 se leyeron por OCR; el resto, por el índice.'),
+    BO('cap. 2, §2.11', '111–117', 'teorema de existencia y unicidad por aproximaciones sucesivas', 'principal', OCR),
+    BO('cap. 7, §7.4–7.9 y cap. 9, §9.1–9.3', '383–427, 473–507', 'sistemas lineales y estabilidad', 'complementaria', OCR),
     { book: 'externa', citation: 'G. Teschl, Ordinary Differential Equations and Dynamical Systems, AMS 2012', where: 'caps. 2–3', covers: 'Picard–Lindelöf, Grönwall, sistemas lineales y exponencial de matrices', verified: 'externa', role: 'complementaria' },
   ],
 };

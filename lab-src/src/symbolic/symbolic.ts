@@ -6,14 +6,14 @@
  * como un resultado.
  */
 import nerdamer from 'nerdamer';
-import { math, compileComplex } from '../core/expr';
+import { math, compileComplex, enIngles } from '../core/expr';
 import { horner } from '../numeric/roots';
 
 export interface SymResult { ok: boolean; text?: string; tex?: string; reason?: string }
 
 /** Adapta la sintaxis de math.js a Nerdamer (u/H → heaviside). */
 export function toNerdamer(src: string): string {
-  return src.replace(/\b(u|H)\s*\(/g, 'heaviside(').replace(/\bln\s*\(/g, 'log(');
+  return enIngles(src).replace(/\b(u|H)\s*\(/g, 'heaviside(').replace(/\bln\s*\(/g, 'log(');
 }
 
 const UNSUPPORTED = /\b(rect|tri|sinc|sgn|sign|abs|floor|ceil|round|mod|erf|erfc|gamma|besselj|max|min)\s*\(|\?|<|>|==/;

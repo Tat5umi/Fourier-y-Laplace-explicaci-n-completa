@@ -38,7 +38,7 @@ export const FORMAL_STATUS_LABEL: Record<FormalStatus, string> = {
   ausente: 'Sin formalizar en Mathlib',
 };
 
-const CONV_F = 'Mathlib usa la misma convención que el laboratorio: $\\hat f(\\xi)=\\int f(x)e^{-2\\pi i x\\xi}dx$ (`Real.fourier_eq`).';
+const CONV_F = 'Mathlib usa la misma convención que el laboratorio: $\\hat f(\\xi)=\\int f(x)e^{-2\\pi i x\\xi}\\dd x$ (`Real.fourier_eq`).';
 const BOCHNER0 = 'En Mathlib la integral de una función no integrable vale $0$ por convención; por eso algunos enunciados no piden integrabilidad: para $f\\in L^1$ dicen lo mismo que el laboratorio.';
 const CIRCULO = 'En el círculo, Mathlib trabaja en `AddCircle T` con la medida de Haar normalizada a masa $1$ (equivale al factor $\\frac1{2\\pi}$ del laboratorio).';
 
@@ -47,7 +47,7 @@ export const FORMAL: Record<string, Formal> = {
   'tf-basicas': { status: 'mathlib-parcial', decls: ['Real.norm_fourier_le_integral_norm', 'VectorFourier.fourierIntegral_continuous'],
     diferencias: [CONV_F, 'Mathlib da la cota $|\\hat f(\\xi)|\\le\\|f\\|_1$ y la continuidad; la continuidad *uniforme* no está en estos enunciados.'] },
   'tf-rl': { status: 'mathlib', decls: ['Real.zero_at_infty_fourier'], diferencias: [BOCHNER0, 'El límite se expresa con el filtro `cocompact ℝ` (es decir, $|\\xi|\\to\\infty$).'] },
-  'tf-integral-gauss': { status: 'mathlib', decls: ['integral_gaussian'], diferencias: ['Mathlib: $\\int e^{-bx^2}dx=\\sqrt{\\pi/b}$; con $b=\\pi$ da $1$. La prueba de Mathlib no es la del laboratorio.'] },
+  'tf-integral-gauss': { status: 'mathlib', decls: ['integral_gaussian'], diferencias: ['Mathlib: $\\int e^{-bx^2}\\dd x=\\sqrt{\\pi/b}$; con $b=\\pi$ da $1$. La prueba de Mathlib no es la del laboratorio.'] },
   'tf-gauss': { status: 'mathlib', decls: ['fourier_gaussian_pi'], diferencias: ['Mathlib trata la familia $e^{-\\pi b x^2}$ con $b\\in\\mathbb C$, $\\operatorname{Re}b>0$; $b=1$ es el enunciado del laboratorio y $b=1/\\delta$ da el núcleo dilatado.'] },
   'tf-convolucion': { status: 'mathlib-parcial', decls: ['Real.fourier_mul_convolution_eq'],
     diferencias: ['Enlazamos sólo $\\widehat{f*g}=\\hat f\\,\\hat g$ para $f,g\\in L^1$; que $f*g\\in L^1$ con $\\|f*g\\|_1\\le\\|f\\|_1\\|g\\|_1$ no está en este enlace.'] },

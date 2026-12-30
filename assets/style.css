@@ -4,30 +4,13 @@
    Prusia, lápiz rojo para lo que hay que mirar. En oscuro: pizarra.
    Tipografía: STIX Two Text (la misma familia de las fórmulas)
    para leer; IBM Plex Sans para controles y navegación.
+   Colores y familias: assets/tokens.css, que se carga antes.
    ========================================================== */
-:root{
-  --paper:#f5f7fa; --sheet:#ffffff; --ink:#14213d; --ink-2:#3d4a66; --muted:#6b7590;
-  --rule:#dfe4ec; --grid:#e8ecf2; --axis:#a7b0c2;
-  --accent:#1f4e8c; --accent-soft:#e6eef8; --pencil:#c0392b;
-  --c1:#1f4e8c; --c2:#c0392b; --c3:#2e7d5b; --c4:#6a4c93; --c5:#b03a74;
-  --codebg:#eef2f7; --thm:#1f4e8c; --def:#2e7d5b; --ej:#b5651d; --warn:#a15c00;
-  --bg:var(--paper); --card:var(--sheet); --fg:var(--ink); --line:var(--rule);
-  --serif:"STIX Two Text","STIX Two Math","Cambria","Georgia",serif;
-  --sans:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
-  --measure:70ch;
-}
-@media (prefers-color-scheme: dark){
-  :root{ --paper:#0e1726; --sheet:#132036; --ink:#e7ecf4; --ink-2:#b9c3d6; --muted:#8d99b3;
-    --rule:#24324d; --grid:#1b2840; --axis:#4a5a7a;
-    --accent:#8db7ff; --accent-soft:#16284a; --pencil:#ff7a68;
-    --c1:#8db7ff; --c2:#ff7a68; --c3:#6fd3a0; --c4:#c3a6ff; --c5:#ff8fc4;
-    --codebg:#18263f; --thm:#8db7ff; --def:#6fd3a0; --ej:#f0a35e; --warn:#f3c26b; }
-}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:72px;-webkit-text-size-adjust:100%}
 @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
-body{margin:0;background:var(--bg);color:var(--fg);font:18px/1.7 var(--serif);font-kerning:normal;font-variant-numeric:oldstyle-nums proportional-nums}
-::selection{background:color-mix(in srgb,var(--accent) 22%,transparent)}
+body{margin:0;background:var(--bg);color:var(--fg);font:var(--lectura) var(--serif);font-kerning:normal;font-variant-numeric:oldstyle-nums proportional-nums}
+::selection{color:var(--ink);background:color-mix(in srgb,var(--accent) 22%,transparent)}
 a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:3px}
 a:hover{text-decoration-thickness:2px}
 :focus-visible{outline:2px solid var(--pencil);outline-offset:3px;border-radius:3px}
@@ -121,8 +104,12 @@ table{width:100%;border-collapse:collapse;font-size:.95rem;margin:12px 0;font-va
 th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
 th{font:600 .8rem var(--sans);color:var(--muted);border-bottom:1.5px solid var(--fg)}
 .tablewrap{overflow-x:auto;margin:12px 0}
-.tag{display:inline-block;font:500 .74rem var(--sans);padding:2px 9px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
-code{font-size:.85em;background:var(--codebg);padding:1px 5px;border-radius:4px}
+.tag{display:inline-block;font:500 .75rem var(--sans);padding:2px 9px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+a.conv{display:inline-block;font:500 .75rem/1.5 var(--sans);font-style:normal;padding:0 8px;border-radius:999px;border:1px solid var(--line);color:var(--ink-2);text-decoration:none;white-space:nowrap;vertical-align:middle}
+div[data-conv]:not([class])>a.conv{display:block;width:fit-content;margin:-.5em auto 1.1em}
+a.conv:hover,a.conv:focus-visible{border-color:var(--accent);color:var(--accent)}
+small{font-size:max(.85em,var(--min))}
+code{font-size:max(.85em,var(--min));background:var(--codebg);padding:1px 5px;border-radius:4px}
 .step{display:none}.step.show{display:block;animation:fade .35s ease-out}
 @keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1}}
 .stepbar{display:flex;gap:10px;margin-top:12px}
