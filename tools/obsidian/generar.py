@@ -293,8 +293,8 @@ pend = '''# Pendientes (de la auditoría de la fase 1)
 - [x] Marsden–Hoffman: corregido a 1998, Addison-Wesley Iberoamericana.
 - [ ] Schiff: año y serie sin verificar.
 - [x] `fourier.html:39`: quitado Kreyszig (su transformada de Fourier está en el vol. 2).
-- [ ] Boyce: citas `texto` fuera de las páginas leídas por OCR.
-- [ ] Marsden, `den-arzela`: cita `texto` en un libro con acceso por OCR.
+- [x] Boyce: citas `texto` ajustadas a las páginas leídas; las demás van por el índice.
+- [x] Marsden, `den-arzela`: sus páginas constan como leídas por OCR; falta releerlas con el PDF.
 - [x] README: son 29 obras en 24 fichas (una es de notas de clase); las cuenta el catálogo.
 - [x] Completar el año y la editorial en el catálogo (ver las fichas de libro).
 - [ ] Fuentes externas: separar «consultada» de «no comprobada»; DOI sólo si se verifican.

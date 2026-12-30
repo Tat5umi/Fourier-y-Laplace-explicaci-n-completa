@@ -7116,7 +7116,7 @@
        "book": "boyce",
        "where": "cap. 7, §7.5 y §7.8–7.9",
        "page": "388–428",
-       "verified": "texto",
+       "verified": "indice",
        "support": "relacionado",
        "citation": null
       }
@@ -7163,7 +7163,7 @@
     {
      "book": "boyce",
      "where": "cap. 2, §2.11",
-     "page": "111–120",
+     "page": "111–117",
      "verified": "texto",
      "support": "contexto",
      "citation": null,
@@ -7173,7 +7173,7 @@
      "book": "boyce",
      "where": "cap. 7, §7.4–7.9 y cap. 9, §9.1–9.3",
      "page": "383–428, 473–507",
-     "verified": "texto",
+     "verified": "indice",
      "support": "contexto",
      "citation": null,
      "covers": "sistemas lineales y estabilidad"
@@ -10879,7 +10879,7 @@
     {
      "book": "ogata",
      "where": "§2-2, §5-3, §5-6",
-     "page": null,
+     "page": "15–17, 164–178, 212–217",
      "verified": "texto",
      "support": null,
      "citation": null,
@@ -11298,7 +11298,7 @@
    "abbr": "Marsden–H.",
    "level": "intermedio",
    "access": "ocr",
-   "accessNote": "PDF escaneado: el índice se leyó por OCR (secciones verificadas). Los enunciados internos no se verificaron."
+   "accessNote": "PDF escaneado: el índice se leyó por OCR (secciones verificadas). De los enunciados internos sólo se leyó el teorema de Arzelà–Ascoli (pp. 272–273, con la prueba en 299–301)."
   },
   "rosenlicht": {
    "id": "rosenlicht",
@@ -11432,7 +11432,7 @@
    "abbr": "Boyce–DiP.",
    "level": "introductorio",
    "access": "escaneado",
-   "accessNote": "PDF escaneado sin capa de texto. Se leyeron por OCR (tesseract) el índice y las páginas 111–116, 309–317, 344–348, 383–388, 413–414, 486–496; en este PDF la página del archivo coincide con la impresa. El resto se cita sólo por el índice."
+   "accessNote": "PDF escaneado sin capa de texto. Se leyeron por OCR (tesseract) el índice y las páginas 111–117, 309–317, 344–348, 383–388, 413–414, 486–496, 652–663; en este PDF la página del archivo coincide con la impresa. El resto se cita sólo por el índice."
   },
   "kreyszig_ing": {
    "id": "kreyszig_ing",
@@ -11538,7 +11538,8 @@
    "source": "créditos del PDF (OCR)",
    "level": "intermedio",
    "access": "ocr",
-   "accessNote": "PDF escaneado: el índice se leyó por OCR (secciones verificadas). Los enunciados internos no se verificaron."
+   "accessNote": "PDF escaneado: el índice se leyó por OCR (secciones verificadas). De los enunciados internos sólo se leyó el teorema de Arzelà–Ascoli (pp. 272–273, con la prueba en 299–301).",
+   "readPages": "272–273, 299–301"
   },
   "rosenlicht": {
    "id": "rosenlicht",
@@ -11598,7 +11599,8 @@
    "source": "créditos del PDF",
    "level": "intermedio",
    "access": "parcial",
-   "accessNote": "La copia de la biblioteca sólo tiene 61 páginas (hasta el capítulo 13 aprox.). No se cita nada posterior."
+   "accessNote": "La copia de la biblioteca sólo tiene 61 páginas (hasta el capítulo 13 aprox.). No se cita nada posterior.",
+   "readPages": "17"
   },
   "osgood": {
    "id": "osgood",
@@ -11754,8 +11756,9 @@
    "source": "portada del escaneo (UNAM), sin año visible",
    "level": "introductorio",
    "access": "escaneado",
-   "accessNote": "PDF escaneado sin capa de texto. Se leyeron por OCR (tesseract) el índice y las páginas 111–116, 309–317, 344–348, 383–388, 413–414, 486–496; en este PDF la página del archivo coincide con la impresa. El resto se cita sólo por el índice.",
-   "pageOffset": "página impresa = página del PDF"
+   "accessNote": "PDF escaneado sin capa de texto. Se leyeron por OCR (tesseract) el índice y las páginas 111–117, 309–317, 344–348, 383–388, 413–414, 486–496, 652–663; en este PDF la página del archivo coincide con la impresa. El resto se cita sólo por el índice.",
+   "pageOffset": "página impresa = página del PDF",
+   "readPages": "111–117, 309–317, 344–348, 383–388, 413–414, 486–496, 652–663"
   },
   "kreyszig_ing": {
    "id": "kreyszig_ing",

@@ -168,7 +168,7 @@ export const CONCEPTS: Concept[] = [
   { id: 'laplace_edo', title: 'Laplace aplicada a EDO y sistemas', block: 'IX', status: 'completo', prereqs: ['laplace_prop', 'edo', 'argumento'],
     summary: 'Problemas de valor inicial, impulsos, función de transferencia, estabilidad y polos.',
     labs: [{ href: '#/edo', label: 'Sistemas dinámicos' }],
-    refs: [R('schiff', '§2.4–2.5, 2.8', 'EDO, operador de Dirac, estado estacionario'), R('boyce', 'cap. 6', 'transformada de Laplace en EDO', 'indice', 'complementaria'), R('ogata', '§2-2, §5-3, §5-6', 'función de transferencia, segundo orden, Routh', 'texto', 'complementaria')] },
+    refs: [R('schiff', '§2.4–2.5, 2.8', 'EDO, operador de Dirac, estado estacionario'), R('boyce', 'cap. 6', 'transformada de Laplace en EDO', 'indice', 'complementaria'), { ...R('ogata', '§2-2, §5-3, §5-6', 'función de transferencia, segundo orden, Routh', 'texto', 'complementaria'), page: '15–17, 164–178, 212–217' }] },
 
   // ------------------------------------------------------------ X. EDO y EDP
   { id: 'edo', title: 'EDO: existencia, unicidad y estabilidad', block: 'X', status: 'completo', prereqs: ['completitud', 'derivada', 'normados', 'bromwich', 'laplace_prop'],

@@ -3,7 +3,7 @@
 Memoria compartida entre sesiones. Cada sesión la lee al empezar y la actualiza en el mismo commit que su trabajo.
 
 **Rama:** `editorial/obsidian`. Sin merge a `main` hasta que el autor lo apruebe.
-**En curso:** 2026-12-30 07:22 (Bogotá), punto 1
+**En curso:** 2026-12-30 07:29 (Bogotá), punto 7
 
 ## Reglas
 
@@ -20,6 +20,7 @@ Memoria compartida entre sesiones. Cada sesión la lee al empezar y la actualiza
 - El seno se escribe «sen» en todo el sitio, con una macro común.
 - Las «29 obras» del README son correctas: cuentan títulos, no fichas (24). Las cuenta el catálogo.
 - Un dato editorial no leído en el PDF lleva `checked: false` y sale como «sin verificar» en todas partes.
+- Una cita `texto` sólo vale con página dentro de `readPages` (`catalog.ts`). Ese campo se amplía después de leer, no para que pase la prueba.
 - Quedan para el autor: licencias, DOI en Zenodo, artículo en JOSE, piloto en EAFIT, modelo de cobro del tutor de nivel 1 y el merge a `main`.
 
 ## Lista de trabajo (en orden)
@@ -30,8 +31,8 @@ Detalle de los puntos 1 a 12 en `EDITORIAL_FASE1_AUDITORIA.md`; del 13 en adelan
 - [x] 1. Catálogo único de bibliografía (`catalog.ts`) del que salgan `books.ts`, `bibliografia.html`, la tabla del README, `bibliografia.bib` y las fichas, con un test de coincidencia. Incluye Apostol *Teoría analítica* y *Calculus* II, *C++ Primer* y Stroustrup.
 - [ ] 1b. [PDF] Contrastar con portada y créditos las obras con `checked: false` en `catalog.ts` (Spivak, Rosenlicht, Stewart, Young, Serway, algoritmos, C++, Apostol *Calculus* II y *Teoría analítica*).
 - [x] 2. Corregir los datos falsos de A2: Marsden, Schiff, Kreyszig en `fourier.html:39`, número de libros del README.
-- [ ] 3. Test de precisión: ninguna referencia `texto` fuera de las páginas leídas declaradas.
-- [ ] 4. [PDF] Reconciliar las citas de Boyce y `den-arzela` de Marsden.
+- [x] 3. Test de precisión: ninguna referencia `texto` fuera de las páginas leídas declaradas.
+- [ ] 4. [PDF] Releer lo que el repo ya da por leído en Boyce (652–663) y Marsden (272–273, 299–301), y leer Boyce 389–428 y 473–507, que hoy se citan por el índice.
 - [ ] 5. [PDF] Verificar los capítulos citados de Apostol, *Teoría analítica de los números*.
 - [ ] 6. [PDF] Convención de Fourier de Oppenheim, Brigham, Apostol, Körner, Marsden y la inversa de Strauss.
 - [ ] 7. Inventario y marca de convención fórmula por fórmula, enlazada con `pl-convenciones`.
@@ -53,4 +54,5 @@ Detalle de los puntos 1 a 12 en `EDITORIAL_FASE1_AUDITORIA.md`; del 13 en adelan
 - 2026-12-30: bóveda creada (261 archivos), PDF de las 17 fichas localizados y sincronizador añadido.
 - 2026-12-30 (07:22): punto 1, catálogo único con generador y 5 pruebas de coincidencia; 12 fichas de libro nuevas para la bóveda. Commit «Catálogo único de la bibliografía». 
 - 2026-12-30 (07:22): punto 2. Kreyszig retirado de la nota de convenciones; Oppenheim y Brigham quedan «sin verificar» (punto 6). Marsden, Schiff y el recuento ya salen del catálogo.
+- 2026-12-30 (07:22): punto 3. `readPages` y prueba de precisión. Las pp. 652–663 de Boyce y las de Marsden sí constaban como leídas (`docs/AUDITORIA.md`, `revisionXIV.ts`): la nota estaba desactualizada. Dos citas de Boyce bajan a «índice» y una se ajusta a 111–117. Sigue el punto 7 (4, 5 y 6 son [PDF]).
 - Pendiente en Obsidian: añadir 7 grupos `tag:#fl/…` a `.obsidian/graph.json`; Obsidian lo reescribe mientras está abierto.

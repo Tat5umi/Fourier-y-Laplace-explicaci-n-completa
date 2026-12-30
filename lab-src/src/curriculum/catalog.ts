@@ -26,6 +26,11 @@ export interface Work {
   access: 'texto' | 'ocr' | 'parcial' | 'escaneado' | 'sin acceso';
   accessNote: string;
   convention?: Convention; pageOffset?: string;
+  /**
+   * Páginas impresas que se leyeron, si no se tuvo el texto completo. Una referencia `verified: 'texto'` no puede salirse de
+   * ellas (`tests/catalogo.test.ts`). Se amplía sólo después de leer, y se dice dónde quedó constancia.
+   */
+  readPages?: string;
 }
 
 const CREDITOS = 'créditos del PDF';
@@ -43,7 +48,8 @@ const WORKS_DEF = {
     accessNote: 'PDF escaneado sin índice al comienzo: los capítulos y sus rangos de páginas se verificaron leyendo por OCR los encabezados de página. No se citan números de teorema.' },
   marsden: { kind: 'referencia', short: 'Marsden y Hoffman', abbr: 'Marsden–H.', authors: ['Jerrold E. Marsden', 'Michael J. Hoffman'], title: 'Análisis clásico elemental', edition: '2.ª ed.', publisher: 'Addison-Wesley Iberoamericana', year: '1998', isbn: '0-201-65369-9', note: 'original inglés: W. H. Freeman, 1993',
     checked: true, source: 'créditos del PDF (OCR)', level: 'intermedio', access: 'ocr',
-    accessNote: 'PDF escaneado: el índice se leyó por OCR (secciones verificadas). Los enunciados internos no se verificaron.' },
+    accessNote: 'PDF escaneado: el índice se leyó por OCR (secciones verificadas). De los enunciados internos sólo se leyó el teorema de Arzelà–Ascoli (pp. 272–273, con la prueba en 299–301).',
+    readPages: '272–273, 299–301' /* revisionXIV.ts */ },
   rosenlicht: { kind: 'referencia', short: 'Rosenlicht', abbr: 'Rosenlicht', authors: ['Maxwell Rosenlicht'], title: 'Introduction to Analysis', publisher: 'Dover', year: '1986',
     checked: false, source: PREVIA, level: 'intermedio', access: 'ocr',
     accessNote: 'Capa de texto de OCR de baja calidad: se verifican capítulos y secciones, no páginas.' },
@@ -52,7 +58,7 @@ const WORKS_DEF = {
     accessNote: 'Texto completo. Referencia principal del bloque VI.', convention: { short: 'frecuencia ordinaria (ξ)', detail: 'frecuencia ordinaria: $\\hat f(\\xi)=\\int f(x)e^{-2\\pi i x\\xi}\\,dx$ (comprobado en el texto)' } },
   korner: { kind: 'referencia', short: 'Körner', abbr: 'Körner', authors: ['T. W. Körner'], title: 'Fourier Analysis', publisher: 'Cambridge University Press', year: '1988', isbn: '978-0-521-38991-4', note: 'copia de la 8.ª impresión (2004)',
     checked: true, source: CREDITOS, level: 'intermedio', access: 'parcial',
-    accessNote: 'La copia de la biblioteca sólo tiene 61 páginas (hasta el capítulo 13 aprox.). No se cita nada posterior.' },
+    accessNote: 'La copia de la biblioteca sólo tiene 61 páginas (hasta el capítulo 13 aprox.). No se cita nada posterior.', readPages: '17' /* docs/AUDITORIA.md: teorema 4.3 */ },
   osgood: { kind: 'referencia', short: 'Osgood', abbr: 'Osgood', authors: ['Brad Osgood'], title: 'Lecture Notes for EE 261: The Fourier Transform and its Applications', publisher: 'Stanford University', yearNote: 'apuntes de curso, sin fecha en la portada; el archivo es de agosto de 2007',
     checked: true, source: 'portada sin fecha; metadatos del PDF: 2007-08-17', level: 'intermedio', access: 'texto',
     accessNote: 'Apuntes de curso (no libro publicado). Texto completo.', convention: { short: 'frecuencia ordinaria (s)', detail: 'frecuencia ordinaria: $\\int e^{-2\\pi i s t}f(t)\\,dt$ (comprobado en el texto)' } },
@@ -76,7 +82,8 @@ const WORKS_DEF = {
     accessNote: 'Texto completo.' },
   boyce: { kind: 'referencia', short: 'Boyce y DiPrima', abbr: 'Boyce–DiP.', authors: ['William E. Boyce', 'Richard C. DiPrima'], title: 'Ecuaciones diferenciales y problemas con valores en la frontera', edition: '4.ª ed.', publisher: 'Limusa-Wiley',
     checked: true, source: 'portada del escaneo (UNAM), sin año visible', level: 'introductorio', access: 'escaneado',
-    accessNote: 'PDF escaneado sin capa de texto. Se leyeron por OCR (tesseract) el índice y las páginas 111–116, 309–317, 344–348, 383–388, 413–414, 486–496; en este PDF la página del archivo coincide con la impresa. El resto se cita sólo por el índice.', pageOffset: 'página impresa = página del PDF' },
+    accessNote: 'PDF escaneado sin capa de texto. Se leyeron por OCR (tesseract) el índice y las páginas 111–117, 309–317, 344–348, 383–388, 413–414, 486–496, 652–663; en este PDF la página del archivo coincide con la impresa. El resto se cita sólo por el índice.', pageOffset: 'página impresa = página del PDF',
+    readPages: '111–117, 309–317, 344–348, 383–388, 413–414, 486–496, 652–663' /* 117: revisionXIV.ts; 652–663: docs/AUDITORIA.md (§11.3) */ },
   kreyszig_ing: { kind: 'general', short: 'Kreyszig', abbr: 'Kreyszig', authors: ['Erwin Kreyszig'], title: 'Matemáticas avanzadas para ingeniería, vol. 1', edition: '3.ª ed.', publisher: 'Limusa Wiley (México)', year: '2003', isbn: '968-18-5310-5',
     checked: true, source: 'créditos del PDF (OCR)', level: 'introductorio', access: 'escaneado',
     accessNote: 'PDF escaneado; no se citan secciones nuevas.' },

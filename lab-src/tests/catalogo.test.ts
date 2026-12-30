@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { CONCEPTS, UNITS } from '../src/curriculum';
 import { BOOKS, BOOK_IDS } from '../src/curriculum/books';
 import { CATALOG, EXTERNAL, WORKS, editionLine } from '../src/curriculum/catalog';
+import type { Ref } from '../src/curriculum/types';
 import { FICHAS } from '../tools/bibliografia/fichas';
 import { bib, paginaBibliografia, readme } from '../tools/bibliografia/render';
 import html from '../../bibliografia.html?raw';
@@ -41,5 +42,28 @@ describe('catálogo único de bibliografía', () => {
       if (!w.checked) { expect(l, w.id).toContain('sin verificar'); expect(w.isbn, w.id).toBeUndefined(); }
       else if (!w.year) expect(l, w.id).toMatch(/sin (verificar|fecha)/i);
     }
+  });
+
+  it('ninguna cita «texto» va sin página ni fuera de las páginas leídas', () => {
+    const rangos = (p: string) => [...p.matchAll(/(\d+)(?:–(\d+))?/g)].map((m) => [+m[1], +(m[2] ?? m[1])]);
+    const dentro = (p: string, leidas: string) => rangos(p).every(([a, b]) => rangos(leidas).some(([x, y]) => x <= a && b <= y));
+    expect([dentro('656, 663', '652–663'), dentro('388–428', '383–388'), dentro('272–273; prueba en 299–301', '272–273, 299–301')]).toEqual([true, false, true]);
+    // Recorre todo el currículo: las referencias también cuelgan de definiciones, experimentos y ejercicios.
+    const citas: { de: string; r: Ref }[] = [], vistos = new Set<object>();
+    const andar = (x: unknown, de: string) => {
+      if (!x || typeof x !== 'object' || vistos.has(x)) return;
+      vistos.add(x);
+      const o = x as Record<string, unknown>;
+      if (o.book && o.verified === 'texto') citas.push({ de, r: o as unknown as Ref });
+      for (const v of Object.values(o)) andar(v, typeof o.id === 'string' ? o.id : de);
+    };
+    andar(CONCEPTS, 'concepto'); andar(UNITS, 'unidad');
+    expect(citas.length).toBeGreaterThan(300);
+    const malas = citas.filter(({ r }) => {
+      if (r.book === 'externa' || !r.page || !rangos(r.page).length) return true;
+      const w = CATALOG[r.book];
+      return w.access !== 'texto' && !(w.readPages && dentro(r.page, w.readPages));
+    }).map(({ de, r }) => `${de}: ${r.book} ${r.where} p. ${r.page ?? '—'}`);
+    expect(malas).toEqual([]);
   });
 });
