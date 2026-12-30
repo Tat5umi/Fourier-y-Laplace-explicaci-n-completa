@@ -3,7 +3,7 @@
 Memoria compartida entre sesiones. Cada sesión la lee al empezar y la actualiza en el mismo commit que su trabajo.
 
 **Rama:** `editorial/obsidian`. El autor fusiona a `main` con pull requests suyos (n.º 1 y 2, el 30-12). Las sesiones no fusionan.
-**En curso:** libre
+**En curso:** 30-12-2026 18:01 (Bogotá), lectura de demostraciones, Firefox y Python en línea
 
 ## Reglas
 
