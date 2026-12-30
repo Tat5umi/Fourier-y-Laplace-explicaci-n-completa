@@ -1,0 +1,88 @@
+# Propuesta: el atlas verificable de Fourier y Laplace
+
+La meta es que cada teorema del sitio tenga cuatro capas conectadas:
+
+1. la **prueba informal estructurada**, que ya existe;
+2. su **estado de verificación formal** en Lean 4 / Mathlib, enlazado y comprobado en CI, o una marca honesta de «no existe todavía»;
+3. un **experimento** que muestra qué dice el teorema y qué no;
+4. un **motor de práctica y un tutor** que usan el grafo de dependencias para saber qué falta y no regalan respuestas.
+
+Esta es la versión de trabajo de la propuesta que salió de la investigación del 30 de diciembre de 2026. Registra qué se ha construido y qué queda.
+
+## Ejes y estado
+
+| eje | contenido | estado |
+|---|---|---|
+| B · motor de aprendizaje | página «Hoy»: FSRS, intercalado, prioridad por el grafo | **hecho** (ver abajo) |
+| C · tutor socrático | nivel 0: escalera de pistas determinista; nivel 1: LLM con la clave del usuario; nivel 2: modelo local en escritorio | nivel 0 en curso |
+| A · capa formal | estado Mathlib por teorema, CI con `#check`, botón «Ábrelo en Lean», mapa de huecos, exportación a leanblueprint | pendiente |
+| E · accesibilidad | MathML junto al HTML de KaTeX, `intent` en notación ambigua | pendiente |
+| G · apertura | PWA sin conexión; licencias, DOI en Zenodo y artículo en JOSE (requieren decisión y cuentas del autor) | pendiente |
+| D · cálculo y sonido | Pyodide en los laboratorios; sonificación de Gibbs y del aliasing; WebGPU | pendiente |
+| F · conexiones | Poisson → ecuación funcional de $\theta$ y $\zeta$; Laplace como Fourier «girado»; JPEG y DCT; RMN; Carleson formalizado; análisis armónico en $\mathbb Z/N$, $\mathbb T$ y $\mathbb R$ | pendiente |
+
+## Eje B · página «Hoy» (hecho)
+
+**Tarjetas generadas del currículo.** Hay tres tipos:
+
+- **Hipótesis:** el resultado con todas sus hipótesis, autocalificado.
+- **Justificación de un paso de prueba:** tres opciones; los distractores son justificaciones de otros pasos de la misma prueba.
+- **Contraejemplo:** qué hipótesis viola.
+
+El orden de las opciones es determinista.
+
+**Programación.** FSRS, con la biblioteca `ts-fsrs` 5.4 y una retención objetivo de 0,9. El límite de tarjetas nuevas es *por día*: cuentan las tarjetas cuyo primer repaso fue hoy. Un primer diseño contaba sólo las pendientes, de modo que cada tarjeta respondida liberaba un cupo; lo detectó la prueba en el navegador y tiene un test.
+
+**El grafo de dependencias.** Un resultado es *débil* si lo fallaste en los últimos 7 días o si su probabilidad de recuerdo FSRS es menor que 0,7. Si es débil:
+
+- no se presentan resultados nuevos que dependan de él;
+- sus tarjetas se adelantan, salvo las repasadas hace menos de una hora.
+
+Además, un resultado nuevo sólo entra cuando sus dependencias de las unidades activas ya se introdujeron. Es la heurística $P(\text{dominio}(T))\le\min_{L\in\operatorname{pre}(T)}P(\text{dominio}(L))$, sin modelos estadísticos que necesiten datos de muchos usuarios.
+
+**Práctica intercalada.** Tres problemas de plantillas de bloques distintos, sin dos seguidos del mismo bloque, con la misma semilla durante todo el día.
+
+**Datos.** Todo vive en el navegador. El estado viaja en la exportación de «Estudio»; al importar, por tarjeta gana la que tiene más repasos.
+
+Pruebas: `lab-src/tests/hoy.test.ts` y el flujo completo en Chromium (activar unidades, responder, recargar, problema intercalado).
+
+## Evidencia (grado y límites)
+
+- **Práctica de recuperación.** Metaanálisis de 118 estudios: $g\approx0{,}61$ (Adesope, Trevisan y Sundararajan, 2017, *Review of Educational Research*). Evidencia alta.
+- **Práctica intercalada.** Ensayo aleatorizado preregistrado en 54 clases de 7.º grado: $d=0{,}83$ en una prueba al mes (Rohrer et al., 2020, *Journal of Educational Psychology*). Evidencia alta en escolar; aplicarla a la universidad es una extrapolación.
+- **Autoexplicación de demostraciones.** $d=0{,}95$ (Hodds, Alcock e Inglis, 2014, *JRME*). Es específica de demostraciones.
+- **Fracaso productivo.** $g=0{,}36$ en 53 estudios (Sinha y Kapur, 2021, *RER*). Evidencia media-alta; necesita consolidación posterior.
+- **Comprensión de pruebas.** Marco de siete tipos de ítem (Mejía-Ramos et al., 2012, *Educational Studies in Mathematics*).
+- **Tutoría con IA:**
+  - Kestin et al. (2025, *Scientific Reports*): un tutor con soluciones expertas y diseñado para no dar respuestas duplicó la ganancia mediana en física introductoria.
+  - Bastani et al. (2025, *PNAS*): sin barandas, el rendimiento empeoró un 17 % al retirar la ayuda.
+  - Li et al. (2026, preprint en arXiv): con IA diseñada por los profesores, $+0{,}32$ DE en 19 universidades.
+
+  Ninguno de los tres estudia directamente el aprendizaje de pruebas de análisis.
+
+## Riesgos que la propuesta reconoce
+
+- **Falsa equivalencia formal:** enlazar una declaración de Mathlib con hipótesis o convenciones distintas. Por eso el estado `mathlib-parcial` y la columna `diferencias` son obligatorios.
+- **Renombres en Mathlib:** por eso la verificación va en CI.
+- **Sobrecarga de repasos:** por eso hay un límite diario.
+- **Dependencia del tutor:** el tutor nunca está disponible en el modo examen, y la métrica que importa es el desempeño sin ayuda.
+
+## Decisiones que corresponden al autor
+
+- La licencia del contenido (CC BY o CC BY-SA) y la del código (MIT).
+- El DOI en Zenodo, que necesita su cuenta.
+- El piloto con un profesor de EAFIT, que JOSE exige como experiencia de uso real.
+- Si el tutor de nivel 1 usará la clave del propio estudiante o un servicio con costo.
+
+## Fuentes principales
+
+- Becker, van Doorn et al., *Formalizing Carleson's Theorem in Lean*: https://arxiv.org/html/2609.31334v1
+- leanblueprint: https://github.com/PatrickMassot/leanblueprint
+- Documentación de Mathlib (Fourier): https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/Fourier/AddCircle.html
+- ts-fsrs: https://github.com/open-spaced-repetition/ts-fsrs
+- Hodds, Alcock e Inglis (2014): https://eric.ed.gov/?id=EJ1028348
+- Mejía-Ramos et al. (2012): https://sites.math.rutgers.edu/~jpmejia/files/Mejia_TUES_method.pdf
+- Bastani et al. (2025): https://www.pnas.org/doi/pdf/10.1073/pnas.2422633122
+- Li et al. (2026): https://arxiv.org/pdf/2611.19099
+- lean4web: https://github.com/leanprover-community/lean4web/blob/main/README.md?plain=1
+- JOSE, guía de envío: https://openjournals.readthedocs.io/en/jose/submitting.html

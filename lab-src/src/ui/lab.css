@@ -361,3 +361,10 @@ table.books td{vertical-align:top}
 .openprob{border-left:4px solid var(--c5);padding:6px 12px;margin:10px 0}
 .support{display:inline-block;margin-left:6px;padding:0 6px;border:1px solid var(--line);border-radius:3px;font:500 .72rem/1.5 var(--sans)}.support.s-deriva,.support.s-enuncia,.support.s-menciona,.support.s-ejercicio{border-style:dashed}
 .studytools{display:flex;gap:12px;align-items:flex-start;flex-wrap:wrap;margin:4px 0;font:400 .85rem/1.4 var(--sans)}.studytools textarea{display:block;width:100%;min-height:70px;margin:4px 0}.studytools .on{font-weight:700}
+
+/* Hoy */
+.hoy-card{border:1px solid var(--rule);border-radius:10px;padding:12px 14px;margin:10px 0;background:var(--sheet)}
+.hoy-opts{padding-left:1.2em}.hoy-opts li{margin:6px 0}.hoy-opts button{width:100%;text-align:left;padding:8px 10px;border:1px solid var(--rule);border-radius:8px;background:var(--sheet);color:var(--ink);font:inherit}
+.hoy-opts button.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 10%,var(--sheet))}.hoy-opts button.bad{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 10%,var(--sheet))}
+.hoy-back{border-left:3px solid var(--rule);padding-left:10px;margin:8px 0}
+.chips{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:6px}.chip{border:1px solid var(--rule);border-radius:999px;padding:4px 10px;background:var(--sheet);color:var(--ink);font:inherit;font-size:.9em}.chip.on{border-color:var(--ink);font-weight:600}

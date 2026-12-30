@@ -4,6 +4,7 @@
  * con la interfaz de `localStorage`, para poder probarla sin navegador.
  */
 import type { Attempt } from '../curriculum/check';
+import { emptyState, type SrsState } from '../curriculum/today';
 
 export interface KV { getItem(k: string): string | null; setItem(k: string, v: string): void }
 const MEM = new Map<string, string>();
@@ -52,8 +53,18 @@ export function search<T extends { id: string; name: string; text: string }>(ite
   return scored.sort((a, b) => b.score - a.score || a.it.name.localeCompare(b.it.name)).slice(0, limit).map((x) => x.it);
 }
 
-export interface StudyExport { version: 1; exportedAt: number; attempts: Attempt[]; notes: Record<string, Note>; marks: string[]; history: Visit[] }
-export const exportStudy = (s: KV, attempts: Attempt[], now = Date.now()): StudyExport => ({ version: 1, exportedAt: now, attempts, notes: getNotes(s), marks: getMarks(s), history: getHistory(s) });
+export interface StudyExport { version: 1; exportedAt: number; attempts: Attempt[]; notes: Record<string, Note>; marks: string[]; history: Visit[]; srs?: SrsState }
+export const exportStudy = (s: KV, attempts: Attempt[], now = Date.now()): StudyExport => ({ version: 1, exportedAt: now, attempts, notes: getNotes(s), marks: getMarks(s), history: getHistory(s), srs: readSrs(s) });
+const SRS = 'hoy.srs';
+const readSrs = (s: KV): SrsState => ({ ...emptyState(), ...read<Partial<SrsState>>(s, SRS, {}) });
+/** Fusión del estado de «Hoy»: por tarjeta gana la que tiene más repasos (o el repaso más reciente). */
+export function mergeSrs(a: SrsState, b: SrsState): SrsState {
+  const cards = { ...a.cards };
+  for (const [id, c] of Object.entries(b.cards ?? {})) { const x = cards[id]; if (!x || c.reps > x.reps || (c.reps === x.reps && (c.last_review ?? '') > (x.last_review ?? ''))) cards[id] = c; }
+  const k = (e: SrsState['log'][number]) => `${e.id}|${e.at}`, seen = new Set<string>();
+  const log = [...a.log, ...(b.log ?? [])].sort((p, q) => p.at - q.at).filter((e) => !seen.has(k(e)) && !!seen.add(k(e))).slice(-2000);
+  return { cards, log, activeUnits: [...new Set([...a.activeUnits, ...(b.activeUnits ?? [])])] };
+}
 /**
  * Importa notas, marcadores e historial fusionando con lo existente (la nota más reciente gana) y
  * devuelve los intentos que faltan (los que no coinciden en ejercicio, unidad e instante).
@@ -67,6 +78,7 @@ export function importStudy(s: KV, data: unknown, existing: Attempt[]): Attempt[
   write(s, K.marks, [...new Set([...getMarks(s), ...(d.marks ?? [])])]);
   const seen = new Set<string>();
   write(s, K.hist, [...getHistory(s), ...(d.history ?? [])].sort((a, b) => b.at - a.at).filter((v) => !seen.has(v.unit) && !!seen.add(v.unit)).slice(0, 50));
+  if (d.srs && typeof d.srs === 'object') write(s, SRS, mergeSrs(readSrs(s), { ...emptyState(), ...d.srs }));
   const key = (a: Attempt) => `${a.unitId}|${a.exerciseId}|${a.at}`, have = new Set(existing.map(key));
   return d.attempts.filter((a) => a && typeof a.exerciseId === 'string' && typeof a.unitId === 'string' && !have.has(key(a)));
 }
