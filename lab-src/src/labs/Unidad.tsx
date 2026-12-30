@@ -49,10 +49,10 @@ export default function Unidad() {
           <section id="sec-prerrequisitos"><h2>Prerrequisitos y objetivos</h2>
             <ul>{u.prereqs.map((p) => { const c = CONCEPT_BY_ID.get(p.id); return <li key={p.id}>{c ? <a href={c.status === 'completo' ? `#/u/${c.id}` : `#/ruta?c=${c.id}`}><b>{c.title}</b></a> : null} <Md as="span">{p.why}</Md></li>; })}</ul>
             <div className="goals">
-              <div><h4>Conceptos que hay que dominar</h4><ul>{u.goals.concepts.map((x) => <li key={x}>{x}</li>)}</ul></div>
-              <div><h4>Resultados que hay que comprender</h4><ul>{u.goals.results.map((x) => <li key={x}>{x}</li>)}</ul></div>
-              <div><h4>Demostraciones que hay que poder reproducir</h4><ul>{u.goals.proofs.map((x) => <li key={x}>{x}</li>)}</ul></div>
-              <div><h4>Lo que esta unidad habilita</h4><ul>{u.goals.enables.map((x) => <li key={x}>{x}</li>)}</ul></div>
+              <div><h3>Conceptos que hay que dominar</h3><ul>{u.goals.concepts.map((x) => <li key={x}>{x}</li>)}</ul></div>
+              <div><h3>Resultados que hay que comprender</h3><ul>{u.goals.results.map((x) => <li key={x}>{x}</li>)}</ul></div>
+              <div><h3>Demostraciones que hay que poder reproducir</h3><ul>{u.goals.proofs.map((x) => <li key={x}>{x}</li>)}</ul></div>
+              <div><h3>Lo que esta unidad habilita</h3><ul>{u.goals.enables.map((x) => <li key={x}>{x}</li>)}</ul></div>
             </div>
             {u.notation?.length ? <div className="note-box"><b>Notación y diferencias entre autores.</b>{u.notation.map((n, i) => <Md key={i}>{n}</Md>)}</div> : null}
           </section>
@@ -72,8 +72,8 @@ export default function Unidad() {
           <section id="sec-ejercicios"><h2>Ejercicios</h2><p className="note">Graduados por habilidad y dificultad. Las pistas reducen el crédito (85 % con la conceptual, 60 % con la técnica); ver la solución lo anula. Las demostraciones se autoevalúan contra una lista de control y valen como máximo la mitad.</p>
             {u.exercises.map((e) => <ExerciseCard key={e.id} e={e} unitId={u.id} credit={exerciseCredit(att.filter((a) => a.exerciseId === e.id))} />)}</section>
           <section id="sec-abiertos"><h2>Problemas abiertos</h2>{u.openProblems?.length ? <>
-            <p className="note">Preguntas de investigación sin respuesta conocida. No son ejercicios ni cuentan para el dominio: sirven para ver dónde termina lo que se sabe.</p>
-            {u.openProblems.map((o) => <article key={o.id} className="openprob" id={'item-' + o.id}><header><b><Md as="span">{o.title}</Md></b></header><Md as="div">{o.statement}</Md><Md as="p">{`**Qué se sabe.** ${o.known}`}</Md><Md as="p">{`**Relación con la unidad.** ${o.whyHere}`}</Md><RefList refs={o.refs} /></article>)}</>
+            <p className="note">Preguntas de investigación sin respuesta aceptada, con su estado en la fecha que se indica. No son ejercicios ni cuentan para el dominio: sirven para ver dónde termina lo que se sabe.</p>
+            {u.openProblems.map((o) => <article key={o.id} className="openprob" id={'item-' + o.id}><header><b><Md as="span">{o.title}</Md></b></header><Md as="div">{o.statement}</Md><Md as="p">{`**Qué se sabe.** ${o.known}`}</Md><Md as="p">{`**Estado (${o.status.checked.split('-').reverse().join('-')}): ${o.status.state === 'abierto' ? 'abierto' : 'demostración anunciada, sin comprobación independiente conocida'}.** ${o.status.note}`}</Md><Md as="p">{`**Relación con la unidad.** ${o.whyHere}`}</Md><RefList refs={o.refs} /></article>)}</>
             : <p className="note">Esta unidad no lista problemas abiertos.</p>}</section>
           <section id="sec-conexiones"><h2>Conexiones</h2><ul>{u.connections.map((c, i) => <li key={i}><Md as="span">{c}</Md></li>)}</ul>
             {next.length ? <p>En el mapa, esta unidad es prerrequisito de: {next.map((c, i) => <span key={c.id}>{i ? ', ' : ''}<a href={c.status === 'completo' ? `#/u/${c.id}` : `#/ruta?c=${c.id}`}>{c.title}</a></span>)}.</p> : null}</section>

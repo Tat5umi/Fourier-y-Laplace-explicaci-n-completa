@@ -1,7 +1,8 @@
 import type { Unit, Ref } from '../types';
+import { lugar, type Lugar } from '../types';
 import { EXTERNAL } from '../books';
 
-const STR = (where: string, page: string, covers: string, role: Ref['role'] = 'principal', difference?: string): Ref => ({ book: 'strauss', where, page, covers, verified: 'texto', role, difference });
+const STR = (donde: Lugar, page: string, covers: string, role: Ref['role'] = 'principal', difference?: string): Ref => ({ book: 'strauss', ...lugar(donde), page, covers, verified: 'texto', role, difference });
 
 export const NUMERICO_EDP: Unit = {
   id: 'numerico_edp', concept: 'numerico_edp', block: 'X', title: 'Diferencias finitas y elementos finitos: consistencia, estabilidad y convergencia',
@@ -110,7 +111,7 @@ export const NUMERICO_EDP: Unit = {
       refs: [STR('§8.5', '222–225', 'funciones sombrero en triángulos y matriz de rigidez', 'complementaria', 'Strauss define la rigidez en general; el cálculo en esta malla es del laboratorio.')] },
     { id: 'nu-fem-2d', kind: 'teorema', name: 'Error de los elementos finitos lineales en 2D', provenance: 'laboratorio', statement: 'Sea $\\Omega$ un polígono convexo, $u\\in H^1_0(\\Omega)$ la solución débil de $-\\Delta u=f$ con $f\\in L^2$, y $u_h$ la aproximación de Galerkin en elementos lineales sobre una familia de triangulaciones con ángulos acotados inferiormente y diámetro máximo $h$. Entonces $u\\in H^2(\\Omega)$, $|u-u_h|_{H^1}\\le Ch|u|_{H^2}$ y $\\|u-u_h\\|_{L^2}\\le Ch^2|u|_{H^2}$.', hypotheses: ['$\\Omega$ convexo', 'mallas regulares (ángulos acotados)', '$f\\in L^2$'], conclusion: 'orden $h$ en $H^1$ y $h^2$ en $L^2$', uses: [],
       cited: { version: 'Se usa para interpretar las pendientes del experimento de elementos finitos en el cuadrado (malla estructurada). En 1D el resultado está demostrado (Aubin–Nitsche en la unidad de Sobolev); el error nodal en 2D no tiene un orden garantizado por este teorema.', why: 'En 2D hacen falta tres ingredientes que el laboratorio no desarrolla: la estimación de interpolación en triángulos (Bramble–Hilbert), que usa $H^2\\subset C$ en dimensión 2; la regularidad $H^2$ en dominios convexos; y Lax–Milgram/Céa en $H^1_0(\\Omega)$ con $\\Omega\\subset\\mathbb R^2$ (la versión abstracta sí está probada).', missing: ['Espacios de Sobolev en dominios de $\\mathbb R^2$ y la inclusión $H^2\\subset C(\\overline\\Omega)$.', 'Estimación de interpolación en un triángulo de referencia y transformación afín (lema de Bramble–Hilbert).', 'Regularidad $H^2$ para el problema de Dirichlet en polígonos convexos.'], route: ['Lax–Milgram, Céa y Aubin–Nitsche en 1D (unidad de Sobolev).', 'Sobolev en dimensión $n$ (por ejemplo, Brezis, cap. 9).', 'S. C. Brenner y L. R. Scott, *The Mathematical Theory of Finite Element Methods* (capítulos de aproximación polinómica y de problemas variacionales en $n$ dimensiones).'] },
-      refs: [{ book: 'externa', citation: EXTERNAL.brennerScott, where: 'caps. 4–5', covers: 'interpolación en Sobolev y estimaciones de error en H¹ y L² para elementos lineales', verified: 'externa', role: 'principal' }] },
+      refs: [{ book: 'externa', citation: EXTERNAL.brennerScott, section: 'caps. 4–5', covers: 'interpolación en Sobolev y estimaciones de error en H¹ y L² para elementos lineales', verified: 'externa', role: 'principal' }] },
   ],
   examples: [
     { title: 'Un paso del esquema explícito', level: 1, statement: 'Con $s=\\frac12$, calcular $u_j^1$ a partir de $u^0=(0,1,0)$ en tres nodos interiores $(0,0,1,0,0)$.', solution: ['$u_j^1=\\frac12(u_{j-1}^0+u_{j+1}^0)$: $(0,\\frac12,0,\\frac12,0)$.'], why: 'Con $s=\\frac12$ el valor central desaparece: promedio de vecinos.' },

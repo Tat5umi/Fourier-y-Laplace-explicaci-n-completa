@@ -1,6 +1,7 @@
 import type { Unit, Ref } from '../types';
+import { lugar, type Lugar } from '../types';
 
-const AM = (where: string, page: string, covers: string, role: Ref['role'] = 'principal', difference?: string): Ref => ({ book: 'apostol_am', where, page, covers, verified: 'texto', role, difference });
+const AM = (donde: Lugar, page: string, covers: string, role: Ref['role'] = 'principal', difference?: string): Ref => ({ book: 'apostol_am', ...lugar(donde), page, covers, verified: 'texto', role, difference });
 
 export const DERIVADA: Unit = {
   id: 'derivada', concept: 'derivada', block: 'I', title: 'Derivabilidad y teoremas del valor medio',
@@ -23,7 +24,7 @@ export const DERIVADA: Unit = {
   definitions: [
     { id: 'd-derivada', name: 'Derivada', statement: 'Sea $f$ definida en un intervalo abierto que contiene a $c$. $f$ es **derivable** en $c$ si existe y es finito $f\'(c)=\\lim_{h\\to0}\\frac{f(c+h)-f(c)}h$. Las **derivadas laterales** $f\'_\\pm(c)$ usan $h\\to0^\\pm$.',
       interpretation: ['$f$ es derivable en $c$ si y sólo si existen las dos derivadas laterales y coinciden.', '**Forma de Carathéodory:** $f$ es derivable en $c$ si y sólo si existe $f^*$ continua en $c$ con $f(x)-f(c)=(x-c)f^*(x)$; entonces $f\'(c)=f^*(c)$. Así la derivada es un problema de continuidad.'],
-      refs: [AM('§5.2, definición 5.1 y teorema 5.2', '125–126', 'definición de derivada y forma de Carathéodory')] },
+      refs: [AM(['§5.2', 'definición 5.1 y teorema 5.2'], '125–126', 'definición de derivada y forma de Carathéodory')] },
     { id: 'd-extremo', name: 'Extremo local', statement: '$f$ tiene un **máximo local** en $c$ si existe $\\delta>0$ con $f(x)\\le f(c)$ para $|x-c|<\\delta$ (mínimo local: $\\ge$).', interpretation: ['Un máximo global en un punto interior es local; en un extremo del intervalo no tiene por qué anular la derivada.'] },
     { id: 'd-taylor-pol', name: 'Polinomio de Taylor', statement: 'Si $f$ tiene $n$ derivadas en $c$, su polinomio de Taylor de grado $n$ en $c$ es $T_n(x)=\\sum_{k=0}^n\\frac{f^{(k)}(c)}{k!}(x-c)^k$, y el **resto** es $R_n=f-T_n$.', interpretation: ['$T_n$ es el único polinomio de grado $\\le n$ que coincide con $f$ en $c$ hasta la derivada $n$-ésima.'] },
   ],
@@ -34,7 +35,7 @@ export const DERIVADA: Unit = {
           { claim: 'Sea $f^*(x)=\\frac{f(x)-f(c)}{x-c}$ si $x\\ne c$ y $f^*(c)=f\'(c)$. Por la definición de derivada, $f^*$ es continua en $c$.', justification: 'Definición de derivada como límite del cociente.', uses: ['d-derivada'] },
           { claim: '$f(x)-f(c)=(x-c)f^*(x)$ para todo $x$, y el lado derecho tiende a $0\\cdot f\'(c)=0$ cuando $x\\to c$.', justification: 'Álgebra de límites (producto).', uses: ['s-algebra'] },
         ], conclusion: 'El recíproco es falso: $|x|$ es continua y no derivable en $0$. Hay funciones continuas que no son derivables en ningún punto (Weierstrass).' },
-      refs: [AM('§5.3, teoremas 5.2–5.3', '126–127', 'Carathéodory; derivable ⇒ continua')] },
+      refs: [AM(['§5.3', 'teoremas 5.2–5.3'], '126–127', 'Carathéodory; derivable ⇒ continua')] },
     { id: 'd-cadena', kind: 'teorema', name: 'Regla de la cadena', provenance: 'libro', statement: 'Si $f$ es derivable en $c$ y $g$ es derivable en $f(c)$, entonces $g\\circ f$ es derivable en $c$ y $(g\\circ f)\'(c)=g\'(f(c))\\,f\'(c)$.', hypotheses: ['$f$ derivable en $c$', '$g$ derivable en $f(c)$'], conclusion: '$(g\\circ f)\'(c)=g\'(f(c))f\'(c)$', uses: ['d-derivada', 'c-composicion'],
       proof: { goal: 'Escribir $g(f(x))-g(f(c))$ como $(x-c)$ por una función continua en $c$.', strategy: 'Componer las formas de Carathéodory de $f$ y de $g$; así no hay que dividir por $f(x)-f(c)$, que puede anularse.',
         steps: [
@@ -42,14 +43,14 @@ export const DERIVADA: Unit = {
           { claim: 'Con $y=f(x)$: $g(f(x))-g(f(c))=(f(x)-f(c))\\,g^*(f(x))=(x-c)\\,f^*(x)\\,g^*(f(x))$.', justification: 'Sustitución directa.', hintConcept: 'El error clásico es multiplicar y dividir por $f(x)-f(c)$, que puede valer $0$ para $x\\ne c$.' },
           { claim: '$x\\mapsto f^*(x)g^*(f(x))$ es continua en $c$, con valor $f\'(c)g\'(f(c))$.', justification: '$f$ es continua en $c$ (derivable ⇒ continua), luego $g^*\\circ f$ es continua en $c$; producto de continuas.', uses: ['d-continua', 'c-composicion'], hintTech: 'Composición de continuas y producto.' },
         ], conclusion: 'Por la forma de Carathéodory, $g\\circ f$ es derivable en $c$ con esa derivada.' },
-      refs: [AM('§5.5, teorema 5.5', '128', 'regla de la cadena', 'principal', 'Apostol también usa la función auxiliar continua del teorema 5.2.')] },
+      refs: [AM(['§5.5', 'teorema 5.5'], '128', 'regla de la cadena', 'principal', 'Apostol también usa la función auxiliar continua del teorema 5.2.')] },
     { id: 'd-fermat', kind: 'teorema', name: 'Extremos interiores (Fermat)', provenance: 'libro', logic: 'condición necesaria, no suficiente', statement: 'Si $f$ tiene un extremo local en un punto interior $c$ y es derivable en $c$, entonces $f\'(c)=0$.', hypotheses: ['$c$ interior', 'extremo local en $c$', '$f$ derivable en $c$'], conclusion: '$f\'(c)=0$', uses: ['d-derivada', 'd-extremo'],
       proof: { goal: 'Comparar los signos de los cocientes por la derecha y por la izquierda.', strategy: 'En un máximo, el cociente es $\\le0$ por la derecha y $\\ge0$ por la izquierda; el límite común debe ser $0$.',
         steps: [
           { claim: 'Sea $c$ un máximo local. Para $0<h<\\delta$: $\\frac{f(c+h)-f(c)}h\\le0$; para $-\\delta<h<0$: $\\frac{f(c+h)-f(c)}h\\ge0$.', justification: 'El numerador es $\\le0$; el signo lo decide $h$.', uses: ['d-extremo'] },
           { claim: 'Pasando al límite, $f\'(c)=f\'_+(c)\\le0$ y $f\'(c)=f\'_-(c)\\ge0$, luego $f\'(c)=0$.', justification: 'Las desigualdades no estrictas se conservan al pasar al límite.', uses: ['d-derivada'] },
         ], conclusion: 'No es suficiente: $x^3$ tiene $f\'(0)=0$ sin extremo. Y exige punto interior: $x$ en $[0,1]$ tiene máximo en $1$ con $f\'(1)=1$.' },
-      refs: [AM('§5.8, teorema 5.9', '131', 'derivada nula en extremos locales interiores')] },
+      refs: [AM(['§5.8', 'teorema 5.9'], '131', 'derivada nula en extremos locales interiores')] },
     { id: 'd-rolle', kind: 'teorema', name: 'Teorema de Rolle', provenance: 'libro', statement: 'Si $f$ es continua en $[a,b]$, derivable en $(a,b)$ y $f(a)=f(b)$, existe $c\\in(a,b)$ con $f\'(c)=0$.', hypotheses: ['$f$ continua en $[a,b]$', '$f$ derivable en $(a,b)$', '$f(a)=f(b)$'], conclusion: '$\\exists c\\in(a,b):\\ f\'(c)=0$', uses: ['c-extremos', 'd-fermat'],
       proof: { goal: 'Encontrar un extremo interior.', strategy: 'Por Weierstrass, $f$ alcanza máximo y mínimo; si ambos están en los extremos, $f$ es constante.',
         steps: [
@@ -57,21 +58,21 @@ export const DERIVADA: Unit = {
           { claim: 'Si $M=m$, $f$ es constante y $f\'(c)=0$ para cualquier $c\\in(a,b)$.', justification: 'La derivada de una constante es $0$.' },
           { claim: 'Si $M>m$, como $f(a)=f(b)$, al menos uno de los dos se alcanza en un punto $c\\in(a,b)$; allí $f\'(c)=0$.', justification: 'Fermat en un extremo interior.', uses: ['d-fermat'], hintConcept: 'Si el máximo y el mínimo estuvieran ambos en los extremos, serían iguales.' },
         ], conclusion: 'Las tres hipótesis son necesarias (contraejemplos de esta unidad).' },
-      refs: [AM('§5.9, teorema 5.10 (Rolle)', '132', 'teorema de Rolle', 'principal', 'Apostol admite derivadas infinitas en (a, b); aquí se piden finitas, que es lo que se usa en adelante.')] },
+      refs: [AM(['§5.9', 'teorema 5.10 (Rolle)'], '132', 'teorema de Rolle', 'principal', 'Apostol admite derivadas infinitas en (a, b); aquí se piden finitas, que es lo que se usa en adelante.')] },
     { id: 'd-tvm', kind: 'teorema', name: 'Teorema del valor medio', provenance: 'libro', statement: 'Si $f$ es continua en $[a,b]$ y derivable en $(a,b)$, existe $c\\in(a,b)$ con $f(b)-f(a)=f\'(c)(b-a)$.', hypotheses: ['$f$ continua en $[a,b]$', '$f$ derivable en $(a,b)$'], conclusion: '$\\exists c:\\ f(b)-f(a)=f\'(c)(b-a)$', uses: ['d-rolle'],
       proof: { goal: 'Reducir a Rolle restando la secante.', strategy: '$h(x)=f(x)-f(a)-\\frac{f(b)-f(a)}{b-a}(x-a)$ vale $0$ en ambos extremos.',
         steps: [
           { claim: '$h$ es continua en $[a,b]$, derivable en $(a,b)$, y $h(a)=h(b)=0$.', justification: 'Diferencia de $f$ y un polinomio de grado 1; sustituir $x=a$ y $x=b$.' },
           { claim: 'Por Rolle hay $c\\in(a,b)$ con $0=h\'(c)=f\'(c)-\\frac{f(b)-f(a)}{b-a}$.', justification: 'Teorema de Rolle.', uses: ['d-rolle'], hintTech: 'Deriva $h$: la secante aporta la constante $\\frac{f(b)-f(a)}{b-a}$.' },
         ], conclusion: 'No dice dónde está $c$, pero sí que existe: eso basta para acotar $|f(b)-f(a)|\\le\\sup|f\'|\\,(b-a)$.' },
-      refs: [AM('§5.10, teorema 5.11', '132', 'teorema del valor medio'), AM('§5.10, teorema 5.12', '133', 'valor medio generalizado (Cauchy)', 'complementaria')] },
+      refs: [AM(['§5.10', 'teorema 5.11'], '132', 'teorema del valor medio'), AM(['§5.10', 'teorema 5.12'], '133', 'valor medio generalizado (Cauchy)', 'complementaria')] },
     { id: 'd-monotonia', kind: 'corolario', name: 'Signo de la derivada, constancia y Lipschitz', provenance: 'libro', statement: 'Sea $f$ continua en $[a,b]$ y derivable en $(a,b)$. (i) Si $f\'>0$ en $(a,b)$, $f$ es estrictamente creciente. (ii) Si $f\'=0$, $f$ es constante. (iii) Si $|f\'|\\le L$, entonces $|f(x)-f(y)|\\le L|x-y|$.', hypotheses: ['$f$ continua en $[a,b]$, derivable en $(a,b)$'], conclusion: 'monotonía, constancia o Lipschitz según la hipótesis sobre $f\'$', uses: ['d-tvm', 'c-lipschitz'],
       proof: { goal: 'Aplicar el valor medio en $[x,y]\\subseteq[a,b]$.', strategy: 'Todas son lecturas de $f(y)-f(x)=f\'(c)(y-x)$.',
         steps: [
           { claim: 'Para $a\\le x<y\\le b$ existe $c\\in(x,y)$ con $f(y)-f(x)=f\'(c)(y-x)$.', justification: 'Valor medio en $[x,y]$.', uses: ['d-tvm'] },
           { claim: '(i) $f\'(c)>0$ y $y-x>0$ dan $f(y)>f(x)$. (ii) $f\'(c)=0$ da $f(y)=f(x)$. (iii) $|f(y)-f(x)|=|f\'(c)||y-x|\\le L|y-x|$.', justification: 'Lectura directa de la igualdad.', uses: ['c-lipschitz'] },
         ], conclusion: '(iii) junto con la unidad anterior: derivada acotada ⇒ uniformemente continua. (ii) exige un **intervalo**: en $(0,1)\\cup(2,3)$ una función con $f\'=0$ puede tomar dos valores.' },
-      refs: [AM('§5.10, teorema 5.14', '134', 'derivada positiva ⇒ estrictamente creciente')] },
+      refs: [AM(['§5.10', 'teorema 5.14'], '134', 'derivada positiva ⇒ estrictamente creciente')] },
     { id: 'd-darboux', kind: 'teorema', name: 'Teorema de Darboux (valor intermedio para derivadas)', provenance: 'libro', statement: 'Si $f$ es derivable en $[a,b]$ (con derivadas laterales en los extremos) y $f\'(a)<k<f\'(b)$, existe $c\\in(a,b)$ con $f\'(c)=k$.', hypotheses: ['$f$ derivable en $[a,b]$', '$k$ entre $f\'(a)$ y $f\'(b)$'], conclusion: '$f\'$ toma el valor $k$', uses: ['c-extremos', 'd-fermat'],
       proof: { goal: 'Encontrar un mínimo interior de $g(x)=f(x)-kx$.', strategy: '$g\'(a)<0<g\'(b)$ obliga a $g$ a bajar al salir de $a$ y a subir al llegar a $b$; su mínimo no puede estar en los extremos.',
         steps: [
@@ -79,7 +80,7 @@ export const DERIVADA: Unit = {
           { claim: 'Como $g\'(a)=f\'(a)-k<0$, para $x>a$ cercano $\\frac{g(x)-g(a)}{x-a}<0$, así que $g(x)<g(a)$: el mínimo no está en $a$. Análogamente, $g\'(b)>0$ excluye $b$.', justification: 'Conservación del signo del cociente incremental cerca de su límite.', hintConcept: 'Una derivada negativa en $a$ significa que $g$ empieza bajando.' },
           { claim: '$c\\in(a,b)$ es un mínimo interior, y por Fermat $0=g\'(c)=f\'(c)-k$.', justification: 'Fermat.', uses: ['d-fermat'] },
         ], conclusion: 'No se supuso que $f\'$ sea continua. Consecuencia: una derivada no puede tener discontinuidades de salto; $\\operatorname{sgn}(x)$ no es la derivada de ninguna función.' },
-      refs: [AM('§5.11, teorema 5.16', '134', 'teorema del valor intermedio para derivadas')] },
+      refs: [AM(['§5.11', 'teorema 5.16'], '134', 'teorema del valor intermedio para derivadas')] },
     { id: 'd-taylor', kind: 'teorema', name: 'Taylor con resto de Lagrange', provenance: 'laboratorio', statement: 'Si $f^{(n)}$ es continua en $[a,b]$ y $f^{(n+1)}$ existe en $(a,b)$, para $c,x\\in[a,b]$, $x\\ne c$, existe $\\xi$ estrictamente entre $c$ y $x$ con $f(x)=\\sum_{k=0}^n\\frac{f^{(k)}(c)}{k!}(x-c)^k+\\frac{f^{(n+1)}(\\xi)}{(n+1)!}(x-c)^{n+1}$.', hypotheses: ['$f\\in C^n[a,b]$', '$f^{(n+1)}$ existe en $(a,b)$'], conclusion: 'resto $R_n(x)=\\frac{f^{(n+1)}(\\xi)}{(n+1)!}(x-c)^{n+1}$', uses: ['d-rolle', 'd-taylor-pol'],
       proof: { goal: 'Aplicar Rolle a una función auxiliar en la variable $t$ que se anula en $t=x$ y en $t=c$.', strategy: 'Fijar $x$ y mirar el error del polinomio de Taylor **centrado en $t$**, corregido para anularse en $t=c$.',
         steps: [
@@ -89,7 +90,7 @@ export const DERIVADA: Unit = {
           { claim: 'Por Rolle hay $\\xi$ entre $c$ y $x$ con $0=G\'(\\xi)=-\\frac{f^{(n+1)}(\\xi)}{n!}(x-\\xi)^n+(n+1)\\frac{(x-\\xi)^n}{(x-c)^{n+1}}F(c)$.', justification: 'Teorema de Rolle en el intervalo entre $c$ y $x$.', uses: ['d-rolle'] },
           { claim: 'Dividiendo por $(x-\\xi)^n\\ne0$: $F(c)=\\frac{f^{(n+1)}(\\xi)}{(n+1)!}(x-c)^{n+1}$.', justification: 'Despejar.' },
         ], conclusion: 'Para $n=0$ es el teorema del valor medio. La cota $|R_n|\\le\\frac{\\sup|f^{(n+1)}|}{(n+1)!}|x-c|^{n+1}$ es la que se usa en la práctica.' },
-      refs: [AM('§5.12, teoremas 5.19–5.20', '136', 'fórmula de Taylor con resto', 'principal', 'Apostol deduce Taylor de un valor medio generalizado (teorema 5.20) aplicado a dos funciones; aquí se usa una sola función auxiliar y Rolle. Las hipótesis coinciden.')] },
+      refs: [AM(['§5.12', 'teoremas 5.19–5.20'], '136', 'fórmula de Taylor con resto', 'principal', 'Apostol deduce Taylor de un valor medio generalizado (teorema 5.20) aplicado a dos funciones; aquí se usa una sola función auxiliar y Rolle. Las hipótesis coinciden.')] },
   ],
   examples: [
     { title: 'Derivada por la definición', level: 1, statement: 'Calcular la derivada de $f(x)=x^2$ en $c$ con la definición.', solution: ['$\\frac{(c+h)^2-c^2}h=\\frac{2ch+h^2}h=2c+h$ para $h\\ne0$.', 'Cuando $h\\to0$, tiende a $2c$.', 'En la forma de Carathéodory: $x^2-c^2=(x-c)(x+c)$, con $f^*(x)=x+c$ continua y $f^*(c)=2c$.'], why: 'Todas las reglas de derivación se reducen a cálculos de este tipo.' },
@@ -162,8 +163,8 @@ export const DERIVADA: Unit = {
     '**Laboratorio:** el estudio de convergencia de las EDP (página EDP) mide órdenes $O(h)$ y $O(h^2)$ de esquemas en diferencias; son los mismos órdenes de los cocientes de este experimento, explicados por Taylor.',
   ],
   refs: [
-    AM('cap. 5, §5.2–5.12 (definición 5.1; teoremas 5.2–5.5, 5.9–5.12, 5.14, 5.16, 5.19–5.20)', '125–136', 'derivada, cadena, Rolle, valor medio, Darboux, Taylor'),
-    { book: 'spivak', where: 'capítulos «Derivadas», «Significado de la derivada» y «Aproximación mediante funciones polinómicas»', covers: 'derivada, valor medio, Taylor', verified: 'encabezados', role: 'complementaria' },
-    { book: 'apostol_calc', where: 'cap. 4 y §7.5–7.7', covers: 'primera lectura: derivada, valor medio, fórmula de Taylor', verified: 'indice', role: 'complementaria' },
+    AM(['cap. 5, §5.2–5.12', 'definición 5.1; teoremas 5.2–5.5, 5.9–5.12, 5.14, 5.16, 5.19–5.20'], '125–136', 'derivada, cadena, Rolle, valor medio, Darboux, Taylor'),
+    { book: 'spivak', section: 'caps. «Derivadas», «Significado de la derivada» y «Aproximación mediante funciones polinómicas»', covers: 'derivada, valor medio, Taylor', verified: 'encabezados', role: 'complementaria' },
+    { book: 'apostol_calc', section: 'cap. 4 y §7.5–7.7', covers: 'primera lectura: derivada, valor medio, fórmula de Taylor', verified: 'indice', role: 'complementaria' },
   ],
 };

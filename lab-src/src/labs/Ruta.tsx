@@ -30,10 +30,10 @@ export default function Ruta() {
         <h1>Mapa de dependencias: de los números reales a las transformadas</h1>
         <p className="sub">{CONCEPTS.length} unidades en 11 bloques; {done} desarrolladas por completo. Cada flecha va de un prerrequisito al tema que lo usa. Elige un tema para ver qué necesita, qué habilita y en qué libros se estudia.</p>
       </header>
-      <div className="seg"><button className={view === 'mapa' ? 'on' : ''} onClick={() => setView('mapa')}>Mapa</button><button className={view === 'lista' ? 'on' : ''} onClick={() => setView('lista')}>Lista por bloques</button><a className="btnlink" href="#/biblioteca">Mapa bibliográfico</a></div>
+      <div className="seg"><button aria-pressed={view === 'mapa'} className={view === 'mapa' ? 'on' : ''} onClick={() => setView('mapa')}>Mapa</button><button aria-pressed={view === 'lista'} className={view === 'lista' ? 'on' : ''} onClick={() => setView('lista')}>Lista por bloques</button><a className="btnlink" href="#/biblioteca">Mapa bibliográfico</a></div>
       <div className="ruta-grid">
         {view === 'mapa' ? <div className="mapwrap">
-          <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Mapa de dependencias entre temas" className="depmap">
+          <svg viewBox={`0 0 ${W} ${H}`} role="group" aria-label="Mapa de dependencias entre temas" className="depmap">
             <defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="currentColor" /></marker></defs>
             {CONCEPTS.flatMap((x) => x.prereqs.map((p) => {
               const a = pos.get(p)!, b = pos.get(x.id)!, on = hl && hl.has(p) && hl.has(x.id), down = sel === p && dn?.has(x.id);
@@ -43,17 +43,17 @@ export default function Ruta() {
               const x = CONCEPT_BY_ID.get(n.id)!, p = pos.get(n.id)!, m = mastery(n.id), dim = hl && !hl.has(n.id) && !dn?.has(n.id);
               const label = x.title.length > 26 ? x.title.slice(0, 25) + '…' : x.title;
               return (
-                <g key={n.id} transform={`translate(${p.x},${p.y})`} className={'node' + (x.status === 'completo' ? ' done' : '') + (sel === n.id ? ' sel' : '') + (dim ? ' dim' : '')} onClick={() => setSel(n.id)} tabIndex={0} role="button" aria-label={x.title} onKeyDown={(e) => e.key === 'Enter' && setSel(n.id)}>
+                <g key={n.id} transform={`translate(${p.x},${p.y})`} className={'node' + (x.status === 'completo' ? ' done' : '') + (sel === n.id ? ' sel' : '') + (dim ? ' dim' : '')} onClick={() => setSel(n.id)} tabIndex={0} role="button" aria-pressed={sel === n.id} aria-label={x.title} onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setSel(n.id); } }}>
                   <rect x={-88} y={-15} width={176} height={30} rx={x.status === 'completo' ? 15 : 6} style={{ stroke: BLOCK_COLORS[x.block] }} />
                   {m && <rect x={-88} y={11} width={176 * m.score} height={4} rx={2} className={m.mastered ? 'mbar ok' : 'mbar'} />}
-                  <text y={4} textAnchor="middle">{label}</text>
-                  <text y={-19} textAnchor="middle" className="blk" style={{ '--b': BLOCK_COLORS[x.block] } as CSSProperties}>{x.block}</text>
+                  <text y={4} textAnchor="middle" aria-hidden="true">{label}</text>
+                  <text y={-19} textAnchor="middle" className="blk" aria-hidden="true" style={{ '--b': BLOCK_COLORS[x.block] } as CSSProperties}>{x.block}</text>
                 </g>);
             })}
           </svg>
           <p className="note">Bordes redondeados: unidad desarrollada (con demostraciones, ejercicios y experimentos). Bordes rectos: planificada, con sus prerrequisitos y referencias. La barra bajo el nombre es tu dominio medido con ejercicios.</p>
         </div> : <div className="blocklist">{blocks.map((b) => (
-          <section key={b}><h3><span className="bchip" style={{ background: BLOCK_COLORS[b] }}>{b}</span> {BLOCKS[b]}</h3>
+          <section key={b}><h2><span className="bchip" style={{ background: BLOCK_COLORS[b] }}>{b}</span> {BLOCKS[b]}</h2>
             <ul>{CONCEPTS.filter((x) => x.block === b).map((x) => { const m = mastery(x.id); return <li key={x.id}><button className="link" onClick={() => setSel(x.id)}>{x.title}</button> <span className={'status ' + x.status}>{x.status === 'completo' ? 'desarrollada' : 'planificada'}</span>{m && <MasteryBar compact score={m.score} mastered={m.mastered} reasons={m.reasons} />}</li>; })}</ul>
           </section>))}</div>}
         <aside className="ruta-side">
@@ -63,11 +63,11 @@ export default function Ruta() {
             <Md>{c.summary}</Md>
             {c.status === 'completo' ? <a className="btnlink primary" href={`#/u/${c.id}`}>Estudiar la unidad</a> : <p className="note">Unidad planificada: todavía sin desarrollar. Su lugar en el mapa y su bibliografía ya están fijados.</p>}
             {(() => { const m = mastery(c.id); return m ? <MasteryBar score={m.score} mastered={m.mastered} reasons={m.reasons} /> : null; })()}
-            <h4>Necesita</h4>{c.prereqs.length ? <ul>{c.prereqs.map((p) => <li key={p}><button className="link" onClick={() => setSel(p)}>{CONCEPT_BY_ID.get(p)!.title}</button></li>)}</ul> : <p className="note">Es una raíz del mapa.</p>}
-            <h4>Ruta completa de prerrequisitos</h4><p className="note">{ancestors(c.id).map((a) => CONCEPT_BY_ID.get(a)!.title).join(' → ') || '—'}</p>
-            <h4>Habilita</h4>{dependents(c.id).length ? <ul>{dependents(c.id).map((p) => <li key={p}><button className="link" onClick={() => setSel(p)}>{CONCEPT_BY_ID.get(p)!.title}</button></li>)}</ul> : <p className="note">Ningún tema posterior del mapa.</p>}
-            {c.labs?.length ? <><h4>Experimentar en el laboratorio</h4><ul>{c.labs.map((l) => <li key={l.href}><a href={l.href}>{l.label}</a></li>)}</ul></> : null}
-            <h4>Bibliografía</h4><RefList refs={c.refs} />
+            <h3>Necesita</h3>{c.prereqs.length ? <ul>{c.prereqs.map((p) => <li key={p}><button className="link" onClick={() => setSel(p)}>{CONCEPT_BY_ID.get(p)!.title}</button></li>)}</ul> : <p className="note">Es una raíz del mapa.</p>}
+            <h3>Ruta completa de prerrequisitos</h3><p className="note">{ancestors(c.id).map((a) => CONCEPT_BY_ID.get(a)!.title).join(' → ') || '—'}</p>
+            <h3>Habilita</h3>{dependents(c.id).length ? <ul>{dependents(c.id).map((p) => <li key={p}><button className="link" onClick={() => setSel(p)}>{CONCEPT_BY_ID.get(p)!.title}</button></li>)}</ul> : <p className="note">Ningún tema posterior del mapa.</p>}
+            {c.labs?.length ? <><h3>Experimentar en el laboratorio</h3><ul>{c.labs.map((l) => <li key={l.href}><a href={l.href}>{l.label}</a></li>)}</ul></> : null}
+            <h3>Bibliografía</h3><RefList refs={c.refs} />
           </>}
         </aside>
       </div>

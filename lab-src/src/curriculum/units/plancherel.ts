@@ -1,7 +1,8 @@
 import type { Unit, Ref } from '../types';
+import { lugar, type Lugar } from '../types';
 
-const AM = (where: string, page: string, covers: string, role: Ref['role'] = 'principal', difference?: string): Ref => ({ book: 'apostol_am', where, page, covers, verified: 'texto', role, difference });
-const ST = (where: string, page: string, covers: string, role: Ref['role'] = 'principal', difference?: string): Ref => ({ book: 'stein', where, page, covers, verified: 'texto', role, difference });
+const AM = (donde: Lugar, page: string, covers: string, role: Ref['role'] = 'principal', difference?: string): Ref => ({ book: 'apostol_am', ...lugar(donde), page, covers, verified: 'texto', role, difference });
+const ST = (donde: Lugar, page: string, covers: string, role: Ref['role'] = 'principal', difference?: string): Ref => ({ book: 'stein', ...lugar(donde), page, covers, verified: 'texto', role, difference });
 const SCH = 'Stein prueba Plancherel y Heisenberg en la clase de Schwartz S(ℝ); la versión en L¹ ∩ L² y la extensión a L² por densidad son del laboratorio.';
 
 export const PLANCHEREL: Unit = {
@@ -37,7 +38,7 @@ export const PLANCHEREL: Unit = {
           { claim: '$\\int|\\hat f(\\xi)|^2e^{-\\pi\\delta\\xi^2}\\dd\\xi=(h*K_\\delta)(0)$.', justification: 'Paso 1 de la prueba de la inversión (fórmula de multiplicación con la gaussiana).', uses: ['tf-multiplicacion', 'tf-gauss'] },
           { claim: 'Cuando $\\delta\\downarrow0$: el lado izquierdo crece hacia $\\int|\\hat f|^2$ (convergencia monótona) y el derecho tiende a $h(0)$ ($h$ continua en $0$ y $K_\\delta$ núcleo bueno). Por tanto $\\int|\\hat f|^2=h(0)=\\|f\\|_2^2<\\infty$.', justification: 'Levi y núcleo bueno.', uses: ['cl-levi'], hintConcept: 'La positividad de $|\\hat f|^2$ permite usar convergencia monótona sin saber de antemano que $\\hat f\\in L^2$.' },
         ], conclusion: 'Por polarización, $\\int\\hat f\\,\\overline{\\hat g}=\\int f\\bar g$ para $f,g\\in L^1\\cap L^2$.' },
-      refs: [ST('cap. 5, teorema 1.12 (Plancherel)', '143', 'la misma prueba con h = f ∗ f♭, para f ∈ S(ℝ)', 'principal', SCH), AM('§11.21, teorema 11.22', '401', 'la convolución de dos funciones de L² está acotada', 'complementaria')] },
+      refs: [ST(['cap. 5', 'teorema 1.12 (Plancherel)'], '143', 'la misma prueba con h = f ∗ f♭, para f ∈ S(ℝ)', 'principal', SCH), AM(['§11.21', 'teorema 11.22'], '401', 'la convolución de dos funciones de L² está acotada', 'complementaria')] },
     { id: 'pl-extension', convention: 'ordinaria', kind: 'teorema', name: 'Extensión de la transformada a L²', provenance: 'laboratorio', statement: 'Existe un único operador lineal $\\mathcal F:L^2(\\mathbb R)\\to L^2(\\mathbb R)$ continuo que coincide con $f\\mapsto\\hat f$ en $L^1\\cap L^2$. Cumple $\\|\\mathcal Ff\\|_2=\\|f\\|_2$, y $\\mathcal Ff=\\lim_{R\\to\\infty}\\widehat{f\\mathbf 1_{[-R,R]}}$ en $L^2$.', hypotheses: ['$f\\in L^2(\\mathbb R)$'], conclusion: 'isometría $\\mathcal F$ en $L^2$', uses: ['pl-plancherel', 'lp-riesz-fischer', 'cl-dominada-thm'],
       proof: { goal: 'Extender una isometría definida en un subespacio denso.', strategy: 'Cauchy en el dominio ⇒ Cauchy en la imagen ⇒ converge por completitud.',
         steps: [
@@ -45,7 +46,7 @@ export const PLANCHEREL: Unit = {
           { claim: 'Si $f_k\\to f$ en $L^2$ con $f_k\\in L^1\\cap L^2$, entonces $\\|\\hat f_k-\\hat f_j\\|_2=\\|f_k-f_j\\|_2$: $(\\hat f_k)$ es de Cauchy en $L^2$ y converge (Riesz–Fischer).', justification: 'Plancherel aplicado a $f_k-f_j$ y completitud de $L^2$.', uses: ['pl-plancherel', 'lp-riesz-fischer'] },
           { claim: 'El límite no depende de la sucesión (intercalar dos sucesiones da otra sucesión de Cauchy), es lineal, y $\\|\\mathcal Ff\\|_2=\\lim\\|\\hat f_k\\|_2=\\|f\\|_2$.', justification: 'Continuidad de la norma.' },
         ], conclusion: 'Unicidad: dos operadores continuos que coinciden en un denso coinciden. Es el mismo esquema que convierte $L^2\\cong\\ell^2$ en el círculo.' },
-      refs: [ST('cap. 5, §1.6–1.7', '143–144', 'Plancherel en S(ℝ) y su extensión a funciones de decrecimiento moderado', 'principal', 'Stein extiende a funciones de decrecimiento moderado (continuas), no a todo L²; la extensión a L² por densidad está en textos de análisis real (Folland, cap. 8, externa).'), { book: 'externa', citation: 'G. B. Folland, Real Analysis, 2.ª ed., Wiley 1999', where: 'cap. 8', covers: 'teorema de Plancherel en L²', verified: 'externa', role: 'complementaria' }] },
+      refs: [ST('cap. 5, §1.6–1.7', '143–144', 'Plancherel en S(ℝ) y su extensión a funciones de decrecimiento moderado', 'principal', 'Stein extiende a funciones de decrecimiento moderado (continuas), no a todo L²; la extensión a L² por densidad está en textos de análisis real (Folland, cap. 8, externa).'), { book: 'externa', citation: 'G. B. Folland, Real Analysis, 2.ª ed., Wiley 1999', section: 'cap. 8', covers: 'teorema de Plancherel en L²', verified: 'externa', role: 'complementaria' }] },
     { id: 'pl-unitario', convention: 'ordinaria', kind: 'teorema', name: 'ℱ es unitaria; inversión en L²', provenance: 'laboratorio', statement: '$\\mathcal F$ es biyectiva en $L^2(\\mathbb R)$, $\\mathcal F^{-1}g(x)=\\lim_R\\int_{-R}^Rg(\\xi)e^{2\\pi ix\\xi}\\dd\\xi$ (en $L^2$), $(\\mathcal F^2f)(x)=f(-x)$ y $\\langle\\mathcal Ff,\\mathcal Fg\\rangle=\\langle f,g\\rangle$ (Parseval).', hypotheses: ['$f,g\\in L^2$'], conclusion: '$\\mathcal F$ unitaria', uses: ['pl-extension', 'tf-inversion', 'tf-gauss', 'h-cs'],
       proof: { goal: 'Probar $\\mathcal F^2f=f(-\\cdot)$ en un denso y extender por continuidad.', strategy: 'En el denso $D=\\{f*K_\\delta\\}$ vale la inversión clásica.',
         steps: [
@@ -54,7 +55,7 @@ export const PLANCHEREL: Unit = {
           { claim: 'Esas $g$ son densas en $L^2$ ($\\|f*K_\\delta-f\\|_2\\to0$, como en $L^1$). Por continuidad, $\\mathcal F^2f=f(-\\cdot)$ para toda $f\\in L^2$: así $\\mathcal F^4=I$ y $\\mathcal F$ es biyectiva con inversa $\\mathcal F^3$.', justification: 'Densidad y continuidad de $\\mathcal F$.', uses: ['pl-extension'] },
           { claim: 'Una isometría lineal conserva el producto interior (polarización).', justification: 'Identidad de polarización.' },
         ], conclusion: 'Los autovalores posibles de $\\mathcal F$ son $1,-i,-1,i$; las funciones de Hermite son sus autovectores.' },
-      refs: [ST('cap. 5, teorema 1.9 y teorema 1.12', '141, 143', 'inversión y Plancherel en S(ℝ)', 'principal', SCH)] },
+      refs: [ST(['cap. 5', 'teorema 1.9 y teorema 1.12'], '141, 143', 'inversión y Plancherel en S(ℝ)', 'principal', SCH)] },
     { id: 'pl-convenciones', convention: 'ambas', kind: 'proposicion', name: 'Las dos convenciones: frecuencia ordinaria y angular', provenance: 'laboratorio', statement: 'Para $f\\in L^1(\\mathbb R)$ sea $\\mathcal F_\\omega f(\\omega)=\\int f(t)e^{-i\\omega t}\\dd t$ (convención angular, la de sistemas y Laplace). Entonces $\\mathcal F_\\omega f(\\omega)=\\hat f\\left(\\frac\\omega{2\\pi}\\right)$, y: (i) $\\mathcal F_\\omega(f*g)=\\mathcal F_\\omega f\\cdot\\mathcal F_\\omega g$; (ii) si $\\hat f\\in L^1$, $f(t)=\\frac1{2\\pi}\\int\\mathcal F_\\omega f(\\omega)e^{i\\omega t}\\dd\\omega$ c.t.p.; (iii) si $f\\in L^1\\cap L^2$, $\\int|\\mathcal F_\\omega f|^2\\dd\\omega=2\\pi\\int|f|^2\\dd t$; (iv) con las hipótesis de la regla de la derivada, $\\mathcal F_\\omega(f\')=i\\omega\\,\\mathcal F_\\omega f$.', hypotheses: ['$f\\in L^1$ (y lo indicado en cada apartado)'], conclusion: 'diccionario entre $e^{-2\\pi ix\\xi}$ y $e^{-i\\omega t}$', uses: ['tf-def', 'tf-reglas', 'tf-convolucion', 'tf-inversion', 'pl-plancherel'],
       proof: { goal: 'Todo se reduce a la sustitución $\\omega=2\\pi\\xi$.', strategy: 'La igualdad $\\mathcal F_\\omega f(\\omega)=\\hat f(\\omega/2\\pi)$ es la definición; las integrales en $\\omega$ se pasan a $\\xi$ con la regla de dilatación.',
         steps: [
@@ -71,7 +72,7 @@ export const PLANCHEREL: Unit = {
           { claim: '$\\int|\\psi\'|^2=\\int|2\\pi i\\xi\\hat\\psi(\\xi)|^2\\dd\\xi=4\\pi^2\\int\\xi^2|\\hat\\psi|^2$.', justification: 'Regla de la derivada y Plancherel.', uses: ['tf-reglas', 'pl-plancherel'] },
           { claim: 'Elevando al cuadrado: $1\\le16\\pi^2\\left(\\int x^2|\\psi|^2\\right)\\left(\\int\\xi^2|\\hat\\psi|^2\\right)$. Igualdad en Cauchy–Schwarz ⇔ $\\psi\'=\\lambda x\\psi$ con $\\lambda$ real negativo ⇔ $\\psi$ gaussiana.', justification: 'Caso de igualdad y EDO lineal.' },
         ], conclusion: 'Concentrar $\\psi$ (escalar $x\\to ax$) dispersa $\\hat\\psi$ en el mismo factor: el producto no cambia. En señales: duración × ancho de banda $\\ge$ constante. La desigualdad vale también para $\\psi\\in L^2$ con $x\\psi\\in L^2$ y derivada distribucional $\\psi\'\\in L^2$. Esa versión está demostrada en la unidad de distribuciones (Heisenberg en $L^2$), con la regla de la derivada en $L^2$ y una integración por partes justificada con Fubini.' },
-      refs: [ST('cap. 5, §4, teorema 4.1', '158–159', 'Heisenberg en S(ℝ) con la misma prueba'), { book: 'osgood', where: '§3.11 (apéndice: desigualdad de Heisenberg)', covers: 'Heisenberg en notación de señales', verified: 'indice', role: 'complementaria' }] },
+      refs: [ST(['cap. 5, §4', 'teorema 4.1'], '158–159', 'Heisenberg en S(ℝ) con la misma prueba'), { book: 'osgood', section: '§3.11 (apéndice: desigualdad de Heisenberg)', covers: 'Heisenberg en notación de señales', verified: 'indice', role: 'complementaria' }] },
   ],
   examples: [
     { title: '∫ sinc² = 1', level: 1, statement: 'Calcular $\\int_{\\mathbb R}\\left(\\frac{\\sin\\pi\\xi}{\\pi\\xi}\\right)^2\\dd\\xi$.', solution: ['Es $\\int|\\hat f|^2$ con $f=\\mathbf 1_{[-1/2,1/2]}\\in L^1\\cap L^2$.', 'Plancherel: $=\\int|f|^2=1$.'], why: 'Una integral impropia calculada midiendo energía.' },
@@ -144,8 +145,8 @@ export const PLANCHEREL: Unit = {
   ],
   refs: [
     ST('cap. 5, §1.6–1.7 y §4', '143–144, 158–159', 'Plancherel, extensión y principio de incertidumbre', 'principal', SCH),
-    AM('§11.21, teorema 11.22', '401', 'convolución de funciones de L² acotada', 'complementaria'),
-    { book: 'osgood', where: '§3.11 y §5.11', covers: 'Heisenberg; señales limitadas en tiempo frente a en banda', verified: 'indice', role: 'complementaria' },
-    { book: 'externa', citation: 'G. B. Folland, Real Analysis, 2.ª ed., Wiley 1999', where: 'cap. 8', covers: 'Plancherel en L²', verified: 'externa', role: 'complementaria' },
+    AM(['§11.21', 'teorema 11.22'], '401', 'convolución de funciones de L² acotada', 'complementaria'),
+    { book: 'osgood', section: '§3.11 y §5.11', covers: 'Heisenberg; señales limitadas en tiempo frente a en banda', verified: 'indice', role: 'complementaria' },
+    { book: 'externa', citation: 'G. B. Folland, Real Analysis, 2.ª ed., Wiley 1999', section: 'cap. 8', covers: 'Plancherel en L²', verified: 'externa', role: 'complementaria' },
   ],
 };

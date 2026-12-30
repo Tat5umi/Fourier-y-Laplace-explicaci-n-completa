@@ -9,6 +9,7 @@ import { Plot, theme } from '../viz/Plot';
 import { REF } from '../content/refs';
 import { compileComplex } from '../core/expr';
 import { Actions, Block, Busy, Failure, LabHeader, LevelTabs, MathInput, Md, Metrics, NumField, ParamSliders, Refs, Select, Tex, useCompute, useHashState, type Level } from '../ui/kit';
+import { coma } from '../core/formato';
 
 const PHASE_SCALE = [[0, '#e0435c'], [1 / 6, '#f2a541'], [2 / 6, '#e9e15b'], [3 / 6, '#4cc38a'], [4 / 6, '#3ba7e0'], [5 / 6, '#8a63d2'], [1, '#e0435c']];
 const PRESETS = [
@@ -60,7 +61,7 @@ export default function PlanoComplejo() {
             <div className="row2"><NumField id="r0" label="Re mín" value={st.reMin} onChange={(reMin) => set({ reMin })} /><NumField id="r1" label="Re máx" value={st.reMax} onChange={(reMax) => set({ reMax })} /></div>
             <div className="row2"><NumField id="i0" label="Im mín" value={st.imMin} onChange={(imMin) => set({ imMin })} /><NumField id="i1" label="Im máx" value={st.imMax} onChange={(imMax) => set({ imMax })} /></div>
             <NumField id="nn" label="Resolución (puntos por lado)" value={st.n} step={10} min={21} max={201} onChange={(n) => set({ n: Math.round(n) })} />
-            <div className="seg"><button className={st.view === '3d' ? 'on' : ''} onClick={() => set({ view: '3d' })}>Superficie 3D</button><button className={st.view === '2d' ? 'on' : ''} onClick={() => set({ view: '2d' })}>Coloreado de dominio 2D</button></div>
+            <div className="seg"><button aria-pressed={st.view === '3d'} className={st.view === '3d' ? 'on' : ''} onClick={() => set({ view: '3d' })}>Superficie 3D</button><button aria-pressed={st.view === '2d'} className={st.view === '2d' ? 'on' : ''} onClick={() => set({ view: '2d' })}>Coloreado de dominio 2D</button></div>
           </Block>
           {comp.err && <Failure message={comp.err} />}
         </aside>
@@ -97,8 +98,8 @@ export default function PlanoComplejo() {
               </Block> : <div className="note-box"><Md>{'**F no es racional** (o el motor simbólico no la reconoce como tal): no se listan regiones de convergencia automáticamente. Para $e^{-s}/s$ la región es $\\mathrm{Re}\\,s>0$; para $1/\\sqrt s$ hay un corte de rama sobre el semieje real negativo y la región es $\\mathrm{Re}\\,s>0$.'}</Md></div>}
               {st.level === 'computacional' && <>
                 <Metrics rows={[
-                  { label: 'Polos', value: r.poles.length ? r.poles.map((p: any) => `${p.p[0].toFixed(5)}${p.p[1] >= 0 ? '+' : '−'}${Math.abs(p.p[1]).toFixed(5)}i (orden ${p.mult})`).join('; ') : 'ninguno detectado', kind: 'info' },
-                  { label: 'Ceros', value: r.zeros.length ? r.zeros.map((p: any) => `${p.p[0].toFixed(5)}${p.p[1] >= 0 ? '+' : '−'}${Math.abs(p.p[1]).toFixed(5)}i (orden ${p.mult})`).join('; ') : 'ninguno', kind: 'info' },
+                  { label: 'Polos', value: r.poles.length ? r.poles.map((p: any) => `${coma(p.p[0].toFixed(5))}${p.p[1] >= 0 ? '+' : '−'}${coma(Math.abs(p.p[1]).toFixed(5))}i (orden ${p.mult})`).join('; ') : 'ninguno detectado', kind: 'info' },
+                  { label: 'Ceros', value: r.zeros.length ? r.zeros.map((p: any) => `${coma(p.p[0].toFixed(5))}${p.p[1] >= 0 ? '+' : '−'}${coma(Math.abs(p.p[1]).toFixed(5))}i (orden ${p.mult})`).join('; ') : 'ninguno', kind: 'info' },
                   { label: 'Método', value: 'Raíces del denominador por Aberth–Ehrlich; multiplicidades por agrupamiento; f(t) por integrales de contorno', kind: 'info' },
                 ]} />
                 <Actions lab="plano-complejo" title={`F(s) = ${st.F}`} method="Evaluación compleja en malla; Aberth; residuos por contorno"
@@ -117,16 +118,16 @@ export default function PlanoComplejo() {
 function PlaneTheory() {
   return (
     <div className="theory">
-      <h3>Región de convergencia y singularidades</h3>
+      <h2>Región de convergencia y singularidades</h2>
       <Md>{'**No son lo mismo.** La región de convergencia (ROC) es donde la **integral** $\\int f(t)e^{-st}\\dd t$ converge; las singularidades son donde la **fórmula** analítica de $F$ deja de ser analítica. Para la transformada bilateral de una señal con transformada racional, la ROC es una franja $\\sigma_1<\\mathrm{Re}\\,s<\\sigma_2$ que no contiene polos y cuyos bordes pasan por polos. Fuera de la ROC la fórmula $F(s)$ sigue existiendo (es su prolongación analítica), pero ya no es la integral de nada.'}</Md>
       <div className="note-box" role="note"><Md>{'**Sin demostración en el laboratorio.** La transformada bilateral y sus regiones de convergencia en franja se usan aquí como herramienta de cálculo; el currículo sólo desarrolla la unilateral. Lo que sí está demostrado, y dónde: la región de convergencia unilateral es un semiplano (unidad de existencia de Laplace), la relación con Fourier cuando la región contiene el eje imaginario (Laplace como Fourier de la señal amortiguada) y el criterio de estabilidad por los polos para $H$ racional estrictamente propia (unidad de Laplace en EDO). El enunciado siguiente es correcto para transformadas racionales estrictamente propias, pero no se prueba aquí.'}</Md></div>
-      <h3>Enunciado (causalidad y estabilidad, transformadas racionales estrictamente propias; sin demostración aquí)</h3>
+      <h2>Enunciado (causalidad y estabilidad, transformadas racionales estrictamente propias; sin demostración aquí)</h2>
       <Md>{'(i) La señal es causal ($f=0$ para $t<0$) si y sólo si la ROC es un semiplano derecho. (ii) Es absolutamente integrable (sistema BIBO estable) si y sólo si la ROC contiene el eje imaginario; entonces $F(i\\omega)$ es su transformada de Fourier. (iii) Causal **y** estable si y sólo si todos los polos tienen parte real negativa.'}</Md>
-      <h3>Teorema de los residuos</h3>
+      <h2>Teorema de los residuos</h2>
       <Md>{'Si $g$ es analítica en un dominio salvo en singularidades aisladas $z_k$ interiores a una curva cerrada simple $C$ orientada positivamente, $\\oint_Cg=2\\pi i\\sum_k\\mathrm{Res}(g,z_k)$. Con $g(s)=F(s)e^{st}$, $t>0$, y $C$ formado por la recta de Bromwich y un semicírculo a la izquierda, el **lema de Jordan** (si $F(s)\\to0$ uniformemente cuando $|s|\\to\\infty$) anula la contribución del arco.'}</Md>
-      <h3>Coloreado de dominio y principio del argumento</h3>
+      <h2>Coloreado de dominio y principio del argumento</h2>
       <Md>{'Si $F=(s-z_0)^mh(s)$ con $h(z_0)\\ne0$, entonces $\\arg F$ aumenta $2\\pi m$ al dar una vuelta alrededor de $z_0$: los colores giran $m$ veces. En un polo de orden $m$, giran $m$ veces al revés. En general, la variación del argumento sobre una curva es $2\\pi(Z-P)$ (principio del argumento).'}</Md>
-      <h3>Singularidades no polares</h3>
+      <h2>Singularidades no polares</h2>
       <Md>{'$1/\\sqrt s$ tiene un **punto de ramificación** en $0$ y un corte (rama principal) sobre $(-\\infty,0]$: el color salta al cruzarlo. $e^{1/s}$ tiene una **singularidad esencial** en $0$: por el teorema de Casorati–Weierstrass toma valores arbitrariamente cercanos a cualquier número complejo en todo entorno de $0$. $\\Gamma(s)$ tiene polos simples en $0,-1,-2,\\dots$ con residuos $(-1)^n/n!$.'}</Md>
       <Refs items={[REF.OW_9, REF.BC_6, REF.APO_16, REF.SCH_4]} />
     </div>

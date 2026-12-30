@@ -5,7 +5,7 @@
 # Fourier y Laplace, explicados con las manos
 
 **Un cuaderno interactivo para entender de verdad las series de Fourier, la transformada de Fourier, la transformada de Laplace y la transformada Z.**
-34 laboratorios animados en 2D y 3D (uno con sonido), 49 ejercicios resueltos y un mapa exacto de dónde leer cada tema en 29 obras.
+41 laboratorios en 2D y 3D (tres con sonido), 49 ejercicios resueltos y un mapa exacto de dónde leer cada tema en 29 obras.
 
 ### [👉 Abrir el sitio](https://tat5umi.github.io/Fourier-y-Laplace-explicaci-n-completa/)
 
@@ -38,7 +38,7 @@
 
 ## 1. Qué es esto
 
-> **Nuevo: la [ruta de estudio](lab/index.html#/ruta)**, 50 unidades completas desde los números reales hasta las wavelets: análisis real, Lebesgue, Hilbert, Fourier, distribuciones, variable compleja, Laplace, EDO, análisis funcional, EDP (Sturm–Liouville, Green, diferencias finitas, Sobolev) y señales (LTI, muestreo, Welch, Hilbert, wavelets). Cada unidad tiene demostraciones guiadas paso a paso, ejemplos, contraejemplos, un experimento, ocho ejercicios con corrección y un mapa bibliográfico verificado contra los PDF.
+> **Nuevo: la [ruta de estudio](lab/index.html#/ruta)**, 51 unidades completas desde los números reales hasta las wavelets: análisis real, Lebesgue, Hilbert, Fourier, distribuciones, variable compleja, Laplace, EDO, análisis funcional, EDP (Sturm–Liouville, Green, diferencias finitas, Sobolev) y señales (LTI, muestreo, transformada Z, Welch, Hilbert, wavelets). Cada unidad tiene demostraciones guiadas paso a paso, ejemplos, contraejemplos, un experimento, ocho ejercicios con corrección y un mapa bibliográfico verificado contra los PDF.
 >
 > **Nuevo: el [modo examen](lab/index.html#/examen)**, con problemas de parámetros aleatorios (reproducibles con una semilla), pistas graduales y corrección con retroalimentación sobre errores típicos.
 >
@@ -50,6 +50,7 @@
 > - señales y audio (archivo o micrófono): ventanas, fuga, resolución, aliasing y espectrograma;
 > - convolución continua y discreta, y el teorema de convolución verificado;
 > - el principio de incertidumbre medido por dos caminos;
+> - programas propios en Python, ejecutados en el navegador;
 > - calor, ondas y Laplace por diferencias finitas frente a la solución exacta (estabilidad, CFL, energía, dispersión, SOR), también en dos dimensiones, y elementos finitos en triángulos;
 > - un cuaderno de investigación exportable;
 > - una página de estudio: búsqueda en definiciones y resultados, marcadores, notas, historial, registro de errores, progreso y exportación de tus datos;
@@ -70,10 +71,11 @@ Está pensado para un estudiante de Ingeniería Matemática que ve Ecuaciones Di
 | | |
 |---|---|
 | **Páginas** | 8: inicio, series, Fourier, Laplace, Z, aplicaciones, ejercicios y bibliografía |
-| **Laboratorios** | 34 interactivos (8 en 3D, uno con sonido), más la portada animada |
+| **Laboratorios** | 41 (11 en 3D, tres con sonido), más la portada animada |
 | **Ejercicios** | 49, graduados en tres niveles, con pista y solución, en 7 bloques |
 | **Bibliografía** | 29 obras con capítulo y sección exactos para cada tema |
-| **Dependencias** | Sólo KaTeX (fórmulas), desde jsDelivr. Las fuentes (STIX Two Text e IBM Plex Sans, licencia SIL OFL) están en `assets/fonts`. El 3D, la FFT y los integradores son código propio |
+| **Dependencias** | Ninguna externa para leer: KaTeX está en `assets/katex`. El laboratorio de Python descarga Pyodide desde jsDelivr, sólo al ejecutar el primer programa. Las fuentes (STIX Two Text e IBM Plex Sans, licencia SIL OFL) están en `assets/fonts`. El 3D, la FFT y los integradores son código propio |
+| **Sin conexión** | Las páginas quedan guardadas tras la primera visita; el laboratorio, con un botón de la portada (`sw.js`) |
 | **Funciona en** | Computador y celular, modo claro y oscuro |
 
 ---
@@ -174,6 +176,7 @@ También tiene un ejemplo paso a paso (la onda cuadrada que termina en la serie 
 | Convolución animada | $g$ reflejada y deslizándose, el área sombreada y $(f*g)(t)$ construyéndose | Qué es convolucionar, y por qué un circuito RC "suaviza" |
 | Aliasing | Señal, muestras, el alias que se ve y las réplicas del espectro con la banda de Nyquist | Por qué hace falta $f_s>2B$ y de dónde sale la frecuencia fantasma |
 | Filtrar ruido con la FFT | Señal con ruido, espectro, corte, reconstrucción y error RMS | FFT → cortar → FFT inversa; y cuánto ahorra $N\log N$ |
+| Función theta | Las dos sumas de Poisson para la gaussiana, truncadas en $N$ | El mismo número con costes opuestos: donde una necesita muchos términos, a la otra le basta uno |
 | 3D: espectrograma | Superficie tiempo-frecuencia de un chirp, tres notas o un golpe, con tres tamaños de ventana | La incertidumbre en la práctica: no se puede tener todo a la vez |
 
 Además: propiedades, Riemann–Lebesgue, inversión, Plancherel, demostración de Heisenberg, distribuciones, sumación de Poisson, DFT y FFT.
@@ -210,7 +213,7 @@ Además: Fibonacci resuelto con la transformada Z hasta la fórmula de Binet.
 | Lugar de las raíces | Polos de $s^3+4s^2+3s+K$ moviéndose con $K$ y la respuesta al escalón | Routh–Hurwitz: estable si $0<K<12$ |
 | 3D: el tambor | Membrana cuadrada vibrando en un modo $(m,n)$ o después de un golpe | Series dobles de Fourier; por qué un tambor no "afina" |
 | Calor en $\mathbb R$ | $u(x,t)$ y $\lvert\hat u(\omega,t)\rvert$ al mismo tiempo | El núcleo gaussiano y la conexión con Black–Scholes |
-| Compresión con FFT 2D | Imagen original, espectro con los coeficientes conservados y reconstrucción | La idea detrás de JPEG; por qué los bordes cuestan |
+| Compresión con FFT 2D | Imagen original, espectro con los coeficientes conservados y reconstrucción | La idea detrás de JPEG; por qué los bordes cuestan; la FFT global frente a la DCT en bloques de 8×8 |
 | Teorema central del límite | Densidad de $S_n$ y $\lvert\varphi\rvert^n$ acercándose a la normal | El TCL es un teorema de Fourier |
 | Paquete de ondas cuántico | $\operatorname{Re}\psi$ y $\lvert\psi\rvert^2$ avanzando y dispersándose | Schrödinger libre resuelto exactamente con FFT |
 | Cuerda de guitarra (con sonido) | La cuerda vibrando, su espectro y un botón que sintetiza el sonido con esos armónicos | Pulsar en $L/3$ borra los armónicos 3, 6, 9: eso es el timbre |
@@ -219,6 +222,7 @@ Además: Fibonacci resuelto con la transformada Z hasta la fórmula de Binet.
 | Radar por correlación | Un eco invisible en el ruido y el pico de la correlación calculada con FFT | El filtro acoplado |
 | Equidistribución de Weyl | Puntos $\{n\alpha\}$ llenando la circunferencia y su histograma | Fourier en teoría de números |
 | Función de Weierstrass | Zoom infinito sobre una función continua sin derivada | Series lacunares y fractales |
+| Resonancia magnética nuclear | Un decaimiento con dos frecuencias y ruido, y su espectro | La duración fija la anchura de las líneas; promediar quita ruido, pero no separa picos |
 
 ### ✍️ Ejercicios — `ejercicios.html`
 
@@ -370,7 +374,7 @@ python3 -m http.server 8000
 # abre http://localhost:8000
 ```
 
-No hay nada que instalar ni compilar para ver el sitio. Hace falta internet sólo para KaTeX.
+No hay nada que instalar ni compilar para ver el sitio. Tampoco hace falta internet, salvo para Python en el laboratorio.
 
 Para modificar el laboratorio:
 

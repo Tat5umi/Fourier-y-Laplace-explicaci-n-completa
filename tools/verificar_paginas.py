@@ -3,12 +3,12 @@ Verificación de páginas y de demostraciones para las referencias que no son de
 
 Uso: python3 -I tools/verificar_paginas.py LIBRO TEXTO.txt REFS.json [--volcar]
 - TEXTO.txt: `pdftotext -layout` del PDF (páginas separadas por \\f). Los PDF no están en el repositorio.
-- REFS.json: referencias del currículo (id, book, where, page, ...).
+- REFS.json: referencias del currículo (id, book, section, result, page, ...).
 
 Para cada referencia del LIBRO con página:
  1. traduce página impresa → página del PDF con los números de página detectados en las cabeceras y pies
     (desplazamiento local por votación: los libros cambian de desplazamiento entre partes);
- 2. busca en las páginas citadas (±1) cada rótulo de `where` («teorema 4.1», «lema 5.1», «§2.3», ...);
+ 2. busca en las páginas citadas (±1) cada rótulo de `section` y `result` («teorema 4.1», «lema 5.1», «§2.3», ...);
  3. busca un marcador de demostración (Proof, Demostración, Prueba, ∎, □, ■, Q.E.D.).
 No decide nada por sí sola: separa lo comprobado de lo que hay que mirar a mano. No modifica nada.
 """
@@ -98,7 +98,7 @@ for r in refs:
         rows.append((r, 'página no localizada', [], False, [])); continue
     span = range(max(0, idx[0] - 1), min(len(pages), idx[-1] + 2))
     text = '\n'.join(pages[i] for i in span)
-    found = [(name, bool(rx.search(text))) for name, rx in labels(r['where'])]
+    found = [(name, bool(rx.search(text))) for name, rx in labels(', '.join(filter(None, (r.get('section'), r.get('result')))))]
     proof = bool(PROOF.search(text))
     rows.append((r, 'ok', found, proof, list(span)))
 

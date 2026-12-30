@@ -1,6 +1,7 @@
 import type { Unit, Ref } from '../types';
+import { lugar, type Lugar } from '../types';
 
-const AM = (where: string, page: string, covers: string, role: Ref['role'] = 'principal', difference?: string): Ref => ({ book: 'apostol_am', where, page, covers, verified: 'texto', role, difference });
+const AM = (donde: Lugar, page: string, covers: string, role: Ref['role'] = 'principal', difference?: string): Ref => ({ book: 'apostol_am', ...lugar(donde), page, covers, verified: 'texto', role, difference });
 
 export const COMPLETITUD: Unit = {
   id: 'completitud', concept: 'completitud', block: 'III', title: 'Completitud y punto fijo de Banach',
@@ -22,7 +23,7 @@ export const COMPLETITUD: Unit = {
   },
   definitions: [
     { id: 'cmp-cauchy', name: 'Sucesión de Cauchy en un espacio métrico', statement: '$(x_n)$ en $(M,d)$ es **de Cauchy** si $\\forall\\varepsilon>0\\ \\exists N\\ \\forall m,n\\ge N:\\ d(x_m,x_n)<\\varepsilon$.', interpretation: ['Se puede verificar sin conocer el límite. Que exista el límite **en $M$** es otra cuestión.'], refs: [AM('§4.3', '88', 'sucesiones de Cauchy en espacios métricos')] },
-    { id: 'cmp-completo', name: 'Espacio completo', statement: '$(M,d)$ es **completo** si toda sucesión de Cauchy de $M$ converge a un punto de $M$. Un subconjunto es completo si lo es como subespacio.', interpretation: ['Completo = «sin agujeros».', 'Es una propiedad de la métrica, no sólo del conjunto: $\\mathbb R$ es completo con $|x-y|$ y no lo es con $|\\arctan x-\\arctan y|$ ($x_n=n$ es de Cauchy y no converge).'], refs: [AM('§4.4, definición 4.9', '90', 'espacio métrico completo')] },
+    { id: 'cmp-completo', name: 'Espacio completo', statement: '$(M,d)$ es **completo** si toda sucesión de Cauchy de $M$ converge a un punto de $M$. Un subconjunto es completo si lo es como subespacio.', interpretation: ['Completo = «sin agujeros».', 'Es una propiedad de la métrica, no sólo del conjunto: $\\mathbb R$ es completo con $|x-y|$ y no lo es con $|\\arctan x-\\arctan y|$ ($x_n=n$ es de Cauchy y no converge).'], refs: [AM(['§4.4', 'definición 4.9'], '90', 'espacio métrico completo')] },
     { id: 'cmp-contraccion', name: 'Contracción', statement: '$f:M\\to M$ es una **contracción** si existe $\\alpha\\in[0,1)$ con $d(f(x),f(y))\\le\\alpha\\,d(x,y)$ para todos $x,y$. Un **punto fijo** es un $p$ con $f(p)=p$.', interpretation: ['Toda contracción es de Lipschitz, luego (uniformemente) continua.', 'La constante $\\alpha$ debe ser **uniforme** y $<1$: $d(f(x),f(y))<d(x,y)$ no basta (contraejemplo).', 'Si $f$ es derivable en un intervalo y $|f\'|\\le\\alpha<1$, es contracción por el valor medio.'], refs: [AM('§4.21', '111', 'contracciones y puntos fijos')] },
   ],
   theorems: [
@@ -32,7 +33,7 @@ export const COMPLETITUD: Unit = {
           { claim: 'Dado $\\varepsilon$, hay $N$ con $d(x_n,p)<\\frac\\varepsilon2$ para $n\\ge N$.', justification: 'Definición de convergencia.', uses: ['m-convergencia'] },
           { claim: 'Para $m,n\\ge N$: $d(x_m,x_n)\\le d(x_m,p)+d(p,x_n)<\\varepsilon$.', justification: 'Desigualdad triangular.' },
         ], conclusion: 'El recíproco es la definición de completo, y falla en $\\mathbb Q$, en $(0,1]$ y en $(C[0,1],d_1)$.' },
-      refs: [AM('§4.3, teorema 4.6', '88', 'convergente ⇒ de Cauchy')] },
+      refs: [AM(['§4.3', 'teorema 4.6'], '88', 'convergente ⇒ de Cauchy')] },
     { id: 'cmp-rn', kind: 'teorema', name: 'ℝⁿ es completo', provenance: 'libro', statement: '$\\mathbb R^n$, con cualquiera de las métricas $d_1,d_2,d_\\infty$, es completo.', hypotheses: ['$n$ finito'], conclusion: '$\\mathbb R^n$ completo', uses: ['s-cauchy-conv', 'm-equivalencia'],
       proof: { goal: 'Reducir a la completitud de $\\mathbb R$ coordenada a coordenada.', strategy: 'Con $d_\\infty$, ser de Cauchy en $\\mathbb R^n$ es ser de Cauchy en cada coordenada.',
         steps: [
@@ -40,7 +41,7 @@ export const COMPLETITUD: Unit = {
           { claim: 'Cada coordenada converge a algún $p_k$; con $p=(p_1,\\dots,p_n)$, $d_\\infty(x^{(m)},p)=\\max_k|x^{(m)}_k-p_k|\\to0$.', justification: 'Completitud de $\\mathbb R$; el máximo de finitas sucesiones que tienden a $0$ tiende a $0$.', uses: ['s-cauchy-conv'], hintConcept: 'Aquí se usa que hay **finitas** coordenadas.' },
           { claim: 'Por la equivalencia de las métricas, la sucesión es de Cauchy y converge también en $d_1$ y $d_2$.', justification: 'Equivalencia de $d_1,d_2,d_\\infty$.', uses: ['m-equivalencia'] },
         ], conclusion: 'Con infinitas coordenadas el argumento necesita uniformidad: es el caso de $C[a,b]$ y de $\\ell^2$.' },
-      refs: [AM('§4.3, teorema 4.8', '88', 'en ℝᵏ toda sucesión de Cauchy converge', 'principal', 'Apostol lo prueba con Bolzano–Weierstrass en ℝᵏ; aquí se reduce coordenada a coordenada a la completitud de ℝ.')] },
+      refs: [AM(['§4.3', 'teorema 4.8'], '88', 'en ℝᵏ toda sucesión de Cauchy converge', 'principal', 'Apostol lo prueba con Bolzano–Weierstrass en ℝᵏ; aquí se reduce coordenada a coordenada a la completitud de ℝ.')] },
     { id: 'cmp-cerrado', kind: 'proposicion', name: 'Completo y cerrado', provenance: 'laboratorio', logic: 'condición necesaria y suficiente', statement: 'Si $M$ es completo y $F\\subseteq M$, entonces $F$ es completo si y sólo si $F$ es cerrado en $M$.', hypotheses: ['$M$ completo'], conclusion: '$F$ completo ⇔ $F$ cerrado', uses: ['m-cerrado-sucesiones', 'cmp-conv-cauchy', 'm-unicidad'],
       proof: { goal: 'Usar la caracterización secuencial de los cerrados.', strategy: 'Una sucesión de Cauchy de $F$ converge en $M$; el límite está en $F$ si y sólo si $F$ es cerrado.',
         steps: [
@@ -55,7 +56,7 @@ export const COMPLETITUD: Unit = {
           { claim: 'Por la condición de Cauchy uniforme, existe $f$ con $f_n\\to f$ uniformemente, es decir $d_\\infty(f_n,f)\\to0$.', justification: 'Condición de Cauchy uniforme; caracterización por el supremo.', uses: ['u-cauchy', 'u-sup'] },
           { claim: '$f$ es continua (límite uniforme de continuas): $f\\in C[a,b]$.', justification: 'Teorema de continuidad del límite uniforme.', uses: ['u-continuidad'], hintConcept: 'Sin este paso, el límite existiría pero podría salirse del espacio.' },
         ], conclusion: 'Con $d_1(f,g)=\\int|f-g|$ el mismo conjunto **no** es completo (ejemplo de nivel 3). Por eso la teoría de Fourier en media necesita $L^1$ y $L^2$, que son las completaciones.' },
-      refs: [AM('§9.5, teorema 9.3', '270', 'condición de Cauchy para la convergencia uniforme (base de la prueba)', 'complementaria', 'Apostol no enuncia la completitud de C[a, b] como teorema; la consecuencia está en el teorema 9.3 junto con el 9.2.')] },
+      refs: [AM(['§9.5', 'teorema 9.3'], '270', 'condición de Cauchy para la convergencia uniforme (base de la prueba)', 'complementaria', 'Apostol no enuncia la completitud de C[a, b] como teorema; la consecuencia está en el teorema 9.3 junto con el 9.2.')] },
     { id: 'cmp-banach', kind: 'teorema', name: 'Teorema del punto fijo de Banach', provenance: 'libro', statement: 'Si $(M,d)$ es completo y $f:M\\to M$ es una contracción con constante $\\alpha<1$, entonces $f$ tiene un único punto fijo $p$. Para cualquier $x_0$, la sucesión $x_{n+1}=f(x_n)$ converge a $p$ y $d(x_n,p)\\le\\frac{\\alpha^n}{1-\\alpha}d(x_1,x_0)$.', hypotheses: ['$M$ completo (y no vacío)', '$f$ contracción con $\\alpha<1$'], conclusion: 'único punto fijo; convergencia de las iteraciones con cota de error', uses: ['cmp-contraccion', 'cmp-completo', 'se-geometrica', 'c-secuencial'],
       proof: { goal: 'Probar unicidad, que las iteraciones son de Cauchy, y que su límite es fijo.', strategy: 'Las distancias entre iteraciones consecutivas decrecen geométricamente; la suma de una cola geométrica acota $d(x_m,x_n)$.',
         steps: [
@@ -65,7 +66,7 @@ export const COMPLETITUD: Unit = {
           { claim: 'Por completitud, $x_n\\to p\\in M$. Como $f$ es continua, $f(p)=\\lim f(x_n)=\\lim x_{n+1}=p$.', justification: 'Completitud; continuidad secuencial.', uses: ['cmp-completo', 'c-secuencial'], hintConcept: 'Aquí se usa la completitud: sin ella el límite podría no existir en $M$.' },
           { claim: 'Haciendo $m\\to\\infty$ en el paso 3: $d(p,x_n)\\le\\frac{\\alpha^n}{1-\\alpha}d(x_1,x_0)$.', justification: 'Continuidad de la distancia.' },
         ], conclusion: 'La cota es **a priori**: dice cuántas iteraciones bastan antes de hacerlas. En la práctica suele ser pesimista (ejemplo de nivel 4).' },
-      refs: [AM('§4.21, teorema 4.48', '112', 'teorema del punto fijo para contracciones', 'principal', 'Apostol no escribe la cota de error final, pero la desigualdad d(pₘ, pₙ) ≤ cαⁿ/(1 − α) aparece en su prueba; se obtiene haciendo m → ∞.')] },
+      refs: [AM(['§4.21', 'teorema 4.48'], '112', 'teorema del punto fijo para contracciones', 'principal', 'Apostol no escribe la cota de error final, pero la desigualdad d(pₘ, pₙ) ≤ cαⁿ/(1 − α) aparece en su prueba; se obtiene haciendo m → ∞.')] },
     { id: 'cmp-picard', kind: 'teorema', name: 'Existencia y unicidad para EDO (Picard)', provenance: 'laboratorio', statement: 'Sea $F(t,y)$ continua en $[t_0-a,t_0+a]\\times\\mathbb R$ y de Lipschitz en $y$: $|F(t,y)-F(t,z)|\\le L|y-z|$. Si $0<h\\le a$ y $hL<1$, el problema $y\'=F(t,y)$, $y(t_0)=y_0$ tiene una única solución en $[t_0-h,t_0+h]$, límite uniforme de las iteraciones de Picard.', hypotheses: ['$F$ continua', '$F$ de Lipschitz en $y$ con constante $L$', '$hL<1$'], conclusion: 'existe una única solución en $[t_0-h,t_0+h]$', uses: ['cmp-banach', 'cmp-C', 'ri-tfc1', 'ri-tfc2', 'ri-valorabs'],
       proof: { goal: 'Escribir la EDO como un punto fijo en $C[t_0-h,t_0+h]$ y aplicar Banach.', strategy: '$y$ es solución si y sólo si $y=T(y)$ con $T(y)(t)=y_0+\\int_{t_0}^tF(s,y(s))\\dd s$; $T$ es contracción con $\\alpha=hL$.',
         steps: [
@@ -74,7 +75,7 @@ export const COMPLETITUD: Unit = {
           { claim: '$|T(y)(t)-T(z)(t)|\\le\\left|\\int_{t_0}^tL|y(s)-z(s)|\\dd s\\right|\\le hL\\,d_\\infty(y,z)$, así que $d_\\infty(Ty,Tz)\\le hL\\,d_\\infty(y,z)$.', justification: 'Lipschitz en $y$ y $|\\int g|\\le\\int|g|$.', uses: ['ri-valorabs'], hintTech: 'El intervalo de integración mide a lo sumo $h$.' },
           { claim: '$C[t_0-h,t_0+h]$ es completo y $T$ es contracción ($hL<1$): por Banach, hay un único punto fijo, límite uniforme de $y_{k+1}=T(y_k)$.', justification: 'Completitud de $C[a,b]$ y teorema de Banach.', uses: ['cmp-C', 'cmp-banach'] },
         ], conclusion: 'Con más cuidado (bolas cerradas y la norma con peso $e^{-2L|t-t_0|}$) se elimina $hL<1$ y la hipótesis global en $y$. Sin Lipschitz puede haber varias soluciones: $y\'=\\sqrt{|y|}$, $y(0)=0$.' },
-      refs: [{ book: 'rosenlicht', where: 'cap. VII', covers: 'aplicación del punto fijo a ecuaciones diferenciales (existencia y unicidad)', verified: 'indice', role: 'complementaria', difference: 'Formulación de Rosenlicht tomada del índice; la prueba aquí es del laboratorio.' }] },
+      refs: [{ book: 'rosenlicht', section: 'cap. VII', covers: 'aplicación del punto fijo a ecuaciones diferenciales (existencia y unicidad)', verified: 'indice', role: 'complementaria', difference: 'Formulación de Rosenlicht tomada del índice; la prueba aquí es del laboratorio.' }] },
   ],
   examples: [
     { title: 'ℚ no es completo', level: 1, statement: 'Dar una sucesión de Cauchy en $\\mathbb Q$ que no converge en $\\mathbb Q$.', solution: ['Las truncaciones decimales $1;\\ 1{,}4;\\ 1{,}41;\\ 1{,}414;\\dots$ de $\\sqrt2$ son racionales y $|x_m-x_n|<10^{-\\min(m,n)}$: de Cauchy.', 'En $\\mathbb R$ convergen a $\\sqrt2\\notin\\mathbb Q$; por unicidad del límite, no convergen a ningún racional.'], why: 'La completitud de $\\mathbb R$ es exactamente lo que le falta a $\\mathbb Q$.' },
@@ -146,9 +147,9 @@ export const COMPLETITUD: Unit = {
     '**Newton:** $g(x)=x-\\frac{f(x)}{f\'(x)}$ es una contracción cerca de una raíz simple ($g\'(p)=0$); la iteración de Babilonia del experimento es Newton para $x^2-2$.',
   ],
   refs: [
-    AM('cap. 4, §4.3–4.4 (teoremas 4.6, 4.8, 4.10; definición 4.9)', '88–90', 'sucesiones de Cauchy, espacios completos'),
-    AM('§4.21, teorema 4.48', '111–112', 'contracciones y punto fijo'),
-    { book: 'marsden', where: '§2.8 y cap. 5 (secciones «El espacio de las funciones continuas» y «Principio de la aplicación contractiva»)', covers: 'completitud, C[a, b], aplicación contractiva', verified: 'indice', role: 'complementaria' },
-    { book: 'rosenlicht', where: 'cap. III y cap. VII', covers: 'espacios completos; punto fijo y ecuaciones diferenciales', verified: 'indice', role: 'complementaria' },
+    AM(['cap. 4, §4.3–4.4', 'teoremas 4.6, 4.8, 4.10; definición 4.9'], '88–90', 'sucesiones de Cauchy, espacios completos'),
+    AM(['§4.21', 'teorema 4.48'], '111–112', 'contracciones y punto fijo'),
+    { book: 'marsden', section: '§2.8 y cap. 5 (secciones «El espacio de las funciones continuas» y «Principio de la aplicación contractiva»)', covers: 'completitud, C[a, b], aplicación contractiva', verified: 'indice', role: 'complementaria' },
+    { book: 'rosenlicht', section: 'cap. III y cap. VII', covers: 'espacios completos; punto fijo y ecuaciones diferenciales', verified: 'indice', role: 'complementaria' },
   ],
 };

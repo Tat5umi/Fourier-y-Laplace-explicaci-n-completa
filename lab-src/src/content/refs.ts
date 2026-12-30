@@ -37,8 +37,8 @@ export const REF = {
   STR_8: 'Strauss, cap. 8 «Computation of Solutions» (§8.1 oportunidades y peligros, §8.2 aproximaciones de difusiones, §8.3 de ondas, §8.4 de la ecuación de Laplace)',
   STR_5: 'Strauss, *Partial Differential Equations* (2ª ed.), cap. 5 (§5.4 completitud, §5.5 Gibbs)',
   LAY_6: 'Lay, *Álgebra lineal y sus aplicaciones* (5ª ed.), §6.7–6.8 (espacios con producto interior; aproximación de Fourier)',
-  HARRIS: 'Artículo (fuera de la biblioteca): F. J. Harris, "On the use of windows for harmonic analysis with the discrete Fourier transform", *Proc. IEEE* 66(1), 51–83, 1978',
-  GABOR: 'Artículo (fuera de la biblioteca): D. Gabor, "Theory of communication", *J. IEE* 93(26), 429–457, 1946',
-  SHANNON: 'Artículo (fuera de la biblioteca): C. E. Shannon, "Communication in the presence of noise", *Proc. IRE* 37(1), 10–21, 1949',
+  HARRIS: 'Artículo (fuera de la biblioteca): F. J. Harris, «On the use of windows for harmonic analysis with the discrete Fourier transform», *Proc. IEEE* 66(1), 51–83, 1978',
+  GABOR: 'Artículo (fuera de la biblioteca): D. Gabor, «Theory of communication», *J. IEE* 93(26), 429–457, 1946',
+  SHANNON: 'Artículo (fuera de la biblioteca): C. E. Shannon, «Communication in the presence of noise», *Proc. IRE* 37(1), 10–21, 1949',
   NUM: 'Métodos numéricos documentados en el código: Gauss–Kronrod (QUADPACK), Dormand–Prince 5(4), Aberth–Ehrlich, Talbot fijo (Abate y Valkó, 2004), Gaver–Stehfest, Dubner–Abate',
 };

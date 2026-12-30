@@ -4,10 +4,11 @@
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png"><link rel="manifest" href="assets/site.webmanifest">
 <title>Aplicaciones — Fourier y Laplace</title>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.css">
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.js"></script>
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/contrib/auto-render.min.js"></script>
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<script defer src="assets/katex/katex.min.js"></script>
+<script defer src="assets/katex/auto-render.min.js"></script>
 <link rel="stylesheet" href="assets/fuentes.css"><link rel="stylesheet" href="assets/tokens.css"><link rel="stylesheet" href="assets/style.css"><script src="assets/common.js"></script>
+<script defer src="assets/sinconexion.js"></script>
 </head><body><main>
 
 <header class="hero">
@@ -22,8 +23,8 @@
 $$H(s)=\frac{V(s)}{V_{in}(s)}=\frac{1}{LCs^2+RCs+1}.$$
 <p>Evaluada en $s=i\omega$, $|H(i\omega)|$ dice cuánto se amplifica cada frecuencia (es la parte de Fourier) y los polos de $H$ dicen cómo es el transitorio (la parte de Laplace). Aquí $L=C=1$, así que la frecuencia natural es $\omega_n=1$.</p>
 <div class="lab"><span class="lbl">Laboratorio animado</span>
-  <div class="grid2"><canvas id="rlcS" class="plot"></canvas><canvas id="rlcB" class="plot"></canvas></div>
-  <canvas id="rlcT" class="plot"></canvas>
+  <div class="grid2"><canvas id="rlcS" role="img" aria-label="Esquema del circuito RLC en serie: fuente, resistencia, bobina y capacitor, con la corriente circulando" class="plot"></canvas><canvas id="rlcB" role="img" aria-label="Diagrama de Bode: ganancia en decibelios contra el logaritmo de la frecuencia, con la frecuencia de entrada marcada" class="plot"></canvas></div>
+  <canvas id="rlcT" role="img" aria-label="Voltaje de entrada y voltaje del capacitor contra el tiempo" class="plot"></canvas>
   <div class="controls">
     <label>Entrada <select id="rin"><option value="sin">Seno</option><option value="sq">Onda cuadrada</option></select></label>
     <label>$\omega_{in}$ <input type="range" id="rw" min="0.2" max="3" step="0.02" value="0.9"><output></output></label>
@@ -40,7 +41,7 @@ $$H(s)=\frac{V(s)}{V_{in}(s)}=\frac{1}{LCs^2+RCs+1}.$$
 $$1+KG(s)=0\iff s^3+4s^2+3s+K=0 .$$
 <p>Al subir $K$ el sistema responde más rápido, pero los polos se mueven hacia la derecha. El criterio de Routh–Hurwitz da que el sistema es estable si y sólo si $0&lt;K&lt;12$.</p>
 <div class="lab"><span class="lbl">Laboratorio 2D</span>
-  <div class="grid2"><canvas id="rl" class="splane"></canvas><canvas id="rls" class="splane"></canvas></div>
+  <div class="grid2"><canvas id="rl" role="img" aria-label="Plano s con el lugar de las raíces: las ramas que recorren los polos al crecer la ganancia y los polos actuales" class="splane"></canvas><canvas id="rls" role="img" aria-label="Respuesta del sistema realimentado a un escalón, contra el tiempo, con el valor final 1 de referencia" class="splane"></canvas></div>
   <div class="controls">
     <label>Ganancia $K$ <input type="range" id="rk" min="0.1" max="16" step="0.1" value="2"><output></output></label>
     <button id="rkplay">▶ Animar K</button>
@@ -52,9 +53,9 @@ $$1+KG(s)=0\iff s^3+4s^2+3s+K=0 .$$
 <h2 id="membrana">3. El tambor: series de Fourier en dos dimensiones</h2>
 <p>Una membrana cuadrada fija en los bordes cumple la ecuación de ondas $u_{tt}=c^2\Delta u$. Separando variables:</p>
 $$u(x,y,t)=\sum_{m,n\ge1}a_{mn}\sin(m\pi x)\sin(n\pi y)\cos(\omega_{mn}t),\qquad \omega_{mn}=c\pi\sqrt{m^2+n^2}.$$
-<p>Cada <b>modo normal</b> vibra con su propia frecuencia. A diferencia de una cuerda, las frecuencias $\sqrt{m^2+n^2}$ no son múltiplos enteros de la fundamental: por eso un tambor no suena "afinado" como una guitarra.</p>
+<p>Cada <b>modo normal</b> vibra con su propia frecuencia. A diferencia de una cuerda, las frecuencias $\sqrt{m^2+n^2}$ no son múltiplos enteros de la fundamental: por eso un tambor no suena «afinado» como una guitarra.</p>
 <div class="lab"><span class="lbl">Laboratorio 3D animado</span>
-  <canvas id="mem" class="v3d"></canvas>
+  <canvas id="mem" role="img" aria-label="Membrana cuadrada vibrando, en 3D; la altura es el desplazamiento" class="v3d"></canvas>
   <div class="controls">
     <label>Vibración <select id="mmode"><option value="11">Modo (1,1)</option><option value="21">Modo (2,1)</option><option value="22">Modo (2,2)</option><option value="31">Modo (3,1)</option><option value="hit" selected>Golpe descentrado (mezcla de modos)</option></select></label>
     <label>Velocidad <input type="range" id="mspd" min="0.1" max="1.5" step="0.05" value="0.5"><output></output></label>
@@ -67,29 +68,36 @@ $$u(x,y,t)=\sum_{m,n\ge1}a_{mn}\sin(m\pi x)\sin(n\pi y)\cos(\omega_{mn}t),\qquad
 $$u(x,t)=\big(f*G_t\big)(x),\qquad G_t(x)=\frac{1}{\sqrt{4\pi\kappa t}}e^{-x^2/4\kappa t}.$$
 <p>El calor <b>promedia con una campana gaussiana</b> que se ensancha como $\sqrt t$. La ecuación de Black–Scholes para el precio de una opción se reduce a esta misma ecuación con un cambio de variables ($x=\ln S$ más ajustes de tasa), y por eso su solución contiene la función de distribución normal.</p>
 <div class="lab" data-conv="angular"><span class="lbl">Laboratorio 2D animado</span>
-  <div class="grid2"><canvas id="hx" class="plot"></canvas><canvas id="hw" class="plot"></canvas></div>
+  <div class="grid2"><canvas id="hx" role="img" aria-label="Temperatura contra la posición: el perfil inicial y el perfil actual, que se ensancha y se suaviza" class="plot"></canvas><canvas id="hw" role="img" aria-label="Módulo del espectro de la temperatura contra la frecuencia; las frecuencias altas se apagan primero" class="plot"></canvas></div>
   <div class="controls"><label>Perfil inicial <select id="hf"><option value="rect">Barra caliente</option><option value="two">Dos fuentes</option><option value="spike">Muy concentrado</option></select></label><button id="hplay"></button></div>
   <div class="legend"><span style="--k:var(--c2)">$u(x,t)$</span><span style="--k:var(--axis)">$f(x)$</span><span style="--k:var(--c1)">$|\hat u(\omega,t)|=|\hat f(\omega)|e^{-\kappa\omega^2t}$</span></div>
 </div>
 
 <h2 id="compresion">5. Compresión: JPEG y MP3</h2>
 <p>Las imágenes y sonidos naturales concentran casi toda su energía en pocas frecuencias (por Parseval, energía en el tiempo = energía en frecuencia). Comprimir consiste en <b>guardar sólo los coeficientes grandes</b>. JPEG usa la transformada coseno discreta en bloques de $8\times8$; MP3 usa una variante (MDCT) más un modelo de qué frecuencias no oye el oído.</p>
-<div class="lab"><span class="lbl">Laboratorio: compresión con la FFT 2D</span>
-  <div class="grid3"><canvas id="imO" style="height:200px;image-rendering:pixelated"></canvas><canvas id="imF" style="height:200px;image-rendering:pixelated"></canvas><canvas id="imR" style="height:200px;image-rendering:pixelated"></canvas></div>
+<div class="lab"><span class="lbl">Laboratorio: compresión con la FFT 2D y con la DCT por bloques</span>
+  <div class="grid3"><canvas id="imO" role="img" aria-label="Imagen original" style="height:200px;image-rendering:pixelated"></canvas><canvas id="imF" role="img" aria-label="Coeficientes de la imagen en escala logarítmica, con los conservados en blanco: el espectro completo, con la frecuencia cero en el centro, o los bloques de 8 por 8 de la DCT" style="height:200px;image-rendering:pixelated"></canvas><canvas id="imR" role="img" aria-label="Imagen reconstruida con los coeficientes conservados" style="height:200px;image-rendering:pixelated"></canvas></div>
   <div class="controls">
     <label>Coeficientes conservados <input type="range" id="imk" min="0.2" max="30" step="0.1" value="5"><output></output></label>
     <label>Imagen <select id="imsrc"><option value="txt">Texto y formas</option><option value="smooth">Paisaje suave</option></select></label>
+    <label>Método <select id="imm"><option value="fft">FFT de toda la imagen</option><option value="dct">DCT en bloques de 8×8</option></select></label>
   </div>
-  <p class="note">Izquierda: original (128×128). Centro: $\log|X_{k\ell}|$ con la frecuencia cero en el centro; en blanco, los coeficientes que se conservan. Derecha: reconstrucción.</p>
+  <p class="note">Izquierda: original (128×128). Centro: $\log|X_{k\ell}|$; en blanco, los coeficientes que se conservan. Con la FFT, la frecuencia cero está en el centro; con la DCT, en la esquina superior izquierda de cada bloque. Derecha: reconstrucción.</p>
   <div class="readout" id="imread"></div>
 </div>
+<p><b>Por qué coseno y no la DFT.</b> La DFT de un bloque supone que el bloque se repite, y al pegar el final con el principio suele aparecer un salto que no está en la imagen. La DCT refleja antes el bloque: la extensión par $x_0,\dots,x_{N-1},x_{N-1},\dots,x_0$ no salta en las uniones. Es una DFT del doble de largo, salvo una fase:</p>
+$$C_k=\sum_{n=0}^{N-1}x_n\cos\frac{\pi k(2n+1)}{2N}=\frac12\,e^{-i\pi k/2N}\,Y_k,\qquad Y=\text{DFT}_{2N}(x_0,\dots,x_{N-1},x_{N-1},\dots,x_0).$$
+<details><summary>Demostración</summary><div>
+En $Y_k$, el término $n$ y su reflejo, el $2N-1-n$, llevan el mismo $x_n$. Con $\theta=\frac{\pi k}{2N}$, sus exponenciales son $e^{-2i\theta n}$ y $e^{-2i\theta(2N-1-n)}=e^{2i\theta(n+1)}$, porque $e^{-4i\theta N}=e^{-2\pi ik}=1$. Al sacar $e^{i\theta}$, la suma de las dos es $e^{i\theta}\big(e^{-i\theta(2n+1)}+e^{i\theta(2n+1)}\big)=2e^{i\theta}\cos\theta(2n+1)$. Por tanto $Y_k=2e^{i\theta}C_k$. <span class="qed">∎</span>
+</div></details>
+<p>Es la misma razón por la que los coeficientes de una función continua decaen más rápido que los de una con saltos (<a href="series.html">series de Fourier</a>). Los bloques aportan otra cosa: un borde sólo ensucia el suyo. El JPEG real no elige los coeficientes más grandes: divide cada uno por un número de una tabla y redondea, con pasos más gruesos en las frecuencias altas, y después comprime los ceros. Con pocos coeficientes se ven las fronteras de los bloques, el defecto típico de un JPEG muy comprimido.</p>
 
 <h2 id="clt">6. Probabilidad: el teorema central del límite</h2>
 <p>La densidad de una suma de variables independientes es la <b>convolución</b> de sus densidades. En Fourier, la convolución es un producto: la función característica $\varphi_X(\omega)=\mathbb E\big[e^{i\omega X}\big]$ (la transformada de la densidad con el signo contrario en el exponente) de $S_n=X_1+\dots+X_n$, con las $X_j$ independientes y de la misma ley, es $\varphi_X(\omega)^n$. Normalizando y desarrollando $\varphi$ alrededor de $0$:</p>
 <div data-conv="angular">$$\varphi_{(S_n-n\mu)/\sigma\sqrt n}(\omega)=\left(1-\frac{\omega^2}{2n}+o\!\left(\tfrac1n\right)\right)^n\longrightarrow e^{-\omega^2/2},$$</div>
 <p>que es la función característica de la normal estándar. Esta es la demostración clásica del TCL (vía el teorema de continuidad de Lévy).</p>
 <div class="lab"><span class="lbl">Laboratorio 2D</span>
-  <div class="grid2"><canvas id="cltD" class="plot"></canvas><canvas id="cltF" class="plot"></canvas></div>
+  <div class="grid2"><canvas id="cltD" role="img" aria-label="Densidad de la suma estandarizada, comparada con la normal estándar" class="plot"></canvas><canvas id="cltF" role="img" aria-label="Módulo de la función característica de la suma estandarizada, comparado con el de la normal" class="plot"></canvas></div>
   <div class="controls">
     <label>Distribución <select id="cd"><option value="u">Uniforme</option><option value="e">Exponencial</option><option value="b">Bimodal</option></select></label>
     <label>$n$ <input type="range" id="cn" min="1" max="30" step="1" value="1"><output></output></label>
@@ -101,7 +109,7 @@ $$u(x,t)=\big(f*G_t\big)(x),\qquad G_t(x)=\frac{1}{\sqrt{4\pi\kappa t}}e^{-x^2/4
 <h2 id="cuantica">7. Mecánica cuántica: el paquete de ondas</h2>
 <p data-conv="angular">Para una partícula libre ($\hbar=m=1$), la ecuación de Schrödinger $i\psi_t=-\frac12\psi_{xx}$ en Fourier es $\hat\psi(k,t)=\hat\psi(k,0)e^{-ik^2t/2}$: <b>cada frecuencia sólo rota su fase</b>, a una velocidad que depende de $k$. Por eso el paquete avanza y a la vez se dispersa. Se resuelve exactamente con una FFT y una FFT inversa por cuadro.</p>
 <div class="lab"><span class="lbl">Laboratorio 2D animado</span>
-  <canvas id="qm" class="plot-lg"></canvas>
+  <canvas id="qm" role="img" aria-label="Paquete de ondas: parte real y densidad de probabilidad contra la posición; avanza y se dispersa" class="plot-lg"></canvas>
   <div class="controls">
     <label>Ancho inicial $\sigma_0$ <input type="range" id="qs" min="0.4" max="3" step="0.1" value="1"><output></output></label>
     <label>Momento $k_0$ <input type="range" id="qk" min="0" max="6" step="0.1" value="3"><output></output></label>
@@ -119,8 +127,8 @@ $$u(x,t)=\sum_{n\ge1}b_n\sin\frac{n\pi x}{L}\cos\frac{n\pi ct}{L},\qquad f_n=\fr
 $$b_n=\frac{2hL^2}{\pi^2n^2\,p(L-p)}\sin\frac{n\pi p}{L}.$$
 <p>Los armónicos con $\sin(n\pi p/L)=0$ <b>desaparecen</b>: pulsando en $L/3$ no hay armónicos $3,6,9,\dots$. Pulsar cerca del puente da muchos armónicos altos (sonido brillante); pulsar en el centro, pocos (sonido dulce). Eso es el <b>timbre</b>: la forma del espectro.</p>
 <div class="lab"><span class="lbl">Laboratorio animado con sonido</span>
-  <canvas id="gtr" class="plot" style="height:200px"></canvas>
-  <canvas id="gtrS" class="plot-sm"></canvas>
+  <canvas id="gtr" role="img" aria-label="Forma de la cuerda pulsada en movimiento, con el triángulo inicial de referencia" class="plot" style="height:200px"></canvas>
+  <canvas id="gtrS" role="img" aria-label="Amplitud de los armónicos 1 a 20 de la cuerda" class="plot-sm"></canvas>
   <div class="controls">
     <label>Punto de pulsación $p/L$ <input type="range" id="gp" min="0.05" max="0.5" step="0.005" value="0.2"><output></output></label>
     <button id="gplay"></button>
@@ -135,7 +143,7 @@ $$b_n=\frac{2hL^2}{\pi^2n^2\,p(L-p)}\sin\frac{n\pi p}{L}.$$
 $$V_R=RI,\qquad V_L=i\omega L\,I,\qquad V_C=\frac{I}{i\omega C},\qquad Z=R+i\left(\omega L-\frac{1}{\omega C}\right).$$
 <p>Es exactamente la idea de Fourier aplicada a una sola frecuencia. En resonancia, $\omega_0=1/\sqrt{LC}$, los fasores de $L$ y $C$ se cancelan y la impedancia es mínima: $Z=R$.</p>
 <div class="lab"><span class="lbl">Laboratorio 2D animado</span>
-  <div class="grid2"><canvas id="ph" class="splane" style="height:320px"></canvas><canvas id="phT" class="splane" style="height:320px"></canvas></div>
+  <div class="grid2"><canvas id="ph" role="img" aria-label="Fasores de los voltajes de R, L y C y su suma, girando en el plano complejo" class="splane" style="height:320px"></canvas><canvas id="phT" role="img" aria-label="Voltajes de R, L y C y voltaje total contra el tiempo" class="splane" style="height:320px"></canvas></div>
   <div class="controls">
     <label>$\omega$ <input type="range" id="pw" min="0.3" max="2.5" step="0.01" value="0.7"><output></output></label>
     <label>$R$ <input type="range" id="pR" min="0.2" max="2" step="0.05" value="0.6"><output></output></label>
@@ -149,7 +157,7 @@ $$V_R=RI,\qquad V_L=i\omega L\,I,\qquad V_C=\frac{I}{i\omega C},\qquad Z=R+i\lef
 <div data-conv="ordinaria">$$s(t)=\big(1+\mu\,m(t)\big)\cos(2\pi f_ct)\quad\Longrightarrow\quad \hat s=\tfrac12\big[\hat M_1(f-f_c)+\hat M_1(f+f_c)\big],\quad M_1=1+\mu m .$$</div>
 <p>Por la propiedad de modulación, el espectro del audio se <b>copia</b> alrededor de $\pm f_c$. Cada emisora usa un $f_c$ distinto y sus espectros no se pisan (multiplexación por división de frecuencia). Para recuperar el audio se vuelve a multiplicar por la portadora y se filtran las altas frecuencias.</p>
 <div class="lab" data-conv="ordinaria"><span class="lbl">Laboratorio 2D</span>
-  <canvas id="amT" class="plot"></canvas><canvas id="amF" class="plot-sm"></canvas>
+  <canvas id="amT" role="img" aria-label="Señal de AM y su envolvente contra el tiempo; con la casilla marcada, también el audio recuperado" class="plot"></canvas><canvas id="amF" role="img" aria-label="Espectro de la señal de AM: la portadora con las bandas laterales del audio a cada lado" class="plot-sm"></canvas>
   <div class="controls">
     <label>Portadora $f_c$ (Hz) <input type="range" id="afc" min="20" max="90" step="1" value="45"><output></output></label>
     <label>Índice $\mu$ <input type="range" id="amu" min="0.1" max="1" step="0.05" value="0.7"><output></output></label>
@@ -161,7 +169,7 @@ $$V_R=RI,\qquad V_L=i\omega L\,I,\qquad V_C=\frac{I}{i\omega C},\qquad Z=R+i\lef
 <h2 id="radar">11. Radar y sonar: encontrar un eco con correlación</h2>
 <p data-conv="ambas">Un radar emite un pulso $p(t)$ y recibe un eco débil, retrasado y con ruido: $r(t)=a\,p(t-d)+\text{ruido}$. Para encontrar $d$ se calcula la <b>correlación cruzada</b> $c(\tau)=\int r(t)\,p(t-\tau)\dd t$, que tiene un pico en $\tau=d$. En frecuencia es un producto, $\hat c=\hat r\,\overline{\hat p}$, así que se calcula con dos FFT y una FFT inversa. Es el <b>filtro acoplado</b>: la mejor forma de detectar una señal conocida en ruido blanco.</p>
 <div class="lab"><span class="lbl">Laboratorio 2D</span>
-  <canvas id="rdR" class="plot"></canvas><canvas id="rdC" class="plot-sm"></canvas>
+  <canvas id="rdR" role="img" aria-label="Señal recibida, con ruido, y el eco escondido en ella" class="plot"></canvas><canvas id="rdC" role="img" aria-label="Correlación de la señal recibida con el pulso contra el retraso; el pico señala el eco" class="plot-sm"></canvas>
   <div class="controls">
     <label>Retraso real $d$ <input type="range" id="rd" min="60" max="800" step="1" value="530"><output></output></label>
     <label>Ruido $\sigma$ <input type="range" id="rs" min="0" max="3" step="0.05" value="1.1"><output></output></label>
@@ -174,7 +182,7 @@ $$V_R=RI,\qquad V_L=i\omega L\,I,\qquad V_C=\frac{I}{i\omega C},\qquad Z=R+i\lef
 <p>Toma un número $\alpha$ y marca los puntos $\{\alpha\},\{2\alpha\},\{3\alpha\},\dots$ (partes fraccionarias) en $[0,1)$. Si $\alpha$ es racional, se repiten. Si es irracional, <b>llenan el intervalo de manera uniforme</b>. Weyl lo demostró con series de Fourier: basta comprobarlo para cada $e^{2\pi ik x}$, y para esas funciones la suma es geométrica:</p>
 $$\left|\frac1N\sum_{n=1}^{N}e^{2\pi ikn\alpha}\right|\le\frac{1}{N}\cdot\frac{2}{|1-e^{2\pi ik\alpha}|}\xrightarrow[N\to\infty]{}0 .$$
 <div class="lab"><span class="lbl">Laboratorio 2D animado</span>
-  <div class="grid2"><canvas id="wc" class="splane" style="height:300px"></canvas><canvas id="wh" class="splane" style="height:300px"></canvas></div>
+  <div class="grid2"><canvas id="wc" role="img" aria-label="Los puntos nα, módulo 1, sobre una circunferencia" class="splane" style="height:300px"></canvas><canvas id="wh" role="img" aria-label="Histograma de los puntos nα, módulo 1, comparado con la densidad uniforme" class="splane" style="height:300px"></canvas></div>
   <div class="controls">
     <label>$\alpha$ <select id="wa"><option value="0.41421356237">√2 − 1 (irracional)</option><option value="0.61803398875" selected>razón áurea − 1 (irracional)</option><option value="0.14159265359">π − 3 (irracional)</option><option value="0.2857142857">2/7 (racional)</option><option value="0.25">1/4 (racional)</option></select></label>
     <button id="wreset">Reiniciar</button>
@@ -185,9 +193,9 @@ $$\left|\frac1N\sum_{n=1}^{N}e^{2\pi ikn\alpha}\right|\le\frac{1}{N}\cdot\frac{2
 <h2 id="weierstrass">13. Una función continua que no es derivable en ningún punto</h2>
 <p>Weierstrass (1872) sorprendió a todos con una serie de Fourier lacunar (con huecos enormes entre las frecuencias):</p>
 $$W(x)=\sum_{n=0}^{\infty}a^n\cos(b^n\pi x),\qquad 0&lt;a&lt;1,\quad ab\ge1 .$$
-<p>Converge uniformemente (criterio M con $\sum a^n$), así que es continua, pero cada término agrega oscilaciones cada vez más rápidas y la gráfica es "rugosa" a toda escala: <b>autosemejante</b>, un fractal. Haz zoom y verás el mismo dibujo una y otra vez.</p>
+<p>Converge uniformemente (criterio M con $\sum a^n$), así que es continua, pero cada término agrega oscilaciones cada vez más rápidas y la gráfica es «rugosa» a toda escala: <b>autosemejante</b>, un fractal. Haz zoom y verás el mismo dibujo una y otra vez.</p>
 <div class="lab"><span class="lbl">Laboratorio 2D animado</span>
-  <canvas id="wf" class="plot-lg"></canvas>
+  <canvas id="wf" role="img" aria-label="Gráfica de la función de Weierstrass con zoom creciente" class="plot-lg"></canvas>
   <div class="controls">
     <label>$b$ <input type="range" id="wb" min="2" max="9" step="1" value="3"><output></output></label>
     <label>$a$ <input type="range" id="waa" min="0.3" max="0.9" step="0.05" value="0.6"><output></output></label>
@@ -196,7 +204,31 @@ $$W(x)=\sum_{n=0}^{\infty}a^n\cos(b^n\pi x),\qquad 0&lt;a&lt;1,\quad ab\ge1 .$$
   <div class="readout" id="wfread"></div>
 </div>
 
-<h2 id="mas">14. Más aplicaciones, en breve</h2>
+<h2 id="rmn">14. Resonancia magnética nuclear: leer moléculas en un decaimiento</h2>
+<p>En un campo magnético intenso, los núcleos de hidrógeno de una muestra giran como trompos a una frecuencia proporcional al campo que sienten. Ese campo cambia un poco según los átomos vecinos, así que cada grupo de la molécula tiene su frecuencia. Tras un pulso de radio, la antena recibe la suma de todas, que se apaga con el tiempo:</p>
+$$s(t)=\sum_jA_j\,e^{2\pi i\nu_jt}\,e^{-t/T_2},\qquad t\ge0 .$$
+<p>A simple vista es una maraña. La transformada de Fourier separa los sumandos, y cada uno se integra directamente:</p>
+<div data-conv="ordinaria">$$\hat s(\nu)=\sum_j\frac{A_j}{\frac1{T_2}+2\pi i(\nu-\nu_j)},\qquad \Real\hat s(\nu)=\sum_j\frac{A_jT_2}{1+\big(2\pi T_2(\nu-\nu_j)\big)^2}.$$</div>
+<p>Cada línea es una lorentziana centrada en $\nu_j$, con altura $A_jT_2$ y anchura a media altura $\frac1{\pi T_2}$. Lo que dura poco no puede tener una frecuencia bien definida: es la <a href="fourier.html#incertidumbre">incertidumbre</a> otra vez. La transformada de Laplace de la señal tiene sus polos en $-\frac1{T_2}+2\pi i\nu_j$, y el espectro es su corte por el eje imaginario: cuanto más cerca está el polo, más alto y angosto es el pico, como en la <a href="laplace.html">superficie $|F(s)|$</a>.</p>
+<div class="lab"><span class="lbl">Laboratorio 2D: dos líneas y ruido</span>
+  <canvas id="nmT" role="img" aria-label="Parte real de la señal recibida, que oscila y decae, contra el tiempo" class="plot-sm"></canvas>
+  <canvas id="nmF" role="img" aria-label="Parte real del espectro medido con la FFT y curva exacta sin ruido, contra la frecuencia" class="plot"></canvas>
+  <div class="controls">
+    <label>Separación $\Delta\nu$ (Hz) <input type="range" id="nmd" min="0.1" max="6" step="0.1" value="2"><output></output></label>
+    <label>$T_2$ (s) <input type="range" id="nmt" min="0.05" max="1.5" step="0.05" value="0.5"><output></output></label>
+    <label>Repeticiones promediadas <select id="nmm"><option value="1">1</option><option value="16" selected>16</option><option value="256">256</option></select></label>
+  </div>
+  <div class="legend"><span style="--k:var(--c3)">señal recibida</span><span style="--k:var(--c1)">espectro con la FFT</span><span style="--k:var(--c2)">espectro exacto, sin ruido</span></div>
+  <div class="readout" id="nmread"></div>
+</div>
+<details><summary>¿Cuándo se distinguen dos líneas iguales?</summary><div>
+Mide la frecuencia desde el centro, en unidades de la semianchura $\frac1{2\pi T_2}$. La suma es $g(x)=L(x-d)+L(x+d)$ con $L(x)=\frac1{1+x^2}$ y separación $2d$. Por simetría $g'(0)=0$, y hay un valle en el centro si $g''(0)=2L''(d)&gt;0$. Como $L''(x)=\frac{6x^2-2}{(1+x^2)^3}$, eso pasa si y sólo si $d&gt;\frac1{\sqrt3}$. En hercios:
+$$\Delta\nu&gt;\frac{1}{\sqrt3}\cdot\frac1{\pi T_2}.$$
+Por debajo de ese valor sólo se ve un pico, por poco ruido que haya. Promediar no lo arregla: reduce el ruido como $1/\sqrt M$, pero no estrecha las líneas. <span class="qed">∎</span>
+</div></details>
+<p class="note">En un equipo real la anchura la fija $T_2^*\le T_2$, que incluye la falta de uniformidad del imán. La resonancia magnética de los hospitales usa la misma idea al revés: hace que el campo dependa a propósito de la posición, y entonces la frecuencia dice de dónde viene la señal.</p>
+
+<h2 id="mas">15. Más aplicaciones, en breve</h2>
 <div class="box app"><span class="lbl">Desigualdad isoperimétrica</span>
 De todas las curvas cerradas de longitud $\ell$, el círculo encierra el área máxima: $A\le\frac{\ell^2}{4\pi}$. La prueba de Hurwitz escribe la curva parametrizada por longitud de arco como serie de Fourier $\gamma(s)=\sum c_ne^{ins}$; entonces $\ell^2/(2\pi)^2=\sum n^2|c_n|^2$ y $A/\pi=\sum n|c_n|^2$, y como $n\le n^2$ sale la desigualdad, con igualdad sólo si $c_n=0$ para todo $n\neq0,1$: un círculo.
 </div>
@@ -256,7 +288,7 @@ const PI=Math.PI;
     for(let k=0;k<steps;k++){const f=(tt,yy)=>[yy[1],vin(tt)-R*yy[1]-yy[0]];
       const k1=f(t,y),k2=f(t+h/2,[y[0]+h/2*k1[0],y[1]+h/2*k1[1]]),k3=f(t+h/2,[y[0]+h/2*k2[0],y[1]+h/2*k2[1]]),k4=f(t+h,[y[0]+h*k3[0],y[1]+h*k3[1]]);
       y=[y[0]+h/6*(k1[0]+2*k2[0]+2*k3[0]+k4[0]),y[1]+h/6*(k1[1]+2*k2[1]+2*k3[1]+k4[1])];t+=h;}
-    hist.push([t,vin(t),y[0]]);while(hist.length&&hist[0][0]<t-HT)hist.shift();
+    if(dt||!hist.length)hist.push([t,vin(t),y[0]]);while(hist.length&&hist[0][0]<t-HT)hist.shift();
     // esquema
     const{ctx,w:W,h:H}=setupCanvas($('rlcS'));const x0=W*0.15,x1=W*0.85,y0=H*0.2,y1=H*0.8,fg=cssv('--fg');
     ctx.strokeStyle=fg;ctx.lineWidth=1.8;ctx.beginPath();ctx.rect(x0,y0,x1-x0,y1-y0);ctx.stroke();
@@ -331,14 +363,22 @@ function cubicRoots(a,b,c){ // raíces de s^3+a s^2+b s+c (Durand–Kerner)
     const re=new Float64Array(N),im=new Float64Array(N);for(let i=0;i<N;i++){const e=Math.exp(-ks[i]*ks[i]*tm);re[i]=fre[i]*e;im[i]=fim[i]*e;}
     const mag=[],kk=[];for(let i=N/2+1;i<N;i++){kk.push(ks[i]);mag.push(Math.hypot(re[i],im[i])*L/N);}for(let i=0;i<=N/2;i++){kk.push(ks[i]);mag.push(Math.hypot(re[i],im[i])*L/N);}
     fft(re,im,true);
-    plot($('hx'),[{x:xs,y:f0,color:cssv('--axis'),width:1.2,dash:[4,3]},{x:xs,y:Array.from(re),color:cssv('--c2'),width:2.4,fill:alpha(cssv('--c2'),.12)}],{xmin:-10,xmax:10,ymin:0,ymax:3.1,xlabel:'x',ylabel:`t = ${tm.toFixed(2)}`});
+    plot($('hx'),[{x:xs,y:f0,color:cssv('--axis'),width:1.2,dash:[4,3]},{x:xs,y:Array.from(re),color:cssv('--c2'),width:2.4,fill:alpha(cssv('--c2'),.12)}],{xmin:-10,xmax:10,ymin:0,ymax:3.1,xlabel:'x',ylabel:`t = ${coma(tm.toFixed(2))}`});
     plot($('hw'),[{x:kk,y:mag,color:cssv('--c1'),width:2}],{xmin:-8,xmax:8,ymin:0,xlabel:'ω'});
   });
 })();
 
 /* ---------- 5. Compresión 2D ---------- */
 (function(){
-  const N=128;let img=null,key='',FR=null,FI=null,order=null;
+  const N=128;let img=null,key='',FR=null,FI=null,order=null,D=null,orderD=null;
+  // DCT-II ortonormal de 8 puntos: filas B[k][n]
+  const B=Array.from({length:8},(_,k)=>Array.from({length:8},(_,n)=>Math.sqrt((k?2:1)/8)*Math.cos(PI*k*(2*n+1)/16)));
+  function dct8(a,inv){const o=new Float64Array(N*N),t=new Float64Array(64);
+    for(let by=0;by<N;by+=8)for(let bx=0;bx<N;bx+=8){
+      for(let y=0;y<8;y++)for(let k=0;k<8;k++){let v=0;for(let n=0;n<8;n++)v+=(inv?B[n][k]:B[k][n])*a[(by+y)*N+bx+n];t[8*y+k]=v;}
+      for(let x=0;x<8;x++)for(let k=0;k<8;k++){let v=0;for(let n=0;n<8;n++)v+=(inv?B[n][k]:B[k][n])*t[8*n+x];o[(by+k)*N+bx+x]=v;}}
+    return o;}
+  const error=r=>{let e=0,n=0;for(let i=0;i<N*N;i++){e+=(r[i]-img[i])**2;n+=img[i]**2;}return 100*Math.sqrt(e/n);};
   function makeImg(kind){const cv=document.createElement('canvas');cv.width=cv.height=N;const g=cv.getContext('2d');
     if(kind==='txt'){g.fillStyle='#fff';g.fillRect(0,0,N,N);g.fillStyle='#000';g.font='bold 34px serif';g.textAlign='center';g.fillText('∑ e',N/2,48);g.fillStyle='#555';g.beginPath();g.arc(36,92,22,0,7);g.fill();g.fillStyle='#999';g.fillRect(72,72,40,40);g.strokeStyle='#000';g.lineWidth=3;g.beginPath();for(let x=0;x<N;x++)g.lineTo(x,120+4*Math.sin(x/4));g.stroke();}
     else{for(let y=0;y<N;y++)for(let x=0;x<N;x++){const v=0.5+0.25*Math.sin(x/14)+0.15*Math.cos(y/9+x/30)+0.1*Math.exp(-((x-80)**2+(y-40)**2)/300);const c=Math.round(255*clamp(v,0,1));g.fillStyle=`rgb(${c},${c},${c})`;g.fillRect(x,y,1,1);}}
@@ -348,17 +388,22 @@ function cubicRoots(a,b,c){ // raíces de s^3+a s^2+b s+c (Durand–Kerner)
     for(let x=0;x<N;x++){for(let y=0;y<N;y++){r[y]=re[y*N+x];i2[y]=im[y*N+x];}fft(r,i2,inv);for(let y=0;y<N;y++){re[y*N+x]=r[y];im[y*N+x]=i2[y];}}}
   function show(cv,arr,fn){cv.width=cv.height=N;const g=cv.getContext('2d'),id=g.createImageData(N,N);for(let i=0;i<N*N;i++){const c=fn(arr,i);id.data[4*i]=c[0];id.data[4*i+1]=c[1];id.data[4*i+2]=c[2];id.data[4*i+3]=255;}g.putImageData(id,0,0);}
   function draw(){const k=$('imsrc').value;if(k!==key){key=k;img=makeImg(k);FR=Float64Array.from(img);FI=new Float64Array(N*N);fft2(FR,FI,false);
-      order=Array.from({length:N*N},(_,i)=>i).sort((a,b)=>Math.hypot(FR[b],FI[b])-Math.hypot(FR[a],FI[a]));}
+      order=Array.from({length:N*N},(_,i)=>i).sort((a,b)=>Math.hypot(FR[b],FI[b])-Math.hypot(FR[a],FI[a]));
+      D=dct8(img,false);orderD=Array.from({length:N*N},(_,i)=>i).sort((a,b)=>Math.abs(D[b])-Math.abs(D[a]));}
     const keep=Math.max(1,Math.round(N*N*(+$('imk').value)/100)),mask=new Uint8Array(N*N);for(let i=0;i<keep;i++)mask[order[i]]=1;
     const re=new Float64Array(N*N),im=new Float64Array(N*N);for(let i=0;i<N*N;i++)if(mask[i]){re[i]=FR[i];im[i]=FI[i];}
     fft2(re,im,true);
+    const maskD=new Uint8Array(N*N),dq=new Float64Array(N*N);for(let i=0;i<keep;i++){maskD[orderD[i]]=1;dq[orderD[i]]=D[orderD[i]];}
+    const rd=dct8(dq,true),porDct=$('imm').value==='dct',ver=porDct?rd:re;
     show($('imO'),img,(a,i)=>{const c=Math.round(255*a[i]);return[c,c,c];});
     let lm=0;for(let i=0;i<N*N;i++)lm=Math.max(lm,Math.log1p(Math.hypot(FR[i],FI[i])));
-    show($('imF'),null,(a,i)=>{const y=Math.floor(i/N),x=i%N,j=((y+N/2)%N)*N+(x+N/2)%N;if(mask[j])return[255,255,255];return cmap(Math.log1p(Math.hypot(FR[j],FI[j]))/lm);});
-    show($('imR'),re,(a,i)=>{const c=Math.round(255*clamp(a[i],0,1));return[c,c,c];});
-    let e=0,n=0;for(let i=0;i<N*N;i++){e+=(re[i]-img[i])**2;n+=img[i]**2;}
-    $('imread').innerHTML=`Se guardan ${keep} de ${N*N} coeficientes. Error relativo: <b>${(100*Math.sqrt(e/n)).toFixed(2)} %</b>. La imagen suave se comprime mucho mejor que la de bordes nítidos: los bordes son "saltos" y necesitan muchas frecuencias altas (con efecto Gibbs alrededor).`;}
-  bindInputs(['imk','imsrc'],draw);lab(draw);
+    if(porDct){let ld=0;for(let i=0;i<N*N;i++)ld=Math.max(ld,Math.log1p(20*Math.abs(D[i])));
+      show($('imF'),null,(a,i)=>maskD[i]?[255,255,255]:cmap(Math.log1p(20*Math.abs(D[i]))/ld));}
+    else show($('imF'),null,(a,i)=>{const y=Math.floor(i/N),x=i%N,j=((y+N/2)%N)*N+(x+N/2)%N;if(mask[j])return[255,255,255];return cmap(Math.log1p(Math.hypot(FR[j],FI[j]))/lm);});
+    show($('imR'),ver,(a,i)=>{const c=Math.round(255*clamp(a[i],0,1));return[c,c,c];});
+    const p=x=>coma(x.toFixed(2))+' %';
+    $('imread').innerHTML=`Se guardan ${keep} de ${N*N} coeficientes. Error relativo: <b>${p(error(re))}</b> con la FFT de toda la imagen y <b>${p(error(rd))}</b> con la DCT por bloques${keep<N*N/64?` (hay ${N*N/64} bloques: con menos coeficientes que bloques, algunos quedan en negro)`:''}. La imagen suave se comprime mucho mejor que la de bordes nítidos: los bordes son «saltos» y necesitan muchas frecuencias altas (con efecto Gibbs alrededor).`;}
+  bindInputs(['imk','imsrc','imm'],draw);lab(draw);
 })();
 
 /* ---------- 6. TCL ---------- */
@@ -394,7 +439,7 @@ function cubicRoots(a,b,c){ // raíces de s^3+a s^2+b s+c (Durand–Kerner)
   animate($('qm'),dt=>{const k=$('qs').value+'|'+$('qk').value;if(k!==key){key=k;init();}if(st.on){tm+=dt*2.5;if(tm>40)key='';}
     const re=new Float64Array(N),im=new Float64Array(N);for(let i=0;i<N;i++){const ph=-ks[i]*ks[i]*tm/2,c=Math.cos(ph),s=Math.sin(ph);re[i]=P0r[i]*c-P0i[i]*s;im[i]=P0r[i]*s+P0i[i]*c;}
     fft(re,im,true);const d=Array.from(re,(r,i)=>r*r+im[i]*im[i]);
-    plot($('qm'),[{x:xs,y:Array.from(re),color:alpha(cssv('--c1'),.8),width:1.2},{x:xs,y:d,color:cssv('--c4'),width:2.4,fill:alpha(cssv('--c4'),.15)}],{xmin:-45,xmax:55,ymin:-0.7,ymax:0.75,xlabel:'x',ylabel:`t = ${tm.toFixed(1)}`});
+    plot($('qm'),[{x:xs,y:Array.from(re),color:alpha(cssv('--c1'),.8),width:1.2},{x:xs,y:d,color:cssv('--c4'),width:2.4,fill:alpha(cssv('--c4'),.15)}],{xmin:-45,xmax:55,ymin:-0.7,ymax:0.75,xlabel:'x',ylabel:`t = ${coma(tm.toFixed(1))}`});
     const s0=+$('qs').value,sig=s0*Math.sqrt(1+(tm/(2*s0*s0))**2);
     if(fr++%15===0){$('qread').innerHTML=`Ancho teórico $\\sigma(t)=\\sigma_0\\sqrt{1+\\left(\\frac{t}{2\\sigma_0^2}\\right)^2}=${sig.toFixed(2)}$ · velocidad de grupo $=k_0=${(+$('qk').value).toFixed(1)}$`;
     renderMath($('qread'));}
@@ -438,7 +483,7 @@ function cubicRoots(a,b,c){ // raíces de s^3+a s^2+b s+c (Durand–Kerner)
     arrow([0,0],r1,cssv('--c3'));arrow(r1,r2,cssv('--c1'));arrow(r2,r3,cssv('--c4'));arrow([0,0],rot(V),cssv('--c2'),3.2);
     ctx.setLineDash([3,3]);ctx.strokeStyle=cssv('--muted');ctx.lineWidth=1;const vv=rot(V);ctx.beginPath();ctx.moveTo(cx+vv[0]*S,cy-vv[1]*S);ctx.lineTo(cx+vv[0]*S,cy);ctx.stroke();ctx.setLineDash([]);
     ctx.fillStyle=cssv('--muted');ctx.font='12px "IBM Plex Sans",system-ui';ctx.textAlign='left';ctx.fillText('fasores girando; la proyección horizontal es el voltaje real',8,14);
-    hist.push([tm,r1[0],rot(VL)[0],rot(VC)[0],vv[0]]);while(hist.length&&hist[0][0]<tm-8)hist.shift();
+    if(dt||!hist.length)hist.push([tm,r1[0],rot(VL)[0],rot(VC)[0],vv[0]]);while(hist.length&&hist[0][0]<tm-8)hist.shift();
     const t=hist.map(q=>q[0]);
     plot($('phT'),[{x:t,y:hist.map(q=>q[1]),color:cssv('--c3'),width:1.6},{x:t,y:hist.map(q=>q[2]),color:cssv('--c1'),width:1.6},{x:t,y:hist.map(q=>q[3]),color:cssv('--c4'),width:1.6},{x:t,y:hist.map(q=>q[4]),color:cssv('--c2'),width:2.8}],{xmin:Math.max(0,tm-8),xmax:Math.max(8,tm),ymin:-M,ymax:M,xlabel:'t'});
   });
@@ -472,14 +517,14 @@ function drawRadar(){const N=1024,L=200,d=+$('rd').value,sg=+$('rs').value,r=mul
   const P=plot($('rdC'),[{x:n,y:Array.from(Cr),color:cssv('--c4'),width:1.6}],{xmin:0,xmax:N,xlabel:'retraso τ'});
   P.ctx.strokeStyle=cssv('--c2');P.ctx.setLineDash([4,3]);P.ctx.beginPath();P.ctx.moveTo(P.X(best),10);P.ctx.lineTo(P.X(best),P.h-24);P.ctx.stroke();P.ctx.setLineDash([]);
   let snr=0;for(let i=0;i<L;i++)snr+=(0.8*p[i])**2;snr=10*Math.log10(snr/L/(sg*sg+1e-9));
-  $('rdread').innerHTML=`Retraso detectado: <b>${best}</b> (real: ${d}) `+(Math.abs(best-d)<=2?'✓':'✗ <b>el ruido ganó</b>')+`. Relación señal/ruido por muestra: ${sg>0?snr.toFixed(1)+' dB':'sin ruido'}. Con mucho ruido el eco no se ve a simple vista, pero la correlación suma la energía de todo el pulso.`;
+  $('rdread').innerHTML=`Retraso detectado: <b>${best}</b> (real: ${d}) `+(Math.abs(best-d)<=2?'✓':'✗ <b>el ruido ganó</b>')+`. Relación señal/ruido por muestra: ${coma(sg>0?snr.toFixed(1)+' dB':'sin ruido')}. Con mucho ruido el eco no se ve a simple vista, pero la correlación suma la energía de todo el pulso.`;
 }
 bindInputs(['rd','rs'],drawRadar);lab(drawRadar);
 
 /* ---------- 12. Weyl ---------- */
 (function(){let N=0,key='';const bins=24;
   $('wreset').addEventListener('click',()=>{key='';});
-  animate($('wc'),dt=>{const a=+$('wa').value;if(key!==$('wa').value){key=$('wa').value;N=0;}if(N<3000)N+=Math.max(1,Math.round(N*0.02));
+  animate($('wc'),dt=>{const a=+$('wa').value;if(key!==$('wa').value){key=$('wa').value;N=0;}if(N<3000&&(dt||!N))N+=SIN_MOV?3000:Math.max(1,Math.round(N*0.02));
     const{ctx,w,h}=setupCanvas($('wc'));const cx=w/2,cy=h/2,R=Math.min(w,h)*0.38;
     ctx.strokeStyle=cssv('--axis');ctx.lineWidth=1.2;ctx.beginPath();ctx.arc(cx,cy,R,0,7);ctx.stroke();
     const H=new Array(bins).fill(0);let sr=0,si=0;
@@ -489,7 +534,7 @@ bindInputs(['rd','rs'],drawRadar);lab(drawRadar);
     const xs=Array.from({length:bins},(_,i)=>(i+0.5)/bins);
     plot($('wh'),[{x:xs,y:H.map(v=>v/N*bins),color:cssv('--c2'),stems:true,r:3},{x:[0,1],y:[1,1],color:cssv('--axis'),width:1,dash:[4,3]}],{xmin:0,xmax:1,ymin:0,ymax:Math.max(2,Math.max(...H)/N*bins*1.1),xlabel:'{nα}',ylabel:'densidad'});
     const rat=a===0.25||Math.abs(a-2/7)<1e-6;
-    $('wread').textContent=`Suma de Weyl con k = 1: |(1/N) Σ e^(2πinα)| = ${(Math.hypot(sr,si)/N).toExponential(2)}. `+(rat?'α racional: los puntos caen en unas pocas posiciones y el histograma nunca se aplana.':'α irracional: la suma tiende a 0 y el histograma se aplana.');
+    $('wread').textContent=`Suma de Weyl con k = 1: |(1/N) Σ e^(2πinα)| = ${coma((Math.hypot(sr,si)/N).toExponential(2))}. `+(rat?'α racional: los puntos caen en unas pocas posiciones y el histograma nunca se aplana.':'α irracional: la suma tiende a 0 y el histograma se aplana.');
   });})();
 
 /* ---------- 13. Weierstrass ---------- */
@@ -497,9 +542,27 @@ bindInputs(['rd','rs'],drawRadar);lab(drawRadar);
   animate($('wf'),dt=>{if(st.on)tm+=dt;const b=+$('wb').value,a=+$('waa').value,x0=0.2,z=Math.pow(b,(tm*0.35)%3),wd=1/z;
     const xs=lin(x0-wd,x0+wd,1400),Nmax=Math.floor(Math.log(1e12)/Math.log(b));
     const W=x=>{let s=0,an=1,bn=1;for(let n=0;n<=Nmax;n++){s+=an*Math.cos(bn*PI*x);an*=a;bn*=b;}return s;};
-    plot($('wf'),[{x:xs,y:xs.map(W),color:cssv('--c1'),width:1.4}],{xlabel:'x',ylabel:`zoom ×${z.toFixed(1)}`});
+    plot($('wf'),[{x:xs,y:xs.map(W),color:cssv('--c1'),width:1.4}],{xlabel:'x',ylabel:`zoom ×${coma(z.toFixed(1))}`});
     const txt=`Zoom alrededor de $x=0.2$ · $ab=${(a*b).toFixed(2)}$ `+(a*b>=1?'(≥ 1: no derivable en ningún punto)':'(&lt; 1: la serie de derivadas converge uniformemente y $W$ sí es derivable)');
     if(txt!==last){last=txt;$('wfread').innerHTML=txt;renderMath($('wfread'));}});
+})();
+
+/* ---------- 14. RMN ---------- */
+(function(){
+  const N=1024,fs=128,Z=8192,NU0=20,R=mulberry(11),ruido=Array.from({length:2*N},()=>gaussRand(R));
+  function draw(){const d=+$('nmd').value,T2=+$('nmt').value,M=+$('nmm').value,sg=0.6/Math.sqrt(M);
+    const re=new Float64Array(Z),im=new Float64Array(Z),nus=[NU0-d/2,NU0+d/2];
+    for(let n=0;n<N;n++){const t=n/fs,e=Math.exp(-t/T2);nus.forEach(v=>{re[n]+=e*Math.cos(2*PI*v*t);im[n]+=e*Math.sin(2*PI*v*t);});re[n]+=sg*ruido[2*n];im[n]+=sg*ruido[2*n+1];}
+    const tt=lin(0,(N/2-1)/fs,N/2);
+    plot($('nmT'),[{x:tt,y:Array.from(re.slice(0,N/2)),color:cssv('--c3'),width:1.2}],{ymin:-3,ymax:3,xlabel:'t (s)'});
+    re[0]/=2;im[0]/=2; // regla del trapecio en el salto de t = 0
+    fft(re,im,false);
+    const x=[],y=[];for(let k=0;k<Z/2;k++){const v=k*fs/Z;if(v>=10&&v<=30){x.push(v);y.push(re[k]/fs);}}
+    const ex=x.map(v=>nus.reduce((a,q)=>a+T2/(1+(2*PI*T2*(v-q))**2),0)),mx=Math.max(...ex,...y);
+    plot($('nmF'),[{x,y,color:cssv('--c1'),width:1.4},{x,y:ex,color:cssv('--c2'),width:2,dash:[6,4]}],{xmin:10,xmax:30,ymin:Math.min(-.15*mx,...y),ymax:1.1*mx,xlabel:'ν (Hz)'});
+    const w=1/(PI*T2),lim=w/Math.sqrt(3);
+    $('nmread').innerHTML=`Anchura de cada línea: $1/\\pi T_2=${w.toFixed(2)}$ Hz. Separación mínima para ver dos picos: $${lim.toFixed(2)}$ Hz. Con $\\Delta\\nu=${d.toFixed(1)}$ Hz ${d>lim?'<b>hay dos picos</b>':'<b>sólo hay uno</b>'} en el espectro exacto.`;renderMath($('nmread'));}
+  bindInputs(['nmd','nmt','nmm'],draw);lab(draw);
 })();
 </script>
 </body></html>

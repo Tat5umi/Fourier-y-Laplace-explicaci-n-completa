@@ -1,6 +1,7 @@
 import type { Unit, Ref } from '../types';
+import { lugar, type Lugar } from '../types';
 
-const AM = (where: string, page: string, covers: string, role: Ref['role'] = 'principal', difference?: string): Ref => ({ book: 'apostol_am', where, page, covers, verified: 'texto', role, difference });
+const AM = (donde: Lugar, page: string, covers: string, role: Ref['role'] = 'principal', difference?: string): Ref => ({ book: 'apostol_am', ...lugar(donde), page, covers, verified: 'texto', role, difference });
 
 export const CONTINUIDAD: Unit = {
   id: 'continuidad', concept: 'continuidad', block: 'I', title: 'Continuidad y continuidad uniforme',
@@ -23,13 +24,13 @@ export const CONTINUIDAD: Unit = {
   notation: ['Apostol enuncia los resultados para $f:(S,d_S)\\to(T,d_T)$ entre espacios métricos; aquí se enuncian así cuando no cuesta nada y para $f:[a,b]\\to\\mathbb R$ cuando la prueba usa el orden de $\\mathbb R$.'],
   definitions: [
     { id: 'c-limite', name: 'Límite de una función', statement: 'Sea $f:S\\to T$ entre espacios métricos y $p$ un punto de acumulación de $S$. $\\lim_{x\\to p}f(x)=b$ si $\\forall\\varepsilon>0\\ \\exists\\delta>0\\ \\forall x\\in S:\\ 0<d_S(x,p)<\\delta\\Rightarrow d_T(f(x),b)<\\varepsilon$.',
-      interpretation: ['El valor $f(p)$ (si existe) no interviene: la condición excluye $x=p$.'], refs: [AM('§4.5, definición 4.11', '90', 'límite de una función entre espacios métricos')] },
+      interpretation: ['El valor $f(p)$ (si existe) no interviene: la condición excluye $x=p$.'], refs: [AM(['§4.5', 'definición 4.11'], '90', 'límite de una función entre espacios métricos')] },
     { id: 'c-continua', name: 'Continuidad', statement: '$f:S\\to T$ es **continua en** $p\\in S$ si $\\forall\\varepsilon>0\\ \\exists\\delta>0\\ \\forall x\\in S:\\ d_S(x,p)<\\delta\\Rightarrow d_T(f(x),f(p))<\\varepsilon$. Es continua en $A\\subseteq S$ si lo es en cada punto de $A$.',
       interpretation: ['En términos de bolas: $f(B(p;\\delta))\\subseteq B(f(p);\\varepsilon)$.', 'El orden de los cuantificadores es $\\forall p\\,\\forall\\varepsilon\\,\\exists\\delta$: $\\delta$ puede depender de $\\varepsilon$ **y de** $p$.', 'En un punto aislado toda función es continua; en un punto de acumulación, continuidad equivale a $\\lim_{x\\to p}f(x)=f(p)$.'],
-      refs: [AM('§4.8, definición 4.15', '95', 'continuidad de una función en un punto')] },
+      refs: [AM(['§4.8', 'definición 4.15'], '95', 'continuidad de una función en un punto')] },
     { id: 'c-uniforme', name: 'Continuidad uniforme', statement: '$f$ es **uniformemente continua** en $A$ si $\\forall\\varepsilon>0\\ \\exists\\delta>0\\ \\forall x,y\\in A:\\ d_S(x,y)<\\delta\\Rightarrow d_T(f(x),f(y))<\\varepsilon$.',
       interpretation: ['El cambio respecto de la continuidad es sólo el orden: $\\forall\\varepsilon\\,\\exists\\delta\\,\\forall x,y$. Ahora $\\delta$ depende sólo de $\\varepsilon$.', 'Es una propiedad del conjunto $A$, no de un punto: no tiene sentido decir «uniformemente continua en $p$».'],
-      refs: [AM('§4.19, definición 4.46', '109', 'continuidad uniforme')] },
+      refs: [AM(['§4.19', 'definición 4.46'], '109', 'continuidad uniforme')] },
     { id: 'c-lipschitz', name: 'Función de Lipschitz y módulo de continuidad', statement: '$f$ es **de Lipschitz** en $A$ con constante $L$ si $d_T(f(x),f(y))\\le L\\,d_S(x,y)$ para todos $x,y\\in A$. El **módulo de continuidad** de $f$ en $A$ es $\\omega(\\delta)=\\sup\\{d_T(f(x),f(y)): x,y\\in A,\\ d_S(x,y)\\le\\delta\\}$.',
       interpretation: ['$f$ es uniformemente continua en $A$ si y sólo si $\\omega(\\delta)\\to0$ cuando $\\delta\\to0^+$.', 'Lipschitz es $\\omega(\\delta)\\le L\\delta$; $\\sqrt x$ en $[0,1]$ tiene $\\omega(\\delta)=\\sqrt\\delta$: uniformemente continua sin ser Lipschitz.', 'El experimento calcula $\\delta(\\varepsilon)=\\sup\\{\\delta:\\omega(\\delta)<\\varepsilon\\}$, el mejor $\\delta$ posible.'] },
   ],
@@ -43,7 +44,7 @@ export const CONTINUIDAD: Unit = {
           { claim: 'Tomando $\\delta=1/n$ se obtiene $x_n$ con $d_S(x_n,p)<1/n$ y $d_T(f(x_n),f(p))\\ge\\varepsilon_0$.', justification: 'Una elección por cada $n$.', hintTech: 'Los radios $1/n$ fabrican una sucesión que tiende a $p$.' },
           { claim: '$x_n\\to p$ pero $f(x_n)\\not\\to f(p)$, contra la hipótesis.', justification: 'Propiedad arquimediana ($1/n\\to0$); la distancia de las imágenes no baja de $\\varepsilon_0$.', uses: ['r-arquimedes'] },
         ], conclusion: 'Es la herramienta habitual para probar **discontinuidad**: basta una sucesión $x_n\\to p$ con $f(x_n)\\not\\to f(p)$.' },
-      refs: [AM('§4.8, teorema 4.16', '95', 'continuidad mediante sucesiones')] },
+      refs: [AM(['§4.8', 'teorema 4.16'], '95', 'continuidad mediante sucesiones')] },
     { id: 'c-composicion', kind: 'teorema', name: 'La composición de continuas es continua', provenance: 'libro', statement: 'Si $f:S\\to T$ es continua en $p$ y $g:T\\to U$ es continua en $f(p)$, entonces $g\\circ f$ es continua en $p$.', hypotheses: ['$f$ continua en $p$', '$g$ continua en $f(p)$'], conclusion: '$g\\circ f$ continua en $p$', uses: ['c-secuencial'],
       proof: { goal: 'Usar la caracterización secuencial dos veces.', strategy: 'Una sucesión que tiende a $p$ se transporta por $f$ y luego por $g$.',
         steps: [
@@ -51,7 +52,7 @@ export const CONTINUIDAD: Unit = {
           { claim: 'Por la continuidad de $g$ en $f(p)$, $g(f(x_n))\\to g(f(p))$.', justification: 'Caracterización secuencial (⇒), ahora para $g$.', uses: ['c-secuencial'] },
           { claim: 'Como la sucesión $x_n\\to p$ era arbitraria, $g\\circ f$ es continua en $p$.', justification: 'Caracterización secuencial (⇐).', uses: ['c-secuencial'] },
         ], conclusion: 'Junto con el álgebra de límites, da la continuidad de polinomios, cocientes con denominador no nulo, y composiciones de funciones elementales.' },
-      refs: [AM('§4.9, teorema 4.17', '96', 'composición de funciones continuas', 'principal', 'Apostol lo prueba con ε–δ; aquí se usa la caracterización secuencial.')] },
+      refs: [AM(['§4.9', 'teorema 4.17'], '96', 'composición de funciones continuas', 'principal', 'Apostol lo prueba con ε–δ; aquí se usa la caracterización secuencial.')] },
     { id: 'c-abiertos', kind: 'teorema', name: 'Continuidad global y abiertos', provenance: 'libro', logic: 'condición necesaria y suficiente',
       statement: '$f:S\\to T$ es continua en todo $S$ si y sólo si para cada abierto $Y\\subseteq T$, la preimagen $f^{-1}(Y)$ es abierta en $S$.', hypotheses: ['$S$, $T$ espacios métricos'], conclusion: '$f$ continua ⇔ preimágenes de abiertos son abiertas', uses: ['c-continua', 'm-bola', 'm-bola-abierta'],
       proof: { goal: 'Traducir «continua en cada punto» al lenguaje de bolas.', strategy: 'La continuidad en $p$ dice $f(B(p;\\delta))\\subseteq B(f(p);\\varepsilon)$.',
@@ -60,7 +61,7 @@ export const CONTINUIDAD: Unit = {
           { claim: 'Por la continuidad en $p$, hay $\\delta$ con $f(B(p;\\delta))\\subseteq B(f(p);\\varepsilon)\\subseteq Y$, es decir $B(p;\\delta)\\subseteq f^{-1}(Y)$: $p$ es interior.', justification: 'Definición de continuidad escrita con bolas.', uses: ['c-continua'] },
           { claim: '(⇐) Dado $p$ y $\\varepsilon$, la bola $Y=B(f(p);\\varepsilon)$ es abierta, así que $f^{-1}(Y)$ es abierto y contiene a $p$: hay $\\delta$ con $B(p;\\delta)\\subseteq f^{-1}(Y)$, que es la continuidad en $p$.', justification: 'Toda bola es abierta; definición de punto interior.', uses: ['m-bola-abierta'] },
         ], conclusion: 'Consecuencia: $\\{x: f(x)>0\\}$ es abierto y $\\{x: f(x)=0\\}$ es cerrado si $f$ es continua. Es la definición de continuidad que sobrevive en topología general, sin métrica.' },
-      refs: [AM('§4.12, teorema 4.23', '99', 'continuidad y antiimágenes de abiertos')] },
+      refs: [AM(['§4.12', 'teorema 4.23'], '99', 'continuidad y antiimágenes de abiertos')] },
     { id: 'c-bolzano', kind: 'teorema', name: 'Teorema de Bolzano (de los ceros)', provenance: 'libro', statement: 'Si $f:[a,b]\\to\\mathbb R$ es continua y $f(a)f(b)<0$, existe $c\\in(a,b)$ con $f(c)=0$.', hypotheses: ['$f$ continua en $[a,b]$', '$f(a)$ y $f(b)$ de signos opuestos'], conclusion: '$\\exists c\\in(a,b):\\ f(c)=0$', uses: ['r-completitud', 'r-caract', 'c-continua'],
       proof: { goal: 'Construir el cero como un supremo.', strategy: 'Suponiendo $f(a)<0<f(b)$, sea $c=\\sup\\{x\\in[a,b]: f(x)<0\\}$; la conservación del signo impide $f(c)<0$ y $f(c)>0$.',
         steps: [
@@ -70,7 +71,7 @@ export const CONTINUIDAD: Unit = {
           { claim: 'Si $f(c)>0$: entonces $c\\ne a$ y $f>0$ en $(c-\\delta,c]$, así que ningún punto de $A$ está en $(c-\\delta,c]$; luego $c-\\delta$ es cota superior de $A$, menor que $c$: contradice que $c$ sea la **menor** cota.', justification: 'Conservación del signo; caracterización del supremo.', uses: ['r-caract'], hintConcept: 'El supremo no puede tener una cota superior menor que él.' },
           { claim: 'Por lo tanto $f(c)=0$, y $c\\ne a,b$ porque $f(a),f(b)\\ne0$.', justification: 'Tricotomía.' },
         ], conclusion: 'El teorema del valor intermedio se deduce aplicándolo a $f-k$. La completitud es imprescindible: en $\\mathbb Q$ el teorema falla (contraejemplo).' },
-      refs: [AM('§4.15, teoremas 4.31–4.33', '103', 'conservación del signo, teorema de Bolzano y del valor intermedio', 'principal', 'La demostración de Apostol (teorema 4.32) también define c como un supremo y usa la conservación del signo (teorema 4.31); la de aquí sigue el mismo esquema con otro conjunto.')] },
+      refs: [AM(['§4.15', 'teoremas 4.31–4.33'], '103', 'conservación del signo, teorema de Bolzano y del valor intermedio', 'principal', 'La demostración de Apostol (teorema 4.32) también define c como un supremo y usa la conservación del signo (teorema 4.31); la de aquí sigue el mismo esquema con otro conjunto.')] },
     { id: 'c-extremos', kind: 'teorema', name: 'Valores extremos en [a, b] (Weierstrass)', provenance: 'laboratorio', statement: 'Si $f:[a,b]\\to\\mathbb R$ es continua, $f$ está acotada y existen $p,q\\in[a,b]$ con $f(p)=\\inf f$ y $f(q)=\\sup f$.', hypotheses: ['$f$ continua', 'dominio $[a,b]$ cerrado y acotado'], conclusion: '$f$ alcanza máximo y mínimo', uses: ['s-bw', 'c-secuencial', 'r-caract'],
       proof: { goal: 'Producir un punto donde se alcanza el supremo (el ínfimo es igual con $-f$).', strategy: 'Primero acotación por contradicción; luego una sucesión que se acerca al supremo, una subsucesión convergente (Bolzano–Weierstrass) y continuidad.',
         steps: [
@@ -79,7 +80,7 @@ export const CONTINUIDAD: Unit = {
           { claim: '**Alcanza el supremo:** sea $M=\\sup f$. Para cada $n$ hay $y_n$ con $M-\\frac1n<f(y_n)\\le M$.', justification: 'Caracterización del supremo con $\\varepsilon=1/n$.', uses: ['r-caract'] },
           { claim: 'Una subsucesión $y_{n_k}\\to q\\in[a,b]$, y $f(y_{n_k})\\to f(q)$; como $f(y_{n_k})\\to M$, $f(q)=M$.', justification: 'Bolzano–Weierstrass, continuidad y unicidad del límite.', uses: ['s-bw', 'c-secuencial'] },
         ], conclusion: 'Las dos hipótesis son necesarias: en $(0,1)$ la función $x$ no alcanza su supremo y $1/x$ no es acotada; en $[0,1]$ una función discontinua puede no alcanzar su supremo.' },
-      refs: [AM('§4.13, teoremas 4.25–4.28', '100–101', 'imagen continua de un compacto, acotación, alcance de extremos', 'principal', 'Apostol lo enuncia para f continua en un compacto X de un espacio métrico y lo deduce de que f(X) es compacto. Aquí se demuestra sólo en [a, b], con Bolzano–Weierstrass, porque la compacidad general es una unidad posterior.')] },
+      refs: [AM(['§4.13', 'teoremas 4.25–4.28'], '100–101', 'imagen continua de un compacto, acotación, alcance de extremos', 'principal', 'Apostol lo enuncia para f continua en un compacto X de un espacio métrico y lo deduce de que f(X) es compacto. Aquí se demuestra sólo en [a, b], con Bolzano–Weierstrass, porque la compacidad general es una unidad posterior.')] },
     { id: 'c-lip-uc', kind: 'proposicion', name: 'Lipschitz implica uniformemente continua', provenance: 'laboratorio', logic: 'condición suficiente, no necesaria', statement: 'Si $f$ es de Lipschitz en $A$ con constante $L>0$, es uniformemente continua en $A$.', hypotheses: ['$d_T(f(x),f(y))\\le L\\,d_S(x,y)$'], conclusion: '$f$ uniformemente continua', uses: ['c-uniforme', 'c-lipschitz'],
       proof: { goal: 'Dar $\\delta$ en función de $\\varepsilon$ solamente.', strategy: '$\\delta=\\varepsilon/L$.',
         steps: [
@@ -95,7 +96,7 @@ export const CONTINUIDAD: Unit = {
           { claim: 'Esto contradice $|f(x_{n_k})-f(y_{n_k})|\\ge\\varepsilon_0$ para todo $k$.', justification: 'Una sucesión que no baja de $\\varepsilon_0>0$ no tiende a $0$.' },
         ], conclusion: 'Lo que se usó de $[a,b]$ es que toda sucesión suya tiene una subsucesión que converge **dentro** de $[a,b]$: esa es la compacidad (secuencial). El mismo argumento prueba el teorema en cualquier compacto de un espacio métrico.',
         pitfalls: ['En $(0,1]$ el paso 2 falla: la subsucesión puede converger a $0\\notin(0,1]$, donde $f$ no está definida. Es lo que pasa con $1/x$ y $\\sin(1/x)$.'] },
-      refs: [AM('§4.20, teorema 4.47 (Heine)', '110', 'continuidad uniforme en compactos', 'principal', 'Apostol lo prueba para f continua en un compacto de un espacio métrico usando recubrimientos por bolas; aquí se prueba en [a, b] por sucesiones (Bolzano–Weierstrass). Las hipótesis del laboratorio son un caso particular de las de Apostol.')] },
+      refs: [AM(['§4.20', 'teorema 4.47 (Heine)'], '110', 'continuidad uniforme en compactos', 'principal', 'Apostol lo prueba para f continua en un compacto de un espacio métrico usando recubrimientos por bolas; aquí se prueba en [a, b] por sucesiones (Bolzano–Weierstrass). Las hipótesis del laboratorio son un caso particular de las de Apostol.')] },
   ],
   examples: [
     { title: 'Un δ explícito para x² en 3', level: 1, statement: 'Para $f(x)=x^2$ y $p=3$, hallar $\\delta(\\varepsilon)$.', solution: ['$|x^2-9|=|x-3|\\,|x+3|$.', 'Si $|x-3|<1$, entonces $|x+3|<7$, y $|x^2-9|<7|x-3|$.', '$\\delta=\\min\\{1,\\varepsilon/7\\}$ funciona: si $|x-3|<\\delta$, $|x^2-9|<7\\cdot\\frac\\varepsilon7=\\varepsilon$.'], why: 'Es el patrón de casi todas las pruebas ε–δ: acotar el factor «malo» restringiendo primero $\\delta\\le1$.' },
@@ -168,10 +169,10 @@ export const CONTINUIDAD: Unit = {
     '**Laboratorio:** en el sitio, la página de series compara Fourier y Fejér para funciones con y sin discontinuidades; la diferencia de comportamiento cerca de un salto es la que explica esta unidad.',
   ],
   refs: [
-    AM('cap. 4, §4.5–4.15 (definiciones 4.11 y 4.15; teoremas 4.16, 4.17, 4.23, 4.25–4.28, 4.31–4.33)', '90–103', 'límite, continuidad, sucesiones, abiertos, compactos, Bolzano'),
-    AM('§4.19–4.20 (definición 4.46, teorema 4.47)', '109–110', 'continuidad uniforme y teorema de Heine'),
-    { book: 'marsden', where: 'cap. 4 (§4.1–4.6)', covers: 'transformaciones continuas, imágenes de compactos y conexos, continuidad uniforme', verified: 'indice', role: 'complementaria', difference: 'Marsden trabaja con funciones entre subconjuntos de ℝⁿ; numeración de secciones tomada del índice por OCR.' },
-    { book: 'spivak', where: 'capítulos «Tres teoremas fuertes» y «Cotas superiores mínimas» (con su apéndice sobre continuidad uniforme)', covers: 'Bolzano, acotación, extremos y continuidad uniforme en una variable', verified: 'encabezados', role: 'complementaria', difference: 'Spivak trabaja sólo en ℝ y demuestra los tres teoremas con el axioma del supremo, sin sucesiones.' },
-    { book: 'rosenlicht', where: 'cap. IV', covers: 'funciones continuas entre espacios métricos', verified: 'indice', role: 'complementaria' },
+    AM(['cap. 4, §4.5–4.15', 'definiciones 4.11 y 4.15; teoremas 4.16, 4.17, 4.23, 4.25–4.28, 4.31–4.33'], '90–103', 'límite, continuidad, sucesiones, abiertos, compactos, Bolzano'),
+    AM(['§4.19–4.20', 'definición 4.46, teorema 4.47'], '109–110', 'continuidad uniforme y teorema de Heine'),
+    { book: 'marsden', section: 'cap. 4, §4.1–4.6', covers: 'transformaciones continuas, imágenes de compactos y conexos, continuidad uniforme', verified: 'indice', role: 'complementaria', difference: 'Marsden trabaja con funciones entre subconjuntos de ℝⁿ; numeración de secciones tomada del índice por OCR.' },
+    { book: 'spivak', section: 'caps. «Tres teoremas fuertes» y «Cotas superiores mínimas» (con su apéndice sobre continuidad uniforme)', covers: 'Bolzano, acotación, extremos y continuidad uniforme en una variable', verified: 'encabezados', role: 'complementaria', difference: 'Spivak trabaja sólo en ℝ y demuestra los tres teoremas con el axioma del supremo, sin sucesiones.' },
+    { book: 'rosenlicht', section: 'cap. IV', covers: 'funciones continuas entre espacios métricos', verified: 'indice', role: 'complementaria' },
   ],
 };

@@ -14,7 +14,7 @@ import type { Ref } from './types';
 
 export interface Review {
   owner: string; book: Ref['book'];
-  set: Partial<Pick<Ref, 'where' | 'page' | 'support' | 'verified' | 'difference'>>;
+  set: Partial<Pick<Ref, 'section' | 'result' | 'page' | 'support' | 'verified' | 'difference'>>;
   /** Lo que se leyó en la fuente (paráfrasis; citas literales de menos de quince palabras). */
   evidence: string;
 }
@@ -23,29 +23,29 @@ const OSG = 'Derivación de ingeniería con distribuciones manejadas formalmente
 
 export const REVIEW: Review[] = [
   // ---------------------------------------------------------------- Stein y Shakarchi
-  { owner: 'fl-ortonormal', book: 'stein', set: { where: 'cap. 3, §1.2', page: '77', support: 'enuncia', difference: 'Stein observa la ortonormalidad de $e_n(\\theta)=e^{in\\theta}$ sin hacer el cálculo (es inmediato); las páginas 72–73 tratan el producto interior en general.' },
+  { owner: 'fl-ortonormal', book: 'stein', set: { section: 'cap. 3, §1.2', result: undefined, page: '77', support: 'enuncia', difference: 'Stein observa la ortonormalidad de $e_n(\\theta)=e^{in\\theta}$ sin hacer el cálculo (es inmediato); las páginas 72–73 tratan el producto interior en general.' },
     evidence: 'p. 77: «observe that the family {e_n} is orthonormal», sin cálculo. pp. 72–73: producto interior, Pitágoras, Cauchy–Schwarz en general.' },
   { owner: 'den-fejer-nucleo', book: 'stein', set: { support: 'deriva', difference: 'Stein prueba que el núcleo de Fejér es un núcleo bueno a partir de la fórmula cerrada, y deja esa fórmula esbozada en el ejercicio 15 del capítulo.' },
     evidence: 'p. 53, lema 5.1: la prueba de la fórmula de F_N «is outlined in Exercise 15»; el resto del lema se prueba.' },
-  { owner: 'nu-conv', book: 'stein', set: { where: 'cap. 2, §3' },
+  { owner: 'nu-conv', book: 'stein', set: { section: 'cap. 2, §3', result: undefined },
     evidence: 'p. 44–45: la sección 3 («Convolutions») obtiene S_N(f) = f ∗ D_N; no hay un apartado «§3.1»: el 3.1 es la proposición 3.1 (propiedades de la convolución).' },
   // ---------------------------------------------------------------- Schiff
   { owner: 'ld-limite', book: 'schiff', set: { support: 'deriva', difference: 'Schiff lo prueba (en una línea) para $f$ continua a trozos y de orden exponencial; el caso general, con sólo convergencia absoluta, lo cita (Doetsch, teorema 23.2, observación 1.21).' },
     evidence: 'p. 21–22, teorema 1.20: hipótesis «piecewise continuous … exponential order»; observación 1.21 remite a Doetsch para el caso general.' },
-  { owner: 'br-formula', book: 'schiff', set: { where: '§4.1, fórmula (4.3)', page: '151–152', support: 'deriva', difference: 'Schiff reduce la fórmula de Bromwich a la inversión de Fourier (su teorema A.14), que no demuestra: remite a Jerri, teorema 2.14. La prueba del laboratorio sí recorre ese paso (criterio de Dini).' },
+  { owner: 'br-formula', book: 'schiff', set: { section: '§4.1', result: 'fórmula (4.3)', page: '151–152', support: 'deriva', difference: 'Schiff reduce la fórmula de Bromwich a la inversión de Fourier (su teorema A.14), que no demuestra: remite a Jerri, teorema 2.14. La prueba del laboratorio sí recorre ese paso (criterio de Dini).' },
     evidence: 'pp. 151–152: g(t) = e^{−xt} f(t) es integrable y se invoca «the Fourier inversion theorem (Theorem A.14)»; p. 206: «For a proof … see … Jerri [6], Theorem 2.14».' },
-  { owner: 'br-residuos', book: 'schiff', set: { where: 'cap. 4, lema 4.1 y teorema 4.3', page: '154–157' },
+  { owner: 'br-residuos', book: 'schiff', set: { section: 'cap. 4', result: 'lema 4.1 y teorema 4.3', page: '154–157' },
     evidence: 'pp. 154–156: lema 4.1 (la integral sobre el arco tiende a 0 bajo |F| ≤ M/|s|^p), con prueba; p. 157: teorema 4.3 resume la suma de residuos. La cita anterior apuntaba a los ejemplos.' },
   // ---------------------------------------------------------------- Strauss
-  { owner: 'es-rayleigh', book: 'strauss', set: { where: 'cap. 11, §11.1, teoremas 1 y 2', support: 'relacionado', difference: 'Strauss prueba el principio del mínimo para el laplaciano suponiendo que el mínimo existe; no trata la versión abstracta para operadores compactos autoadjuntos, donde la compacidad da la existencia.' },
+  { owner: 'es-rayleigh', book: 'strauss', set: { section: 'cap. 11, §11.1', result: 'teoremas 1 y 2', support: 'relacionado', difference: 'Strauss prueba el principio del mínimo para el laplaciano suponiendo que el mínimo existe; no trata la versión abstracta para operadores compactos autoadjuntos, donde la compacidad da la existencia.' },
     evidence: 'p. 301: «Assume that u(x) is a solution of (MP)»; p. 303: «assuming that the minimum exists».' },
-  { owner: 'es-minimax', book: 'strauss', set: { where: 'cap. 11, §11.2, teorema 1', support: 'relacionado', difference: 'Strauss prueba el minimax para el laplaciano con las funciones de prueba de §11.1 (que suponen la existencia de los mínimos); no la versión abstracta.' },
+  { owner: 'es-minimax', book: 'strauss', set: { section: 'cap. 11, §11.2', result: 'teorema 1', support: 'relacionado', difference: 'Strauss prueba el minimax para el laplaciano con las funciones de prueba de §11.1 (que suponen la existencia de los mínimos); no la versión abstracta.' },
     evidence: 'pp. 307–308: «Theorem 1. Minimax Principle», con prueba en el marco de §11.1.' },
-  { owner: 'es-espectral', book: 'strauss', set: { where: 'cap. 11, §11.3, teorema 2', support: 'relacionado', difference: 'Strauss prueba la completitud de las autofunciones del laplaciano sólo para funciones de prueba, supone la existencia de los mínimos y remite a textos avanzados para el caso $L^2$; no trata el teorema espectral abstracto.' },
+  { owner: 'es-espectral', book: 'strauss', set: { section: 'cap. 11, §11.3', result: 'teorema 2', support: 'relacionado', difference: 'Strauss prueba la completitud de las autofunciones del laplaciano sólo para funciones de prueba, supone la existencia de los mínimos y remite a textos avanzados para el caso $L^2$; no trata el teorema espectral abstracto.' },
     evidence: 'p. 311: «We will prove (4) only in the special case that f(x) is a trial function. In advanced texts …».' },
-  { owner: 'es-fredholm', book: 'strauss', set: { where: 'cap. 11, §11.5, teorema 1', support: 'relacionado', difference: 'Strauss prueba la alternativa de Fredholm para problemas elípticos usando la completitud de §11.3; no la versión para operadores compactos autoadjuntos.' },
+  { owner: 'es-fredholm', book: 'strauss', set: { section: 'cap. 11, §11.5', result: 'teorema 1', support: 'relacionado', difference: 'Strauss prueba la alternativa de Fredholm para problemas elípticos usando la completitud de §11.3; no la versión para operadores compactos autoadjuntos.' },
     evidence: 'pp. 318–319: «Theorem 1 is sometimes called the Fredholm alternative», prueba por desarrollo en autofunciones.' },
-  { owner: 'gr-dirichlet', book: 'strauss', set: { where: '§7.3, teorema 1 y simetría (4)' },
+  { owner: 'gr-dirichlet', book: 'strauss', set: { section: '§7.3', result: 'teorema 1 y simetría (4)' },
     evidence: 'pp. 188–190: teorema 1 (solución del problema de Dirichlet con G) con prueba; simetría G(x, x₀) = G(x₀, x) probada con (G2). En 3D.' },
   { owner: 'gr-semiplano', book: 'strauss', set: { support: 'ejercicio', difference: 'Strauss obtiene la función de Green del semiespacio en 3D y de la bola; el semiplano queda como ejercicio 6 de §7.4.' },
     evidence: '§7.4: semiespacio y esfera por reflexión; ejercicio 6: «Find the Green’s function for the half-plane».' },
@@ -75,7 +75,7 @@ export const REVIEW: Review[] = [
   { owner: 'edo-estabilidad', book: 'boyce', set: { support: 'deriva', difference: 'Boyce reformula como teorema 9.3.1, sin prueba aparte, la descripción informal de §9.1 para sistemas de dimensión 2; el laboratorio lo prueba en dimensión $n$ con la cota de $\\|e^{tA}\\|$.' },
     evidence: 'p. 495: «En la sección 9.1 se dio una descripción informal …»; el teorema se enuncia a continuación sin demostración.' },
   // ---------------------------------------------------------------- Marsden (OCR: el índice se confirma en el texto)
-  { owner: 'den-arzela', book: 'marsden', set: { where: 'cap. 5, §5.6, teorema 5.6.2 y corolario 5.6.3', page: '272–273; prueba en 299–301', verified: 'texto', difference: 'El enunciado del laboratorio es el corolario 5.6.3 en $[a,b]$. Marsden también usa la diagonal, pero sobre un conjunto numerable formado con redes finitas del compacto, no sobre los racionales. Del teorema 5.6.2 sólo prueba que cerrado, equicontinuo y puntualmente compacto implica compacto; el recíproco lo deja al lector.' },
+  { owner: 'den-arzela', book: 'marsden', set: { section: 'cap. 5, §5.6', result: 'teorema 5.6.2 y corolario 5.6.3', page: '272–273; prueba en 299–301', verified: 'texto', difference: 'El enunciado del laboratorio es el corolario 5.6.3 en $[a,b]$. Marsden también usa la diagonal, pero sobre un conjunto numerable formado con redes finitas del compacto, no sobre los racionales. Del teorema 5.6.2 sólo prueba que cerrado, equicontinuo y puntualmente compacto implica compacto; el recíproco lo deja al lector.' },
     evidence: 'p. 272–273: teorema 5.6.2 (compacidad en C(A, N)); p. 299–301: «Demostraciones de los teoremas del capítulo 5», con prueba del 5.6.2 y del corolario 5.6.3.' },
 ];
 

@@ -4,10 +4,11 @@
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png"><link rel="manifest" href="assets/site.webmanifest">
 <title>Transformada de Laplace — Fourier y Laplace</title>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.css">
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.js"></script>
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/contrib/auto-render.min.js"></script>
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<script defer src="assets/katex/katex.min.js"></script>
+<script defer src="assets/katex/auto-render.min.js"></script>
 <link rel="stylesheet" href="assets/fuentes.css"><link rel="stylesheet" href="assets/tokens.css"><link rel="stylesheet" href="assets/style.css"><script src="assets/common.js"></script>
+<script defer src="assets/sinconexion.js"></script>
 </head><body><main>
 
 <header class="hero">
@@ -31,9 +32,9 @@ Si $\sigma=\Real s&gt;\alpha$: $\int_0^\infty|f(t)e^{-st}|\dd t\le M\int_0^\inft
 </div></details>
 <p>El conjunto donde converge es un semiplano $\Real s&gt;\sigma_c$: la <b>región de convergencia</b> (ROC). El número $\sigma_c$ es la <b>abscisa de convergencia</b>. Funciones como $e^{t^2}$ no son de orden exponencial y no tienen transformada.</p>
 <div class="lab"><span class="lbl">Laboratorio 2D: el factor de amortiguamiento</span>
-  <div class="grid2"><canvas id="cv_a" class="plot"></canvas><canvas id="cv_b" class="plot"></canvas></div>
+  <div class="grid2"><canvas id="cv_a" role="img" aria-label="La función f y la función amortiguada por el factor exponencial, contra el tiempo" class="plot"></canvas><canvas id="cv_b" role="img" aria-label="Valor de la integral entre 0 y T contra T; si se estabiliza, la transformada existe" class="plot"></canvas></div>
   <div class="controls">
-    <label>$f(t)$ <select id="cvf"><option value="exp">e^t</option><option value="t2">t²</option><option value="sin">sen 3t</option><option value="osc">e^(0.5t)·cos 4t</option></select></label>
+    <label>$f(t)$ <select id="cvf"><option value="exp">e^t</option><option value="t2">t²</option><option value="sin">sen 3t</option><option value="osc">e^(0,5t)·cos 4t</option></select></label>
     <label>$\sigma$ <input type="range" id="cvs" min="-1" max="3" step="0.02" value="1.5"><output></output></label>
   </div>
   <div class="legend"><span style="--k:var(--axis)">$f(t)$</span><span style="--k:var(--c1)">$f(t)e^{-\sigma t}$</span><span style="--k:var(--c4)">$\int_0^T f e^{-\sigma t}\dd t$ en función de $T$</span></div>
@@ -41,10 +42,10 @@ Si $\sigma=\Real s&gt;\alpha$: $\int_0^\infty|f(t)e^{-st}|\dd t\le M\int_0^\inft
 </div>
 
 <h2 id="superficie">2. La superficie $|F(s)|$ en 3D</h2>
-<p data-conv="angular">Como $F$ es una función de variable compleja, se puede dibujar su módulo como una <b>superficie sobre el plano $s$</b>. Los polos aparecen como "volcanes" que suben al infinito; los ceros, como pozos. La recta $\sigma=0$ (en blanco) es el eje imaginario: el corte de la superficie por esa recta es exactamente $|\hat f(\omega)|$, la <b>transformada de Fourier</b>.</p>
+<p data-conv="angular">Como $F$ es una función de variable compleja, se puede dibujar su módulo como una <b>superficie sobre el plano $s$</b>. Los polos aparecen como «volcanes» que suben al infinito; los ceros, como pozos. La recta $\sigma=0$ (en blanco) es el eje imaginario: el corte de la superficie por esa recta es exactamente $|\hat f(\omega)|$, la <b>transformada de Fourier</b>.</p>
 <div class="lab" data-conv="angular"><span class="lbl">Laboratorio 3D animado</span>
-  <canvas id="surf" class="v3d"></canvas>
-  <canvas id="slice" class="plot-sm"></canvas>
+  <canvas id="surf" role="img" aria-label="Superficie del módulo de la transformada sobre el plano s, en 3D; sube en los polos, y en blanco está el corte por el eje imaginario" class="v3d"></canvas>
+  <canvas id="slice" role="img" aria-label="Cortes de la superficie: el módulo sobre el eje imaginario y sobre la recta vertical móvil, contra la frecuencia" class="plot-sm"></canvas>
   <div class="controls">
     <label>$f(t)$ <select id="sf">
       <option value="p1">e^(−at)  →  1/(s+a)</option>
@@ -99,14 +100,14 @@ $$f(0^+)=\lim_{s\to\infty}sF(s),\qquad \lim_{t\to\infty}f(t)=\lim_{s\to0}sF(s).$
 $$\big[s^2Y-s\cdot1-0\big]+3\big[sY-1\big]+2Y=\frac6s .$$</div>
 <div class="step"><b>Paso 2 · despejar $Y$.</b> $(s^2+3s+2)Y=\frac6s+s+3$, y como $s^2+3s+2=(s+1)(s+2)$:
 $$Y(s)=\frac{s^2+3s+6}{s(s+1)(s+2)} .$$</div>
-<div class="step"><b>Paso 3 · fracciones parciales.</b> $Y=\frac As+\frac{B}{s+1}+\frac{C}{s+2}$. Con el método de "tapar": $A=\frac{6}{1\cdot2}=3$, $B=\frac{1-3+6}{(-1)(1)}=-4$, $C=\frac{4-6+6}{(-2)(-1)}=2$.</div>
+<div class="step"><b>Paso 3 · fracciones parciales.</b> $Y=\frac As+\frac{B}{s+1}+\frac{C}{s+2}$. Con el método de «tapar»: $A=\frac{6}{1\cdot2}=3$, $B=\frac{1-3+6}{(-1)(1)}=-4$, $C=\frac{4-6+6}{(-2)(-1)}=2$.</div>
 <div class="step"><b>Paso 4 · invertir con la tabla.</b>
 $$y(t)=3-4e^{-t}+2e^{-2t}.$$</div>
 <div class="step"><b>Paso 5 · verificar.</b> $y(0)=3-4+2=1$ ✓. $y'(t)=4e^{-t}-4e^{-2t}$, así que $y'(0)=0$ ✓. Valor final: $\lim_{s\to0}sY(s)=\frac{6}{2}=3$ ✓, coincide con $y(\infty)=3$.</div>
 <div class="step"><b>Paso 6 · leer los polos.</b> Los polos de $Y$ son $0,-1,-2$. El polo en $0$ da el término constante (la respuesta forzada) y los polos en $-1,-2$ dan transitorios que decaen. Abajo se compara con una solución numérica (RK4).</div>
 <div class="stepbar"><button class="primary next-step"></button><button class="reset-step">Reiniciar</button></div>
 </div>
-<canvas id="edoplot" class="plot-sm"></canvas>
+<canvas id="edoplot" role="img" aria-label="Solución exacta de la ecuación y puntos de la solución numérica, contra el tiempo; coinciden" class="plot-sm"></canvas>
 <div class="legend"><span style="--k:var(--c1)">fórmula de Laplace</span><span style="--k:var(--c2)">RK4 (puntos)</span></div>
 
 <h2 id="impulsos">5. Escalones, pulsos e impulsos</h2>
@@ -117,8 +118,8 @@ $$y(t)=u(t-c)\,h(t-c),\qquad h(t)=\frac{e^{-\zeta t}\sin\big(\sqrt{1-\zeta^2}\,t
 El golpe equivale a darle a la masa una velocidad $1$ de repente.
 </div>
 <div class="lab"><span class="lbl">Laboratorio 2D animado: masa y resorte</span>
-  <canvas id="ms" class="plot" style="height:150px"></canvas>
-  <canvas id="msy" class="plot"></canvas>
+  <canvas id="ms" role="img" aria-label="Masa unida a un resorte, moviéndose por la fuerza elegida" class="plot" style="height:150px"></canvas>
+  <canvas id="msy" role="img" aria-label="Posición de la masa y fuerza contra el tiempo" class="plot"></canvas>
   <div class="controls">
     <label>Fuerza <select id="mf"><option value="delta">Golpe δ(t−2)</option><option value="step">Escalón u(t−2)</option><option value="pulse">Pulso u(t−2) − u(t−5)</option><option value="train">Golpes cada 2π (resonancia)</option></select></label>
     <label>Amortiguamiento $\zeta$ <input type="range" id="mz" min="0" max="1.2" step="0.02" value="0.1"><output></output></label>
@@ -130,9 +131,9 @@ El golpe equivale a darle a la masa una velocidad $1$ de repente.
 <h2 id="polos">6. Polos y respuesta en el tiempo</h2>
 <p>Una fracción parcial $\frac{1}{s-p}$ se invierte como $e^{pt}$. Por eso <b>cada polo $p=\sigma+i\omega$ aporta un término $e^{\sigma t}e^{i\omega t}$</b>: la parte real decide si crece o decae, y la parte imaginaria cuánto oscila.</p>
 <div class="lab"><span class="lbl">Laboratorio 2D: arrastra los polos</span>
-  <div class="grid2"><canvas id="pz" class="splane"></canvas><div><canvas id="pzh" class="plot-sm" style="height:175px"></canvas><canvas id="pzs" class="plot-sm" style="height:175px"></canvas></div></div>
+  <div class="grid2"><canvas id="pz" role="img" aria-label="Plano s con el par de polos conjugados; a la izquierda del eje imaginario el sistema es estable" class="splane"></canvas><div><canvas id="pzh" role="img" aria-label="Respuesta al impulso del sistema contra el tiempo" class="plot-sm" style="height:175px"></canvas><canvas id="pzs" role="img" aria-label="Respuesta al escalón del sistema contra el tiempo" class="plot-sm" style="height:175px"></canvas></div></div>
   <div class="legend"><span style="--k:var(--c2)">polos $p,\bar p$ (arrástralos)</span><span style="--k:var(--c1)">respuesta al impulso $h(t)$</span><span style="--k:var(--c4)">respuesta al escalón</span></div>
-  <div class="readout" id="pzread"></div>
+  <div class="readout" id="pzread" aria-live="polite"></div>
 </div>
 <div class="tablewrap"><table>
 <tr><th>Ubicación del polo</th><th>Término en el tiempo</th><th>Comportamiento</th></tr>
@@ -154,7 +155,7 @@ donde $\gamma$ está a la derecha de todas las singularidades de $F$. Si $F$ es 
 $$f(t)=\sum_{\text{polos }p_k}\Res\big(F(s)e^{st},\,p_k\big).$$
 </div>
 <div class="lab"><span class="lbl">Ilustración (no es un cálculo): el contorno de Bromwich</span>
-  <canvas id="brom" class="plot-lg"></canvas>
+  <canvas id="brom" role="img" aria-label="Contorno de Bromwich: una recta vertical cerrada hacia la izquierda por un arco que crece y va encerrando polos" class="plot-lg"></canvas>
   <p class="note">La recta vertical $\Real s=\gamma$ se cierra con un semicírculo de radio $R$ hacia la izquierda. Al crecer $R$, el contorno encierra todos los polos, y por el lema de Jordan la contribución del arco tiende a $0$ para $t&gt;0$. Lo que queda es la suma de los residuos. La animación sólo dibuja el contorno; para <b>calcular</b> la inversión por residuos, Talbot, Stehfest o la integral de Bromwich discretizada, y comparar sus errores, usa el <a href="lab/index.html#/verificacion">laboratorio de verificación</a>.</p>
 </div>
 <p>Ejemplo: $F(s)=\frac{1}{(s+1)(s+2)}$. Los residuos de $F e^{st}$ son $e^{-t}$ en $s=-1$ y $-e^{-2t}$ en $s=-2$, así que $f(t)=e^{-t}-e^{-2t}$. Es lo mismo que dan las fracciones parciales, que en el fondo son el cálculo de residuos.</p>
@@ -182,7 +183,7 @@ $$u(x,t)=\erfc\!\left(\frac{x}{2\sqrt{\kappa t}}\right),\qquad \erfc(z)=\frac{2}
 <div class="stepbar"><button class="primary next-step"></button><button class="reset-step">Reiniciar</button></div>
 </div>
 <div class="lab"><span class="lbl">Laboratorio 2D animado</span>
-  <canvas id="erfc" class="plot"></canvas>
+  <canvas id="erfc" role="img" aria-label="Temperatura contra la posición en el instante actual, con perfiles de instantes anteriores; el calor penetra desde el borde" class="plot"></canvas>
   <div class="controls"><label>$\kappa$ <input type="range" id="ek" min="0.2" max="3" step="0.1" value="1"><output></output></label><button id="eplay"></button></div>
   <div class="legend"><span style="--k:var(--c2)">$u(x,t)$ en el instante actual</span><span style="--k:var(--axis)">instantes anteriores</span><span style="--k:var(--c4)">frente $x=2\sqrt{\kappa t}$</span></div>
 </div>
@@ -199,19 +200,19 @@ $$u(x,t)=\erfc\!\left(\frac{x}{2\sqrt{\kappa t}}\right),\qquad \erfc(z)=\frac{2}
 <tr><td>Valor inicial y final</td><td>Schiff, §2.6; Oppenheim y Willsky, §9.5.10</td></tr>
 <tr><td>Gamma y funciones periódicas</td><td>Schiff, §2.1–2.2; Kreyszig, §6.8</td></tr>
 <tr><td>Región de convergencia, polos, estabilidad</td><td>Oppenheim y Willsky, §9.2, 9.4 y 9.7</td></tr>
-<tr><td>Inversión compleja (Bromwich) y residuos</td><td>Schiff, caps. 3–4; Brown y Churchill (5ª ed.), §62 "Transformadas inversas de Laplace"</td></tr>
+<tr><td>Inversión compleja (Bromwich) y residuos</td><td>Schiff, caps. 3–4; Brown y Churchill (5ª ed.), §62 «Transformadas inversas de Laplace»</td></tr>
 <tr><td>Laplace en EDP</td><td>Schiff, cap. 5; Strauss, §12.5</td></tr>
 <tr><td>Laplace unilateral vs. bilateral</td><td>Oppenheim y Willsky, §9.9</td></tr>
 <tr><td>Función de transferencia y segundo orden</td><td>Ogata (5ª ed.), §2-2 y §5-3</td></tr>
 <tr><td>Transformada de Laplace como transformada integral, inversión por residuos</td><td>Apostol, <i>Análisis matemático</i>, §11.19 y §16.26; series de Laurent y residuos en §16.19–16.24</td></tr>
 <tr><td>EDO lineales de segundo orden (lo previo)</td><td>Apostol, <i>Calculus</i> I, §8.8–8.18; Stewart, <i>Varias variables</i> (7ª ed.), §17.1–17.3; Kreyszig (vol. 1), cap. 2</td></tr>
-<tr><td>Existencia y unicidad de soluciones (por qué la solución de Laplace es "la" solución)</td><td>Rosenlicht, cap. VIII (aproximaciones sucesivas); Marsden y Hoffman, §5.7 (aplicación contractiva)</td></tr>
+<tr><td>Existencia y unicidad de soluciones (por qué la solución de Laplace es «la» solución)</td><td>Rosenlicht, cap. VIII (aproximaciones sucesivas); Marsden y Hoffman, §5.7 (aplicación contractiva)</td></tr>
 <tr><td>Sistemas de EDO</td><td>Boyce y DiPrima, cap. 7; Lay, §5.7; Kreyszig, §6.7</td></tr>
 </table></div></div>
 
 <h2 id="fourier-vs">10. Laplace vs. Fourier</h2>
 <div class="tablewrap" data-conv="angular"><table>
-<tr><th></th><th>Fourier</th><th>Laplace (unilateral)</th></tr>
+<tr><td></td><th>Fourier</th><th>Laplace (unilateral)</th></tr>
 <tr><td>Variable</td><td>$\omega\in\R$</td><td>$s=\sigma+i\omega\in\C$</td></tr>
 <tr><td>Dominio de $f$</td><td>$\R$</td><td>$[0,\infty)$</td></tr>
 <tr><td>Requisito</td><td>$f\in L^1$ o $L^2$ (o distribución)</td><td>orden exponencial</td></tr>
@@ -266,7 +267,7 @@ function hsl2rgb(h,s,l){const k=n=>(n+h/30)%12,a=s*Math.min(l,1-l),f=n=>l-a*Math
     const mu=cssv('--muted');v.text([X(S1)+0.2,0,-0.95],'σ',mu,'italic 14px serif');v.text([X(0),1.6,-0.95],'iω',mu,'italic 14px serif');
     v.render();
     const wl=lin(-W,W,500);
-    plot($('slice'),[{x:wl,y:wl.map(w=>C.abs(Fz(0,w))),color:cssv('--axis'),width:1.6,dash:[4,3]},{x:wl,y:wl.map(w=>C.abs(Fz(ss,w))),color:cssv('--c2'),width:2.2}],{ymin:0,xlabel:'ω',ylabel:`|F(${ss.toFixed(2)}+iω)|`});
+    plot($('slice'),[{x:wl,y:wl.map(w=>C.abs(Fz(0,w))),color:cssv('--axis'),width:1.6,dash:[4,3]},{x:wl,y:wl.map(w=>C.abs(Fz(ss,w))),color:cssv('--c2'),width:2.2}],{ymin:0,xlabel:'ω',ylabel:`|F(${coma(ss.toFixed(2))}+iω)|`});
   });
   const rd=()=>{const k=$('sf').value,a=+$('sa').value,w0=+$('sw').value;
     $('sread').innerHTML=(k==='p1'?`Un polo en $s=-${a}$.`:`Polos en $s=-${a}\\pm ${w0}i$`+(k==='cos'?`, cero en $s=-${a}$.`:'.'))+` ROC: $\\Real s&gt;-${a}$. Como $-${a}&lt;0$, el eje imaginario está en la ROC y $\\hat f(\\omega)=F(i\\omega)$. Mientras más cerca del eje esté un polo, más alto y angosto es el pico de resonancia en el espectro de Fourier.`;renderMath($('sread'));};
@@ -299,7 +300,7 @@ lab(function(){const ts=lin(0,6,300),r=rk4((t,y)=>[y[1],6-3*y[1]-2*y[0]],[1,0],0
     ctx.strokeStyle=cssv('--grid');ctx.setLineDash([3,3]);ctx.beginPath();ctx.moveTo(eq,10);ctx.lineTo(eq,h-10);ctx.stroke();ctx.setLineDash([]);
     const hit=sol.kicks.some(k=>tm>=k&&tm<k+0.35),fon=sol.force(tm)>0;
     if(hit||fon){ctx.fillStyle=cssv('--c2');ctx.beginPath();ctx.moveTo(xm-34,cy);ctx.lineTo(xm-60,cy-12);ctx.lineTo(xm-60,cy+12);ctx.fill();ctx.fillStyle=cssv('--c2');ctx.font='12px system-ui';ctx.fillText(hit?'¡golpe!':'fuerza',xm-64,cy-18);}
-    ctx.fillStyle=cssv('--muted');ctx.font='12px system-ui';ctx.textAlign='left';ctx.fillText(`t = ${tm.toFixed(1)}`,10,16);
+    ctx.fillStyle=cssv('--muted');ctx.font='12px system-ui';ctx.textAlign='left';ctx.fillText(`t = ${coma(tm.toFixed(1))}`,10,16);
     const n=i+1,step=5;const Tx=[],Yx=[],Fx=[];for(let j=0;j<sol.T.length;j+=step){Tx.push(sol.T[j]);Yx.push(sol.Y[j]);Fx.push(sol.force(sol.T[j])*0.5);}
     const nn=Math.floor(n/step);
     const P=plot($('msy'),[{x:Tx,y:Fx,color:alpha(cssv('--c2'),.7),width:1.4},{x:Tx,y:Yx,color:alpha(cssv('--c1'),.2),width:1.6},{x:Tx.slice(0,nn),y:Yx.slice(0,nn),color:cssv('--c1'),width:2.4}],{xmin:0,xmax:TT,ymin:-3,ymax:3,xlabel:'t'});
@@ -332,6 +333,8 @@ lab(function(){const ts=lin(0,6,300),r=rk4((t,y)=>[y[1],6-3*y[1]-2*y[0]],[1,0],0
   c.addEventListener('pointerdown',e=>{drag=true;c.setPointerCapture(e.pointerId);pick(e);});
   c.addEventListener('pointermove',e=>{if(drag)pick(e);});
   c.addEventListener('pointerup',()=>drag=false);
+  const paso=(ds,dw)=>e=>{const k=e.shiftKey?5:1;p=[clamp(p[0]+k*ds,S0+0.1,S1-0.1),clamp(Math.abs(p[1])+k*dw,0,W1-0.1)];draw();};
+  porTeclado(c,'plano con polos','Flechas: mover los polos. Con Mayúsculas, pasos grandes.',{ArrowLeft:paso(-.1,0),ArrowRight:paso(.1,0),ArrowUp:paso(0,.1),ArrowDown:paso(0,-.1)});
   lab(draw);
 })();
 
@@ -340,7 +343,7 @@ function erfcA(x){const t=1/(1+0.3275911*x),y=t*(0.254829592+t*(-0.284496736+t*(
 (function(){const st=playToggle($('eplay'));let tm=0.02;const xs=lin(0,8,400);
   animate($('erfc'),dt=>{if(st.on){tm+=dt*0.8;if(tm>8)tm=0.02;}const k=+$('ek').value;
     const ser=[0.25,1,3,6].filter(t=>t<tm).map(t=>({x:xs,y:xs.map(x=>erfcA(x/(2*Math.sqrt(k*t)))),color:alpha(cssv('--axis'),.8),width:1.2,dash:[4,3]}));
-    const P=plot($('erfc'),[...ser,{x:xs,y:xs.map(x=>erfcA(x/(2*Math.sqrt(k*tm)))),color:cssv('--c2'),width:2.6,fill:alpha(cssv('--c2'),.12)}],{xmin:0,xmax:8,ymin:0,ymax:1.08,xlabel:'x',ylabel:`t = ${tm.toFixed(2)}`});
+    const P=plot($('erfc'),[...ser,{x:xs,y:xs.map(x=>erfcA(x/(2*Math.sqrt(k*tm)))),color:cssv('--c2'),width:2.6,fill:alpha(cssv('--c2'),.12)}],{xmin:0,xmax:8,ymin:0,ymax:1.08,xlabel:'x',ylabel:`t = ${coma(tm.toFixed(2))}`});
     const xf=2*Math.sqrt(k*tm);if(xf<8){P.ctx.strokeStyle=cssv('--c4');P.ctx.setLineDash([5,4]);P.ctx.beginPath();P.ctx.moveTo(P.X(xf),P.Y(0));P.ctx.lineTo(P.X(xf),P.Y(1.05));P.ctx.stroke();P.ctx.setLineDash([]);}
   });})();
 
@@ -356,7 +359,7 @@ function erfcA(x){const t=1/(1+0.3275911*x),y=t*(0.254829592+t*(-0.284496736+t*(
     ctx.strokeStyle=cssv('--c4');ctx.setLineDash([6,4]);ctx.beginPath();ctx.arc(X(g),Y(0),R*sc,-PI/2,PI/2,true);ctx.stroke();ctx.setLineDash([]);
     let inside=0;poles.forEach(q=>{const d=Math.hypot(q[0]-g,q[1]);const ins=d<R;if(ins)inside++;const x=X(q[0]),y=Y(q[1]);ctx.strokeStyle=ins?cssv('--c2'):cssv('--muted');ctx.lineWidth=2.6;ctx.beginPath();ctx.moveTo(x-6,y-6);ctx.lineTo(x+6,y+6);ctx.moveTo(x+6,y-6);ctx.lineTo(x-6,y+6);ctx.stroke();});
     ctx.fillStyle=cssv('--muted');ctx.font='12px system-ui';ctx.textAlign='left';
-    ctx.fillText(`Re s = γ`,X(g)+6,14);ctx.fillText(`R = ${R.toFixed(2)} · polos encerrados: ${inside} de ${poles.length}`,8,h-10);
+    ctx.fillText(`Re s = γ`,X(g)+6,14);ctx.fillText(`R = ${coma(R.toFixed(2))} · polos encerrados: ${inside} de ${poles.length}`,8,h-10);
   });
 })();
 </script>

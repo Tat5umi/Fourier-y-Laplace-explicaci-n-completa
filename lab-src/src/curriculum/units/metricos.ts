@@ -1,6 +1,7 @@
 import type { Unit, Ref } from '../types';
+import { lugar, type Lugar } from '../types';
 
-const AM = (where: string, page: string, covers: string, role: Ref['role'] = 'principal', difference?: string): Ref => ({ book: 'apostol_am', where, page, covers, verified: 'texto', role, difference });
+const AM = (donde: Lugar, page: string, covers: string, role: Ref['role'] = 'principal', difference?: string): Ref => ({ book: 'apostol_am', ...lugar(donde), page, covers, verified: 'texto', role, difference });
 
 export const METRICOS: Unit = {
   id: 'metricos', concept: 'metricos', block: 'III', title: 'Espacios métricos: bolas, abiertos y cerrados',
@@ -23,15 +24,15 @@ export const METRICOS: Unit = {
   definitions: [
     { id: 'm-metrica', name: 'Espacio métrico', statement: 'Un **espacio métrico** es un par $(M,d)$ con $M\\ne\\varnothing$ y $d:M\\times M\\to\\mathbb R$ tal que, para todos $x,y,z\\in M$: (1) $d(x,x)=0$; (2) $d(x,y)>0$ si $x\\ne y$; (3) $d(x,y)=d(y,x)$; (4) $d(x,y)\\le d(x,z)+d(z,y)$ (**desigualdad triangular**).',
       interpretation: ['Los axiomas son las propiedades del valor absoluto que se usaron en la unidad de sucesiones; nada más.', 'La desigualdad triangular es el axioma que trabaja en casi todas las demostraciones: permite pasar de «$x$ cerca de $z$ y $z$ cerca de $y$» a «$x$ cerca de $y$».'],
-      refs: [AM('§3.13, definición 3.32', '73', 'definición de espacio métrico')] },
+      refs: [AM(['§3.13', 'definición 3.32'], '73', 'definición de espacio métrico')] },
     { id: 'm-normas', name: 'Las métricas d₁, d₂, d∞ en ℝⁿ', statement: 'Para $x,y\\in\\mathbb R^n$: $d_1(x,y)=\\sum_{k=1}^n|x_k-y_k|$, $d_2(x,y)=\\left(\\sum_{k=1}^n|x_k-y_k|^2\\right)^{1/2}$ (euclídea), $d_\\infty(x,y)=\\max_k|x_k-y_k|$.',
       interpretation: ['$d_1$ es la distancia «en taxi» (sólo calles horizontales y verticales); $d_\\infty$ es la mayor de las diferencias por coordenada.', 'En $C[a,b]$ las análogas son $\\int_a^b|f-g|$, $\\left(\\int_a^b|f-g|^2\\right)^{1/2}$ y $\\sup_{[a,b]}|f-g|$.'],
-      refs: [AM('§3.13, ejemplos 1, 8 y 9', '74', 'métricas euclídea, de la suma y del máximo en ℝⁿ')] },
+      refs: [AM(['§3.13', 'ejemplos 1, 8 y 9'], '74', 'métricas euclídea, de la suma y del máximo en ℝⁿ')] },
     { id: 'm-bola', name: 'Bola abierta, punto interior, abierto, cerrado', statement: '$B(a;r)=\\{x\\in M: d(x,a)<r\\}$ con $r>0$. Un punto $a\\in S$ es **interior** a $S$ si alguna bola $B(a;r)\\subseteq S$. $S$ es **abierto** si todos sus puntos son interiores; es **cerrado** si $M\\setminus S$ es abierto.',
       interpretation: ['«Abierto» significa: desde cada punto se puede moverse un poco en cualquier dirección sin salir.', '«Cerrado» **no** es lo contrario de «abierto»: $\\varnothing$ y $M$ son ambas cosas, y $[0,1)$ no es ninguna en $\\mathbb R$.', 'La forma de la bola depende de la métrica: en $\\mathbb R^2$ es un rombo con $d_1$, un círculo con $d_2$ y un cuadrado con $d_\\infty$.'],
       refs: [AM('§3.14', '74–75', 'bola, punto interior, abierto y cerrado en un espacio métrico')] },
     { id: 'm-adherente', name: 'Punto adherente y punto de acumulación', statement: '$x\\in M$ es **adherente** a $S$ si toda bola $B(x;r)$ corta a $S$. Es **de acumulación** si toda bola $B(x;r)$ contiene un punto de $S$ distinto de $x$. La **adherencia** $\\bar S$ es el conjunto de los puntos adherentes.',
-      interpretation: ['Un punto aislado de $S$ es adherente pero no de acumulación.'], refs: [AM('§3.14, teorema 3.37', '76', 'cerrado ⇔ contiene sus puntos adherentes ⇔ contiene sus puntos de acumulación')] },
+      interpretation: ['Un punto aislado de $S$ es adherente pero no de acumulación.'], refs: [AM(['§3.14', 'teorema 3.37'], '76', 'cerrado ⇔ contiene sus puntos adherentes ⇔ contiene sus puntos de acumulación')] },
     { id: 'm-convergencia', name: 'Convergencia en un espacio métrico', statement: '$(x_n)$ en $M$ **converge** a $p\\in M$ si $d(x_n,p)\\to0$, es decir, $\\forall\\varepsilon>0\\ \\exists N\\ \\forall n\\ge N:\\ d(x_n,p)<\\varepsilon$.',
       interpretation: ['Es la definición de la unidad de sucesiones con $|x_n-p|$ reemplazado por $d(x_n,p)$; la convergencia de $(x_n)$ en $M$ es la convergencia a 0 de la sucesión **real** $d(x_n,p)$.', 'Cambiar la métrica puede cambiar qué sucesiones convergen (ejemplo de nivel 5).'], refs: [AM('§4.2', '86', 'sucesiones convergentes en un espacio métrico')] },
   ],
@@ -43,7 +44,7 @@ export const METRICOS: Unit = {
           { claim: '$q(t)\\ge0$ para todo $t\\in\\mathbb R$.', justification: 'Es suma de cuadrados.' },
           { claim: 'Tomando $t=-C/B$: $0\\le A-C^2/B$, es decir $C^2\\le AB$.', justification: 'Evaluar en el vértice de la parábola.', hintTech: 'El mínimo de $A+2Ct+Bt^2$ está en $t=-C/B$.' },
         ], conclusion: 'Se generalizará a cualquier producto interior (bloque VI): $|\\langle f,g\\rangle|\\le\\|f\\|\\|g\\|$.' },
-      refs: [AM('§1.19, teorema 1.23', '17', 'desigualdad de Cauchy–Schwarz', 'principal', 'Apostol la demuestra para números complejos con un argumento de suma de cuadrados; aquí se usa la versión real con el discriminante.')] },
+      refs: [AM(['§1.19', 'teorema 1.23'], '17', 'desigualdad de Cauchy–Schwarz', 'principal', 'Apostol la demuestra para números complejos con un argumento de suma de cuadrados; aquí se usa la versión real con el discriminante.')] },
     { id: 'm-son-metricas', kind: 'proposicion', name: 'd₁, d₂ y d∞ son métricas en ℝⁿ', provenance: 'laboratorio', statement: '$d_1$, $d_2$ y $d_\\infty$ cumplen los cuatro axiomas de métrica.', hypotheses: ['$n\\ge1$'], conclusion: '$(\\mathbb R^n,d_p)$ es un espacio métrico para $p\\in\\{1,2,\\infty\\}$', uses: ['m-metrica', 'm-normas', 'm-cs'],
       proof: { goal: 'Los axiomas (1)–(3) son inmediatos; el trabajo está en la desigualdad triangular.', strategy: 'Escribir $u=x-z$, $v=z-y$, de modo que $x-y=u+v$, y probar $\\|u+v\\|_p\\le\\|u\\|_p+\\|v\\|_p$.',
         steps: [
@@ -52,7 +53,7 @@ export const METRICOS: Unit = {
           { claim: '$d_\\infty$: para cada $k$, $|u_k+v_k|\\le|u_k|+|v_k|\\le\\|u\\|_\\infty+\\|v\\|_\\infty$; tomando el máximo en $k$ se obtiene la desigualdad.', justification: 'Una cota válida para todos los $k$ acota el máximo.' },
           { claim: '$d_2$: $\\|u+v\\|_2^2=\\|u\\|_2^2+2\\,u\\cdot v+\\|v\\|_2^2\\le\\|u\\|_2^2+2\\|u\\|_2\\|v\\|_2+\\|v\\|_2^2=(\\|u\\|_2+\\|v\\|_2)^2$.', justification: 'Desarrollar el cuadrado y aplicar Cauchy–Schwarz al término cruzado.', uses: ['m-cs'], hintConcept: 'Lo único no trivial es el término cruzado $2\\sum u_kv_k$.', hintTech: 'Acótalo con Cauchy–Schwarz y reconoce un cuadrado perfecto.' },
         ], conclusion: 'La misma estrategia (triangular de $|\\cdot|$ para $p=1,\\infty$; Cauchy–Schwarz para $p=2$) demuestra que $\\int|f-g|$, $\\sup|f-g|$ y $\\left(\\int|f-g|^2\\right)^{1/2}$ son métricas en $C[a,b]$.' },
-      refs: [AM('§3.13, ejemplos 8 y 9', '74', 'enunciado de que d₁ y d∞ son métricas (sin demostración en el texto)', 'principal', 'Apostol las presenta como ejemplos y deja la verificación al lector; la demostración es del laboratorio.')] },
+      refs: [AM(['§3.13', 'ejemplos 8 y 9'], '74', 'enunciado de que d₁ y d∞ son métricas (sin demostración en el texto)', 'principal', 'Apostol las presenta como ejemplos y deja la verificación al lector; la demostración es del laboratorio.')] },
     { id: 'm-equivalencia', kind: 'proposicion', name: 'Equivalencia de d₁, d₂, d∞ en ℝⁿ', provenance: 'laboratorio', statement: 'Para todo $x,y\\in\\mathbb R^n$: $d_\\infty\\le d_2\\le d_1\\le n\\,d_\\infty$. En consecuencia, las tres métricas tienen los mismos abiertos y las mismas sucesiones convergentes.', hypotheses: ['$n$ finito'], conclusion: '$d_\\infty\\le d_2\\le d_1\\le n\\,d_\\infty$', uses: ['m-normas', 'm-bola', 'm-convergencia'],
       proof: { goal: 'Comparar las tres expresiones para $u=x-y$.', strategy: 'Cada desigualdad es una comparación elemental de sumas y máximos.',
         steps: [
@@ -68,7 +69,7 @@ export const METRICOS: Unit = {
           { claim: 'Si $y\\in B(x;s)$, entonces $d(y,a)\\le d(y,x)+d(x,a)<s+d(x,a)=r$.', justification: 'Desigualdad triangular (axioma 4).', uses: ['m-metrica'], hintTech: 'Usa $d(y,a)\\le d(y,x)+d(x,a)$.' },
           { claim: 'Luego $B(x;s)\\subseteq B(a;r)$: $x$ es interior. Como $x$ era arbitrario, $B(a;r)$ es abierta.', justification: 'Definición de punto interior y de abierto.', uses: ['m-bola'] },
         ], conclusion: 'El nombre «bola abierta» queda justificado: es un teorema, no una definición.', pitfalls: ['Tomar $s=r$ (el mismo radio) no funciona: la bola $B(x;r)$ sobresale de $B(a;r)$ si $x\\ne a$.'] },
-      refs: [AM('§3.14, ejemplo 1', '75', 'cada bola es abierta (enunciado como ejemplo)', 'principal', 'Apostol lo enuncia sin demostración en el caso métrico; la demostración es la misma que da para ℝⁿ.')] },
+      refs: [AM(['§3.14', 'ejemplo 1'], '75', 'cada bola es abierta (enunciado como ejemplo)', 'principal', 'Apostol lo enuncia sin demostración en el caso métrico; la demostración es la misma que da para ℝⁿ.')] },
     { id: 'm-uniones', kind: 'teorema', name: 'Uniones e intersecciones de abiertos', provenance: 'libro', statement: 'La unión de una familia **arbitraria** de abiertos es abierta; la intersección de una familia **finita** de abiertos es abierta. (Pasando a complementos: la intersección arbitraria de cerrados y la unión finita de cerrados son cerradas.)',
       hypotheses: ['$(M,d)$ espacio métrico', 'para la intersección: familia finita'], conclusion: '$\\bigcup_iA_i$ abierto; $A_1\\cap\\cdots\\cap A_m$ abierto', uses: ['m-bola'],
       proof: { goal: 'Encontrar en cada caso una bola alrededor de cada punto.', strategy: 'Unión: basta la bola de uno de los conjuntos. Intersección finita: se toma el mínimo de finitos radios positivos.',
@@ -78,7 +79,7 @@ export const METRICOS: Unit = {
           { claim: 'Con $r=\\min\\{r_1,\\dots,r_m\\}>0$, $B(x;r)\\subseteq B(x;r_k)\\subseteq A_k$ para todo $k$.', justification: 'El mínimo de finitos números positivos es positivo.', hintConcept: '¿Dónde se usa que la familia es finita?', hintTech: 'Con infinitos radios, el ínfimo podría ser 0.' },
           { claim: 'Las afirmaciones sobre cerrados se obtienen con las leyes de De Morgan: $M\\setminus\\bigcap F_i=\\bigcup(M\\setminus F_i)$.', justification: 'Definición de cerrado como complemento de abierto.' },
         ], conclusion: 'La finitud es necesaria: $\\bigcap_{n\\ge1}(-\\frac1n,\\frac1n)=\\{0\\}$ no es abierto (contraejemplo).' },
-      refs: [AM('§3.14, teorema 3.35', '76', 'uniones e intersecciones de abiertos y cerrados en un espacio métrico', 'principal', 'Apostol remite a las demostraciones hechas en ℝⁿ (teoremas 3.6–3.7), con ‖x − y‖ reemplazado por d(x, y).')] },
+      refs: [AM(['§3.14', 'teorema 3.35'], '76', 'uniones e intersecciones de abiertos y cerrados en un espacio métrico', 'principal', 'Apostol remite a las demostraciones hechas en ℝⁿ (teoremas 3.6–3.7), con ‖x − y‖ reemplazado por d(x, y).')] },
     { id: 'm-cerrado-sucesiones', kind: 'teorema', name: 'Caracterización secuencial de los cerrados', provenance: 'laboratorio', logic: 'condición necesaria y suficiente',
       statement: '$F\\subseteq M$ es cerrado si y sólo si: siempre que $x_n\\in F$ y $x_n\\to p$ en $M$, se tiene $p\\in F$.', hypotheses: ['$(M,d)$ espacio métrico'], conclusion: '$F$ cerrado ⇔ $F$ contiene los límites de sus sucesiones convergentes', uses: ['m-bola', 'm-convergencia', 'm-adherente'],
       proof: { goal: 'Probar las dos implicaciones.', strategy: '(⇒) Un límite fuera de $F$ estaría en el abierto $M\\setminus F$ y la sucesión tendría que entrar en él. (⇐) Si $M\\setminus F$ no fuera abierto, se construye una sucesión de $F$ que converge a un punto de fuera, tomando radios $1/n$.',
@@ -88,7 +89,7 @@ export const METRICOS: Unit = {
           { claim: '(⇐) Supongamos la propiedad de las sucesiones y sea $p\\in M\\setminus F$. Si $p$ no fuera interior a $M\\setminus F$, cada bola $B(p;1/n)$ cortaría a $F$: elegimos $x_n\\in F\\cap B(p;1/n)$.', justification: 'Negación de «punto interior»; una elección por cada $n$.', hintConcept: 'Si un punto de fuera no es interior al complemento, hay puntos de $F$ arbitrariamente cerca de él.', hintTech: 'Los radios $1/n$ producen una sucesión.' },
           { claim: 'Entonces $d(x_n,p)<1/n\\to0$, es decir $x_n\\to p$, y por hipótesis $p\\in F$: contradicción. Así todo punto de $M\\setminus F$ es interior y $F$ es cerrado.', justification: 'Propiedad arquimediana ($1/n\\to0$) y la hipótesis.', uses: ['m-convergencia'] },
         ], conclusion: 'Es la forma de reconocer cerrados que más se usa en análisis: «$F$ es cerrado porque los límites de funciones de $F$ siguen en $F$» (por ejemplo, las funciones continuas son cerradas para el límite uniforme).' },
-      refs: [AM('§3.14, teorema 3.37', '76', 'cerrado ⇔ contiene todos sus puntos adherentes', 'principal', 'Apostol caracteriza los cerrados por puntos adherentes y de acumulación, no por sucesiones; la versión secuencial es equivalente (un punto es adherente a F si y sólo si es límite de una sucesión de F) y es la que se usa aquí.')] },
+      refs: [AM(['§3.14', 'teorema 3.37'], '76', 'cerrado ⇔ contiene todos sus puntos adherentes', 'principal', 'Apostol caracteriza los cerrados por puntos adherentes y de acumulación, no por sucesiones; la versión secuencial es equivalente (un punto es adherente a F si y sólo si es límite de una sucesión de F) y es la que se usa aquí.')] },
     { id: 'm-unicidad', kind: 'proposicion', name: 'Unicidad del límite en un espacio métrico', provenance: 'laboratorio', statement: 'Si $x_n\\to p$ y $x_n\\to q$ en $(M,d)$, entonces $p=q$.', hypotheses: ['$(M,d)$ espacio métrico'], conclusion: '$p=q$', uses: ['m-metrica', 'm-convergencia'],
       proof: { goal: 'Probar $d(p,q)=0$.', strategy: 'Desigualdad triangular pasando por $x_n$.',
         steps: [
@@ -169,9 +170,9 @@ export const METRICOS: Unit = {
     '**Series de Fourier:** convergencia uniforme ($d_\\infty$), en media ($d_1$) y en media cuadrática ($d_2$, Parseval) son convergencias en tres métricas distintas sobre el mismo conjunto de funciones.',
   ],
   refs: [
-    AM('cap. 3, §3.13–3.14 (definición 3.32; teoremas 3.33–3.37)', '73–76', 'espacios métricos, bolas, abiertos, cerrados, subespacios'),
-    AM('§1.18–1.19 (teoremas 1.22–1.23)', '16–17', 'desigualdad triangular y de Cauchy–Schwarz', 'complementaria'),
-    { book: 'marsden', where: 'cap. 2 (§2.1–2.6)', covers: 'topología de ℝⁿ: abiertos, interior, cerrados, puntos de acumulación, sucesiones', verified: 'indice', role: 'complementaria', difference: 'Marsden trabaja en ℝⁿ con la norma euclídea y presenta los espacios métricos como generalización; el número exacto de sección no pudo fijarse con el OCR del índice.' },
-    { book: 'rosenlicht', where: 'cap. III', covers: 'espacios métricos, abiertos y cerrados, convergencia', verified: 'indice', role: 'complementaria', difference: 'Rosenlicht parte directamente de espacios métricos abstractos.' },
+    AM(['cap. 3, §3.13–3.14', 'definición 3.32; teoremas 3.33–3.37'], '73–76', 'espacios métricos, bolas, abiertos, cerrados, subespacios'),
+    AM(['§1.18–1.19', 'teoremas 1.22–1.23'], '16–17', 'desigualdad triangular y de Cauchy–Schwarz', 'complementaria'),
+    { book: 'marsden', section: 'cap. 2, §2.1–2.6', covers: 'topología de ℝⁿ: abiertos, interior, cerrados, puntos de acumulación, sucesiones', verified: 'indice', role: 'complementaria', difference: 'Marsden trabaja en ℝⁿ con la norma euclídea y presenta los espacios métricos como generalización; el número exacto de sección no pudo fijarse con el OCR del índice.' },
+    { book: 'rosenlicht', section: 'cap. III', covers: 'espacios métricos, abiertos y cerrados, convergencia', verified: 'indice', role: 'complementaria', difference: 'Rosenlicht parte directamente de espacios métricos abstractos.' },
   ],
 };

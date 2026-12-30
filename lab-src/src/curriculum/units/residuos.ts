@@ -1,7 +1,8 @@
 import type { Unit, Ref } from '../types';
+import { lugar, type Lugar } from '../types';
 
-const AM = (where: string, page: string, covers: string, role: Ref['role'] = 'principal', difference?: string): Ref => ({ book: 'apostol_am', where, page, covers, verified: 'texto', role, difference });
-const CH = (where: string, page: string, covers: string, role: Ref['role'] = 'principal', difference?: string): Ref => ({ book: 'churchill', where, page, covers, verified: 'texto', role, difference });
+const AM = (donde: Lugar, page: string, covers: string, role: Ref['role'] = 'principal', difference?: string): Ref => ({ book: 'apostol_am', ...lugar(donde), page, covers, verified: 'texto', role, difference });
+const CH = (donde: Lugar, page: string, covers: string, role: Ref['role'] = 'principal', difference?: string): Ref => ({ book: 'churchill', ...lugar(donde), page, covers, verified: 'texto', role, difference });
 
 export const RESIDUOS: Unit = {
   id: 'residuos', concept: 'residuos', block: 'VIII', title: 'Residuos y cálculo de integrales',
@@ -32,7 +33,7 @@ export const RESIDUOS: Unit = {
           { claim: '$g=f-\\sum_kP_k$ tiene singularidades evitables en cada $z_k$ (cerca de $z_k$, $f-P_k$ es la parte regular y los otros $P_j$ son analíticos): se extiende analíticamente a $S$.', justification: 'Clasificación de singularidades.', uses: ['la-riemann'] },
           { claim: 'Por Cauchy (homotopía), $\\oint_\\gamma g=0$. Y $\\oint_\\gamma P_k=\\sum_nc^{(k)}_{-n}\\oint_\\gamma(z-z_k)^{-n}\\dd z=2\\pi i\\,n(\\gamma,z_k)c^{(k)}_{-1}$, porque $(z-z_k)^{-n}$ tiene primitiva para $n\\ge2$.', justification: 'Cauchy, definición del índice e integración término a término (convergencia uniforme sobre $\\gamma$).', uses: ['ca-homotopia', 'ca-indice'] },
         ], conclusion: 'Calcular $\\oint f$ se reduce a calcular residuos, que son datos locales.' },
-      refs: [AM('§16.22, teorema 16.34', '560', 'teorema de Cauchy del residuo con números de giros', 'principal', 'Apostol prueba el teorema con una fórmula para cada singularidad y el número de giros; la prueba restando partes principales es la habitual (Ahlfors) y aquí se escribe con los resultados del laboratorio.'), CH('cap. 6, §54', '192–195', 'el teorema de los residuos para contornos simples', 'complementaria')] },
+      refs: [AM(['§16.22', 'teorema 16.34'], '560', 'teorema de Cauchy del residuo con números de giros', 'principal', 'Apostol prueba el teorema con una fórmula para cada singularidad y el número de giros; la prueba restando partes principales es la habitual (Ahlfors) y aquí se escribe con los resultados del laboratorio.'), CH('cap. 6, §54', '192–195', 'el teorema de los residuos para contornos simples', 'complementaria')] },
     { id: 're-polos', kind: 'proposicion', name: 'Cálculo de residuos en polos', provenance: 'libro', statement: 'Si $a$ es un polo de orden $m$: $\\operatorname{Res}(f,a)=\\frac1{(m-1)!}\\lim_{z\\to a}\\frac{\\dd^{m-1}}{\\dd z^{m-1}}\\left[(z-a)^mf(z)\\right]$. Si $f=\\frac gh$ con $g(a)\\ne0$, $h(a)=0$, $h\'(a)\\ne0$, entonces $a$ es un polo simple y $\\operatorname{Res}(f,a)=\\frac{g(a)}{h\'(a)}$.', hypotheses: ['polo de orden $m$'], conclusion: 'fórmulas de residuos', uses: ['la-riemann', 'la-taylor'],
       proof: { goal: 'Leer $c_{-1}$ en la serie de Taylor de $(z-a)^mf$.', strategy: '$(z-a)^mf=c_{-m}+\\cdots+c_{-1}(z-a)^{m-1}+\\cdots$.',
         steps: [
@@ -47,7 +48,7 @@ export const RESIDUOS: Unit = {
           { claim: '$|R(z)|\\le\\frac C{|z|^2}$ para $|z|$ grande, luego $\\left|\\int_{C_R}R\\right|\\le\\frac C{R^2}\\pi R\\to0$.', justification: 'Grados y acotación ML.', uses: ['ca-ml'] },
           { claim: 'La integral impropia converge absolutamente y es el límite de $\\int_{-R}^R$.', justification: '$|R(x)|\\le C/x^2$.' },
         ], conclusion: 'Con un polo real hay que usar valor principal e indentaciones (contraejemplo).' },
-      refs: [AM('§16.24, teorema 16.37', '563–564', 'integrales sobre ℝ con residuos en el semiplano superior', 'principal', 'Apostol lo enuncia para f analítica en el semiplano superior salvo polos, con una condición de decaimiento; las racionales son el caso particular.'), CH('cap. 7, §58', '206–209', 'cálculo de integrales reales impropias', 'complementaria')] },
+      refs: [AM(['§16.24', 'teorema 16.37'], '563–564', 'integrales sobre ℝ con residuos en el semiplano superior', 'principal', 'Apostol lo enuncia para f analítica en el semiplano superior salvo polos, con una condición de decaimiento; las racionales son el caso particular.'), CH('cap. 7, §58', '206–209', 'cálculo de integrales reales impropias', 'complementaria')] },
     { id: 're-jordan', kind: 'teorema', name: 'Lema de Jordan e integrales con e^{iax}', provenance: 'libro', statement: '(Jordan) $\\int_0^\\pi e^{-R\\sin\\theta}\\dd\\theta<\\frac\\pi R$. En consecuencia, si $a>0$, $g$ es analítica en $\\operatorname{Im}z\\ge0$ salvo polos y $\\max_{C_R}|g|\\to0$, entonces $\\int_{C_R}g(z)e^{iaz}\\dd z\\to0$. Así, si $R=\\frac PQ$ con $\\deg Q\\ge\\deg P+1$ y sin polos reales: $\\int_{-\\infty}^\\infty R(x)e^{iax}\\dd x=2\\pi i\\sum_{\\operatorname{Im}z_k>0}\\operatorname{Res}(Re^{iaz},z_k)$.', hypotheses: ['$a>0$', '$\\max_{C_R}|g|\\to0$'], conclusion: 'el arco superior se anula', uses: ['re-teorema'],
       proof: { goal: 'Acotar el arco usando que $|e^{iaz}|=e^{-a\\operatorname{Im}z}$ es muy pequeño lejos del eje real.', strategy: 'Desigualdad de concavidad $\\sin\\theta\\ge\\frac{2\\theta}\\pi$ en $[0,\\frac\\pi2]$.',
         steps: [
@@ -63,7 +64,7 @@ export const RESIDUOS: Unit = {
           { claim: 'Así $\\int_0^{2\\pi}R\\dd\\theta=\\oint_{|z|=1}F(z)\\dd z$, y $F$ es racional.', justification: 'Definición de la integral de contorno.' },
           { claim: 'Teorema de los residuos con los polos interiores.', justification: 'Teorema de los residuos.', uses: ['re-teorema'] },
         ], conclusion: 'Ejemplo: $\\int_0^{2\\pi}\\frac{\\dd\\theta}{a+\\cos\\theta}=\\frac{2\\pi}{\\sqrt{a^2-1}}$ ($a>1$).' },
-      refs: [AM('§16.24, teorema 16.36', '563', 'integrales de funciones racionales de seno y coseno'), CH('cap. 7, §60', '218–219', 'integrales definidas con senos y cosenos', 'complementaria')] },
+      refs: [AM(['§16.24', 'teorema 16.36'], '563', 'integrales de funciones racionales de seno y coseno'), CH('cap. 7, §60', '218–219', 'integrales definidas con senos y cosenos', 'complementaria')] },
     { id: 're-corte', kind: 'teorema', name: 'Integración a lo largo de un corte', provenance: 'libro', statement: 'Para $0<s<1$: $\\int_0^\\infty\\frac{x^{s-1}}{1+x}\\dd x=\\frac\\pi{\\sin\\pi s}$.', hypotheses: ['$0<s<1$'], conclusion: '$\\pi/\\sin\\pi s$', uses: ['re-teorema', 'ca-ml', 'cx-log'],
       proof: { goal: 'Usar la rama $z^{s-1}=e^{(s-1)\\log z}$ con $\\arg z\\in(0,2\\pi)$ y un contorno «ojo de cerradura».', strategy: 'Los dos bordes del corte $[0,\\infty)$ difieren en el factor $e^{2\\pi i(s-1)}$.',
         steps: [
@@ -151,7 +152,7 @@ export const RESIDUOS: Unit = {
     '**Series:** $\\zeta(2)$ por residuos, por Parseval y por convergencia puntual: tres pruebas, una misma identidad.',
   ],
   refs: [
-    AM('cap. 16, §16.21–16.25 (teoremas 16.34, 16.36, 16.37)', '558–566', 'residuos, teorema del residuo, cálculo de integrales reales, suma de Gauss'),
+    AM(['cap. 16, §16.21–16.25', 'teoremas 16.34, 16.36, 16.37'], '558–566', 'residuos, teorema del residuo, cálculo de integrales reales, suma de Gauss'),
     CH('cap. 6, §53–57 y cap. 7, §58–62', '190–229', 'residuos, polos, integrales impropias, Jordan, integrales trigonométricas, cortes, inversa de Laplace'),
   ],
 };

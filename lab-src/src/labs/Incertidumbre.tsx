@@ -8,6 +8,7 @@ import { Plot, theme } from '../viz/Plot';
 import { REF } from '../content/refs';
 import { compileReal } from '../core/expr';
 import { Actions, Block, Busy, Failure, LabHeader, LevelTabs, MathInput, Md, Metrics, NumField, ParamSliders, Refs, Select, Tex, Warnings, useCompute, useHashState, type Level } from '../ui/kit';
+import { coma, entero } from '../core/formato';
 
 const PRESETS: { label: string; f: string; a: number; b: number; params?: Record<string, number>; exact?: string; value?: (p: Record<string, number>) => number }[] = [
   { label: 'Gaussiana (igualdad, para todo σ)', f: 'exp(-t^2/(2*s^2))', a: -12, b: 12, params: { s: 1 }, exact: '\\tfrac12', value: () => 0.5 },
@@ -75,15 +76,15 @@ export default function Incertidumbre() {
                 <Block title="Dos cálculos independientes de σ_ω">
                   <Metrics rows={[
                     { label: '(A) $\\sigma_\\omega^2=\\int|f\'|^2/\\int|f|^2$', value: r.sigmaW_deriv, kind: 'approx', note: r.jumps.length ? 'hay saltos: ∞' : 'derivada con Richardson, partida en las esquinas' },
-                    { label: `(B) momentos de $|\\hat f|^2$ en $[-\\Omega,\\Omega]$, $\\Omega=${st.Omega}$`, value: r.sigmaW_spec, kind: 'approx', note: `energía capturada ${(100 * r.spectral[r.spectral.length - 1].captured).toFixed(5)} %` },
+                    { label: `(B) momentos de $|\\hat f|^2$ en $[-\\Omega,\\Omega]$, $\\Omega=${st.Omega}$`, value: r.sigmaW_spec, kind: 'approx', note: `energía capturada ${coma((100 * r.spectral[r.spectral.length - 1].captured).toFixed(5))} %` },
                     { label: '$|$(A) $-$ (B)$|$', value: Number.isFinite(r.sigmaW_deriv) ? Math.abs(r.sigmaW_deriv - r.sigmaW_spec) : null, kind: 'error' },
                     ...(exactVal !== null && Number.isFinite(exactVal) ? [{ label: '$|\\sigma_t\\sigma_\\omega-$ valor teórico$|$', value: Math.abs(r.productDeriv - exactVal), kind: 'error' as const }] : []),
-                    { label: 'Evaluaciones de f / tiempo', value: `${r.evals.toLocaleString('es-CO')} / ${r.ms.toFixed(0)} ms`, kind: 'info' },
+                    { label: 'Evaluaciones de f / tiempo', value: `${entero(r.evals)} / ${r.ms.toFixed(0)} ms`, kind: 'info' },
                   ]} />
                   <Plot ariaLabel="sigma omega contra Omega" height={260} data={[{ x: r.spectral.map((s: any) => s.Omega), y: r.spectral.map((s: any) => s.sigmaW), mode: 'lines+markers', line: { color: t.c1 }, name: 'σ_ω(Ω)' },
                     ...(Number.isFinite(r.sigmaW_deriv) ? [{ x: [r.spectral[0].Omega, st.Omega], y: [r.sigmaW_deriv, r.sigmaW_deriv], line: { color: t.axis, dash: 'dash' }, name: 'identidad (A)' }] : [])]}
                     layout={{ xaxis: { title: 'Ω', type: 'log' }, yaxis: { title: 'σ_ω medida en [−Ω, Ω]', type: 'log' } }} />
-                  <Md>{`Pendiente entre las dos últimas $\\Omega$: ${r.growth.toFixed(3)}. Si $\\sigma_\\omega<\\infty$, la curva se aplana; con un salto crece como $\\Omega^{1/2}$ porque $|\\hat f|^2\\sim\\omega^{-2}$.`}</Md>
+                  <Md>{`Pendiente entre las dos últimas $\\Omega$: ${coma(r.growth.toFixed(3))}. Si $\\sigma_\\omega<\\infty$, la curva se aplana; con un salto crece como $\\Omega^{1/2}$ porque $|\\hat f|^2\\sim\\omega^{-2}$.`}</Md>
                   <Actions lab="incertidumbre" title={`Incertidumbre de ${st.f}`} method="Momentos por Gauss–Kronrod; σ_ω por la identidad de la derivada y por momentos espectrales" params={{ f: st.f, a: st.a, b: st.b, Omega: st.Omega, ...params }}
                     metrics={{ sigma_t: r.sigmaT, sigma_w: r.sigmaW_deriv, producto: r.productDeriv, producto_espectral: r.productSpec, pendiente: r.growth }}
                     csv={() => ({ columns: ['Omega', 'sigma_w'], rows: r.spectral.map((s: any) => [s.Omega, s.sigmaW]) })} plotEl={() => plotRef.current} onReset={reset} />
@@ -100,19 +101,19 @@ export default function Incertidumbre() {
 function UncTheory() {
   return (
     <div className="theory">
-      <h3>Enunciado</h3>
+      <h2>Enunciado</h2>
       <Md>{'Para $f\\ne0$ con $\\|f\\|_2=1$ se definen $\\bar t=\\int t|f|^2$, $\\sigma_t^2=\\int(t-\\bar t)^2|f|^2$ y, con $\\hat f(\\omega)=\\int f(t)e^{-i\\omega t}\\dd t$, $\\bar\\omega$ y $\\sigma_\\omega^2$ como los momentos de la densidad $|\\hat f|^2/2\\pi$.'}</Md>
       <Md>{'**Teorema (Heisenberg–Weyl).** Si $f$, $tf$ y $f\'$ están en $L^2(\\mathbb R)$, entonces $\\sigma_t\\,\\sigma_\\omega\\ge\\frac12$, con igualdad si y sólo si $f(t)=A\\,e^{i\\bar\\omega t}e^{-(t-\\bar t)^2/(4\\sigma_t^2)}$ (una gaussiana, trasladada y modulada).'}</Md>
       <Md>{'*Prueba* (para $f$ de Schwartz y $\\bar t=\\bar\\omega=0$; el caso general se obtiene trasladando y modulando, y por densidad). Integrando por partes, $1=\\int|f|^2=-\\int t\\,(|f|^2)\'\\dd t=-2\\,\\mathrm{Re}\\int t\\,\\bar f f\'\\dd t$. Por Cauchy–Schwarz, $1\\le2\\left(\\int t^2|f|^2\\right)^{1/2}\\left(\\int|f\'|^2\\right)^{1/2}$. Por Plancherel, $\\int|f\'|^2=\\frac1{2\\pi}\\int\\omega^2|\\hat f|^2=\\sigma_\\omega^2$. Luego $\\sigma_t\\sigma_\\omega\\ge\\frac12$. Hay igualdad en Cauchy–Schwarz si y sólo si $f\'=-ct f$ con $c>0$ real, es decir, $f=Ae^{-ct^2/2}$. $\\square$'}</Md>
       <Md>{'La prueba da gratis la **identidad (A)** que usa el laboratorio: $\\sigma_\\omega^2=\\int|f\'|^2/\\int|f|^2$ para $f$ real. No necesita calcular $\\hat f$, y es mucho más precisa que integrar $\\omega^2|\\hat f|^2$, cuya cola converge lentamente.'}</Md>
-      <h3>Las hipótesis importan</h3>
+      <h2>Las hipótesis importan</h2>
       <Md>{'**Contraejemplo (rectángulo).** $f=\\mathbf 1_{[-1,1]}$ tiene $\\sigma_t=1/\\sqrt3$, pero $\\hat f(\\omega)=2\\sin\\omega/\\omega$, así que $\\omega^2|\\hat f|^2=4\\sin^2\\omega$ no es integrable: $\\sigma_\\omega=\\infty$. Aquí $f\'$ (en sentido de distribuciones) son dos deltas, que no están en $L^2$. Medida en $[-\\Omega,\\Omega]$, $\\sigma_\\omega(\\Omega)^2\\approx\\int_{-\\Omega}^{\\Omega}4\\sin^2\\omega\\dd\\omega\\big/4\\pi\\approx\\Omega/\\pi$, es decir, crece como $\\Omega^{1/2}$: es lo que mide el laboratorio.'}</Md>
       <Md>{'**No contraejemplo (esquina).** $e^{-|t|}$ no es derivable en $0$, pero $f\'=-\\mathrm{sgn}(t)e^{-|t|}\\in L^2$: el teorema se aplica y $\\sigma_t\\sigma_\\omega=1/\\sqrt2$. Una esquina cuesta poco; un salto cuesta infinito.'}</Md>
-      <h3>Las funciones de Hermite</h3>
+      <h2>Las funciones de Hermite</h2>
       <Md>{'$h_n(t)=H_n(t)e^{-t^2/2}$ cumplen $\\hat h_n=\\sqrt{2\\pi}\\,(-i)^nh_n$: son autofunciones de la transformada. Por eso $\\sigma_t=\\sigma_\\omega$, y con la relación de recurrencia se obtiene $\\sigma_t^2=n+\\frac12$, de modo que $\\sigma_t\\sigma_\\omega=n+\\frac12$. Es el espectro del oscilador armónico cuántico.'}</Md>
-      <h3>Una trampa: señales reales</h3>
+      <h2>Una trampa: señales reales</h2>
       <Md>{'Si $f$ es real, $|\\hat f|$ es par: la energía está repartida en $\\pm\\omega_0$ y $\\bar\\omega=0$. Para $e^{-t^2/2}\\cos\\omega_0t$, la dispersión medida alrededor de $0$ incluye la distancia $\\omega_0$ entre las dos jorobas, y el producto crece con $\\omega_0$ aunque la señal no esté «menos concentrada». Gabor (1946) lo resolvió con la **señal analítica**, que suprime las frecuencias negativas: entonces $\\bar\\omega\\approx\\omega_0$ y, para $\\omega_0$ grande, el producto se acerca de nuevo a $\\frac12$.'}</Md>
-      <h3>Qué es y qué no es</h3>
+      <h2>Qué es y qué no es</h2>
       <Md>{'Es una desigualdad sobre el ancho de una función y el de su transformada; no habla de errores de medición. En mecánica cuántica se vuelve física porque posición y momento son, salvo $\\hbar$, variables conjugadas por la transformada de Fourier.'}</Md>
       <Refs items={[REF.SS_5_4, REF.OSG_2_3, REF.SS_5_1, REF.GABOR]} />
     </div>

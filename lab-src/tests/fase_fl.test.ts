@@ -180,7 +180,7 @@ describe('Fase E · H6: el laboratorio «Plano complejo» no presenta como demos
     const iAviso = src.indexOf('Sin demostración en el laboratorio'), iEnun = src.indexOf('Enunciado (causalidad y estabilidad');
     expect(iAviso).toBeGreaterThan(0);
     expect(iEnun).toBeGreaterThan(iAviso);
-    expect(src).not.toMatch(/<h3>Teorema \(causalidad y estabilidad/);
+    expect(src).not.toMatch(/<h[23]>Teorema \(causalidad y estabilidad/);
     expect(src.slice(iEnun, iEnun + 200)).toMatch(/estrictamente propias/);
   });
 });

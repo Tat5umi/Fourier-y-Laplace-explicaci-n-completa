@@ -5,13 +5,14 @@
 import { useEffect, useMemo, useState } from 'react';
 import { deleteInvestigation, deleteRun, download, exportAll, importAll, listInvestigations, listRuns, saveInvestigation, toCSV, uid, type Investigation, type Run } from '../storage/notebook';
 import { Block, LabHeader, Md } from '../ui/kit';
+import { coma } from '../core/formato';
 
 const LAB_NAMES: Record<string, string> = {
   'constructor-fourier': 'Constructor · Fourier', 'constructor-serie': 'Constructor · Serie', 'constructor-laplace': 'Constructor · Laplace',
   'verificacion-cuadratura': 'Verificación · Cuadratura', 'verificacion-series': 'Verificación · Series', 'verificacion-inversion': 'Verificación · Inversión', 'verificacion-fft': 'Verificación · FFT',
   'plano-complejo': 'Plano complejo', 'sistemas-edo': 'Sistemas dinámicos',
 };
-const fmt = (v: unknown) => typeof v === 'number' ? (Number.isFinite(v) ? (Math.abs(v) < 1e-3 && v !== 0 ? v.toExponential(3) : Number(v.toPrecision(6)).toString()) : '—') : v === null || v === undefined ? '—' : String(v);
+const fmt = (v: unknown) => typeof v === 'number' ? (Number.isFinite(v) ? coma(Math.abs(v) < 1e-3 && v !== 0 ? v.toExponential(3) : Number(v.toPrecision(6))) : '—') : v === null || v === undefined ? '—' : String(v);
 const date = (t: number) => new Date(t).toLocaleString('es-CO', { dateStyle: 'medium', timeStyle: 'short' });
 
 export default function Cuaderno() {
@@ -48,7 +49,7 @@ export default function Cuaderno() {
         <aside>
           <Block title="Investigaciones">
             {!invs.length && <p className="note">Aún no hay investigaciones.</p>}
-            <ul className="nb-list">{invs.map((i) => <li key={i.id}><button className={sel === i.id ? 'on' : ''} onClick={() => setSel(i.id)}><b>{i.title}</b><small>{i.runIds.length} corridas · {date(i.updatedAt)}</small></button></li>)}</ul>
+            <ul className="nb-list">{invs.map((i) => <li key={i.id}><button aria-pressed={sel === i.id} className={sel === i.id ? 'on' : ''} onClick={() => setSel(i.id)}><b>{i.title}</b><small>{i.runIds.length} corridas · {date(i.updatedAt)}</small></button></li>)}</ul>
           </Block>
           <Block title={`Corridas guardadas (${runs.length})`}>
             {!runs.length && <Md>{'Usa **Guardar en el cuaderno** en la pestaña *Computacional* de cualquier laboratorio.'}</Md>}
@@ -68,9 +69,9 @@ export default function Cuaderno() {
               </li>))}</ul>
           </Block>
         </aside>
-        <main className="nb-main">
+        <div className="nb-main">
           {compared.length >= 2 && <Block title={`Comparación de ${compared.length} corridas`}>
-            <div className="tablewrap"><table className="metrics"><thead><tr><th></th>{compared.map((r) => <th key={r.id}>{r.title}</th>)}</tr></thead>
+            <div className="tablewrap"><table className="metrics"><thead><tr><td></td>{compared.map((r) => <th key={r.id}>{r.title}</th>)}</tr></thead>
               <tbody>
                 <tr><th>Laboratorio</th>{compared.map((r) => <td key={r.id}>{LAB_NAMES[r.lab] ?? r.lab}</td>)}</tr>
                 <tr><th>Método</th>{compared.map((r) => <td key={r.id}>{r.method}</td>)}</tr>
@@ -89,7 +90,7 @@ export default function Cuaderno() {
               <label>Hipótesis<textarea value={inv.hypothesis} onChange={(e) => update({ hypothesis: e.target.value })} placeholder="¿Qué espero observar y por qué?" /></label>
               <label>Método<textarea value={inv.method} onChange={(e) => update({ method: e.target.value })} placeholder="Laboratorios, parámetros, métodos numéricos" /></label>
             </div>
-            <h4>Resultados ({inv.runIds.length} corridas)</h4>
+            <h2 className="menor">Resultados ({inv.runIds.length} corridas)</h2>
             <div className="tablewrap"><table className="metrics"><tbody>{inv.runIds.map((id) => { const r = runs.find((x) => x.id === id); if (!r) return null; return (
               <tr key={id}><th><a href={r.hash}>{r.title}</a><br /><small>{LAB_NAMES[r.lab] ?? r.lab}</small></th><td>{Object.entries(r.metrics).map(([k, v]) => <div key={k}><small>{k}:</small> {fmt(v)}</div>)}</td><td>{r.image && <img className="thumb" src={r.image} alt="" />}</td></tr>); })}</tbody></table></div>
             <div className="form">
@@ -101,7 +102,7 @@ export default function Cuaderno() {
               <button className="danger" onClick={() => { if (confirm('¿Borrar esta investigación? Las corridas se conservan.')) { deleteInvestigation(inv.id); setSel(null); } }}>Borrar investigación</button>
             </div>
           </Block>}
-        </main>
+        </div>
       </div>
     </div>
   );

@@ -8,15 +8,16 @@ import { compute } from '../worker/client';
 import { Plot, theme } from '../viz/Plot';
 import { REF } from '../content/refs';
 import { Actions, Block, Busy, Failure, LabHeader, LevelTabs, MathInput, Md, Metrics, NumField, Refs, Select, Tex, Warnings, useCompute, useHashState, type Level } from '../ui/kit';
+import { coma } from '../core/formato';
 
 const PRESETS = [
-  { label: 'Oscilador amortiguado forzado: y″ + 0.4y′ + 4y = sen t', coeffs: [1, 0.4, 4], g: 'sin(t)', y0: [1, 0], impulse: false },
+  { label: 'Oscilador amortiguado forzado: y″ + 0,4y′ + 4y = sen t', coeffs: [1, 0.4, 4], g: 'sin(t)', y0: [1, 0], impulse: false },
   { label: 'Resonancia pura: y″ + y = sen t (polo doble en ±i)', coeffs: [1, 0, 1], g: 'sin(t)', y0: [0, 0], impulse: false },
-  { label: 'Golpe: y″ + 0.2y′ + y = δ(t)', coeffs: [1, 0.2, 1], g: '0', y0: [0, 0], impulse: true },
+  { label: 'Golpe: y″ + 0,2y′ + y = δ(t)', coeffs: [1, 0.2, 1], g: '0', y0: [0, 0], impulse: true },
   { label: 'Sobreamortiguado al escalón: y″ + 5y′ + 4y = u(t)', coeffs: [1, 5, 4], g: '1', y0: [0, 0], impulse: false },
   { label: 'Circuito RC: y′ + 2y = cos 3t', coeffs: [1, 2], g: 'cos(3*t)', y0: [0], impulse: false },
   { label: 'Tercer orden: y‴ + 2y″ + 2y′ + y = e^{−t}', coeffs: [1, 2, 2, 1], g: 'exp(-t)', y0: [0, 1, 0], impulse: false },
-  { label: 'Inestable: y″ − 0.1y′ + y = 0', coeffs: [1, -0.1, 1], g: '0', y0: [1, 0], impulse: false },
+  { label: 'Inestable: y″ − 0,1y′ + y = 0', coeffs: [1, -0.1, 1], g: '0', y0: [1, 0], impulse: false },
   { label: 'Ejemplo del sitio: y″ + 3y′ + 2y = 6, y(0) = 1', coeffs: [1, 3, 2], g: '6', y0: [1, 0], impulse: false },
 ];
 const DEF = { coeffs: [1, 0.4, 4] as number[], g: 'sin(t)', y0: [1, 0] as number[], impulse: false, tMax: 30, level: 'visual' as Level };
@@ -64,20 +65,20 @@ export default function Sistemas() {
                 ]} layout={{ xaxis: { title: 't' } }} />
               </Block>
               {r.parts && <Block title="Transitorio y respuesta forzada">
-                <Plot ariaLabel="partes" height={260} data={[
+                <Plot ariaLabel="partes de la solución" height={260} data={[
                   { x: r.ts, y: r.parts.transient, name: 'residuos en los polos de P(s) (naturales)', line: { color: t.c4 } },
                   { x: r.ts, y: r.parts.steady, name: 'residuos en los polos de G(s) (forzados)', line: { color: t.c3 } },
                 ]} layout={{ xaxis: { title: 't' } }} />
                 <Md>{'Si el sistema es estable, la parte natural decae y queda la forzada (régimen permanente). En resonancia, $G$ y $P$ comparten polos: el residuo de un polo doble produce un término $t\\cdot\\sin$ que crece.'}</Md>
               </Block>}
               <Block title="Polos de P(s)">
-                <Plot ariaLabel="polos" height={240} data={[{ x: r.poles.map((p: any) => p.p[0]), y: r.poles.map((p: any) => p.p[1]), mode: 'markers+text', text: r.poles.map((p: any) => (p.mult > 1 ? `×${p.mult}` : '')), textposition: 'top center', marker: { symbol: 'x', size: 12, color: t.c2 }, name: 'polos' }]}
+                <Plot ariaLabel="polos en el plano s" height={240} data={[{ x: r.poles.map((p: any) => p.p[0]), y: r.poles.map((p: any) => p.p[1]), mode: 'markers+text', text: r.poles.map((p: any) => (p.mult > 1 ? `×${p.mult}` : '')), textposition: 'top center', marker: { symbol: 'x', size: 12, color: t.c2 }, name: 'polos' }]}
                   layout={{ xaxis: { title: 'Re s', zeroline: true }, yaxis: { title: 'Im s', scaleanchor: 'x' }, shapes: [{ type: 'rect', x0: 0, x1: 100, y0: -100, y1: 100, fillcolor: 'rgba(192,57,43,0.06)', line: { width: 0 } }] }} />
               </Block>
               {st.level === 'computacional' && <>
                 <Metrics rows={[
-                  { label: '$\\|y_{\\rm DOPRI}-y_{\\rm cerrada}\\|_\\infty$', value: r.errs.dopriVsSym, kind: 'error', note: `${r.stats.dopriSteps} pasos aceptados, ${r.stats.dopriRejected} rechazados, ${r.stats.msD.toFixed(1)} ms` },
-                  { label: '$\\|y_{\\rm RK4}-y_{\\rm cerrada}\\|_\\infty$', value: r.errs.rk4VsSym, kind: 'error', note: `400 pasos fijos, ${r.stats.msR.toFixed(1)} ms` },
+                  { label: '$\\|y_{\\rm DOPRI}-y_{\\rm cerrada}\\|_\\infty$', value: r.errs.dopriVsSym, kind: 'error', note: `${r.stats.dopriSteps} pasos aceptados, ${r.stats.dopriRejected} rechazados, ${coma(r.stats.msD.toFixed(1))} ms` },
+                  { label: '$\\|y_{\\rm RK4}-y_{\\rm cerrada}\\|_\\infty$', value: r.errs.rk4VsSym, kind: 'error', note: `400 pasos fijos, ${coma(r.stats.msR.toFixed(1))} ms` },
                   { label: '$\\|y_{\\rm RK4}-y_{\\rm DOPRI}\\|_\\infty$', value: r.errs.rk4VsDopri, kind: 'error', note: 'sin solución exacta, esta es la única comparación posible' },
                   { label: '$P(s)$', value: r.P, kind: 'info' }, { label: '$Q(s)$ (condiciones iniciales)', value: r.Q, kind: 'info' }, { label: '$G(s)$', value: r.Gs || '—', kind: 'info' },
                 ]} />
@@ -97,17 +98,17 @@ export default function Sistemas() {
 function OdeTheory() {
   return (
     <div className="theory">
-      <h3>Teorema (existencia y unicidad)</h3>
+      <h2>Teorema (existencia y unicidad)</h2>
       <Md>{'**Hipótesis:** $a_n\\ne0$ y $g$ continua a trozos en $[0,\\infty)$. **Conclusión:** existe una única solución $y\\in C^{n-1}$ (con $y^{(n)}$ continua a trozos) para cada vector de condiciones iniciales. Se prueba escribiendo la ecuación como sistema de primer orden $Y\'=AY+b(t)$, que es Lipschitz en $Y$, y aplicando el método de aproximaciones sucesivas de Picard.'}</Md>
-      <h3>Solución por Laplace</h3>
+      <h2>Solución por Laplace</h2>
       <Md>{'Si $g$ es de orden exponencial, también lo es $y$ (por Grönwall) y se puede transformar. Con $\\mathcal L\\{y^{(k)}\\}=s^kY-\\sum_{j<k}s^{k-1-j}y^{(j)}(0)$:'}</Md>
       <Md>{'$$P(s)Y(s)=G(s)+Q(s),\\qquad P(s)=\\sum_ka_ks^k,\\qquad Q(s)=\\sum_{k=1}^{n}a_k\\sum_{j=0}^{k-1}s^{k-1-j}y^{(j)}(0).$$'}</Md>
       <Md>{'Por la unicidad de la transformada (Lerch), $y=\\mathcal L^{-1}\\{(G+Q)/P\\}$. Si $G$ es racional, $Y$ es racional y $y(t)=\\sum\\mathrm{Res}(Y(s)e^{st})$.'}</Md>
-      <h3>Teorema (estabilidad)</h3>
+      <h2>Teorema (estabilidad)</h2>
       <Md>{'La solución homogénea tiende a $0$ para toda condición inicial si y sólo si todas las raíces de $P$ tienen parte real negativa. Si hay raíces simples con parte real $0$ (y ninguna positiva), las soluciones quedan acotadas (estabilidad marginal); una raíz múltiple sobre el eje imaginario produce términos $t^ke^{i\\omega t}$ que crecen.'}</Md>
-      <h3>Impulso</h3>
+      <h2>Impulso</h2>
       <Md>{'Con $g=\\delta(t)$ y condiciones nulas, $Y=1/P$: es la **función de transferencia**, y su inversa $h(t)$ es la respuesta al impulso. Numéricamente, la delta se implementa como el salto $y^{(n-1)}(0^+)=y^{(n-1)}(0^-)+1/a_n$, que es lo que exige integrar la ecuación a través de $t=0$.'}</Md>
-      <h3>Los métodos numéricos</h3>
+      <h2>Los métodos numéricos</h2>
       <Md>{'**Dormand–Prince 5(4):** paso adaptativo con error local estimado por la diferencia entre fórmulas de orden 5 y 4; tolerancia relativa $10^{-10}$. **RK4:** paso fijo, error global $O(h^4)$. Que los tres resultados coincidan no es una prueba, pero dos métodos independientes que concuerdan con una forma cerrada hacen muy improbable un error.'}</Md>
       <Refs items={[REF.BD_6, REF.BD_8, REF.SCH_2, REF.ROS_8, REF.OGA_5, REF.KRE_6]} />
     </div>

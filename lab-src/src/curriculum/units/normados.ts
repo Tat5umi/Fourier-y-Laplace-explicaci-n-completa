@@ -1,6 +1,7 @@
 import type { Unit, Ref } from '../types';
+import { lugar, type Lugar } from '../types';
 
-const AM = (where: string, page: string, covers: string, role: Ref['role'] = 'principal', difference?: string): Ref => ({ book: 'apostol_am', where, page, covers, verified: 'texto', role, difference });
+const AM = (donde: Lugar, page: string, covers: string, role: Ref['role'] = 'principal', difference?: string): Ref => ({ book: 'apostol_am', ...lugar(donde), page, covers, verified: 'texto', role, difference });
 const KFA = { book: 'externa' as const, citation: 'E. Kreyszig, Introductory Functional Analysis with Applications, Wiley 1978', verified: 'externa' as const, role: 'complementaria' as const };
 
 export const NORMADOS: Unit = {
@@ -24,10 +25,10 @@ export const NORMADOS: Unit = {
   definitions: [
     { id: 'nor-norma', name: 'Norma; espacio normado; espacio de Banach', statement: 'Una **norma** en un espacio vectorial $V$ (real o complejo) es $\\|\\cdot\\|:V\\to[0,\\infty)$ con (1) $\\|v\\|=0\\iff v=0$; (2) $\\|\\lambda v\\|=|\\lambda|\\|v\\|$; (3) $\\|u+v\\|\\le\\|u\\|+\\|v\\|$. Si sólo se cumplen (2) y (3), es una **seminorma**. Un normado completo para $d(u,v)=\\|u-v\\|$ es un **espacio de Banach**.',
       interpretation: ['$d(u,v)=\\|u-v\\|$ es una métrica invariante por traslación y homogénea.', '$\\int|f|$ es una seminorma en $L(I)$, no una norma: vale $0$ para funciones nulas c.t.p. Por eso $L^1$ se define cocientando.', 'Ejemplos de Banach: $(\\mathbb R^n,\\|\\cdot\\|_p)$, $(C[a,b],\\|\\cdot\\|_\\infty)$. No Banach: $(C[a,b],\\|\\cdot\\|_1)$.'],
-      refs: [{ book: 'marsden', where: '§1.7', covers: 'normas, productos internos y métricas', verified: 'indice', role: 'principal' }, AM('§10.23', '360', 'L² como espacio semimétrico (seminorma)', 'complementaria', 'Apostol no cocienta por igualdad c.t.p.; trabaja con la seminorma.'), { ...KFA, where: 'cap. 2', covers: 'espacios normados y de Banach' }] },
+      refs: [{ book: 'marsden', section: '§1.7', covers: 'normas, productos internos y métricas', verified: 'indice', role: 'principal' }, AM('§10.23', '360', 'L² como espacio semimétrico (seminorma)', 'complementaria', 'Apostol no cocienta por igualdad c.t.p.; trabaja con la seminorma.'), { ...KFA, section: 'cap. 2', covers: 'espacios normados y de Banach' }] },
     { id: 'nor-operador', name: 'Operador acotado y norma de operador', statement: 'Una aplicación lineal $T:V\\to W$ entre normados es **acotada** si existe $C$ con $\\|Tv\\|\\le C\\|v\\|$ para todo $v$. Su **norma** es $\\|T\\|=\\sup_{\\|v\\|\\le1}\\|Tv\\|$, la menor $C$ posible.',
       interpretation: ['«Acotado» no significa que la imagen sea acotada (una lineal no nula nunca lo es), sino que lo es sobre la bola unidad.', 'Para una matriz con $\\|\\cdot\\|_\\infty$ en ambos lados, $\\|A\\|$ es la mayor suma de valores absolutos por filas; con $\\|\\cdot\\|_1$, por columnas; con $\\|\\cdot\\|_2$, el mayor valor singular.'],
-      refs: [{ ...KFA, where: 'cap. 2', covers: 'operadores lineales acotados' }] },
+      refs: [{ ...KFA, section: 'cap. 2', covers: 'operadores lineales acotados' }] },
   ],
   theorems: [
     { id: 'nor-equivalencia', kind: 'teorema', name: 'En dimensión finita todas las normas son equivalentes', provenance: 'laboratorio', statement: 'Si $\\|\\cdot\\|$ es cualquier norma en $\\mathbb R^n$, existen $0<c\\le C$ con $c\\|x\\|_2\\le\\|x\\|\\le C\\|x\\|_2$ para todo $x$.', hypotheses: ['$n$ finito'], conclusion: 'equivalencia con la norma euclídea', uses: ['m-cs', 'k-imagen', 'k-cerrado-sub', 'nor-norma'],
@@ -38,7 +39,7 @@ export const NORMADOS: Unit = {
           { claim: 'La esfera $S=\\{\\|x\\|_2=1\\}$ es cerrada y acotada en $\\mathbb R^n$: compacta. Una función continua alcanza su mínimo $c=\\min_S\\|x\\|$, y $c>0$ porque $\\|x\\|=0$ sólo si $x=0\\notin S$.', justification: 'Heine–Borel; imagen continua de compactos; axioma (1).', uses: ['k-cerrado-sub', 'k-imagen'], hintConcept: 'Aquí está toda la dimensión finita: la esfera es compacta.' },
           { claim: 'Para $x\\ne0$, $\\frac x{\\|x\\|_2}\\in S$, así que $\\left\\|\\frac x{\\|x\\|_2}\\right\\|\\ge c$, es decir $\\|x\\|\\ge c\\|x\\|_2$.', justification: 'Homogeneidad.' },
         ], conclusion: 'Consecuencias: en dimensión finita todas las normas dan los mismos abiertos, las mismas sucesiones convergentes, y todo normado de dimensión finita es completo. En $C[0,1]$ la esfera unidad no es compacta y $\\|\\cdot\\|_1$ y $\\|\\cdot\\|_\\infty$ no son equivalentes.' },
-      refs: [{ ...KFA, where: 'cap. 2', covers: 'equivalencia de normas en dimensión finita' }] },
+      refs: [{ ...KFA, section: 'cap. 2', covers: 'equivalencia de normas en dimensión finita' }] },
     { id: 'nor-series', kind: 'teorema', name: 'Criterio de completitud por series', provenance: 'laboratorio', logic: 'condición necesaria y suficiente', statement: 'Un normado $V$ es de Banach si y sólo si toda serie $\\sum v_k$ con $\\sum\\|v_k\\|<\\infty$ converge en $V$.', hypotheses: ['$V$ normado'], conclusion: 'completo ⇔ las series absolutamente convergentes convergen', uses: ['cmp-completo', 'nor-norma'],
       proof: { goal: 'Pasar de sucesiones de Cauchy a series y al revés.', strategy: '(⇒) Las sumas parciales son de Cauchy. (⇐) De una sucesión de Cauchy se extrae una subsucesión con saltos sumables, cuya serie telescópica converge.',
         steps: [
@@ -47,7 +48,7 @@ export const NORMADOS: Unit = {
           { claim: 'La serie $x_{n_1}+\\sum_k(x_{n_{k+1}}-x_{n_k})$ tiene $\\sum\\|x_{n_{k+1}}-x_{n_k}\\|<\\sum2^{-k}<\\infty$: por hipótesis converge; sus sumas parciales son $x_{n_k}$, así que $x_{n_k}\\to x$.', justification: 'Suma telescópica.' },
           { claim: 'Una sucesión de Cauchy con una subsucesión convergente converge al mismo límite.', justification: 'Ejercicio de la unidad de completitud.' },
         ], conclusion: 'Es la forma en que se prueba la completitud de $L^p$ (Riesz–Fischer): basta mostrar que $\\sum g_k$ converge cuando $\\sum\\|g_k\\|_p<\\infty$, y para eso sirve Levi.' },
-      refs: [{ ...KFA, where: 'cap. 2', covers: 'series absolutamente convergentes en espacios de Banach' }, AM('§10.24, teorema 10.56', '360', 'versión para L² (series con Σ‖gₙ‖ < ∞)', 'complementaria')] },
+      refs: [{ ...KFA, section: 'cap. 2', covers: 'series absolutamente convergentes en espacios de Banach' }, AM(['§10.24', 'teorema 10.56'], '360', 'versión para L² (series con Σ‖gₙ‖ < ∞)', 'complementaria')] },
     { id: 'nor-continuo', kind: 'teorema', name: 'Un operador lineal es continuo si y sólo si es acotado', provenance: 'laboratorio', logic: 'condición necesaria y suficiente', statement: 'Para $T:V\\to W$ lineal entre normados, son equivalentes: (a) $T$ es continuo en $0$; (b) $T$ es continuo en todo $V$ (de hecho, Lipschitz); (c) $T$ es acotado.', hypotheses: ['$T$ lineal'], conclusion: 'continuo ⇔ acotado', uses: ['nor-operador', 'c-continua'],
       proof: { goal: 'Usar la linealidad para trasladar y escalar.', strategy: '(c)⇒(b): $\\|Tu-Tv\\|=\\|T(u-v)\\|\\le C\\|u-v\\|$. (a)⇒(c): la continuidad en $0$ da una bola que $T$ manda en la bola unidad; por homogeneidad, eso es una cota.',
         steps: [
@@ -55,7 +56,7 @@ export const NORMADOS: Unit = {
           { claim: '(b)⇒(a): trivial.', justification: 'Caso particular.' },
           { claim: '(a)⇒(c): con $\\varepsilon=1$ hay $\\delta$ con $\\|v\\|\\le\\delta\\Rightarrow\\|Tv\\|\\le1$. Para $v\\ne0$, $w=\\frac{\\delta v}{\\|v\\|}$ tiene $\\|w\\|=\\delta$, luego $\\|Tv\\|=\\frac{\\|v\\|}\\delta\\|Tw\\|\\le\\frac1\\delta\\|v\\|$.', justification: 'Continuidad en $0$ ($T0=0$) y homogeneidad.', uses: ['c-continua'], hintTech: 'Escala $v$ hasta la frontera de la bola de radio $\\delta$.' },
         ], conclusion: 'En dimensión finita todo operador lineal es acotado. En dimensión infinita no: derivar en $C^1[0,\\pi]$ con $\\|\\cdot\\|_\\infty$ (contraejemplo).' },
-      refs: [{ ...KFA, where: 'cap. 2', covers: 'continuidad y acotación de operadores lineales' }] },
+      refs: [{ ...KFA, section: 'cap. 2', covers: 'continuidad y acotación de operadores lineales' }] },
   ],
   examples: [
     { title: 'Normas p en ℝⁿ y sus constantes', level: 1, statement: 'Hallar las mejores constantes en $\\|x\\|_\\infty\\le\\|x\\|_2\\le\\|x\\|_1\\le\\sqrt n\\|x\\|_2\\le n\\|x\\|_\\infty$.', solution: ['$\\|x\\|_1\\le\\sqrt n\\|x\\|_2$ es Cauchy–Schwarz con $(1,\\dots,1)$; se alcanza en $x=(1,\\dots,1)$.', '$\\|x\\|_2\\le\\sqrt n\\|x\\|_\\infty$, alcanzada en $(1,\\dots,1)$; $\\|x\\|_\\infty\\le\\|x\\|_2$, alcanzada en $e_1$.', 'En general, para $p<q$: $\\|x\\|_q\\le\\|x\\|_p\\le n^{1/p-1/q}\\|x\\|_q$. El experimento compara con el máximo muestreado.'], why: 'Las constantes dependen de $n$: anuncian que en dimensión infinita la equivalencia falla.' },
@@ -126,9 +127,9 @@ export const NORMADOS: Unit = {
     '**Transformadas:** $f\\mapsto\\hat f$ es un operador acotado de $L^1$ en $C_0$ (Riemann–Lebesgue) y, salvo constante, una isometría de $L^2$ (Plancherel).',
   ],
   refs: [
-    { book: 'marsden', where: '§1.7', covers: 'normas, productos internos y métricas en ℝⁿ', verified: 'indice', role: 'principal' },
+    { book: 'marsden', section: '§1.7', covers: 'normas, productos internos y métricas en ℝⁿ', verified: 'indice', role: 'principal' },
     AM('§1.18–1.19, §3.2 y §10.21–10.23', '16–17, 58 y 357–360', 'norma euclídea, Cauchy–Schwarz; normas y seminorma en L²', 'complementaria'),
-    { ...KFA, where: 'caps. 2 y 4', covers: 'espacios normados, de Banach, operadores acotados, Banach–Steinhaus' },
-    { book: 'stein', where: 'cap. 3, §2.2', page: '83', covers: 'función continua con serie de Fourier divergente', verified: 'texto', role: 'complementaria' },
+    { ...KFA, section: 'caps. 2 y 4', covers: 'espacios normados, de Banach, operadores acotados, Banach–Steinhaus' },
+    { book: 'stein', section: 'cap. 3, §2.2', page: '83', covers: 'función continua con serie de Fourier divergente', verified: 'texto', role: 'complementaria' },
   ],
 };

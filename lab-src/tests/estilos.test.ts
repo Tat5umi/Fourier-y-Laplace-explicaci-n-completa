@@ -17,7 +17,7 @@ const contraste = (a: RGB, b: RGB) => { const [x, y] = [lum(a), lum(b)].sort((p,
 const mezcla = (a: RGB, b: RGB, p: number) => a.map((v, i) => p * v + (1 - p) * b[i]);
 
 const decl = (s: string) => Object.fromEntries([...s.matchAll(/--([\w-]+):([^;}]+)/g)].map((m) => [m[1], m[2].trim()]));
-const css = limpio(tokens), oscuroCss = css.match(/@media \(prefers-color-scheme:dark\)\{:root\{([^}]*)\}\}/)![1];
+const css = limpio(tokens), oscuroCss = css.match(/@media screen and \(prefers-color-scheme:dark\)\{:root\{([^}]*)\}\}/)![1];
 const claro = decl(css.replace(/@media[^{]*\{:root\{[^}]*\}\}/, '')), oscuro = { ...claro, ...decl(oscuroCss) };
 const TEMAS = { claro, oscuro };
 const color = (t: Record<string, string>, n: string): RGB => { const v = t[n]; const r = v?.match(/^var\(--([\w-]+)\)$/); if (r) return color(t, r[1]); if (!v?.startsWith('#')) throw new Error(`--${n} no es un color`); return hex(v); };
@@ -38,6 +38,12 @@ describe('hojas de estilo', () => {
     expect(lab).toContain("@import '../../../assets/tokens.css'");
     for (const [p, h] of Object.entries(PAGINAS)) expect(h.indexOf('assets/tokens.css'), p).toBeGreaterThan(0);
     for (const [p, h] of Object.entries(PAGINAS)) expect(h.indexOf('assets/tokens.css'), p).toBeLessThan(h.indexOf('assets/style.css'));
+  });
+  it('al imprimir hay reglas propias y los colores oscuros no se aplican', () => {
+    expect(css).not.toMatch(/@media \(prefers-color-scheme:dark\)/);
+    const imp = limpio(style).split('@media print{')[1];
+    for (const r of ['.topbar', '.controls', 'details:not([open])', 'break-inside:avoid', 'canvas{height:auto']) expect(imp, r).toContain(r);
+    expect(common).toContain("addEventListener('beforeprint'"); expect(common).toContain("addEventListener('afterprint'");
   });
   it('todo color de texto llega a 4,5:1 sobre todo fondo', () => {
     const malos: string[] = [];

@@ -4,10 +4,11 @@
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png"><link rel="manifest" href="assets/site.webmanifest">
 <title>Transformada Z — Fourier y Laplace</title>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.css">
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.js"></script>
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/contrib/auto-render.min.js"></script>
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<script defer src="assets/katex/katex.min.js"></script>
+<script defer src="assets/katex/auto-render.min.js"></script>
 <link rel="stylesheet" href="assets/fuentes.css"><link rel="stylesheet" href="assets/tokens.css"><link rel="stylesheet" href="assets/style.css"><script src="assets/common.js"></script>
+<script defer src="assets/sinconexion.js"></script>
 </head><body><main>
 
 <header class="hero">
@@ -35,7 +36,7 @@ La región de convergencia es un <b>anillo</b> $r_1&lt;|z|&lt;r_2$. Para señale
 <li>Frecuencias que difieren en $2\pi/T$ caen en el <b>mismo</b> punto $z$. Esto es el <b>aliasing</b> visto geométricamente: sólo la franja $|\omega|&lt;\pi/T$ se representa sin ambigüedad.</li>
 </ul>
 <div class="lab"><span class="lbl">Laboratorio 2D animado</span>
-  <div class="grid2"><canvas id="mS" class="splane"></canvas><canvas id="mZ" class="splane"></canvas></div>
+  <div class="grid2"><canvas id="mS" role="img" aria-label="Plano s con un punto móvil dentro de la franja principal; a la izquierda, el semiplano estable" class="splane"></canvas><canvas id="mZ" role="img" aria-label="Plano z con la imagen del punto por la exponencial; el semiplano estable corresponde al disco unitario" class="splane"></canvas></div>
   <div class="controls">
     <label>Recorrido <select id="mpath"><option value="v">Recta vertical (σ fija, ω sube)</option><option value="h">Recta horizontal (ω fija, σ crece)</option></select></label>
     <label>Valor fijo <input type="range" id="mval" min="-1.5" max="0.8" step="0.05" value="-0.3"><output></output></label>
@@ -50,8 +51,8 @@ La región de convergencia es un <b>anillo</b> $r_1&lt;|z|&lt;r_2$. Para señale
 $$X(e^{i\Omega})=\sum_n x[n]e^{-i\Omega n},\qquad \Omega\in[-\pi,\pi].$$
 <p>Muestreando la DTFT en $N$ ángulos equiespaciados $\Omega_k=2\pi k/N$ se obtiene la <a href="fourier.html#dft">DFT</a>. Todo encaja.</p>
 <div class="lab"><span class="lbl">Laboratorio 3D animado</span>
-  <canvas id="zs" class="v3d"></canvas>
-  <canvas id="zdt" class="plot-sm"></canvas>
+  <canvas id="zs" role="img" aria-label="Superficie del módulo de la transformada Z sobre el plano z, en 3D, con la circunferencia unitaria en blanco" class="v3d"></canvas>
+  <canvas id="zdt" role="img" aria-label="Módulo de la transformada de Fourier de tiempo discreto contra la frecuencia, con el punto actual marcado" class="plot-sm"></canvas>
   <div class="controls">
     <label>Sistema <select id="zsys"><option value="p1">Un polo: 1/(1 − a z⁻¹)</option><option value="res" selected>Resonador: dos polos r·e^(±iθ)</option><option value="ma">Promedio móvil de 6 muestras (5 ceros)</option></select></label>
     <label>$r$ o $a$ <input type="range" id="zr" min="0.1" max="0.97" step="0.01" value="0.85"><output></output></label>
@@ -93,18 +94,18 @@ $$z^2F-z=\big(zF-zF_0\big)+F=zF+F .$$</div>
 <div class="step"><b>Paso 3 · polos.</b> $z^2-z-1=(z-\varphi)(z-\psi)$ con $\varphi=\frac{1+\sqrt5}{2}$ (la razón áurea) y $\psi=\frac{1-\sqrt5}{2}$.</div>
 <div class="step"><b>Paso 4 · fracciones parciales.</b> $\dfrac{F(z)}{z}=\dfrac{1}{(z-\varphi)(z-\psi)}=\dfrac{1}{\sqrt5}\left(\dfrac{1}{z-\varphi}-\dfrac{1}{z-\psi}\right)$, de modo que $F(z)=\dfrac{1}{\sqrt5}\left(\dfrac{1}{1-\varphi z^{-1}}-\dfrac{1}{1-\psi z^{-1}}\right)$.</div>
 <div class="step"><b>Paso 5 · invertir con la tabla.</b> $$F_n=\frac{\varphi^n-\psi^n}{\sqrt5}\qquad\text{(fórmula de Binet)}.$$</div>
-<div class="step"><b>Paso 6 · leer los polos.</b> $|\varphi|&gt;1$: polo fuera del disco unitario, así que la sucesión crece (sistema "inestable"). $|\psi|&lt;1$: ese término se apaga. Por eso $F_{n+1}/F_n\to\varphi$.</div>
+<div class="step"><b>Paso 6 · leer los polos.</b> $|\varphi|&gt;1$: polo fuera del disco unitario, así que la sucesión crece (sistema «inestable»). $|\psi|&lt;1$: ese término se apaga. Por eso $F_{n+1}/F_n\to\varphi$.</div>
 <div class="stepbar"><button class="primary next-step"></button><button class="reset-step">Reiniciar</button></div>
 </div>
 
 <h2 id="estabilidad">6. Estabilidad: el círculo unitario</h2>
 <div class="box thm"><span class="lbl">Estabilidad en tiempo discreto</span>
-Un sistema causal con $H(z)$ racional es BIBO estable si y sólo si <b>todos sus polos están dentro del círculo unitario</b>, $|p_k|&lt;1$. Es la imagen exacta, por $z=e^{sT}$, del criterio "polos en el semiplano izquierdo".
+Un sistema causal con $H(z)$ racional, escrita como fracción irreducible, es BIBO estable si y sólo si <b>todos sus polos están dentro del círculo unitario</b>, $|p_k|&lt;1$. Es la imagen exacta, por $z=e^{sT}$, del criterio «polos en el semiplano izquierdo». La demostración, y por qué hace falta que la fracción sea irreducible, están en la <a href="lab/index.html#/u/transformada_z">unidad del laboratorio</a>.
 </div>
 <div class="lab"><span class="lbl">Laboratorio 2D: arrastra los polos</span>
-  <div class="grid2"><canvas id="pzz" class="splane"></canvas><canvas id="pzh" class="splane"></canvas></div>
+  <div class="grid2"><canvas id="pzz" role="img" aria-label="Plano z con el par de polos conjugados; dentro del disco unitario el sistema es estable" class="splane"></canvas><canvas id="pzh" role="img" aria-label="Respuesta al impulso del sistema contra el número de muestra" class="splane"></canvas></div>
   <div class="legend"><span style="--k:var(--c2)">polos $p,\bar p$ (arrástralos)</span><span style="--k:var(--c1)">respuesta al impulso $h[n]$</span></div>
-  <div class="readout" id="pzread"></div>
+  <div class="readout" id="pzread" aria-live="polite"></div>
 </div>
 <p>Para $H(z)=\frac{1}{(1-pz^{-1})(1-\bar pz^{-1})}$ con $p=re^{i\theta}$, la respuesta al impulso es</p>
 $$h[n]=r^n\,\frac{\sin\big((n+1)\theta\big)}{\sin\theta},\qquad n\ge0 .$$
@@ -112,7 +113,7 @@ $$h[n]=r^n\,\frac{\sin\big((n+1)\theta\big)}{\sin\theta},\qquad n\ge0 .$$
 
 <h2 id="comparacion">7. Laplace y Z lado a lado</h2>
 <div class="tablewrap"><table>
-<tr><th></th><th>Laplace (tiempo continuo)</th><th>Z (tiempo discreto)</th></tr>
+<tr><td></td><th>Laplace (tiempo continuo)</th><th>Z (tiempo discreto)</th></tr>
 <tr><td>Bloque básico</td><td>$e^{st}$</td><td>$z^n$</td></tr>
 <tr><td>Operación que se vuelve álgebra</td><td>derivada → $s$</td><td>adelanto → $z$</td></tr>
 <tr><td>Ecuaciones</td><td>diferenciales</td><td>en diferencias (recurrencias)</td></tr>
@@ -169,7 +170,7 @@ const PI=Math.PI;
     ctx.strokeStyle=cssv('--c2');ctx.lineWidth=2;ctx.beginPath();trail.forEach((p,i)=>{const x=ZX(p[2][0]),y=ZY(p[2][1]);i?ctx.lineTo(x,y):ctx.moveTo(x,y);});ctx.stroke();
     ctx.fillStyle=cssv('--c2');ctx.beginPath();ctx.arc(ZX(z[0]),ZY(z[1]),5.5,0,7);ctx.fill();
     ctx.fillStyle=cssv('--muted');ctx.font='12px system-ui';ctx.textAlign='left';ctx.fillText('plano z',8,14);ctx.fillText('|z| = 1',ZX(0.72),ZY(0.78));
-    $('mread').textContent=`s = ${s.toFixed(2)} ${o>=0?'+':'−'} ${Math.abs(o).toFixed(2)}i  →  z = e^s: |z| = ${Math.exp(s).toFixed(3)}, arg z = ${((((o+PI)%(2*PI))+2*PI)%(2*PI)-PI).toFixed(2)} rad`+(path==='v'?(Math.abs(o)>PI?'  (fuera de la franja principal: aliasing, el punto repite una vuelta ya recorrida)':''):(s<0?'  (dentro del disco: estable)':'  (fuera del disco: inestable)'));
+    $('mread').textContent=`s = ${coma(s.toFixed(2))} ${o>=0?'+':'−'} ${coma(Math.abs(o).toFixed(2))}i  →  z = e^s: |z| = ${coma(Math.exp(s).toFixed(3))}, arg z = ${coma(((((o+PI)%(2*PI))+2*PI)%(2*PI)-PI).toFixed(2))} rad`+(path==='v'?(Math.abs(o)>PI?'  (fuera de la franja principal: aliasing, el punto repite una vuelta ya recorrida)':''):(s<0?'  (dentro del disco: estable)':'  (fuera del disco: inestable)'));
   });
 })();
 
@@ -216,6 +217,8 @@ const PI=Math.PI;
   c.style.touchAction='none';c.style.cursor='crosshair';
   c.addEventListener('pointerdown',e=>{drag=true;c.setPointerCapture(e.pointerId);pick(e);});
   c.addEventListener('pointermove',e=>{if(drag)pick(e);});c.addEventListener('pointerup',()=>drag=false);
+  const paso=(dx,dy)=>e=>{const k=e.shiftKey?5:1;let x=p[0]+k*dx,y=Math.max(0,p[1]+k*dy);const rr=Math.hypot(x,y);if(rr>1.3){x*=1.3/rr;y*=1.3/rr;}p=[x,y];draw();};
+  porTeclado(c,'plano con polos','Flechas: mover los polos. Con Mayúsculas, pasos grandes.',{ArrowLeft:paso(-.05,0),ArrowRight:paso(.05,0),ArrowUp:paso(0,.05),ArrowDown:paso(0,-.05)});
   lab(draw);
 })();
 </script>

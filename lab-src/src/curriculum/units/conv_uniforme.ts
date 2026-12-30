@@ -1,6 +1,7 @@
 import type { Unit, Ref } from '../types';
+import { lugar, type Lugar } from '../types';
 
-const AM = (where: string, page: string, covers: string, role: Ref['role'] = 'principal', difference?: string): Ref => ({ book: 'apostol_am', where, page, covers, verified: 'texto', role, difference });
+const AM = (donde: Lugar, page: string, covers: string, role: Ref['role'] = 'principal', difference?: string): Ref => ({ book: 'apostol_am', ...lugar(donde), page, covers, verified: 'texto', role, difference });
 
 export const CONV_UNIFORME: Unit = {
   id: 'conv_uniforme', concept: 'conv_uniforme', block: 'II', title: 'Convergencia puntual y uniforme',
@@ -27,7 +28,7 @@ export const CONV_UNIFORME: Unit = {
       interpretation: ['Para cada $x$ hay un problema de sucesiones distinto; el $N$ depende de $\\varepsilon$ **y de** $x$.'], refs: [AM('§9.1', '265', 'convergencia puntual de sucesiones de funciones')] },
     { id: 'u-uniforme', name: 'Convergencia uniforme', statement: '$f_n\\to f$ **uniformemente** en $S$ si $\\forall\\varepsilon>0\\ \\exists N\\ \\forall n\\ge N\\ \\forall x\\in S:\\ |f_n(x)-f(x)|<\\varepsilon$.',
       interpretation: ['Mismo cambio de cuantificadores que de continuidad a continuidad uniforme: $N$ depende sólo de $\\varepsilon$.', 'Geométricamente: desde $N$ en adelante, la gráfica de $f_n$ queda dentro de la franja de ancho $2\\varepsilon$ alrededor de la gráfica de $f$.', 'Uniforme ⇒ puntual; el recíproco es falso ($x^n$ en $[0,1]$).'],
-      refs: [AM('§9.3, definición 9.1', '268', 'convergencia uniforme y su interpretación con franjas')] },
+      refs: [AM(['§9.3', 'definición 9.1'], '268', 'convergencia uniforme y su interpretación con franjas')] },
     { id: 'u-serie', name: 'Serie de funciones', statement: '$\\sum f_n$ converge (puntual o uniformemente) a $f$ en $S$ si la sucesión de sumas parciales $s_n=f_1+\\cdots+f_n$ converge (puntual o uniformemente) a $f$ en $S$.',
       interpretation: ['Todo lo que se diga de sucesiones de funciones vale para series aplicado a $(s_n)$.'], refs: [AM('§9.6', '271', 'convergencia uniforme de series de funciones')] },
   ],
@@ -47,7 +48,7 @@ export const CONV_UNIFORME: Unit = {
           { claim: 'Para $|x-c|<\\delta$: $|f(x)-f(c)|\\le|f(x)-f_N(x)|+|f_N(x)-f_N(c)|+|f_N(c)-f(c)|<\\frac\\varepsilon3+\\frac\\varepsilon3+\\frac\\varepsilon3$.', justification: 'Desigualdad triangular; el primer y el tercer término usan la uniformidad en los puntos $x$ y $c$.', hintTech: 'Suma y resta $f_N(x)$ y $f_N(c)$.' },
         ], conclusion: 'Dónde se usó la uniformidad: el primer término se evalúa en un $x$ que **depende de** $\\delta$, el cual depende de $N$. Con sólo convergencia puntual, $N$ dependería de $x$ y el argumento sería circular.',
         pitfalls: ['El recíproco es falso: el límite puede ser continuo sin que la convergencia sea uniforme ($nxe^{-nx}$).'] },
-      refs: [AM('§9.4, teorema 9.2', '269', 'convergencia uniforme y continuidad')] },
+      refs: [AM(['§9.4', 'teorema 9.2'], '269', 'convergencia uniforme y continuidad')] },
     { id: 'u-cauchy', kind: 'teorema', name: 'Condición de Cauchy para la convergencia uniforme', provenance: 'libro', logic: 'condición necesaria y suficiente',
       statement: 'Existe $f$ con $f_n\\to f$ uniformemente en $S$ si y sólo si $\\forall\\varepsilon>0\\ \\exists N\\ \\forall m,n\\ge N\\ \\forall x\\in S:\\ |f_m(x)-f_n(x)|<\\varepsilon$.', hypotheses: ['$f_n:S\\to\\mathbb R$'], conclusion: 'uniformemente convergente ⇔ uniformemente de Cauchy', uses: ['u-uniforme', 's-cauchy-conv'],
       proof: { goal: 'La necesidad es la desigualdad triangular; la suficiencia necesita construir $f$.', strategy: 'Para cada $x$ la sucesión real $(f_n(x))$ es de Cauchy: su límite define $f(x)$. Luego se pasa al límite $m\\to\\infty$ en la desigualdad de Cauchy.',
@@ -57,7 +58,7 @@ export const CONV_UNIFORME: Unit = {
           { claim: 'Fijados $n\\ge N$ y $x$, en $|f_m(x)-f_n(x)|<\\varepsilon$ se hace $m\\to\\infty$: $|f(x)-f_n(x)|\\le\\varepsilon$.', justification: 'El valor absoluto es continuo y las desigualdades no estrictas se conservan al pasar al límite.', hintTech: 'El $N$ no depende de $x$ ni de $m$; por eso el resultado sigue valiendo para todo $x$.' },
           { claim: 'Como $N$ no depende de $x$, esto es $\\|f-f_n\\|_\\infty\\le\\varepsilon$ para $n\\ge N$: convergencia uniforme.', justification: 'Caracterización por el supremo.', uses: ['u-sup'] },
         ], conclusion: 'Permite probar convergencia uniforme sin conocer el límite. Dicho de otro modo: el espacio de funciones acotadas con $d_\\infty$ es **completo** (unidad de completitud).' },
-      refs: [AM('§9.5, teorema 9.3', '270', 'condición de Cauchy para la convergencia uniforme'), AM('§9.6, teorema 9.5', '271', 'versión para series de funciones', 'complementaria')] },
+      refs: [AM(['§9.5', 'teorema 9.3'], '270', 'condición de Cauchy para la convergencia uniforme'), AM(['§9.6', 'teorema 9.5'], '271', 'versión para series de funciones', 'complementaria')] },
     { id: 'u-mtest', kind: 'teorema', name: 'Criterio M de Weierstrass', provenance: 'libro', logic: 'condición suficiente, no necesaria', statement: 'Si $|f_n(x)|\\le M_n$ para todo $x\\in S$ y todo $n$, y $\\sum M_n$ converge, entonces $\\sum f_n$ converge uniformemente (y absolutamente) en $S$.', hypotheses: ['$|f_n(x)|\\le M_n$ en $S$', '$\\sum M_n<\\infty$'], conclusion: '$\\sum f_n$ converge uniformemente en $S$', uses: ['u-cauchy', 'se-cauchy', 'u-serie'],
       proof: { goal: 'Verificar la condición de Cauchy uniforme para las sumas parciales $s_n=\\sum_{k\\le n}f_k$.', strategy: 'Acotar las colas de funciones por las colas numéricas de $\\sum M_n$, que no dependen de $x$.',
         steps: [
@@ -66,7 +67,7 @@ export const CONV_UNIFORME: Unit = {
           { claim: 'Luego $|s_m(x)-s_n(x)|<\\varepsilon$ para $m>n\\ge N$ y todo $x$: $(s_n)$ es uniformemente de Cauchy y converge uniformemente.', justification: 'Condición de Cauchy uniforme.', uses: ['u-cauchy'] },
         ], conclusion: 'Con el teorema anterior: si además cada $f_n$ es continua, la suma es continua. Es el criterio que se usa para series de Fourier con $\\sum|c_n|<\\infty$ ($M_n=|c_n|$, pues $|c_ne^{inx}|=|c_n|$).',
         pitfalls: ['No es necesario: $\\sum\\frac{(-1)^n}n$ (funciones constantes) converge uniformemente y $\\sum\\frac1n=\\infty$. Apostol lo señala para $\\sum\\frac{e^{inx}}n$ en $[\\delta,2\\pi-\\delta]$ (p. 281).'] },
-      refs: [AM('§9.6, teorema 9.6 (criterio M de Weierstrass)', '271', 'criterio M')] },
+      refs: [AM(['§9.6', 'teorema 9.6 (criterio M de Weierstrass)'], '271', 'criterio M')] },
     { id: 'u-serie-continua', kind: 'corolario', name: 'Suma de una serie uniformemente convergente de continuas', provenance: 'libro', statement: 'Si $\\sum f_n$ converge uniformemente a $f$ en $S$ y cada $f_n$ es continua en $c$, entonces $f$ es continua en $c$, y si $c$ es punto de acumulación: $\\lim_{x\\to c}\\sum_nf_n(x)=\\sum_n\\lim_{x\\to c}f_n(x)$.', hypotheses: ['convergencia uniforme de la serie', 'cada $f_n$ continua en $c$'], conclusion: 'la suma es continua; límite y suma se intercambian', uses: ['u-continuidad', 'u-serie'],
       proof: { goal: 'Aplicar el teorema de continuidad a las sumas parciales.', strategy: 'Una suma finita de continuas es continua.',
         steps: [
@@ -74,7 +75,7 @@ export const CONV_UNIFORME: Unit = {
           { claim: '$s_n\\to f$ uniformemente, luego $f$ es continua en $c$.', justification: 'El límite uniforme de continuas es continuo.', uses: ['u-continuidad'] },
           { claim: 'Si $c$ es de acumulación, $\\lim_{x\\to c}f(x)=f(c)=\\sum f_n(c)=\\sum\\lim_{x\\to c}f_n(x)$.', justification: 'Continuidad de $f$ y de cada $f_n$ en $c$.' },
         ], conclusion: 'Es el primer teorema de **intercambio de límites** del curso; la unidad siguiente trata los de integrales y derivadas.' },
-      refs: [AM('§9.6, teorema 9.7', '272', 'continuidad de la suma de una serie uniformemente convergente')] },
+      refs: [AM(['§9.6', 'teorema 9.7'], '272', 'continuidad de la suma de una serie uniformemente convergente')] },
     { id: 'u-dini', kind: 'teorema', name: 'Teorema de Dini (convergencia monótona ⇒ uniforme)', provenance: 'laboratorio', statement: 'Sean $f_n:[a,b]\\to\\mathbb R$ continuas con $f_n(x)\\le f_{n+1}(x)$ para todo $x$ y todo $n$, y $f_n\\to f$ puntualmente con $f$ continua. Entonces $f_n\\to f$ uniformemente en $[a,b]$.', hypotheses: ['$[a,b]$ compacto', '$f_n$ y $f$ continuas', 'monotonía en $n$'], conclusion: '$\\sup_{[a,b]}|f-f_n|\\to0$', uses: ['s-bw', 'c-secuencial'],
       proof: { goal: 'Suponer que la convergencia no es uniforme y llegar a un punto donde no hay convergencia.', strategy: 'Con $g_n=f-f_n\\ge0$, decreciente en $n$: un punto «malo» para cada $n$ tiene un punto de acumulación, y la monotonía transporta la cota inferior a todos los $g_m$ en ese punto.',
         steps: [
@@ -85,7 +86,7 @@ export const CONV_UNIFORME: Unit = {
           { claim: 'Entonces $g_m(x^*)\\ge\\varepsilon$ para todo $m$, en contra de $g_m(x^*)\\to0$.', justification: 'Paso 1.' },
         ], conclusion: 'La prueba sólo usa que toda sucesión de puntos tiene una subsucesión convergente dentro del dominio: vale en cualquier compacto de un espacio métrico.',
         pitfalls: ['Sin compacidad falla: $f_n(x)=-x^n$ crece hacia $0$ en $[0,1)$ sin convergencia uniforme.', 'Sin continuidad del límite falla: $f_n(x)=-x^n$ en $[0,1]$ crece hacia una función discontinua en $1$.', 'Sin monotonía falla: picos que se desplazan, $f_n(x)=nx\\,e^{-nx}$ en $[0,1]$, tienden a $0$ puntualmente con máximo $1/e$.'] },
-      refs: [AM('ejercicio 9.9', '302', 'teorema de Dini (versión decreciente en un compacto)', 'principal', 'Apostol lo plantea como ejercicio, con sucesión decreciente y un compacto cualquiera, guiado por el ejercicio 9.8.')] },
+      refs: [AM(['', 'ejercicio 9.9'], '302', 'teorema de Dini (versión decreciente en un compacto)', 'principal', 'Apostol lo plantea como ejercicio, con sucesión decreciente y un compacto cualquiera, guiado por el ejercicio 9.8.')] },
   ],
   examples: [
     { title: 'Un ejemplo uniforme por el supremo', level: 1, statement: 'Probar que $f_n(x)=\\frac{x}{n}$ converge uniformemente a $0$ en $[0,1]$ y no en $\\mathbb R$.', solution: ['En $[0,1]$: $\\sup|f_n|=\\frac1n\\to0$.', 'En $\\mathbb R$: $\\sup_{x\\in\\mathbb R}\\frac{|x|}n=\\infty$ para todo $n$ (con $x_n=n$, $f_n(x_n)=1$).', 'La convergencia es puntual en $\\mathbb R$ y uniforme en cada intervalo acotado.'], why: 'La uniformidad depende del conjunto $S$, como la continuidad uniforme.' },
@@ -158,9 +159,9 @@ export const CONV_UNIFORME: Unit = {
     '**Laboratorio:** la página de series de Fourier del sitio muestra el sobrepico de Gibbs; el «error máximo» que allí se mide es exactamente $\\|f-S_Nf\\|_\\infty$, y no tiende a $0$.',
   ],
   refs: [
-    AM('cap. 9, §9.1–9.7 (definición 9.1; teoremas 9.2, 9.3, 9.5, 9.6, 9.7)', '265–272', 'convergencia puntual y uniforme, continuidad, Cauchy, criterio M, ejemplos'),
-    { book: 'marsden', where: 'cap. 5 (§5.1–5.2)', covers: 'convergencia uniforme, criterio M de Weierstrass', verified: 'indice', role: 'complementaria', difference: 'Marsden presenta la convergencia uniforme ya como convergencia en el espacio de funciones continuas con la norma del supremo; numeración tomada del índice por OCR.' },
-    { book: 'apostol_calc', where: '§11.1–11.5', covers: 'primera lectura: convergencia puntual y uniforme, criterio M', verified: 'indice', role: 'complementaria' },
-    { book: 'spivak', where: 'capítulo «Convergencia uniforme y series de potencias»', covers: 'convergencia uniforme, continuidad, integración y derivación', verified: 'encabezados', role: 'complementaria' },
+    AM(['cap. 9, §9.1–9.7', 'definición 9.1; teoremas 9.2, 9.3, 9.5, 9.6, 9.7'], '265–272', 'convergencia puntual y uniforme, continuidad, Cauchy, criterio M, ejemplos'),
+    { book: 'marsden', section: 'cap. 5, §5.1–5.2', covers: 'convergencia uniforme, criterio M de Weierstrass', verified: 'indice', role: 'complementaria', difference: 'Marsden presenta la convergencia uniforme ya como convergencia en el espacio de funciones continuas con la norma del supremo; numeración tomada del índice por OCR.' },
+    { book: 'apostol_calc', section: '§11.1–11.5', covers: 'primera lectura: convergencia puntual y uniforme, criterio M', verified: 'indice', role: 'complementaria' },
+    { book: 'spivak', section: 'cap. «Convergencia uniforme y series de potencias»', covers: 'convergencia uniforme, continuidad, integración y derivación', verified: 'encabezados', role: 'complementaria' },
   ],
 };

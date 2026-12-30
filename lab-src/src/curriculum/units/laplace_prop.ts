@@ -1,7 +1,8 @@
 import type { Unit, Ref } from '../types';
+import { lugar, type Lugar } from '../types';
 
-const SC = (where: string, page: string, covers: string, role: Ref['role'] = 'principal', difference?: string): Ref => ({ book: 'schiff', where, page, covers, verified: 'texto', role, difference });
-const BO = (where: string, page: string, covers: string, role: Ref['role'] = 'complementaria', difference?: string): Ref => ({ book: 'boyce', where, page, covers, verified: 'texto', role, difference });
+const SC = (donde: Lugar, page: string, covers: string, role: Ref['role'] = 'principal', difference?: string): Ref => ({ book: 'schiff', ...lugar(donde), page, covers, verified: 'texto', role, difference });
+const BO = (donde: Lugar, page: string, covers: string, role: Ref['role'] = 'complementaria', difference?: string): Ref => ({ book: 'boyce', ...lugar(donde), page, covers, verified: 'texto', role, difference });
 const PC = 'Schiff y Boyce piden funciones continuas a trozos de orden exponencial; aquí basta convergencia absoluta de las transformadas (Tonelli).';
 
 export const LAPLACE_PROP: Unit = {
@@ -35,7 +36,7 @@ export const LAPLACE_PROP: Unit = {
           { claim: 'En particular $(f*g)(t)$ es finita c.t.p. y $e^{-xt}(f*g)$ es integrable.', justification: 'Paso 1.' },
           { claim: 'Con el integrando sin valores absolutos (y $e^{-st}=e^{-s\\tau}e^{-s(t-\\tau)}$), Fubini da $\\mathcal L[f*g](s)=F(s)G(s)$.', justification: 'Fubini; el módulo está acotado por el paso 1.', uses: ['fub-fubini'] },
         ], conclusion: 'La salida de un sistema LTI causal es $Y=HU$: multiplicar por la función de transferencia.' },
-      refs: [SC('§2.7, teorema 2.39', '92', 'teorema de convolución', 'principal', PC), BO('cap. 6, §6.6, teorema 6.6.1', '345', 'transformada de la convolución', 'complementaria', 'Boyce pide que las transformadas existan para s > a ≥ 0 y da la prueba con la región en cuña.')] },
+      refs: [SC(['§2.7', 'teorema 2.39'], '92', 'teorema de convolución', 'principal', PC), BO(['cap. 6, §6.6', 'teorema 6.6.1'], '345', 'transformada de la convolución', 'complementaria', 'Boyce pide que las transformadas existan para s > a ≥ 0 y da la prueba con la región en cuña.')] },
     { id: 'lp-integral', kind: 'corolario', name: 'Transformada de la integral', provenance: 'laboratorio', statement: 'Si $F$ converge absolutamente en $\\operatorname{Re}s=x>0$, entonces $\\mathcal L\\left[\\int_0^tf(\\tau)\\dd\\tau\\right](s)=\\frac{F(s)}s$ para $\\operatorname{Re}s\\ge x$.', hypotheses: ['$x>0$'], conclusion: '$\\mathcal L[\\int_0^tf]=F/s$', uses: ['lp-convolucion'],
       proof: { goal: 'Es la convolución con la función $1$.', strategy: '$\\mathcal L[1]=\\frac1s$.',
         steps: [
@@ -48,7 +49,7 @@ export const LAPLACE_PROP: Unit = {
           { claim: '$\\int_{nT}^{(n+1)T}e^{-st}f(t)\\dd t=e^{-nsT}\\int_0^Te^{-st}f(t)\\dd t$.', justification: 'Cambio $t\\mapsto t+nT$ y periodicidad.' },
           { claim: '$F(s)=\\sum_{n\\ge0}e^{-nsT}F_T(s)=\\frac{F_T(s)}{1-e^{-sT}}$, pues $|e^{-sT}|<1$.', justification: 'Serie geométrica (la convergencia absoluta permite sumar por períodos).', uses: ['se-geometrica'] },
         ], conclusion: 'Los ceros de $1-e^{-sT}$, $s=\\frac{2\\pi ik}T$, son los candidatos a polos: las frecuencias de la serie de Fourier.' },
-      refs: [SC('§2.2, teorema 2.4', '47', 'transformada de funciones periódicas')] },
+      refs: [SC(['§2.2', 'teorema 2.4'], '47', 'transformada de funciones periódicas')] },
     { id: 'lp-delta', kind: 'proposicion', name: 'Impulsos: L[δ_a] = e^{−as}', provenance: 'laboratorio', statement: 'Para $a\\ge0$ se define $\\mathcal L[\\delta_a](s)=e^{-as}$ (la acción de $\\delta_a$ sobre $e^{-st}$). Es coherente con la regla de la derivada aplicada a $u_a$ ($u_a\'=\\delta_a$ en sentido distribucional), con los límites de pulsos de área $1$, $\\mathcal L\\left[\\frac1\\varepsilon\\mathbf 1_{[a,a+\\varepsilon]}\\right]\\to e^{-as}$, y con la respuesta de un sistema a pulsos cortos: si $h$ es continua y $p_\\varepsilon=\\frac1\\varepsilon\\mathbf 1_{[0,\\varepsilon]}$, entonces $(h*p_\\varepsilon)(t)\\to h(t)$ para cada $t>0$ (la versión demostrada de «$h*\\delta=h$»).', hypotheses: ['$a\\ge0$'], conclusion: '$\\mathcal L[\\delta_a]=e^{-as}$', uses: ['dist-saltos', 'ld-reglas', 'dist-debil'],
       proof: { goal: 'Comprobar las tres coherencias.', strategy: 'Cálculo directo.',
         steps: [
@@ -56,7 +57,7 @@ export const LAPLACE_PROP: Unit = {
           { claim: '$\\mathcal L\\left[\\frac1\\varepsilon\\mathbf 1_{[a,a+\\varepsilon]}\\right]=e^{-as}\\frac{1-e^{-\\varepsilon s}}{\\varepsilon s}\\to e^{-as}$ cuando $\\varepsilon\\to0$.', justification: 'Cálculo directo; los pulsos tienden a $\\delta_a$ débilmente.', uses: ['dist-debil'] },
           { claim: 'Con $a=0$, $\\mathcal L[\\delta]=1$, y «$H\\cdot\\mathcal L[\\delta]=H$» dice formalmente que la respuesta al impulso es $h=\\mathcal L^{-1}H$. Lo que se demuestra es la versión con pulsos: para $t>0$ y $\\varepsilon<t$, $(h*p_\\varepsilon)(t)=\\frac1\\varepsilon\\int_{t-\\varepsilon}^th(\\tau)\\dd\\tau\\to h(t)$.', justification: 'Definición de la convolución causal; la media de una función continua en un intervalo que se encoge tiende a su valor (teorema del valor medio integral, o la continuidad directamente). El teorema de convolución para distribuciones no se demuestra en el laboratorio: aquí sólo se usa como notación.', uses: ['ri-tfc1'] },
         ], conclusion: 'Así se justifica el «impulso unitario» de la página de sistemas. Con $a=0$ hay que precisar que $\\delta$ está «dentro» de $[0,\\infty)$ (convención $0^-$).' },
-      refs: [SC('§2.5', '74–87', 'operador de Dirac mediante la integral de Riemann–Stieltjes', 'principal', 'Schiff da una teoría rigurosa de δ con la integral de Riemann–Stieltjes; aquí se usa la teoría de distribuciones de la unidad correspondiente.'), { book: 'boyce', where: 'cap. 6, §6.5', page: '339–343', covers: 'funciones impulso', verified: 'indice', role: 'complementaria' }] },
+      refs: [SC('§2.5', '74–87', 'operador de Dirac mediante la integral de Riemann–Stieltjes', 'principal', 'Schiff da una teoría rigurosa de δ con la integral de Riemann–Stieltjes; aquí se usa la teoría de distribuciones de la unidad correspondiente.'), { book: 'boyce', section: 'cap. 6, §6.5', page: '339–343', covers: 'funciones impulso', verified: 'indice', role: 'complementaria' }] },
     { id: 'lp-valores', kind: 'teorema', name: 'Teoremas del valor inicial y del valor final', provenance: 'libro', statement: '**Inicial:** si $f$ es localmente integrable con $F$ absolutamente convergente en algún punto y $f(0^+)$ existe, entonces $\\lim_{s\\to+\\infty}sF(s)=f(0^+)$. **Final:** si $f$ es continua, $f\'$ continua a trozos e integrable en $[0,\\infty)$ (por tanto existe $f(\\infty)=\\lim_{t\\to\\infty}f(t)$), entonces $\\lim_{s\\to0^+}sF(s)=f(\\infty)$.', hypotheses: ['inicial: existe $f(0^+)$', 'final: $f\'\\in L^1(0,\\infty)$'], conclusion: 'valores límite desde $F$', uses: ['cl-dominada-thm', 'ld-reglas'],
       proof: { goal: 'Inicial: cambio de escala; final: regla de la derivada en $s\\to0$.', strategy: 'Convergencia dominada en ambos casos.',
         steps: [
@@ -64,7 +65,7 @@ export const LAPLACE_PROP: Unit = {
           { claim: 'Final: $sF(s)-f(0)=\\int_0^\\infty e^{-st}f\'(t)\\dd t$ para $s>0$ (regla de la derivada).', justification: 'Regla de la derivada (c): $f$ es continua y tiene límite en $\\infty$, luego está acotada (orden exponencial $0$), y $f\'$ es continua a trozos.', uses: ['ld-reglas'] },
           { claim: 'Cuando $s\\to0^+$, $e^{-st}f\'\\to f\'$ con dominante $|f\'|\\in L^1$: el límite es $\\int_0^\\infty f\'=f(\\infty)-f(0)$.', justification: 'Convergencia dominada.', uses: ['cl-dominada-thm'] },
         ], conclusion: 'El valor final **no** vale si $f(\\infty)$ no existe: para $f=\\sin t$, $sF(s)=\\frac s{s^2+1}\\to0$, pero $\\sin t$ no tiene límite (contraejemplo). Regla práctica **para $F$ racional**: si todos los polos de $sF(s)$ están en $\\operatorname{Re}s<0$, $f$ es una suma de exponenciales que decaen más una constante, y el teorema se aplica.' },
-      refs: [SC('§2.6, teoremas 2.34 y 2.36', '88–89', 'teoremas del valor inicial y del valor terminal', 'principal', 'Schiff pide las hipótesis del teorema de la derivada (y la existencia de lím f para el valor final); aquí, para el final, se pide f′ ∈ L¹, que implica la existencia del límite.')] },
+      refs: [SC(['§2.6', 'teoremas 2.34 y 2.36'], '88–89', 'teoremas del valor inicial y del valor terminal', 'principal', 'Schiff pide las hipótesis del teorema de la derivada (y la existencia de lím f para el valor final); aquí, para el final, se pide f′ ∈ L¹, que implica la existencia del límite.')] },
     { id: 'lp-series', kind: 'teorema', name: 'Transformación de series término a término', provenance: 'libro', statement: 'Si $f(t)=\\sum_{n\\ge0}a_nt^n$ para $t\\ge0$, con $|a_n|\\le\\frac{K\\alpha^n}{n!}$, entonces $F(s)=\\sum_{n\\ge0}\\frac{a_nn!}{s^{n+1}}$ para $\\operatorname{Re}s>\\alpha$.', hypotheses: ['$|a_n|\\le K\\alpha^n/n!$'], conclusion: 'transformación término a término', uses: ['fub-tonelli', 'i-serie-integral'],
       proof: { goal: 'Justificar el intercambio serie–integral.', strategy: 'Tonelli con la serie de los módulos.',
         steps: [
@@ -72,7 +73,7 @@ export const LAPLACE_PROP: Unit = {
           { claim: 'Para $\\operatorname{Re}s=x>\\alpha$: $\\int_0^\\infty e^{-xt}\\sum_n|a_n|t^n\\dd t\\le\\frac K{x-\\alpha}<\\infty$, luego se puede integrar término a término.', justification: 'Tonelli (o convergencia dominada para series).', uses: ['fub-tonelli', 'i-serie-integral'] },
           { claim: '$\\mathcal L[t^n]=\\frac{n!}{s^{n+1}}$.', justification: 'Unidad anterior.' },
         ], conclusion: 'Sin la cota, falla: $e^{-t^2}=\\sum\\frac{(-1)^nt^{2n}}{n!}$ da la serie $\\sum\\frac{(-1)^n(2n)!}{n!s^{2n+1}}$, divergente para todo $s$.' },
-      refs: [SC('§1.6, teorema 1.18', '18', 'transformación término a término bajo |aₙ| ≤ Kαⁿ/n!')] },
+      refs: [SC(['§1.6', 'teorema 1.18'], '18', 'transformación término a término bajo |aₙ| ≤ Kαⁿ/n!')] },
   ],
   examples: [
     { title: 'Convolución de exponenciales', level: 1, statement: 'Calcular $e^{-t}*e^{-2t}$ directamente y con Laplace.', solution: ['$\\int_0^te^{-\\tau}e^{-2(t-\\tau)}\\dd\\tau=e^{-2t}(e^t-1)=e^{-t}-e^{-2t}$.', 'Laplace: $\\frac1{(s+1)(s+2)}$, cuya inversa es la misma.'], why: 'El teorema en el caso más simple.' },
@@ -145,6 +146,6 @@ export const LAPLACE_PROP: Unit = {
   ],
   refs: [
     SC('§1.6, §2.2, §2.5–2.7', '16–23, 47–52, 74–103', 'propiedades, periódicas, Dirac, valores asintóticos y convolución', 'principal', PC),
-    { book: 'boyce', where: 'cap. 6, §6.3–6.6', page: '327–352', covers: 'funciones escalón, forzamientos discontinuos, impulsos y convolución (§6.6 leído por OCR; el resto, por el índice)', verified: 'indice', role: 'complementaria' },
+    { book: 'boyce', section: 'cap. 6, §6.3–6.6', page: '327–352', covers: 'funciones escalón, forzamientos discontinuos, impulsos y convolución (§6.6 leído por OCR; el resto, por el índice)', verified: 'indice', role: 'complementaria' },
   ],
 };

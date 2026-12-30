@@ -141,6 +141,9 @@ for u in CUR['units']:
     hab = '\n'.join(f'- {enlace(t_unidad(UNIDADES[d]))}' for d in dependientes[u['id']]) or '- (ninguna unidad depende de esta)'
     defs = '\n'.join(f'- {enlace(t_def(d))}' for d in u['definitions']) or '- (sin definiciones propias)'
     res = '\n'.join(f'- {md(t["name"])} — {ESTADO_ES.get(t["status"], t["status"])}' + (' · en Mathlib' if t['formal'] == 'mathlib' else ' · Mathlib, otra versión' if t['formal'] == 'mathlib-parcial' else '') + (f' · {rotulo(t["convention"])}' if t['convention'] else '') for t in u['theorems'])
+    ESTADO_AB = {'abierto': 'abierto', 'anunciado': 'demostración anunciada, sin comprobación independiente conocida'}
+    abiertos = ''.join(f'\n\n### {md(o["title"])}\n{md(o["statement"])}\n\n**Qué se sabe.** {md(o["known"])}\n\n**Estado ({"-".join(reversed(o["status"]["checked"].split("-")))}): {ESTADO_AB[o["status"]["state"]]}.** {md(o["status"]["note"])}' for o in u['openProblems'])
+    if abiertos: abiertos = '\n\n## Problemas abiertos' + abiertos
     libs = libros_de(rs)
     cuerpo = f'''# {u["title"]}
 
@@ -160,7 +163,7 @@ for u in CUR['units']:
 {defs}
 
 ## Resultados
-{res}
+{res}{abiertos}
 
 ## Libros que la cubren
 {chr(10).join(f"- {enlace(t_libro(b))}" for b in libs) or "- (sólo fuentes externas)"}
@@ -175,11 +178,13 @@ Verificación de las referencias: {verif_resumen(rs)}.'''
     filas = []
     def fila(dueno, r):
         libro = enlace(t_libro(r['book'])) if r['book'] != 'externa' else celda((r.get('citation') or '').split(',')[0])
-        filas.append(f'| {celda(dueno)} | {libro} | {celda(r["where"])} | {r.get("page") or "—"} | {r["verified"]} | {r.get("support") or "—"} |')
+        filas.append(f'| {celda(dueno)} | {libro} | {celda(r["section"] or "—")} | {celda(r["result"] or "—")} | {r.get("page") or "—"} | {r["verified"]} | {r.get("support") or "—"} |')
     for r in list(u['refs']) + list(c['refs']): fila('unidad', r)
     for t in u['theorems']:
         for r in t['refs']: fila(t['name'], r)
-    tabla = '| Resultado | Fuente | Sección | Página | Verificación | Apoyo |\n|---|---|---|---|---|---|\n' + '\n'.join(filas)
+    for o in u['openProblems']:
+        for r in o['refs']: fila(o['title'], r)
+    tabla = '| En el laboratorio | Fuente | Sección | Resultado citado | Página | Verificación | Apoyo |\n|---|---|---|---|---|---|---|\n' + '\n'.join(filas)
     cuerpo = f'# {t_citas(u)}\n\nUnidad: {enlace(t_unidad(u))}\n\n{tabla}\n\n«Verificación» dice dónde se comprobó la cita (texto del PDF, índice, encabezados o fuente externa); «apoyo», qué hace la fuente con el enunciado (demuestra, deriva, enuncia, menciona, define, ejercicio).'
     poner(f'05 Bibliografía/Citas por unidad/{nombre(t_citas(u))}.md', nota({'tipo': 'citas', 'bloque': u['block'], 'unidad': u['id'], 'verificación': verif_resumen(rs), 'tags': ['fl/citas']}, cuerpo))
 
@@ -235,8 +240,13 @@ for bid, b in LIBROS.items():
 # ---------------------------------------------------------------- 05 Artículos (fuentes externas)
 for key, txt in CUR['external'].items():
     titulo = limpio(txt.split(',')[0] + ' — ' + key)
-    cuerpo = f'# {txt.split(",")[0]} ({key})\n\n{md(txt)}\n\n- **Estado:** externa, no comprobada contra el texto.\n- **DOI:** sin verificar.'
-    poner(f'05 Bibliografía/Artículos/{nombre(titulo)}.md', nota({'tipo': 'fuente externa', 'verificación': 'externa no comprobada', 'estado': 'sin DOI', 'tags': ['fl/externa']}, cuerpo))
+    r = CUR['externalRecords'].get(key)
+    if r:
+        enl = f'[{r["doi"]}](https://doi.org/{r["doi"]})' if r.get('doi') else f'no tiene en el registro; [ver la ficha]({r["url"]})'
+        ficha = f'- **Ficha:** comprobada en {r["registro"]} ({r["fecha"]}).\n- **DOI:** {enl}'
+    else: ficha = '- **Ficha:** sin comprobar.\n- **DOI:** sin verificar.'
+    cuerpo = f'# {txt.split(",")[0]} ({key})\n\n{md(txt)}\n\n{ficha}\n- **Contenido:** no leído; lo que el sitio le atribuye no está comprobado contra el texto.'
+    poner(f'05 Bibliografía/Artículos/{nombre(titulo)}.md', nota({'tipo': 'fuente externa', 'verificación': 'externa: contenido no leído', 'estado': 'ficha comprobada' if r else 'ficha sin comprobar', 'tags': ['fl/externa']}, cuerpo))
 
 # ---------------------------------------------------------------- 05 bibliografia.bib (copia de la del repo)
 NOTAS['05 Bibliografía/bibliografia.bib'] = open(os.path.join(AQUI, '..', '..', 'bibliografia.bib'), encoding='utf8').read()
@@ -246,10 +256,10 @@ TRANSF = [
     ('Series de Fourier', 'series.html', ['fourier_l2', 'nucleos', 'densidad', 'hilbert']),
     ('Transformada de Fourier', 'fourier.html', ['transformada_l1', 'plancherel', 'distribuciones', 'dft', 'muestreo']),
     ('Transformada de Laplace', 'laplace.html', ['laplace_def', 'laplace_prop', 'laplace_edo', 'bromwich']),
-    ('Transformada Z', 'transformada-z.html', []),
+    ('Transformada Z', 'transformada-z.html', ['transformada_z']),
 ]
 for titulo, pagina, us in TRANSF:
-    lista = '\n'.join(f'- {enlace(t_unidad(UNIDADES[x]))}' for x in us) or '- El laboratorio todavía no tiene una unidad propia de la transformada Z.'
+    lista = '\n'.join(f'- {enlace(t_unidad(UNIDADES[x]))}' for x in us)
     cuerpo = f'# {titulo}\n\n- **Página del sitio:** [{pagina}]({SITIO}{pagina})\n- **Convenciones:** {enlace("Convenciones de Fourier")}\n\n## Unidades del laboratorio\n{lista}'
     poner(f'02 Transformadas/{nombre(titulo)}.md', nota({'tipo': 'transformada', 'url': SITIO + pagina, 'tags': ['fl/transformada']}, cuerpo))
 

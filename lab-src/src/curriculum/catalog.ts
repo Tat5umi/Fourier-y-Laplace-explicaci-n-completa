@@ -159,27 +159,71 @@ export const EXTERNAL = {
   folland: 'G. B. Folland, *Real Analysis: Modern Techniques and Their Applications*, 2.ª ed., Wiley, 1999',
   kreyszigFA: 'E. Kreyszig, *Introductory Functional Analysis with Applications*, Wiley, 1978',
   brezis: 'H. Brezis, *Functional Analysis, Sobolev Spaces and Partial Differential Equations*, Springer, 2011',
-  mallat: 'S. Mallat, *A Wavelet Tour of Signal Processing*, Academic Press',
-  welch: 'P. D. Welch, "The use of fast Fourier transform for the estimation of power spectra", *IEEE Trans. Audio Electroacoust.* 15(2), 70–73, 1967',
-  carleson: 'L. Carleson, "On convergence and growth of partial sums of Fourier series", *Acta Mathematica* 116, 135–157, 1966',
-  kolmogorov: 'A. Kolmogoroff, "Une série de Fourier–Lebesgue divergente partout", *C. R. Acad. Sci. Paris* 183, 1327–1328, 1926',
-  riesz: 'M. Riesz, "Sur les fonctions conjuguées", *Mathematische Zeitschrift* 27, 218–244, 1928',
+  mallat: 'S. Mallat, *A Wavelet Tour of Signal Processing: The Sparse Way*, 3.ª ed., Academic Press, 2009',
+  welch: 'P. D. Welch, «The use of fast Fourier transform for the estimation of power spectra», *IEEE Trans. Audio Electroacoust.* 15(2), 70–73, 1967',
+  carleson: 'L. Carleson, «On convergence and growth of partial sums of Fourier series», *Acta Mathematica* 116, 135–157, 1966',
+  kolmogorov: 'A. Kolmogoroff, «Une série de Fourier–Lebesgue divergente partout», *C. R. Acad. Sci. Paris* 183, p. 1327 y ss., 1926',
+  riesz: 'M. Riesz, «Sur les fonctions conjuguées», *Mathematische Zeitschrift* 27, 218–244, 1928',
   paleyWiener: 'R. E. A. C. Paley y N. Wiener, *Fourier Transforms in the Complex Domain*, AMS Colloquium Publications 19, 1934 (teorema XII)',
-  mercer: 'J. Mercer, "Functions of positive and negative type, and their connection with the theory of integral equations", *Phil. Trans. R. Soc. A* 209, 415–446, 1909',
-  daubechies: 'I. Daubechies, "Orthonormal bases of compactly supported wavelets", *Comm. Pure Appl. Math.* 41(7), 909–996, 1988',
-  tychonoff: 'A. Tychonoff, "Théorèmes d\'unicité pour l\'équation de la chaleur", *Mat. Sbornik* 42(2), 199–216, 1935',
-  nitsche: 'J. Nitsche, "Ein Kriterium für die Quasi-Optimalität des Ritzschen Verfahrens", *Numer. Math.* 11, 346–348, 1968',
-  markusYamabe: 'L. Markus y H. Yamabe, "Global stability criteria for differential systems", *Osaka Math. J.* 12(2), 305–317, 1960',
-  gaver: 'D. P. Gaver, "Observing stochastic processes, and approximate transform inversion", *Operations Research* 14(3), 444–459, 1966',
-  stehfest: 'H. Stehfest, "Algorithm 368: Numerical inversion of Laplace transforms", *Communications of the ACM* 13(1), 47–49, 1970',
-  kuznetsov: 'A. Kuznetsov, "On the convergence of the Gaver–Stehfest algorithm", *SIAM J. Numer. Anal.* 51(6), 2984–2998, 2013',
-  talbot: 'A. Talbot, "The accurate numerical inversion of Laplace transforms", *IMA J. Appl. Math.* 23(1), 97, 1979',
-  abateValko: 'J. Abate y P. P. Valkó, "Multi-precision Laplace transform inversion", *Int. J. Numer. Meth. Engng.* 60, 979–993, 2004',
-  abateWhitt: 'J. Abate y W. Whitt, "A unified framework for numerically inverting Laplace transforms", *INFORMS J. Computing* 18(4), 408–421, 2006',
+  mercer: 'J. Mercer, «Functions of positive and negative type, and their connection with the theory of integral equations», *Phil. Trans. R. Soc. A* 209, 415–446, 1909',
+  daubechies: 'I. Daubechies, «Orthonormal bases of compactly supported wavelets», *Comm. Pure Appl. Math.* 41(7), 909–996, 1988',
+  tychonoff: 'A. Tychonoff, «Théorèmes d\'unicité pour l\'équation de la chaleur», *Mat. Sbornik* 42(2), 199–216, 1935',
+  nitsche: 'J. Nitsche, «Ein Kriterium für die Quasi-Optimalität des Ritzschen Verfahrens», *Numer. Math.* 11, 346–348, 1968',
+  markusYamabe: 'L. Markus y H. Yamabe, «Global stability criteria for differential systems», *Osaka Math. J.* 12(2), 305–317, 1960',
+  gaver: 'D. P. Gaver, «Observing stochastic processes, and approximate transform inversion», *Operations Research* 14(3), 444–459, 1966',
+  stehfest: 'H. Stehfest, «Algorithm 368: Numerical inversion of Laplace transforms», *Communications of the ACM* 13(1), 47–49, 1970',
+  kuznetsov: 'A. Kuznetsov, «On the convergence of the Gaver–Stehfest algorithm», *SIAM J. Numer. Anal.* 51(6), 2984–2998, 2013',
+  talbot: 'A. Talbot, «The accurate numerical inversion of Laplace transforms», *IMA J. Appl. Math.* 23(1), 97–120, 1979',
+  abateValko: 'J. Abate y P. P. Valkó, «Multi-precision Laplace transform inversion», *Int. J. Numer. Meth. Engng.* 60, 979–993, 2004',
+  abateWhitt: 'J. Abate y W. Whitt, «A unified framework for numerically inverting Laplace transforms», *INFORMS J. Computing* 18(4), 408–421, 2006',
   brennerScott: 'S. C. Brenner y L. R. Scott, *The Mathematical Theory of Finite Element Methods*, 3.ª ed., Springer, 2008',
-  ashurov: 'R. Ashurov, "Generalized localization for spherical partial sums of multiple Fourier series", arXiv:1901.03028, 2019',
-  taoRestriction: 'T. Tao, "Recent progress on the restriction conjecture", arXiv:math/0311181, 2003',
-  wuBR: 'S. Wu, "On the Bochner–Riesz operator in ℝ³", arXiv:2008.13043, 2020',
-  wangWu: 'H. Wang y S. Wu, "Restriction estimates using decoupling theorems and two-ends Furstenberg inequalities", arXiv:2411.08871, 2024',
+  ashurov: 'R. Ashurov, «Generalized localization for spherical partial sums of multiple Fourier series», arXiv:1901.03028, 2019',
+  taoRestriction: 'T. Tao, «Recent progress on the restriction conjecture», arXiv:math/0311181, 2003',
+  wuBR: 'S. Wu, «On the Bochner–Riesz operator in ℝ³», *J. Anal. Math.* 149, 677–718, 2023 (arXiv:2008.13043)',
+  wangWu: 'H. Wang y S. Wu, «Restriction estimates using decoupling theorems and two-ends Furstenberg inequalities», arXiv:2411.08871, 2024',
+  openaiSuavizado: 'OpenAI, «Local smoothing for the Euclidean wave equation», preprint sin revisión por pares, 25 de octubre de 2026',
   coddington: 'E. A. Coddington y N. Levinson, *Theory of Ordinary Differential Equations*, McGraw-Hill, 1955',
 };
+
+/**
+ * Fuentes externas cuyos datos (autor, revista, volumen, páginas, año) se cotejaron con un registro bibliográfico.
+ * Es una comprobación de la ficha, no del contenido: ninguna de estas obras se leyó, y sus referencias siguen siendo `externa`.
+ * La que no está aquí se anuncia como «ficha sin comprobar». El DOI sólo se pone si lo da el registro.
+ * Falta kolmogorov: las bibliografías no coinciden en la página final (1328 o 1329), y por eso la cita sólo da la inicial.
+ */
+export interface ExternalRecord { registro: string; doi?: string; url?: string; fecha: string }
+export const EXTERNAL_RECORDS: Partial<Record<keyof typeof EXTERNAL, ExternalRecord>> = {
+  welch: { registro: 'Crossref', doi: '10.1109/TAU.1967.1161901', fecha: '2026-12-30' },
+  carleson: { registro: 'Crossref', doi: '10.1007/BF02392815', fecha: '2026-12-30' },
+  riesz: { registro: 'Crossref', doi: '10.1007/BF01171098', fecha: '2026-12-30' },
+  talbot: { registro: 'Crossref', doi: '10.1093/imamat/23.1.97', fecha: '2026-12-30' },
+  abateValko: { registro: 'Crossref', doi: '10.1002/nme.995', fecha: '2026-12-30' },
+  brezis: { registro: 'Crossref', doi: '10.1007/978-0-387-70914-7', fecha: '2026-12-30' },
+  kuznetsov: { registro: 'catálogo de la red de bibliotecas de Baviera (BVB)', doi: '10.1137/13091974X', fecha: '2026-12-30' },
+  daubechies: { registro: 'Scholars@Duke', doi: '10.1002/cpa.3160410705', fecha: '2026-12-30' },
+  markusYamabe: { registro: 'repositorio de la Universidad de Osaka', doi: '10.18910/9397', fecha: '2026-12-30' },
+  tychonoff: { registro: 'Math-Net.Ru', url: 'https://www.mathnet.ru/eng/sm6410', fecha: '2026-12-30' },
+  mercer: { registro: 'Crossref', doi: '10.1098/rsta.1909.0016', fecha: '2026-12-30' },
+  nitsche: { registro: 'Springer', doi: '10.1007/BF02166687', fecha: '2026-12-30' },
+  gaver: { registro: 'RePEc', doi: '10.1287/opre.14.3.444', fecha: '2026-12-30' },
+  stehfest: { registro: 'Scilit', doi: '10.1145/361953.361969', fecha: '2026-12-30' },
+  abateWhitt: { registro: 'INFORMS (título y DOI; volumen y páginas, por bibliografías posteriores)', doi: '10.1287/ijoc.1050.0137', fecha: '2026-12-30' },
+  brennerScott: { registro: 'Springer', doi: '10.1007/978-0-387-75934-0', fecha: '2026-12-30' },
+  folland: { registro: 'Biblioteca de la Universidad Estatal de Míchigan', url: 'https://catalog.lib.msu.edu/Record/folio.in00004816521/Versions', fecha: '2026-12-30' },
+  kreyszigFA: { registro: 'Biblioteca del KIT', url: 'https://katalog.bibliothek.kit.edu/bib/2799', fecha: '2026-12-30' },
+  mallat: { registro: 'WorldCat', url: 'https://search.worldcat.org/title/A-wavelet-tour-of-signal-processing-:-the-sparse-way/oclc/318651581', fecha: '2026-12-30' },
+  paleyWiener: { registro: 'Biblioteca de la Universidad Nacional del Sur', url: 'https://catalogo.uns.edu.ar/vufind/Record/MAT.inmabb001207/Similar', fecha: '2026-12-30' },
+  openaiSuavizado: { registro: 'anuncio de OpenAI', url: 'https://openai.com/index/building-scientific-understanding-with-academic-communities/', fecha: '2026-12-30' },
+  coddington: { registro: 'Biblioteca de la Universidad de Carolina del Este', url: 'https://lib.ecu.edu/catalog-preview/catalog/398406', fecha: '2026-12-30' },
+  ashurov: { registro: 'arXiv', url: 'https://arxiv.org/pdf/1901.03028', fecha: '2026-12-30' },
+  taoRestriction: { registro: 'arXiv', url: 'https://arxiv.org/abs/math/0311181', fecha: '2026-12-30' },
+  wuBR: { registro: 'arXiv y Springer', doi: '10.1007/s11854-022-0263-y', fecha: '2026-12-30' },
+  wangWu: { registro: 'arXiv', url: 'https://arxiv.org/abs/2411.08871', fecha: '2026-12-30' },
+};
+/** Dirección del registro: el DOI si lo hay. */
+export const externalUrl = (r: ExternalRecord): string => (r.doi ? `https://doi.org/${r.doi}` : r.url!);
+/** Registro de una cita externa a partir de su texto. */
+export function externalRecord(citation: string | undefined): ExternalRecord | undefined {
+  const k = (Object.keys(EXTERNAL) as (keyof typeof EXTERNAL)[]).find((x) => EXTERNAL[x] === citation);
+  return k && EXTERNAL_RECORDS[k];
+}

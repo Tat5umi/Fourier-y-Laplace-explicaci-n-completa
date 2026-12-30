@@ -939,7 +939,7 @@ export interface SLProblem { id: string; label: string; tex: string; p: (x: numb
 const A0 = -2, AL = 3;
 export const SL_PROBLEMS: SLProblem[] = [
   { id: 'dirichlet', label: "−y″ = λy, Dirichlet", tex: "-y''=\\lambda y,\\ y(0)=y(1)=0", p: () => 1, q: () => 0, r: () => 1, init: [0, 1], bc1: (y) => y, exact: (n) => (n * Math.PI) ** 2, note: 'λₙ = n²π²; autofunciones sen nπx.' },
-  { id: 'robin', label: "−y″ = λy, Robin a₀ = −2, a_l = 3", tex: "-y''=\\lambda y,\\ y'(0)-a_0y(0)=0,\\ y'(1)+a_ly(1)=0,\\ a_0=-2,\\ a_l=3", p: () => 1, q: () => 0, r: () => 1, init: [1, A0], bc1: (y, py) => py + AL * y, note: 'Strauss §4.3: con a₀ < 0, a_l > −a₀ y a₀ + a_l < −a₀a_l·l hay exactamente un autovalor negativo.' },
+  { id: 'robin', label: "−y″ = λy, Robin a₀ = −2, a_l = 3", tex: "-y''=\\lambda y,\\ y'(0)-a_0y(0)=0,\\ y'(1)+a_ly(1)=0,\\ a_0=-2,\\ a_l=3", p: () => 1, q: () => 0, r: () => 1, init: [1, A0], bc1: (y, py) => py + AL * y, note: 'Strauss §4.3: con $a_0<0$, $a_l>-a_0$ y $a_0+a_l<-a_0a_l\\,l$ hay exactamente un autovalor negativo.' },
   { id: 'variable', label: "−((1+x)y′)′ = λy, Dirichlet", tex: "-((1+x)y')'=\\lambda y,\\ y(0)=y(1)=0", p: (x) => 1 + x, q: () => 0, r: () => 1, init: [0, 1], bc1: (y) => y, note: 'Sin fórmula cerrada (funciones de Bessel). Asintótica de Liouville: λₙ ≈ (nπ / ∫√(r/p))², con ∫√(r/p) = 2(√2 − 1).' },
 ];
 /** Integra (y, py)′ = (py/p, (q − λr)y) con RK4; devuelve la trayectoria. */

@@ -3,12 +3,16 @@ import { describe, expect, it } from 'vitest';
 import katex from 'katex';
 import common from '../../assets/common.js?raw';
 import fuentes from '../../assets/fuentes.css?raw';
+import hojaKatex from '../../assets/katex/katex.min.css?raw';
 import indiceLab from '../index.html?raw';
 import generar from '../../tools/obsidian/generar.py?raw';
 import { MACROS } from '../src/ui/macros';
 import { UNITS } from '../src/curriculum';
 import { TEMPLATES, generate } from '../src/curriculum/exam';
 import { compileReal, compileComplex } from '../src/core/expr';
+import { coma, comaTex, entero } from '../src/core/formato';
+import { EXTERNAL } from '../src/curriculum/catalog';
+import * as REFS from '../src/content/refs';
 import { laplaceSym } from '../src/symbolic/symbolic';
 
 const PAGINAS = import.meta.glob('../../*.html', { query: '?raw', import: 'default', eager: true }) as Record<string, string>;
@@ -37,10 +41,12 @@ describe('tipografía común', () => {
     const bloque = generar.match(/\nMACROS = \{([\s\S]*?)\}\n/)![1];
     expect(Object.fromEntries([...bloque.matchAll(/r'([^']+)': r'([^']+)'/g)].map((x) => [x[1], x[2]]))).toEqual(MACROS);
   });
-  it('las páginas cargan la versión de KaTeX instalada en el laboratorio', () => {
-    const v = Object.entries(PAGINAS).flatMap(([p, h]) => [...h.matchAll(/katex@([\d.]+)/g)].map((m) => `${p}:${m[1]}`));
-    expect(v.length).toBeGreaterThanOrEqual(27);
-    expect(v.filter((x) => !x.endsWith(':' + katex.version))).toEqual([]);
+  it('KaTeX está en el repo, en la misma versión que el laboratorio, y ninguna página pide nada a otro servidor', () => {
+    expect(hojaKatex).toContain(`KaTeX ${katex.version},`);
+    for (const [p, h] of Object.entries(PAGINAS)) {
+      for (const f of ['katex.min.css', 'katex.min.js', 'auto-render.min.js']) expect(h, p).toContain(`"assets/katex/${f}"`);
+      expect([...h.matchAll(/<(?:script|link|img|iframe)[^>]*(?:src|href)="(https?:[^"]*)"/g)].map((m) => m[1]), p).toEqual([]);
+    }
   });
   it('las fuentes de lectura están en el repo: ninguna página las pide a otro servidor', () => {
     for (const [p, h] of [...Object.entries(PAGINAS), ['lab-src/index.html', indiceLab]]) {
@@ -56,6 +62,37 @@ describe('tipografía común', () => {
   it('los archivos de fuentes son los de los paquetes de npm, sin modificar', async () => {
     const orig = Object.fromEntries(Object.entries(PAQUETE).map(([r, f]) => [r.split('/').pop()!, f]));
     for (const [r, datos] of Object.entries(ALOJADAS)) { const n = r.split('/').pop()!; expect(datos.length, n).toBeGreaterThan(1000); expect((await orig[n]()) === datos, n).toBe(true); }
+  });
+  it('las páginas usan comillas «» y coma decimal; en el código y las fórmulas fuente el decimal lleva punto', () => {
+    const malos: string[] = [];
+    for (const [p, h] of Object.entries(PAGINAS)) {
+      const texto = h.replace(/<(script|style|pre|code)\b[\s\S]*?<\/\1>|<!--[\s\S]*?-->/g, '').replace(/<[^>]*>/g, '');
+      for (const m of texto.matchAll(/.{0,20}["“”].{0,20}/g)) malos.push(`${p}: ${m[0]}`);
+      expect((texto.match(/«/g) ?? []).length, p).toBe((texto.match(/»/g) ?? []).length);
+      // Un número con toFixed que se muestra fuera de una fórmula pasa por coma().
+      for (const m of h.matchAll(/(?:textContent=|<b>)\$\{(?!coma\()[^}`]*toFixed[^}]*\}/g)) malos.push(`${p}: ${m[0]}`);
+    }
+    expect(malos).toEqual([]);
+    const f = (n: string) => { const m = common.match(new RegExp(`${n}=(\\w+)=>(.*?);\\n`))!; return new Function(m[1], `return ${m[2]}`) as (s: unknown) => string; };
+    expect(f('window\\.coma')('0.5 y -1.25e-3, §3')).toBe('0,5 y -1,25e-3, §3');
+    expect(f('const comaTex')('0.5\\pm1.25i')).toBe('0{,}5\\pm1{,}25i');
+    expect(common).toContain('preProcess:comaTex');
+  });
+  it('el laboratorio muestra los números con coma y las citas con «»', () => {
+    expect(coma('0.5 y -1.25e-3, §3')).toBe('0,5 y -1,25e-3, §3');
+    expect(comaTex('0.5\\pm1.25i')).toBe('0{,}5\\pm1{,}25i');
+    expect([entero(4096), entero(16001), entero(1234567)]).toEqual(['4096', '16\u202f001', '1\u202f234\u202f567']);
+    const malos = Object.entries(FUENTES).filter(([p]) => /\/(?:labs|learn)\//.test(p)).flatMap(([p, s]) => [
+      // número calculado que se muestra tal cual: <td>{x.toFixed(4)}</td>
+      ...[...s.matchAll(/<(?:td|th|b|p|span|output|option)[^<>]*>[^<>{}]*\{(?!coma\()[^{}?]*\.to(?:Fixed|Precision|Exponential)\([1-9]\d*\)\}/g)].map((m) => `${p}: ${m[0]}`),
+      ...[...s.matchAll(/toLocaleString\('es-CO'\)/g)].filter((m) => !/Date\([^)]*\)\.$/.test(s.slice(0, m.index))).map(() => `${p}: toLocaleString (usar entero())`),
+    ]);
+    expect(malos).toEqual([]);
+    for (const c of [...Object.values(EXTERNAL), ...Object.values(REFS).flatMap((x) => (x && typeof x === 'object' ? Object.values(x) : [x]))]) if (typeof c === 'string') expect(c).not.toMatch(/["“”]/);
+  });
+  it('ninguna fórmula de las unidades pierde la barra inversa («\\in» escrito «\in» en el código se lee «in»)', () => {
+    const malos = Object.entries(FUENTES).filter(([p]) => p.includes('/curriculum/units/')).flatMap(([p, s]) => [...s.matchAll(/(?<!\\)(?:\\\\)*\\[a-mo-tv-zA-Z|{}].{0,25}/g)].map((m) => `${p}: ${m[0]}`));
+    expect(malos).toEqual([]);
   });
   it('\\sin se compone «sen», también con exponente', () => {
     for (const t of ['\\sin x', '\\sin^2 x', '\\frac{\\sin x}{x}']) {

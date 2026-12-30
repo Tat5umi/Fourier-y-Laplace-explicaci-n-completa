@@ -1,6 +1,7 @@
 import type { Unit, Ref } from '../types';
+import { lugar, type Lugar } from '../types';
 
-const AM = (where: string, page: string, covers: string, role: Ref['role'] = 'principal', difference?: string): Ref => ({ book: 'apostol_am', where, page, covers, verified: 'texto', role, difference });
+const AM = (donde: Lugar, page: string, covers: string, role: Ref['role'] = 'principal', difference?: string): Ref => ({ book: 'apostol_am', ...lugar(donde), page, covers, verified: 'texto', role, difference });
 const CPLX = 'Apostol trabaja con series de potencias complejas Σaₙ(z − z₀)ⁿ y discos B(z₀; r); aquí se usa la versión real (intervalos), que es el caso z, z₀, aₙ reales (Apostol §9.18).';
 
 export const POTENCIAS: Unit = {
@@ -25,9 +26,9 @@ export const POTENCIAS: Unit = {
   definitions: [
     { id: 'p-serie', name: 'Serie de potencias y radio de convergencia', statement: 'Una **serie de potencias** centrada en $x_0$ es $\\sum_{n\\ge0}a_n(x-x_0)^n$. Su **radio de convergencia** es el número $R\\in[0,\\infty]$ tal que la serie converge si $|x-x_0|<R$ y diverge si $|x-x_0|>R$ (existe por el teorema de esta unidad).',
       interpretation: ['En los extremos $x_0\\pm R$ no se dice nada: hay ejemplos de los cuatro comportamientos posibles.', 'Fórmula de Cauchy–Hadamard: $\\frac1R=\\limsup|a_n|^{1/n}$ (Apostol, teorema 9.20).'],
-      refs: [AM('§9.14, teorema 9.20', '284–285', 'serie de potencias, disco y radio de convergencia', 'principal', CPLX)] },
+      refs: [AM(['§9.14', 'teorema 9.20'], '284–285', 'serie de potencias, disco y radio de convergencia', 'principal', CPLX)] },
     { id: 'p-taylor-serie', name: 'Serie de Taylor; función analítica', statement: 'Si $f\\in C^\\infty$ cerca de $c$, su **serie de Taylor** en $c$ es $\\sum\\frac{f^{(n)}(c)}{n!}(x-c)^n$. $f$ es **analítica real** en un intervalo abierto $I$ si para cada $c\\in I$ su serie de Taylor converge a $f$ en un entorno de $c$.',
-      interpretation: ['Que la serie de Taylor converja no implica que converja **a $f$**.'], refs: [AM('§9.19, definición 9.27', '293', 'serie de Taylor generada por una función')] },
+      interpretation: ['Que la serie de Taylor converja no implica que converja **a $f$**.'], refs: [AM(['§9.19', 'definición 9.27'], '293', 'serie de Taylor generada por una función')] },
   ],
   theorems: [
     { id: 'p-lema-abel', kind: 'lema', name: 'Lema de Abel', provenance: 'laboratorio', statement: 'Si $\\sum a_nx_1^n$ converge para algún $x_1\\ne0$, entonces $\\sum a_nx^n$ converge absolutamente para $|x|<|x_1|$, y uniformemente en $[-\\rho,\\rho]$ para cada $\\rho<|x_1|$.', hypotheses: ['$\\sum a_nx_1^n$ converge'], conclusion: 'convergencia absoluta en $|x|<|x_1|$; uniforme en $|x|\\le\\rho<|x_1|$', uses: ['se-necesaria', 'se-geometrica', 'se-comparacion', 'u-mtest'],
@@ -45,7 +46,7 @@ export const POTENCIAS: Unit = {
           { claim: 'Si $|x|>R$, la serie diverge en $x$: si convergiera, $|x|\\in C$ y $|x|\\le R$.', justification: 'Definición de supremo como cota superior.' },
           { claim: 'Si $\\rho<R$, se elige $t\\in C$ con $\\rho<|t|$ y el lema de Abel da la convergencia uniforme en $[-\\rho,\\rho]$.', justification: 'Lema de Abel.', uses: ['p-lema-abel'] },
         ], conclusion: 'No hay convergencia uniforme en $(-R,R)$ en general (la geométrica en $(-1,1)$), pero sí en cada compacto de su interior, que es lo que hace falta para continuidad y derivabilidad.' },
-      refs: [AM('§9.14, teorema 9.20', '285', 'radio de convergencia y fórmula de Cauchy–Hadamard', 'principal', 'Apostol define R por la fórmula 1/R = lim sup |aₙ|^{1/n} y usa el criterio de la raíz; aquí R se define como un supremo y se usa el lema de Abel, sin lim sup. ' + CPLX)] },
+      refs: [AM(['§9.14', 'teorema 9.20'], '285', 'radio de convergencia y fórmula de Cauchy–Hadamard', 'principal', 'Apostol define R por la fórmula 1/R = lim sup |aₙ|^{1/n} y usa el criterio de la raíz; aquí R se define como un supremo y se usa el lema de Abel, sin lim sup. ' + CPLX)] },
     { id: 'p-cociente', kind: 'proposicion', name: 'Radio por el criterio del cociente', provenance: 'laboratorio', logic: 'condición suficiente, no necesaria', statement: 'Si $a_n\\ne0$ y $\\left|\\frac{a_n}{a_{n+1}}\\right|\\to L\\in[0,\\infty]$, entonces $R=L$.', hypotheses: ['$a_n\\ne0$ desde algún $n$', 'existe el límite de $|a_n/a_{n+1}|$'], conclusion: '$R=\\lim|a_n/a_{n+1}|$', uses: ['se-cociente', 'se-necesaria'],
       proof: { goal: 'Aplicar el criterio del cociente a $\\sum|a_nx^n|$.', strategy: 'El cociente de términos consecutivos es $\\frac{|a_{n+1}|}{|a_n|}|x|\\to\\frac{|x|}L$.',
         steps: [
@@ -61,14 +62,14 @@ export const POTENCIAS: Unit = {
           { claim: 'Por derivación término a término en $[-r,r]$: $f\'(x)=\\sum na_nx^{n-1}$. Como $r<R$ es arbitrario, vale en $(-R,R)$. El radio de la derivada no puede ser mayor: $|a_nx^n|\\le|x|\\cdot|na_nx^{n-1}|$.', justification: 'Derivación término a término; comparación.', uses: ['i-serie-derivada', 'se-comparacion'] },
           { claim: 'Iterando, $f^{(k)}(x)=\\sum_{n\\ge k}n(n-1)\\cdots(n-k+1)a_nx^{n-k}$; en $x=0$ sólo sobrevive $n=k$: $f^{(k)}(0)=k!\\,a_k$.', justification: 'Inducción en $k$.', hintConcept: 'Evaluar en el centro anula todos los términos salvo uno.' },
         ], conclusion: '**Unicidad:** si dos series de potencias tienen la misma suma en un entorno de $0$, tienen los mismos coeficientes. Integrando término a término (en $[0,x]$, $|x|<R$) se obtiene $\\int_0^xf=\\sum\\frac{a_n}{n+1}x^{n+1}$, con el mismo radio.' },
-      refs: [AM('§9.14, teorema 9.23', '287', 'la suma tiene derivada, que se obtiene derivando término a término', 'principal', 'Apostol prueba la derivabilidad compleja directamente con estimaciones de cocientes; aquí se usa la derivación término a término de la unidad anterior. ' + CPLX), AM('§9.18', '292–293', 'series reales: integración, derivadas de todos los órdenes y fₙ(x₀) = n!aₙ')] },
+      refs: [AM(['§9.14', 'teorema 9.23'], '287', 'la suma tiene derivada, que se obtiene derivando término a término', 'principal', 'Apostol prueba la derivabilidad compleja directamente con estimaciones de cocientes; aquí se usa la derivación término a término de la unidad anterior. ' + CPLX), AM('§9.18', '292–293', 'series reales: integración, derivadas de todos los órdenes y fₙ(x₀) = n!aₙ')] },
     { id: 'p-taylor-conv', kind: 'teorema', name: 'Convergencia de la serie de Taylor con derivadas acotadas por Mⁿ', provenance: 'libro', logic: 'condición suficiente, no necesaria', statement: 'Si $f\\in C^\\infty$ en un intervalo $I\\ni c$ y existe $M>0$ con $|f^{(n)}(x)|\\le M^n$ para todo $x\\in I$ y todo $n$, entonces $f(x)=\\sum\\frac{f^{(n)}(c)}{n!}(x-c)^n$ para todo $x\\in I$.', hypotheses: ['$f\\in C^\\infty(I)$', '$|f^{(n)}|\\le M^n$ en $I$'], conclusion: 'la serie de Taylor converge a $f$ en $I$', uses: ['d-taylor'],
       proof: { goal: 'Probar que el resto de Lagrange tiende a $0$.', strategy: 'Acotar $|R_n(x)|\\le\\frac{(M|x-c|)^{n+1}}{(n+1)!}$ y usar que $\\frac{A^n}{n!}\\to0$.',
         steps: [
           { claim: 'Por Taylor, $f(x)-T_n(x)=\\frac{f^{(n+1)}(\\xi)}{(n+1)!}(x-c)^{n+1}$ con $\\xi\\in I$, así que $|f(x)-T_n(x)|\\le\\frac{A^{n+1}}{(n+1)!}$ con $A=M|x-c|$.', justification: 'Taylor con resto de Lagrange y la hipótesis.', uses: ['d-taylor'] },
           { claim: '$\\frac{A^n}{n!}\\to0$ para todo $A\\ge0$: para $n\\ge2A$, cada factor nuevo $\\frac A{n+1}\\le\\frac12$.', justification: 'Comparación con una geométrica de razón $\\frac12$.', hintTech: '$\\frac{A^{n+1}}{(n+1)!}=\\frac{A^n}{n!}\\cdot\\frac A{n+1}$.' },
         ], conclusion: 'Se aplica a $e^x$, $\\sin x$, $\\cos x$ en todo $\\mathbb R$. No se aplica a $e^{-1/x^2}$: sus derivadas crecen más rápido que cualquier $M^n$ cerca de $0$.' },
-      refs: [AM('§9.19, teorema 9.28', '294', 'condición |f⁽ⁿ⁾| ≤ Mⁿ para la convergencia de la serie de Taylor')] },
+      refs: [AM(['§9.19', 'teorema 9.28'], '294', 'condición |f⁽ⁿ⁾| ≤ Mⁿ para la convergencia de la serie de Taylor')] },
     { id: 'p-abel', kind: 'teorema', name: 'Teorema del límite de Abel', provenance: 'libro', statement: 'Si $f(x)=\\sum a_nx^n$ para $-1<x<1$ y $\\sum a_n$ converge a $s$, entonces $\\lim_{x\\to1^-}f(x)=s$.', hypotheses: ['radio $\\ge1$', '$\\sum a_n$ converge'], conclusion: '$f(1^-)=\\sum a_n$', uses: ['se-geometrica', 'p-radio'],
       proof: { goal: 'Escribir $f(x)-s$ como una media ponderada de $s_n-s$ con pesos que se concentran en $n$ grande cuando $x\\to1^-$.', strategy: 'Multiplicar por la geométrica: $\\frac{f(x)}{1-x}=\\sum s_nx^n$, donde $s_n=a_0+\\cdots+a_n$. Partir la suma en $n<N$ y $n\\ge N$.',
         steps: [
@@ -77,7 +78,7 @@ export const POTENCIAS: Unit = {
           { claim: '$|f(x)-s|\\le(1-x)NK+(1-x)\\frac\\varepsilon2\\sum_{n\\ge N}x^n\\le(1-x)NK+\\frac\\varepsilon2$.', justification: 'Desigualdad triangular y $\\sum_{n\\ge N}x^n\\le\\frac1{1-x}$.', hintConcept: 'Los primeros $N$ términos tienen peso total $\\le(1-x)N$, que se hace pequeño cuando $x\\to1$.' },
           { claim: 'Si $1-x<\\frac\\varepsilon{2NK+1}$, $|f(x)-s|<\\varepsilon$.', justification: 'Elección de $\\delta$.' },
         ], conclusion: 'Ejemplos: $\\ln2=\\sum\\frac{(-1)^{n+1}}n$ y $\\frac\\pi4=\\sum\\frac{(-1)^k}{2k+1}$. El recíproco es falso sin hipótesis adicionales (Tauber).' },
-      refs: [AM('§9.22, teorema 9.31', '298–299', 'teorema del límite de Abel; ejemplo ln 2', 'principal', 'La demostración es la de Apostol (multiplicación por la serie geométrica y partición de la suma), aquí con la reordenación justificada por convergencia absoluta en lugar del teorema 9.24.'), AM('§9.23, teorema 9.33 (Tauber)', '300', 'recíproco parcial bajo n·aₙ → 0', 'complementaria')] },
+      refs: [AM(['§9.22', 'teorema 9.31'], '298–299', 'teorema del límite de Abel; ejemplo ln 2', 'principal', 'La demostración es la de Apostol (multiplicación por la serie geométrica y partición de la suma), aquí con la reordenación justificada por convergencia absoluta en lugar del teorema 9.24.'), AM(['§9.23', 'teorema 9.33 (Tauber)'], '300', 'recíproco parcial bajo n·aₙ → 0', 'complementaria')] },
   ],
   examples: [
     { title: 'Radio por el cociente', level: 1, statement: 'Hallar el radio de $\\sum\\frac{n}{2^n}x^n$.', solution: ['$\\left|\\frac{a_n}{a_{n+1}}\\right|=\\frac{n/2^n}{(n+1)/2^{n+1}}=\\frac{2n}{n+1}\\to2$.', '$R=2$. En $x=\\pm2$ los términos son $n(\\pm1)^n$, que no tienden a $0$: diverge en ambos extremos.'], why: 'El caso típico: coeficientes sin huecos y con cociente convergente.' },
@@ -150,8 +151,8 @@ export const POTENCIAS: Unit = {
     '**Laplace:** la transformada de una serie de potencias $\\sum a_nt^n$ es, formalmente, $\\sum\\frac{a_nn!}{s^{n+1}}$; la convergencia de esa serie exige que los $a_nn!$ no crezcan demasiado.',
   ],
   refs: [
-    AM('cap. 9, §9.14–9.23 (teoremas 9.20, 9.23, 9.28, 9.31, 9.33; definición 9.27)', '284–300', 'series de potencias, Taylor, Bernstein, Abel, Tauber', 'principal', CPLX),
-    { book: 'spivak', where: 'capítulo «Convergencia uniforme y series de potencias»', covers: 'radio de convergencia, derivación e integración término a término', verified: 'encabezados', role: 'complementaria' },
-    { book: 'apostol_calc', where: '§11.6–11.15', covers: 'primera lectura: círculo de convergencia, propiedades de la suma, serie de Taylor, serie binómica', verified: 'indice', role: 'complementaria' },
+    AM(['cap. 9, §9.14–9.23', 'teoremas 9.20, 9.23, 9.28, 9.31, 9.33; definición 9.27'], '284–300', 'series de potencias, Taylor, Bernstein, Abel, Tauber', 'principal', CPLX),
+    { book: 'spivak', section: 'cap. «Convergencia uniforme y series de potencias»', covers: 'radio de convergencia, derivación e integración término a término', verified: 'encabezados', role: 'complementaria' },
+    { book: 'apostol_calc', section: '§11.6–11.15', covers: 'primera lectura: círculo de convergencia, propiedades de la suma, serie de Taylor, serie binómica', verified: 'indice', role: 'complementaria' },
   ],
 };

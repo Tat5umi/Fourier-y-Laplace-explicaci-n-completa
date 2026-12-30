@@ -1,8 +1,9 @@
 import type { Unit, Ref } from '../types';
+import { lugar, type Lugar } from '../types';
 import { EXTERNAL } from '../books';
 
 const LIM = 'La biblioteca no desarrolla wavelets: referencia externa citada por capítulo, sin comprobar contra el texto; las pruebas son del laboratorio.';
-const MA = (where: string, covers: string, role: Ref['role'] = 'principal'): Ref => ({ book: 'externa', citation: EXTERNAL.mallat, where, covers, verified: 'externa', role, difference: LIM });
+const MA = (donde: Lugar, covers: string, role: Ref['role'] = 'principal'): Ref => ({ book: 'externa', citation: EXTERNAL.mallat, ...lugar(donde), covers, verified: 'externa', role, difference: LIM });
 
 export const WAVELETS: Unit = {
   id: 'wavelets', concept: 'wavelets', block: 'XI', title: 'Wavelets: transformada continua, base de Haar y multirresolución',
@@ -64,7 +65,7 @@ export const WAVELETS: Unit = {
       refs: [MA('cap. 7, §7.3', 'algoritmo rápido de la transformada wavelet ortogonal (bancos de filtros)')] },
     { id: 'wv-daubechies', kind: 'teorema', name: 'Wavelets de Daubechies (soporte compacto y N momentos nulos)', provenance: 'laboratorio', statement: 'Para cada $N\\ge1$ existe una función real $\\psi_N\\in L^2(\\mathbb R)$ con soporte en un intervalo de longitud $2N-1$ tal que $\\{2^{j/2}\\psi_N(2^jt-k)\\}_{j,k\\in\\mathbb Z}$ es una base ortonormal de $L^2(\\mathbb R)$ y $\\int t^m\\psi_N(t)\\dd t=0$ para $m=0,\\dots,N-1$. Para $N=1$ es la wavelet de Haar, y la regularidad de $\\psi_N$ crece linealmente con $N$.', hypotheses: ['$N\\ge1$'], conclusion: 'base ortonormal de wavelets con soporte compacto y $N$ momentos nulos', uses: [],
       cited: { version: 'El laboratorio usa la existencia y los momentos nulos para explicar por qué, para $f$ suave, los coeficientes de detalle decaen más rápido que con Haar (contraejemplo «Haar no es suave»). Las constantes de regularidad no se usan.', why: 'La construcción necesita factorizar un polinomio trigonométrico no negativo (lema de Riesz–Fejér), probar la convergencia del producto infinito $\\prod_k m_0(\\xi/2^k)$ y verificar la ortonormalidad (criterio de Cohen); el laboratorio sólo desarrolla el caso de Haar.', missing: ['Análisis multirresolución general y ecuación de dos escalas $\\varphi(t)=\\sqrt2\\sum_kh_k\\varphi(2t-k)$.', 'Lema de Riesz–Fejér (factorización espectral).', 'Convergencia del producto infinito y criterio de ortonormalidad de Cohen.'], route: ['Wavelet de Haar y análisis multirresolución (esta unidad).', 'Plancherel (bloque de Fourier en $L^2$).', 'S. Mallat, *A Wavelet Tour of Signal Processing* (capítulo de bases de wavelets).', 'I. Daubechies (1988).'] },
-      refs: [{ book: 'externa', citation: EXTERNAL.daubechies, where: '§§3–4', covers: 'construcción de bases ortonormales de wavelets con soporte compacto', verified: 'externa', role: 'principal' }] },
+      refs: [{ book: 'externa', citation: EXTERNAL.daubechies, section: '§3–4', covers: 'construcción de bases ortonormales de wavelets con soporte compacto', verified: 'externa', role: 'principal' }] },
   ],
   examples: [
     { title: 'Haar de una rampa', level: 1, statement: 'Calcular $\\langle t,\\psi_{0,0}\\rangle$.', solution: ['$\\int_0^{1/2}t\\dd t-\\int_{1/2}^1t\\dd t=\\frac18-\\frac38=-\\frac14$.', 'Coincide con la cota $\\frac14\\max|f\'|2^0$.'], why: 'La cota es óptima para funciones lineales.' },

@@ -1,8 +1,9 @@
 import type { Unit, Ref } from '../types';
+import { lugar, type Lugar } from '../types';
 
-const AM = (where: string, page: string, covers: string, role: Ref['role'] = 'principal', difference?: string): Ref => ({ book: 'apostol_am', where, page, covers, verified: 'texto', role, difference });
-const LAY = (where: string, page: string, covers: string, role: Ref['role'] = 'complementaria', difference?: string): Ref => ({ book: 'lay', where, page, covers, verified: 'texto', role, difference });
-const ST = (where: string, page: string, covers: string, role: Ref['role'] = 'principal', difference?: string): Ref => ({ book: 'stein', where, page, covers, verified: 'texto', role, difference });
+const AM = (donde: Lugar, page: string, covers: string, role: Ref['role'] = 'principal', difference?: string): Ref => ({ book: 'apostol_am', ...lugar(donde), page, covers, verified: 'texto', role, difference });
+const LAY = (donde: Lugar, page: string, covers: string, role: Ref['role'] = 'complementaria', difference?: string): Ref => ({ book: 'lay', ...lugar(donde), page, covers, verified: 'texto', role, difference });
+const ST = (donde: Lugar, page: string, covers: string, role: Ref['role'] = 'principal', difference?: string): Ref => ({ book: 'stein', ...lugar(donde), page, covers, verified: 'texto', role, difference });
 const ABS = 'Apostol trabaja directamente con L²(I) y sistemas ortonormales de funciones, no con espacios de Hilbert abstractos; Lay trabaja en ℝⁿ y en espacios con producto interior de dimensión finita. La formulación abstracta (y la proyección sobre subespacios cerrados) es del laboratorio, con Kreyszig como referencia externa no verificada.';
 
 export const HILBERT: Unit = {
@@ -26,10 +27,10 @@ export const HILBERT: Unit = {
   definitions: [
     { id: 'h-producto', name: 'Producto interior; espacio de Hilbert', statement: 'Un **producto interior** en un espacio vectorial complejo $H$ es $\\langle\\cdot,\\cdot\\rangle:H\\times H\\to\\mathbb C$ con: $\\langle u,v\\rangle=\\overline{\\langle v,u\\rangle}$; lineal en la primera variable; $\\langle u,u\\rangle\\ge0$ con igualdad sólo si $u=0$. Su norma es $\\|u\\|=\\sqrt{\\langle u,u\\rangle}$. $H$ es un **espacio de Hilbert** si es completo para esa norma.',
       interpretation: ['Ejemplos: $\\mathbb C^n$; $\\ell^2(\\mathbb Z)$ con $\\sum a_n\\bar b_n$; $L^2(I)$ con $\\int f\\bar g$. No completo: $C[a,b]$ con el producto de $L^2$.', 'La norma determina el producto (identidad de polarización).'],
-      refs: [AM('§10.21, definición 10.51; teorema 10.55', '357–358', 'producto interior en L² y sus propiedades', 'principal', ABS), LAY('§6.7', '378', 'espacios con producto interior'), ST('cap. 3, §1.1', '70–75', 'espacios vectoriales con producto interior, ℓ², R')] },
+      refs: [AM(['§10.21', 'definición 10.51; teorema 10.55'], '357–358', 'producto interior en L² y sus propiedades', 'principal', ABS), LAY('§6.7', '378', 'espacios con producto interior'), ST('cap. 3, §1.1', '70–75', 'espacios vectoriales con producto interior, ℓ², R')] },
     { id: 'h-ortonormal', name: 'Sistema ortonormal; coeficientes', statement: 'Una familia $(e_n)$ en $H$ es **ortonormal** si $\\langle e_m,e_n\\rangle=0$ para $m\\ne n$ y $\\|e_n\\|=1$. Los **coeficientes de Fourier** de $f$ respecto de ella son $c_n=\\langle f,e_n\\rangle$, y se escribe $f\\sim\\sum c_ne_n$.',
       interpretation: ['El sistema trigonométrico $\\{e^{inx}\\}_{n\\in\\mathbb Z}$ es ortonormal en $L^2(-\\pi,\\pi)$ con la normalización $\\frac1{2\\pi}$; sus coeficientes son los $\\hat f(n)$ de siempre.', '«$\\sim$» no afirma convergencia: es una notación.'],
-      refs: [AM('§11.2–11.4, definiciones 11.1 y 11.3', '374–376', 'sistemas ortonormales y serie de Fourier respecto de ellos')] },
+      refs: [AM(['§11.2–11.4', 'definiciones 11.1 y 11.3'], '374–376', 'sistemas ortonormales y serie de Fourier respecto de ellos')] },
     { id: 'h-completo', name: 'Sistema ortonormal completo (base hilbertiana)', statement: '$(e_n)$ es **completo** si el único $f\\in H$ con $\\langle f,e_n\\rangle=0$ para todo $n$ es $f=0$. Equivalentemente (teorema de la unidad), $f=\\sum\\langle f,e_n\\rangle e_n$ para todo $f$, con convergencia en $H$.', interpretation: ['No es una base en el sentido algebraico (combinaciones finitas): hace falta pasar al límite.'], refs: [AM('§11.5', '377–378', 'completitud de un sistema ortonormal y la igualdad de Parseval', 'principal', 'Apostol llama «completo» al sistema para el que vale Parseval para toda f ∈ L²; se prueba aquí que es equivalente.')] },
   ],
   theorems: [
@@ -41,7 +42,7 @@ export const HILBERT: Unit = {
           { claim: 'Igualdad ⇔ $u=\\lambda v$.', justification: 'Axioma de positividad estricta.' },
           { claim: '$\\|u+v\\|^2=\\|u\\|^2+2\\operatorname{Re}\\langle u,v\\rangle+\\|v\\|^2\\le(\\|u\\|+\\|v\\|)^2$.', justification: 'Cauchy–Schwarz para el término cruzado.' },
         ], conclusion: 'Con ella, $\\|\\cdot\\|$ es una norma y $H$ es un espacio normado.' },
-      refs: [LAY('§6.7, teoremas 16–17', '381–382', 'Cauchy–Schwarz y desigualdad triangular en espacios con producto interior', 'complementaria', 'Lay prueba Cauchy–Schwarz proyectando u sobre v, como aquí.'), AM('§10.22, teorema 10.55', '358', 'Cauchy–Schwarz en L²', 'complementaria')] },
+      refs: [LAY(['§6.7', 'teoremas 16–17'], '381–382', 'Cauchy–Schwarz y desigualdad triangular en espacios con producto interior', 'complementaria', 'Lay prueba Cauchy–Schwarz proyectando u sobre v, como aquí.'), AM(['§10.22', 'teorema 10.55'], '358', 'Cauchy–Schwarz en L²', 'complementaria')] },
     { id: 'h-paralelogramo', kind: 'proposicion', name: 'Ley del paralelogramo', provenance: 'laboratorio', statement: '$\\|u+v\\|^2+\\|u-v\\|^2=2\\|u\\|^2+2\\|v\\|^2$ para todo $u,v\\in H$.', hypotheses: ['norma inducida por un producto interior'], conclusion: 'ley del paralelogramo', uses: ['h-producto'],
       proof: { goal: 'Desarrollar los cuadrados.', strategy: 'Los términos cruzados se cancelan.',
         steps: [
@@ -55,14 +56,14 @@ export const HILBERT: Unit = {
           { claim: '$f-\\sum b_ke_k=\\left(f-\\sum c_ke_k\\right)+\\sum(c_k-b_k)e_k$, suma de dos vectores ortogonales.', justification: 'Paso 1.' },
           { claim: 'Por Pitágoras, $\\left\\|f-\\sum b_ke_k\\right\\|^2=\\left\\|f-\\sum c_ke_k\\right\\|^2+\\sum|c_k-b_k|^2$, y $\\left\\|f-\\sum c_ke_k\\right\\|^2=\\|f\\|^2-\\sum|c_k|^2$ (el mismo argumento con $b=0$).', justification: 'Pitágoras y $\\left\\|\\sum a_ke_k\\right\\|^2=\\sum|a_k|^2$.', hintTech: 'Aplica la identidad con $b_k=0$ para obtener la segunda fórmula.' },
         ], conclusion: 'Aplicado al sistema trigonométrico: $S_Nf$ es el polinomio trigonométrico de grado $\\le N$ más cercano a $f$ en media cuadrática.' },
-      refs: [AM('§11.3, teorema 11.2 (óptima aproximación)', '375', 'mejor aproximación por sistemas ortonormales en L²'), ST('cap. 3, lema 1.2', '78', 'best approximation para el sistema trigonométrico'), LAY('§6.3, teorema 9', '352', 'teorema de la mejor aproximación en ℝⁿ')] },
+      refs: [AM(['§11.3', 'teorema 11.2 (óptima aproximación)'], '375', 'mejor aproximación por sistemas ortonormales en L²'), ST(['cap. 3', 'lema 1.2'], '78', 'best approximation para el sistema trigonométrico'), LAY(['§6.3', 'teorema 9'], '352', 'teorema de la mejor aproximación en ℝⁿ')] },
     { id: 'h-bessel', kind: 'corolario', name: 'Desigualdad de Bessel', provenance: 'libro', statement: 'Si $(e_n)$ es ortonormal (finito o numerable), $\\sum_n|\\langle f,e_n\\rangle|^2\\le\\|f\\|^2$. En particular $\\langle f,e_n\\rangle\\to0$.', hypotheses: ['$(e_n)$ ortonormal'], conclusion: '$\\sum|c_n|^2\\le\\|f\\|^2$', uses: ['h-mejor'],
       proof: { goal: 'Usar que el error de la mejor aproximación es $\\ge0$.', strategy: 'Cada suma parcial está acotada por $\\|f\\|^2$.',
         steps: [
           { claim: 'Para cada $N$: $0\\le\\left\\|f-\\sum_{k\\le N}c_ke_k\\right\\|^2=\\|f\\|^2-\\sum_{k\\le N}|c_k|^2$.', justification: 'Mejor aproximación.', uses: ['h-mejor'] },
           { claim: 'Las sumas parciales de $\\sum|c_k|^2$ están acotadas por $\\|f\\|^2$: la serie converge y su suma es $\\le\\|f\\|^2$; su término general tiende a $0$.', justification: 'Series de términos no negativos con sumas parciales acotadas.', uses: ['se-comparacion'] },
         ], conclusion: 'Para el sistema trigonométrico: $\\hat f(n)\\to0$ para toda $f\\in L^2$ (Riemann–Lebesgue en $L^2$).' },
-      refs: [AM('§11.5, teorema 11.4', '377', 'desigualdad de Bessel y fórmula de Parseval')] },
+      refs: [AM(['§11.5', 'teorema 11.4'], '377', 'desigualdad de Bessel y fórmula de Parseval')] },
     { id: 'h-rf', kind: 'teorema', name: 'Riesz–Fischer en un espacio de Hilbert', provenance: 'libro', logic: 'condición necesaria y suficiente', statement: 'Si $H$ es de Hilbert y $(e_n)$ es ortonormal, la serie $\\sum c_ne_n$ converge en $H$ si y sólo si $\\sum|c_n|^2<\\infty$. En ese caso, su suma $g$ cumple $\\langle g,e_n\\rangle=c_n$ y $\\|g\\|^2=\\sum|c_n|^2$.', hypotheses: ['$H$ completo', '$(e_n)$ ortonormal'], conclusion: '$\\sum c_ne_n$ converge ⇔ $(c_n)\\in\\ell^2$', uses: ['h-mejor', 'h-producto', 'h-cs'],
       proof: { goal: 'Ver que las sumas parciales son de Cauchy exactamente cuando $\\sum|c_n|^2$ converge.', strategy: 'Pitágoras convierte normas de colas en colas de la serie numérica.',
         steps: [
@@ -70,7 +71,7 @@ export const HILBERT: Unit = {
           { claim: 'Por tanto $(\\sum_{n\\le N}c_ne_n)$ es de Cauchy en $H$ ⇔ $\\sum|c_n|^2$ cumple la condición de Cauchy ⇔ converge. Por completitud, la serie converge en $H$.', justification: 'Completitud de $H$ y de $\\mathbb R$.' },
           { claim: '$\\langle\\cdot,e_k\\rangle$ y $\\|\\cdot\\|$ son continuos (Cauchy–Schwarz), así que $\\langle g,e_k\\rangle=\\lim_N\\left\\langle\\sum_{n\\le N}c_ne_n,e_k\\right\\rangle=c_k$ y $\\|g\\|^2=\\lim\\sum_{n\\le N}|c_n|^2$.', justification: 'Continuidad del producto interior.', uses: ['h-cs'], hintConcept: '$|\\langle u,e\\rangle-\\langle v,e\\rangle|\\le\\|u-v\\|$.' },
         ], conclusion: 'Con el sistema trigonométrico: cada $(c_n)\\in\\ell^2(\\mathbb Z)$ es la sucesión de coeficientes de una $f\\in L^2$ (ejercicio integrador de la unidad de $L^p$).' },
-      refs: [AM('§11.6, teorema 11.5 (Riesz–Fischer)', '379', 'existencia de f ∈ L² con coeficientes dados en ℓ²', 'principal', 'Apostol lo enuncia para sistemas ortonormales en L²(I) y lo deduce de la completitud de L² (teorema 10.57).')] },
+      refs: [AM(['§11.6', 'teorema 11.5 (Riesz–Fischer)'], '379', 'existencia de f ∈ L² con coeficientes dados en ℓ²', 'principal', 'Apostol lo enuncia para sistemas ortonormales en L²(I) y lo deduce de la completitud de L² (teorema 10.57).')] },
     { id: 'h-proyeccion', kind: 'teorema', name: 'Proyección sobre un subespacio cerrado', provenance: 'laboratorio', statement: 'Si $H$ es de Hilbert y $M\\subseteq H$ es un subespacio cerrado, para cada $f\\in H$ existe un único $Pf\\in M$ con $\\|f-Pf\\|=\\min_{m\\in M}\\|f-m\\|$, y está caracterizado por $f-Pf\\perp M$.', hypotheses: ['$H$ completo', '$M$ subespacio cerrado'], conclusion: 'existe y es única la mejor aproximación en $M$', uses: ['h-paralelogramo', 'cmp-cerrado', 'h-cs'],
       proof: { goal: 'Construir el minimizador como límite de una sucesión minimizante.', strategy: 'La ley del paralelogramo obliga a una sucesión minimizante a ser de Cauchy.',
         steps: [
@@ -79,7 +80,7 @@ export const HILBERT: Unit = {
           { claim: '$(m_k)$ es de Cauchy; $M$ es cerrado en un completo, luego completo: $m_k\\to Pf\\in M$ con $\\|f-Pf\\|=d$. La misma desigualdad da la unicidad.', justification: 'Completo y cerrado.', uses: ['cmp-cerrado'] },
           { claim: 'Para $m\\in M$ y $t\\in\\mathbb R$, $\\|f-Pf-tm\\|^2\\ge d^2$ obliga a $\\operatorname{Re}\\langle f-Pf,m\\rangle=0$; con $im$, también la parte imaginaria: $f-Pf\\perp M$.', justification: 'La función $t\\mapsto\\|f-Pf-tm\\|^2$ tiene un mínimo en $t=0$, así que su derivada se anula ahí.', uses: ['h-cs'] },
         ], conclusion: 'Sin completitud o sin que $M$ sea cerrado, el mínimo puede no alcanzarse. En dimensión finita es la proyección de Lay (§6.3).' },
-      refs: [LAY('§6.3, teoremas 8–9', '350–352', 'descomposición ortogonal y mejor aproximación en ℝⁿ (dimensión finita)', 'complementaria', 'En dimensión finita el subespacio es automáticamente cerrado y la proyección tiene fórmula explícita con una base ortogonal.'), { book: 'externa', citation: 'E. Kreyszig, Introductory Functional Analysis with Applications, Wiley 1978', where: 'cap. 3', covers: 'proyección en espacios de Hilbert', verified: 'externa', role: 'complementaria' }] },
+      refs: [LAY(['§6.3', 'teoremas 8–9'], '350–352', 'descomposición ortogonal y mejor aproximación en ℝⁿ (dimensión finita)', 'complementaria', 'En dimensión finita el subespacio es automáticamente cerrado y la proyección tiene fórmula explícita con una base ortogonal.'), { book: 'externa', citation: 'E. Kreyszig, Introductory Functional Analysis with Applications, Wiley 1978', section: 'cap. 3', covers: 'proyección en espacios de Hilbert', verified: 'externa', role: 'complementaria' }] },
     { id: 'h-completitud', kind: 'teorema', name: 'Caracterizaciones de un sistema ortonormal completo', provenance: 'laboratorio', logic: 'condición necesaria y suficiente', statement: 'Para $(e_n)$ ortonormal en un Hilbert $H$, son equivalentes: (a) si $\\langle f,e_n\\rangle=0$ para todo $n$, entonces $f=0$; (b) $f=\\sum\\langle f,e_n\\rangle e_n$ para todo $f$; (c) **Parseval**: $\\|f\\|^2=\\sum|\\langle f,e_n\\rangle|^2$ para todo $f$; (d) las combinaciones lineales finitas de los $e_n$ son densas en $H$.', hypotheses: ['$H$ Hilbert', '$(e_n)$ ortonormal'], conclusion: '(a) ⇔ (b) ⇔ (c) ⇔ (d)', uses: ['h-bessel', 'h-rf', 'h-mejor', 'h-cs'],
       proof: { goal: 'Cerrar el ciclo (a)⇒(b)⇒(c)⇒(d)⇒(a).', strategy: 'Bessel + Riesz–Fischer dan una suma $g$; lo que falta, $f-g$, es ortogonal a todos los $e_n$.',
         steps: [
@@ -88,7 +89,7 @@ export const HILBERT: Unit = {
           { claim: '(c)⇒(d): por la fórmula del error de la mejor aproximación, $\\left\\|f-\\sum_{n\\le N}\\langle f,e_n\\rangle e_n\\right\\|^2=\\|f\\|^2-\\sum_{n\\le N}|\\langle f,e_n\\rangle|^2\\to0$.', justification: 'Mejor aproximación.', uses: ['h-mejor'] },
           { claim: '(d)⇒(a): si $f\\perp e_n$ para todo $n$, $f$ es ortogonal a todas las combinaciones finitas, y por densidad hay $p_k\\to f$ con $\\langle f,p_k\\rangle=0$; entonces $\\|f\\|^2=\\lim\\langle f,p_k\\rangle=0$.', justification: 'Continuidad del producto interior.', uses: ['h-cs'], hintConcept: 'Un vector ortogonal a un conjunto denso es ortogonal a todo, también a sí mismo.' },
         ], conclusion: 'Para el sistema trigonométrico, (d) se obtiene de Fejér y de la densidad de las continuas en $L^2$: es la unidad siguiente.' },
-      refs: [AM('§11.5, teorema 11.4 y discusión de la completitud', '377–378', 'Parseval y completitud', 'principal', 'Apostol toma (c) como definición de completo; la equivalencia con (a), (b) y (d) es del laboratorio.')] },
+      refs: [AM(['§11.5', 'teorema 11.4 y discusión de la completitud'], '377–378', 'Parseval y completitud', 'principal', 'Apostol toma (c) como definición de completo; la equivalencia con (a), (b) y (d) es del laboratorio.')] },
   ],
   examples: [
     { title: 'Ortogonalidad del sistema trigonométrico', level: 1, statement: 'Comprobar que $\\frac1{2\\pi}\\int_{-\\pi}^{\\pi}e^{inx}\\overline{e^{imx}}\\dd x=\\delta_{nm}$.', solution: ['$\\frac1{2\\pi}\\int e^{i(n-m)x}\\dd x=1$ si $n=m$.', 'Si $n\\ne m$, la primitiva $\\frac{e^{i(n-m)x}}{i(n-m)}$ toma el mismo valor en $\\pm\\pi$: la integral es $0$.'], why: 'Es la propiedad que hace funcionar toda la teoría.' },
@@ -159,10 +160,10 @@ export const HILBERT: Unit = {
     '**Laboratorio:** el constructor de series calcula $S_Nf$; esta unidad explica que es la proyección ortogonal y por qué su error cuadrático decrece monótonamente con $N$.',
   ],
   refs: [
-    AM('cap. 11, §11.2–11.6 (definiciones 11.1, 11.3; teoremas 11.2, 11.4, 11.5)', '374–379', 'sistemas ortonormales, óptima aproximación, Bessel, Parseval, Riesz–Fischer', 'principal', ABS),
+    AM(['cap. 11, §11.2–11.6', 'definiciones 11.1, 11.3; teoremas 11.2, 11.4, 11.5'], '374–379', 'sistemas ortonormales, óptima aproximación, Bessel, Parseval, Riesz–Fischer', 'principal', ABS),
     AM('cap. 10, §10.21–10.22', '357–358', 'producto interior y Cauchy–Schwarz en L²', 'complementaria'),
     LAY('cap. 6, §6.3–6.4 y §6.7–6.8', '350–389', 'proyección, mejor aproximación, Gram–Schmidt, espacios con producto interior, aproximación de Fourier'),
     ST('cap. 3, §1.1–1.2', '70–80', 'espacios con producto interior, mejor aproximación, convergencia en media cuadrática'),
-    { book: 'marsden', where: '§10.1–10.3', covers: 'espacios con producto interno, familias ortogonales, completitud', verified: 'indice', role: 'complementaria' },
+    { book: 'marsden', section: '§10.1–10.3', covers: 'espacios con producto interno, familias ortogonales, completitud', verified: 'indice', role: 'complementaria' },
   ],
 };

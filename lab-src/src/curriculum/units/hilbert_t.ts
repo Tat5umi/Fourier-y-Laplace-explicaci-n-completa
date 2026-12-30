@@ -1,7 +1,8 @@
 import type { Unit, Ref } from '../types';
+import { lugar, type Lugar } from '../types';
 import { EXTERNAL } from '../books';
 
-const OS = (where: string, page: string, covers: string, role: Ref['role'] = 'principal', difference?: string): Ref => ({ book: 'osgood', where, page, covers, verified: 'texto', role, difference });
+const OS = (donde: Lugar, page: string, covers: string, role: Ref['role'] = 'principal', difference?: string): Ref => ({ book: 'osgood', ...lugar(donde), page, covers, verified: 'texto', role, difference });
 const SIGNO = 'Osgood define la transformada con el signo opuesto (su multiplicador es i·sgn s); aquí se usa la convención de Stein y la mayoría de textos: multiplicador −i·sgn ξ.';
 
 export const HILBERT_T: Unit = {
@@ -53,14 +54,14 @@ export const HILBERT_T: Unit = {
           { claim: '$\\|z(\\cdot+iy)-z\\|_2^2=4\\int_0^\\infty|\\hat f|^2(1-e^{-2\\pi\\xi y})^2\\to0$ (convergencia dominada).', justification: 'Plancherel.' },
           { claim: '$\\operatorname{Re}z(t+iy)=\\int\\hat f(\\xi)e^{-2\\pi|\\xi|y}e^{2\\pi i\\xi t}\\dd\\xi=(P_y*f)(t)$, la extensión de Poisson; $\\operatorname{Im}$ es su armónica conjugada.', justification: 'Núcleo de Poisson del semiplano: $\\hat P_y=e^{-2\\pi|\\xi|y}$.', uses: ['gr-semiplano'] },
         ], conclusion: 'Por eso se llama «analítica».' },
-      refs: [OS('§7.11', '318–319', 'señal analítica: espectro sin frecuencias negativas', 'principal', SIGNO), { book: 'stein', where: 'cap. 5, §2.2', page: '149–151', covers: 'núcleo de Poisson del semiplano y su transformada e^{−2π|ξ|y}', verified: 'texto', role: 'complementaria' }] },
+      refs: [OS('§7.11', '318–319', 'señal analítica: espectro sin frecuencias negativas', 'principal', SIGNO), { book: 'stein', section: 'cap. 5, §2.2', page: '149–151', covers: 'núcleo de Poisson del semiplano y su transformada e^{−2π|ξ|y}', verified: 'texto', role: 'complementaria' }] },
     { id: 'ht-bedrosian', convention: 'ordinaria', kind: 'teorema', name: 'Teorema de Bedrosian: envolvente de una señal modulada', provenance: 'laboratorio', statement: 'Si $a\\in L^2$ es real con $\\hat a=0$ fuera de $[-W,W]$ y $f_0>W$, entonces $\\mathcal H(a\\cos2\\pi f_0t)=a\\sin2\\pi f_0t$; así $z=ae^{2\\pi if_0t}$, la envolvente es $|a|$ y la frecuencia instantánea es $f_0$.', hypotheses: ['$a$ de banda limitada a $W<f_0$'], conclusion: 'demodulación exacta', uses: ['ht-multiplicador', 'tf-reglas'],
       proof: { goal: 'Ver dónde vive el espectro de cada mitad de la modulación.', strategy: '$a\\cos=\\frac12(ae^{2\\pi if_0t}+ae^{-2\\pi if_0t})$ y la modulación traslada el espectro.',
         steps: [
           { claim: '$\\widehat{ae^{2\\pi if_0t}}=\\hat a(\\xi-f_0)$, con soporte en $[f_0-W,f_0+W]\\subset(0,\\infty)$; el otro término, en $(-\\infty,0)$.', justification: 'Modulación.', uses: ['tf-reglas'] },
           { claim: '$\\mathcal H$ multiplica el primero por $-i$ y el segundo por $i$: $\\mathcal H(a\\cos)=\\frac12(-iae^{2\\pi if_0t}+iae^{-2\\pi if_0t})=a\\sin2\\pi f_0t$.', justification: 'Multiplicador constante en cada semieje.', uses: ['ht-multiplicador'] },
         ], conclusion: 'Si $f_0<W$, las bandas se solapan con $\\xi=0$ y la «envolvente» $|z|$ ya no es $|a|$: es lo que muestra el experimento.' },
-      refs: [{ book: 'externa', citation: 'E. Bedrosian, «A product theorem for Hilbert transforms», Proc. IEEE 51 (1963), 868–869', where: 'artículo', covers: 'transformada de Hilbert de un producto de señales con espectros separados', verified: 'externa', role: 'complementaria', difference: 'Sin acceso al artículo; se cita por su resultado. La prueba es del laboratorio.' }, OS('§7.11', '319–320', 'amplitud y frecuencia instantáneas', 'complementaria', SIGNO)] },
+      refs: [{ book: 'externa', citation: 'E. Bedrosian, «A product theorem for Hilbert transforms», Proc. IEEE 51 (1963), 868–869', section: 'artículo', covers: 'transformada de Hilbert de un producto de señales con espectros separados', verified: 'externa', role: 'complementaria', difference: 'Sin acceso al artículo; se cita por su resultado. La prueba es del laboratorio.' }, OS('§7.11', '319–320', 'amplitud y frecuencia instantáneas', 'complementaria', SIGNO)] },
     { id: 'ht-kramers', convention: 'ambas', kind: 'teorema', name: 'Kramers–Kronig: causalidad ⇔ parte real e imaginaria son transformadas de Hilbert', provenance: 'laboratorio', statement: 'Si $h\\in L^1\\cap L^2$ es real y causal ($h=0$ en $t<0$), con $H=\\hat h=R+iX$, entonces $X=-\\mathcal HR$ (aplicando $\\mathcal H$ en la variable $\\xi$), es decir, $X=-\\operatorname{vp}\\frac1{\\pi\\xi}*R$. Así la respuesta en fase de un sistema causal está determinada por su parte real.', hypotheses: ['$h$ causal, real, en $L^1\\cap L^2$'], conclusion: 'parte imaginaria determinada por la real', uses: ['pl-unitario', 'ht-unitario'],
       proof: { goal: 'Escribir la causalidad como $h_{\\text{impar}}=\\operatorname{sgn}\\cdot h_{\\text{par}}$ y traducir la multiplicación por $\\operatorname{sgn}$ a frecuencia, todo dentro de $L^2$ (sin productos de distribuciones).', strategy: 'Como $R$ es par, $h_p=\\mathcal F^{-1}R=\\mathcal FR$; multiplicar por $\\operatorname{sgn}$ y transformar es, por $\\mathcal F^2f(x)=f(-x)$, aplicar $\\mathcal H$ y reflejar.',
         steps: [
@@ -73,7 +74,7 @@ export const HILBERT_T: Unit = {
       refs: [OS('§7.11', '314–315', 'la transformada de Hilbert aparece al estudiar sistemas causales', 'principal', SIGNO)] },
     { id: 'ht-riesz', kind: 'teorema', name: 'Teorema de M. Riesz: la transformada de Hilbert es acotada en Lᵖ', provenance: 'laboratorio', statement: 'Para cada $1<p<\\infty$ existe $C_p$ tal que $\\|\\mathcal Hf\\|_p\\le C_p\\|f\\|_p$ para toda $f\\in L^2\\cap L^p(\\mathbb R)$; por tanto $\\mathcal H$ se extiende de manera única a un operador acotado en $L^p$. La conclusión es falsa para $p=1$ y para $p=\\infty$.', hypotheses: ['$1<p<\\infty$'], conclusion: '$\\mathcal H$ acotado en $L^p$', uses: [],
       cited: { version: 'Versión en la recta, con la convención $\\widehat{\\mathcal Hf}=-i\\,\\mathrm{sgn}\\,\\xi\\,\\hat f$. El caso $p=2$ ($C_2=1$) sí se prueba en esta unidad con Plancherel; el laboratorio usa $p\\ne2$ sólo como contexto (el contraejemplo de $L^1$).', why: 'Toda prueba conocida necesita interpolación de operadores (Riesz–Thorin o Marcinkiewicz) y, en la ruta clásica, la estimación débil $(1,1)$ con la descomposición de Calderón–Zygmund; nada de eso está en el laboratorio.', proofIdea: 'Identidad de Cotlar: para $f$ real y regular, $(\\mathcal Hf)^2=f^2+2\\mathcal H(f\\,\\mathcal Hf)$. Con Hölder da $C_{2p}\\le C_p+\\sqrt{C_p^2+1}$; partiendo de $C_2=1$ se obtienen los $p=2^k$, la interpolación de Riesz–Thorin cubre $2\\le p<\\infty$ y la dualidad ($\\mathcal H^*=-\\mathcal H$) cubre $1<p<2$.', missing: ['Teorema de interpolación de Riesz–Thorin (o de Marcinkiewicz).', 'Dualidad $(L^p)^*=L^{p\'}$ para $1<p<\\infty$.', 'Para la ruta clásica: función maximal y descomposición de Calderón–Zygmund.'], route: ['$L^p$, Hölder y Minkowski (bloque del laboratorio).', 'Transformada de Hilbert en $L^2$ (esta unidad).', 'Interpolación de Riesz–Thorin.', 'Por ejemplo L. Grafakos, *Classical Fourier Analysis*, o J. Duoandikoetxea, *Fourier Analysis* (capítulos sobre la transformada de Hilbert).', 'M. Riesz (1928).'] },
-      refs: [{ book: 'externa', citation: EXTERNAL.riesz, where: 'artículo completo', covers: 'acotación de la función conjugada en Lᵖ, 1 < p < ∞ (versión en la circunferencia)', verified: 'externa', role: 'principal' }] },
+      refs: [{ book: 'externa', citation: EXTERNAL.riesz, section: 'artículo completo', covers: 'acotación de la función conjugada en Lᵖ, 1 < p < ∞ (versión en la circunferencia)', verified: 'externa', role: 'principal' }] },
   ],
   examples: [
     { title: 'Hilbert de cos y sen', level: 1, statement: 'Calcular $\\mathcal H\\cos(2\\pi f_0t)$ con $f_0>0$.', solution: ['Componentes en $\\pm f_0$ multiplicadas por $\\mp i$: $\\mathcal H\\cos=\\sin$.', 'Señal analítica: $e^{2\\pi if_0t}$; envolvente $1$.'], why: 'El caso más simple.' },
@@ -145,6 +146,6 @@ export const HILBERT_T: Unit = {
   ],
   refs: [
     OS('§7.11–7.12', '314–321', 'transformada de Hilbert, inversa, isometría, señal analítica, Hilbert de sinc', 'principal', SIGNO),
-    { book: 'stein', where: 'cap. 5, §2.2', page: '149–151', covers: 'núcleo de Poisson del semiplano', verified: 'texto', role: 'complementaria' },
+    { book: 'stein', section: 'cap. 5, §2.2', page: '149–151', covers: 'núcleo de Poisson del semiplano', verified: 'texto', role: 'complementaria' },
   ],
 };

@@ -10,6 +10,7 @@ const LABS: { href: string; title: string; tex: string; text: string }[] = [
   { href: '#/convolucion', title: 'Convolución', tex: '\\widehat{f*g}=\\hat f\\,\\hat g', text: 'El área que se desliza, cuadratura frente a FFT, el teorema de convolución verificado, lineal frente a circular y el cruce $O(N^2)$ contra $O(N\\log N)$.' },
   { href: '#/incertidumbre', title: 'Incertidumbre', tex: '\\sigma_t\\,\\sigma_\\omega\\ge\\tfrac12', text: 'La cota medida por dos caminos independientes, la igualdad de la gaussiana, las funciones de Hermite y el rectángulo, donde $\\sigma_\\omega=\\infty$.' },
   { href: '#/edp', title: 'Ecuaciones en derivadas parciales', tex: 'u_t=\\alpha u_{xx}', text: 'Calor, ondas y Laplace por diferencias finitas frente a la serie de Fourier o d\'Alembert: estabilidad de von Neumann, CFL, oscilaciones de Crank–Nicolson, energía, dispersión numérica y SOR.' },
+  { href: '#/python', title: 'Python', tex: 'X_k=\\sum x_n e^{-2\\pi i kn/N}', text: 'Escribe tu propio programa y ejecútalo en el navegador: la DFT desde su definición, el pico de Gibbs, una integral de Laplace truncada.' },
   { href: '#/cuaderno', title: 'Cuaderno de investigación', tex: '\\text{pregunta}\\to\\text{conclusión}', text: 'Pregunta, hipótesis, método, resultados y conclusiones. Compara corridas y exporta todo en JSON o CSV.' },
   { href: '#/pruebas', title: 'Pruebas del motor', tex: '86\\ \\text{pruebas}', text: 'La batería de validación completa, ejecutada en tu navegador.' },
 ];
@@ -22,9 +23,9 @@ export default function Inicio() {
         <p className="sub">Un lugar para hacer experimentos matemáticos: proponer una función, calcular, medir el error, comparar métodos y decidir qué se puede afirmar. Todo se calcula en tu dispositivo.</p>
       </header>
       <section className="three">
-        <div><h3>Visual</h3><Md>{'Observar el fenómeno: gráficas, superficies, animaciones. Sirve para formular conjeturas. **No demuestra nada.**'}</Md></div>
-        <div><h3>Computacional</h3><Md>{'Calcular con algoritmos de error controlado, medir normas $L^1$, $L^2$, $L^\\infty$, órdenes de convergencia y tiempos, y comparar métodos.'}</Md></div>
-        <div><h3>Teórico</h3><Md>{'Definiciones, hipótesis, teoremas, demostraciones y contraejemplos, con referencia al libro y la sección.'}</Md></div>
+        <div><h2>Visual</h2><Md>{'Observar el fenómeno: gráficas, superficies, animaciones. Sirve para formular conjeturas. **No demuestra nada.**'}</Md></div>
+        <div><h2>Computacional</h2><Md>{'Calcular con algoritmos de error controlado, medir normas $L^1$, $L^2$, $L^\\infty$, órdenes de convergencia y tiempos, y comparar métodos.'}</Md></div>
+        <div><h2>Teórico</h2><Md>{'Definiciones, hipótesis, teoremas, demostraciones y contraejemplos, con referencia al libro y la sección.'}</Md></div>
       </section>
       <section className="labcards">
         {LABS.map((l) => (
@@ -36,7 +37,7 @@ export default function Inicio() {
         ))}
       </section>
       <section className="honest">
-        <h3>Qué garantiza este laboratorio y qué no</h3>
+        <h2>Qué garantiza este laboratorio y qué no</h2>
         <ul>
           <li><Md as="span">{'Cada resultado numérico viene con su método y una estimación de error. Cuando el resultado es exacto (simbólico o por residuos), se marca como **exacto**; cuando es aproximado, como **aprox.**'}</Md></li>
           <li><Md as="span">{'Si los parámetros no tienen sentido (una integral que diverge, una función no definida, un crecimiento superexponencial), el laboratorio **lo dice y se detiene** en vez de mostrar una gráfica falsa.'}</Md></li>

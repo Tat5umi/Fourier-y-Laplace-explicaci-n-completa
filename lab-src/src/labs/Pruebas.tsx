@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { compute } from '../worker/client';
 import { Block, Busy, Failure, LabHeader, Md } from '../ui/kit';
 import { toCSV, download } from '../storage/notebook';
+import { coma } from '../core/formato';
 
 export default function Pruebas() {
   const [rows, setRows] = useState<any[] | null>(null);
@@ -26,7 +27,7 @@ export default function Pruebas() {
           <div className="tablewrap"><table className="metrics tests">
             <thead><tr><th></th><th>Prueba</th><th>Método</th><th>Error</th><th>Tolerancia</th><th>ms</th></tr></thead>
             <tbody>{rows.filter((r) => r.group === g).map((r) => (
-              <tr key={r.id} className={r.pass ? 'pass' : 'failrow'}><td>{r.pass ? '✓' : '✗'}</td><td>{r.name}{r.detail && <div className="note">{r.detail}</div>}</td><td>{r.method}</td><td>{Number.isFinite(r.error) ? r.error.toExponential(2) : '—'}</td><td>{r.tol.toExponential(0)}</td><td>{r.ms.toFixed(1)}</td></tr>))}</tbody>
+              <tr key={r.id} className={r.pass ? 'pass' : 'failrow'}><td>{r.pass ? '✓' : '✗'}</td><td>{r.name}{r.detail && <div className="note">{r.detail}</div>}</td><td>{r.method}</td><td>{Number.isFinite(r.error) ? coma(r.error.toExponential(2)) : '—'}</td><td>{r.tol.toExponential(0)}</td><td>{coma(r.ms.toFixed(1))}</td></tr>))}</tbody>
           </table></div>
         </Block>))}
       {!rows && !busy && <Md>{'La batería incluye 86 pruebas: compilador de expresiones, funciones especiales, FFT contra DFT, cuadraturas y sus órdenes, coeficientes de Fourier, Gibbs, Parseval, transformadas conocidas, propiedades de desplazamiento, Plancherel, Heisenberg, transformadas de Laplace en puntos reales y complejos, cuatro métodos de inversión (incluido un caso donde Stehfest **debe** fallar), integradores de EDO, raíces de polinomios, ventanas espectrales (lóbulos laterales, ENBW, festoneo), fuga y aliasing, lectura de CSV, convolución discreta y continua, esquemas para EDP (órdenes, estabilidad, oscilaciones de Crank–Nicolson, conservación de energía, radio espectral de SOR), el principio de incertidumbre (incluido un caso donde la dispersión **debe** divergir) y el motor simbólico. El código está en `lab-src/src/validation/suite.ts` y también se ejecuta con `npm test`.'}</Md>}

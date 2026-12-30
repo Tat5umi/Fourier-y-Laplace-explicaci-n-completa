@@ -4,10 +4,11 @@
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png"><link rel="manifest" href="assets/site.webmanifest">
 <title>Transformada de Fourier — Fourier y Laplace</title>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.css">
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.js"></script>
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/contrib/auto-render.min.js"></script>
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<script defer src="assets/katex/katex.min.js"></script>
+<script defer src="assets/katex/auto-render.min.js"></script>
 <link rel="stylesheet" href="assets/fuentes.css"><link rel="stylesheet" href="assets/tokens.css"><link rel="stylesheet" href="assets/style.css"><script src="assets/common.js"></script>
+<script defer src="assets/sinconexion.js"></script>
 </head><body><main>
 
 <header class="hero">
@@ -39,21 +40,21 @@ La relación es $\omega=2\pi\xi$, y $\hat f_\omega(\omega)=\hat f_\xi\big(\tfrac
 </div>
 
 <h2 id="enrollar">2. La máquina de enrollar</h2>
-<p data-conv="ordinaria">Una forma de ver la definición: $f(t)e^{-2\pi i\xi t}$ <b>enrolla</b> la gráfica de $f$ alrededor del origen, dando $\xi$ vueltas por segundo. Luego la integral mide el <b>centro de masa</b> de la figura enrollada. Si $\xi$ coincide con una frecuencia presente en $f$, los "picos" de la señal caen siempre del mismo lado y el centro de masa se aleja del origen. Si no coincide, la figura queda balanceada y el centro de masa está cerca de $0$.</p>
+<p data-conv="ordinaria">Una forma de ver la definición: $f(t)e^{-2\pi i\xi t}$ <b>enrolla</b> la gráfica de $f$ alrededor del origen, dando $\xi$ vueltas por segundo. Luego la integral mide el <b>centro de masa</b> de la figura enrollada. Si $\xi$ coincide con una frecuencia presente en $f$, los «picos» de la señal caen siempre del mismo lado y el centro de masa se aleja del origen. Si no coincide, la figura queda balanceada y el centro de masa está cerca de $0$.</p>
 <div class="lab" data-conv="ordinaria"><span class="lbl">Laboratorio 2D animado</span>
-  <div class="grid2"><canvas id="wind" class="plot-lg"></canvas><div><canvas id="wsig" class="plot-sm" style="height:130px"></canvas><canvas id="wcm" class="plot-sm" style="height:170px"></canvas></div></div>
+  <div class="grid2"><canvas id="wind" role="img" aria-label="Gráfica de la señal enrollada alrededor del origen a la frecuencia elegida, con su centro de masa" class="plot-lg"></canvas><div><canvas id="wsig" role="img" aria-label="Señal original contra el tiempo" class="plot-sm" style="height:130px"></canvas><canvas id="wcm" role="img" aria-label="Parte real del centro de masa contra la frecuencia de enrollado; tiene picos en las frecuencias de la señal" class="plot-sm" style="height:170px"></canvas></div></div>
   <div class="controls">
-    <label>Señal <select id="wfun"><option value="one">1 + cos(2π·3t)</option><option value="two">1 + 0.6 cos(2π·2t) + 0.4 cos(2π·5t)</option></select></label>
+    <label>Señal <select id="wfun"><option value="one">1 + cos(2π·3t)</option><option value="two">1 + 0,6 cos(2π·2t) + 0,4 cos(2π·5t)</option></select></label>
     <label>Frecuencia de enrollado $\xi$ <input type="range" id="wxi" min="0" max="7" step="0.01" value="1.3"><output></output></label>
     <button id="wplay"></button>
   </div>
   <div class="legend"><span style="--k:var(--c1)">figura enrollada</span><span style="--k:var(--c2)">centro de masa</span><span style="--k:var(--c4)">$\Real$ del centro de masa vs. $\xi$</span></div>
-  <p class="note">El botón activa un barrido automático de $\xi$. El pico en $\xi=0$ corresponde a la componente constante (el "$1$").</p>
+  <p class="note">El botón activa un barrido automático de $\xi$. El pico en $\xi=0$ corresponde a la componente constante (el «$1$»).</p>
 </div>
 
 <h2 id="pares">3. Pares de transformadas</h2>
 <div class="lab" data-conv="angular"><span class="lbl">Laboratorio 2D</span>
-  <div class="grid2"><canvas id="pt" class="plot"></canvas><canvas id="pw" class="plot"></canvas></div>
+  <div class="grid2"><canvas id="pt" role="img" aria-label="La función elegida contra el tiempo" class="plot"></canvas><canvas id="pw" role="img" aria-label="Su transformada contra la frecuencia angular: parte real, parte imaginaria y módulo" class="plot"></canvas></div>
   <div class="controls">
     <label>$f(t)$ <select id="pfun">
       <option value="rect">Pulso rectangular</option><option value="gauss" selected>Gaussiana</option><option value="lap">e^(−|t|/a)</option><option value="one">e^(−t/a)·u(t)</option><option value="tri">Triángulo</option></select></label>
@@ -99,7 +100,7 @@ La relación es $\omega=2\pi\xi$, y $\hat f_\omega(\omega)=\hat f_\xi\big(\tfrac
 <h3>El desplazamiento en 3D</h3>
 <p data-conv="angular">Retrasar una señal no cambia $|\hat f|$, sólo la <b>fase</b>: multiplica por $e^{-i\omega t_0}$, que hace girar cada frecuencia un ángulo proporcional a $\omega$. Si se grafica $\hat f$ como curva en el espacio $(\omega,\Real,\Imag)$, la función sinc plana se <b>retuerce en una hélice</b>. La sombra en el suelo es $|\hat f|$, que no cambia.</p>
 <div class="lab" data-conv="angular"><span class="lbl">Laboratorio 3D animado</span>
-  <canvas id="shift3" class="v3d"></canvas>
+  <canvas id="shift3" role="img" aria-label="Transformada de la función desplazada como curva en 3D: frecuencia, parte real y parte imaginaria; el retraso la retuerce en hélice" class="v3d"></canvas>
   <div class="controls">
     <label>Retraso $t_0$ <input type="range" id="st0" min="-2" max="2" step="0.01" value="0.8"><output></output></label>
     <button id="splay"></button>
@@ -126,7 +127,7 @@ $$(f*g)(t)=\int_{-\infty}^{\infty}f(\tau)\,g(t-\tau)\dd\tau .$$
 Se refleja $g$, se desliza una distancia $t$, se multiplica por $f$ y se integra.
 </div>
 <div class="lab"><span class="lbl">Laboratorio 2D animado</span>
-  <canvas id="cv1" class="plot"></canvas><canvas id="cv2" class="plot-sm"></canvas>
+  <canvas id="cv1" role="img" aria-label="La función f, la función g reflejada y desplazada, y el área de su producto" class="plot"></canvas><canvas id="cv2" role="img" aria-label="Convolución de f y g contra el desplazamiento, trazada hasta el valor actual" class="plot-sm"></canvas>
   <div class="controls">
     <label>$g$ <select id="cvg"><option value="rect">Pulso rectangular</option><option value="exp" selected>3e^(−3t)·u(t) (circuito RC)</option><option value="tri">Triángulo</option></select></label>
     <button id="cvplay"></button>
@@ -146,12 +147,40 @@ Por Fubini (válido si $f,g\in L^1$): $\widehat{f*g}(\omega)=\iint f(\tau)g(t-\t
 <h2 id="distribuciones">7. La delta de Dirac y las distribuciones</h2>
 <p>Funciones como $1$, $\cos t$ o $u(t)$ no son integrables, así que la integral de Fourier no converge. La solución de Schwartz es definir la transformada <b>por dualidad</b>: para una distribución temperada $T$,</p>
 <div data-conv="ambas">$$\langle\hat T,\varphi\rangle:=\langle T,\hat\varphi\rangle\quad\text{para toda función de prueba }\varphi\in\mathcal S(\R).$$</div>
-<p data-conv="angular">Con esto, $\hat\delta=1$, $\hat 1=2\pi\delta$, y la delta queda como el "impulso ideal" que contiene todas las frecuencias con la misma amplitud. El <b>peine de Dirac</b> $\sum_n\delta(t-nT)$ se transforma en otro peine, $\frac{2\pi}{T}\sum_k\delta\!\left(\omega-\frac{2\pi k}{T}\right)$, y de ahí sale el teorema de muestreo.</p>
+<p data-conv="angular">Con esto, $\hat\delta=1$, $\hat 1=2\pi\delta$, y la delta queda como el «impulso ideal» que contiene todas las frecuencias con la misma amplitud. El <b>peine de Dirac</b> $\sum_n\delta(t-nT)$ se transforma en otro peine, $\frac{2\pi}{T}\sum_k\delta\!\left(\omega-\frac{2\pi k}{T}\right)$, y de ahí sale el teorema de muestreo.</p>
 
 <h3>La fórmula de sumación de Poisson</h3>
 <p>Una de las fórmulas más sorprendentes del análisis: si $f$ decae suficientemente rápido (por ejemplo, $f$ en la clase de Schwartz),</p>
 <div data-conv="angular">$$\sum_{n\in\Z}f(n)=\sum_{k\in\Z}\hat f(2\pi k).$$</div>
-<p>Sumar una función en los enteros es lo mismo que sumar su transformada en los múltiplos de $2\pi$. Es la versión "con funciones" del hecho de que la transformada de un peine es un peine. Aplicada a la gaussiana da la identidad de la función theta de Jacobi, $\vartheta(s)=s^{-1/2}\vartheta(1/s)$ con $\vartheta(s)=\sum_n e^{-\pi n^2 s}$, que Riemann usó para estudiar la función zeta. Ver Stein y Shakarchi, cap. 5 §3.</p>
+<p>Sumar una función en los enteros es lo mismo que sumar su transformada en los múltiplos de $2\pi$. Es la versión «con funciones» del hecho de que la transformada de un peine es un peine. Ver Stein y Shakarchi, cap. 5 §3.</p>
+<details><summary>Demostración, para $f$ en la clase de Schwartz</summary><div data-conv="angular">
+La función $F(x)=\sum_n f(x+n)$ tiene periodo $1$. Como $f$ y $f'$ decaen más rápido que cualquier potencia, esa serie y la de sus derivadas convergen uniformemente, así que $F$ es $C^1$. Sus coeficientes de Fourier salen juntando los trozos de la integral:
+$$c_k=\int_0^1F(x)e^{-2\pi ikx}\dd x=\sum_{n}\int_n^{n+1}f(x)e^{-2\pi ikx}\dd x=\int_{-\infty}^{\infty}f(x)e^{-2\pi ikx}\dd x=\hat f(2\pi k).$$
+La serie de Fourier de una función $C^1$ converge a ella en cada punto. En $x=0$: $\sum_nf(n)=F(0)=\sum_kc_k=\sum_k\hat f(2\pi k)$. <span class="qed">∎</span>
+</div></details>
+
+<h3 id="theta">De Poisson a la función theta y a la función zeta</h3>
+<p data-conv="angular">Con la gaussiana $f(t)=e^{-\pi st^2}$, $s&gt;0$, la tabla de pares da $\hat f(\omega)=s^{-1/2}e^{-\omega^2/4\pi s}$, y en $\omega=2\pi k$ vale $s^{-1/2}e^{-\pi k^2/s}$. Poisson se convierte en la identidad de Jacobi:</p>
+$$\vartheta(s)=\frac{1}{\sqrt s}\,\vartheta\!\left(\frac1s\right),\qquad \vartheta(s)=\sum_{n\in\Z}e^{-\pi n^2s}.$$
+<p>Los dos lados son el mismo número, pero no cuestan lo mismo. Con $s$ pequeño, las gaussianas de la izquierda son anchas y hacen falta muchas; las de la derecha son angostas y basta una. Es la incertidumbre otra vez: ancho en un lado, angosto en el otro.</p>
+<div class="lab"><span class="lbl">Laboratorio 2D: una suma, dos maneras</span>
+  <canvas id="thc" role="img" aria-label="La función theta y las dos sumas truncadas en N, contra s; la directa falla cerca de 0 y la transformada falla para s grande" class="plot"></canvas>
+  <div class="controls">
+    <label>Términos $N$ a cada lado del $0$ <input type="range" id="thN" min="0" max="6" step="1" value="1"><output></output></label>
+    <label>Punto $s$ <input type="range" id="ths" min="0.05" max="3" step="0.05" value="0.2"><output></output></label>
+  </div>
+  <div class="legend"><span style="--k:var(--axis)">$\vartheta(s)$</span><span style="--k:var(--c1)">suma directa hasta $N$</span><span style="--k:var(--c2)">suma transformada hasta $N$</span></div>
+  <div class="readout" id="thread"></div>
+</div>
+<p>Riemann usó esta simetría para prolongar la función zeta. La idea cabe en unas líneas:</p>
+<details><summary>La ecuación funcional de $\zeta$ a partir de $\vartheta$</summary><div>
+Sea $w(s)=\sum_{n\ge1}e^{-\pi n^2s}=\frac12(\vartheta(s)-1)$. Con el cambio $u=\pi n^2s$, para $\Real z&gt;1$,
+$$\int_0^\infty e^{-\pi n^2s}s^{z/2}\frac{\dd s}{s}=\pi^{-z/2}\,\Gamma\!\left(\tfrac z2\right)n^{-z},\qquad\text{y sumando en }n:\qquad \pi^{-z/2}\,\Gamma\!\left(\tfrac z2\right)\zeta(z)=\int_0^\infty w(s)\,s^{z/2}\frac{\dd s}{s}.$$
+Intercambiar suma e integral está permitido porque todo converge absolutamente. En $(0,1)$ la identidad de Jacobi da $w(s)=s^{-1/2}w(1/s)+\frac12(s^{-1/2}-1)$. El último término se integra a mano y aporta $\frac1{z-1}-\frac1z$. En el otro se cambia $s$ por $1/s$, y queda
+$$\pi^{-z/2}\,\Gamma\!\left(\tfrac z2\right)\zeta(z)=\int_1^\infty w(s)\left(s^{z/2}+s^{(1-z)/2}\right)\frac{\dd s}{s}-\frac1z-\frac1{1-z}.$$
+Como $w$ decae exponencialmente, la integral converge para <b>todo</b> $z\in\C$: el lado derecho prolonga el izquierdo a todo el plano, salvo $z=0$ y $z=1$. Además no cambia si se sustituye $z$ por $1-z$. Esa es la ecuación funcional. <span class="qed">∎</span><br>
+<b>Dónde está Laplace.</b> Con $s=e^{-u}$, la integral $\int_0^\infty w(s)s^{z/2}\frac{\dd s}{s}$ (una transformada de Mellin) es la transformada de Laplace bilateral de $w(e^{-u})$ evaluada en $z/2$.
+</div></details>
 
 <h2 id="muestreo">8. Muestreo y aliasing</h2>
 <div class="box thm"><span class="lbl">Teorema de muestreo (Nyquist–Shannon)</span>
@@ -160,13 +189,15 @@ $$f(t)=\sum_{n\in\Z}f\!\left(\tfrac{n}{f_s}\right)\sinc\!\big(\pi(f_s t-n)\big).
 </div>
 <p>Muestrear equivale a multiplicar por un peine, así que en frecuencia el espectro se <b>replica</b> cada $f_s$. Si $f_s&lt;2B$, las réplicas se solapan y una frecuencia alta se disfraza de una baja: eso es el <b>aliasing</b>. Es el efecto de las ruedas que parecen girar al revés en los videos.</p>
 <div class="lab"><span class="lbl">Laboratorio 2D</span>
-  <canvas id="al1" class="plot"></canvas><canvas id="al2" class="plot-sm"></canvas>
+  <canvas id="al1" role="img" aria-label="Señal original, sus muestras y la señal de baja frecuencia que pasa por las mismas muestras" class="plot"></canvas><canvas id="al2" role="img" aria-label="Espectro de la señal muestreada: réplicas cada frecuencia de muestreo y la banda de Nyquist" class="plot-sm"></canvas>
   <div class="controls">
     <label>Frecuencia de la señal $f$ (Hz) <input type="range" id="alf" min="0.5" max="20" step="0.1" value="7"><output></output></label>
     <label>Frecuencia de muestreo $f_s$ (Hz) <input type="range" id="alfs" min="3" max="40" step="0.5" value="10"><output></output></label>
+    <button id="alson">♪ Escuchar (×100)</button>
   </div>
-  <div class="legend"><span style="--k:var(--axis)">señal real</span><span style="--k:var(--c1)">muestras</span><span style="--k:var(--c2)">lo que "ve" el muestreo (alias)</span></div>
+  <div class="legend"><span style="--k:var(--axis)">señal real</span><span style="--k:var(--c1)">muestras</span><span style="--k:var(--c2)">lo que «ve» el muestreo (alias)</span></div>
   <div class="readout" id="alread"></div>
+  <p class="note">El botón multiplica las dos frecuencias por $100$ para que se oigan: primero suena la señal y después lo que se reconstruye a partir de sus muestras. Si $f_s&gt;2f$, los dos tonos son iguales. Con aliasing, el segundo es otro. Fija $f_s$ y sube $f$: pasado $f_s/2$, el tono reconstruido <b>baja</b>.</p>
 </div>
 
 <h2 id="dft">9. DFT y FFT</h2>
@@ -177,7 +208,7 @@ Es un cambio de base ortogonal en $\C^N$: la matriz $\frac{1}{\sqrt N}\big(e^{-2
 </div>
 <p data-conv="dft">Calcularla directamente cuesta $N^2$ multiplicaciones. La <b>FFT</b> (Cooley–Tukey) separa índices pares e impares, $X_k=E_k+e^{-2\pi ik/N}O_k$, y repite de forma recursiva: $O(N\log_2N)$. Con $N=10^6$ son unas 20 millones de operaciones en vez de un billón.</p>
 <div class="lab"><span class="lbl">Laboratorio: filtrar ruido con la FFT</span>
-  <canvas id="ff1" class="plot"></canvas><canvas id="ff2" class="plot-sm"></canvas>
+  <canvas id="ff1" role="img" aria-label="Señal con ruido, señal limpia y señal filtrada contra el tiempo" class="plot"></canvas><canvas id="ff2" role="img" aria-label="Espectro de la señal con ruido, con la frecuencia de corte marcada" class="plot-sm"></canvas>
   <div class="controls">
     <label>Segunda frecuencia (Hz) <input type="range" id="ff_f2" min="8" max="60" step="1" value="23"><output></output></label>
     <label>Ruido $\sigma$ <input type="range" id="ff_n" min="0" max="2" step="0.05" value="0.8"><output></output></label>
@@ -187,13 +218,31 @@ Es un cambio de base ortogonal en $\C^N$: la matriz $\frac{1}{\sqrt N}\big(e^{-2
   <div class="readout" id="ffread"></div>
 </div>
 
+<h3 id="grupos">Cuatro transformadas, una sola idea</h3>
+<p>Series, transformada, DTFT y DFT son la misma construcción sobre cuatro conjuntos donde se puede sumar. Lo único que cambia es dónde vive la señal:</p>
+<div class="tablewrap" data-conv="angular"><table>
+<tr><th>La señal vive en</th><th>Las frecuencias viven en</th><th>Análisis</th><th>Síntesis</th><th>Energía</th></tr>
+<tr><td>$\R$ (transformada)</td><td>$\R$</td><td>$\hat f(\omega)=\int f(t)e^{-i\omega t}\dd t$</td><td>$f(t)=\frac1{2\pi}\int\hat f(\omega)e^{i\omega t}\dd\omega$</td><td>$\int|f|^2=\frac1{2\pi}\int|\hat f|^2$</td></tr>
+<tr><td>la circunferencia (series, periodo $2\pi$)</td><td>$\Z$</td><td>$c_n=\frac1{2\pi}\int_{-\pi}^{\pi}f(x)e^{-inx}\dd x$</td><td>$f(x)=\sum_nc_ne^{inx}$</td><td>$\frac1{2\pi}\int_{-\pi}^{\pi}|f|^2=\sum|c_n|^2$</td></tr>
+<tr><td>$\Z$ (<a href="transformada-z.html">DTFT</a>)</td><td>la circunferencia</td><td>$X(\Omega)=\sum_nx_ne^{-i\Omega n}$</td><td>$x_n=\frac1{2\pi}\int_{-\pi}^{\pi}X(\Omega)e^{i\Omega n}\dd\Omega$</td><td>$\sum|x_n|^2=\frac1{2\pi}\int_{-\pi}^{\pi}|X|^2$</td></tr>
+<tr><td>$\Z/N\Z$ (DFT)</td><td>$\Z/N\Z$</td><td>$X_k=\sum_nx_ne^{-2\pi ikn/N}$</td><td>$x_n=\frac1N\sum_kX_ke^{2\pi ikn/N}$</td><td>$\sum|x_n|^2=\frac1N\sum|X_k|^2$</td></tr>
+</table></div>
+<p>Las exponenciales no se eligen: son las únicas funciones continuas $\chi$ de módulo $1$ que cumplen $\chi(a+b)=\chi(a)\chi(b)$, los <b>caracteres</b>. Por eso convierten las traslaciones en productos, y con ellas la convolución. Las filas se conectan así: <b>muestrear</b> en un lado es <b>periodizar</b> en el otro. Eso dice la <a href="#theta">fórmula de Poisson</a>, y por eso una señal discreta tiene espectro periódico, y una señal periódica, espectro discreto. La DFT es las dos cosas a la vez.</p>
+<details><summary>Demostración en $\Z/N\Z$, donde todo es finito</summary><div data-conv="dft">
+<b>Los caracteres.</b> Si $\chi(a+b)=\chi(a)\chi(b)$ y $|\chi|=1$, entonces $\chi(0)=1$ y $\chi(n)=\chi(1)^n$. Como $\chi(1)^N=\chi(N)=\chi(0)=1$, el número $\chi(1)$ es una raíz $N$-ésima de la unidad: $\chi(1)=e^{2\pi ik/N}$. Hay exactamente $N$ caracteres, $\chi_k(n)=e^{2\pi ikn/N}$.<br>
+<b>Son ortogonales.</b> Sea $q=e^{2\pi i(k-l)/N}$. Si $k\neq l$ en $\Z/N\Z$, entonces $q\neq1$ y $q^N=1$, así que
+$$\sum_{n=0}^{N-1}\chi_k(n)\overline{\chi_l(n)}=\sum_{n=0}^{N-1}q^n=\frac{q^N-1}{q-1}=0,$$
+y si $k=l$ la suma es $N$.<br>
+<b>Conclusión.</b> Son $N$ vectores ortogonales no nulos en $\C^N$: forman una base. Los coeficientes en esa base son $\frac1N\langle x,\chi_k\rangle=\frac1NX_k$. Eso es la síntesis, y Pitágoras da la fila de la energía. En los otros tres casos la idea es la misma, pero hay que probar que las sumas e integrales convergen: ahí está el trabajo de las secciones anteriores. <span class="qed">∎</span>
+</div></details>
+
 <h2 id="espectrograma">10. Tiempo y frecuencia a la vez: espectrograma 3D</h2>
 <p data-conv="ambas">$\hat f$ dice <i>qué</i> frecuencias hay, pero no <i>cuándo</i>. La <b>transformada de Fourier de tiempo corto</b> (STFT, Gabor 1946) aplica la FFT a ventanas sucesivas:</p>
 <div data-conv="angular">$$S(t,\omega)=\int f(\tau)\,w(\tau-t)\,e^{-i\omega\tau}\dd\tau .$$</div>
 <p class="note">La superficie muestra $20\log_{10}|S|$ normalizado (rango de 50 dB), sin suavizar: las aristas son las casillas reales de la FFT. Para mirar datos propios (CSV o audio) usa el <a href="lab/index.html#/senales">laboratorio de señales</a>.</p>
 <p>Por la incertidumbre, una ventana corta localiza bien en el tiempo pero mal en frecuencia, y al revés. Las <b>wavelets</b> resuelven parte de este dilema usando ventanas de ancho variable.</p>
 <div class="lab"><span class="lbl">Laboratorio 3D</span>
-  <canvas id="spec3" class="v3d"></canvas>
+  <canvas id="spec3" role="img" aria-label="Espectrograma en 3D: tiempo, frecuencia y nivel en decibelios" class="v3d"></canvas>
   <div class="controls">
     <label>Señal <select id="spfun"><option value="chirp">Chirp (barrido 100 → 700 Hz)</option><option value="notes">Do – Mi – Sol y luego el acorde</option><option value="click">Tono de 300 Hz + un golpe</option></select></label>
     <label>Ventana <select id="spwin"><option value="64">64 muestras (corta)</option><option value="256" selected>256 muestras</option><option value="512">512 muestras (larga)</option></select></label>
@@ -258,7 +307,7 @@ const PI=Math.PI;
     ctx.strokeStyle=alpha(cssv('--c1'),.85);ctx.lineWidth=1.3;ctx.beginPath();
     ts.forEach((t,i)=>{const r=g(t)*R,a=-2*PI*xi*t,x=cx+r*Math.cos(a),y=cy-r*Math.sin(a);i?ctx.lineTo(x,y):ctx.moveTo(x,y);});ctx.stroke();
     const m=CM(g,xi);ctx.fillStyle=cssv('--c2');ctx.beginPath();ctx.arc(cx+m[0]*R,cy-m[1]*R,6,0,7);ctx.fill();
-    ctx.fillStyle=cssv('--muted');ctx.font='12px system-ui';ctx.textAlign='left';ctx.fillText(`ξ = ${xi.toFixed(2)} vueltas/s`,8,16);
+    ctx.fillStyle=cssv('--muted');ctx.font='12px system-ui';ctx.textAlign='left';ctx.fillText(`ξ = ${coma(xi.toFixed(2))} vueltas/s`,8,16);
     const s=lin(0,T,600);
     plot($('wsig'),[{x:s,y:s.map(g),color:cssv('--c3'),width:1.6}],{ymin:0,ymax:2.1,xlabel:'t (s)'});
     const P=plot($('wcm'),[{x:xis,y:cmRe,color:cssv('--c4'),width:2}],{ymin:-0.15,ymax:1.1,xlabel:'ξ (Hz)'});
@@ -278,7 +327,7 @@ function drawPairs(){
   plot($('pt'),[{x:ts,y:ts.map(F.f),color:cssv('--c3'),width:2.2,fill:alpha(cssv('--c3'),.12)}],{ymin:-0.1,ymax:1.1,xlabel:'t'});
   plot($('pw'),[{x:ws,y:Fv.map(z=>Math.hypot(z[0],z[1])),color:cssv('--axis'),width:1.2,dash:[4,3]},{x:ws,y:Fv.map(z=>z[0]),color:cssv('--c1'),width:2},{x:ws,y:Fv.map(z=>z[1]),color:cssv('--c2'),width:2}],{xlabel:'ω'});
   const pr=F.st*F.sw;
-  $('pread').innerHTML=`$\\sigma_t=${F.st.toFixed(3)}$, $\\sigma_\\omega=${isFinite(F.sw)?F.sw.toFixed(3):'\\infty'}$ ⇒ $\\sigma_t\\sigma_\\omega=${isFinite(pr)?pr.toFixed(3):'\\infty'}$ `+(fk==='gauss'?'(<b>igualdad: la gaussiana es óptima</b>)':isFinite(pr)?'(≥ 0.5, como exige Heisenberg)':'(la discontinuidad hace que $|\\hat f|^2$ decaiga como $1/\\omega^2$ y la varianza en frecuencia diverja)');
+  $('pread').innerHTML=`$\\sigma_t=${F.st.toFixed(3)}$, $\\sigma_\\omega=${isFinite(F.sw)?F.sw.toFixed(3):'\\infty'}$ ⇒ $\\sigma_t\\sigma_\\omega=${isFinite(pr)?pr.toFixed(3):'\\infty'}$ `+(fk==='gauss'?'(<b>igualdad: la gaussiana es óptima</b>)':isFinite(pr)?'(≥ 0,5, como exige Heisenberg)':'(la discontinuidad hace que $|\\hat f|^2$ decaiga como $1/\\omega^2$ y la varianza en frecuencia diverja)');
   renderMath($('pread'));
 }
 bindInputs(['pfun','pa'],drawPairs);lab(drawPairs);
@@ -329,10 +378,29 @@ function drawAlias(){
   const P=plot($('al2'),[{x:xs,y:ys,color:cssv('--c1'),stems:true}],{xmin:-45,xmax:45,ymin:0,ymax:1.2,xlabel:'frecuencia (Hz)'});
   P.ctx.fillStyle=alpha(cssv('--c3'),.12);P.ctx.fillRect(P.X(-fs/2),10,P.X(fs/2)-P.X(-fs/2),P.h-34);
   P.ctx.fillStyle=cssv('--c3');P.ctx.font='12px system-ui';P.ctx.textAlign='center';P.ctx.fillText('banda de Nyquist [−fs/2, fs/2]',P.X(0),22);
-  $('alread').innerHTML=f<fs/2?`$f_s=${fs}$ Hz $&gt; 2f=${(2*f).toFixed(1)}$ Hz: <b>muestreo correcto</b>, la señal se reconstruye.`:`$f_s=${fs}$ Hz $\\le 2f=${(2*f).toFixed(1)}$ Hz: <b>aliasing</b>. La señal de ${f.toFixed(1)} Hz se ve como una de <b>${fa.toFixed(2)} Hz</b>. En el espectro, una réplica cae dentro de la banda de Nyquist.`;
+  $('alread').innerHTML=f<fs/2?`$f_s=${fs}$ Hz $&gt; 2f=${(2*f).toFixed(1)}$ Hz: <b>muestreo correcto</b>, la señal se reconstruye.`:`$f_s=${fs}$ Hz $\\le 2f=${(2*f).toFixed(1)}$ Hz: <b>aliasing</b>. La señal de ${coma(f.toFixed(1))} Hz se ve como una de <b>${coma(fa.toFixed(2))} Hz</b>. En el espectro, una réplica cae dentro de la banda de Nyquist.`;
   renderMath($('alread'));
 }
 bindInputs(['alf','alfs'],drawAlias);lab(drawAlias);
+
+/* ---------- Theta ---------- */
+const thetaN=(s,N)=>{let y=1;for(let n=1;n<=N;n++)y+=2*Math.exp(-PI*n*n*s);return y;};
+const theta=s=>s>=1?thetaN(s,8):thetaN(1/s,8)/Math.sqrt(s); // por el lado que converge antes
+function drawTheta(){
+  const N=+$('thN').value,s=+$('ths').value,xs=lin(.03,3,600);
+  const P=plot($('thc'),[{x:xs,y:xs.map(theta),color:cssv('--axis'),width:4},{x:xs,y:xs.map(x=>thetaN(x,N)),color:cssv('--c1'),width:2},{x:xs,y:xs.map(x=>thetaN(1/x,N)/Math.sqrt(x)),color:cssv('--c2'),width:2,dash:[6,4]}],{xmin:0,xmax:3,ymin:0,ymax:4,xlabel:'s'});
+  P.ctx.strokeStyle=cssv('--muted');P.ctx.lineWidth=1;P.ctx.beginPath();P.ctx.moveTo(P.X(s),P.Y(0));P.ctx.lineTo(P.X(s),P.Y(4));P.ctx.stroke();
+  const v=theta(s),faltan=g=>{let k=0;while(k<60&&Math.abs(g(k)-v)>1e-10)k++;return k;};
+  const kd=faltan(k=>thetaN(s,k)),kt=faltan(k=>thetaN(1/s,k)/Math.sqrt(s));
+  const er=e=>e<1e-15?'menor que 10⁻¹⁵':coma(e.toExponential(1).replace('-','−'));
+  $('thread').innerHTML=`$\\vartheta(${s})\\approx${v.toFixed(8)}$. Error con $N=${N}$: suma directa, <b>${er(Math.abs(thetaN(s,N)-v))}</b>; transformada, <b>${er(Math.abs(thetaN(1/s,N)/Math.sqrt(s)-v))}</b>. Para bajar de $10^{-10}$ hacen falta $N=${kd}$ en la directa y $N=${kt}$ en la transformada.`;
+  renderMath($('thread'));
+}
+bindInputs(['thN','ths'],drawTheta);lab(drawTheta);
+$('alson').addEventListener('click',()=>{
+  const f=+$('alf').value,fs=+$('alfs').value,fa=Math.abs(f-fs*Math.round(f/fs)),sr=audioRate();
+  playBuffer(tramosDeSonido([f,fa].map(q=>t=>Math.cos(2*PI*100*q*t)),1.2,sr),sr);
+});
 
 /* ---------- FFT ---------- */
 function drawFFT(){
@@ -348,7 +416,7 @@ function drawFFT(){
   const P=plot($('ff2'),[{x:fr,y:mag,color:cssv('--c4'),width:1.6}],{ymin:0,xlabel:'Hz'});
   P.ctx.fillStyle=alpha(cssv('--c2'),.12);P.ctx.fillRect(P.X(fc),10,P.X(128)-P.X(fc),P.h-34);
   let err=0;for(let n=0;n<N;n++)err+=(re[n]-clean[n])**2;err=Math.sqrt(err/N);
-  $('ffread').innerHTML=`Error RMS tras filtrar: <b>${err.toFixed(3)}</b> (ruido original: ${sg.toFixed(2)}). `+(fc<f2?'<b>El corte está por debajo de la segunda frecuencia: también la eliminaste.</b> ':'')+`DFT directa: ${N*N} productos; FFT: aprox. ${N*Math.log2(N)} → ${(N/Math.log2(N)).toFixed(0)} veces menos.`;
+  $('ffread').innerHTML=`Error RMS tras filtrar: <b>${coma(err.toFixed(3))}</b> (ruido original: ${coma(sg.toFixed(2))}). `+(fc<f2?'<b>El corte está por debajo de la segunda frecuencia: también la eliminaste.</b> ':'')+`DFT directa: ${N*N} productos; FFT: aprox. ${N*Math.log2(N)} → ${coma((N/Math.log2(N)).toFixed(0))} veces menos.`;
 }
 bindInputs(['ff_f2','ff_n','ff_c'],drawFFT);lab(drawFFT);
 
@@ -368,12 +436,12 @@ bindInputs(['ff_f2','ff_n','ff_c'],drawFFT);lab(drawFFT);
     S={t:[],f:[],z:[]};for(let i=0;i<frames.length;i+=fstep){S.t.push(frames[i].t);const row=[];for(let b=0;b<nb;b+=bstep){let v=0;for(let q=b;q<Math.min(nb,b+bstep);q++)v=Math.max(v,frames[i].m[q]);row.push(clamp((20*Math.log10(v/mx+1e-9)+50)/50,0,1));}S.z.push(row);}
     for(let b=0;b<nb;b+=bstep)S.f.push(b*binHz);nf=S.t.length;
     // Sin suavizado: cada cara es una medición |STFT| en dB (máximo sobre las casillas agrupadas).
-    $('spread').innerHTML=`Resolución: ${binHz.toFixed(1)} Hz en frecuencia, ${(W/fs*1000).toFixed(0)} ms de ventana en el tiempo. `+(W===64?'Ventana corta: el golpe se ve nítido, pero las frecuencias se emborronan.':W===512?'Ventana larga: frecuencias finas, pero el tiempo se emborrona.':'Compromiso intermedio. Prueba las otras ventanas.');}
+    $('spread').innerHTML=`Resolución: ${coma(binHz.toFixed(1))} Hz en frecuencia, ${coma((W/fs*1000).toFixed(0))} ms de ventana en el tiempo. `+(W===64?'Ventana corta: el golpe se ve nítido, pero las frecuencias se emborronan.':W===512?'Ventana larga: frecuencias finas, pero el tiempo se emborrona.':'Compromiso intermedio. Prueba las otras ventanas.');}
   const c=$('spec3'),v=View3D(c,{yaw:-0.45,pitch:0.8,scale:0.3,spin:0.06});
   animate(c,dt=>{compute();v.begin(dt);const nt=S.t.length,nfq=S.f.length;
     v.floorGrid([[-1.3,1.3],[-1.1,1.1]],8,-0.6);
     v.surface((i,j)=>{i=Math.round(i);j=Math.round(j);return[-1.3+2.6*i/(nt-1),-1.1+2.2*j/(nfq-1),-0.6+0.55*S.z[i][j]];},0,nt-1,nt-1,0,nfq-1,nfq-1,(a,b,p)=>cmap((p[2]+0.6)/0.55),{});
-    const mu=cssv('--muted');v.text([0,-1.35,-0.6],'tiempo →',mu);v.text([1.55,0,-0.6],'frecuencia →',mu);v.text([-1.45,-1.1,-0.75],'0 s',mu,'10px system-ui');v.text([1.45,-1.1,-0.75],dur+' s',mu,'10px system-ui');v.text([1.4,1.2,-0.75],fmax+' Hz',mu,'10px system-ui');
+    const mu=cssv('--muted');v.text([0,-1.35,-0.6],'tiempo →',mu);v.text([1.55,0,-0.6],'frecuencia →',mu);v.text([-1.45,-1.1,-0.75],'0 s',mu,'10px system-ui');v.text([1.45,-1.1,-0.75],coma(dur)+' s',mu,'10px system-ui');v.text([1.4,1.2,-0.75],fmax+' Hz',mu,'10px system-ui');
     v.render();});
 })();
 </script>

@@ -1,9 +1,10 @@
 import type { Unit, Ref } from '../types';
+import { lugar, type Lugar } from '../types';
 import { EXTERNAL } from '../books';
 
 const LIM = 'La biblioteca no trata espacios de Sobolev: referencia externa citada por capítulo, sin comprobar contra el texto; las pruebas son del laboratorio.';
-const BZ = (where: string, covers: string, role: Ref['role'] = 'principal'): Ref => ({ book: 'externa', citation: EXTERNAL.brezis, where, covers, verified: 'externa', role, difference: LIM });
-const STR = (where: string, page: string, covers: string, role: Ref['role'] = 'complementaria', difference?: string): Ref => ({ book: 'strauss', where, page, covers, verified: 'texto', role, difference });
+const BZ = (donde: Lugar, covers: string, role: Ref['role'] = 'principal'): Ref => ({ book: 'externa', citation: EXTERNAL.brezis, ...lugar(donde), covers, verified: 'externa', role, difference: LIM });
+const STR = (donde: Lugar, page: string, covers: string, role: Ref['role'] = 'complementaria', difference?: string): Ref => ({ book: 'strauss', ...lugar(donde), page, covers, verified: 'texto', role, difference });
 
 export const SOBOLEV: Unit = {
   id: 'sobolev', concept: 'sobolev', block: 'X', title: 'Soluciones débiles, espacios de Sobolev y formulación variacional',
@@ -81,7 +82,7 @@ export const SOBOLEV: Unit = {
           { claim: 'Problema dual: sea $e=u-u_h$ y $\\varphi\\in H^1_0$ con $a(v,\\varphi)=\\int ev$ para toda $v\\in H^1_0$ (Lax–Milgram). Con $v=\\varphi$: $\\alpha\\|\\varphi\\|^2_{H^1}\\le\\|e\\|\\|\\varphi\\|$, luego $\\|\\varphi\\|_{H^1}\\le\\frac{\\|e\\|}\\alpha$; y como en el paso 1, $\\varphi\'\'=q\\varphi-e$, así que $\\|\\varphi\'\'\\|\\le\\left(1+\\frac{\\|q\\|_\\infty}\\alpha\\right)\\|e\\|$.', justification: 'Lax–Milgram; regularidad como en el paso 1.', uses: ['so-laxmilgram'], hintConcept: 'La regularidad del problema dual es la hipótesis escondida del método: en 2D exige, por ejemplo, un dominio convexo.' },
           { claim: '(ii) $\\|e\\|^2=a(e,\\varphi)=a(e,\\varphi-I_h\\varphi)\\le M\\|e\\|_{H^1}\\|\\varphi-I_h\\varphi\\|_{H^1}\\le M\\cdot\\frac{2M}\\alpha h\\|u\'\'\\|\\cdot2h\\left(1+\\frac{\\|q\\|_\\infty}\\alpha\\right)\\|e\\|$. Dividiendo por $\\|e\\|$ (si $e\\ne0$) se obtiene (ii).', justification: 'Simetría de $a$; ortogonalidad de Galerkin $a(e,v_h)=0$ con $v_h=I_h\\varphi\\in V_h$; pasos 2–4.', uses: ['so-variacional'] },
         ], conclusion: 'Ésta es la versión unidimensional con $p$ constante; la misma prueba vale para $p\\in C^1$ con $p\\ge p_0>0$ una vez que se dispone de la regla del producto en $H^1$, y en 2D para dominios donde el problema dual tiene regularidad $H^2$ (polígonos convexos). Esa regularidad elíptica en 2D se cita, no se prueba: es lo que usa el experimento de elementos finitos en el cuadrado.', pitfalls: ['El orden $h^2$ en $L^2$ no se sigue de Céa: Céa sólo da el orden de la norma de energía.', 'Si el problema dual no es $H^2$ (dominio no convexo, coeficientes discontinuos sin malla ajustada), el orden en $L^2$ empeora.'] },
-      refs: [{ book: 'externa', citation: EXTERNAL.nitsche, where: 'artículo completo', covers: 'argumento de dualidad para el error en L² del método de Ritz', verified: 'externa', role: 'principal', difference: 'Nitsche lo formula en general; aquí se prueba el caso 1D con todas las constantes.' }, BZ('cap. 8, §8.4', 'formulación variacional en 1D y regularidad H²', 'complementaria')] },
+      refs: [{ book: 'externa', citation: EXTERNAL.nitsche, section: 'artículo completo', covers: 'argumento de dualidad para el error en L² del método de Ritz', verified: 'externa', role: 'principal', difference: 'Nitsche lo formula en general; aquí se prueba el caso 1D con todas las constantes.' }, BZ('cap. 8, §8.4', 'formulación variacional en 1D y regularidad H²', 'complementaria')] },
   ],
   examples: [
     { title: 'Derivada débil de |x − ½|', level: 1, statement: 'Comprobar que $\\operatorname{sgn}(x-\\frac12)$ es la derivada débil de $|x-\\frac12|$.', solution: ['$\\int_0^1|x-\\tfrac12|\\varphi\'=\\int_{1/2}^1(x-\\tfrac12)\\varphi\'-\\int_0^{1/2}(x-\\tfrac12)\\varphi\'$; integrando por partes cada trozo (los términos en $\\frac12$ se anulan) se obtiene $-\\int\\operatorname{sgn}(x-\\tfrac12)\\varphi$.'], why: 'Esquinas sí; saltos no.' },

@@ -1,6 +1,7 @@
 import type { Unit, Ref } from '../types';
+import { lugar, type Lugar } from '../types';
 
-const AM = (where: string, page: string, covers: string, role: Ref['role'] = 'principal', difference?: string): Ref => ({ book: 'apostol_am', where, page, covers, verified: 'texto', role, difference });
+const AM = (donde: Lugar, page: string, covers: string, role: Ref['role'] = 'principal', difference?: string): Ref => ({ book: 'apostol_am', ...lugar(donde), page, covers, verified: 'texto', role, difference });
 const RS = 'Apostol desarrolla la integral de Riemann–Stieltjes ∫f dα con α creciente; la integral de Riemann es el caso α(x) = x, que es el que se usa aquí.';
 
 export const RIEMANN: Unit = {
@@ -27,7 +28,7 @@ export const RIEMANN: Unit = {
       interpretation: ['$L$ suma rectángulos por debajo de la gráfica y $U$ por encima.', '$U(P,f)-L(P,f)=\\sum_k(M_k-m_k)\\Delta x_k$: la oscilación de $f$ en cada subintervalo ponderada por su longitud.'] },
     { id: 'ri-integrable', name: 'Integrales superior e inferior; integrabilidad', statement: '$\\overline{\\int_a^b}f=\\inf_PU(P,f)$ y $\\underline{\\int_a^b}f=\\sup_PL(P,f)$. $f$ es **integrable Riemann** en $[a,b]$ ($f\\in\\mathcal R[a,b]$) si son iguales; su valor común es $\\int_a^bf$.',
       interpretation: ['Existen siempre (por el axioma del supremo) para $f$ acotada; lo que puede fallar es que coincidan.', 'Para funciones no acotadas la definición no se aplica: $\\int_0^1\\frac{\\dd x}{\\sqrt x}$ es una integral **impropia**.'],
-      refs: [AM('§7.11, definición 7.16 y teorema 7.17', '184', 'integrales superior e inferior; inferior ≤ superior', 'principal', RS)] },
+      refs: [AM(['§7.11', 'definición 7.16 y teorema 7.17'], '184', 'integrales superior e inferior; inferior ≤ superior', 'principal', RS)] },
   ],
   theorems: [
     { id: 'ri-refinamiento', kind: 'lema', name: 'Refinar acerca las sumas; L(P) ≤ U(Q)', provenance: 'libro', statement: 'Si $P\'$ refina a $P$: $L(P,f)\\le L(P\',f)\\le U(P\',f)\\le U(P,f)$. Para particiones cualesquiera $P,Q$: $L(P,f)\\le U(Q,f)$. En consecuencia $\\underline\\int f\\le\\overline\\int f$.', hypotheses: ['$f$ acotada en $[a,b]$'], conclusion: '$L(P)\\le L(P\')\\le U(P\')\\le U(P)$ y $L(P)\\le U(Q)$', uses: ['ri-sumas', 'ri-integrable'],
@@ -38,7 +39,7 @@ export const RIEMANN: Unit = {
           { claim: 'Para $P,Q$ cualesquiera, $P\\cup Q$ refina a ambos: $L(P)\\le L(P\\cup Q)\\le U(P\\cup Q)\\le U(Q)$.', justification: 'Refinamiento común.', hintTech: 'Usa el refinamiento común $P\\cup Q$.' },
           { claim: 'Así toda $U(Q)$ es cota superior de las $L(P)$: $\\underline\\int f\\le U(Q)$ para todo $Q$, y entonces $\\underline\\int f\\le\\overline\\int f$.', justification: 'Definición de supremo y de ínfimo.', uses: ['ri-integrable', 'r-caract'] },
         ], conclusion: 'La integral queda «encerrada»: el problema es sólo si el hueco $\\overline\\int-\\underline\\int$ es $0$.' },
-      refs: [{ book: 'apostol_am', where: '§7.11, teorema 7.15', covers: 'refinamiento de particiones y sumas', verified: 'indice', role: 'principal', difference: 'La página del teorema 7.15 falta en el escaneo disponible; se citan el número y la sección por la referencia que hace el propio texto en la p. 185. ' + RS }] },
+      refs: [{ book: 'apostol_am', section: '§7.11', result: 'teorema 7.15', covers: 'refinamiento de particiones y sumas', verified: 'indice', role: 'principal', difference: 'La página del teorema 7.15 falta en el escaneo disponible; se citan el número y la sección por la referencia que hace el propio texto en la p. 185. ' + RS }] },
     { id: 'ri-condicion', kind: 'teorema', name: 'Condición de Riemann', provenance: 'libro', logic: 'condición necesaria y suficiente', statement: '$f$ acotada es integrable en $[a,b]$ si y sólo si para cada $\\varepsilon>0$ existe una partición $P$ con $U(P,f)-L(P,f)<\\varepsilon$.', hypotheses: ['$f$ acotada en $[a,b]$'], conclusion: '$f\\in\\mathcal R$ ⇔ $\\forall\\varepsilon\\,\\exists P:\\ U(P)-L(P)<\\varepsilon$', uses: ['ri-refinamiento', 'r-caract'],
       proof: { goal: 'Relacionar el hueco entre las integrales con el hueco entre sumas.', strategy: '(⇐) El hueco entre integrales está entre $0$ y $U(P)-L(P)$. (⇒) Aproximar el ínfimo y el supremo con dos particiones y refinar en común.',
         steps: [
@@ -46,7 +47,7 @@ export const RIEMANN: Unit = {
           { claim: '(⇒) Si $f\\in\\mathcal R$ con integral $I$, hay $P_1$ con $U(P_1)<I+\\frac\\varepsilon2$ y $P_2$ con $L(P_2)>I-\\frac\\varepsilon2$.', justification: 'Caracterización del ínfimo y del supremo.', uses: ['r-caract'], hintConcept: '$I$ es a la vez el ínfimo de las $U$ y el supremo de las $L$.' },
           { claim: 'Con $P=P_1\\cup P_2$: $U(P)-L(P)\\le U(P_1)-L(P_2)<\\varepsilon$.', justification: 'Refinar baja $U$ y sube $L$.', uses: ['ri-refinamiento'] },
         ], conclusion: 'Es el criterio que se usa en la práctica: no hace falta calcular las integrales superior e inferior, sólo encontrar particiones con oscilación total pequeña.' },
-      refs: [AM('§7.13, definición 7.18 y teorema 7.19', '186', 'condición de Riemann', 'principal', 'Apostol exige además que la desigualdad se mantenga para toda partición más fina que P_ε; para α(x) = x es equivalente, por el lema de refinamiento.')] },
+      refs: [AM(['§7.13', 'definición 7.18 y teorema 7.19'], '186', 'condición de Riemann', 'principal', 'Apostol exige además que la desigualdad se mantenga para toda partición más fina que P_ε; para α(x) = x es equivalente, por el lema de refinamiento.')] },
     { id: 'ri-monotona', kind: 'proposicion', name: 'Las funciones monótonas son integrables', provenance: 'laboratorio', statement: 'Si $f$ es monótona en $[a,b]$, $f\\in\\mathcal R[a,b]$. Con la partición uniforme de $n$ subintervalos, $U-L=\\frac{|f(b)-f(a)|(b-a)}n$.', hypotheses: ['$f$ monótona en $[a,b]$'], conclusion: '$f\\in\\mathcal R[a,b]$', uses: ['ri-condicion'],
       proof: { goal: 'Calcular exactamente $U-L$ para la partición uniforme.', strategy: 'Para $f$ creciente, $M_k=f(x_k)$ y $m_k=f(x_{k-1})$: la suma es telescópica.',
         steps: [
@@ -62,7 +63,7 @@ export const RIEMANN: Unit = {
           { claim: 'Si todos los subintervalos de $P$ miden menos que $\\delta$, $M_k-m_k\\le\\frac\\varepsilon{b-a}$ (los alcanza: $f$ toma su máximo y su mínimo en $[x_{k-1},x_k]$), y $U-L\\le\\frac\\varepsilon{b-a}\\sum\\Delta x_k=\\varepsilon$.', justification: 'Valores extremos en cada subintervalo; suma de longitudes $=b-a$.', uses: ['c-extremos'] },
           { claim: 'Con $\\varepsilon/2$ en lugar de $\\varepsilon$, $U-L<\\varepsilon$: se cumple la condición de Riemann.', justification: 'Condición de Riemann.', uses: ['ri-condicion'] },
         ], conclusion: 'Sin Heine, el $\\delta$ dependería del subintervalo y no se podría elegir una sola partición. Se extiende a funciones acotadas con finitas discontinuidades (aislándolas en subintervalos cortos).' },
-      refs: [AM('§7.16, teorema 7.27', '193', 'continuas son integrables respecto de α de variación acotada', 'principal', RS)] },
+      refs: [AM(['§7.16', 'teorema 7.27'], '193', 'continuas son integrables respecto de α de variación acotada', 'principal', RS)] },
     { id: 'ri-valorabs', kind: 'proposicion', name: '|f| es integrable y |∫f| ≤ ∫|f|', provenance: 'libro', statement: 'Si $f\\in\\mathcal R[a,b]$, entonces $|f|\\in\\mathcal R[a,b]$ y $\\left|\\int_a^bf\\right|\\le\\int_a^b|f|$.', hypotheses: ['$f\\in\\mathcal R[a,b]$'], conclusion: '$\\left|\\int f\\right|\\le\\int|f|$', uses: ['ri-condicion'],
       proof: { goal: 'Comparar las oscilaciones de $|f|$ y de $f$.', strategy: '$\\big||f(x)|-|f(y)|\\big|\\le|f(x)-f(y)|$.',
         steps: [
@@ -70,7 +71,7 @@ export const RIEMANN: Unit = {
           { claim: 'Luego $U(P,|f|)-L(P,|f|)\\le U(P,f)-L(P,f)$, y $|f|$ cumple la condición de Riemann.', justification: 'Sumar con pesos $\\Delta x_k$; condición de Riemann.', uses: ['ri-condicion'] },
           { claim: '$-|f|\\le f\\le|f|$, e integrando (monotonía de la integral, que se sigue de $L$ y $U$) $-\\int|f|\\le\\int f\\le\\int|f|$.', justification: 'Si $g\\le h$, $U(P,g)\\le U(P,h)$ para toda $P$.' },
         ], conclusion: 'Es la desigualdad que acota los coeficientes de Fourier: $|c_n|\\le\\frac1{2\\pi}\\int|f|$.' },
-      refs: [AM('§7.14, teorema 7.21', '188', 'integrabilidad de |f| y desigualdad', 'principal', RS)] },
+      refs: [AM(['§7.14', 'teorema 7.21'], '188', 'integrabilidad de |f| y desigualdad', 'principal', RS)] },
     { id: 'ri-tfc1', kind: 'teorema', name: 'Primer teorema fundamental', provenance: 'libro', statement: 'Si $f\\in\\mathcal R[a,b]$ y $F(x)=\\int_a^xf$, entonces $F$ es de Lipschitz (luego continua) en $[a,b]$, y si $f$ es continua en $x_0\\in(a,b)$, $F\'(x_0)=f(x_0)$.', hypotheses: ['$f\\in\\mathcal R[a,b]$', 'para la derivada: $f$ continua en $x_0$'], conclusion: '$F$ continua; $F\'(x_0)=f(x_0)$', uses: ['ri-valorabs', 'c-continua'],
       proof: { goal: 'Estimar $F(x_0+h)-F(x_0)-hf(x_0)$.', strategy: 'Escribirlo como $\\int_{x_0}^{x_0+h}(f(t)-f(x_0))\\dd t$ y usar la continuidad en $x_0$.',
         steps: [
@@ -78,7 +79,7 @@ export const RIEMANN: Unit = {
           { claim: 'Para $h\\ne0$ pequeño: $\\frac{F(x_0+h)-F(x_0)}h-f(x_0)=\\frac1h\\int_{x_0}^{x_0+h}(f(t)-f(x_0))\\dd t$.', justification: 'Aditividad e integral de una constante.' },
           { claim: 'Dado $\\varepsilon$, por continuidad hay $\\delta$ con $|f(t)-f(x_0)|<\\varepsilon$ si $|t-x_0|<\\delta$; para $0<|h|<\\delta$ el lado derecho tiene valor absoluto $\\le\\varepsilon$.', justification: 'Continuidad en $x_0$ y la desigualdad del paso 1 aplicada a $f-f(x_0)$.', uses: ['c-continua'], hintConcept: 'La integral de algo menor que $\\varepsilon$ en un intervalo de longitud $|h|$ es menor que $\\varepsilon|h|$.' },
         ], conclusion: 'Si $f$ no es continua en $x_0$, $F$ puede no ser derivable allí: $F(x)=\\int_0^x\\operatorname{sgn}=|x|$ (ejemplo de nivel 4).' },
-      refs: [AM('§7.19, teorema 7.32', '196', 'la integral como función del intervalo', 'principal', RS)] },
+      refs: [AM(['§7.19', 'teorema 7.32'], '196', 'la integral como función del intervalo', 'principal', RS)] },
     { id: 'ri-tfc2', kind: 'teorema', name: 'Segundo teorema fundamental (Barrow)', provenance: 'libro', statement: 'Si $f\\in\\mathcal R[a,b]$ y $g$ es continua en $[a,b]$, derivable en $(a,b)$ con $g\'=f$ en $(a,b)$, entonces $\\int_a^bf=g(b)-g(a)$.', hypotheses: ['$f\\in\\mathcal R[a,b]$', '$g$ continua en $[a,b]$, $g\'=f$ en $(a,b)$'], conclusion: '$\\int_a^bf=g(b)-g(a)$', uses: ['d-tvm', 'ri-refinamiento', 'ri-condicion'],
       proof: { goal: 'Probar que $g(b)-g(a)$ está entre $L(P,f)$ y $U(P,f)$ para toda partición.', strategy: 'Telescopar $g(b)-g(a)$ sobre la partición y aplicar el valor medio en cada subintervalo.',
         steps: [
@@ -86,7 +87,7 @@ export const RIEMANN: Unit = {
           { claim: 'Por el valor medio, $g(x_k)-g(x_{k-1})=f(t_k)\\Delta x_k$ con $t_k\\in(x_{k-1},x_k)$, y $m_k\\le f(t_k)\\le M_k$.', justification: 'Teorema del valor medio en cada subintervalo (no se pide $f$ continua).', uses: ['d-tvm'], hintConcept: 'El valor medio elige en cada subintervalo un punto donde la derivada iguala la pendiente.' },
           { claim: 'Luego $L(P,f)\\le g(b)-g(a)\\le U(P,f)$ para toda $P$, y como $f$ es integrable el único número con esa propiedad es $\\int_a^bf$.', justification: 'Supremo de las $L$ = ínfimo de las $U$ = $\\int f$.', uses: ['ri-refinamiento', 'ri-condicion'] },
         ], conclusion: 'No se pidió que $f=g\'$ fuera continua, pero sí integrable: hay derivadas acotadas que no son integrables Riemann (Volterra), para las cuales la fórmula ni siquiera tiene sentido en esta teoría.' },
-      refs: [AM('§7.20, teorema 7.34', '197', 'segundo teorema fundamental del cálculo integral')] },
+      refs: [AM(['§7.20', 'teorema 7.34'], '197', 'segundo teorema fundamental del cálculo integral')] },
   ],
   examples: [
     { title: '∫₀¹ x dx con sumas de Darboux', level: 1, statement: 'Calcular $L$ y $U$ para $f(x)=x$ en $[0,1]$ con la partición uniforme de $n$ subintervalos y deducir la integral.', solution: ['$m_k=\\frac{k-1}n$, $M_k=\\frac kn$, $\\Delta x_k=\\frac1n$.', '$L=\\frac1{n^2}\\sum_{k=1}^n(k-1)=\\frac{n-1}{2n}$ y $U=\\frac{n+1}{2n}$.', '$U-L=\\frac1n\\to0$ y ambas tienden a $\\frac12$: la integral es $\\frac12$.'], why: 'Usa sólo la definición; el teorema fundamental todavía no hace falta.' },
@@ -160,9 +161,9 @@ export const RIEMANN: Unit = {
     '**Laboratorio:** las cuadraturas que usa el laboratorio (Simpson, trapecio) son sumas de Riemann con pesos; su error se estudia con Taylor y se mide en la página de verificación.',
   ],
   refs: [
-    AM('cap. 7, §7.11–7.20 (definiciones 7.16 y 7.18; teoremas 7.17, 7.19, 7.21, 7.27, 7.32, 7.34)', '184–197', 'integrales superior e inferior, condición de Riemann, existencia, teorema fundamental', 'principal', RS),
-    AM('§7.26, teorema 7.48', '208', 'criterio de Lebesgue (enunciado; se demostrará en el bloque IV)', 'complementaria'),
-    { book: 'spivak', where: 'capítulos «Integrales» y «Teorema fundamental del cálculo infinitesimal»', covers: 'sumas superiores e inferiores, integrabilidad, teorema fundamental', verified: 'encabezados', role: 'complementaria', difference: 'Spivak define la integral exactamente como aquí (Darboux, α(x) = x); es la referencia más cercana al enfoque de esta unidad.' },
-    { book: 'apostol_calc', where: '§1.11–1.17 y §5.1–5.3', covers: 'integral de funciones escalonadas, integrales superior e inferior, teoremas fundamentales', verified: 'indice', role: 'complementaria', difference: 'Apostol Calculus define la integral por aproximación con funciones escalonadas, lo que es equivalente a las sumas de Darboux.' },
+    AM(['cap. 7, §7.11–7.20', 'definiciones 7.16 y 7.18; teoremas 7.17, 7.19, 7.21, 7.27, 7.32, 7.34'], '184–197', 'integrales superior e inferior, condición de Riemann, existencia, teorema fundamental', 'principal', RS),
+    AM(['§7.26', 'teorema 7.48'], '208', 'criterio de Lebesgue (enunciado; se demostrará en el bloque IV)', 'complementaria'),
+    { book: 'spivak', section: 'caps. «Integrales» y «Teorema fundamental del cálculo infinitesimal»', covers: 'sumas superiores e inferiores, integrabilidad, teorema fundamental', verified: 'encabezados', role: 'complementaria', difference: 'Spivak define la integral exactamente como aquí (Darboux, α(x) = x); es la referencia más cercana al enfoque de esta unidad.' },
+    { book: 'apostol_calc', section: '§1.11–1.17 y §5.1–5.3', covers: 'integral de funciones escalonadas, integrales superior e inferior, teoremas fundamentales', verified: 'indice', role: 'complementaria', difference: 'Apostol Calculus define la integral por aproximación con funciones escalonadas, lo que es equivalente a las sumas de Darboux.' },
   ],
 };

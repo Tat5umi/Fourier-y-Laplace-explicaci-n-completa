@@ -1,7 +1,8 @@
 import type { Unit, Ref } from '../types';
+import { lugar, type Lugar } from '../types';
 
-const AM = (where: string, page: string, covers: string, role: Ref['role'] = 'principal', difference?: string): Ref => ({ book: 'apostol_am', where, page, covers, verified: 'texto', role, difference });
-const CH = (where: string, page: string, covers: string, role: Ref['role'] = 'principal', difference?: string): Ref => ({ book: 'churchill', where, page, covers, verified: 'texto', role, difference });
+const AM = (donde: Lugar, page: string, covers: string, role: Ref['role'] = 'principal', difference?: string): Ref => ({ book: 'apostol_am', ...lugar(donde), page, covers, verified: 'texto', role, difference });
+const CH = (donde: Lugar, page: string, covers: string, role: Ref['role'] = 'principal', difference?: string): Ref => ({ book: 'churchill', ...lugar(donde), page, covers, verified: 'texto', role, difference });
 
 export const HOLOMORFAS: Unit = {
   id: 'holomorfas', concept: 'holomorfas', block: 'VIII', title: 'Derivabilidad compleja y Cauchy–Riemann',
@@ -23,7 +24,7 @@ export const HOLOMORFAS: Unit = {
   },
   notation: ['$f(z)=u(x,y)+iv(x,y)$; $u_x=\\partial u/\\partial x$, etc. Un **dominio** es un abierto conexo.'],
   definitions: [
-    { id: 'ho-derivada', name: 'Derivada compleja; función analítica', statement: 'Sea $f$ definida en un abierto $S\\subseteq\\mathbb C$ y $z_0\\in S$. $f$ es **derivable** en $z_0$ si existe $f\'(z_0)=\\lim_{h\\to0}\\frac{f(z_0+h)-f(z_0)}h$, con $h\\in\\mathbb C$. $f$ es **analítica** (u holomorfa) en un abierto $S$ si es derivable en cada punto de $S$; **entera** si lo es en $\\mathbb C$.', interpretation: ['Derivable ⇒ continua (como en $\\mathbb R$).', '«Analítica en un punto» significa derivable en un entorno del punto: $|z|^2$ es derivable en $0$ pero no es analítica en $0$.'], refs: [AM('§5.15, definición 5.21', '141–142', 'derivada de una función de variable compleja'), CH('cap. 2, §15 y §20', '48–51, 64–65', 'derivadas y funciones analíticas', 'complementaria')] },
+    { id: 'ho-derivada', name: 'Derivada compleja; función analítica', statement: 'Sea $f$ definida en un abierto $S\\subseteq\\mathbb C$ y $z_0\\in S$. $f$ es **derivable** en $z_0$ si existe $f\'(z_0)=\\lim_{h\\to0}\\frac{f(z_0+h)-f(z_0)}h$, con $h\\in\\mathbb C$. $f$ es **analítica** (u holomorfa) en un abierto $S$ si es derivable en cada punto de $S$; **entera** si lo es en $\\mathbb C$.', interpretation: ['Derivable ⇒ continua (como en $\\mathbb R$).', '«Analítica en un punto» significa derivable en un entorno del punto: $|z|^2$ es derivable en $0$ pero no es analítica en $0$.'], refs: [AM(['§5.15', 'definición 5.21'], '141–142', 'derivada de una función de variable compleja'), CH('cap. 2, §15 y §20', '48–51, 64–65', 'derivadas y funciones analíticas', 'complementaria')] },
     { id: 'ho-armonica-def', name: 'Función armónica; armónica conjugada', statement: '$u:S\\subseteq\\mathbb R^2\\to\\mathbb R$ es **armónica** si es $C^2$ y $u_{xx}+u_{yy}=0$. Si $u,v$ son armónicas y $f=u+iv$ es analítica, $v$ es una **armónica conjugada** de $u$.', interpretation: ['Las armónicas son los potenciales estacionarios: temperatura en equilibrio, potencial electrostático sin cargas.', 'La conjugación no es simétrica: si $v$ es conjugada de $u$, entonces $-u$ es conjugada de $v$.'], refs: [CH('cap. 2, §21', '66–71', 'funciones armónicas y armónicas conjugadas')] },
   ],
   theorems: [
@@ -41,7 +42,7 @@ export const HOLOMORFAS: Unit = {
           { claim: 'Con $h=it$: $\\frac{f(z_0+it)-f(z_0)}{it}=\\frac1i\\left(\\frac{\\Delta u}t+i\\frac{\\Delta v}t\\right)\\to v_y-iu_y$.', justification: '$\\frac1i=-i$.' },
           { claim: 'Ambos límites son $f\'(z_0)$: igualando partes reales e imaginarias, $u_x=v_y$ y $v_x=-u_y$.', justification: 'Unicidad del límite.' },
         ], conclusion: 'Son condiciones **necesarias**. No son suficientes por sí solas (contraejemplo de Apostol, y $\\sqrt{|xy|}$ en el experimento).' },
-      refs: [AM('§5.16, teorema 5.22', '143', 'ecuaciones de Cauchy–Riemann'), CH('cap. 2, §17', '54–57', 'ecuaciones de Cauchy–Riemann', 'complementaria')] },
+      refs: [AM(['§5.16', 'teorema 5.22'], '143', 'ecuaciones de Cauchy–Riemann'), CH('cap. 2, §17', '54–57', 'ecuaciones de Cauchy–Riemann', 'complementaria')] },
     { id: 'ho-suficiente', kind: 'teorema', name: 'Condición suficiente de derivabilidad', provenance: 'libro', statement: 'Si $u,v$ tienen derivadas parciales primeras en un entorno de $(x_0,y_0)$, continuas en $(x_0,y_0)$, y cumplen Cauchy–Riemann en ese punto, entonces $f=u+iv$ es derivable en $z_0$ y $f\'(z_0)=u_x+iv_x$.', hypotheses: ['parciales en un entorno, continuas en el punto', 'Cauchy–Riemann en el punto'], conclusion: '$f\'(z_0)$ existe', uses: ['ho-cr', 'd-tvm', 'cx-triangular'],
       proof: { goal: 'Mostrar que $\\Delta f=(u_x+iv_x)h+o(|h|)$.', strategy: 'Valor medio en cada variable por separado; la continuidad de las parciales controla el error.',
         steps: [
@@ -50,7 +51,7 @@ export const HOLOMORFAS: Unit = {
           { claim: '$\\Delta u+i\\Delta v=(u_x+iv_x)s+(u_y+iv_y)t+o(|h|)=(u_x+iv_x)s+(-v_x+iu_x)t+o(|h|)=(u_x+iv_x)(s+it)+o(|h|)$.', justification: 'Cauchy–Riemann: $u_y=-v_x$, $v_y=u_x$.', hintConcept: 'Cauchy–Riemann es exactamente lo que hace que la diferencial real sea multiplicación por un complejo.' },
           { claim: 'Dividiendo por $h$: $\\frac{\\Delta f}h\\to u_x+iv_x$.', justification: '$\\left|\\frac{o(|h|)}h\\right|\\to0$.', uses: ['cx-triangular'] },
         ], conclusion: 'Criterio práctico: si $u,v\\in C^1(S)$ cumplen Cauchy–Riemann en $S$, $f$ es analítica en $S$. Ejemplo: $e^z$, con $u=e^x\\cos y$, $v=e^x\\sin y$.' },
-      refs: [CH('cap. 2, §18', '58–59', 'condiciones suficientes'), AM('§5.16, ejemplo tras el teorema 5.23', '145', 'Cauchy–Riemann en un punto no bastan; Apostol remite al cap. 12 para la suficiencia', 'complementaria', 'Apostol no prueba la suficiencia en el cap. 5: la deja para el cap. 12 (diferenciabilidad en ℝⁿ). La prueba con el valor medio es la de Churchill.')] },
+      refs: [CH('cap. 2, §18', '58–59', 'condiciones suficientes'), AM(['§5.16', 'ejemplo tras el teorema 5.23'], '145', 'Cauchy–Riemann en un punto no bastan; Apostol remite al cap. 12 para la suficiencia', 'complementaria', 'Apostol no prueba la suficiencia en el cap. 5: la deja para el cap. 12 (diferenciabilidad en ℝⁿ). La prueba con el valor medio es la de Churchill.')] },
     { id: 'ho-geometria', kind: 'proposicion', name: 'La diferencial de una función analítica es girar y escalar', provenance: 'laboratorio', statement: 'Si $f$ es derivable en $z_0$ con $f\'(z_0)=a+ib$, su jacobiano real es $J=\\begin{pmatrix}u_x&u_y\\\\v_x&v_y\\end{pmatrix}=\\begin{pmatrix}a&-b\\\\b&a\\end{pmatrix}=|f\'(z_0)|\\,R_{\\operatorname{Arg}f\'(z_0)}$, con $\\det J=|f\'(z_0)|^2$. Si $f\'(z_0)\\ne0$, $f$ conserva los ángulos entre curvas en $z_0$ (es **conforme**).', hypotheses: ['$f$ derivable en $z_0$'], conclusion: '$J$ = homotecia ∘ rotación', uses: ['ho-cr', 'cx-polar'],
       proof: { goal: 'Sustituir Cauchy–Riemann en el jacobiano.', strategy: 'Comparar con la matriz de $z\\mapsto(a+ib)z$.',
         steps: [
@@ -64,7 +65,7 @@ export const HOLOMORFAS: Unit = {
           { claim: '(b) Si $u$ es constante, $u_x=u_y=0$ y por Cauchy–Riemann $v_x=v_y=0$: $f\'=0$. Igual si $v$ es constante.', justification: 'Cauchy–Riemann.' },
           { claim: 'Si $|f|^2=u^2+v^2=c$: derivando, $uu_x+vv_x=0$ y $uu_y+vv_y=0$, es decir (con Cauchy–Riemann) $uu_x-vu_y=0$, $vu_x+uu_y=0$. El determinante es $u^2+v^2=c$; si $c\\ne0$, $u_x=u_y=0$; si $c=0$, $f=0$.', justification: 'Sistema lineal $2\\times2$.' },
         ], conclusion: 'En un dominio (abierto conexo) cualquiera vale lo mismo, uniendo puntos por poligonales. Anticipa el principio del módulo máximo.' },
-      refs: [AM('§5.16, teorema 5.23', '144', 'si u, v o |f| son constantes en un disco, f es constante'), CH('cap. 2, §20', '64–65', 'funciones analíticas; f′ = 0 en un dominio', 'complementaria')] },
+      refs: [AM(['§5.16', 'teorema 5.23'], '144', 'si u, v o |f| son constantes en un disco, f es constante'), CH('cap. 2, §20', '64–65', 'funciones analíticas; f′ = 0 en un dominio', 'complementaria')] },
     { id: 'ho-armonica', kind: 'teorema', name: 'Partes real e imaginaria son armónicas', provenance: 'libro', statement: 'Si $f=u+iv$ es analítica en un abierto $S$ y $u,v\\in C^2(S)$, entonces $u$ y $v$ son armónicas en $S$, y $v$ es una armónica conjugada de $u$. Las curvas de nivel de $u$ y $v$ son ortogonales donde $f\'\\ne0$.', hypotheses: ['$f$ analítica', '$u,v\\in C^2$ (se probará que es automático)'], conclusion: '$\\Delta u=\\Delta v=0$', uses: ['ho-cr'],
       proof: { goal: 'Derivar Cauchy–Riemann y usar la igualdad de las derivadas cruzadas.', strategy: 'Schwarz: $u_{xy}=u_{yx}$ para $C^2$.',
         steps: [
@@ -144,7 +145,7 @@ export const HOLOMORFAS: Unit = {
     '**Laplace:** $F(s)=\\int_0^\\infty f(t)e^{-st}\\dd t$ es analítica en un semiplano; Bromwich lo usará.',
   ],
   refs: [
-    AM('cap. 5, §5.15–5.16 (definición 5.21; teoremas 5.22 y 5.23)', '141–145', 'derivada compleja y Cauchy–Riemann'),
+    AM(['cap. 5, §5.15–5.16', 'definición 5.21; teoremas 5.22 y 5.23'], '141–145', 'derivada compleja y Cauchy–Riemann'),
     CH('cap. 2, §11–21', '38–71', 'límites, continuidad, derivadas, Cauchy–Riemann, condiciones suficientes, analíticas y armónicas'),
   ],
 };

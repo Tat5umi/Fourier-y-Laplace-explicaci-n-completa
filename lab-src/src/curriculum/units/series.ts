@@ -1,6 +1,7 @@
 import type { Unit, Ref } from '../types';
+import { lugar, type Lugar } from '../types';
 
-const AM = (where: string, page: string, covers: string, role: Ref['role'] = 'principal', difference?: string): Ref => ({ book: 'apostol_am', where, page, covers, verified: 'texto', role, difference });
+const AM = (donde: Lugar, page: string, covers: string, role: Ref['role'] = 'principal', difference?: string): Ref => ({ book: 'apostol_am', ...lugar(donde), page, covers, verified: 'texto', role, difference });
 
 export const SERIES: Unit = {
   id: 'series', concept: 'series', block: 'I', title: 'Series numéricas',
@@ -41,7 +42,7 @@ export const SERIES: Unit = {
           { claim: 'La condición del enunciado es exactamente que $(s_n)$ sea de Cauchy.', justification: 'Definición de sucesión de Cauchy con $m=n+p$.' },
           { claim: 'En $\\mathbb R$, $(s_n)$ es de Cauchy si y sólo si converge.', justification: 'Completitud de $\\mathbb R$ y su recíproco.', uses: ['s-conv-cauchy', 's-cauchy-conv'] },
         ], conclusion: 'Permite decidir la convergencia sin conocer la suma.' },
-      refs: [AM('§8.5, teorema 8.11', '227', 'condición de Cauchy para series')] },
+      refs: [AM(['§8.5', 'teorema 8.11'], '227', 'condición de Cauchy para series')] },
     { id: 'se-geometrica', kind: 'teorema', name: 'Serie geométrica', provenance: 'libro', statement: 'Si $|x|<1$, $\\sum_{n\\ge0}x^n$ converge y vale $\\frac1{1-x}$. Si $|x|\\ge1$, diverge.', hypotheses: ['$|x|<1$ para la convergencia'], conclusion: '$\\sum_{n=0}^\\infty x^n=\\frac1{1-x}$', uses: ['se-necesaria'],
       proof: { goal: 'Sumar exactamente las sumas parciales.', strategy: 'Multiplicar $s_n$ por $(1-x)$: la suma es telescópica.',
         steps: [
@@ -49,14 +50,14 @@ export const SERIES: Unit = {
           { claim: 'Si $|x|<1$, $x^{n+1}\\to0$, luego $s_n\\to\\frac1{1-x}$.', justification: '$|x|^{n}\\to0$ para $|x|<1$ (por ejemplo, $|x|^n$ es decreciente y acotada; su límite $L$ cumple $L=|x|L$, así que $L=0$).', uses: ['s-monotona'] },
           { claim: 'Si $|x|\\ge1$, $|x^n|\\ge1$ no tiende a $0$: la serie diverge.', justification: 'Condición necesaria.', uses: ['se-necesaria'] },
         ], conclusion: 'Es la serie patrón contra la que se comparan casi todas las demás (cociente, raíz, series de potencias).' },
-      refs: [AM('§8.11, teorema 8.22', '232', 'serie geométrica')] },
+      refs: [AM(['§8.11', 'teorema 8.22'], '232', 'serie geométrica')] },
     { id: 'se-comparacion', kind: 'teorema', name: 'Criterio de comparación', provenance: 'libro', statement: 'Si $0\\le a_n\\le c\\,b_n$ para $n\\ge N$ y $\\sum b_n$ converge, entonces $\\sum a_n$ converge. Equivalentemente, si $\\sum a_n$ diverge, $\\sum b_n$ diverge.', hypotheses: ['$a_n\\ge0$, $b_n\\ge0$', '$a_n\\le cb_n$ desde algún $N$'], conclusion: '$\\sum b_n<\\infty\\Rightarrow\\sum a_n<\\infty$', uses: ['s-monotona'],
       proof: { goal: 'Las sumas parciales de $\\sum a_n$ son crecientes: basta acotarlas.', strategy: 'Teorema de la sucesión monótona.',
         steps: [
           { claim: 'Como $a_n\\ge0$, $(s_n)$ es creciente; por el teorema de la sucesión monótona, converge si y sólo si está acotada.', justification: '$s_{n+1}-s_n=a_{n+1}\\ge0$.', uses: ['s-monotona'], hintConcept: 'Para términos no negativos, converger = tener sumas parciales acotadas.' },
           { claim: 'Para $n\\ge N$: $s_n\\le s_{N-1}+c\\sum_{k=N}^n b_k\\le s_{N-1}+c\\sum_{k=1}^\\infty b_k$.', justification: 'Hipótesis de comparación y que las sumas parciales de $\\sum b_k$ crecen hacia su suma.' },
         ], conclusion: 'Sólo vale para términos no negativos (o para $|a_n|$, dando convergencia absoluta).' },
-      refs: [AM('§8.10, teorema 8.20', '231', 'criterio de comparación')] },
+      refs: [AM(['§8.10', 'teorema 8.20'], '231', 'criterio de comparación')] },
     { id: 'se-condensacion', kind: 'teorema', name: 'Condensación de Cauchy y series p', provenance: 'laboratorio', statement: 'Si $a_n\\ge0$ es decreciente, $\\sum a_n$ converge si y sólo si $\\sum 2^ka_{2^k}$ converge. En consecuencia, $\\sum\\frac1{n^p}$ converge si y sólo si $p>1$.', hypotheses: ['$a_n\\ge0$', '$(a_n)$ decreciente'], conclusion: 'misma convergencia que la serie condensada', uses: ['se-comparacion', 'se-geometrica'],
       proof: { goal: 'Comparar las sumas parciales agrupando por bloques de longitud $2^k$.', strategy: 'En el bloque $2^k\\le n<2^{k+1}$ hay $2^k$ términos, todos entre $a_{2^{k+1}}$ y $a_{2^k}$ por monotonía.',
         steps: [
@@ -66,7 +67,7 @@ export const SERIES: Unit = {
           { claim: 'Para $a_n=n^{-p}$ con $p>0$: $2^ka_{2^k}=(2^{1-p})^k$, una geométrica de razón $2^{1-p}$, que converge si y sólo si $2^{1-p}<1$, es decir $p>1$. Si $p\\le0$, $a_n\\not\\to0$.', justification: 'Serie geométrica y condición necesaria.', uses: ['se-geometrica', 'se-necesaria'] },
         ], conclusion: 'En particular la armónica ($p=1$) diverge y $\\sum1/n^2$ converge.' },
       alternatives: [{ name: 'Criterio de la integral', idea: 'Comparar $\\sum f(n)$ con $\\int_1^\\infty f$ para $f$ decreciente (Apostol, teorema 8.23). Requiere la integral impropia, que todavía no se ha desarrollado en la ruta.', proof: { goal: '', strategy: 'Se desarrollará en la unidad de integrales impropias.', steps: [], conclusion: '' } }],
-      refs: [AM('§8.12, teorema 8.23', '232', 'criterio de la integral (prueba alternativa)', 'complementaria', 'Apostol usa el criterio de la integral; la condensación de Cauchy es la prueba elegida aquí porque no necesita integrales.')] },
+      refs: [AM(['§8.12', 'teorema 8.23'], '232', 'criterio de la integral (prueba alternativa)', 'complementaria', 'Apostol usa el criterio de la integral; la condensación de Cauchy es la prueba elegida aquí porque no necesita integrales.')] },
     { id: 'se-abs', kind: 'teorema', name: 'La convergencia absoluta implica la convergencia', provenance: 'libro', logic: 'condición suficiente, no necesaria', statement: 'Si $\\sum|a_n|$ converge, entonces $\\sum a_n$ converge y $\\left|\\sum a_n\\right|\\le\\sum|a_n|$.', hypotheses: ['$\\sum|a_n|$ converge'], conclusion: '$\\sum a_n$ converge', uses: ['se-cauchy'],
       proof: { goal: 'Verificar la condición de Cauchy de $\\sum a_n$ con la de $\\sum|a_n|$.', strategy: 'Desigualdad triangular en las colas.',
         steps: [
@@ -74,7 +75,7 @@ export const SERIES: Unit = {
           { claim: 'Como $\\sum|a_n|$ converge, cumple la condición de Cauchy: el lado derecho es $<\\varepsilon$ para $n\\ge N$, $p\\ge1$. Entonces también el izquierdo.', justification: 'Condición de Cauchy para series (necesidad).', uses: ['se-cauchy'] },
           { claim: '$\\sum a_n$ cumple la condición de Cauchy, luego converge; pasando al límite en $|s_n|\\le\\sum_{k\\le n}|a_k|$ se obtiene la desigualdad.', justification: 'Condición de Cauchy (suficiencia); el valor absoluto es continuo y las desigualdades no estrictas se conservan al pasar al límite.', uses: ['se-cauchy'] },
         ], conclusion: 'El recíproco es falso: la armónica alternada converge y no absolutamente.' },
-      refs: [AM('§8.8, teorema 8.18', '230', 'la convergencia absoluta implica la convergencia')] },
+      refs: [AM(['§8.8', 'teorema 8.18'], '230', 'la convergencia absoluta implica la convergencia')] },
     { id: 'se-cociente', kind: 'teorema', name: 'Criterio del cociente', provenance: 'libro', statement: 'Sea $a_n\\ne0$ y supongamos que existe $\\rho=\\lim\\left|\\frac{a_{n+1}}{a_n}\\right|$. Si $\\rho<1$, $\\sum a_n$ converge absolutamente; si $\\rho>1$, diverge; si $\\rho=1$, el criterio no decide.', hypotheses: ['$a_n\\ne0$', 'existe el límite $\\rho$ del cociente'], conclusion: 'convergencia absoluta si $\\rho<1$, divergencia si $\\rho>1$', uses: ['se-comparacion', 'se-geometrica', 'se-necesaria'],
       proof: { goal: 'Comparar con una geométrica.', strategy: 'Si $\\rho<1$, los cocientes acaban por debajo de un $r<1$ fijo, y entonces $|a_n|$ queda dominado por $Cr^n$.',
         steps: [
@@ -83,7 +84,7 @@ export const SERIES: Unit = {
           { claim: '$\\sum Cr^n$ converge (geométrica, $r<1$), luego $\\sum|a_n|$ converge por comparación.', justification: 'Serie geométrica y criterio de comparación.', uses: ['se-geometrica', 'se-comparacion'] },
           { claim: 'Si $\\rho>1$, desde algún $N$ es $|a_{n+1}|>|a_n|$, así que $|a_n|\\ge|a_N|>0$ y $a_n\\not\\to0$: diverge.', justification: 'Condición necesaria.', uses: ['se-necesaria'] },
         ], conclusion: 'Con $\\rho=1$ no hay información: $\\sum1/n$ diverge y $\\sum1/n^2$ converge, y en ambas $\\rho=1$.' },
-      refs: [AM('§8.14, teorema 8.25', '235', 'criterio del cociente', 'principal', 'Apostol lo enuncia con lím inf y lím sup del cociente, sin suponer que el límite existe: es más general que la versión de aquí.')] },
+      refs: [AM(['§8.14', 'teorema 8.25'], '235', 'criterio del cociente', 'principal', 'Apostol lo enuncia con lím inf y lím sup del cociente, sin suponer que el límite existe: es más general que la versión de aquí.')] },
     { id: 'se-leibniz', kind: 'teorema', name: 'Criterio de Leibniz (series alternadas)', provenance: 'libro', statement: 'Si $(b_n)$ es decreciente y $b_n\\to0$, la serie $\\sum(-1)^{n+1}b_n$ converge, y su suma $s$ cumple $|s-s_n|\\le b_{n+1}$.', hypotheses: ['$b_n\\ge0$', '$(b_n)$ decreciente', '$b_n\\to0$'], conclusion: 'convergencia, con error menor que el primer término omitido', uses: ['s-monotona', 's-algebra'],
       proof: { goal: 'Ver que las sumas parciales pares e impares forman sucesiones monótonas que se encierran mutuamente.', strategy: 'Agrupar de dos en dos.',
         steps: [
@@ -93,7 +94,7 @@ export const SERIES: Unit = {
           { claim: 'Por el teorema de la sucesión monótona, $s_{2k}\\to A$ y $s_{2k-1}\\to B$; y $B-A=\\lim(s_{2k-1}-s_{2k})=\\lim b_{2k}=0$.', justification: 'Teorema de la sucesión monótona y álgebra de límites.', uses: ['s-monotona', 's-algebra'] },
           { claim: 'Como las dos subsucesiones (pares e impares) tienen el mismo límite y juntas cubren todos los índices, $s_n\\to A$; y $s$ está entre $s_n$ y $s_{n+1}$, así que $|s-s_n|\\le|s_{n+1}-s_n|=b_{n+1}$.', justification: 'Para $\\varepsilon$ dado, tomar $N$ que sirva para las dos subsucesiones; el encaje $s_{2k}\\le s\\le s_{2k\\pm1}$.' },
         ], conclusion: 'Da convergencia **condicional** típica y una cota de error explícita.', pitfalls: ['Omitir la monotonía de $b_n$: sin ella el criterio falla (contraejemplo más abajo).'] },
-      refs: [AM('§8.7, teorema 8.16', '229', 'series alternadas con estimación del error')] },
+      refs: [AM(['§8.7', 'teorema 8.16'], '229', 'series alternadas con estimación del error')] },
     { id: 'se-reord-abs', kind: 'teorema', name: 'Las series absolutamente convergentes se pueden reordenar', provenance: 'libro', statement: 'Si $\\sum a_n$ converge absolutamente con suma $s$, toda reordenación $\\sum a_{\\sigma(n)}$ converge absolutamente y tiene suma $s$.', hypotheses: ['$\\sum|a_n|<\\infty$', '$\\sigma$ biyección de $\\mathbb N$'], conclusion: '$\\sum a_{\\sigma(n)}=\\sum a_n$', uses: ['se-cauchy', 'se-abs'],
       proof: { goal: 'Comparar las sumas parciales de la reordenada con las originales.', strategy: 'Pasado cierto punto, la reordenada ya incluyó los primeros $N$ términos originales; lo que sobra está en la cola, que es pequeña.',
         steps: [
@@ -102,7 +103,7 @@ export const SERIES: Unit = {
           { claim: 'Para $m\\ge M$: $t_m-s_N$ es una suma de términos $a_k$ con $k>N$, cada uno a lo sumo una vez, así que $|t_m-s_N|\\le\\sum_{k>N}|a_k|<\\varepsilon$.', justification: 'Los términos $a_1,\\dots,a_N$ se cancelan; $\\sigma$ es inyectiva.' },
           { claim: '$|t_m-s|\\le|t_m-s_N|+|s_N-s|<2\\varepsilon$; y la convergencia absoluta de la reordenada sale de aplicar lo mismo a $|a_n|$.', justification: 'Desigualdad triangular; $|s_N-s|\\le\\sum_{k>N}|a_k|$.' },
         ], conclusion: 'Con convergencia absoluta, la suma no depende del orden: se puede operar como con sumas finitas.' },
-      refs: [AM('§8.17, teorema 8.32', '239', 'reordenaciones de series absolutamente convergentes')] },
+      refs: [AM(['§8.17', 'teorema 8.32'], '239', 'reordenaciones de series absolutamente convergentes')] },
     { id: 'se-riemann', kind: 'teorema', name: 'Teorema de Riemann sobre reordenaciones', provenance: 'libro', statement: 'Si $\\sum a_n$ (real) converge condicionalmente, para todo $x\\in\\mathbb R$ existe una reordenación con suma $x$.', hypotheses: ['$a_n\\in\\mathbb R$', '$\\sum a_n$ converge', '$\\sum|a_n|$ diverge'], conclusion: 'cualquier suma real se obtiene reordenando', uses: ['se-necesaria', 'se-abs'],
       proof: { goal: 'Construir la reordenación con un algoritmo voraz.', strategy: 'Separar positivos y negativos: ambas series divergen, pero los términos tienden a $0$. Tomar positivos hasta pasar $x$, negativos hasta bajar de $x$, y repetir.',
         steps: [
@@ -111,7 +112,7 @@ export const SERIES: Unit = {
           { claim: 'Cada término se usa exactamente una vez (es una reordenación).', justification: 'El algoritmo cruza $x$ infinitas veces, así que nunca se detiene en uno de los dos tipos; recorre todos los positivos y todos los negativos en orden.' },
           { claim: 'Justo después de cruzar $x$, la distancia a $x$ es a lo sumo el término con que se cruzó; hasta el cruce siguiente la suma se mueve hacia $x$ sin pasarlo, así que la distancia no aumenta. Como esos términos tienden a $0$, las sumas parciales tienden a $x$.', justification: 'Condición necesaria aplicada a la serie original.', uses: ['se-necesaria'] },
         ], conclusion: 'Para series condicionalmente convergentes, «la suma» depende del orden: no es una propiedad de los términos sino de cómo se recorren.' },
-      refs: [AM('§8.18, teorema 8.33', '240', 'teorema de Riemann', 'principal', 'Apostol prueba una versión más fuerte: lím inf y lím sup de las sumas parciales pueden fijarse en cualesquiera x ≤ y de [−∞, +∞].')] },
+      refs: [AM(['§8.18', 'teorema 8.33'], '240', 'teorema de Riemann', 'principal', 'Apostol prueba una versión más fuerte: lím inf y lím sup de las sumas parciales pueden fijarse en cualesquiera x ≤ y de [−∞, +∞].')] },
   ],
   examples: [
     { title: 'Una telescópica', level: 1, statement: 'Calcular $\\sum_{n\\ge1}\\frac1{n(n+1)}$.', solution: ['$\\frac1{n(n+1)}=\\frac1n-\\frac1{n+1}$ (fracciones parciales).', '$s_n=\\left(1-\\tfrac12\\right)+\\left(\\tfrac12-\\tfrac13\\right)+\\cdots+\\left(\\tfrac1n-\\tfrac1{n+1}\\right)=1-\\frac1{n+1}\\to1$.'], why: 'Cuando las sumas parciales se calculan en forma cerrada, la serie se reduce a un límite de sucesión.' },
@@ -187,8 +188,8 @@ export const SERIES: Unit = {
   ],
   refs: [
     AM('cap. 8, §8.5–8.18', '226–240', 'series, Cauchy, comparación, cociente, alternadas, absoluta, reordenaciones, Riemann'),
-    { book: 'apostol_calc', where: '§10.5–10.19', covers: 'primera lectura de series y criterios', verified: 'indice', role: 'complementaria' },
-    { book: 'spivak', where: 'capítulo «Series infinitas» (pp. ≈645–690)', covers: 'series y reordenaciones', verified: 'encabezados', role: 'complementaria' },
-    { book: 'marsden', where: 'cap. 2, sección «Series de números reales y de vectores»', covers: 'series en ℝ y ℝⁿ', verified: 'indice', role: 'complementaria' },
+    { book: 'apostol_calc', section: '§10.5–10.19', covers: 'primera lectura de series y criterios', verified: 'indice', role: 'complementaria' },
+    { book: 'spivak', section: 'cap. «Series infinitas» (pp. ≈645–690)', covers: 'series y reordenaciones', verified: 'encabezados', role: 'complementaria' },
+    { book: 'marsden', section: 'cap. 2, sección «Series de números reales y de vectores»', covers: 'series en ℝ y ℝⁿ', verified: 'indice', role: 'complementaria' },
   ],
 };

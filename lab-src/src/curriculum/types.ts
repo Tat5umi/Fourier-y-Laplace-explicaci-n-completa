@@ -34,7 +34,10 @@ export interface Ref {
   book: BookId | 'externa';
   /** Para fuentes externas: cita bibliográfica completa. */
   citation?: string;
-  where: string;           // capítulo/sección/teorema
+  /** Dónde está: capítulo, sección, apéndice. Falta si sólo se conoce el número del resultado. */
+  section?: string;
+  /** Qué se cita de ahí: teorema, definición, ecuación, ejemplo, ejercicio… Falta si se cita la sección entera. */
+  result?: string;
   page?: string;           // página impresa, sólo si se verificó
   verified: Verification;
   covers: string;          // qué se estudia ahí
@@ -51,6 +54,13 @@ export interface Ref {
   /** Diferencias de hipótesis, enfoque o notación respecto del laboratorio. */
   difference?: string;
 }
+
+/** Lugar de una cita en los ayudantes de las unidades: sólo la sección, o [sección, resultado]. */
+export type Lugar = string | [section: string, result: string];
+export const lugar = (l: Lugar): Pick<Ref, 'section' | 'result'> =>
+  typeof l === 'string' ? { section: l } : { ...(l[0] && { section: l[0] }), result: l[1] };
+/** «sección, resultado», para mostrar la cita en una línea. */
+export const refWhere = (r: Pick<Ref, 'section' | 'result'>): string => [r.section, r.result].filter(Boolean).join(', ');
 
 export type Block = 'I' | 'II' | 'III' | 'IV' | 'V' | 'VI' | 'VII' | 'VIII' | 'IX' | 'X' | 'XI';
 export const BLOCKS: Record<Block, string> = {
@@ -115,7 +125,7 @@ export interface Example { title: string; level: 1 | 2 | 3 | 4 | 5; statement: s
 export interface Counterexample { title: string; violates: string; statement: string; analysis: string[] }
 
 export interface Experiment {
-  id: 'supremo' | 'sucesion' | 'serie' | 'metricas' | 'delta' | 'uniforme' | 'derivada' | 'riemann' | 'intercambio' | 'potencias' | 'compacidad' | 'contraccion' | 'aproximacion' | 'medidacero' | 'lebesgue' | 'convergencia' | 'fubini' | 'normas' | 'lp' | 'hilbert' | 'parseval' | 'nucleos' | 'transformada' | 'plancherel' | 'dft' | 'distribuciones' | 'complejos' | 'cauchyriemann' | 'contorno' | 'laurent' | 'residuos' | 'argumento' | 'laplace' | 'bromwich' | 'convolucion' | 'edo' | 'transferencia' | 'neumann' | 'baire' | 'espectral' | 'sturm' | 'calorondas' | 'green' | 'numerico' | 'sobolev' | 'lti' | 'muestreo' | 'welch' | 'hilbert_t' | 'wavelets' | 'modos' | 'inversion' | 'malla';
+  id: 'supremo' | 'sucesion' | 'serie' | 'metricas' | 'delta' | 'uniforme' | 'derivada' | 'riemann' | 'intercambio' | 'potencias' | 'compacidad' | 'contraccion' | 'aproximacion' | 'medidacero' | 'lebesgue' | 'convergencia' | 'fubini' | 'normas' | 'lp' | 'hilbert' | 'parseval' | 'nucleos' | 'transformada' | 'plancherel' | 'dft' | 'distribuciones' | 'complejos' | 'cauchyriemann' | 'contorno' | 'laurent' | 'residuos' | 'argumento' | 'laplace' | 'bromwich' | 'convolucion' | 'edo' | 'transferencia' | 'neumann' | 'baire' | 'espectral' | 'sturm' | 'calorondas' | 'green' | 'numerico' | 'sobolev' | 'lti' | 'muestreo' | 'welch' | 'hilbert_t' | 'wavelets' | 'modos' | 'inversion' | 'malla' | 'polosz';
   title: string; studies: string; hypotheses: string; params: string; expected: string; conclusion: string; cannotConclude: string;
 }
 
@@ -140,8 +150,13 @@ export interface Exercise {
   solution: string[];
 }
 
-/** Problema abierto de investigación relacionado con la unidad. No es un ejercicio: nadie conoce la respuesta. */
-export interface OpenProblem { id: string; title: string; statement: string; known: string; whyHere: string; refs: Ref[] }
+/**
+ * Estado de un problema en una fecha. «anunciado»: hay una demostración publicada sin comprobación independiente conocida.
+ * Un anuncio no cierra el problema; pasa a «resuelto» (y sale de la lista) cuando la comunidad lo acepta.
+ */
+export interface OpenStatus { state: 'abierto' | 'anunciado'; checked: string; note: string }
+/** Problema de investigación relacionado con la unidad, sin respuesta aceptada. No es un ejercicio. */
+export interface OpenProblem { id: string; title: string; statement: string; known: string; status: OpenStatus; whyHere: string; refs: Ref[] }
 
 export interface Unit {
   id: string; concept: string; title: string; block: Block;

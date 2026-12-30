@@ -1,5 +1,5 @@
 /** Textos que se generan desde el catálogo. Funciones puras: las usan el generador y `tests/catalogo.test.ts`. */
-import { CATALOG, EXTERNAL, WORKS, authorLine, editionLine, punto, type WorkId } from '../../src/curriculum/catalog';
+import { CATALOG, EXTERNAL, EXTERNAL_RECORDS, WORKS, authorLine, editionLine, punto, type WorkId } from '../../src/curriculum/catalog';
 import { FICHAS, type Ficha } from './fichas';
 
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
@@ -25,7 +25,11 @@ export function bib(): string {
     const campos: [string, string | undefined][] = [['author', w.authors.join(' and ')], ['title', w.title], ['edition', w.edition], ['series', w.series], ['publisher', w.publisher], ['year', w.year], ['isbn', w.isbn], ['note', nota]];
     out.push(`@${w.id === 'osgood' ? 'misc' : 'book'}{${w.id},\n${campos.filter(([, v]) => v).map(([k, v]) => `  ${k} = {${e(v!)}}`).join(',\n')}\n}`);
   }
-  for (const [k, t] of Object.entries(EXTERNAL)) out.push(`@misc{${k},\n  note = {${e(t.replace(/\*/g, ''))}. Externa, no comprobada}\n}`);
+  for (const [k, t] of Object.entries(EXTERNAL)) {
+    const r = EXTERNAL_RECORDS[k as keyof typeof EXTERNAL];
+    const estado = r ? `Externa: ficha comprobada en ${r.registro}; contenido no leído` : 'Externa: ficha y contenido sin comprobar';
+    out.push(`@misc{${k},\n${r?.doi ? `  doi = {${r.doi}},\n` : r?.url ? `  url = {${r.url}},\n` : ''}  note = {${e(t.replace(/\*/g, ''))}. ${estado}}\n}`);
+  }
   return out.join('\n\n') + '\n';
 }
 

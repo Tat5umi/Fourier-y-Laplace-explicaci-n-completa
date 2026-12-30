@@ -1,7 +1,8 @@
 import type { Unit, Ref } from '../types';
+import { lugar, type Lugar } from '../types';
 
-const AM = (where: string, page: string, covers: string, role: Ref['role'] = 'principal', difference?: string): Ref => ({ book: 'apostol_am', where, page, covers, verified: 'texto', role, difference });
-const CH = (where: string, page: string, covers: string, role: Ref['role'] = 'principal', difference?: string): Ref => ({ book: 'churchill', where, page, covers, verified: 'texto', role, difference });
+const AM = (donde: Lugar, page: string, covers: string, role: Ref['role'] = 'principal', difference?: string): Ref => ({ book: 'apostol_am', ...lugar(donde), page, covers, verified: 'texto', role, difference });
+const CH = (donde: Lugar, page: string, covers: string, role: Ref['role'] = 'principal', difference?: string): Ref => ({ book: 'churchill', ...lugar(donde), page, covers, verified: 'texto', role, difference });
 const ARG = 'Apostol toma arg z en (−π, π]; Churchill usa Arg z en (−π, π] para el valor principal y arg z para el conjunto de todos los argumentos. Aquí se sigue a Churchill: Arg (principal) y arg (multivaluado).';
 
 export const COMPLEJOS: Unit = {
@@ -25,8 +26,8 @@ export const COMPLEJOS: Unit = {
   },
   notation: ['$z=x+iy$, $\\operatorname{Re}z=x$, $\\operatorname{Im}z=y$, $\\bar z=x-iy$, $|z|=\\sqrt{x^2+y^2}$. $\\operatorname{Arg}z\\in(-\\pi,\\pi]$ es el argumento principal; $\\arg z=\\operatorname{Arg}z+2\\pi\\mathbb Z$ el conjunto de todos.'],
   definitions: [
-    { id: 'cx-def', name: 'Números complejos, conjugado y módulo', statement: '$\\mathbb C=\\mathbb R^2$ con $(x_1,y_1)+(x_2,y_2)=(x_1+x_2,y_1+y_2)$ y $(x_1,y_1)(x_2,y_2)=(x_1x_2-y_1y_2,\\,x_1y_2+x_2y_1)$. Con $i=(0,1)$: $i^2=-1$ y $(x,y)=x+iy$. El **conjugado** es $\\bar z=x-iy$ y el **módulo** $|z|=\\sqrt{z\\bar z}$.', interpretation: ['$\\mathbb R$ se identifica con los pares $(x,0)$.', '$\\operatorname{Re}z=\\frac{z+\\bar z}2$, $\\operatorname{Im}z=\\frac{z-\\bar z}{2i}$, $\\overline{zw}=\\bar z\\bar w$, $|z|^2=z\\bar z$.'], refs: [AM('§1.21–1.24, definiciones 1.26, 1.34 y 1.37', '19–23', 'números complejos como pares, unidad imaginaria y módulo'), CH('cap. 1, §1–3', '1–10', 'definición, propiedades algebraicas e interpretación geométrica', 'complementaria')] },
-    { id: 'cx-exp-def', name: 'Exponencial compleja; forma polar; argumento', statement: '$e^z=e^x(\\cos y+i\\sin y)$ para $z=x+iy$. Todo $z\\ne0$ se escribe $z=re^{i\\theta}$ con $r=|z|$ y $\\theta\\in\\arg z$; el valor $\\theta\\in(-\\pi,\\pi]$ es $\\operatorname{Arg}z$.', interpretation: ['Coincide con la suma de la serie $\\sum\\frac{z^n}{n!}$ (unidad de series de potencias): la definición de Apostol es la fórmula; la serie es un teorema.', '$e^{i\\pi}=-1$.'], refs: [AM('§1.26–1.28, definiciones 1.40 y 1.46', '24–26', 'exponencial compleja y argumento', 'principal', ARG), CH('cap. 1, §5–6', '14–18', 'forma polar y forma exponencial', 'complementaria', ARG)] },
+    { id: 'cx-def', name: 'Números complejos, conjugado y módulo', statement: '$\\mathbb C=\\mathbb R^2$ con $(x_1,y_1)+(x_2,y_2)=(x_1+x_2,y_1+y_2)$ y $(x_1,y_1)(x_2,y_2)=(x_1x_2-y_1y_2,\\,x_1y_2+x_2y_1)$. Con $i=(0,1)$: $i^2=-1$ y $(x,y)=x+iy$. El **conjugado** es $\\bar z=x-iy$ y el **módulo** $|z|=\\sqrt{z\\bar z}$.', interpretation: ['$\\mathbb R$ se identifica con los pares $(x,0)$.', '$\\operatorname{Re}z=\\frac{z+\\bar z}2$, $\\operatorname{Im}z=\\frac{z-\\bar z}{2i}$, $\\overline{zw}=\\bar z\\bar w$, $|z|^2=z\\bar z$.'], refs: [AM(['§1.21–1.24', 'definiciones 1.26, 1.34 y 1.37'], '19–23', 'números complejos como pares, unidad imaginaria y módulo'), CH('cap. 1, §1–3', '1–10', 'definición, propiedades algebraicas e interpretación geométrica', 'complementaria')] },
+    { id: 'cx-exp-def', name: 'Exponencial compleja; forma polar; argumento', statement: '$e^z=e^x(\\cos y+i\\sin y)$ para $z=x+iy$. Todo $z\\ne0$ se escribe $z=re^{i\\theta}$ con $r=|z|$ y $\\theta\\in\\arg z$; el valor $\\theta\\in(-\\pi,\\pi]$ es $\\operatorname{Arg}z$.', interpretation: ['Coincide con la suma de la serie $\\sum\\frac{z^n}{n!}$ (unidad de series de potencias): la definición de Apostol es la fórmula; la serie es un teorema.', '$e^{i\\pi}=-1$.'], refs: [AM(['§1.26–1.28', 'definiciones 1.40 y 1.46'], '24–26', 'exponencial compleja y argumento', 'principal', ARG), CH('cap. 1, §5–6', '14–18', 'forma polar y forma exponencial', 'complementaria', ARG)] },
   ],
   theorems: [
     { id: 'cx-cuerpo', kind: 'teorema', name: 'ℂ es un cuerpo que no se puede ordenar', provenance: 'libro', statement: 'Con la suma y el producto definidos, $\\mathbb C$ es un cuerpo: $z^{-1}=\\frac{\\bar z}{|z|^2}$ para $z\\ne0$. No existe ningún orden en $\\mathbb C$ compatible con la suma y el producto (axiomas de cuerpo ordenado).', hypotheses: [], conclusion: 'cuerpo no ordenable', uses: ['cx-def', 'r-cuantificadores'],
@@ -36,7 +37,7 @@ export const COMPLEJOS: Unit = {
           { claim: 'En un cuerpo ordenado, $a\\ne0\\Rightarrow a^2>0$; en particular $1=1^2>0$.', justification: 'Si $a>0$, $a\\cdot a>0$; si $a<0$, $(-a)(-a)>0$.' },
           { claim: 'Con $a=i$: $-1=i^2>0$, luego $1=-(-1)<0$, contradicción con $1>0$.', justification: 'Paso 2.' },
         ], conclusion: 'Por eso las desigualdades en $\\mathbb C$ siempre son entre módulos o partes reales: $|z|\\le|w|$, $\\operatorname{Re}z>0$.' },
-      refs: [AM('§1.21 y §1.25, teoremas 1.27–1.32', '19–24', 'propiedades de cuerpo e imposibilidad de ordenar ℂ')] },
+      refs: [AM(['§1.21 y §1.25', 'teoremas 1.27–1.32'], '19–24', 'propiedades de cuerpo e imposibilidad de ordenar ℂ')] },
     { id: 'cx-triangular', kind: 'teorema', name: 'Módulo: multiplicatividad y desigualdad triangular', provenance: 'libro', statement: '$|zw|=|z||w|$, $|\\operatorname{Re}z|\\le|z|$, $|z+w|\\le|z|+|w|$ y $\\big||z|-|w|\\big|\\le|z-w|$. Así $d(z,w)=|z-w|$ es una métrica, la euclídea de $\\mathbb R^2$.', hypotheses: ['$z,w\\in\\mathbb C$'], conclusion: 'desigualdad triangular', uses: ['cx-def', 'm-metrica'],
       proof: { goal: 'Desarrollar $|z+w|^2$.', strategy: 'El término cruzado es $2\\operatorname{Re}(z\\bar w)$.',
         steps: [
@@ -44,7 +45,7 @@ export const COMPLEJOS: Unit = {
           { claim: '$|z+w|^2=(z+w)(\\bar z+\\bar w)=|z|^2+2\\operatorname{Re}(z\\bar w)+|w|^2\\le|z|^2+2|z||w|+|w|^2$.', justification: '$\\operatorname{Re}(z\\bar w)\\le|z\\bar w|=|z||w|$.' },
           { claim: 'Aplicada a $z=(z-w)+w$ da $|z|-|w|\\le|z-w|$, y simétricamente.', justification: 'Paso 2.' },
         ], conclusion: 'Igualdad en la triangular ⇔ $z\\bar w\\ge0$ ⇔ $z$, $w$ en la misma semirrecta desde el origen.' },
-      refs: [AM('§1.24, teoremas 1.38–1.39', '23', 'propiedades del módulo y desigualdad triangular'), CH('cap. 1, §4', '10–13', 'desigualdad triangular', 'complementaria')] },
+      refs: [AM(['§1.24', 'teoremas 1.38–1.39'], '23', 'propiedades del módulo y desigualdad triangular'), CH('cap. 1, §4', '10–13', 'desigualdad triangular', 'complementaria')] },
     { id: 'cx-exponencial', kind: 'teorema', name: 'Propiedades de la exponencial compleja', provenance: 'libro', statement: '$e^{z+w}=e^ze^w$; $e^z\\ne0$; $|e^{iy}|=1$ para $y$ real; $e^z=1$ si y sólo si $z\\in2\\pi i\\mathbb Z$; por tanto $e^z=e^w\\iff z-w\\in2\\pi i\\mathbb Z$.', hypotheses: [], conclusion: '$e^z$ es un homomorfismo $(\\mathbb C,+)\\to(\\mathbb C^*,\\cdot)$ de núcleo $2\\pi i\\mathbb Z$', uses: ['cx-exp-def'],
       proof: { goal: 'Usar las fórmulas de adición del seno y del coseno.', strategy: 'Separar módulo y ángulo.',
         steps: [
@@ -52,14 +53,14 @@ export const COMPLEJOS: Unit = {
           { claim: '$e^ze^{-z}=e^0=1$, luego $e^z\\ne0$; $|e^{iy}|^2=\\cos^2y+\\sin^2y=1$.', justification: 'Paso 1.' },
           { claim: '$e^z=1\\iff e^x=1$ y $\\cos y=1$, $\\sin y=0\\iff x=0$, $y\\in2\\pi\\mathbb Z$.', justification: 'Tomar módulos: $|e^z|=e^x$.' },
         ], conclusion: '$e^z$ es periódica de período $2\\pi i$: no es inyectiva en $\\mathbb C$, y su inversa (el logaritmo) será multivaluada.' },
-      refs: [AM('§1.26–1.27, teoremas 1.41–1.45', '24–25', 'propiedades de la exponencial compleja'), CH('cap. 3, §22–23', '72–76', 'la función exponencial y sus propiedades', 'complementaria')] },
+      refs: [AM(['§1.26–1.27', 'teoremas 1.41–1.45'], '24–25', 'propiedades de la exponencial compleja'), CH('cap. 3, §22–23', '72–76', 'la función exponencial y sus propiedades', 'complementaria')] },
     { id: 'cx-polar', kind: 'teorema', name: 'Multiplicar es girar y escalar', provenance: 'libro', statement: 'Si $z=r e^{i\\alpha}$ y $w=se^{i\\beta}$, entonces $zw=rs\\,e^{i(\\alpha+\\beta)}$ y $z^n=r^ne^{in\\alpha}$ (De Moivre). Para los argumentos principales: $\\operatorname{Arg}(zw)=\\operatorname{Arg}z+\\operatorname{Arg}w+2\\pi n$, con $n\\in\\{-1,0,1\\}$ elegido para caer en $(-\\pi,\\pi]$.', hypotheses: ['$z,w\\ne0$'], conclusion: 'forma polar del producto', uses: ['cx-exponencial'],
       proof: { goal: 'Usar $e^{i\\alpha}e^{i\\beta}=e^{i(\\alpha+\\beta)}$.', strategy: 'Separar módulo y ángulo.',
         steps: [
           { claim: '$zw=rs\\,e^{i\\alpha}e^{i\\beta}=rs\\,e^{i(\\alpha+\\beta)}$; por inducción, $z^n=r^ne^{in\\alpha}$.', justification: 'Propiedad de la exponencial.', uses: ['cx-exponencial'] },
           { claim: '$\\alpha+\\beta\\in\\arg(zw)$, pero puede salir de $(-\\pi,\\pi]$: como $\\alpha+\\beta\\in(-2\\pi,2\\pi]$, basta sumar $2\\pi n$ con $|n|\\le1$.', justification: 'Dos argumentos de un mismo número difieren en $2\\pi\\mathbb Z$.' },
         ], conclusion: 'Multiplicar por $w$ es la semejanza «girar $\\operatorname{Arg}w$ y escalar por $|w|$»: la matriz real de $z\\mapsto wz$ es $\\begin{pmatrix}a&-b\\\\b&a\\end{pmatrix}$ con $w=a+ib$. Es la clave geométrica de Cauchy–Riemann.' },
-      refs: [AM('§1.28–1.29, teoremas 1.47–1.48', '26', 'representación polar y argumento de un producto', 'principal', ARG), CH('cap. 1, §5–6', '14–18', 'forma polar, exponencial y producto', 'complementaria', ARG)] },
+      refs: [AM(['§1.28–1.29', 'teoremas 1.47–1.48'], '26', 'representación polar y argumento de un producto', 'principal', ARG), CH('cap. 1, §5–6', '14–18', 'forma polar, exponencial y producto', 'complementaria', ARG)] },
     { id: 'cx-raices', kind: 'teorema', name: 'Raíces n-ésimas', provenance: 'libro', statement: 'Si $z=re^{i\\theta}\\ne0$ y $n\\ge1$, hay exactamente $n$ números $w$ con $w^n=z$: $w_k=r^{1/n}e^{i(\\theta+2\\pi k)/n}$, $k=0,\\dots,n-1$. Son los vértices de un $n$-ágono regular de radio $r^{1/n}$, y para $n\\ge2$ suman $0$.', hypotheses: ['$z\\ne0$', '$n\\ge1$'], conclusion: '$n$ raíces distintas', uses: ['cx-polar', 'cx-exponencial', 'se-geometrica'],
       proof: { goal: 'Resolver $\\rho^ne^{in\\varphi}=re^{i\\theta}$.', strategy: 'Igualar módulos y argumentos (módulo $2\\pi$).',
         steps: [
@@ -67,7 +68,7 @@ export const COMPLEJOS: Unit = {
           { claim: '$k$ y $k+n$ dan el mismo $w$; $k=0,\\dots,n-1$ dan valores distintos (sus ángulos difieren en menos de $2\\pi$).', justification: 'Periodicidad.' },
           { claim: '$\\sum_kw_k=w_0\\sum_{k=0}^{n-1}\\omega^k=w_0\\frac{1-\\omega^n}{1-\\omega}=0$ con $\\omega=e^{2\\pi i/n}\\ne1$.', justification: 'Suma geométrica.', uses: ['se-geometrica'] },
         ], conclusion: 'Las raíces de la unidad son exactamente los nodos de la DFT: la ortogonalidad discreta es la suma de este paso.' },
-      refs: [AM('§1.29, teorema 1.51', '27', 'existencia y fórmula de las n raíces n-ésimas'), CH('cap. 1, §7', '18–25', 'potencias y raíces', 'complementaria')] },
+      refs: [AM(['§1.29', 'teorema 1.51'], '27', 'existencia y fórmula de las n raíces n-ésimas'), CH('cap. 1, §7', '18–25', 'potencias y raíces', 'complementaria')] },
     { id: 'cx-log', kind: 'teorema', name: 'Logaritmos complejos y discontinuidad del argumento', provenance: 'laboratorio', statement: 'Para $z\\ne0$, las soluciones de $e^w=z$ son $w=\\ln|z|+i(\\operatorname{Arg}z+2\\pi k)$, $k\\in\\mathbb Z$. El logaritmo principal $\\operatorname{Log}z=\\ln|z|+i\\operatorname{Arg}z$ es continuo en $\\mathbb C\\setminus(-\\infty,0]$ y discontinuo en cada punto del semieje real negativo. Más aún, **no existe** ningún argumento continuo en $\\{|z|=1\\}$.', hypotheses: ['$z\\ne0$'], conclusion: 'el logaritmo es multivaluado', uses: ['cx-exponencial', 'c-bolzano', 'c-secuencial'],
       proof: { goal: 'Resolver $e^w=z$ y estudiar los límites de $\\operatorname{Arg}$.', strategy: 'Aproximarse a $-1$ desde arriba y desde abajo.',
         steps: [
@@ -75,14 +76,14 @@ export const COMPLEJOS: Unit = {
           { claim: '$\\operatorname{Arg}(-1+i\\varepsilon)\\to\\pi$ y $\\operatorname{Arg}(-1-i\\varepsilon)\\to-\\pi$ cuando $\\varepsilon\\downarrow0$: salto de $2\\pi$ en $-1$ (y en todo el semieje negativo).', justification: 'Cálculo con $\\arctan$.', uses: ['c-secuencial'] },
           { claim: 'Si $\\theta(t)$ fuera un argumento continuo de $e^{it}$ en $[0,2\\pi]$, $g(t)=\\frac{\\theta(t)-t}{2\\pi}$ sería continua con valores enteros, luego constante (Bolzano); pero entonces $\\theta(2\\pi)-\\theta(0)=2\\pi\\ne0$, mientras que $\\theta(2\\pi)=\\theta(0)$ porque $e^{i2\\pi}=e^{i0}$ y $\\theta$ es una función del punto.', justification: 'Una función continua con valores enteros en un intervalo es constante (valor intermedio).', uses: ['c-bolzano'], hintConcept: 'Dar una vuelta alrededor del origen suma $2\\pi$ al argumento: es el germen del índice de una curva.' },
         ], conclusion: 'Cada «rama» del logaritmo (y de $z^{1/n}$, $z^a$) requiere un **corte** que impida rodear el origen. Es lo que hará que $\\oint\\frac{\\dd z}z=2\\pi i\\ne0$.' },
-      refs: [AM('§1.30, teorema 1.52 y definición 1.53', '28', 'logaritmos complejos', 'principal', ARG), CH('cap. 3, §26–27', '84–89', 'la función logaritmo y sus ramas', 'complementaria', 'Churchill introduce ramas con cortes arbitrarios; el argumento de que no hay ningún argumento continuo en la circunferencia es del laboratorio.')] },
+      refs: [AM(['§1.30', 'teorema 1.52 y definición 1.53'], '28', 'logaritmos complejos', 'principal', ARG), CH('cap. 3, §26–27', '84–89', 'la función logaritmo y sus ramas', 'complementaria', 'Churchill introduce ramas con cortes arbitrarios; el argumento de que no hay ningún argumento continuo en la circunferencia es del laboratorio.')] },
     { id: 'cx-completo', kind: 'proposicion', name: 'ℂ es completo', provenance: 'laboratorio', statement: 'Una sucesión $z_n=x_n+iy_n$ converge (es de Cauchy) en $\\mathbb C$ si y sólo si $(x_n)$ e $(y_n)$ convergen (son de Cauchy) en $\\mathbb R$. En particular $\\mathbb C$ es completo, y una serie $\\sum z_n$ con $\\sum|z_n|<\\infty$ converge.', hypotheses: [], conclusion: '$\\mathbb C$ completo', uses: ['cmp-rn', 'cx-triangular'],
       proof: { goal: 'Comparar $|z|$ con $|x|,|y|$.', strategy: '$\\max(|x|,|y|)\\le|z|\\le|x|+|y|$.',
         steps: [
           { claim: '$|x_n-x_m|,|y_n-y_m|\\le|z_n-z_m|\\le|x_n-x_m|+|y_n-y_m|$.', justification: 'Desigualdades elementales.' },
           { claim: 'Por tanto, Cauchy (o convergente) en $\\mathbb C$ ⇔ en cada componente; y $\\mathbb R$ es completo.', justification: '$\\mathbb C=\\mathbb R^2$ con la métrica euclídea, completo.', uses: ['cmp-rn'] },
         ], conclusion: 'Todo lo probado para series en $\\mathbb R$ con valor absoluto (convergencia absoluta, M-test, radio de convergencia) vale en $\\mathbb C$ con el módulo.' },
-      refs: [AM('§8.2, definición 8.1', '223', 'convergencia de sucesiones de números complejos', 'complementaria')] },
+      refs: [AM(['§8.2', 'definición 8.1'], '223', 'convergencia de sucesiones de números complejos', 'complementaria')] },
   ],
   examples: [
     { title: '(1 + i)⁸ sin desarrollar', level: 1, statement: 'Calcular $(1+i)^8$.', solution: ['$1+i=\\sqrt2\\,e^{i\\pi/4}$.', '$(1+i)^8=(\\sqrt2)^8e^{i2\\pi}=16$.'], why: 'La forma polar convierte potencias en multiplicar ángulos.' },

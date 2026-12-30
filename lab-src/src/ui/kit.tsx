@@ -2,15 +2,16 @@
  * Componentes de interfaz compartidos. No contienen matemática: sólo muestran,
  * piden datos y llaman al motor.
  */
-import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { isValidElement, useEffect, useMemo, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
 import katex from 'katex';
 import { MACROS } from './macros';
 import { previewTex } from '../core/expr';
 import { saveRun, toCSV, download } from '../storage/notebook';
+import { coma, comaTex, dicho } from '../core/formato';
 
 // ---------------------------------------------------------------- tipografía matemática
 export function Tex({ tex, display = false }: { tex: string; display?: boolean }) {
-  const html = useMemo(() => { try { return katex.renderToString(tex, { displayMode: display, throwOnError: false, strict: false, macros: { ...MACROS } }); } catch { return tex; } }, [tex, display]);
+  const html = useMemo(() => { try { return katex.renderToString(comaTex(tex), { displayMode: display, throwOnError: false, strict: false, macros: { ...MACROS } }); } catch { return tex; } }, [tex, display]);
   return <span className={display ? 'tex-display' : 'tex'} dangerouslySetInnerHTML={{ __html: html }} />;
 }
 /** Texto con matemáticas entre $…$ (en línea) y $$…$$ (en bloque). */
@@ -21,8 +22,8 @@ export function Md({ children, as = 'p' }: { children: string; as?: 'p' | 'div' 
     const esc = (s: string) => s.split(/(`[^`\n]+`)/g).map((q) => q.length > 2 && q.startsWith('`') && q.endsWith('`') ? `<code>${ent(q.slice(1, -1))}</code>`
       : ent(q).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/(^|[^*\w])\*([^*\n]+?)\*(?![*\w])/g, '$1<i>$2</i>').replace(/_(.+?)_/g, '<i>$1</i>')).join('');
     return children.split(/(\$\$[\s\S]+?\$\$|\$[^$]+?\$)/g).map((p) => {
-      if (p.startsWith('$$')) return katex.renderToString(p.slice(2, -2), { displayMode: true, throwOnError: false, strict: false, macros: { ...MACROS } });
-      if (p.startsWith('$')) return katex.renderToString(p.slice(1, -1), { throwOnError: false, strict: false, macros: { ...MACROS } });
+      if (p.startsWith('$$')) return katex.renderToString(comaTex(p.slice(2, -2)), { displayMode: true, throwOnError: false, strict: false, macros: { ...MACROS } });
+      if (p.startsWith('$')) return katex.renderToString(comaTex(p.slice(1, -1)), { throwOnError: false, strict: false, macros: { ...MACROS } });
       return esc(p);
     }).join('');
   }, [children]);
@@ -73,13 +74,22 @@ export function MathInput({ label, value, onChange, variable, hint, id }: { labe
   );
 }
 
+/** Texto de una etiqueta que puede llevar fórmulas: es el nombre del mando para un lector de pantalla. */
+export function nombreDe(x: ReactNode): string {
+  if (typeof x === 'string' || typeof x === 'number') return String(x);
+  if (Array.isArray(x)) return x.map(nombreDe).join('');
+  if (!isValidElement<{ tex?: string; children?: ReactNode }>(x)) return '';
+  return x.props.tex !== undefined ? dicho(x.props.tex) : nombreDe(x.props.children);
+}
+const nombreMando = (label: ReactNode) => (typeof label === 'string' ? undefined : nombreDe(label) || undefined);
+
 export function NumField({ label, value, onChange, step = 0.1, min, max, id, unit }: { label: ReactNode; value: number; onChange: (v: number) => void; step?: number; min?: number; max?: number; id: string; unit?: string }) {
   const [txt, setTxt] = useState(String(value));
   useEffect(() => setTxt(String(value)), [value]);
   const commit = () => { const v = Number(txt); if (Number.isFinite(v) && (min === undefined || v >= min) && (max === undefined || v <= max)) onChange(v); else setTxt(String(value)); };
   return (
     <label className="numfield" htmlFor={id}><span>{label}</span>
-      <input id={id} type="number" value={txt} step={step} min={min} max={max} onChange={(e) => setTxt(e.target.value)} onBlur={commit} onKeyDown={(e) => { if (e.key === 'Enter') commit(); }} />
+      <input id={id} type="number" aria-label={nombreMando(label)} value={txt} step={step} min={min} max={max} onChange={(e) => setTxt(e.target.value)} onBlur={commit} onKeyDown={(e) => { if (e.key === 'Enter') commit(); }} />
       {unit && <em>{unit}</em>}
     </label>
   );
@@ -88,8 +98,8 @@ export function NumField({ label, value, onChange, step = 0.1, min, max, id, uni
 export function Slider({ label, value, onChange, min, max, step, id }: { label: ReactNode; value: number; onChange: (v: number) => void; min: number; max: number; step: number; id: string }) {
   return (
     <label className="slider" htmlFor={id}><span>{label}</span>
-      <input id={id} type="range" min={min} max={max} step={step} value={value} onChange={(e) => onChange(Number(e.target.value))} />
-      <output>{Number(value.toPrecision(4))}</output>
+      <input id={id} type="range" aria-label={nombreMando(label)} min={min} max={max} step={step} value={value} aria-valuetext={coma(Number(value.toPrecision(4)))} onChange={(e) => onChange(Number(e.target.value))} />
+      <output aria-hidden="true">{coma(Number(value.toPrecision(4)))}</output>
     </label>
   );
 }
@@ -117,10 +127,18 @@ export function ParamSliders({ names, values, onChange, idp }: { names: string[]
 export type Level = 'visual' | 'computacional' | 'teorico';
 export function LevelTabs({ level, onChange }: { level: Level; onChange: (l: Level) => void }) {
   const items: [Level, string, string][] = [['visual', 'Visual', 'Observar el fenómeno'], ['computacional', 'Computacional', 'Calcular, medir y contrastar'], ['teorico', 'Teórico', 'Definiciones, hipótesis y demostraciones']];
+  // Patrón de pestañas: una sola parada de tabulación y las flechas cambian de nivel.
+  const mover = (e: KeyboardEvent<HTMLDivElement>) => {
+    const i = items.findIndex(([k]) => k === level), n = items.length;
+    const j = e.key === 'ArrowRight' ? (i + 1) % n : e.key === 'ArrowLeft' ? (i + n - 1) % n : e.key === 'Home' ? 0 : e.key === 'End' ? n - 1 : -1;
+    if (j < 0) return;
+    e.preventDefault(); onChange(items[j][0]);
+    (e.currentTarget.children[j] as HTMLElement).focus();
+  };
   return (
-    <div className="levels" role="tablist" aria-label="Nivel de estudio">
+    <div className="levels" role="tablist" aria-label="Nivel de estudio" onKeyDown={mover}>
       {items.map(([k, t, d]) => (
-        <button key={k} role="tab" aria-selected={level === k} className={level === k ? 'on' : ''} onClick={() => onChange(k)}>
+        <button key={k} role="tab" aria-selected={level === k} tabIndex={level === k ? 0 : -1} className={level === k ? 'on' : ''} onClick={() => onChange(k)}>
           <b>{t}</b><small>{d}</small>
         </button>
       ))}
@@ -134,15 +152,15 @@ export function LabHeader({ kicker, title, problem, objective }: { kicker: strin
       <div className="kicker">{kicker}</div>
       <h1>{title}</h1>
       <div className="po">
-        <div><h4>Problema matemático</h4><Md>{problem}</Md></div>
-        <div><h4>Objetivo experimental</h4><Md>{objective}</Md></div>
+        <div><h2>Problema matemático</h2><Md>{problem}</Md></div>
+        <div><h2>Objetivo experimental</h2><Md>{objective}</Md></div>
       </div>
     </header>
   );
 }
 
 export function Block({ title, children, className = '' }: { title: string; children: ReactNode; className?: string }) {
-  return <section className={'block ' + className}><h3>{title}</h3>{children}</section>;
+  return <section className={'block ' + className}><h2>{title}</h2>{children}</section>;
 }
 
 export function Warnings({ items }: { items: string[] }) {
@@ -158,7 +176,7 @@ export function Busy({ label = 'Calculando en segundo plano…' }: { label?: str
 
 export interface MetricRow { label: string; value: number | string | null | undefined; note?: string; kind?: 'exact' | 'approx' | 'error' | 'info' }
 export function Metrics({ rows }: { rows: MetricRow[] }) {
-  const fmt = (v: MetricRow['value']) => v === null || v === undefined ? '—' : typeof v === 'number' ? (Number.isFinite(v) ? (Math.abs(v) !== 0 && (Math.abs(v) < 1e-3 || Math.abs(v) >= 1e5) ? v.toExponential(3) : Number(v.toPrecision(6)).toString()) : String(v)) : v;
+  const fmt = (v: MetricRow['value']) => v === null || v === undefined ? '—' : typeof v === 'number' ? (Number.isFinite(v) ? coma(Math.abs(v) !== 0 && (Math.abs(v) < 1e-3 || Math.abs(v) >= 1e5) ? v.toExponential(3) : Number(v.toPrecision(6))) : String(v)) : v;
   return (
     <table className="metrics">
       <tbody>{rows.map((r, i) => (

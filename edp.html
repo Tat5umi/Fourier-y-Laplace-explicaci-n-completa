@@ -4,11 +4,12 @@
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png"><link rel="manifest" href="assets/site.webmanifest">
 <title>Ecuaciones en derivadas parciales — Fourier y Laplace</title>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.css">
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.js"></script>
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/contrib/auto-render.min.js"></script>
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<script defer src="assets/katex/katex.min.js"></script>
+<script defer src="assets/katex/auto-render.min.js"></script>
 <link rel="stylesheet" href="assets/fuentes.css"><link rel="stylesheet" href="assets/tokens.css"><link rel="stylesheet" href="assets/style.css"><script src="assets/common.js"></script>
 
+<script defer src="assets/sinconexion.js"></script>
 </head><body><main>
 
 <header class="hero">
@@ -35,7 +36,7 @@
 <div class="step"><b>Paso 2 · problema de valores propios.</b> $X''+\lambda X=0$, $X(0)=X(L)=0$. Sólo hay soluciones no nulas si $\lambda_n=\left(\frac{n\pi}{L}\right)^2$, con $X_n=\sin\frac{n\pi x}{L}$.</div>
 <div class="step"><b>Paso 3 · la parte temporal.</b> $T'=-\kappa\lambda_nT$, así que $T_n=e^{-\kappa\lambda_nt}$. En la ecuación de onda saldría $\cos(c\sqrt{\lambda_n}\,t)$ y en Laplace un $\sinh$ o $\cosh$.</div>
 <div class="step"><b>Paso 4 · superponer.</b> La ecuación es lineal: $u=\sum b_ne^{-\kappa\lambda_nt}\sin\frac{n\pi x}{L}$.</div>
-<div class="step"><b>Paso 5 · ajustar la condición inicial.</b> En $t=0$: $f(x)=\sum b_n\sin\frac{n\pi x}{L}$. Es una <b>serie de Fourier de senos</b>, y los $b_n$ salen por ortogonalidad. Fourier necesitó demostrar que "cualquier" $f$ se puede escribir así: de ahí nació la teoría.</div>
+<div class="step"><b>Paso 5 · ajustar la condición inicial.</b> En $t=0$: $f(x)=\sum b_n\sin\frac{n\pi x}{L}$. Es una <b>serie de Fourier de senos</b>, y los $b_n$ salen por ortogonalidad. Fourier necesitó demostrar que «cualquier» $f$ se puede escribir así: de ahí nació la teoría.</div>
 <div class="stepbar"><button class="primary next-step"></button><button class="reset-step">Reiniciar</button></div>
 </div>
 <div class="box thm"><span class="lbl">Teoría de Sturm–Liouville</span>
@@ -47,8 +48,8 @@ El paso 2 es un caso de $\big(p(x)X'\big)'+q(x)X+\lambda\,w(x)X=0$ con condicion
 $$u(x,t)=\frac{f(x-ct)+f(x+ct)}{2}.$$
 <p>La forma inicial se parte en <b>dos copias</b> que viajan en sentidos opuestos. Con extremos fijos se extiende $f$ de forma impar y periódica, y las ondas se reflejan invertidas en los bordes. Es la misma solución que la serie de Fourier $\sum b_n\sin(n\pi x)\cos(n\pi ct)$, porque $\sin a\cos b=\frac12[\sin(a-b)+\sin(a+b)]$.</p>
 <div class="lab"><span class="lbl">Laboratorio 3D + 2D animado</span>
-  <canvas id="da3" class="v3d-sm"></canvas>
-  <canvas id="da2" class="plot-sm"></canvas>
+  <canvas id="da3" role="img" aria-label="Superficie en 3D de la vibración de la cuerda en función de la posición y el tiempo, con el perfil del instante actual resaltado" class="v3d-sm"></canvas>
+  <canvas id="da2" role="img" aria-label="Forma de la cuerda en el instante actual y las dos ondas viajeras que la componen" class="plot-sm"></canvas>
   <div class="controls">
     <label>Forma inicial <select id="daf"><option value="tri">Cuerda pulsada</option><option value="bump">Pulso suave</option><option value="two">Dos pulsos</option></select></label>
     <button id="daplay"></button>
@@ -60,7 +61,7 @@ $$u(x,t)=\frac{f(x-ct)+f(x+ct)}{2}.$$
 <h2 id="tanque">4. Tanque de ondas en 2D</h2>
 <p>En dos dimensiones, $u_{tt}=c^2(u_{xx}+u_{yy})$. Aquí se resuelve numéricamente con diferencias finitas: $u^{n+1}_{ij}=2u^n_{ij}-u^{n-1}_{ij}+r^2\big(u^n_{i+1,j}+u^n_{i-1,j}+u^n_{i,j+1}+u^n_{i,j-1}-4u^n_{ij}\big)$, con $r=c\Delta t/\Delta x\le\frac{1}{\sqrt2}$ (condición de estabilidad de Courant–Friedrichs–Lewy). Toca el agua para lanzar piedras, o elige un experimento.</p>
 <div class="lab"><span class="lbl">Laboratorio 2D interactivo</span>
-  <canvas id="tank" style="height:340px;cursor:crosshair"></canvas>
+  <canvas id="tank" role="img" aria-label="Tanque de agua visto desde arriba; el color es la altura de la onda" style="height:340px;cursor:crosshair"></canvas>
   <div class="controls">
     <label>Experimento <select id="tmode"><option value="drop">Lanzar piedras (toca el agua)</option><option value="two" selected>Dos fuentes: interferencia</option><option value="slit2">Doble rendija</option><option value="slit1">Una rendija: difracción</option></select></label>
     <label>Frecuencia <input type="range" id="tw" min="0.15" max="0.6" step="0.01" value="0.32"><output></output></label>
@@ -72,7 +73,7 @@ $$u(x,t)=\frac{f(x-ct)+f(x+ct)}{2}.$$
 <h2 id="placa">5. Calor en una placa: píntala y mira cómo se enfría</h2>
 <p>En una placa periódica (un toro), la transformada de Fourier 2D diagonaliza el laplaciano: cada modo $e^{i(k_xx+k_yy)}$ decae como $e^{-\kappa(k_x^2+k_y^2)t}$. La simulación hace exactamente eso en cada cuadro: FFT 2D, multiplicar, FFT inversa. Arrastra sobre la placa para calentarla.</p>
 <div class="lab" data-conv="angular"><span class="lbl">Laboratorio 2D interactivo</span>
-  <div class="grid2"><canvas id="plate" style="height:300px;cursor:crosshair"></canvas><canvas id="plateF" style="height:300px"></canvas></div>
+  <div class="grid2"><canvas id="plate" role="img" aria-label="Temperatura en la placa; el color va de frío, oscuro, a caliente, claro" style="height:300px;cursor:crosshair"></canvas><canvas id="plateF" role="img" aria-label="Espectro de la temperatura en escala logarítmica, con la frecuencia cero en el centro" style="height:300px"></canvas></div>
   <div class="controls">
     <label>Difusividad $\kappa$ <input type="range" id="pk" min="0.05" max="2" step="0.05" value="0.6"><output></output></label>
     <button id="pplay"></button><button id="pclear">Enfriar todo</button><button id="pinit">Dibujo inicial</button>
@@ -84,9 +85,9 @@ $$u(x,t)=\frac{f(x-ct)+f(x+ct)}{2}.$$
 <h2 id="disco">6. Equilibrio en un disco: la fórmula de Poisson</h2>
 <p>Si el borde de un disco unitario se mantiene a temperatura $g(\theta)$, el equilibrio cumple $\Delta u=0$. En polares, separando variables, los modos son $r^{|n|}e^{in\theta}$, y</p>
 $$u(r,\theta)=\sum_{n\in\Z}c_n\,r^{|n|}e^{in\theta}=\frac{1}{2\pi}\int_{-\pi}^{\pi}P_r(\theta-\varphi)\,g(\varphi)\dd\varphi,\qquad P_r(\theta)=\frac{1-r^2}{1-2r\cos\theta+r^2}.$$
-<p>$P_r$ es el <b>núcleo de Poisson</b>, otro "buen núcleo" como el de Fejér. Los modos altos se atenúan como $r^{|n|}$ hacia el centro, por eso el interior siempre es suave. Y en el centro, $u(0)=c_0$: el promedio del borde (propiedad del valor medio).</p>
+<p>$P_r$ es el <b>núcleo de Poisson</b>, otro «buen núcleo» como el de Fejér. Los modos altos se atenúan como $r^{|n|}$ hacia el centro, por eso el interior siempre es suave. Y en el centro, $u(0)=c_0$: el promedio del borde (propiedad del valor medio).</p>
 <div class="lab"><span class="lbl">Laboratorio 3D animado</span>
-  <canvas id="pd3" class="v3d"></canvas>
+  <canvas id="pd3" role="img" aria-label="Temperatura de equilibrio en el disco, en 3D; el borde está fijado y el centro vale el promedio del borde" class="v3d"></canvas>
   <div class="controls">
     <label>Temperatura en el borde <select id="pdg"><option value="spot" selected>Un punto caliente que gira</option><option value="cos3">cos 3θ</option><option value="half">Mitad caliente, mitad fría</option><option value="rand">Aleatoria suave</option></select></label>
   </div>
@@ -96,9 +97,9 @@ $$u(r,\theta)=\sum_{n\in\Z}c_n\,r^{|n|}e^{in\theta}=\frac{1}{2\pi}\int_{-\pi}^{\
 <h2 id="tambor">7. El tambor circular y las funciones de Bessel</h2>
 <p>En un disco, la ecuación de onda separada en polares da para la parte radial la <b>ecuación de Bessel</b> $r^2R''+rR'+(\lambda r^2-m^2)R=0$. Las soluciones acotadas son $J_m(\sqrt\lambda\,r)$, y la condición de borde fijo exige que $\sqrt\lambda$ sea un cero de $J_m$:</p>
 $$u_{mn}(r,\theta,t)=J_m(j_{mn}r)\cos(m\theta)\cos(c\,j_{mn}t).$$
-<p>Los ceros $j_{mn}$ no son múltiplos de un número fijo, así que las frecuencias no son armónicas. Por eso un tambor suena a "golpe" y no a nota afinada (los timbales se afinan con trucos que acercan algunas de estas razones a números enteros).</p>
+<p>Los ceros $j_{mn}$ no son múltiplos de un número fijo, así que las frecuencias no son armónicas. Por eso un tambor suena a «golpe» y no a nota afinada (los timbales se afinan con trucos que acercan algunas de estas razones a números enteros).</p>
 <div class="lab"><span class="lbl">Laboratorio 3D animado</span>
-  <canvas id="drum" class="v3d"></canvas>
+  <canvas id="drum" role="img" aria-label="Modo normal del tambor circular vibrando, en 3D" class="v3d"></canvas>
   <div class="controls">
     <label>$m$ (diámetros nodales) <input type="range" id="dm" min="0" max="4" step="1" value="1"><output></output></label>
     <label>$n$ (círculos nodales) <input type="range" id="dn" min="1" max="3" step="1" value="2"><output></output></label>
@@ -148,7 +149,7 @@ const PI=Math.PI;
     const xs=lin(0,1,120);v.line(xs.map(x=>[-1.3+2.6*x,-1.1+1.1*tm,0.55*u(x,tm)+0.02]),cssv('--c2'),3.2);
     const mu=cssv('--muted');v.text([-1.45,-1.1,-0.7],'t = 0',mu);v.text([1.4,1.2,-0.7],'t',mu,'italic 13px serif');v.text([0,-1.3,-0.7],'x',mu,'italic 13px serif');
     v.render();
-    plot($('da2'),[{x:xs,y:xs.map(x=>odd(f,x-tm)/2),color:cssv('--c1'),width:1.4,dash:[5,3]},{x:xs,y:xs.map(x=>odd(f,x+tm)/2),color:cssv('--c4'),width:1.4,dash:[5,3]},{x:xs,y:xs.map(x=>u(x,tm)),color:cssv('--c2'),width:2.8}],{xmin:0,xmax:1,ymin:-1.05,ymax:1.05,xlabel:'x',ylabel:`t = ${tm.toFixed(2)}`});
+    plot($('da2'),[{x:xs,y:xs.map(x=>odd(f,x-tm)/2),color:cssv('--c1'),width:1.4,dash:[5,3]},{x:xs,y:xs.map(x=>odd(f,x+tm)/2),color:cssv('--c4'),width:1.4,dash:[5,3]},{x:xs,y:xs.map(x=>u(x,tm)),color:cssv('--c2'),width:2.8}],{xmin:0,xmax:1,ymin:-1.05,ymax:1.05,xlabel:'x',ylabel:`t = ${coma(tm.toFixed(2))}`});
   });
 })();
 
@@ -163,7 +164,7 @@ const PI=Math.PI;
   $('tclear').addEventListener('click',setup);
   const c=$('tank');onDrag(c,(x,y,tp)=>{if(tp==='up')return;drop(Math.round(x/c.clientWidth*W),Math.round(y/c.clientHeight*H),tp==='down'?1.5:0.4);});
   animate(c,dt=>{if($('tmode').value!==mode)setup();const w=+$('tw').value;
-    for(let s=0;s<3;s++){t++;
+    for(let s=0;s<(dt?3:0);s++){t++;
       if(mode==='two'){const a=Math.sin(w*t)*0.6;[[0.32,0.38],[0.32,0.62]].forEach(([fx,fy])=>{u[Math.round(fy*H)*W+Math.round(fx*W)]=a*3;});}
       if(mode==='slit2'||mode==='slit1'){const a=Math.sin(w*t)*0.8;for(let y=1;y<H-1;y++)u[y*W+14]=a;}
       for(let y=1;y<H-1;y++)for(let x=1;x<W-1;x++){const i=y*W+x;if(wall[i]){un[i]=0;continue;}
@@ -189,7 +190,7 @@ const PI=Math.PI;
       const yy=(y+N/2)%N,xx=(x+N/2)%N;mag[yy*N+xx]=Math.log1p(Math.hypot(re[i],im[i]));mx=Math.max(mx,mag[yy*N+xx]);}
     if(st.on){fft2(re,im,N,true);for(let i=0;i<N*N;i++)T[i]=re[i];}
     drawField(c,T,N,N,v=>hot(v));drawField($('plateF'),mag,N,N,v=>cmap(v/(mx||1)));
-    if(frame++%10===0){let s=0,m=0;for(let i=0;i<N*N;i++){s+=T[i];m=Math.max(m,T[i]);}$('pread').textContent=`Calor total ∑T = ${s.toFixed(1)} (se conserva: la placa es un toro sin bordes) · temperatura máxima = ${m.toFixed(3)}. En el espectro, el anillo exterior (frecuencias altas) se apaga primero.`;}
+    if(frame++%10===0){let s=0,m=0;for(let i=0;i<N*N;i++){s+=T[i];m=Math.max(m,T[i]);}$('pread').textContent=`Calor total ∑T = ${coma(s.toFixed(1))} (se conserva: la placa es un toro sin bordes) · temperatura máxima = ${coma(m.toFixed(3))}. En el espectro, el anillo exterior (frecuencias altas) se apaga primero.`;}
   });
 })();
 
@@ -201,7 +202,7 @@ const PI=Math.PI;
   const G={cos3:th=>Math.cos(3*th),half:th=>Math.sin(th)>=0?1:-1,rand:th=>{let s=0;for(let n=1;n<=6;n++)s+=(rnd[2*n-2]*Math.cos(n*th)+rnd[2*n-1]*Math.sin(n*th))/n;return 0.7*s;},spot:th=>Math.exp(-((Math.atan2(Math.sin(th),Math.cos(th)))**2)/0.08)};
   const c=$('pd3'),v=View3D(c,{yaw:-0.6,pitch:0.62,scale:0.38,spin:0.04});let tm=0;
   animate(c,dt=>{tm+=dt;const k=$('pdg').value;if(k!==key){key=k;coef(G[k]);
-      $('pdread').innerHTML=`Valor en el centro: $u(0)=c_0=${cr[NM].toFixed(3)}$, el promedio de la temperatura del borde. `+(k==='half'?'Aunque el borde salta de $+1$ a $-1$, el interior es suave: el núcleo de Poisson promedia.':k==='cos3'?'Un solo modo: $u=r^3\\cos3\\theta$, una "silla de mono".':'Los modos altos se apagan como $r^{|n|}$ hacia el centro.');renderMath($('pdread'));}
+      $('pdread').innerHTML=`Valor en el centro: $u(0)=c_0=${cr[NM].toFixed(3)}$, el promedio de la temperatura del borde. `+(k==='half'?'Aunque el borde salta de $+1$ a $-1$, el interior es suave: el núcleo de Poisson promedia.':k==='cos3'?'Un solo modo: $u=r^3\\cos3\\theta$, una «silla de mono».':'Los modos altos se apagan como $r^{|n|}$ hacia el centro.');renderMath($('pdread'));}
     const rot=k==='spot'?tm*0.8:0;
     const u=(r,th)=>{let s=0;for(let n=-NM;n<=NM;n++){const a=cr[n+NM],b=ci[n+NM],rn=Math.pow(r,Math.abs(n)),ph=n*(th-rot);s+=rn*(a*Math.cos(ph)-b*Math.sin(ph));}return s;};
     v.begin(dt);

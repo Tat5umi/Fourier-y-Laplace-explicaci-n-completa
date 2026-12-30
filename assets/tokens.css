@@ -11,7 +11,8 @@
   --accent:#1f4e8c; --accent-soft:#e6eef8; --pencil:#b03225;
   --c3:#28704f; --c4:#6a4c93; --c5:#b03a74; --ej:#9a5417; --warn:#8f5200;
 }
-@media (prefers-color-scheme:dark){:root{
+/* Sólo en pantalla: al imprimir se usan siempre los colores claros. */
+@media screen and (prefers-color-scheme:dark){:root{
   --paper:#0e1726; --sheet:#132036; --ink:#e7ecf4; --ink-2:#b9c3d6; --muted:#8d99b3;
   --rule:#24324d; --grid:#1b2840; --axis:#4a5a7a; --codebg:#18263f;
   --accent:#8db7ff; --accent-soft:#16284a; --pencil:#ff7a68;
