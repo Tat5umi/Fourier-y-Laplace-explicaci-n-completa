@@ -35,7 +35,7 @@ Detalle de los puntos 1 a 12 en `EDITORIAL_FASE1_AUDITORIA.md`; del 13 en adelan
 - [x] 1b. [PDF] Créditos de las 13 obras con `checked: false` leídos en los PDF. Quedan sin año Schiff, Boyce, Osgood y la *Teoría analítica*: sus PDF no lo traen.
 - [x] 2. Corregir los datos falsos de A2: Marsden, Schiff, Kreyszig en `fourier.html:39`, número de libros del README.
 - [x] 3. Test de precisión: ninguna referencia `texto` fuera de las páginas leídas declaradas.
-- [ ] 4. [PDF] Releer lo que el repo ya da por leído en Boyce (652–663) y Marsden (272–273, 299–301), y leer Boyce 389–428 y 473–507, que hoy se citan por el índice.
+- [x] 4. [PDF] Boyce 383–428, 473–507 y 652–663, y Marsden 272–273 y 299–301, leídos por OCR; las citas de §7.4–7.9, §9.1–9.3 y §11.3 suben a «texto».
 - [x] 5. [PDF] Apostol, *Teoría analítica de los números*: caps. 6 y 8 comprobados en el índice.
 - [ ] 6. [PDF] Convención de Fourier de Oppenheim, Brigham, Apostol, Körner, Marsden y la inversa de Strauss.
 - [x] 7. Inventario y marca de convención fórmula por fórmula, enlazada con `pl-convenciones`.

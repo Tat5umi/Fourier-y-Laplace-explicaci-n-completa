@@ -75,7 +75,7 @@ export const REVIEW: Review[] = [
   { owner: 'edo-estabilidad', book: 'boyce', set: { support: 'deriva', difference: 'Boyce reformula como teorema 9.3.1, sin prueba aparte, la descripción informal de §9.1 para sistemas de dimensión 2; el laboratorio lo prueba en dimensión $n$ con la cota de $\\|e^{tA}\\|$.' },
     evidence: 'p. 495: «En la sección 9.1 se dio una descripción informal …»; el teorema se enuncia a continuación sin demostración.' },
   // ---------------------------------------------------------------- Marsden (OCR: el índice se confirma en el texto)
-  { owner: 'den-arzela', book: 'marsden', set: { where: 'cap. 5, §5.6, teorema 5.6.2 y corolario 5.6.3', page: '272–273; prueba en 299–301', verified: 'texto' },
+  { owner: 'den-arzela', book: 'marsden', set: { where: 'cap. 5, §5.6, teorema 5.6.2 y corolario 5.6.3', page: '272–273; prueba en 299–301', verified: 'texto', difference: 'El enunciado del laboratorio es el corolario 5.6.3 en $[a,b]$. Marsden también usa la diagonal, pero sobre un conjunto numerable formado con redes finitas del compacto, no sobre los racionales. Del teorema 5.6.2 sólo prueba que cerrado, equicontinuo y puntualmente compacto implica compacto; el recíproco lo deja al lector.' },
     evidence: 'p. 272–273: teorema 5.6.2 (compacidad en C(A, N)); p. 299–301: «Demostraciones de los teoremas del capítulo 5», con prueba del 5.6.2 y del corolario 5.6.3.' },
 ];
 

@@ -2,7 +2,7 @@ import type { Unit, Ref } from '../types';
 import { EXTERNAL } from '../books';
 
 const BO = (where: string, page: string, covers: string, role: Ref['role'] = 'principal', difference?: string): Ref => ({ book: 'boyce', where, page, covers, verified: 'texto', role, difference });
-const OCR = 'Boyce es un PDF escaneado: las páginas citadas se leyeron por OCR en esta sesión.';
+const OCR = 'Boyce es un PDF escaneado: las páginas citadas se leyeron por OCR (página del PDF = página impresa).';
 
 export const EDO: Unit = {
   id: 'edo', concept: 'edo', block: 'X', title: 'EDO: existencia, unicidad y estabilidad',
@@ -61,7 +61,7 @@ export const EDO: Unit = {
           { claim: 'La fórmula de $x$ cumple la ecuación (derivada de la integral con regla de Leibniz) y la condición inicial; por unicidad es la solución.', justification: 'Cálculo directo y unicidad.' },
           { claim: 'Transformando $x\'=Ax+b$: $sX-x_0=AX+B$; como $e^{tA}$ es de orden exponencial $\\|A\\|$ y cumple la misma ecuación con $x_0=I$, $\\mathcal L[e^{tA}]=(sI-A)^{-1}$ (para $\\operatorname{Re}s>\\|A\\|$).', justification: 'Regla de la derivada y teorema de convolución.', uses: ['ld-reglas', 'lp-convolucion'] },
         ], conclusion: 'Variación de parámetros = convolución con la respuesta al impulso $e^{tA}$.' },
-      refs: [{ ...BO('cap. 7, §7.5 y §7.8–7.9', '388–428', 'sistemas homogéneos con coeficientes constantes, matrices fundamentales y exponencial, sistemas no homogéneos', 'complementaria', 'Leído por el índice (salvo las páginas 388 y 413–414, por OCR).'), verified: 'indice' }] },
+      refs: [{ ...BO('cap. 7, §7.5 y §7.8–7.9', '388–398, 413–427', 'sistemas homogéneos con coeficientes constantes, matrices fundamentales y exponencial, sistemas no homogéneos', 'complementaria', 'Boyce define $e^{tA}$ por la serie, afirma sin prueba que converge y la deriva término a término (p. 417); la ley $e^{(t+s)A}=e^{tA}e^{sA}$ y la fórmula con $e^{(t-\\tau)A}$ quedan como problemas (12 de §7.8 y 17 de §7.9). De Laplace sólo dice que sirve para estos sistemas (p. 426). ' + OCR), support: 'deriva' }] },
     { id: 'edo-estabilidad', kind: 'teorema', name: 'Estabilidad de x′ = Ax por los autovalores', provenance: 'laboratorio', statement: 'Sea $\\mu=\\max\\operatorname{Re}\\lambda$ sobre los autovalores de $A$. Para todo $\\varepsilon>0$ existe $C$ con $\\|e^{tA}\\|\\le Ce^{(\\mu+\\varepsilon)t}$ para $t\\ge0$. Por tanto: si $\\mu<0$, todas las soluciones tienden a $0$ exponencialmente (estabilidad asintótica); si algún autovalor tiene $\\operatorname{Re}\\lambda>0$, hay soluciones que crecen exponencialmente.', hypotheses: ['$A$ constante'], conclusion: 'estabilidad ⇔ espectro en $\\operatorname{Re}\\lambda<0$', uses: ['edo-exponencial', 'br-residuos'],
       proof: { goal: 'Escribir $e^{tA}$ como suma de residuos de $e^{st}(sI-A)^{-1}$.', strategy: 'Las entradas de $(sI-A)^{-1}$ son racionales propias con polos en los autovalores (regla de Cramer).',
         steps: [
@@ -152,7 +152,7 @@ export const EDO: Unit = {
   ],
   refs: [
     BO('cap. 2, §2.11', '111–117', 'teorema de existencia y unicidad por aproximaciones sucesivas', 'principal', OCR),
-    { ...BO('cap. 7, §7.4–7.9 y cap. 9, §9.1–9.3', '383–428, 473–507', 'sistemas lineales y estabilidad', 'complementaria', 'Las páginas 383–388, 413–414 y 486–496 se leyeron por OCR; el resto, por el índice.'), verified: 'indice' },
+    BO('cap. 7, §7.4–7.9 y cap. 9, §9.1–9.3', '383–427, 473–507', 'sistemas lineales y estabilidad', 'complementaria', OCR),
     { book: 'externa', citation: 'G. Teschl, Ordinary Differential Equations and Dynamical Systems, AMS 2012', where: 'caps. 2–3', covers: 'Picard–Lindelöf, Grönwall, sistemas lineales y exponencial de matrices', verified: 'externa', role: 'complementaria' },
   ],
 };

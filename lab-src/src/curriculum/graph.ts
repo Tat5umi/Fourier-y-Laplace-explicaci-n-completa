@@ -173,10 +173,10 @@ export const CONCEPTS: Concept[] = [
   // ------------------------------------------------------------ X. EDO y EDP
   { id: 'edo', title: 'EDO: existencia, unicidad y estabilidad', block: 'X', status: 'completo', prereqs: ['completitud', 'derivada', 'normados', 'bromwich', 'laplace_prop'],
     summary: 'Picard–Lindelöf por punto fijo, sistemas lineales, estabilidad.',
-    refs: [R('boyce', '§2.11, §7.4–7.9, §9.3', 'existencia y unicidad, sistemas lineales, estabilidad', 'indice'), R('rosenlicht', 'cap. VIII', 'aproximaciones sucesivas y existencia'), R('marsden', '§7.5', 'un teorema de existencia para EDO'), R('apostol_am', '§4.21', 'punto fijo para contracciones', 'indice', 'complementaria')] },
+    refs: [{ ...R('boyce', '§2.11, §7.4–7.9, §9.3', 'existencia y unicidad, sistemas lineales, estabilidad', 'texto'), page: '111–117, 383–427, 495–507' }, R('rosenlicht', 'cap. VIII', 'aproximaciones sucesivas y existencia'), R('marsden', '§7.5', 'un teorema de existencia para EDO'), R('apostol_am', '§4.21', 'punto fijo para contracciones', 'indice', 'complementaria')] },
   { id: 'sturm', title: 'Problemas de frontera y Sturm–Liouville', block: 'X', status: 'completo', prereqs: ['edo', 'hilbert', 'espectral'],
     summary: 'Autovalores, ortogonalidad de autofunciones, completitud; conexión con el teorema espectral.',
-    refs: [R('strauss', 'cap. 4 y cap. 11', 'separación de variables, problemas de autovalores generales'), R('boyce', 'cap. 11, §11.3', 'problemas de Sturm–Liouville (OCR)', 'indice', 'complementaria')] },
+    refs: [R('strauss', 'cap. 4 y cap. 11', 'separación de variables, problemas de autovalores generales'), { ...R('boyce', 'cap. 11, §11.3', 'problemas de Sturm–Liouville (OCR)', 'texto', 'complementaria'), page: '652–663' }] },
   { id: 'calor_ondas', title: 'Calor, ondas y Laplace por separación de variables', block: 'X', status: 'completo', prereqs: ['sturm', 'fourier_l2', 'intercambio'],
     summary: 'Soluciones en serie, principio del máximo, energía, d\'Alembert, problema de Dirichlet.',
     labs: [{ href: '#/edp', label: 'EDP' }],
