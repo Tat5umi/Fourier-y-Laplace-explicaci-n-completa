@@ -1,6 +1,7 @@
 import type { Unit, Ref } from '../types';
+import { lugar, type Lugar } from '../types';
 
-const AM = (where: string, page: string, covers: string, role: Ref['role'] = 'principal', difference?: string): Ref => ({ book: 'apostol_am', where, page, covers, verified: 'texto', role, difference });
+const AM = (donde: Lugar, page: string, covers: string, role: Ref['role'] = 'principal', difference?: string): Ref => ({ book: 'apostol_am', ...lugar(donde), page, covers, verified: 'texto', role, difference });
 
 export const REALES: Unit = {
   id: 'reales', concept: 'reales', block: 'I', title: 'Números reales: supremo y completitud',
@@ -38,7 +39,7 @@ export const REALES: Unit = {
       statement: 'Todo subconjunto no vacío de $\\mathbb R$ que está acotado superiormente tiene supremo en $\\mathbb R$.',
       hypotheses: ['$A\\subseteq\\mathbb R$', '$A\\neq\\emptyset$', '$A$ acotado superiormente'], conclusion: 'existe $s\\in\\mathbb R$ con $s=\\sup A$',
       note: 'Es un axioma: no se demuestra a partir de los axiomas de cuerpo ordenado, porque $\\mathbb Q$ cumple todos esos axiomas y no cumple éste (contraejemplo más abajo). También se puede **construir** $\\mathbb R$ a partir de $\\mathbb Q$ (cortaduras de Dedekind o clases de sucesiones de Cauchy) y entonces demostrarlo; Spivak lo hace en la última parte de su libro.',
-      refs: [AM('§1.11, axioma 10', '11', 'enunciado del axioma'), { book: 'apostol_calc', where: 'I 3.9', covers: 'axioma del extremo superior', verified: 'indice', role: 'complementaria' }] },
+      refs: [AM(['§1.11', 'axioma 10'], '11', 'enunciado del axioma'), { book: 'apostol_calc', section: 'I 3.9', covers: 'axioma del extremo superior', verified: 'indice', role: 'complementaria' }] },
     { id: 'r-unicidad', kind: 'proposicion', name: 'Unicidad del supremo', provenance: 'laboratorio',
       statement: 'Si $s$ y $s\'$ son ambos supremos de $A$, entonces $s=s\'$.', hypotheses: ['$s$ y $s\'$ cumplen la definición de supremo de $A$'], conclusion: '$s=s\'$', uses: ['r-sup'],
       proof: { goal: 'Probar $s\\le s\'$ y $s\'\\le s$.', strategy: 'Usar la propiedad (ii) de cada uno con el otro como cota superior.',
@@ -62,7 +63,7 @@ export const REALES: Unit = {
           { claim: 'Como $s$ es cota superior (hipótesis) y $s\\le b$ para toda cota $b$, $s=\\sup A$.', justification: 'Son las propiedades (i) y (ii) de la definición.', uses: ['r-sup'] },
         ], conclusion: 'El supremo es la cota superior a la que $A$ se acerca tanto como se quiera.',
         pitfalls: ['Olvidar que la condición ε sólo caracteriza al supremo **entre las cotas superiores**: $s=5$ cumple «$\\exists a>s-\\varepsilon$» para $A=[0,10]$ y no es el supremo, porque no es cota.', 'Escribir $a\\ge s-\\varepsilon$ con $\\varepsilon$ fijo, sin el «para todo ε».'] },
-      refs: [AM('§1.12, teorema 1.14 (propiedad de la aproximación)', '12', 'la implicación (⇒)', 'principal', 'Apostol enuncia y prueba sólo la dirección (⇒); la equivalencia completa es una reformulación del laboratorio.')] },
+      refs: [AM(['§1.12', 'teorema 1.14 (propiedad de la aproximación)'], '12', 'la implicación (⇒)', 'principal', 'Apostol enuncia y prueba sólo la dirección (⇒); la equivalencia completa es una reformulación del laboratorio.')] },
     { id: 'r-arquimedes', kind: 'teorema', name: 'Propiedad arquimediana', provenance: 'libro',
       statement: '(a) $\\mathbb N$ no está acotado superiormente en $\\mathbb R$. (b) Si $x>0$ e $y\\in\\mathbb R$, existe $n\\in\\mathbb N$ con $nx>y$. (c) Para todo $\\varepsilon>0$ existe $n\\in\\mathbb N$ con $1/n<\\varepsilon$.',
       hypotheses: ['axioma de completitud', 'en (b): $x>0$', 'en (c): $\\varepsilon>0$'], conclusion: 'los naturales superan cualquier número real; $1/n$ se hace menor que cualquier $\\varepsilon>0$', uses: ['r-completitud', 'r-caract'],
@@ -75,7 +76,7 @@ export const REALES: Unit = {
           { claim: '(c): (b) con $x=\\varepsilon$, $y=1$ da $n\\varepsilon>1$, es decir $1/n<\\varepsilon$.', justification: 'Dividir por $n>0$.' },
         ], conclusion: 'La propiedad arquimediana es la razón de que $1/n\\to0$; sin ella no habría infinitésimos «prohibidos» y el análisis no funcionaría.',
         pitfalls: ['Creer que (a) es «evidente»: hay cuerpos ordenados (no arquimedianos) donde $\\mathbb N$ sí está acotado. La propiedad depende del axioma de completitud.'] },
-      refs: [AM('§1.13–1.14, teoremas 1.17–1.19', '13', '$\\mathbb Z^+$ no acotado; $nx>y$'), { book: 'apostol_calc', where: 'I 3.10', covers: 'propiedad arquimediana', verified: 'indice', role: 'complementaria' }] },
+      refs: [AM(['§1.13–1.14', 'teoremas 1.17–1.19'], '13', '$\\mathbb Z^+$ no acotado; $nx>y$'), { book: 'apostol_calc', section: 'I 3.10', covers: 'propiedad arquimediana', verified: 'indice', role: 'complementaria' }] },
     { id: 'r-densidad', kind: 'teorema', name: 'Densidad de ℚ en ℝ', provenance: 'laboratorio',
       statement: 'Si $x<y$ son reales, existe $q\\in\\mathbb Q$ con $x<q<y$.', hypotheses: ['$x,y\\in\\mathbb R$', '$x<y$'], conclusion: 'hay un racional estrictamente entre $x$ e $y$', uses: ['r-arquimedes'],
       proof: { goal: 'Encontrar $m\\in\\mathbb Z$ y $n\\in\\mathbb N$ con $x<m/n<y$.', strategy: 'Elegir $n$ tan grande que los múltiplos de $1/n$ estén más juntos que $y-x$; luego tomar el primer múltiplo que supera a $x$.',
@@ -85,7 +86,7 @@ export const REALES: Unit = {
           { claim: '$nx<m\\le nx+1<nx+n(y-x)=ny$.', justification: 'De $m-1\\le nx$ y del primer paso.' },
           { claim: 'Dividiendo por $n>0$: $x<m/n<y$.', justification: 'Axioma de orden.' },
         ], conclusion: 'Todo intervalo abierto no vacío contiene racionales. Por eso los cálculos con números de máquina (racionales) pueden aproximar cualquier real.' },
-      refs: [AM('§1.15–1.16, teorema 1.20', '14', 'aproximación por decimales finitos (un resultado más fuerte relacionado)', 'complementaria', 'Apostol no enuncia la densidad como teorema; prueba que cada real se aproxima por decimales finitos.')] },
+      refs: [AM(['§1.15–1.16', 'teorema 1.20'], '14', 'aproximación por decimales finitos (un resultado más fuerte relacionado)', 'complementaria', 'Apostol no enuncia la densidad como teorema; prueba que cada real se aproxima por decimales finitos.')] },
     { id: 'r-raiz2', kind: 'teorema', name: 'Existencia de √2 en ℝ', provenance: 'laboratorio',
       statement: 'Existe un único $s>0$ en $\\mathbb R$ con $s^2=2$; concretamente $s=\\sup A$ con $A=\\{x>0: x^2<2\\}$.', hypotheses: ['axioma de completitud'], conclusion: '$s^2=2$', uses: ['r-completitud', 'r-caract'],
       proof: { goal: 'Ver que $A$ tiene supremo $s$ y descartar $s^2<2$ y $s^2>2$.', strategy: 'Si $s^2<2$, un número un poco mayor que $s$ sigue en $A$ (contradice (i)). Si $s^2>2$, un número un poco menor que $s$ sigue siendo cota (contradice (ii)). Hay que elegir «un poco» explícitamente.',
@@ -97,7 +98,7 @@ export const REALES: Unit = {
           { claim: 'Por tricotomía, $s^2=2$. Unicidad: si $t>0$ y $t^2=2=s^2$, entonces $(s-t)(s+t)=0$ con $s+t>0$, así que $t=s$.', justification: 'Axiomas de cuerpo ordenado.' },
         ], conclusion: 'Es el primer ejemplo de un número cuya existencia **sólo** se obtiene del axioma de completitud.',
         pitfalls: ['Decir «$s^2<2$ implica $(s+h)^2<2$ para $h$ pequeño» sin dar $h$: la demostración consiste justamente en exhibirlo.'] },
-      refs: [{ book: 'rosenlicht', where: 'cap. II §4 («The existence of square roots»)', covers: 'existencia de raíces cuadradas desde el supremo', verified: 'indice', role: 'complementaria' }] },
+      refs: [{ book: 'rosenlicht', section: 'cap. II, §4 («The existence of square roots»)', covers: 'existencia de raíces cuadradas desde el supremo', verified: 'indice', role: 'complementaria' }] },
     { id: 'r-irracional', kind: 'teorema', name: '√2 no es racional', provenance: 'libro',
       statement: 'No existe $q\\in\\mathbb Q$ con $q^2=2$.', hypotheses: [], conclusion: '$\\sqrt2\\notin\\mathbb Q$',
       proof: { goal: 'Contradicción a partir de $p^2=2r^2$ con $p/r$ irreducible.', strategy: 'Paridad.',
@@ -107,7 +108,7 @@ export const REALES: Unit = {
           { claim: '$4k^2=2r^2$, así que $r^2=2k^2$ y, por lo mismo, $r$ es par.', justification: 'Mismo argumento.' },
           { claim: '$p$ y $r$ son pares: contradice que no tengan factores comunes.', justification: 'Ambos divisibles por $2$.' },
         ], conclusion: 'Junto con el teorema anterior: $\\mathbb R$ tiene un número que $\\mathbb Q$ no tiene. El conjunto $\\{q\\in\\mathbb Q: q>0, q^2<2\\}$ está acotado en $\\mathbb Q$ y no tiene supremo **en** $\\mathbb Q$.' },
-      refs: [AM('§1.9, teorema 1.10', '8', 'irracionalidad de $\\sqrt n$ si $n$ no es cuadrado perfecto (resultado más general)', 'principal', 'Apostol prueba el caso general con descomposición en primos; aquí se da la prueba por paridad para n = 2.')] },
+      refs: [AM(['§1.9', 'teorema 1.10'], '8', 'irracionalidad de $\\sqrt n$ si $n$ no es cuadrado perfecto (resultado más general)', 'principal', 'Apostol prueba el caso general con descomposición en primos; aquí se da la prueba por paridad para n = 2.')] },
     { id: 'r-inf', kind: 'proposicion', name: 'El ínfimo a partir del supremo', provenance: 'laboratorio',
       statement: 'Si $A\\neq\\emptyset$ está acotado inferiormente, entonces $-A=\\{-a: a\\in A\\}$ está acotado superiormente y $\\inf A=-\\sup(-A)$. En particular, todo conjunto no vacío acotado inferiormente tiene ínfimo.',
       hypotheses: ['$A\\neq\\emptyset$', '$A$ acotado inferiormente'], conclusion: '$\\inf A$ existe y vale $-\\sup(-A)$', uses: ['r-completitud', 'r-sup'],
@@ -204,9 +205,9 @@ export const REALES: Unit = {
   ],
   refs: [
     AM('§1.10–1.14', '10–13', 'supremo, axioma de completitud, propiedades del supremo, propiedad arquimediana'),
-    { book: 'apostol_calc', where: 'Introducción, I 3.8–I 3.11', covers: 'cota superior, axioma del extremo superior, propiedad arquimediana (primera lectura)', verified: 'indice', role: 'complementaria' },
-    { book: 'spivak', where: 'capítulo «Cotas superiores mínimas» (pp. ≈171–190)', covers: 'supremo y su uso en los teoremas de continuidad; apéndice de continuidad uniforme', verified: 'encabezados', role: 'complementaria' },
-    { book: 'marsden', where: '§1.2–1.3', covers: 'completitud y supremos', verified: 'indice', role: 'complementaria' },
-    { book: 'rosenlicht', where: 'cap. II §3–4', covers: 'propiedad del supremo y existencia de raíces cuadradas', verified: 'indice', role: 'complementaria' },
+    { book: 'apostol_calc', section: 'Introducción, I 3.8–I 3.11', covers: 'cota superior, axioma del extremo superior, propiedad arquimediana (primera lectura)', verified: 'indice', role: 'complementaria' },
+    { book: 'spivak', section: 'cap. «Cotas superiores mínimas» (pp. ≈171–190)', covers: 'supremo y su uso en los teoremas de continuidad; apéndice de continuidad uniforme', verified: 'encabezados', role: 'complementaria' },
+    { book: 'marsden', section: '§1.2–1.3', covers: 'completitud y supremos', verified: 'indice', role: 'complementaria' },
+    { book: 'rosenlicht', section: 'cap. II, §3–4', covers: 'propiedad del supremo y existencia de raíces cuadradas', verified: 'indice', role: 'complementaria' },
   ],
 };

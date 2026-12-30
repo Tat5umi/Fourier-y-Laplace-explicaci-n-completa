@@ -1,9 +1,10 @@
 import type { Unit, Ref } from '../types';
+import { lugar, type Lugar } from '../types';
 import { EXTERNAL } from '../books';
 
 const LIM = 'Referencia externa citada por capítulo, sin comprobar contra el texto; las pruebas son del laboratorio.';
-const KF = (where: string, covers: string): Ref => ({ book: 'externa', citation: EXTERNAL.kreyszigFA, where, covers, verified: 'externa', role: 'complementaria', difference: LIM });
-const STR = (where: string, page: string, covers: string, role: Ref['role'] = 'principal', difference?: string): Ref => ({ book: 'strauss', where, page, covers, verified: 'texto', role, difference });
+const KF = (donde: Lugar, covers: string): Ref => ({ book: 'externa', citation: EXTERNAL.kreyszigFA, ...lugar(donde), covers, verified: 'externa', role: 'complementaria', difference: LIM });
+const STR = (donde: Lugar, page: string, covers: string, role: Ref['role'] = 'principal', difference?: string): Ref => ({ book: 'strauss', ...lugar(donde), page, covers, verified: 'texto', role, difference });
 const DIF = 'Strauss supone que los mínimos del cociente de Rayleigh existen (y, para la completitud, que λₙ → ∞); aquí la existencia se obtiene de la compacidad del operador de Green, que es el inverso de −Δ.';
 
 export const ESPECTRAL: Unit = {
@@ -47,7 +48,7 @@ export const ESPECTRAL: Unit = {
           { claim: 'Por compacidad, $Tx_{n_k}\\to y$; entonces $\\lambda x_{n_k}\\to y$, $\\|y\\|=M\\ne0$, y $Ty=\\lambda y$.', justification: 'Continuidad de $T$.', uses: ['es-hs'] },
           { claim: 'Si $Tx=\\lambda x$: $\\lambda\\|x\\|^2=\\langle Tx,x\\rangle=\\langle x,Tx\\rangle=\\bar\\lambda\\|x\\|^2$. Si $Tx=\\lambda x$, $Ty=\\mu y$ con $\\lambda\\ne\\mu$: $(\\lambda-\\mu)\\langle x,y\\rangle=0$.', justification: 'Autoadjunción.', uses: ['op-adjunto'] },
         ], conclusion: 'Es exactamente la existencia del «mínimo» que Strauss supone: para $T=G$ (Green), maximizar $\\langle Gf,f\\rangle$ equivale a minimizar el cociente de Rayleigh de $-\\Delta$.' },
-      refs: [STR('cap. 11, §11.1, teoremas 11.1.1–11.1.2', '301–303', 'principio de mínimo para el primer y el n-ésimo autovalor de −Δ', 'principal', DIF)] },
+      refs: [STR(['cap. 11, §11.1', 'teoremas 11.1.1–11.1.2'], '301–303', 'principio de mínimo para el primer y el n-ésimo autovalor de −Δ', 'principal', DIF)] },
     { id: 'es-espectral', kind: 'teorema', name: 'Teorema espectral para compactos autoadjuntos', provenance: 'laboratorio', statement: 'Sea $T$ compacto y autoadjunto en un Hilbert $H$. Existe un sistema ortonormal (finito o numerable) $(\\varphi_n)$ de autovectores con autovalores reales $\\lambda_n\\ne0$, $|\\lambda_1|\\ge|\\lambda_2|\\ge\\dots$, $\\lambda_n\\to0$ si son infinitos, tal que $Tx=\\sum_n\\lambda_n\\langle x,\\varphi_n\\rangle\\varphi_n$ para todo $x$ y $H=\\ker T\\oplus\\overline{\\operatorname{span}}\\{\\varphi_n\\}$. Si $\\ker T=\\{0\\}$, $(\\varphi_n)$ es una base ortonormal.', hypotheses: ['$T$ compacto', '$T=T^*$'], conclusion: 'diagonalización en una base de autovectores', uses: ['es-rayleigh', 'h-proyeccion', 'h-bessel'],
       proof: { goal: 'Construir los autovectores uno a uno restringiendo a complementos ortogonales.', strategy: 'Inducción + $|\\lambda_n|\\to0$ por compacidad.',
         steps: [
@@ -56,7 +57,7 @@ export const ESPECTRAL: Unit = {
           { claim: 'Para $x\\in H$, $y_N=x-\\sum_{n\\le N}\\langle x,\\varphi_n\\rangle\\varphi_n\\perp\\varphi_1,\\dots,\\varphi_N$, así que $\\|Ty_N\\|\\le|\\lambda_{N+1}|\\|y_N\\|\\le|\\lambda_{N+1}|\\|x\\|\\to0$.', justification: 'Bessel y la construcción.', uses: ['h-bessel'] },
           { claim: 'Luego $Tx=\\sum\\lambda_n\\langle x,\\varphi_n\\rangle\\varphi_n$. Si $x\\perp$ todos los $\\varphi_n$, $Tx=0$: $\\overline{\\operatorname{span}}\\{\\varphi_n\\}^\\perp=\\ker T$.', justification: 'Proyección ortogonal.', uses: ['h-proyeccion'] },
         ], conclusion: 'Con $T=G$, $\\ker G=\\{0\\}$ (si $Gf=0$ entonces $f=-(Gf)\'\'=0$), y la base de autovectores es la de senos: completitud de la serie de senos sin usar Fejér.' },
-      refs: [STR('cap. 11, §11.3, teorema 11.3.2', '310–313', 'completitud de las autofunciones de Dirichlet y Neumann en L²', 'principal', DIF), KF('§8.6 y cap. 9', 'teoría espectral de compactos y autoadjuntos')] },
+      refs: [STR(['cap. 11, §11.3', 'teorema 11.3.2'], '310–313', 'completitud de las autofunciones de Dirichlet y Neumann en L²', 'principal', DIF), KF('§8.6 y cap. 9', 'teoría espectral de compactos y autoadjuntos')] },
     { id: 'es-minimax', kind: 'teorema', name: 'Principio de máximo de Rayleigh y minimax', provenance: 'laboratorio', statement: 'Si $T$ es compacto, autoadjunto y positivo con autovalores $\\mu_1\\ge\\mu_2\\ge\\dots>0$: $\\mu_n=\\max\\{R_T(x):x\\perp\\varphi_1,\\dots,\\varphi_{n-1}\\}=\\min_{\\dim V=n-1}\\max_{x\\perp V}R_T(x)$. Para $T=(-\\Delta)^{-1}$ con Dirichlet, $\\lambda_n=1/\\mu_n$ y esto es el principio de mínimo (y el minimax) de Strauss.', hypotheses: ['$T$ compacto autoadjunto positivo'], conclusion: 'caracterización variacional de $\\mu_n$', uses: ['es-espectral'],
       proof: { goal: 'Usar el desarrollo espectral de $\\langle Tx,x\\rangle$.', strategy: '$R_T(x)=\\frac{\\sum\\mu_k|c_k|^2}{\\|x\\|^2}$ con $c_k=\\langle x,\\varphi_k\\rangle$.',
         steps: [
@@ -64,7 +65,7 @@ export const ESPECTRAL: Unit = {
           { claim: 'Para cualquier $V$ de dimensión $n-1$, existe $x\\ne0$ en $\\operatorname{span}(\\varphi_1,\\dots,\\varphi_n)\\cap V^\\perp$ (dimensión), y $R_T(x)\\ge\\mu_n$.', justification: 'Contar dimensiones.' },
           { claim: 'Así $\\max_{x\\perp V}R_T\\ge\\mu_n$ para todo $V$, con igualdad en $V=\\operatorname{span}(\\varphi_1,\\dots,\\varphi_{n-1})$.', justification: 'Combinar.' },
         ], conclusion: 'Rayleigh–Ritz: restringir a un subespacio de dimensión finita (polinomios, elementos finitos) da cotas de los autovalores.' },
-      refs: [STR('cap. 11, §11.2, teorema 11.2.1', '305–309', 'principio minimax y método de Rayleigh–Ritz', 'principal', DIF)] },
+      refs: [STR(['cap. 11, §11.2', 'teorema 11.2.1'], '305–309', 'principio minimax y método de Rayleigh–Ritz', 'principal', DIF)] },
     { id: 'es-fredholm', kind: 'corolario', name: 'Alternativa de Fredholm', provenance: 'laboratorio', statement: 'Sea $T$ compacto autoadjunto y $\\lambda\\ne0$. Si $\\lambda$ no es autovalor, $T-\\lambda I$ es invertible con inversa acotada: $(T-\\lambda)^{-1}y=\\sum\\frac{\\langle y,\\varphi_n\\rangle}{\\lambda_n-\\lambda}\\varphi_n-\\frac{Py}{\\lambda}$, con $P$ la proyección sobre $\\ker T$. Si $\\lambda=\\lambda_N$, $(T-\\lambda)x=y$ tiene solución si y sólo si $y\\perp\\ker(T-\\lambda)$, y entonces infinitas.', hypotheses: ['$T$ compacto autoadjunto', '$\\lambda\\ne0$'], conclusion: 'existencia ⇔ ortogonalidad', uses: ['es-espectral'],
       proof: { goal: 'Resolver en coordenadas espectrales.', strategy: 'Dividir coeficiente a coeficiente.',
         steps: [
@@ -72,7 +73,7 @@ export const ESPECTRAL: Unit = {
           { claim: 'Si $\\lambda$ no es autovalor, $\\delta=\\inf|\\lambda_n-\\lambda|>0$ (porque $\\lambda_n\\to0\\ne\\lambda$), y $\\|x\\|\\le\\max(\\frac1\\delta,\\frac1{|\\lambda|})\\|y\\|$.', justification: 'Cota por coeficientes.' },
           { claim: 'Si $\\lambda=\\lambda_N$, los coeficientes $y_n$ con $\\lambda_n=\\lambda$ deben anularse, y los $x_n$ correspondientes son libres.', justification: 'Ecuación por coeficientes.' },
         ], conclusion: 'Es el teorema 11.5.1 de Strauss en lenguaje de operadores.' },
-      refs: [STR('cap. 11, §11.5, teorema 11.5.1', '318–319', 'alternativa de Fredholm para −Δu − au = f', 'principal', 'Strauss la prueba a partir de la completitud que antes supuso; aquí se deduce del teorema espectral.')] },
+      refs: [STR(['cap. 11, §11.5', 'teorema 11.5.1'], '318–319', 'alternativa de Fredholm para −Δu − au = f', 'principal', 'Strauss la prueba a partir de la completitud que antes supuso; aquí se deduce del teorema espectral.')] },
     { id: 'es-mercer', kind: 'teorema', name: 'Teorema de Mercer', provenance: 'laboratorio', statement: 'Sea $K$ continua en $[a,b]^2$, simétrica y semidefinida positiva: $\\iint K(x,y)f(x)f(y)\\dd x\\dd y\\ge0$ para toda $f\\in L^2(a,b)$. Si $\\lambda_n>0$ y $\\varphi_n$ son los autovalores no nulos y las autofunciones ortonormales de $Tf(x)=\\int_a^bK(x,y)f(y)\\dd y$, entonces $K(x,y)=\\sum_n\\lambda_n\\varphi_n(x)\\varphi_n(y)$ con convergencia absoluta y uniforme en $[a,b]^2$. En particular $\\sum_n\\lambda_n=\\int_a^bK(x,x)\\dd x$.', hypotheses: ['$K$ continua, simétrica', '$K$ semidefinida positiva'], conclusion: 'desarrollo uniforme del núcleo; traza = suma de autovalores', uses: ['es-espectral', 'es-hs', 'h-cs', 'u-continuidad', 'u-dini', 'i-serie-integral'],
       proof: { goal: 'Probar la convergencia puntual con el teorema espectral, la acotación en la diagonal con la positividad, y la uniformidad con Dini.', strategy: 'Se trabaja en $L^2(a,b)$ real ($K$ es real y simétrica, así que las autofunciones pueden tomarse reales). La positividad de los restos $K_N$ acota la serie en la diagonal; Cauchy–Schwarz pasa esa acotación a todo el cuadrado; Dini da la uniformidad en la diagonal.',
         steps: [
@@ -86,7 +87,7 @@ export const ESPECTRAL: Unit = {
           { claim: 'Convergencia absoluta y uniforme en $[a,b]^2$, y traza.', justification: 'Por la desigualdad del paso 5, $\\sup_{x,y}\\sum_{n>N}\\lambda_n|\\varphi_n(x)\\varphi_n(y)|\\le\\sqrt M\\,\\sup_x\\left(K(x,x)-S_N(x)\\right)^{1/2}\\to0$ (paso 7). Integrando la serie uniformemente convergente de la diagonal: $\\int_a^bK(x,x)\\dd x=\\sum_n\\lambda_n\\|\\varphi_n\\|_2^2=\\sum_n\\lambda_n$.', uses: ['i-serie-integral'] },
         ], conclusion: 'La positividad hace todo el trabajo: sin ella la serie puede no converger en la diagonal y el desarrollo sólo vale en $L^2([a,b]^2)$ (por Hilbert–Schmidt). Aplicación: para la función de Green de $-u\'\'$ en $[0,1]$, $\\sum\\frac1{n^2\\pi^2}=\\int_0^1x(1-x)\\dd x=\\frac16$.',
         pitfalls: ['Que $K$ sea continua no basta: hace falta la semidefinición positiva (o algún control de los autovalores negativos).', 'La igualdad $K(x,y)=\\sum$ en todo punto necesita la continuidad de las dos funciones; en $L^2$ sólo da igualdad c.t.p.', 'Los autovalores nulos no aparecen en la serie: $\\ker T$ puede ser de dimensión infinita sin afectar al desarrollo de $K$.'] },
-      refs: [{ book: 'externa', citation: EXTERNAL.mercer, where: 'parte IV', covers: 'desarrollo absoluto y uniforme de un núcleo de tipo positivo', verified: 'externa', role: 'principal' }] },
+      refs: [{ book: 'externa', citation: EXTERNAL.mercer, section: 'parte IV', covers: 'desarrollo absoluto y uniforme de un núcleo de tipo positivo', verified: 'externa', role: 'principal' }] },
   ],
   examples: [
     { title: 'El operador de Green de −u″', level: 1, statement: 'Verificar que $Gf(x)=\\int_0^1G(x,y)f(y)\\dd y$ con $G=\\min(x,y)(1-\\max(x,y))$ resuelve $-u\'\'=f$, $u(0)=u(1)=0$.', solution: ['$u(x)=(1-x)\\int_0^xyf+x\\int_x^1(1-y)f$.', 'Derivando dos veces: $u\'\'=-f$; y $u(0)=u(1)=0$.'], why: 'Invertir el operador diferencial da un operador integral compacto.' },

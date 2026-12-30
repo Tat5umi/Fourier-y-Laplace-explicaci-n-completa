@@ -1,6 +1,7 @@
 import type { Unit, Ref } from '../types';
+import { lugar, type Lugar } from '../types';
 
-const AM = (where: string, page: string, covers: string, role: Ref['role'] = 'principal', difference?: string): Ref => ({ book: 'apostol_am', where, page, covers, verified: 'texto', role, difference });
+const AM = (donde: Lugar, page: string, covers: string, role: Ref['role'] = 'principal', difference?: string): Ref => ({ book: 'apostol_am', ...lugar(donde), page, covers, verified: 'texto', role, difference });
 
 export const INTERCAMBIO: Unit = {
   id: 'intercambio', concept: 'intercambio', block: 'II', title: 'Intercambio de límites, integrales y derivadas',
@@ -33,14 +34,14 @@ export const INTERCAMBIO: Unit = {
           { claim: 'Luego $U(P,f)-L(P,f)\\le U(P,f_n)-L(P,f_n)+2\\varepsilon_n(b-a)$. Eligiendo $n$ con $2\\varepsilon_n(b-a)<\\frac\\varepsilon2$ y $P$ con $U(P,f_n)-L(P,f_n)<\\frac\\varepsilon2$, se cumple la condición de Riemann para $f$.', justification: 'Sumar con pesos $\\Delta x_k$; integrabilidad de $f_n$.', uses: ['ri-condicion'] },
           { claim: '$\\left|\\int_a^xf_n-\\int_a^xf\\right|\\le\\int_a^x|f_n-f|\\le(b-a)\\varepsilon_n\\to0$, con una cota que no depende de $x$.', justification: 'Linealidad, $|\\int g|\\le\\int|g|$ y monotonía de la integral.', uses: ['ri-valorabs'], hintTech: 'La integral de algo menor que $\\varepsilon_n$ en un intervalo de longitud $\\le b-a$.' },
         ], conclusion: 'Se usaron dos cosas: la uniformidad y que el intervalo tiene longitud finita. En $[0,\\infty)$, $f_n=\\frac1n\\mathbf 1_{[0,n]}\\to0$ uniformemente y $\\int f_n=1$.' },
-      refs: [AM('§9.8, teorema 9.8', '274', 'convergencia uniforme e integración', 'principal', 'Apostol lo enuncia para integrales de Riemann–Stieltjes respecto de α de variación acotada; aquí α(x) = x. La prueba de la integrabilidad del límite es del laboratorio.')] },
+      refs: [AM(['§9.8', 'teorema 9.8'], '274', 'convergencia uniforme e integración', 'principal', 'Apostol lo enuncia para integrales de Riemann–Stieltjes respecto de α de variación acotada; aquí α(x) = x. La prueba de la integrabilidad del límite es del laboratorio.')] },
     { id: 'i-serie-integral', kind: 'corolario', name: 'Integración término a término', provenance: 'libro', statement: 'Si $f_n\\in\\mathcal R[a,b]$ y $\\sum f_n$ converge uniformemente a $f$ en $[a,b]$, entonces $\\int_a^bf=\\sum_n\\int_a^bf_n$.', hypotheses: ['$f_n$ integrables', '$\\sum f_n$ converge uniformemente en $[a,b]$'], conclusion: '$\\int\\sum f_n=\\sum\\int f_n$', uses: ['i-integral', 'u-serie'],
       proof: { goal: 'Aplicar el teorema a las sumas parciales.', strategy: 'La integral de una suma finita es la suma de las integrales.',
         steps: [
           { claim: '$s_N=\\sum_{n\\le N}f_n$ es integrable y $\\int s_N=\\sum_{n\\le N}\\int f_n$.', justification: 'Linealidad de la integral (suma finita).' },
           { claim: '$s_N\\to f$ uniformemente, luego $\\int s_N\\to\\int f$: la serie $\\sum\\int f_n$ converge y su suma es $\\int f$.', justification: 'Teorema anterior.', uses: ['i-integral'] },
         ], conclusion: 'Con el criterio M: si $|f_n|\\le M_n$ y $\\sum M_n<\\infty$, se puede integrar término a término. Es el cálculo que da los coeficientes de una serie trigonométrica uniformemente convergente (ejercicio integrador).' },
-      refs: [AM('§9.8, teorema 9.9', '275', 'integración término a término de series uniformemente convergentes')] },
+      refs: [AM(['§9.8', 'teorema 9.9'], '275', 'integración término a término de series uniformemente convergentes')] },
     { id: 'i-derivada', kind: 'teorema', name: 'Límite de derivadas', provenance: 'laboratorio', statement: 'Sean $f_n\\in C^1[a,b]$ tales que $(f_n(x_0))$ converge para algún $x_0\\in[a,b]$ y $f_n\'\\to g$ uniformemente en $[a,b]$. Entonces $f_n$ converge uniformemente a una $f\\in C^1[a,b]$ y $f\'=g$.', hypotheses: ['$f_n\\in C^1[a,b]$', '$(f_n(x_0))$ converge', '$f_n\'\\to g$ uniformemente'], conclusion: '$f_n\\to f$ uniformemente y $f\'=\\lim f_n\'$', uses: ['ri-tfc1', 'ri-tfc2', 'i-integral', 'u-continuidad'],
       proof: { goal: 'Recuperar $f_n$ a partir de $f_n\'$ con el teorema fundamental y pasar al límite en la integral.', strategy: '$f_n(x)=f_n(x_0)+\\int_{x_0}^xf_n\'$; el límite de la integral lo da el teorema anterior, y el primer teorema fundamental deriva el resultado.',
         steps: [
@@ -49,14 +50,14 @@ export const INTERCAMBIO: Unit = {
           { claim: 'Con $L=\\lim f_n(x_0)$: $f_n(x)\\to f(x):=L+\\int_{x_0}^xg$ uniformemente en $[a,b]$.', justification: 'Suma de una sucesión numérica convergente y una sucesión uniformemente convergente.' },
           { claim: 'Como $g$ es continua, $f\'(x)=g(x)$ en cada punto.', justification: 'Primer teorema fundamental.', uses: ['ri-tfc1'], hintConcept: 'La derivada de una integral con integrando continuo es el integrando.' },
         ], conclusion: 'La hipótesis está sobre las **derivadas**: la convergencia uniforme de $f_n$ no basta (contraejemplos de $\\frac{\\sin nx}{\\sqrt n}$ y de $\\frac x{1+n^2x^2}$).' },
-      refs: [AM('§9.10, teorema 9.13', '278', 'convergencia uniforme y diferenciación', 'principal', 'Apostol sólo supone que cada fₙ es derivable en (a, b) (no C¹) y lo prueba con el teorema del valor medio. Aquí se supone fₙ ∈ C¹, que permite una prueba más corta con el teorema fundamental y cubre todos los usos de este curso.')] },
+      refs: [AM(['§9.10', 'teorema 9.13'], '278', 'convergencia uniforme y diferenciación', 'principal', 'Apostol sólo supone que cada fₙ es derivable en (a, b) (no C¹) y lo prueba con el teorema del valor medio. Aquí se supone fₙ ∈ C¹, que permite una prueba más corta con el teorema fundamental y cubre todos los usos de este curso.')] },
     { id: 'i-serie-derivada', kind: 'corolario', name: 'Derivación término a término', provenance: 'laboratorio', statement: 'Si $f_n\\in C^1[a,b]$, $\\sum f_n(x_0)$ converge y $\\sum f_n\'$ converge uniformemente en $[a,b]$, entonces $\\sum f_n$ converge uniformemente a una función derivable y $\\left(\\sum f_n\\right)\'=\\sum f_n\'$.', hypotheses: ['$f_n\\in C^1[a,b]$', '$\\sum f_n(x_0)$ converge', '$\\sum f_n\'$ uniformemente convergente'], conclusion: '$\\left(\\sum f_n\\right)\'=\\sum f_n\'$', uses: ['i-derivada', 'u-serie'],
       proof: { goal: 'Aplicar el teorema a las sumas parciales.', strategy: 'La derivada de una suma finita es la suma de las derivadas.',
         steps: [
           { claim: '$s_N=\\sum_{n\\le N}f_n\\in C^1$ y $s_N\'=\\sum_{n\\le N}f_n\'$.', justification: 'Linealidad de la derivada.' },
           { claim: '$s_N(x_0)$ converge y $s_N\'$ converge uniformemente: por el teorema, $s_N\\to f$ uniformemente y $f\'=\\lim s_N\'=\\sum f_n\'$.', justification: 'Límite de derivadas.', uses: ['i-derivada'] },
         ], conclusion: 'En la práctica: criterio M aplicado a la serie de **derivadas**.' },
-      refs: [AM('§9.10, teorema 9.14', '280', 'versión para series (con derivabilidad, sin C¹)', 'principal', 'Mismas diferencias de hipótesis que en el teorema anterior.')] },
+      refs: [AM(['§9.10', 'teorema 9.14'], '280', 'versión para series (con derivabilidad, sin C¹)', 'principal', 'Mismas diferencias de hipótesis que en el teorema anterior.')] },
   ],
   examples: [
     { title: 'Un intercambio legítimo', level: 1, statement: 'Calcular $\\lim_n\\int_0^1\\frac{nx+\\sin(nx^2)}{n}\\dd x$.', solution: ['$f_n(x)=x+\\frac{\\sin(nx^2)}n$ y $|f_n(x)-x|\\le\\frac1n$: convergencia uniforme a $x$ en $[0,1]$.', 'Por el teorema, el límite es $\\int_0^1x\\dd x=\\frac12$.', 'Calcular $\\int_0^1\\sin(nx^2)\\dd x$ directamente sería mucho más difícil.'], why: 'El teorema evita calcular integrales que no hace falta conocer.' },
@@ -128,9 +129,9 @@ export const INTERCAMBIO: Unit = {
     '**Series de Fourier:** el ejercicio integrador muestra por qué los coeficientes tienen la fórmula integral; la versión general (sin convergencia uniforme) es la teoría de Hilbert del bloque VI.',
   ],
   refs: [
-    AM('cap. 9, §9.8–9.10 (teoremas 9.8, 9.9, 9.13, 9.14)', '274–280', 'convergencia uniforme e integración y diferenciación', 'principal', 'Apostol trabaja con integrales de Riemann–Stieltjes y derivabilidad sin C¹.'),
-    AM('§9.9, teorema 9.11', '276', 'convergencia acotada de Arzelà (integración sin uniformidad)', 'complementaria'),
-    { book: 'marsden', where: 'cap. 5 (§5.3)', covers: 'integración y derivación de series', verified: 'indice', role: 'complementaria' },
-    { book: 'spivak', where: 'capítulo «Convergencia uniforme y series de potencias»', covers: 'integración y derivación de límites uniformes', verified: 'encabezados', role: 'complementaria' },
+    AM(['cap. 9, §9.8–9.10', 'teoremas 9.8, 9.9, 9.13, 9.14'], '274–280', 'convergencia uniforme e integración y diferenciación', 'principal', 'Apostol trabaja con integrales de Riemann–Stieltjes y derivabilidad sin C¹.'),
+    AM(['§9.9', 'teorema 9.11'], '276', 'convergencia acotada de Arzelà (integración sin uniformidad)', 'complementaria'),
+    { book: 'marsden', section: 'cap. 5, §5.3', covers: 'integración y derivación de series', verified: 'indice', role: 'complementaria' },
+    { book: 'spivak', section: 'cap. «Convergencia uniforme y series de potencias»', covers: 'integración y derivación de límites uniformes', verified: 'encabezados', role: 'complementaria' },
   ],
 };

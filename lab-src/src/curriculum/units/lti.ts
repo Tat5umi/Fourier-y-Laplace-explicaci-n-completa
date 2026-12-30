@@ -1,7 +1,8 @@
 import type { Unit, Ref } from '../types';
+import { lugar, type Lugar } from '../types';
 import { EXTERNAL } from '../books';
 
-const OP = (where: string, page: string, covers: string, role: Ref['role'] = 'principal', difference?: string): Ref => ({ book: 'oppenheim', where, page, covers, verified: 'texto', role, difference });
+const OP = (donde: Lugar, page: string, covers: string, role: Ref['role'] = 'principal', difference?: string): Ref => ({ book: 'oppenheim', ...lugar(donde), page, covers, verified: 'texto', role, difference });
 
 export const LTI: Unit = {
   id: 'lti', concept: 'lti', block: 'XI', title: 'Sistemas LTI, respuesta al impulso y filtros',
@@ -44,7 +45,7 @@ export const LTI: Unit = {
           { claim: 'Si $h\\notin L^1$: para cada $T$, $x(t)=\\operatorname{sgn}h(-t)$ en $|t|\\le T$ (y $0$ fuera) da $y(0)=\\int_{-T}^T|h|\\to\\infty$.', justification: 'Entrada adversaria.' },
           { claim: 'Causalidad: $y(t_0)=\\int h(\\tau)x(t_0-\\tau)\\dd\\tau$ depende de $x(s)$ con $s>t_0$ si y sólo si $h(\\tau)\\ne0$ para algún $\\tau<0$ (en un conjunto de medida positiva).', justification: 'Lectura de la fórmula.' },
         ], conclusion: 'Para $H$ racional se recupera el criterio de los polos de la unidad de Laplace en EDO.' },
-      refs: [OP('§2.3.6–2.3.7, ecuaciones (2.86)–(2.87)', '112–114', 'causalidad y estabilidad de sistemas LTI', 'principal')] },
+      refs: [OP(['§2.3.6–2.3.7', 'ecuaciones (2.86)–(2.87)'], '112–114', 'causalidad y estabilidad de sistemas LTI', 'principal')] },
     { id: 'lt-autofunciones', convention: 'angular', kind: 'teorema', name: 'Las exponenciales son autofunciones; respuesta en frecuencia', provenance: 'libro', statement: 'Si $h\\in L^1$, para todo $\\omega\\in\\mathbb R$: $T(e^{i\\omega t})=H(\\omega)e^{i\\omega t}$ con $H(\\omega)=\\int h(\\tau)e^{-i\\omega\\tau}\\dd\\tau$. Si $h$ es real, $T(\\cos\\omega t)=|H(\\omega)|\\cos(\\omega t+\\arg H(\\omega))$. Para $x\\in L^1$ (o $L^2$), $\\hat y=H\\hat x$.', hypotheses: ['$h\\in L^1$'], conclusion: '$e^{i\\omega t}\\mapsto H(\\omega)e^{i\\omega t}$', uses: ['tf-convolucion', 'lt-bibo', 'pl-convenciones'],
       proof: { goal: 'Calcular la convolución con la exponencial.', strategy: 'Sacar el factor $e^{i\\omega t}$ de la integral.',
         steps: [
@@ -65,7 +66,7 @@ export const LTI: Unit = {
     { id: 'lti-paley-wiener', convention: 'ambas', kind: 'teorema', name: 'Criterio de Paley–Wiener para filtros causales', provenance: 'laboratorio', statement: 'Sea $A\\in L^2(\\mathbb R)$, $A\\ge0$. Existe $h\\in L^2(\\mathbb R)$ con $h(t)=0$ para $t<0$ y $|\\hat h(\\omega)|=A(\\omega)$ c.t.p. si y sólo si $\\displaystyle\\int_{-\\infty}^{\\infty}\\frac{|\\log A(\\omega)|}{1+\\omega^2}\\dd\\omega<\\infty$.', hypotheses: ['$A\\in L^2(\\mathbb R)$, $A\\ge0$'], conclusion: 'un módulo es el de un filtro causal de energía finita si y sólo si su logaritmo es integrable con peso $\\frac1{1+\\omega^2}$', uses: [],
       cited: { version: 'Versión $L^2$ (teorema XII de Paley y Wiener). El laboratorio sólo usa la necesidad: si $h\\in L^2$ es causal y no nula, $|H|$ no puede anularse en un conjunto de medida positiva (allí $\\log|H|=-\\infty$); por eso el pasabajos ideal no es causal.', why: 'La prueba identifica la transformada de una función causal de $L^2$ con los valores frontera de una función analítica en un semiplano (espacio de Hardy $H^2$) y usa la subarmonicidad de $\\log|F|$; el laboratorio no desarrolla espacios de Hardy.', missing: ['Espacio de Hardy $H^2$ del semiplano: la transformada de una $h\\in L^2$ causal se extiende analíticamente al semiplano inferior (o superior, según el signo de la transformada).', 'Integral de Poisson en el semiplano y desigualdad de Jensen para $\\log|F|$ con $F$ analítica.', 'Para la suficiencia: construcción de la función exterior $\\exp\\left(\\frac1{\\pi i}\\int\\frac{\\log A(s)}{s-z}\\dd s\\right)$, con la normalización adecuada.'], route: ['Variable compleja del laboratorio: Cauchy, residuos y Laurent.', 'Transformada de Fourier en $L^2$ (Plancherel).', 'Integral de Poisson y funciones armónicas en el semiplano.', 'Espacios de Hardy (por ejemplo, W. Rudin, *Real and Complex Analysis*, capítulos sobre espacios $H^p$ y transformadas de Fourier holomorfas).', 'Paley y Wiener (1934), teorema XII.'] },
       note: 'Muestra el precio de la causalidad: una respuesta en frecuencia puede ser pequeña, pero no exactamente nula en una banda.',
-      refs: [{ book: 'externa', citation: EXTERNAL.paleyWiener, where: 'teorema XII', covers: 'criterio de Paley–Wiener para el módulo de la transformada de una función causal de L²', verified: 'externa', role: 'principal' }] },
+      refs: [{ book: 'externa', citation: EXTERNAL.paleyWiener, result: 'teorema XII', covers: 'criterio de Paley–Wiener para el módulo de la transformada de una función causal de L²', verified: 'externa', role: 'principal' }] },
   ],
   examples: [
     { title: 'Circuito RC', level: 1, statement: 'Hallar $h$ y $H$ para $\\tau y\'+y=x$.', solution: ['$h=\\frac1\\tau e^{-t/\\tau}H(t)$, $H(\\omega)=\\frac1{1+i\\omega\\tau}$.', '$|H|=\\frac1{\\sqrt{1+\\omega^2\\tau^2}}$: paso bajo con frecuencia de corte $1/\\tau$.'], why: 'Causal y estable: $\\|h\\|_1=1$.' },
@@ -138,6 +139,6 @@ export const LTI: Unit = {
   ],
   refs: [
     OP('caps. 2–4 y 6', '74–186, 284–336, 423–447', 'sistemas LTI, convolución, autofunciones, respuesta en frecuencia, filtros'),
-    { book: 'osgood', where: 'cap. 7', covers: 'sistemas LTI desde el punto de vista de la transformada de Fourier', verified: 'indice', role: 'complementaria' },
+    { book: 'osgood', section: 'cap. 7', covers: 'sistemas LTI desde el punto de vista de la transformada de Fourier', verified: 'indice', role: 'complementaria' },
   ],
 };

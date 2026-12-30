@@ -1,7 +1,8 @@
 import type { Unit, Ref } from '../types';
+import { lugar, type Lugar } from '../types';
 
-const AM = (where: string, page: string, covers: string, role: Ref['role'] = 'principal', difference?: string): Ref => ({ book: 'apostol_am', where, page, covers, verified: 'texto', role, difference });
-const ST = (where: string, page: string, covers: string, role: Ref['role'] = 'principal', difference?: string): Ref => ({ book: 'stein', where, page, covers, verified: 'texto', role, difference });
+const AM = (donde: Lugar, page: string, covers: string, role: Ref['role'] = 'principal', difference?: string): Ref => ({ book: 'apostol_am', ...lugar(donde), page, covers, verified: 'texto', role, difference });
+const ST = (donde: Lugar, page: string, covers: string, role: Ref['role'] = 'principal', difference?: string): Ref => ({ book: 'stein', ...lugar(donde), page, covers, verified: 'texto', role, difference });
 const LEB = 'Apostol y Stein enuncian el resultado para f integrable (Lebesgue o Riemann) y convergencia puntual en los puntos de continuidad; aquí sólo se usa el caso f continua, con convergencia uniforme.';
 
 export const DENSIDAD: Unit = {
@@ -27,7 +28,7 @@ export const DENSIDAD: Unit = {
   definitions: [
     { id: 'den-denso', name: 'Conjunto denso; espacio separable', statement: '$A\\subseteq M$ es **denso** si $\\bar A=M$, es decir, si toda bola de $M$ corta a $A$. $M$ es **separable** si tiene un subconjunto denso numerable.', interpretation: ['Denso = todo punto se aproxima tanto como se quiera por puntos de $A$.', '$\\mathbb Q$ es denso en $\\mathbb R$; $\\mathbb R$ es separable.', 'En $(C[a,b],d_\\infty)$, «los polinomios son densos» significa: toda continua es límite **uniforme** de polinomios.'] },
     { id: 'den-nucleo', name: 'Núcleo bueno (identidad aproximada)', statement: 'Una familia $(K_n)$ de funciones continuas $2\\pi$-periódicas es un **núcleo bueno** si (i) $\\frac1{2\\pi}\\int_{-\\pi}^{\\pi}K_n=1$; (ii) $\\frac1{2\\pi}\\int_{-\\pi}^{\\pi}|K_n|\\le M$ para todo $n$; (iii) para cada $\\delta>0$, $\\int_{\\delta\\le|x|\\le\\pi}|K_n(x)|\\dd x\\to0$.', interpretation: ['La masa de $K_n$ es $1$ y se concentra en el origen: $K_n$ «tiende a la delta de Dirac».', 'Si $K_n\\ge0$, (ii) se sigue de (i).', 'El núcleo de Dirichlet $D_N$ cumple (i) y (iii) en promedio, pero no (ii): $\\frac1{2\\pi}\\int|D_N|\\sim\\frac4{\\pi^2}\\log N$.'],
-      refs: [ST('cap. 2, §4 (definición de núcleo bueno)', '48', 'good kernels', 'principal', 'Stein exige además integrabilidad; con núcleos continuos es automática.')] },
+      refs: [ST(['cap. 2, §4', 'definición de núcleo bueno'], '48', 'good kernels', 'principal', 'Stein exige además integrabilidad; con núcleos continuos es automática.')] },
     { id: 'den-equicontinua', name: 'Equicontinuidad', statement: 'Una familia $\\mathcal F\\subseteq C[a,b]$ es **equicontinua** si $\\forall\\varepsilon>0\\ \\exists\\delta>0\\ \\forall f\\in\\mathcal F\\ \\forall x,y:\\ |x-y|<\\delta\\Rightarrow|f(x)-f(y)|<\\varepsilon$.', interpretation: ['Es continuidad uniforme con un $\\delta$ común a **todas** las funciones de la familia.', 'Ejemplo: funciones con $|f\'|\\le L$ (Lipschitz con la misma constante). Contraejemplo: $\\sin(nx)$.'] },
   ],
   theorems: [
@@ -45,7 +46,7 @@ export const DENSIDAD: Unit = {
           { claim: '$|f*K_n(x)-f(x)|\\le\\frac1{2\\pi}\\int_{|y|<\\delta}|K_n|\\,\\varepsilon+\\frac1{2\\pi}\\int_{\\delta\\le|y|\\le\\pi}|K_n|\\cdot2B\\le M\\varepsilon+\\frac B\\pi\\int_{\\delta\\le|y|\\le\\pi}|K_n|$.', justification: 'Partir la integral; $|\\int g|\\le\\int|g|$; propiedad (ii).', uses: ['ri-valorabs'], hintTech: 'En $|y|\\ge\\delta$ usa la cota burda $|f(x-y)-f(x)|\\le2B$.' },
           { claim: 'Por (iii), el último término es $<\\varepsilon$ para $n$ grande, sin depender de $x$: $\\|f*K_n-f\\|_\\infty\\le(M+1)\\varepsilon$.', justification: 'Propiedad (iii).', uses: ['den-nucleo'] },
         ], conclusion: 'El mismo argumento, en un solo punto, da convergencia en cada punto de continuidad de una $f$ integrable acotada.' },
-      refs: [ST('cap. 2, teorema 4.1', '49', 'convolución con núcleos buenos', 'principal', 'Stein da también la convergencia en puntos de continuidad para f integrable.')] },
+      refs: [ST(['cap. 2', 'teorema 4.1'], '49', 'convolución con núcleos buenos', 'principal', 'Stein da también la convergencia en puntos de continuidad para f integrable.')] },
     { id: 'den-fejer-nucleo', kind: 'lema', name: 'El núcleo de Fejér es un núcleo bueno', provenance: 'laboratorio', statement: '$\\sigma_Nf=f*F_N$ con $F_N(x)=\\frac{\\sin^2(Nx/2)}{N\\sin^2(x/2)}$, y $(F_N)$ es un núcleo bueno.', hypotheses: ['$N\\ge1$'], conclusion: '$F_N\\ge0$, $\\frac1{2\\pi}\\int F_N=1$, $\\int_{\\delta\\le|x|\\le\\pi}F_N\\to0$', uses: ['den-nucleo'],
       proof: { goal: 'Verificar las tres propiedades.', strategy: 'La positividad viene de la fórmula cerrada; la integral, de que cada $D_k$ integra $2\\pi$; la cola, de acotar $\\sin^2(x/2)$ por debajo lejos de $0$.',
         steps: [
@@ -54,7 +55,7 @@ export const DENSIDAD: Unit = {
           { claim: '$F_N(x)=\\frac{\\sin^2(Nx/2)}{N\\sin^2(x/2)}\\ge0$; así (ii) se sigue de (i) con $M=1$.', justification: 'Suma geométrica: $\\sum_{k<N}\\sin((k+\\frac12)x)=\\frac{\\sin^2(Nx/2)}{\\sin(x/2)}$ (identidad trigonométrica, Stein ejercicio 15).', hintTech: 'Multiplica la suma por $\\sin(x/2)$ y usa $2\\sin a\\sin b=\\cos(a-b)-\\cos(a+b)$: la suma es telescópica.' },
           { claim: 'Si $\\delta\\le|x|\\le\\pi$: $\\sin^2(x/2)\\ge\\sin^2(\\delta/2)>0$, así que $F_N(x)\\le\\frac1{N\\sin^2(\\delta/2)}\\to0$ uniformemente, y su integral en esa región también.', justification: 'Monotonía de $\\sin$ en $[0,\\pi/2]$.', hintConcept: 'El factor $\\frac1N$ hace todo el trabajo lejos del origen.' },
         ], conclusion: 'El núcleo de Dirichlet no tiene la propiedad (ii): sus oscilaciones de signo hacen crecer $\\int|D_N|$ como $\\log N$. Ésa es la razón de que $S_Nf$ pueda divergir y $\\sigma_Nf$ no.' },
-      refs: [ST('cap. 2, lema 5.1', '53', 'fórmula cerrada del núcleo de Fejér; es un núcleo bueno'), AM('§11.13, teorema 11.14', '389', 'representación integral de las medias de Cesàro', 'complementaria')] },
+      refs: [ST(['cap. 2', 'lema 5.1'], '53', 'fórmula cerrada del núcleo de Fejér; es un núcleo bueno'), AM(['§11.13', 'teorema 11.14'], '389', 'representación integral de las medias de Cesàro', 'complementaria')] },
     { id: 'den-fejer', kind: 'teorema', name: 'Teorema de Fejér', provenance: 'libro', statement: 'Si $f$ es continua y $2\\pi$-periódica, sus medias de Fejér $\\sigma_Nf$ convergen a $f$ uniformemente en $\\mathbb R$. En particular, los polinomios trigonométricos son densos en $(C(\\mathbb T),d_\\infty)$.', hypotheses: ['$f$ continua', '$f$ $2\\pi$-periódica'], conclusion: '$\\sigma_Nf\\to f$ uniformemente', uses: ['den-nucleos', 'den-fejer-nucleo'],
       proof: { goal: 'Aplicar el teorema de núcleos buenos al de Fejér.', strategy: 'Dos lemas ya probados.',
         steps: [
@@ -62,14 +63,14 @@ export const DENSIDAD: Unit = {
           { claim: 'Por el teorema de núcleos buenos, $f*F_N\\to f$ uniformemente.', justification: 'Convolución con núcleos buenos.', uses: ['den-nucleos'] },
           { claim: 'Cada $\\sigma_Nf$ es un polinomio trigonométrico de grado $<N$: son densos.', justification: 'Promedio de sumas parciales, que lo son.' },
         ], conclusion: 'Para funciones con saltos, $\\sigma_Nf$ toma valores entre el ínfimo y el supremo de $f$ (núcleo positivo): **no hay fenómeno de Gibbs**. El experimento lo muestra con la onda cuadrada.' },
-      refs: [AM('§11.13, teorema 11.15 (Fejér)', '390', 'sumabilidad de Cesàro de la serie de Fourier; uniforme si f es continua', 'principal', LEB), ST('cap. 2, teorema 5.2 y corolario 5.4', '53–54', 'Fejér; densidad de los polinomios trigonométricos', 'principal', LEB), { book: 'korner', where: 'cap. 2', covers: 'teorema de Fejér (presentación histórica y prueba)', verified: 'indice', role: 'complementaria' }] },
+      refs: [AM(['§11.13', 'teorema 11.15 (Fejér)'], '390', 'sumabilidad de Cesàro de la serie de Fourier; uniforme si f es continua', 'principal', LEB), ST(['cap. 2', 'teorema 5.2 y corolario 5.4'], '53–54', 'Fejér; densidad de los polinomios trigonométricos', 'principal', LEB), { book: 'korner', section: 'cap. 2', covers: 'teorema de Fejér (presentación histórica y prueba)', verified: 'indice', role: 'complementaria' }] },
     { id: 'den-unicidad', kind: 'corolario', name: 'Unicidad de los coeficientes de Fourier', provenance: 'libro', statement: 'Si $f$ es continua, $2\\pi$-periódica y $\\hat f(n)=0$ para todo $n\\in\\mathbb Z$, entonces $f\\equiv0$. Dos funciones continuas con los mismos coeficientes son iguales.', hypotheses: ['$f$ continua periódica', 'todos los coeficientes nulos'], conclusion: '$f=0$', uses: ['den-fejer'],
       proof: { goal: 'Usar que $\\sigma_Nf$ depende sólo de los coeficientes.', strategy: 'Si todos son $0$, $\\sigma_Nf=0$, y por Fejér $f=\\lim\\sigma_Nf=0$.',
         steps: [
           { claim: '$\\sigma_Nf=\\sum_{|n|<N}\\left(1-\\frac{|n|}N\\right)\\hat f(n)e^{inx}=0$ para todo $N$.', justification: 'Fórmula de las medias de Fejér en términos de los coeficientes.' },
           { claim: '$f=\\lim\\sigma_Nf=0$ uniformemente.', justification: 'Teorema de Fejér.', uses: ['den-fejer'] },
         ], conclusion: 'Así, una serie de Fourier que converge en un punto de continuidad converge a $f$ allí (Apostol 11.16(d)): sus medias de Cesàro tienen el mismo límite.' },
-      refs: [ST('cap. 2, corolarios 2.2 y 5.3', '41 y 54', 'unicidad', 'principal', 'Stein prueba primero el corolario 2.2 con otro argumento (polinomios trigonométricos que «pican» en un punto) y luego lo obtiene de nuevo con Fejér.')] },
+      refs: [ST(['cap. 2', 'corolarios 2.2 y 5.3'], '41 y 54', 'unicidad', 'principal', 'Stein prueba primero el corolario 2.2 con otro argumento (polinomios trigonométricos que «pican» en un punto) y luego lo obtiene de nuevo con Fejér.')] },
     { id: 'den-weierstrass', kind: 'teorema', name: 'Teorema de aproximación de Weierstrass', provenance: 'libro', statement: 'Si $f$ es continua en $[a,b]$, para cada $\\varepsilon>0$ existe un polinomio $p$ con $|f(x)-p(x)|<\\varepsilon$ para todo $x\\in[a,b]$. Los polinomios son densos en $(C[a,b],d_\\infty)$.', hypotheses: ['$f$ continua en $[a,b]$'], conclusion: 'existe un polinomio a distancia $<\\varepsilon$', uses: ['den-fejer', 'p-radio', 'p-taylor-conv'],
       proof: { goal: 'Pasar a una función periódica continua, aproximarla por un polinomio trigonométrico (Fejér) y éste por un polinomio (Taylor).', strategy: 'Reflexión par para obtener periodicidad sin saltos; las series de Taylor de $\\cos$ y $\\sin$ convergen uniformemente en compactos.',
         steps: [
@@ -78,7 +79,7 @@ export const DENSIDAD: Unit = {
           { claim: '$\\sigma$ es una suma finita de $\\cos kt$ y $\\sin kt$, cuyas series de Taylor en $0$ convergen uniformemente en $[0,\\pi]$; truncándolas se obtiene un polinomio $q$ con $|\\sigma-q|<\\frac\\varepsilon2$ en $[0,\\pi]$.', justification: 'Convergencia de la serie de Taylor con $|f^{(n)}|\\le M^n$ y convergencia uniforme en compactos.', uses: ['p-taylor-conv', 'p-radio'] },
           { claim: 'Con $p(x)=q\\!\\left(\\pi\\frac{x-a}{b-a}\\right)$ (polinomio), $|f(x)-p(x)|=|g(t)-q(t)|<\\varepsilon$ para $x\\in[a,b]$.', justification: 'Desigualdad triangular y cambio de variable afín.' },
         ], conclusion: 'Corolario: $C[a,b]$ es separable (los polinomios con coeficientes racionales son densos y numerables). Hay una segunda prueba, constructiva, con polinomios de Bernstein.' },
-      refs: [AM('§11.15, teorema 11.17', '392', 'aproximación de Weierstrass vía Fejér', 'principal', 'Apostol usa una extensión ligeramente distinta (refleja en [π, 2π]); el argumento es el mismo.'), { book: 'korner', where: 'cap. 4, teorema 4.3; cap. 5 (segunda prueba)', page: '17', covers: 'teorema de Weierstrass', verified: 'texto', role: 'complementaria' }, ST('cap. 2, ejercicio 16; cap. 5, §1.8', '63 y 144', 'Weierstrass vía Fejér y vía el núcleo del calor', 'complementaria')] },
+      refs: [AM(['§11.15', 'teorema 11.17'], '392', 'aproximación de Weierstrass vía Fejér', 'principal', 'Apostol usa una extensión ligeramente distinta (refleja en [π, 2π]); el argumento es el mismo.'), { book: 'korner', section: 'caps. 4 y 5', result: 'teorema 4.3 (cap. 4); segunda prueba en el cap. 5', page: '17', covers: 'teorema de Weierstrass', verified: 'texto', role: 'complementaria' }, ST(['cap. 2 y cap. 5, §1.8', 'ejercicio 16 (cap. 2)'], '63 y 144', 'Weierstrass vía Fejér y vía el núcleo del calor', 'complementaria')] },
     { id: 'den-bernstein', kind: 'teorema', name: 'Polinomios de Bernstein', provenance: 'laboratorio', statement: 'Si $f$ es continua en $[0,1]$ y $B_nf(x)=\\sum_{k=0}^nf\\!\\left(\\frac kn\\right)\\binom nkx^k(1-x)^{n-k}$, entonces $B_nf\\to f$ uniformemente en $[0,1]$.', hypotheses: ['$f$ continua en $[0,1]$'], conclusion: '$\\|B_nf-f\\|_\\infty\\to0$', uses: ['c-heine', 'c-extremos'],
       proof: { goal: 'Escribir $B_nf(x)-f(x)$ como un promedio de $f(k/n)-f(x)$ con pesos $p_k(x)=\\binom nkx^k(1-x)^{n-k}$ y separar $k/n$ cerca y lejos de $x$.', strategy: 'Los pesos suman $1$ y su «varianza» $\\sum(\\frac kn-x)^2p_k=\\frac{x(1-x)}n$ es pequeña: es la ley de los grandes números para la binomial.',
         steps: [
@@ -96,7 +97,7 @@ export const DENSIDAD: Unit = {
           { claim: 'Para todo $x$, tomando $q_j$ con $|x-q_j|<\\delta$: $|g_k(x)-g_m(x)|\\le|g_k(x)-g_k(q_j)|+|g_k(q_j)-g_m(q_j)|+|g_m(q_j)-g_m(x)|<3\\varepsilon$.', justification: 'Equicontinuidad (primer y tercer términos) y el paso anterior.', uses: ['den-equicontinua'] },
           { claim: '$(g_k)$ es uniformemente de Cauchy, luego converge uniformemente (a una función continua).', justification: 'Condición de Cauchy uniforme; completitud de $C[a,b]$.', uses: ['u-cauchy', 'cmp-C'] },
         ], conclusion: 'Equivalente: un subconjunto de $C[a,b]$ tiene clausura compacta si y sólo si es acotado y equicontinuo. Sin equicontinuidad falla: $\\sin(nx)$.' },
-      refs: [{ book: 'marsden', where: 'cap. 5, sección «Teorema de Arzelà–Ascoli»', covers: 'Arzelà–Ascoli', verified: 'indice', role: 'principal', difference: 'Enunciado y título tomados del índice por OCR; la prueba aquí es la diagonal estándar, del laboratorio.' }] },
+      refs: [{ book: 'marsden', section: 'cap. 5, sección «Teorema de Arzelà–Ascoli»', covers: 'Arzelà–Ascoli', verified: 'indice', role: 'principal', difference: 'Enunciado y título tomados del índice por OCR; la prueba aquí es la diagonal estándar, del laboratorio.' }] },
   ],
   examples: [
     { title: 'Densos en ℝ', level: 1, statement: '¿Son densos en $\\mathbb R$ los conjuntos $\\mathbb Q$, $\\mathbb R\\setminus\\mathbb Q$, $\\{\\frac k{2^n}\\}$ y $\\mathbb Z$?', solution: ['$\\mathbb Q$ y los irracionales: sí (unidad de números reales).', 'Los diádicos $\\frac k{2^n}$: sí; en cada intervalo de longitud $\\ell$ hay uno con $2^{-n}<\\ell$.', '$\\mathbb Z$: no; $(\\frac14,\\frac34)$ no contiene enteros.'], why: 'La densidad es una propiedad cualitativa: un conjunto numerable puede ser denso.' },
@@ -168,9 +169,9 @@ export const DENSIDAD: Unit = {
     '**Laboratorio:** la página de series del sitio compara Fourier y Fejér para funciones con saltos; el experimento de esta unidad añade el error uniforme y la comparación de los núcleos.',
   ],
   refs: [
-    AM('cap. 11, §11.13–11.15 (teoremas 11.14–11.17)', '389–392', 'sumabilidad de Cesàro, Fejér, consecuencias (Parseval) y Weierstrass', 'principal', LEB),
-    ST('cap. 2, §4–5 (teorema 4.1; lema 5.1; teorema 5.2; corolarios 5.3–5.4)', '48–54', 'núcleos buenos, Fejér, densidad, unicidad', 'principal', LEB),
-    { book: 'korner', where: 'cap. 2 (Fejér), cap. 4–5 (Weierstrass)', covers: 'Fejér y dos pruebas de Weierstrass, con contexto histórico', verified: 'indice', role: 'complementaria' },
-    { book: 'marsden', where: 'cap. 5', covers: 'Arzelà–Ascoli, Stone–Weierstrass', verified: 'indice', role: 'complementaria' },
+    AM(['cap. 11, §11.13–11.15', 'teoremas 11.14–11.17'], '389–392', 'sumabilidad de Cesàro, Fejér, consecuencias (Parseval) y Weierstrass', 'principal', LEB),
+    ST(['cap. 2, §4–5', 'teorema 4.1; lema 5.1; teorema 5.2; corolarios 5.3–5.4'], '48–54', 'núcleos buenos, Fejér, densidad, unicidad', 'principal', LEB),
+    { book: 'korner', section: 'cap. 2 (Fejér), caps. 4–5 (Weierstrass)', covers: 'Fejér y dos pruebas de Weierstrass, con contexto histórico', verified: 'indice', role: 'complementaria' },
+    { book: 'marsden', section: 'cap. 5', covers: 'Arzelà–Ascoli, Stone–Weierstrass', verified: 'indice', role: 'complementaria' },
   ],
 };

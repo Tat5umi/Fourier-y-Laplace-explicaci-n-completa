@@ -1,7 +1,8 @@
 import type { Unit, Ref } from '../types';
+import { lugar, type Lugar } from '../types';
 import { EXTERNAL } from '../books';
 
-const WE = (where: string, covers: string, role: Ref['role'] = 'principal'): Ref => ({ book: 'externa', citation: EXTERNAL.welch, where, covers, verified: 'externa', role, difference: 'Artículo original no disponible en la biblioteca; se cita sin comprobar páginas. Las pruebas son del laboratorio, para procesos de media móvil y ruido blanco gaussiano.' });
+const WE = (donde: Lugar, covers: string, role: Ref['role'] = 'principal'): Ref => ({ book: 'externa', citation: EXTERNAL.welch, ...lugar(donde), covers, verified: 'externa', role, difference: 'Artículo original no disponible en la biblioteca; se cita sin comprobar páginas. Las pruebas son del laboratorio, para procesos de media móvil y ruido blanco gaussiano.' });
 
 export const PSD: Unit = {
   id: 'psd', concept: 'psd', block: 'XI', title: 'Densidad espectral de potencia, periodograma y método de Welch',

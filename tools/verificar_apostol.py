@@ -66,7 +66,7 @@ def pages_of(spec):
 checked = ok = 0
 for r in refs:
     if r.get('book') != 'apostol_am': continue
-    w = r.get('where', '')
+    w = ', '.join(filter(None, (r.get('section'), r.get('result'))))
     for kind, word in (('Teorema', r'teoremas?'), ('Definición', r'definici[oó]n(?:es)?')):
         for m in re.finditer(word + r'\s+(\d+\.\d+)', w):
             num = m.group(1)

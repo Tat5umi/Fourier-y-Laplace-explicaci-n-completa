@@ -1,7 +1,8 @@
 import type { Unit, Ref } from '../types';
+import { lugar, type Lugar } from '../types';
 
-const OP = (where: string, page: string, covers: string, role: Ref['role'] = 'principal', difference?: string): Ref => ({ book: 'oppenheim', where, page, covers, verified: 'texto', role, difference });
-const OS = (where: string, page: string, covers: string, role: Ref['role'] = 'principal', difference?: string): Ref => ({ book: 'osgood', where, page, covers, verified: 'texto', role, difference });
+const OP = (donde: Lugar, page: string, covers: string, role: Ref['role'] = 'principal', difference?: string): Ref => ({ book: 'oppenheim', ...lugar(donde), page, covers, verified: 'texto', role, difference });
+const OS = (donde: Lugar, page: string, covers: string, role: Ref['role'] = 'principal', difference?: string): Ref => ({ book: 'osgood', ...lugar(donde), page, covers, verified: 'texto', role, difference });
 
 export const MUESTREO: Unit = {
   id: 'muestreo', concept: 'muestreo', block: 'XI', title: 'Muestreo, interpolación de Shannon, aliasing y ventanas',
@@ -70,7 +71,7 @@ export const MUESTREO: Unit = {
           { claim: 'Con $\\tau=\\frac1{2|f|}$: $|\\hat w(f)|\\le2^{-(k+1)}\\tau^{k+1}V=\\frac V{(4|f|)^{k+1}}$.', justification: 'Combinar los pasos.' },
           { claim: 'Hann: $w\'=\\frac\\pi L\\sin\\frac{2\\pi t}L$ en $[0,L]$ y $0$ fuera es continua, y $g=w\'\'=\\frac{2\\pi^2}{L^2}\\cos\\frac{2\\pi t}L$ en $(0,L)$ salta $\\frac{2\\pi^2}{L^2}$ en $0$ y en $L$: $V=\\frac{12\\pi^2}{L^2}$, $k=2$. Además $w=\\frac12\\chi_{[0,L]}-\\frac14e^{2\\pi it/L}\\chi_{[0,L]}-\\frac14e^{-2\\pi it/L}\\chi_{[0,L]}$, y con la regla de modulación $|\\hat w(f)|$ es la combinación de tres sinc desplazadas $\\frac1L$: se anula en $f=\\frac mL$ para $|m|\\ge2$, no en $\\pm\\frac1L$.', justification: 'Cálculo directo; regla de modulación.', uses: ['tf-reglas'] },
         ], conclusion: 'Ventana más suave ⇒ menos fuga lejana, pero peor resolución de frecuencias cercanas (principio de incertidumbre). El nivel del primer lóbulo lateral de Hann ($\\approx-31{,}5$ dB) es un valor numérico que mide el experimento, no una consecuencia de la cota.' },
-      refs: [{ book: 'brigham', where: 'caps. 6 y 9', covers: 'truncamiento, fuga y ventanas en el análisis con FFT', verified: 'indice', role: 'complementaria', difference: 'Brigham describe ventanas y fuga sin la cota de decaimiento; ésta se prueba aquí.' }] },
+      refs: [{ book: 'brigham', section: 'caps. 6 y 9', covers: 'truncamiento, fuga y ventanas en el análisis con FFT', verified: 'indice', role: 'complementaria', difference: 'Brigham describe ventanas y fuga sin la cota de decaimiento; ésta se prueba aquí.' }] },
   ],
   examples: [
     { title: 'Muestreo de un tono de 3 Hz', level: 1, statement: '¿Cuál es la frecuencia de muestreo mínima para $\\cos(2\\pi\\cdot3t)$?', solution: ['$f_s>6$ Hz (con $f_s=6$ exactamente, las muestras pueden ser todas nulas si la fase es $\\pi/2$).'], why: 'La condición es estricta para sinusoides puras.' },
@@ -147,6 +148,6 @@ export const MUESTREO: Unit = {
   refs: [
     OP('cap. 7, §7.1–7.3', '514–531', 'muestreo, reconstrucción y aliasing'),
     OS('cap. 5, §5.2–5.9', '212–245', 'III, muestreo, interpolación con sinc y problemas del muestreo'),
-    { book: 'brigham', where: 'cap. 9', covers: 'aplicaciones de la FFT, ventanas', verified: 'indice', role: 'complementaria' },
+    { book: 'brigham', section: 'cap. 9', covers: 'aplicaciones de la FFT, ventanas', verified: 'indice', role: 'complementaria' },
   ],
 };

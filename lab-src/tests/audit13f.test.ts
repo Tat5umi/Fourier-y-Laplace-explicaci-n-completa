@@ -26,7 +26,7 @@ describe('XIII-F · «demuestra» frente a «menciona»', () => {
     for (const x of rows) expect(x.r.support, x.owner).toBeTruthy();
   });
   it('reglas: unidad → contexto, definición → define, «lo enuncia para…» no es «sólo enuncia», «enuncia sin prueba» sí', () => {
-    const base: Ref = { book: 'apostol_am', where: 'x', verified: 'texto', covers: 'x', role: 'principal' };
+    const base: Ref = { book: 'apostol_am', section: 'x', verified: 'texto', covers: 'x', role: 'principal' };
     expect(refSupport(base, 'unidad', 'u')).toBe('contexto');
     expect(refSupport(base, 'definicion', 'd')).toBe('define');
     expect(refSupport({ ...base, difference: 'Apostol lo enuncia para intervalos cualesquiera.' }, 'teorema', 't')).toBe('demuestra');

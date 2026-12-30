@@ -1,6 +1,7 @@
 import type { Unit, Ref } from '../types';
+import { lugar, type Lugar } from '../types';
 
-const AM = (where: string, page: string, covers: string, role: Ref['role'] = 'principal', difference?: string): Ref => ({ book: 'apostol_am', where, page, covers, verified: 'texto', role, difference });
+const AM = (donde: Lugar, page: string, covers: string, role: Ref['role'] = 'principal', difference?: string): Ref => ({ book: 'apostol_am', ...lugar(donde), page, covers, verified: 'texto', role, difference });
 
 export const SUCESIONES: Unit = {
   id: 'sucesiones', concept: 'sucesiones', block: 'I', title: 'Sucesiones, límites y sucesiones de Cauchy',
@@ -41,7 +42,7 @@ export const SUCESIONES: Unit = {
           { claim: '$|L-L\'|\\le|L-a_n|+|a_n-L\'|<\\varepsilon$.', justification: 'Desigualdad triangular.', hintTech: 'Suma y resta a_n dentro del valor absoluto.' },
           { claim: 'Como $\\varepsilon>0$ es arbitrario, $|L-L\'|=0$.', justification: 'Si fuera $|L-L\'|>0$, el caso $\\varepsilon=|L-L\'|$ daría $|L-L\'|<|L-L\'|$.' },
         ], conclusion: 'El límite, si existe, es único; por eso se puede escribir $\\lim a_n$.' },
-      refs: [AM('teorema 4.2', '86', 'unicidad del límite en un espacio métrico')] },
+      refs: [AM(['', 'teorema 4.2'], '86', 'unicidad del límite en un espacio métrico')] },
     { id: 's-acotacion', kind: 'proposicion', name: 'Toda sucesión convergente es acotada', provenance: 'laboratorio', statement: 'Si $a_n\\to L$, existe $M$ con $|a_n|\\le M$ para todo $n$.', hypotheses: ['$a_n\\to L$'], conclusion: '$(a_n)$ acotada', logic: 'condición necesaria de convergencia (no suficiente)', uses: ['s-limite'],
       proof: { goal: 'Acotar por separado la cola y los primeros términos.', strategy: 'La definición con $\\varepsilon=1$ controla la cola; los términos anteriores son finitos.',
         steps: [
@@ -56,7 +57,7 @@ export const SUCESIONES: Unit = {
           { claim: 'Existe $M>0$ con $|a_n|\\le M$ para todo $n$.', justification: 'Toda sucesión convergente es acotada.', uses: ['s-acotacion'], hintConcept: 'El factor |a_n| varía con n: hay que reemplazarlo por una constante.' },
           { claim: 'Tomando $N_1$ con $|b_n-b|<\\frac{\\varepsilon}{2M}$ y $N_2$ con $|a_n-a|<\\frac{\\varepsilon}{2(|b|+1)}$, para $n\\ge\\max(N_1,N_2)$: $|a_nb_n-ab|<\\frac\\varepsilon2+\\frac\\varepsilon2=\\varepsilon$.', justification: 'Definición de convergencia con esas tolerancias (positivas); se usa $|b|+1$ en lugar de $|b|$ para no dividir por cero si $b=0$.' },
         ], conclusion: 'Los límites se pueden calcular con las reglas del álgebra, siempre que **ambos** límites existan.', pitfalls: ['Aplicar la regla cuando uno de los límites no existe: $(-1)^n\\cdot(-1)^n=1\\to1$, aunque $(-1)^n$ diverge. La regla da una condición suficiente, no necesaria.'] },
-      refs: [{ book: 'apostol_calc', where: '§10.2', covers: 'sucesiones y reglas para límites', verified: 'indice', role: 'complementaria' }] },
+      refs: [{ book: 'apostol_calc', section: '§10.2', covers: 'sucesiones y reglas para límites', verified: 'indice', role: 'complementaria' }] },
     { id: 's-monotona', kind: 'teorema', name: 'Teorema de la sucesión monótona', provenance: 'libro', logic: 'para sucesiones monótonas: convergente ⇔ acotada',
       statement: 'Una sucesión monótona converge si y sólo si es acotada. Si es creciente y acotada, $\\lim a_n=\\sup\\{a_n: n\\in\\mathbb N\\}$.', hypotheses: ['$(a_n)$ monótona'], conclusion: '$(a_n)$ converge $\\iff$ $(a_n)$ acotada', uses: ['r-completitud', 'r-caract', 's-acotacion'],
       proof: { goal: '(⇒) es la proposición de acotación. (⇐) Para creciente y acotada, mostrar que converge a $s=\\sup\\{a_n\\}$.', strategy: 'El supremo existe por el axioma; la caracterización ε da un término cerca de $s$, y la monotonía mantiene cerca a todos los siguientes.',
@@ -66,7 +67,7 @@ export const SUCESIONES: Unit = {
           { claim: 'Para $n\\ge N$: $s-\\varepsilon<a_N\\le a_n\\le s$, así que $|a_n-s|<\\varepsilon$.', justification: 'Monotonía ($a_N\\le a_n$) y que $s$ es cota superior ($a_n\\le s$).', hintTech: 'Encadena tres desigualdades.' },
           { claim: 'Si $(a_n)$ es decreciente y acotada, $(-a_n)$ es creciente y acotada: converge a $\\sup(-a_n)=-\\inf a_n$, así que $a_n\\to\\inf a_n$.', justification: 'Caso anterior y el álgebra de límites (multiplicar por la constante $-1$).', uses: ['r-inf'] },
         ], conclusion: 'Es la primera vez que el axioma del supremo **produce** un límite que no conocíamos de antemano.' },
-      refs: [AM('§8.4, teorema 8.6', '225', 'una sucesión monótona converge si y sólo si está acotada'), { book: 'apostol_calc', where: '§10.3', covers: 'sucesiones monótonas', verified: 'indice', role: 'complementaria' }] },
+      refs: [AM(['§8.4', 'teorema 8.6'], '225', 'una sucesión monótona converge si y sólo si está acotada'), { book: 'apostol_calc', section: '§10.3', covers: 'sucesiones monótonas', verified: 'indice', role: 'complementaria' }] },
     { id: 's-picos', kind: 'lema', name: 'Toda sucesión real tiene una subsucesión monótona', provenance: 'laboratorio', statement: 'Toda sucesión $(a_n)$ de números reales tiene una subsucesión monótona.', hypotheses: [], conclusion: 'existe $(a_{n_k})$ monótona', uses: ['s-subsucesion'],
       proof: { goal: 'Construir la subsucesión.', strategy: 'Llamar **pico** a un índice $m$ tal que $a_m\\ge a_n$ para todo $n>m$ (desde $m$ «se ve el horizonte»). Hay dos casos según haya infinitos picos o no.',
         steps: [
@@ -80,14 +81,14 @@ export const SUCESIONES: Unit = {
           { claim: 'Por el lema, $(a_n)$ tiene una subsucesión monótona $(a_{n_k})$.', justification: 'Lema de los picos.', uses: ['s-picos'] },
           { claim: '$(a_{n_k})$ es acotada (por la misma cota que $(a_n)$), luego converge.', justification: 'Teorema de la sucesión monótona.', uses: ['s-monotona'] },
         ], conclusion: 'La acotación no basta para converger, pero sí para tener una parte convergente.' },
-      refs: [AM('§3.8, teorema 3.24', '66', 'Bolzano–Weierstrass para conjuntos acotados infinitos de ℝⁿ', 'principal', 'Apostol lo enuncia para conjuntos: todo conjunto acotado infinito tiene un punto de acumulación. La versión para sucesiones se obtiene de ella; aquí se prueba directamente con subsucesiones monótonas, sin topología.')] },
+      refs: [AM(['§3.8', 'teorema 3.24'], '66', 'Bolzano–Weierstrass para conjuntos acotados infinitos de ℝⁿ', 'principal', 'Apostol lo enuncia para conjuntos: todo conjunto acotado infinito tiene un punto de acumulación. La versión para sucesiones se obtiene de ella; aquí se prueba directamente con subsucesiones monótonas, sin topología.')] },
     { id: 's-conv-cauchy', kind: 'teorema', name: 'Toda sucesión convergente es de Cauchy', provenance: 'libro', statement: 'Si $a_n\\to L$, entonces $(a_n)$ es de Cauchy.', hypotheses: ['$a_n\\to L$'], conclusion: '$(a_n)$ es de Cauchy', uses: ['s-limite', 's-cauchy'],
       proof: { goal: 'Acotar $|a_m-a_n|$ pasando por $L$.', strategy: 'ε/2 y desigualdad triangular.',
         steps: [
           { claim: 'Dado $\\varepsilon>0$, sea $N$ con $|a_n-L|<\\varepsilon/2$ para $n\\ge N$.', justification: 'Definición de convergencia.', uses: ['s-limite'] },
           { claim: 'Para $m,n\\ge N$: $|a_m-a_n|\\le|a_m-L|+|L-a_n|<\\varepsilon$.', justification: 'Desigualdad triangular.' },
         ], conclusion: 'Ser de Cauchy es necesario para converger, en cualquier espacio métrico.' },
-      refs: [AM('teorema 4.6', '88', 'en un espacio métrico, convergente ⇒ Cauchy')] },
+      refs: [AM(['§4.3', 'teorema 4.6'], '88', 'en un espacio métrico, convergente ⇒ Cauchy')] },
     { id: 's-cauchy-conv', kind: 'teorema', name: 'En ℝ, toda sucesión de Cauchy converge (completitud)', provenance: 'libro', logic: 'junto con el anterior: en ℝ, convergente ⇔ Cauchy',
       statement: 'Si $(a_n)\\subseteq\\mathbb R$ es de Cauchy, existe $L\\in\\mathbb R$ con $a_n\\to L$.', hypotheses: ['$(a_n)$ de Cauchy', 'los términos y el límite buscado están en $\\mathbb R$'], conclusion: '$(a_n)$ converge en $\\mathbb R$', uses: ['s-cauchy', 's-bw', 's-limite'],
       proof: { goal: 'Encontrar un candidato a límite y probar que toda la sucesión converge a él.', strategy: '(1) Cauchy ⇒ acotada. (2) Bolzano–Weierstrass da una subsucesión convergente a $L$. (3) Cauchy obliga a toda la sucesión a seguir a esa subsucesión.',
@@ -104,8 +105,8 @@ export const SUCESIONES: Unit = {
           { claim: 'Dado $\\varepsilon>0$, sea $N_\\varepsilon$ el índice de la condición de Cauchy: $|a_m-a_n|<\\varepsilon$ para $m,n\\ge N_\\varepsilon$. Entonces, para todo $N\\ge N_\\varepsilon$ y $m,n\\ge N$: $a_n<a_m+\\varepsilon$; tomando supremo en $n\\ge N$, $u_N\\le a_m+\\varepsilon$, y como $u_N\\ge a_m$, $|u_N-a_m|\\le\\varepsilon$ para todo $m\\ge N$.', justification: 'Condición de Cauchy (vale para cualquier $N\\ge N_\\varepsilon$) y propiedad (ii) del supremo.' },
           { claim: 'Como $u_N\\to L$, se puede elegir **un** $N\\ge N_\\varepsilon$ con $|u_N-L|\\le\\varepsilon$. Para ese $N$ y todo $m\\ge N$: $|a_m-L|\\le|a_m-u_N|+|u_N-L|\\le2\\varepsilon$. Así $a_m\\to L$.', justification: 'Las dos condiciones se cumplen a la vez porque la del paso anterior vale para todo $N\\ge N_\\varepsilon$; desigualdad triangular.' },
         ], conclusion: 'Evita Bolzano–Weierstrass y muestra de dónde sale el límite: es el lím sup.' } }],
-      refs: [AM('teorema 4.8 y §4.4 (definición 4.9)', '88, 90', 'en ℝᵏ toda sucesión de Cauchy converge; espacios métricos completos', 'principal', 'Apostol lo prueba en ℝᵏ usando la versión de conjuntos de Bolzano–Weierstrass (puntos de acumulación) y el teorema 4.5 sobre subsucesiones.'),
-        { book: 'marsden', where: '§1.4', covers: 'sucesiones de Cauchy', verified: 'indice', role: 'complementaria' }] },
+      refs: [AM(['§4.3–4.4', 'teorema 4.8 y definición 4.9'], '88, 90', 'en ℝᵏ toda sucesión de Cauchy converge; espacios métricos completos', 'principal', 'Apostol lo prueba en ℝᵏ usando la versión de conjuntos de Bolzano–Weierstrass (puntos de acumulación) y el teorema 4.5 sobre subsucesiones.'),
+        { book: 'marsden', section: '§1.4', covers: 'sucesiones de Cauchy', verified: 'indice', role: 'complementaria' }] },
   ],
   examples: [
     { title: 'El límite de 1/n, con su N', level: 1, statement: 'Probar con la definición que $1/n\\to0$ y dar $N(\\varepsilon)$.',
@@ -187,10 +188,10 @@ export const SUCESIONES: Unit = {
   ],
   refs: [
     AM('§4.2–4.4', '86–90', 'convergencia, unicidad, subsucesiones, Cauchy, completitud de ℝᵏ'),
-    AM('§8.2–8.4, teorema 8.6', '223–225', 'sucesiones de números complejos, lím sup, sucesiones monótonas'),
-    AM('§3.8, teorema 3.24', '66', 'Bolzano–Weierstrass (versión de conjuntos)', 'complementaria'),
-    { book: 'apostol_calc', where: '§10.2–10.3', covers: 'primera lectura de sucesiones y sucesiones monótonas', verified: 'indice', role: 'complementaria' },
-    { book: 'spivak', where: 'capítulo «Sucesiones infinitas» (pp. ≈611–640)', covers: 'sucesiones, Bolzano–Weierstrass, Cauchy', verified: 'encabezados', role: 'complementaria' },
-    { book: 'marsden', where: '§1.4–1.5', covers: 'sucesiones de Cauchy; puntos límite, lím inf y lím sup', verified: 'indice', role: 'complementaria' },
+    AM(['§8.2–8.4', 'teorema 8.6'], '223–225', 'sucesiones de números complejos, lím sup, sucesiones monótonas'),
+    AM(['§3.8', 'teorema 3.24'], '66', 'Bolzano–Weierstrass (versión de conjuntos)', 'complementaria'),
+    { book: 'apostol_calc', section: '§10.2–10.3', covers: 'primera lectura de sucesiones y sucesiones monótonas', verified: 'indice', role: 'complementaria' },
+    { book: 'spivak', section: 'cap. «Sucesiones infinitas» (pp. ≈611–640)', covers: 'sucesiones, Bolzano–Weierstrass, Cauchy', verified: 'encabezados', role: 'complementaria' },
+    { book: 'marsden', section: '§1.4–1.5', covers: 'sucesiones de Cauchy; puntos límite, lím inf y lím sup', verified: 'indice', role: 'complementaria' },
   ],
 };

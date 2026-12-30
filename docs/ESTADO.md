@@ -3,7 +3,7 @@
 Memoria compartida entre sesiones. Cada sesión la lee al empezar y la actualiza en el mismo commit que su trabajo.
 
 **Rama:** `editorial/obsidian`. Sin merge a `main` hasta que el autor lo apruebe.
-**En curso:** 30-12-2026 13:22 (Bogotá), punto 12
+**En curso:** 30-12-2026 13:32 (Bogotá), punto 13a
 
 ## Reglas
 
@@ -28,6 +28,7 @@ Memoria compartida entre sesiones. Cada sesión la lee al empezar y la actualiza
 - En el laboratorio, la coma se pone sola dentro de las fórmulas y en las gráficas; en el texto no, porque «teorema 9.2» no es un decimal: ahí, `coma()`. Los intervalos con extremos decimales separan con punto y coma. Al imprimir una unidad salen todas las demostraciones y los ejemplos; los ejercicios, tal como estén en pantalla.
 - Al imprimir `ejercicios.html` sólo salen las pistas y soluciones que el lector haya abierto, para que sirva de hoja de trabajo.
 - Quedan para el autor: licencias, DOI en Zenodo, artículo en JOSE, piloto en EAFIT, modelo de cobro del tutor de nivel 1, y el merge a `main`.
+- En una cita, `section` es dónde está y `result` qué se cita; falta el que no se conozca, no se inventa. En los ayudantes de las unidades se escribe `'§9.6'` o `['§9.6', 'teorema 9.5']`.
 - `creditos.json` (nombres y carpetas de los PDF del autor) no va en el repo, por decisión suya: vive en `90 Sistema/creditos.json` de la bóveda. No volver a subirlo ni copiar esos nombres a otros archivos.
 
 ## Lista de trabajo (en orden)
@@ -58,8 +59,11 @@ Detalle de los puntos 1 a 12 en `EDITORIAL_FASE1_AUDITORIA.md`; del 13 en adelan
   - [x] 11a. `EXTERNAL_RECORDS` en `catalog.ts`, con enlace en el laboratorio, `.bib` y notas, y prueba. 10 de 26 comprobadas; páginas de Talbot completadas (97–120).
   - [x] 11b. 25 de 26 fichas comprobadas (16 con DOI; el resto enlaza a un catálogo o a arXiv). Kolmogorov queda sin comprobar: las bibliografías discrepan en la página final (1328 o 1329) y la cita sólo da la inicial. Mallat es la 3.ª ed. (2009); Wu se publicó en *J. Anal. Math.* 149 (2023).
   - [x] 11c. Problemas abiertos con estado y fecha de consulta (`OpenProblem.status` en `types.ts`: «abierto» o «anunciado»), en el sitio y en las notas de unidad de Obsidian. OpenAI anunció el 26-10-2026 una demostración del suavizado local en toda dimensión, que implicaría restricción y Bochner–Riesz: ambos quedan como «anunciado», no como resueltos, porque no se encontró revisión por pares ni comprobación independiente (consultado el 30-12-2026). Las sumas esféricas en L² siguen «abierto»; búsqueda no exhaustiva. El artículo no se ha leído. Convergencia c.t.p. en L log L (OpenAI, 23-09-2026): no se menciona en el sitio, porque ningún texto suyo la da por abierta. **En la revisión final (19), volver a consultar y cambiar `checked`.**
-- [ ] 12. Separar `seccion` y `resultado` en las referencias.
+- [x] 12. Referencias con `section` y `result` por separado (`types.ts`), en el laboratorio y en la tabla de citas de Obsidian (columna «Resultado citado»), con prueba.
 - [ ] 13. Eje E: accesibilidad (MathML, teclado, lector de pantalla).
+  - [ ] 13a. Páginas: descripción de las 51 gráficas, nombre hablado de los mandos, teclado en las 3D y en los tableros, botón de pausa, movimiento reducido, salto al contenido.
+  - [ ] 13b. Laboratorio: lo mismo con axe-core en todas las vistas, foco al cambiar de vista y descripción de las gráficas de Plotly.
+  - [ ] 13c. MathML: comprobar lo que genera KaTeX (macros, `\dd`, coma decimal) y decidir sobre `intent`.
 - [ ] 14. Eje A: comprobar la CI de Lean y exportar a leanblueprint.
 - [ ] 15. Eje D: Pyodide y sonificación de Gibbs y del aliasing.
 - [ ] 16. Eje F: conexiones (Poisson y $\theta$, DCT y JPEG, RMN, $\mathbb Z/N$).
@@ -91,3 +95,4 @@ Detalle de los puntos 1 a 12 en `EDITORIAL_FASE1_AUDITORIA.md`; del 13 en adelan
 - 2026-12-30 (11:48): punto 11c, desde una sesión paralela. De paso, corregida la ficha del teorema de Kolmogórov: sus fórmulas tenían una sola barra y se leían «fin L^1(-pi,pi)». Nueva prueba `barras.test.ts` que lo impide.
 - 2026-12-30 (11:51): 31 notas copiadas a la bóveda y confirmadas (punto 11c y comillas «» de las fichas externas), sin rechazos.
 - 2026-12-30 (12:14): bóveda al día, 0 notas por copiar. Los 7 grupos `tag:#fl/…` de `.obsidian/graph.json` siguen completos una hora después de añadirlos: grafo terminado, pendiente quitado. No quedan puntos [PDF].
+- 2026-12-30 (13:32): punto 12 (commit «Sección y resultado por separado…»). Migradas las 700 citas exportadas y comprobadas una a una contra el texto anterior: sólo cambian la puntuación y la forma de abreviar («cap. 2, §4»). Dos secciones completadas con otras citas del propio currículo (teoremas 4.6 y 4.8 de Apostol) y corregido «§3.1» en Stein, cap. 2, que según `revisionXIV.ts` no existe. Revisadas en Chromium las 67 vistas, sin errores. Hay notas de Obsidian por copiar: cambia la tabla de citas de todas las unidades. Sigue el 13a.

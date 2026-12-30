@@ -1,6 +1,7 @@
 import type { Unit, Ref } from '../types';
+import { lugar, type Lugar } from '../types';
 
-const AM = (where: string, page: string, covers: string, role: Ref['role'] = 'principal', difference?: string): Ref => ({ book: 'apostol_am', where, page, covers, verified: 'texto', role, difference });
+const AM = (donde: Lugar, page: string, covers: string, role: Ref['role'] = 'principal', difference?: string): Ref => ({ book: 'apostol_am', ...lugar(donde), page, covers, verified: 'texto', role, difference });
 const ONLY2 = 'Apostol sólo trata L² (y L¹ = L(I)), y no cocienta por igualdad c.t.p.: trabaja con una seminorma («espacio semimétrico»). Hölder y Minkowski para p general no están en la biblioteca; las pruebas son del laboratorio, con Folland (externo, no verificado) como referencia estándar.';
 const FOL = { book: 'externa' as const, citation: 'G. B. Folland, Real Analysis, 2.ª ed., Wiley 1999', verified: 'externa' as const, role: 'complementaria' as const };
 
@@ -26,7 +27,7 @@ export const LP: Unit = {
   definitions: [
     { id: 'lp-espacio', name: 'El espacio Lᵖ(I)', statement: 'Para $1\\le p<\\infty$, $\\mathcal L^p(I)$ es el conjunto de funciones medibles $f$ con $|f|^p\\in L(I)$, y $\\|f\\|_p=\\left(\\int_I|f|^p\\right)^{1/p}$. $L^p(I)$ es el cociente de $\\mathcal L^p(I)$ por la relación «$f=g$ c.t.p.». $L^\\infty(I)$: medibles acotadas c.t.p., con el supremo esencial.',
       interpretation: ['Un elemento de $L^p$ es una **clase** de funciones; no tiene sentido «el valor en un punto».', '$L^1(I)=L(I)/\\!\\sim$; $L^2$ = funciones de cuadrado integrable (energía finita).', 'Apostol escribe $L^2(I)$ para el conjunto sin cocientar y lo trata como espacio semimétrico.'],
-      refs: [AM('§10.22, definición 10.53 y teorema 10.54', '358', 'L²(I): funciones medibles de cuadrado integrable; es un espacio vectorial', 'principal', ONLY2), AM('§10.23', '360', 'L²(I) como espacio semimétrico', 'complementaria'), { ...FOL, where: 'cap. 6', covers: 'Lᵖ general' }] },
+      refs: [AM(['§10.22', 'definición 10.53 y teorema 10.54'], '358', 'L²(I): funciones medibles de cuadrado integrable; es un espacio vectorial', 'principal', ONLY2), AM('§10.23', '360', 'L²(I) como espacio semimétrico', 'complementaria'), { ...FOL, section: 'cap. 6', covers: 'Lᵖ general' }] },
   ],
   theorems: [
     { id: 'lp-young', kind: 'lema', name: 'Desigualdad de Young', provenance: 'laboratorio', statement: 'Si $a,b\\ge0$ y $\\frac1p+\\frac1q=1$ con $1<p<\\infty$: $ab\\le\\frac{a^p}p+\\frac{b^q}q$, con igualdad si y sólo si $a^p=b^q$.', hypotheses: ['$a,b\\ge0$', '$p,q$ conjugados'], conclusion: '$ab\\le\\frac{a^p}p+\\frac{b^q}q$', uses: ['d-tvm', 'd-monotonia'],
@@ -44,7 +45,7 @@ export const LP: Unit = {
           { claim: '$FG$ es medible y está dominada por una integrable: $FG\\in L$, con $\\int FG\\le\\frac1p+\\frac1q=1$.', justification: 'Medible dominada por integrable; monotonía.', uses: ['leb-medible', 'cl-medible-dominada'], hintConcept: 'Después de normalizar, la cota es exactamente 1.' },
           { claim: 'Deshaciendo la normalización: $\\int|fg|\\le\\|f\\|_p\\|g\\|_q$.', justification: 'Homogeneidad.' },
         ], conclusion: 'Hay igualdad si y sólo si $|f|^p$ y $|g|^q$ son proporcionales c.t.p. El experimento lo verifica con potencias.' },
-      refs: [AM('§10.22, teorema 10.55', '358', 'producto interior en L² y desigualdad de Cauchy–Schwarz (caso p = 2)', 'principal', ONLY2), AM('§1.19, teorema 1.23', '17', 'Cauchy–Schwarz para sumas', 'complementaria'), { ...FOL, where: 'cap. 6, §6.1', covers: 'Hölder y Minkowski' }] },
+      refs: [AM(['§10.22', 'teorema 10.55'], '358', 'producto interior en L² y desigualdad de Cauchy–Schwarz (caso p = 2)', 'principal', ONLY2), AM(['§1.19', 'teorema 1.23'], '17', 'Cauchy–Schwarz para sumas', 'complementaria'), { ...FOL, section: 'cap. 6, §6.1', covers: 'Hölder y Minkowski' }] },
     { id: 'lp-minkowski', kind: 'teorema', name: 'Desigualdad de Minkowski', provenance: 'laboratorio', statement: 'Si $f,g\\in L^p(I)$, $1\\le p\\le\\infty$, entonces $f+g\\in L^p(I)$ y $\\|f+g\\|_p\\le\\|f\\|_p+\\|g\\|_p$. Así $\\|\\cdot\\|_p$ es una norma en $L^p(I)$.', hypotheses: ['$f,g\\in L^p$'], conclusion: '$\\|f+g\\|_p\\le\\|f\\|_p+\\|g\\|_p$', uses: ['lp-holder'],
       proof: { goal: 'Escribir $|f+g|^p=|f+g|\\,|f+g|^{p-1}$ y aplicar Hölder a cada sumando.', strategy: 'El exponente conjugado de $p$ cumple $(p-1)q=p$.',
         steps: [
@@ -53,7 +54,7 @@ export const LP: Unit = {
           { claim: 'Por Hölder, cada término es $\\le\\|f\\|_p\\left(\\int|f+g|^{(p-1)q}\\right)^{1/q}=\\|f\\|_p\\|f+g\\|_p^{p/q}$ (y lo mismo con $g$), pues $(p-1)q=p$.', justification: 'Hölder con exponentes $p$ y $q$.', uses: ['lp-holder'], hintTech: '$|f+g|^{p-1}\\in L^q$ porque su potencia $q$ es $|f+g|^p$.' },
           { claim: 'Así $\\|f+g\\|_p^p\\le(\\|f\\|_p+\\|g\\|_p)\\|f+g\\|_p^{p-1}$; dividiendo (si $\\|f+g\\|_p\\ne0$) se obtiene la desigualdad.', justification: '$p-\\frac pq=1$.' },
         ], conclusion: 'Junto con «$\\|f\\|_p=0\\Rightarrow f=0$ c.t.p.» (en el cociente, $f=0$), $L^p(I)$ es un espacio normado. Para $p<1$ falla (las «bolas» no son convexas, como en la unidad de espacios métricos).' },
-      refs: [{ ...FOL, where: 'cap. 6, §6.1', covers: 'desigualdad de Minkowski' }, AM('cap. 1, ejercicio 1.25', '33', 'Minkowski para sumas en ℝⁿ (p = 2), como ejercicio', 'complementaria')] },
+      refs: [{ ...FOL, section: 'cap. 6, §6.1', covers: 'desigualdad de Minkowski' }, AM(['cap. 1', 'ejercicio 1.25'], '33', 'Minkowski para sumas en ℝⁿ (p = 2), como ejercicio', 'complementaria')] },
     { id: 'lp-riesz-fischer', kind: 'teorema', name: 'Teorema de Riesz–Fischer (completitud de Lᵖ)', provenance: 'libro', statement: '$L^p(I)$ es un espacio de Banach para $1\\le p<\\infty$. Además, si $\\|f_n-f\\|_p\\to0$, alguna subsucesión converge a $f$ c.t.p.', hypotheses: ['$1\\le p<\\infty$'], conclusion: '$L^p(I)$ completo', uses: ['nor-series', 'lp-minkowski', 'cl-levi', 'cl-dominada-thm'],
       proof: { goal: 'Por el criterio de las series: si $\\sum\\|g_k\\|_p=B<\\infty$, la serie $\\sum g_k$ converge en $L^p$.', strategy: 'Controlar $G=\\sum|g_k|$ con Minkowski y Levi; luego convergencia dominada.',
         steps: [
@@ -63,7 +64,7 @@ export const LP: Unit = {
           { claim: '$\\left|f-\\sum_{k\\le n}g_k\\right|^p\\le(2G)^p$, integrable, y tiende a $0$ c.t.p.: por convergencia dominada, $\\left\\|f-\\sum_{k\\le n}g_k\\right\\|_p\\to0$.', justification: 'Convergencia dominada.', uses: ['cl-dominada-thm'], hintConcept: 'La misma $G$ sirve de dominante para toda la sucesión.' },
           { claim: 'Por el criterio de las series, $L^p$ es completo. La prueba del criterio extrae una subsucesión $f_{n_k}$ con $\\|f_{n_{k+1}}-f_{n_k}\\|_p<2^{-k}$, y los pasos 2–3 muestran que converge c.t.p.', justification: 'Criterio de completitud por series.', uses: ['nor-series'] },
         ], conclusion: 'La sucesión completa puede no converger en ningún punto (contraejemplo de la «máquina de escribir»), aunque converja en $L^p$.' },
-      refs: [AM('§10.24, teorema 10.56', '360', 'series en L² con Σ‖gₙ‖ < ∞ convergen c.t.p. y en norma'), AM('§10.25, teorema 10.57 (Riesz–Fischer)', '362', 'toda sucesión de Cauchy de L² converge en L²', 'principal', 'Apostol lo prueba para p = 2 con la misma estructura; el caso general es igual con Minkowski en lugar de Cauchy–Schwarz.')] },
+      refs: [AM(['§10.24', 'teorema 10.56'], '360', 'series en L² con Σ‖gₙ‖ < ∞ convergen c.t.p. y en norma'), AM(['§10.25', 'teorema 10.57 (Riesz–Fischer)'], '362', 'toda sucesión de Cauchy de L² converge en L²', 'principal', 'Apostol lo prueba para p = 2 con la misma estructura; el caso general es igual con Minkowski en lugar de Cauchy–Schwarz.')] },
     { id: 'lp-inclusion', kind: 'proposicion', name: 'Inclusiones en un intervalo acotado', provenance: 'laboratorio', statement: 'Si $I$ es acotado de longitud $|I|$ y $1\\le p<r\\le\\infty$, entonces $L^r(I)\\subseteq L^p(I)$ y $\\|f\\|_p\\le|I|^{\\frac1p-\\frac1r}\\|f\\|_r$. En particular $L^2(I)\\subseteq L^1(I)$ con $\\|f\\|_1\\le\\sqrt{|I|}\\,\\|f\\|_2$.', hypotheses: ['$I$ acotado', '$p<r$'], conclusion: '$L^r\\subseteq L^p$', uses: ['lp-holder'],
       proof: { goal: 'Aplicar Hölder a $|f|^p\\cdot1$.', strategy: 'Exponentes $\\frac rp$ y su conjugado.',
         steps: [
@@ -141,8 +142,8 @@ export const LP: Unit = {
     '**Transformada de Fourier:** $\\|\\hat f\\|_\\infty\\le\\|f\\|_1$, y Plancherel $\\|\\hat f\\|_2=\\sqrt{2\\pi}\\|f\\|_2$ (con la convención $e^{-ix\\xi}$); Hausdorff–Young interpola: $\\|\\hat f\\|_q\\le C\\|f\\|_p$ para $1\\le p\\le2$.',
   ],
   refs: [
-    AM('cap. 10, §10.21–10.25 (definiciones 10.51, 10.53; teoremas 10.52, 10.54–10.57)', '357–362', 'producto interior, L², seminorma, series en L², Riesz–Fischer', 'principal', ONLY2),
-    { ...FOL, where: 'cap. 6', covers: 'Lᵖ, Hölder, Minkowski, completitud, inclusiones' },
-    { book: 'stein', where: 'cap. 3, §1', covers: 'L² como espacio de Hilbert y convergencia en media', verified: 'indice', role: 'complementaria', difference: 'Stein (vol. I) usa L² sin desarrollar la integral de Lebesgue.' },
+    AM(['cap. 10, §10.21–10.25', 'definiciones 10.51, 10.53; teoremas 10.52, 10.54–10.57'], '357–362', 'producto interior, L², seminorma, series en L², Riesz–Fischer', 'principal', ONLY2),
+    { ...FOL, section: 'cap. 6', covers: 'Lᵖ, Hölder, Minkowski, completitud, inclusiones' },
+    { book: 'stein', section: 'cap. 3, §1', covers: 'L² como espacio de Hilbert y convergencia en media', verified: 'indice', role: 'complementaria', difference: 'Stein (vol. I) usa L² sin desarrollar la integral de Lebesgue.' },
   ],
 };

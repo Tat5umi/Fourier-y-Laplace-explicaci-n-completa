@@ -1,10 +1,11 @@
 import type { Unit, Ref } from '../types';
+import { lugar, type Lugar } from '../types';
 import { EXTERNAL } from '../books';
 
 const LIM = 'La biblioteca no contiene un texto de análisis funcional: referencia externa citada por sección, sin comprobar contra el texto; las pruebas son del laboratorio.';
-const KF = (where: string, covers: string, role: Ref['role'] = 'principal'): Ref => ({ book: 'externa', citation: EXTERNAL.kreyszigFA, where, covers, verified: 'externa', role, difference: LIM });
-const BZ = (where: string, covers: string): Ref => ({ book: 'externa', citation: EXTERNAL.brezis, where, covers, verified: 'externa', role: 'complementaria', difference: LIM });
-const ST = (where: string, page: string, covers: string, difference?: string): Ref => ({ book: 'stein', where, page, covers, verified: 'texto', role: 'principal', difference });
+const KF = (donde: Lugar, covers: string, role: Ref['role'] = 'principal'): Ref => ({ book: 'externa', citation: EXTERNAL.kreyszigFA, ...lugar(donde), covers, verified: 'externa', role, difference: LIM });
+const BZ = (donde: Lugar, covers: string): Ref => ({ book: 'externa', citation: EXTERNAL.brezis, ...lugar(donde), covers, verified: 'externa', role: 'complementaria', difference: LIM });
+const ST = (donde: Lugar, page: string, covers: string, difference?: string): Ref => ({ book: 'stein', ...lugar(donde), page, covers, verified: 'texto', role: 'principal', difference });
 
 export const TEOREMAS_AF: Unit = {
   id: 'teoremas_af', concept: 'teoremas_af', block: 'VII', title: 'Baire, Banach–Steinhaus, aplicación abierta y Hahn–Banach',

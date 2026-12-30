@@ -1,8 +1,9 @@
 import type { Unit, Ref } from '../types';
+import { lugar, type Lugar } from '../types';
 
-const ST = (where: string, page: string, covers: string, role: Ref['role'] = 'principal', difference?: string): Ref => ({ book: 'stein', where, page, covers, verified: 'texto', role, difference });
-const STR = (where: string, page: string, covers: string, role: Ref['role'] = 'principal', difference?: string): Ref => ({ book: 'strauss', where, page, covers, verified: 'texto', role, difference });
-const OS = (where: string, page: string, covers: string, role: Ref['role'] = 'principal', difference?: string): Ref => ({ book: 'osgood', where, page, covers, verified: 'texto', role, difference });
+const ST = (donde: Lugar, page: string, covers: string, role: Ref['role'] = 'principal', difference?: string): Ref => ({ book: 'stein', ...lugar(donde), page, covers, verified: 'texto', role, difference });
+const STR = (donde: Lugar, page: string, covers: string, role: Ref['role'] = 'principal', difference?: string): Ref => ({ book: 'strauss', ...lugar(donde), page, covers, verified: 'texto', role, difference });
+const OS = (donde: Lugar, page: string, covers: string, role: Ref['role'] = 'principal', difference?: string): Ref => ({ book: 'osgood', ...lugar(donde), page, covers, verified: 'texto', role, difference });
 const STRDIF = 'Strauss usa funciones de prueba de soporte compacto (distribuciones en D′) y la convención e^{−ikx} sin el factor 2π; aquí, para la transformada, se usan distribuciones temperadas (S′) con la convención e^{−2πixξ}.';
 const OSDIF = 'Osgood presenta la teoría con estilo de ingeniería: define la continuidad en S de forma intuitiva y no prueba que S sea invariante por la transformada; aquí se cita Stein para eso.';
 
@@ -44,7 +45,7 @@ export const DISTRIBUCIONES: Unit = {
           { claim: 'Continuidad: por Leibniz y el paso 1, $\\|\\psi^{(k)}\\|_1$ está acotada por una suma finita de seminormas $\\sup|x^a\\varphi^{(b)}|$ con $a\\le j+2$ y $b\\le k$. Aplicado a $\\varphi_n-\\varphi$, cada seminorma de $\\hat\\varphi_n-\\hat\\varphi$ tiende a $0$.', justification: 'Linealidad de la transformada y el paso 3.' },
           { claim: 'Biyectividad: para $\\varphi\\in\\mathcal S$, $\\varphi,\\hat\\varphi\\in L^1$, así que la inversión da $\\varphi(x)=\\int\\hat\\varphi(\\xi)e^{2\\pi ix\\xi}\\dd\\xi=\\hat{\\hat\\varphi}(-x)$ en todo punto ($\\varphi$ es continua). Luego $\\mathcal F$ es inyectiva en $\\mathcal S$, y $\\varphi=\\mathcal F(\\check\\varphi)$ con $\\check\\varphi(\\xi)=\\hat\\varphi(-\\xi)\\in\\mathcal S$: es sobreyectiva.', justification: 'Fórmula de inversión; la reflexión $x\\mapsto-x$ conserva $\\mathcal S$ y conmuta con $\\mathcal F$.', uses: ['tf-inversion'] },
         ], conclusion: 'Con esto la definición $\\langle\\hat T,\\varphi\\rangle=\\langle T,\\hat\\varphi\\rangle$ tiene sentido para $T\\in\\mathcal S\\,\'$, y $\\hat T$ vuelve a ser temperada: si $\\varphi_n\\to\\varphi$ en $\\mathcal S$, $\\hat\\varphi_n\\to\\hat\\varphi$ en $\\mathcal S$ y $\\langle T,\\hat\\varphi_n\\rangle\\to\\langle T,\\hat\\varphi\\rangle$.' },
-      refs: [ST('cap. 5, teorema 1.3 y corolario 1.10', '137, 142', 'f ∈ S ⇒ f̂ ∈ S, y la transformada es una biyección de S', 'complementaria', 'Stein no enuncia la continuidad en S; aquí se da con la cota explícita de las seminormas.')] },
+      refs: [ST(['cap. 5', 'teorema 1.3 y corolario 1.10'], '137, 142', 'f ∈ S ⇒ f̂ ∈ S, y la transformada es una biyección de S', 'complementaria', 'Stein no enuncia la continuidad en S; aquí se da con la cota explícita de las seminormas.')] },
     { id: 'dist-regular', kind: 'proposicion', name: 'Las funciones localmente integrables son distribuciones', provenance: 'laboratorio', statement: 'Si $f$ es integrable en cada intervalo acotado, $T_f(\\varphi)=\\int f\\varphi$ es una distribución. Si además $|f(x)|\\le C(1+|x|)^m$ (o $f\\in L^p$), es temperada. Y $T_f=T_g$ si y sólo si $f=g$ c.t.p.', hypotheses: ['$f\\in L^1_{\\mathrm{loc}}$'], conclusion: '$f\\mapsto T_f$ es inyectiva (módulo c.t.p.)', uses: ['dist-def', 'dist-prueba', 'cl-dominada-thm', 'tf-inversion'],
       proof: { goal: 'Continuidad por acotación; inyectividad aproximando $\\delta$.', strategy: 'Si $\\int f\\varphi=0$ para toda $\\varphi$, las regularizaciones de $f$ son nulas.',
         steps: [
@@ -52,7 +53,7 @@ export const DISTRIBUCIONES: Unit = {
           { claim: 'Si $T_f=0$, tomamos $\\rho$ meseta con $\\int\\rho=1$ y $\\rho_\\varepsilon(x)=\\varepsilon^{-1}\\rho(x/\\varepsilon)$: $(f*\\rho_\\varepsilon)(x)=T_f(\\rho_\\varepsilon(x-\\cdot))=0$ para todo $x$.', justification: '$\\rho_\\varepsilon(x-\\cdot)\\in\\mathcal D$.' },
           { claim: '$f*\\rho_\\varepsilon\\to f$ en $L^1([-R,R])$ cuando $\\varepsilon\\to0$ (núcleo bueno; continuidad de las traslaciones en $L^1$), luego $f=0$ c.t.p. en cada $[-R,R]$.', justification: 'Mismo argumento que el paso 4 de la inversión.', uses: ['tf-inversion'] },
         ], conclusion: 'Así $L^1_{\\mathrm{loc}}\\subset\\mathcal D\'$: las distribuciones generalizan a las funciones (salvo igualdad c.t.p.). $\\delta$ no es de esta forma (contraejemplo).' },
-      refs: [STR('§12.1, ejemplo 3 y ejercicio 1', '333', 'una función integrable define una distribución', 'principal', STRDIF)] },
+      refs: [STR(['§12.1', 'ejemplo 3 y ejercicio 1'], '333', 'una función integrable define una distribución', 'principal', STRDIF)] },
     { id: 'dist-derivada-L2', convention: 'ordinaria', kind: 'proposicion', name: 'Regla de la derivada en L²', provenance: 'laboratorio', statement: 'Sea $\\psi\\in L^2(\\mathbb R)$ cuya derivada distribucional es una función $\\psi\'\\in L^2$, es decir, $\\int\\psi\'\\bar\\varphi=-\\int\\psi\\overline{\\varphi\'}$ para toda $\\varphi\\in\\mathcal D$. Entonces $\\xi\\,\\mathcal F\\psi\\in L^2$ y $\\mathcal F(\\psi\')(\\xi)=2\\pi i\\xi\\,\\mathcal F\\psi(\\xi)$ c.t.p.', hypotheses: ['$\\psi,\\psi\'\\in L^2$ (derivada distribucional)'], conclusion: '$\\mathcal F(\\psi\')=2\\pi i\\xi\\,\\mathcal F\\psi$', uses: ['dist-def', 'h-cs', 'cl-dominada-thm', 'pl-unitario', 'tf-reglas', 'dist-schwartz', 'dist-regular'],
       proof: { goal: 'Probar la identidad contra funciones de prueba con Parseval y concluir con la unicidad de las distribuciones regulares.', strategy: 'La identidad de la derivada débil pasa de $\\mathcal D$ a $\\mathcal S$; en $\\mathcal S$ la regla clásica vale, y $\\mathcal F$ conserva el producto interior.',
         steps: [
@@ -89,7 +90,7 @@ export const DISTRIBUCIONES: Unit = {
           { claim: 'En general: $-\\int f\\varphi\'=-\\int_{-\\infty}^af\\varphi\'-\\int_a^\\infty f\\varphi\'=\\int_{\\mathbb R\\setminus\\{a\\}}f\'\\varphi+\\left(f(a^+)-f(a^-)\\right)\\varphi(a)$.', justification: 'Integración por partes en cada semirrecta.' },
           { claim: '$|x|\'=\\operatorname{sgn}$ (no hay salto en $0$); $\\operatorname{sgn}\'=2\\delta$ (salto $2$), luego $|x|\'\'=2\\delta$.', justification: 'Caso particular.' },
         ], conclusion: 'Una EDO con forzamiento impulsivo $y\'\'+y=\\delta$ tiene sentido: su solución causal $H(t)\\sin t$ tiene derivada con un salto de $1$.' },
-      refs: [STR('§12.1, ejemplo 7', '335', 'H′ = δ y (x₊)″ = δ', 'principal', STRDIF), OS('§4.14', '185–186', 'teorema de la derivada', 'complementaria', OSDIF)] },
+      refs: [STR(['§12.1', 'ejemplo 7'], '335', 'H′ = δ y (x₊)″ = δ', 'principal', STRDIF), OS('§4.14', '185–186', 'teorema de la derivada', 'complementaria', OSDIF)] },
     { id: 'dist-debil', kind: 'teorema', name: 'Convergencia débil: los núcleos buenos tienden a δ', provenance: 'laboratorio', statement: '$T_n\\to T$ **débilmente** si $\\langle T_n,\\varphi\\rangle\\to\\langle T,\\varphi\\rangle$ para toda $\\varphi$. Si $(K_\\varepsilon)$ es un núcleo bueno en $\\mathbb R$ ($\\int K_\\varepsilon=1$, $\\int|K_\\varepsilon|\\le M$, $\\int_{|x|>\\eta}|K_\\varepsilon|\\to0$), entonces $K_\\varepsilon\\to\\delta$ débilmente. Además, la derivación es continua: $T_n\\to T$ implica $T_n\'\\to T\'$. En $(-\\pi,\\pi)$, $D_N\\to2\\pi\\delta$ y, por tanto, $\\sum_{n\\in\\mathbb Z}e^{inx}=2\\pi\\delta$ débilmente.', hypotheses: ['$(K_\\varepsilon)$ núcleo bueno'], conclusion: '$K_\\varepsilon\\to\\delta$ en $\\mathcal D\'$', uses: ['den-nucleo', 'nu-dini', 'dist-def'],
       proof: { goal: 'Reducir a la continuidad de $\\varphi$ en $0$.', strategy: 'La misma división en $|x|<\\eta$ y $|x|\\ge\\eta$ de siempre.',
         steps: [
@@ -98,7 +99,7 @@ export const DISTRIBUCIONES: Unit = {
           { claim: '$\\langle T_n\',\\varphi\\rangle=-\\langle T_n,\\varphi\'\\rangle\\to-\\langle T,\\varphi\'\\rangle=\\langle T\',\\varphi\\rangle$.', justification: 'Definición de derivada.' },
           { claim: 'Dirichlet no es un núcleo bueno, pero $\\frac1{2\\pi}\\int_{-\\pi}^{\\pi}D_N\\varphi=S_N\\varphi(0)\\to\\varphi(0)$ para $\\varphi$ derivable en $0$ (Dini). Por eso $D_N=\\sum_{|n|\\le N}e^{inx}\\to2\\pi\\delta$ contra funciones de prueba.', justification: 'Criterio de Dini.', uses: ['nu-dini'] },
         ], conclusion: 'Una serie divergente en todo punto ($\\sum e^{inx}$) converge como distribución. Derivando: $\\sum in\\,e^{inx}=2\\pi\\delta\'$.' },
-      refs: [STR('§12.1, ejemplos 4, 5 y 9', '333–336', 'convergencia débil; Kₙ → 2πδ; Σ e^{inx} = 2πδ', 'principal', 'Strauss usa el núcleo (de Dirichlet) 1 + 2Σcos nθ, la misma función que Dₙ aquí, con ∫_{−π}^{π} sin el 1/2π.'), OS('§4.6 y §4.9', '165–168, 177', 'límites de distribuciones y aproximaciones de δ', 'complementaria', OSDIF)] },
+      refs: [STR(['§12.1', 'ejemplos 4, 5 y 9'], '333–336', 'convergencia débil; Kₙ → 2πδ; Σ e^{inx} = 2πδ', 'principal', 'Strauss usa el núcleo (de Dirichlet) 1 + 2Σcos nθ, la misma función que Dₙ aquí, con ∫_{−π}^{π} sin el 1/2π.'), OS('§4.6 y §4.9', '165–168, 177', 'límites de distribuciones y aproximaciones de δ', 'complementaria', OSDIF)] },
     { id: 'dist-xT', kind: 'lema', name: 'Si ξT = 0, entonces T = cδ', provenance: 'laboratorio', statement: 'Si $T\\in\\mathcal S\'$ y $\\xi T=0$, entonces $T=c\\,\\delta$ para alguna constante $c$.', hypotheses: ['$T$ temperada'], conclusion: '$T=c\\delta$', uses: ['dist-def', 'd-taylor'],
       proof: { goal: 'Ver que $T$ sólo depende de $\\varphi(0)$.', strategy: 'Toda función de prueba que se anula en $0$ es $\\xi$ por otra función de prueba.',
         steps: [
@@ -115,7 +116,7 @@ export const DISTRIBUCIONES: Unit = {
           { claim: '$\\operatorname{sgn}\'=2\\delta$, luego $2\\pi i\\xi\\,\\widehat{\\operatorname{sgn}}=2$. Como $\\xi\\cdot\\mathrm{p.v.}\\frac1\\xi=1$, la diferencia $\\widehat{\\operatorname{sgn}}-\\frac1{\\pi i}\\mathrm{p.v.}\\frac1\\xi$ cumple $\\xi S=0$, luego $S=c\\delta$.', justification: 'Saltos y lema anterior.', uses: ['dist-saltos', 'dist-xT'] },
           { claim: '$\\operatorname{sgn}$ es impar, luego su transformada es impar; $\\mathrm{p.v.}\\frac1\\xi$ es impar y $\\delta$ es par: $c=0$. Finalmente $H=\\frac12(1+\\operatorname{sgn})$.', justification: 'Paridad (la transformada conmuta con $x\\mapsto-x$).' },
         ], conclusion: 'Coincide con la tabla de Strauss en su convención: $\\hat H(k)=\\pi\\delta(k)+\\frac1{ik}$. Es la transformada de Hilbert (bloque XI) en germen: multiplicar por $-i\\operatorname{sgn}\\xi$.' },
-      refs: [STR('§12.3, tabla (5)–(10)', '345', 'transformadas de δ, pulso, exponencial, Heaviside, signo y constante', 'principal', STRDIF), OS('§4.7 (Fδ = 1, F1 = δ), §4.12 y §4.21 (1/x como valor principal)', '170–171, 179–182, 209–210', 'Fδ = 1, F1 = δ; transformada del signo y valor principal', 'complementaria', OSDIF)] },
+      refs: [STR(['§12.3', 'tabla (5)–(10)'], '345', 'transformadas de δ, pulso, exponencial, Heaviside, signo y constante', 'principal', STRDIF), OS('§4.7 (Fδ = 1, F1 = δ), §4.12 y §4.21 (1/x como valor principal)', '170–171, 179–182, 209–210', 'Fδ = 1, F1 = δ; transformada del signo y valor principal', 'complementaria', OSDIF)] },
     { id: 'dist-poisson', convention: 'ordinaria', kind: 'teorema', name: 'Peine de Dirac y fórmula de Poisson', provenance: 'libro', statement: 'Sea $Ш=\\sum_{n\\in\\mathbb Z}\\delta_n$ (temperada). Entonces $\\hat Ш=Ш$, es decir, $\\sum_n\\hat\\varphi(n)=\\sum_n\\varphi(n)$ para toda $\\varphi\\in\\mathcal S$ (fórmula de sumación de Poisson).', hypotheses: ['$\\varphi\\in\\mathcal S$'], conclusion: '$\\hat Ш=Ш$', uses: ['dist-ft', 'nu-dini', 'dist-schwartz'],
       proof: { goal: 'Es la fórmula de Poisson leída como identidad de distribuciones.', strategy: 'Periodizar $\\varphi$ y comparar coeficientes de Fourier.',
         steps: [
@@ -123,7 +124,7 @@ export const DISTRIBUCIONES: Unit = {
           { claim: 'Sus coeficientes son $\\int_0^1F(x)e^{-2\\pi ikx}\\dd x=\\int_{\\mathbb R}\\varphi(x)e^{-2\\pi ikx}\\dd x=\\hat\\varphi(k)$.', justification: 'Intercambio serie–integral (convergencia uniforme) y pegado de los intervalos $[n,n+1]$.' },
           { claim: '$F$ es suave, así que su serie de Fourier converge en $x=0$: $\\sum_n\\varphi(n)=F(0)=\\sum_k\\hat\\varphi(k)$.', justification: 'Dini (o convergencia absoluta de los coeficientes).', uses: ['nu-dini'] },
         ], conclusion: 'Muestrear con período $1$ es multiplicar por $Ш$; en frecuencia, convolucionar con $\\hat Ш=Ш$, es decir, periodizar el espectro: es el aliasing de la unidad de DFT.' },
-      refs: [ST('cap. 5, teorema 3.1 (Poisson)', '154', 'Σf(x + n) = Σf̂(n)e^{2πinx} para f ∈ S(ℝ)'), OS('§5.2–5.3', '212–222', 'la distribución Ш (peine de Dirac) y su transformada', 'complementaria', OSDIF)] },
+      refs: [ST(['cap. 5', 'teorema 3.1 (Poisson)'], '154', 'Σf(x + n) = Σf̂(n)e^{2πinx} para f ∈ S(ℝ)'), OS('§5.2–5.3', '212–222', 'la distribución Ш (peine de Dirac) y su transformada', 'complementaria', OSDIF)] },
   ],
   examples: [
     { title: 'δ como límite de gaussianas', level: 1, statement: 'Verificar que $\\int K_\\varepsilon(x)e^{-x^2}\\dd x\\to1$ con $K_\\varepsilon(x)=\\frac{e^{-x^2/2\\varepsilon^2}}{\\varepsilon\\sqrt{2\\pi}}$.', solution: ['$\\int K_\\varepsilon e^{-x^2}=\\frac1{\\varepsilon\\sqrt{2\\pi}}\\int e^{-x^2(1+\\frac1{2\\varepsilon^2})}\\dd x=\\frac1{\\sqrt{1+2\\varepsilon^2}}\\to1=\\varphi(0)$.', 'Con $\\varepsilon=0{,}1$: $0{,}99015$ (el experimento lo reproduce).'], why: 'La delta es el límite de pulsos cada vez más estrechos con área $1$.' },
@@ -197,7 +198,7 @@ export const DISTRIBUCIONES: Unit = {
   refs: [
     STR('cap. 12, §12.1 y §12.3', '331–336, 343–345', 'distribuciones, convergencia débil, derivadas, transformadas', 'principal', STRDIF),
     OS('cap. 4', '137–215', 'distribuciones temperadas y su transformada, δ, derivadas, convolución, valor principal', 'principal', OSDIF),
-    ST('cap. 5, §1.3 y teorema 3.1', '134–135, 154', 'la clase de Schwartz y la fórmula de Poisson', 'complementaria'),
-    { book: 'marsden', where: '§8.7', covers: 'introducción a las distribuciones', verified: 'indice', role: 'complementaria' },
+    ST(['cap. 5, §1.3 y §3', 'teorema 3.1'], '134–135, 154', 'la clase de Schwartz y la fórmula de Poisson', 'complementaria'),
+    { book: 'marsden', section: '§8.7', covers: 'introducción a las distribuciones', verified: 'indice', role: 'complementaria' },
   ],
 };

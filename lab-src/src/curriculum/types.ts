@@ -34,7 +34,10 @@ export interface Ref {
   book: BookId | 'externa';
   /** Para fuentes externas: cita bibliográfica completa. */
   citation?: string;
-  where: string;           // capítulo/sección/teorema
+  /** Dónde está: capítulo, sección, apéndice. Falta si sólo se conoce el número del resultado. */
+  section?: string;
+  /** Qué se cita de ahí: teorema, definición, ecuación, ejemplo, ejercicio… Falta si se cita la sección entera. */
+  result?: string;
   page?: string;           // página impresa, sólo si se verificó
   verified: Verification;
   covers: string;          // qué se estudia ahí
@@ -51,6 +54,13 @@ export interface Ref {
   /** Diferencias de hipótesis, enfoque o notación respecto del laboratorio. */
   difference?: string;
 }
+
+/** Lugar de una cita en los ayudantes de las unidades: sólo la sección, o [sección, resultado]. */
+export type Lugar = string | [section: string, result: string];
+export const lugar = (l: Lugar): Pick<Ref, 'section' | 'result'> =>
+  typeof l === 'string' ? { section: l } : { ...(l[0] && { section: l[0] }), result: l[1] };
+/** «sección, resultado», para mostrar la cita en una línea. */
+export const refWhere = (r: Pick<Ref, 'section' | 'result'>): string => [r.section, r.result].filter(Boolean).join(', ');
 
 export type Block = 'I' | 'II' | 'III' | 'IV' | 'V' | 'VI' | 'VII' | 'VIII' | 'IX' | 'X' | 'XI';
 export const BLOCKS: Record<Block, string> = {

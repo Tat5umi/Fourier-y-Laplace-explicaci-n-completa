@@ -1,7 +1,8 @@
 import type { Unit, Ref } from '../types';
+import { lugar, type Lugar } from '../types';
 
-const ST = (where: string, page: string, covers: string, role: Ref['role'] = 'principal', difference?: string): Ref => ({ book: 'stein', where, page, covers, verified: 'texto', role, difference });
-const BR = (where: string, page: string, covers: string, role: Ref['role'] = 'principal', difference?: string): Ref => ({ book: 'brigham', where, page, covers, verified: 'indice', role, difference });
+const ST = (donde: Lugar, page: string, covers: string, role: Ref['role'] = 'principal', difference?: string): Ref => ({ book: 'stein', ...lugar(donde), page, covers, verified: 'texto', role, difference });
+const BR = (donde: Lugar, page: string, covers: string, role: Ref['role'] = 'principal', difference?: string): Ref => ({ book: 'brigham', ...lugar(donde), page, covers, verified: 'indice', role, difference });
 const NORM = 'Stein normaliza aₙ = (1/N)Σ F(k)e^{−2πikn/N} (con el 1/N en la transformada directa); aquí, como en numpy y en las páginas del laboratorio, X_k = Σ xₙe^{−2πikn/N} y el 1/N va en la inversa. Es el mismo resultado con X_k = N·a_k.';
 
 export const DFT: Unit = {
@@ -33,14 +34,14 @@ export const DFT: Unit = {
           { claim: 'Sea $z=e^{2\\pi i(k-l)/N}$, con $z^N=1$. Si $z=1$ (es decir, $k\\equiv l$), la suma vale $N$.', justification: 'Cada término es $1$.' },
           { claim: 'Si $z\\ne1$: $\\sum_{n=0}^{N-1}z^n=\\frac{1-z^N}{1-z}=0$.', justification: 'Suma geométrica finita.', uses: ['se-geometrica'] },
         ], conclusion: 'Son $N$ vectores ortogonales no nulos en un espacio de dimensión $N$: una base ortogonal. Ésa es toda la teoría.' },
-      refs: [ST('cap. 7, lema 1.1', '222', 'la familia {e₀, …, e_{N−1}} es ortogonal')] },
+      refs: [ST(['cap. 7', 'lema 1.1'], '222', 'la familia {e₀, …, e_{N−1}} es ortogonal')] },
     { id: 'dft-inversion', convention: 'dft', kind: 'teorema', name: 'Inversión y Parseval discretos', provenance: 'libro', statement: 'Para todo $x\\in\\mathbb C^N$: $x_n=\\frac1N\\sum_kX_ke^{2\\pi ikn/N}$ y $\\sum_n|x_n|^2=\\frac1N\\sum_k|X_k|^2$. Más generalmente, $\\sum_nx_n\\overline{y_n}=\\frac1N\\sum_kX_k\\overline{Y_k}$.', hypotheses: ['$x,y\\in\\mathbb C^N$'], conclusion: 'inversión y Parseval', uses: ['dft-ortogonal'],
       proof: { goal: 'Desarrollar $x$ en la base ortogonal $\\{e_k\\}$.', strategy: 'Los coeficientes en una base ortogonal son productos interiores divididos por la norma al cuadrado.',
         steps: [
           { claim: '$x=\\sum_kc_ke_k$ con $c_k=\\frac{\\langle x,e_k\\rangle}{\\|e_k\\|^2}=\\frac1N\\sum_nx_ne^{-2\\pi ikn/N}=\\frac{X_k}N$.', justification: 'Base ortogonal (lema).', uses: ['dft-ortogonal'] },
           { claim: '$\\|x\\|^2=\\sum_k|c_k|^2\\|e_k\\|^2=N\\sum_k\\frac{|X_k|^2}{N^2}=\\frac1N\\sum|X_k|^2$, y lo mismo para el producto interior.', justification: 'Pitágoras en dimensión finita.' },
         ], conclusion: 'En dimensión finita no hay nada que converja: la «completitud» es contar dimensiones. La matriz $\\frac1{\\sqrt N}(\\omega_N^{kn})$ es unitaria.' },
-      refs: [ST('cap. 7, teorema 1.2', '223', 'inversión y Parseval–Plancherel en ℤ(N)', 'principal', NORM), BR('cap. 6, §6.3', '97', 'transformada discreta inversa')] },
+      refs: [ST(['cap. 7', 'teorema 1.2'], '223', 'inversión y Parseval–Plancherel en ℤ(N)', 'principal', NORM), BR('cap. 6, §6.3', '97', 'transformada discreta inversa')] },
     { id: 'dft-convolucion', kind: 'teorema', name: 'Teorema de convolución circular', provenance: 'laboratorio', statement: 'Si $z=x\\circledast y$, entonces $Z_k=X_kY_k$ para todo $k$. La convolución **lineal** de dos sucesiones de longitudes $L$ y $M$ se obtiene así si se rellenan ambas con ceros hasta $N\\ge L+M-1$.', hypotheses: ['$x,y\\in\\mathbb C^N$, índices módulo $N$'], conclusion: '$\\widehat{x\\circledast y}=XY$', uses: ['dft-def', 'dft-ortogonal'],
       proof: { goal: 'Intercambiar dos sumas finitas.', strategy: 'Igual que en $\\mathbb R$, sin necesidad de Fubini.',
         steps: [
@@ -56,7 +57,7 @@ export const DFT: Unit = {
           { claim: '$\\frac{X_k}N=\\sum_m\\hat f(m)\\frac1N\\sum_ne^{2\\pi i(m-k)n/N}$.', justification: 'Sustituir e intercambiar la suma finita con la serie absolutamente convergente.' },
           { claim: 'La suma interior es $1$ si $m\\equiv k\\pmod N$ y $0$ si no: queda $\\sum_{m\\equiv k}\\hat f(m)=\\sum_j\\hat f(k+jN)$.', justification: 'Ortogonalidad discreta.', uses: ['dft-ortogonal'] },
         ], conclusion: 'Las frecuencias $k$ y $k\\pm N$ son indistinguibles en las muestras. Si $f$ tiene coeficientes $O(|m|^{-p})$, el error de aproximar $\\hat f(k)$ por $X_k/N$ es $O(N^{-p})$ para $|k|\\ll N$: muestrear funciones suaves da coeficientes casi exactos.' },
-      refs: [BR('cap. 6, §6.4', '98', 'relación entre la DFT y la transformada continua (aliasing, truncamiento, fuga)', 'principal', 'Brigham deriva la relación gráficamente para la transformada en ℝ; la fórmula exacta para funciones periódicas es del laboratorio.'), { book: 'osgood', where: '§6.1–6.3', covers: 'de lo continuo a lo discreto; dos mallas recíprocas', verified: 'indice', role: 'complementaria' }] },
+      refs: [BR('cap. 6, §6.4', '98', 'relación entre la DFT y la transformada continua (aliasing, truncamiento, fuga)', 'principal', 'Brigham deriva la relación gráficamente para la transformada en ℝ; la fórmula exacta para funciones periódicas es del laboratorio.'), { book: 'osgood', section: '§6.1–6.3', covers: 'de lo continuo a lo discreto; dos mallas recíprocas', verified: 'indice', role: 'complementaria' }] },
     { id: 'dft-fft', kind: 'teorema', name: 'La FFT: coste O(N log N)', provenance: 'libro', statement: 'Si $N=2^n$, la DFT se puede calcular con a lo sumo $\\frac N2\\log_2N$ multiplicaciones complejas por factores de giro (y $N\\log_2N$ sumas), frente a las $N^2$ de la definición. En términos de Stein: $\\#(N)=O(N\\log N)$.', hypotheses: ['$N$ potencia de $2$'], conclusion: 'coste $O(N\\log N)$', uses: ['dft-def'],
       proof: { goal: 'Partir la DFT de tamaño $N$ en dos de tamaño $N/2$.', strategy: 'Decimación en el tiempo: índices pares e impares.',
         steps: [
@@ -64,7 +65,7 @@ export const DFT: Unit = {
           { claim: 'Si $m(N)$ es el número de multiplicaciones: $m(N)=2m(N/2)+\\frac N2$, $m(1)=0$.', justification: 'Una multiplicación $\\omega_N^kO_k$ por cada $k<M$, reutilizada para $X_k$ y $X_{k+M}$.' },
           { claim: 'Por inducción, $m(2^n)=n2^{n-1}=\\frac N2\\log_2N$.', justification: '$2\\cdot(n-1)2^{n-2}+2^{n-1}=n2^{n-1}$.' },
         ], conclusion: 'Para $N=2^{20}$: $10^7$ productos frente a $10^{12}$. La FFT no cambia el resultado (es la misma DFT), sólo su coste; los errores de redondeo crecen como $O(\\log N)$, mejor que la definición.' },
-      refs: [ST('cap. 7, §1.3, teorema 1.3 y lema 1.4', '224–225', 'FFT con #(2M) ≤ 2#(M) + 8M', 'principal', 'Stein cuenta todas las operaciones (incluidas las potencias de ω); aquí se cuentan sólo las multiplicaciones por factores de giro.'), BR('cap. 8', '131–166', 'FFT: formulación matricial, grafo de flujo, programas y desarrollo teórico'), { book: 'oppenheim', where: 'cap. 5, §5.1', page: '358–366', covers: 'transformada de Fourier en tiempo discreto (DTFT), el análogo de frecuencia continua', verified: 'texto', role: 'complementaria' }] },
+      refs: [ST(['cap. 7, §1.3', 'teorema 1.3 y lema 1.4'], '224–225', 'FFT con #(2M) ≤ 2#(M) + 8M', 'principal', 'Stein cuenta todas las operaciones (incluidas las potencias de ω); aquí se cuentan sólo las multiplicaciones por factores de giro.'), BR('cap. 8', '131–166', 'FFT: formulación matricial, grafo de flujo, programas y desarrollo teórico'), { book: 'oppenheim', section: 'cap. 5, §5.1', page: '358–366', covers: 'transformada de Fourier en tiempo discreto (DTFT), el análogo de frecuencia continua', verified: 'texto', role: 'complementaria' }] },
   ],
   examples: [
     { title: 'Impulso y constante', level: 1, statement: 'Calcular la DFT de $\\delta=(1,0,0,0)$ y de $(1,1,1,1)$.', solution: ['$X_k=\\sum x_n\\omega^{kn}=1$ para todo $k$: el impulso tiene espectro plano.', 'Para la constante, $X_k=\\sum_n\\omega^{kn}=4\\delta_{k0}$ (ortogonalidad): toda la energía en $k=0$.', 'Parseval: $1=\\frac14\\cdot4$ y $4=\\frac14\\cdot16$.'], why: 'Dualidad impulso ↔ constante.' },
@@ -138,6 +139,6 @@ export const DFT: Unit = {
   refs: [
     ST('cap. 7, §1', '218–226', 'análisis de Fourier en ℤ(N), inversión, Parseval y FFT', 'principal', NORM),
     BR('caps. 6–8 y 10', '89–166, 204', 'DFT, convolución discreta, FFT y convolución por FFT'),
-    { book: 'osgood', where: 'cap. 6', covers: 'la DFT y sus propiedades', verified: 'indice', role: 'complementaria' },
+    { book: 'osgood', section: 'cap. 6', covers: 'la DFT y sus propiedades', verified: 'indice', role: 'complementaria' },
   ],
 };

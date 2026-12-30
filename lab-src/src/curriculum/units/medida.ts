@@ -1,6 +1,7 @@
 import type { Unit, Ref } from '../types';
+import { lugar, type Lugar } from '../types';
 
-const AM = (where: string, page: string, covers: string, role: Ref['role'] = 'principal', difference?: string): Ref => ({ book: 'apostol_am', where, page, covers, verified: 'texto', role, difference });
+const AM = (donde: Lugar, page: string, covers: string, role: Ref['role'] = 'principal', difference?: string): Ref => ({ book: 'apostol_am', ...lugar(donde), page, covers, verified: 'texto', role, difference });
 const SIGMA = 'Apostol no construye una medida sobre una σ-álgebra antes de la integral: define «medida cero» con recubrimientos, construye la integral (cap. 10) y sólo después define la medida de un conjunto como la integral de su función característica. El enfoque de Carathéodory (medida exterior, σ-álgebras) es el de Folland, cap. 1, que no está en la biblioteca: referencia externa no verificada.';
 
 export const MEDIDA: Unit = {
@@ -23,10 +24,10 @@ export const MEDIDA: Unit = {
   definitions: [
     { id: 'mz-cero', name: 'Conjunto de medida cero; casi en todo punto', statement: '$S\\subseteq\\mathbb R$ tiene **medida cero** si para cada $\\varepsilon>0$ existe una colección numerable de intervalos abiertos $(a_k,b_k)$ que recubre $S$ con $\\sum_k(b_k-a_k)<\\varepsilon$. Una propiedad vale **casi en todo punto** (c.t.p.) de $I$ si vale en todo $I$ salvo un conjunto de medida cero.',
       interpretation: ['Se permiten infinitos intervalos, pero la suma de sus longitudes debe poder hacerse arbitrariamente pequeña.', 'Apostol escribe «casi en todo» (c.e.t.).'],
-      refs: [AM('§7.26, definición 7.43', '206', 'conjuntos de medida cero')] },
+      refs: [AM(['§7.26', 'definición 7.43'], '206', 'conjuntos de medida cero')] },
     { id: 'mz-oscilacion', name: 'Oscilación', statement: 'Para $f$ acotada en $[a,b]$ y $T\\subseteq[a,b]$: $\\Omega_f(T)=\\sup\\{f(x)-f(y):x,y\\in T\\}$. La **oscilación de $f$ en $x$** es $\\omega_f(x)=\\lim_{h\\to0^+}\\Omega_f\\big((x-h,x+h)\\cap[a,b]\\big)$.',
       interpretation: ['El límite existe porque $\\Omega_f$ crece con el conjunto.', '$\\omega_f(x)=0$ si y sólo si $f$ es continua en $x$. En un salto de altura $s$, $\\omega_f(x)\\ge s$.', '$M_k-m_k=\\Omega_f([x_{k-1},x_k])$: las sumas de Darboux miden oscilaciones.'],
-      refs: [AM('§7.26, definición 7.45', '207', 'oscilación en un conjunto y en un punto')] },
+      refs: [AM(['§7.26', 'definición 7.45'], '207', 'oscilación en un conjunto y en un punto')] },
   ],
   theorems: [
     { id: 'mz-union', kind: 'teorema', name: 'Unión numerable de conjuntos de medida cero', provenance: 'libro', statement: 'Si $F_1,F_2,\\dots$ tienen medida cero, $\\bigcup_kF_k$ tiene medida cero. En particular, todo conjunto numerable (como $\\mathbb Q$) tiene medida cero.', hypotheses: ['cada $F_k$ de medida cero'], conclusion: 'la unión tiene medida cero', uses: ['mz-cero', 'se-geometrica'],
@@ -36,7 +37,7 @@ export const MEDIDA: Unit = {
           { claim: 'La unión de todos esos recubrimientos es numerable, recubre $\\bigcup F_k$, y la suma de longitudes es $<\\sum_k\\frac\\varepsilon{2^k}=\\varepsilon$.', justification: 'Unión numerable de conjuntos numerables; serie geométrica (los términos positivos se pueden sumar en cualquier orden).', uses: ['se-geometrica', 'se-reord-abs'] },
           { claim: 'Un punto tiene medida cero (un intervalo de longitud $\\varepsilon/2$ lo cubre); luego todo numerable la tiene.', justification: 'Caso particular.' },
         ], conclusion: 'El experimento lo hace con $\\mathbb Q\\cap[0,1]$: el racional $k$-ésimo recibe un intervalo de longitud $\\varepsilon/2^k$.' },
-      refs: [AM('§7.26, teorema 7.44', '207', 'uniones numerables; ℚ tiene medida cero')] },
+      refs: [AM(['§7.26', 'teorema 7.44'], '207', 'uniones numerables; ℚ tiene medida cero')] },
     { id: 'mz-intervalo', kind: 'proposicion', name: 'Un intervalo no degenerado no tiene medida cero', provenance: 'laboratorio', statement: 'Si $a<b$, todo recubrimiento de $[a,b]$ por intervalos abiertos $(a_k,b_k)$ cumple $\\sum_k(b_k-a_k)>b-a$. Por tanto $[a,b]$ no tiene medida cero.', hypotheses: ['$a<b$'], conclusion: '$\\sum(b_k-a_k)>b-a$', uses: ['k-intervalo'],
       proof: { goal: 'Reducir a un recubrimiento finito y comparar longitudes.', strategy: 'Heine–Borel da un subrecubrimiento finito; para finitos intervalos que cubren $[a,b]$, se encadenan de izquierda a derecha.',
         steps: [
@@ -52,7 +53,7 @@ export const MEDIDA: Unit = {
           { claim: 'Agrandando cada uno a un abierto de longitud $2\\cdot3^{-n}$, se cubre $C$ con longitud total $2(2/3)^n$, que es $<\\varepsilon$ para $n$ grande.', justification: '$(2/3)^n\\to0$.' },
           { claim: '$C$ no es numerable: sus puntos son los $\\sum d_k3^{-k}$ con $d_k\\in\\{0,2\\}$, y la aplicación $\\sum d_k3^{-k}\\mapsto\\sum\\frac{d_k}2 2^{-k}$ es sobreyectiva sobre $[0,1]$.', justification: 'Desarrollo ternario; $[0,1]$ no es numerable.', hintConcept: 'Escribe en base 3 los puntos que nunca caen en un tercio central.' },
         ], conclusion: 'Ser «pequeño» en medida no es lo mismo que ser pequeño en cardinalidad. $\\mathbf 1_C$ es discontinua exactamente en $C$, de medida cero: es integrable Riemann con integral $0$.' },
-      refs: [AM('§7.26 (ejemplos tras el teorema 7.44; ejercicio 7.32)', '207', 'existen conjuntos no numerables de medida cero', 'complementaria', 'Apostol remite el conjunto de Cantor a un ejercicio; la prueba es del laboratorio.')] },
+      refs: [AM(['§7.26', 'ejemplos tras el teorema 7.44; ejercicio 7.32'], '207', 'existen conjuntos no numerables de medida cero', 'complementaria', 'Apostol remite el conjunto de Cantor a un ejercicio; la prueba es del laboratorio.')] },
     { id: 'mz-osc-uniforme', kind: 'lema', name: 'Oscilación pequeña en todo punto ⇒ pequeña en intervalos cortos', provenance: 'libro', statement: 'Si $\\omega_f(x)<\\varepsilon$ para todo $x$ de un intervalo cerrado $K$, existe $\\delta>0$ tal que $\\Omega_f(T)<\\varepsilon$ para todo subintervalo cerrado $T\\subseteq K$ de longitud $<\\delta$.', hypotheses: ['$f$ acotada', '$\\omega_f<\\varepsilon$ en $K$ compacto'], conclusion: 'existe $\\delta$ uniforme', uses: ['mz-oscilacion', 'k-intervalo'],
       proof: { goal: 'Volver uniforme una condición puntual con compacidad (como en Heine).', strategy: 'Bolas de radio $\\delta_x$ alrededor de cada punto, mitad de radio para el recubrimiento, subrecubrimiento finito.',
         steps: [
@@ -60,7 +61,7 @@ export const MEDIDA: Unit = {
           { claim: 'Las bolas $B(x;\\delta_x/2)$ recubren $K$; finitas de ellas lo cubren. Sea $\\delta$ el menor de esos radios $\\delta_{x_i}/2$.', justification: 'Compacidad de $K$.', uses: ['k-intervalo'] },
           { claim: 'Si $T$ tiene longitud $<\\delta$, corta a alguna $B(x_i;\\delta_{x_i}/2)$ y queda dentro de $B(x_i;\\delta_{x_i})$, donde la oscilación es $<\\varepsilon$.', justification: 'Desigualdad triangular: un punto de $T$ está a menos de $\\delta_{x_i}/2$ de $x_i$ y $T$ mide menos de $\\delta\\le\\delta_{x_i}/2$.', hintTech: 'El truco de la mitad del radio es el mismo de la prueba de Heine con recubrimientos.' },
         ], conclusion: 'Con $\\varepsilon$ fijo, el δ sólo depende de $\\varepsilon$: ésa es la uniformidad que necesita una partición.' },
-      refs: [AM('§7.26, teorema 7.46', '208', 'oscilación y subintervalos cortos'), AM('§7.26, teorema 7.47', '208', 'Jε = {ω_f ≥ ε} es cerrado', 'complementaria')] },
+      refs: [AM(['§7.26', 'teorema 7.46'], '208', 'oscilación y subintervalos cortos'), AM(['§7.26', 'teorema 7.47'], '208', 'Jε = {ω_f ≥ ε} es cerrado', 'complementaria')] },
     { id: 'mz-cerrado', kind: 'lema', name: 'Los puntos de oscilación grande forman un cerrado', provenance: 'libro', statement: 'Sea $f$ acotada en $[a,b]$ y $\\varepsilon>0$. El conjunto $J_\\varepsilon=\\{x\\in[a,b]:\\omega_f(x)\\ge\\varepsilon\\}$ es cerrado (y, por estar en $[a,b]$, compacto).', hypotheses: ['$f$ acotada en $[a,b]$', '$\\varepsilon>0$'], conclusion: '$J_\\varepsilon$ es cerrado', uses: ['mz-oscilacion'],
       proof: { goal: 'Probar que el complemento $[a,b]\\setminus J_\\varepsilon$ es abierto relativo a $[a,b]$.', strategy: 'Si la oscilación en $x$ es menor que $\\varepsilon$, ya lo es en un entorno entero de $x$, y ese entorno contiene un entorno de cada uno de sus puntos.',
         steps: [
@@ -68,7 +69,7 @@ export const MEDIDA: Unit = {
           { claim: 'Para $y\\in(x-h,x+h)\\cap[a,b]$, sea $r=h-|y-x|>0$. Entonces $(y-r,y+r)\\subseteq(x-h,x+h)$ y $\\omega_f(y)\\le\\Omega_f\\big((y-r,y+r)\\cap[a,b]\\big)\\le\\Omega_f\\big((x-h,x+h)\\cap[a,b]\\big)<\\varepsilon$.', justification: 'Desigualdad triangular; $\\Omega_f$ crece con el conjunto y $\\omega_f(y)$ es el ínfimo de esas oscilaciones.', hintTech: 'Es la misma idea que muestra que una bola abierta es un conjunto abierto.' },
           { claim: 'Así $(x-h,x+h)\\cap[a,b]$ no corta a $J_\\varepsilon$: el complemento es abierto en $[a,b]$ y $J_\\varepsilon$ es cerrado; acotado y cerrado, es compacto.', justification: 'Definición de abierto relativo; Heine–Borel.', uses: ['k-cerrado-sub'] },
         ], conclusion: 'En otras palabras, $\\omega_f$ es semicontinua superiormente. La desigualdad no estricta es esencial: $\\{\\omega_f>\\varepsilon\\}$ no tiene por qué ser cerrado (en $[0,1]$, con $f(1/n)=\\varepsilon+\\frac1n$ y $f=0$ en el resto, $\\omega_f(1/n)=\\varepsilon+\\frac1n>\\varepsilon$ pero $\\omega_f(0)=\\varepsilon$).' },
-      refs: [AM('§7.26, teorema 7.47', '208', 'Jε = {ω_f ≥ ε} es cerrado', 'principal', 'Apostol argumenta con un punto de acumulación; aquí se prueba que el complemento es abierto, que es equivalente.')] },
+      refs: [AM(['§7.26', 'teorema 7.47'], '208', 'Jε = {ω_f ≥ ε} es cerrado', 'principal', 'Apostol argumenta con un punto de acumulación; aquí se prueba que el complemento es abierto, que es equivalente.')] },
     { id: 'mz-criterio', kind: 'teorema', name: 'Criterio de Lebesgue para la integrabilidad de Riemann', provenance: 'libro', logic: 'condición necesaria y suficiente', statement: 'Sea $f$ acotada en $[a,b]$ y $D$ el conjunto de sus discontinuidades. Entonces $f\\in\\mathcal R[a,b]$ si y sólo si $D$ tiene medida cero.', hypotheses: ['$f$ acotada en $[a,b]$'], conclusion: '$f$ integrable Riemann ⇔ $D$ de medida cero', uses: ['mz-oscilacion', 'mz-cerrado', 'mz-union', 'mz-osc-uniforme', 'ri-condicion', 'k-cerrado-sub'],
       proof: { goal: 'Relacionar el hueco $U-L$ con la «cantidad» de puntos de oscilación grande.', strategy: 'Escribir $D=\\bigcup_nJ_{1/n}$ con $J_\\varepsilon=\\{x:\\omega_f(x)\\ge\\varepsilon\\}$. (⇒): los subintervalos que tocan $J_{1/n}$ aportan al menos $\\frac1n$ por unidad de longitud a $U-L$. (⇐): $J_\\varepsilon$ es compacto de medida cero; se aísla en finitos intervalos cortos y en el resto se usa el lema.',
         steps: [
@@ -79,7 +80,7 @@ export const MEDIDA: Unit = {
           { claim: 'El complemento en $[a,b]$ de esos intervalos es una unión finita de intervalos cerrados $K_j$ donde $\\omega_f<\\varepsilon$; por el lema hay $\\delta$ con oscilación $<\\varepsilon$ en sus subintervalos de longitud $<\\delta$.', justification: 'Lema de oscilación uniforme.', uses: ['mz-osc-uniforme'] },
           { claim: 'Con una partición que incluya los extremos de los intervalos excluidos y subdivida los $K_j$ en trozos de longitud $<\\delta$: $U-L<2B\\varepsilon+\\varepsilon(b-a)$. Por la condición de Riemann, $f$ es integrable.', justification: 'Sumar las dos contribuciones.', uses: ['ri-condicion'] },
         ], conclusion: 'Explica todos los ejemplos: monótonas (discontinuidades numerables), Thomae (discontinua en $\\mathbb Q$), $\\mathbf 1_C$ (discontinua en Cantor) son integrables; Dirichlet (discontinua en $[0,1]$) no.' },
-      refs: [AM('§7.26, teorema 7.48 (criterio de Lebesgue)', '208', 'criterio de integrabilidad de Riemann', 'principal', 'Apostol lo prueba en el marco de Riemann–Stieltjes con α(x) = x; la prueba aquí sigue el mismo esquema con los conjuntos Jε.'), { book: 'externa', citation: 'G. B. Folland, Real Analysis, 2.ª ed., Wiley 1999', where: 'cap. 1', covers: 'medida exterior de Lebesgue, σ-álgebras, conjuntos medibles (Carathéodory)', verified: 'externa', role: 'complementaria', difference: SIGMA }] },
+      refs: [AM(['§7.26', 'teorema 7.48 (criterio de Lebesgue)'], '208', 'criterio de integrabilidad de Riemann', 'principal', 'Apostol lo prueba en el marco de Riemann–Stieltjes con α(x) = x; la prueba aquí sigue el mismo esquema con los conjuntos Jε.'), { book: 'externa', citation: 'G. B. Folland, Real Analysis, 2.ª ed., Wiley 1999', section: 'cap. 1', covers: 'medida exterior de Lebesgue, σ-álgebras, conjuntos medibles (Carathéodory)', verified: 'externa', role: 'complementaria', difference: SIGMA }] },
   ],
   examples: [
     { title: 'Conjuntos de medida cero', level: 1, statement: '¿Tienen medida cero $\\{1,\\frac12,\\frac13,\\dots\\}$, $\\mathbb Z$, $\\mathbb Q$, $[0,\\frac1{10}]$ y $\\mathbb R\\setminus\\mathbb Q$?', solution: ['Los tres primeros son numerables: sí.', '$[0,\\frac1{10}]$ es un intervalo no degenerado: no.', 'Los irracionales: no; si lo tuvieran, $\\mathbb R=\\mathbb Q\\cup(\\mathbb R\\setminus\\mathbb Q)$ tendría medida cero.'], why: 'Numerable ⇒ medida cero; contener un intervalo ⇒ no.' },
@@ -154,7 +155,7 @@ export const MEDIDA: Unit = {
     '**Series de Fourier:** el teorema de Carleson (1966) dice que la serie de Fourier de $f\\in L^2$ converge **casi en todo punto**; Kolmogórov dio una $f\\in L^1$ cuya serie diverge en todo punto.',
   ],
   refs: [
-    AM('cap. 7, §7.26 (definiciones 7.43, 7.45; teoremas 7.44, 7.46–7.48)', '206–208', 'medida cero, oscilación, criterio de Lebesgue', 'principal', 'Marco de Riemann–Stieltjes con α(x) = x.'),
-    { book: 'externa', citation: 'G. B. Folland, Real Analysis, 2.ª ed., Wiley 1999', where: 'cap. 1', covers: 'medida de Lebesgue con σ-álgebras', verified: 'externa', role: 'complementaria', difference: SIGMA },
+    AM(['cap. 7, §7.26', 'definiciones 7.43, 7.45; teoremas 7.44, 7.46–7.48'], '206–208', 'medida cero, oscilación, criterio de Lebesgue', 'principal', 'Marco de Riemann–Stieltjes con α(x) = x.'),
+    { book: 'externa', citation: 'G. B. Folland, Real Analysis, 2.ª ed., Wiley 1999', section: 'cap. 1', covers: 'medida de Lebesgue con σ-álgebras', verified: 'externa', role: 'complementaria', difference: SIGMA },
   ],
 };

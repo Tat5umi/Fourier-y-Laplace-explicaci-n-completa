@@ -1,7 +1,8 @@
 import type { Unit, Ref } from '../types';
+import { lugar, type Lugar } from '../types';
 
-const SC = (where: string, page: string, covers: string, role: Ref['role'] = 'principal', difference?: string): Ref => ({ book: 'schiff', where, page, covers, verified: 'texto', role, difference });
-const OG = (where: string, page: string, covers: string, role: Ref['role'] = 'complementaria', difference?: string): Ref => ({ book: 'ogata', where, page, covers, verified: 'texto', role, difference });
+const SC = (donde: Lugar, page: string, covers: string, role: Ref['role'] = 'principal', difference?: string): Ref => ({ book: 'schiff', ...lugar(donde), page, covers, verified: 'texto', role, difference });
+const OG = (donde: Lugar, page: string, covers: string, role: Ref['role'] = 'complementaria', difference?: string): Ref => ({ book: 'ogata', ...lugar(donde), page, covers, verified: 'texto', role, difference });
 
 export const LAPLACE_EDO: Unit = {
   id: 'laplace_edo', concept: 'laplace_edo', block: 'IX', title: 'Laplace aplicada a EDO: función de transferencia y estabilidad',
@@ -35,7 +36,7 @@ export const LAPLACE_EDO: Unit = {
           { claim: '$\\mathcal L[y^{(k)}]=s^kY-\\sum_{j<k}s^{k-1-j}y^{(j)}(0)$ para $\\operatorname{Re}s$ grande; sumando con los coeficientes se obtiene $QY=U+P_0$.', justification: 'Regla de la derivada.', uses: ['ld-reglas'] },
           { claim: 'Con datos nulos, $Y=HU$ y, como $h$ y $u$ tienen transformadas absolutamente convergentes, $y=h*u$ por unicidad de la transformada.', justification: 'Teorema de convolución y Lerch.', uses: ['lp-convolucion'] },
         ], conclusion: 'El paso «transformar ambos lados» es legítimo para toda entrada de orden exponencial.' },
-      refs: [SC('§2.4 y §2.3, teorema 2.12', '57, 59–71', 'transformada de derivadas de orden n y resolución de EDO con coeficientes constantes', 'principal', 'Schiff supone de antemano que la solución y sus derivadas son de orden exponencial; aquí se prueba con Grönwall.')] },
+      refs: [SC(['§2.4 y §2.3', 'teorema 2.12'], '57, 59–71', 'transformada de derivadas de orden n y resolución de EDO con coeficientes constantes', 'principal', 'Schiff supone de antemano que la solución y sus derivadas son de orden exponencial; aquí se prueba con Grönwall.')] },
     { id: 'le-bibo', kind: 'teorema', name: 'Estabilidad BIBO ⇔ h ∈ L¹ ⇔ polos en Re s < 0', provenance: 'laboratorio', statement: 'Para $H=P/Q$ racional **estrictamente** propia ($\\operatorname{grad}P<\\operatorname{grad}Q$, sin factores comunes): (i) el sistema $y=h*u$ es BIBO-estable si y sólo si $h\\in L^1(0,\\infty)$, y entonces $\\|y\\|_\\infty\\le\\|h\\|_1\\|u\\|_\\infty$; (ii) $h\\in L^1$ si y sólo si todos los polos de $H$ tienen parte real negativa. Si $\\operatorname{grad}P=\\operatorname{grad}Q$, entonces $H=c+H_0$ con $H_0$ estrictamente propia y $h=c\\,\\delta+h_0$: el sistema es BIBO-estable si y sólo si $h_0\\in L^1$, es decir, si y sólo si los polos de $H$ tienen parte real negativa (pero $h\\notin L^1$ como función).', hypotheses: ['$H$ racional estrictamente propia, irreducible (el caso de grados iguales se reduce a éste)'], conclusion: 'BIBO ⇔ polos en el semiplano izquierdo', uses: ['le-metodo', 'br-residuos', 'ld-analitica', 'la-ceros', 'lp-delta'],
       proof: { goal: 'Dos equivalencias.', strategy: 'Cota de la convolución y una entrada adversaria; luego la forma $h=\\sum p_\\lambda e^{\\lambda t}$.',
         steps: [

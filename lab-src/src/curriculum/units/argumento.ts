@@ -1,7 +1,8 @@
 import type { Unit, Ref } from '../types';
+import { lugar, type Lugar } from '../types';
 
-const AM = (where: string, page: string, covers: string, role: Ref['role'] = 'principal', difference?: string): Ref => ({ book: 'apostol_am', where, page, covers, verified: 'texto', role, difference });
-const CH = (where: string, page: string, covers: string, role: Ref['role'] = 'principal', difference?: string): Ref => ({ book: 'churchill', where, page, covers, verified: 'texto', role, difference });
+const AM = (donde: Lugar, page: string, covers: string, role: Ref['role'] = 'principal', difference?: string): Ref => ({ book: 'apostol_am', ...lugar(donde), page, covers, verified: 'texto', role, difference });
+const CH = (donde: Lugar, page: string, covers: string, role: Ref['role'] = 'principal', difference?: string): Ref => ({ book: 'churchill', ...lugar(donde), page, covers, verified: 'texto', role, difference });
 
 export const ARGUMENTO: Unit = {
   id: 'argumento', concept: 'argumento', block: 'VIII', title: 'Principio del argumento y Rouché',
@@ -39,7 +40,7 @@ export const ARGUMENTO: Unit = {
           { claim: 'Por el teorema de los residuos y el lema: $\\frac1{2\\pi i}\\oint\\frac{f\'}f=\\sum n(\\gamma,a)k_a-\\sum n(\\gamma,b)m_b$.', justification: 'Teorema de los residuos.', uses: ['re-teorema', 'ar-residuos-logder'] },
           { claim: 'Con $\\Gamma=f\\circ\\gamma$: $\\oint_\\Gamma\\frac{\\dd w}w=\\int_a^b\\frac{f\'(\\gamma(t))\\gamma\'(t)}{f(\\gamma(t))}\\dd t=\\oint_\\gamma\\frac{f\'}f$, luego es $2\\pi i\\,n(\\Gamma,0)$.', justification: 'Definición del índice.', uses: ['ca-indice'] },
         ], conclusion: 'Contar ceros dentro de una región = contar vueltas de una curva: es lo que muestra el experimento.' },
-      refs: [AM('§16.23, teorema 16.35', '561', 'número de ceros y de polos en una región'), CH('cap. 7, §63', '230–231', 'residuos logarítmicos', 'complementaria')] },
+      refs: [AM(['§16.23', 'teorema 16.35'], '561', 'número de ceros y de polos en una región'), CH('cap. 7, §63', '230–231', 'residuos logarítmicos', 'complementaria')] },
     { id: 'ar-rouche', kind: 'teorema', name: 'Teorema de Rouché', provenance: 'libro', statement: 'Sean $f,g$ analíticas dentro y sobre un contorno cerrado simple $C$, con $|g(z)|<|f(z)|$ en $C$. Entonces $f$ y $f+g$ tienen el mismo número de ceros dentro de $C$ (con multiplicidad).', hypotheses: ['$|g|<|f|$ sobre $C$'], conclusion: '$N(f+g)=N(f)$', uses: ['ar-principio', 'ca-indice'],
       proof: { goal: 'Escribir $f+g=f\\,(1+\\frac gf)$ y ver que el segundo factor no da vueltas alrededor de $0$.', strategy: 'La imagen de $C$ por $1+\\frac gf$ está en el disco $|w-1|<1$, que no contiene a $0$.',
         steps: [
@@ -55,7 +56,7 @@ export const ARGUMENTO: Unit = {
           { claim: 'Sea $R=1+M$ con $M=\\max_{k<n}\\left|\\frac{a_k}{a_n}\\right|$. En $|z|=R$: $|g(z)|\\le|a_n|M\\sum_{k<n}R^k<|a_n|M\\frac{R^n}{R-1}=|a_n|R^n=|f(z)|$.', justification: 'Suma geométrica.' },
           { claim: 'Por Rouché, $p=f+g$ tiene en $|z|<R$ tantos ceros como $a_nz^n$: exactamente $n$. Fuera no hay, porque la misma desigualdad vale para $|z|\\ge R$.', justification: 'Rouché.', uses: ['ar-rouche'] },
         ], conclusion: 'Mejora la versión por Liouville: no sólo existe una raíz, sino que hay $n$ y se acota su tamaño.' },
-      refs: [CH('cap. 7, §63, ejercicio 7', '233', 'todo polinomio de grado n tiene exactamente n ceros (por Rouché)', 'principal', 'Churchill lo propone como ejercicio; la cota explícita del radio es del laboratorio.')] },
+      refs: [CH(['cap. 7, §63', 'ejercicio 7'], '233', 'todo polinomio de grado n tiene exactamente n ceros (por Rouché)', 'principal', 'Churchill lo propone como ejercicio; la cota explícita del radio es del laboratorio.')] },
     { id: 'ar-abierta', kind: 'teorema', name: 'Teorema de la aplicación abierta', provenance: 'libro', statement: 'Si $f$ es analítica y no constante en una región $S$, $f(A)$ es abierto para todo abierto $A\\subseteq S$. Más precisamente, si $f(a)=b$ con multiplicidad $k$, todo $w$ cercano a $b$ tiene exactamente $k$ preimágenes cerca de $a$.', hypotheses: ['$f$ analítica no constante en una región'], conclusion: '$f$ abierta', uses: ['ar-rouche', 'la-ceros'],
       proof: { goal: 'Aplicar Rouché a $f-b$ frente a la constante $b-w$.', strategy: 'Los ceros de $f-b$ son aislados.',
         steps: [
@@ -63,7 +64,7 @@ export const ARGUMENTO: Unit = {
           { claim: 'Si $|w-b|<\\delta$, en $|z-a|=r$: $|b-w|<|f-b|$. Por Rouché, $f-w=(f-b)+(b-w)$ tiene en $B(a;r)$ tantos ceros como $f-b$: $k\\ge1$.', justification: 'Rouché.', uses: ['ar-rouche'] },
           { claim: 'Así $B(b;\\delta)\\subseteq f(B(a;r))$: la imagen contiene un disco alrededor de cada uno de sus puntos.', justification: 'Paso 2.' },
         ], conclusion: 'Consecuencia inmediata: el módulo máximo (un punto interior de $f(S)$ no puede tener módulo máximo).' },
-      refs: [AM('§16.18, teorema 16.30', '553', 'teorema de la aplicación abierta', 'principal', 'Apostol lo prueba con el principio del módulo mínimo; aquí se usa Rouché, que además da el número de preimágenes.')] },
+      refs: [AM(['§16.18', 'teorema 16.30'], '553', 'teorema de la aplicación abierta', 'principal', 'Apostol lo prueba con el principio del módulo mínimo; aquí se usa Rouché, que además da el número de preimágenes.')] },
     { id: 'ar-nyquist', kind: 'teorema', name: 'Criterio de estabilidad de Nyquist', provenance: 'laboratorio', statement: 'Sea $L(s)=\\frac{P(s)}{Q(s)}$ racional con $\\deg P\\le\\deg Q$, sin polos en el eje imaginario, con $P_+$ polos en $\\operatorname{Re}s>0$. Si la curva $\\omega\\mapsto L(i\\omega)$, $\\omega$ de $-\\infty$ a $\\infty$, no pasa por $-1$ y da $N_{-1}$ vueltas en sentido **antihorario** alrededor de $-1$, entonces $1+L$ tiene $Z_+=P_+-N_{-1}$ ceros en $\\operatorname{Re}s>0$. El lazo cerrado $\\frac L{1+L}$ es estable ⇔ $N_{-1}=P_+$.', hypotheses: ['$L$ racional propia', 'sin polos ni ceros de $1+L$ en el eje imaginario'], conclusion: '$Z_+=P_+-N_{-1}$', uses: ['ar-principio'],
       proof: { goal: 'Principio del argumento para $F=1+L$ en el contorno «D»: eje imaginario de $-iR$ a $iR$ y semicircunferencia derecha.', strategy: 'Recorrer el eje imaginario hacia arriba y volver por la derecha es recorrer el semiplano derecho en sentido **horario**.',
         steps: [
@@ -71,7 +72,7 @@ export const ARGUMENTO: Unit = {
           { claim: 'En el arco $|s|=R\\to\\infty$, $L(s)\\to L(\\infty)$ (constante) porque $\\deg P\\le\\deg Q$: el arco no aporta vueltas.', justification: 'Límite de una racional propia.' },
           { claim: 'Las vueltas de $1+L(i\\omega)$ alrededor de $0$ son las de $L(i\\omega)$ alrededor de $-1$: $N_{-1}=P_+-Z_+$.', justification: 'Traslación.' },
         ], conclusion: 'Se lee la estabilidad en lazo cerrado en el diagrama de la respuesta en frecuencia en lazo abierto, sin calcular raíces.' },
-      refs: [{ book: 'oppenheim', where: '§11.4 (criterio de estabilidad de Nyquist; propiedad de los rodeos)', page: '846–847', covers: 'criterio de Nyquist para sistemas realimentados', verified: 'indice', role: 'complementaria', difference: 'Oppenheim lo deduce con la propiedad de los rodeos de forma gráfica; la prueba con el principio del argumento es la de esta unidad.' }] },
+      refs: [{ book: 'oppenheim', section: '§11.4 (criterio de estabilidad de Nyquist; propiedad de los rodeos)', page: '846–847', covers: 'criterio de Nyquist para sistemas realimentados', verified: 'indice', role: 'complementaria', difference: 'Oppenheim lo deduce con la propiedad de los rodeos de forma gráfica; la prueba con el principio del argumento es la de esta unidad.' }] },
   ],
   examples: [
     { title: 'Ceros de z⁵ + 3z + 1 en el disco unidad', level: 1, statement: 'Contar los ceros en $|z|<1$ y en $|z|<2$.', solution: ['En $|z|=1$: $|3z|=3>|z^5+1|\\le2$. Rouché con $f=3z$: un cero.', 'En $|z|=2$: $|z^5|=32>|3z+1|\\le7$: cinco ceros.', 'Así hay cuatro en el anillo $1<|z|<2$.'], why: 'Rouché localiza raíces por anillos.' },
@@ -143,7 +144,7 @@ export const ARGUMENTO: Unit = {
     '**Análisis numérico:** los algoritmos de raíces de polinomios (Durand–Kerner del experimento) se apoyan en que hay exactamente $n$ raíces en un disco conocido.',
   ],
   refs: [
-    AM('cap. 16, §16.18 y §16.23 (teoremas 16.30 y 16.35)', '553, 561', 'aplicación abierta y número de ceros y polos'),
+    AM(['cap. 16, §16.18 y §16.23', 'teoremas 16.30 y 16.35'], '553, 561', 'aplicación abierta y número de ceros y polos'),
     CH('cap. 7, §63', '230–233', 'residuos logarítmicos y teorema de Rouché'),
   ],
 };

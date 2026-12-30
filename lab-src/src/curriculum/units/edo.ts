@@ -1,7 +1,8 @@
 import type { Unit, Ref } from '../types';
+import { lugar, type Lugar } from '../types';
 import { EXTERNAL } from '../books';
 
-const BO = (where: string, page: string, covers: string, role: Ref['role'] = 'principal', difference?: string): Ref => ({ book: 'boyce', where, page, covers, verified: 'texto', role, difference });
+const BO = (donde: Lugar, page: string, covers: string, role: Ref['role'] = 'principal', difference?: string): Ref => ({ book: 'boyce', ...lugar(donde), page, covers, verified: 'texto', role, difference });
 const OCR = 'Boyce es un PDF escaneado: las páginas citadas se leyeron por OCR (página del PDF = página impresa).';
 
 export const EDO: Unit = {
@@ -37,7 +38,7 @@ export const EDO: Unit = {
           { claim: 'Así $\\|Ty-Tz\\|_L\\le\\frac12\\|y-z\\|_L$: contracción en $(C(I),\\|\\cdot\\|_L)$, que es completo (norma equivalente a la uniforme).', justification: 'Completitud de $C(I)$.', uses: ['cmp-C'] },
           { claim: 'Por Banach, existe un único punto fijo y las iteraciones convergen. Versión local: se aplica lo anterior a la restricción de $f$ al rectángulo, en el intervalo $h$, donde las iteraciones no salen del rectángulo porque $|Ty-y_0|\\le M|t-t_0|\\le b$.', justification: 'Punto fijo de Banach.', uses: ['cmp-banach'] },
         ], conclusion: 'La norma ponderada evita restringir el intervalo: con la norma uniforme sólo se obtiene una contracción si $La<1$.' },
-      refs: [BO('cap. 2, §2.11, teorema 2.11.1', '112–116', 'existencia y unicidad para y′ = f(x, y) con f y ∂f/∂y continuas, por aproximaciones sucesivas', 'principal', 'Boyce prueba el caso escalar local con las iteraciones de Picard y una serie mayorante; la prueba con el punto fijo de Banach y la norma de Bielecki es del laboratorio. ' + OCR)] },
+      refs: [BO(['cap. 2, §2.11', 'teorema 2.11.1'], '112–116', 'existencia y unicidad para y′ = f(x, y) con f y ∂f/∂y continuas, por aproximaciones sucesivas', 'principal', 'Boyce prueba el caso escalar local con las iteraciones de Picard y una serie mayorante; la prueba con el punto fijo de Banach y la norma de Bielecki es del laboratorio. ' + OCR)] },
     { id: 'edo-gronwall', kind: 'teorema', name: 'Desigualdad de Grönwall y dependencia continua', provenance: 'laboratorio', statement: 'Si $u\\ge0$ es continua y $u(t)\\le C+L\\int_{t_0}^tu(s)\\dd s$ para $t\\ge t_0$, entonces $u(t)\\le Ce^{L(t-t_0)}$. En consecuencia, si $f$ es $L$-Lipschitz, dos soluciones con datos $y_0$, $z_0$ cumplen $|y(t)-z(t)|\\le|y_0-z_0|e^{L|t-t_0|}$.', hypotheses: ['$u\\ge0$ continua'], conclusion: '$u\\le Ce^{L(t-t_0)}$', uses: ['d-monotonia', 'ri-tfc1'],
       proof: { goal: 'Factor integrante para la desigualdad integral.', strategy: 'Estudiar $R(t)=C+L\\int_{t_0}^tu$.',
         steps: [
@@ -52,7 +53,7 @@ export const EDO: Unit = {
           { claim: 'Por unicidad, las soluciones en intervalos crecientes se pegan: solución en todo $I$.', justification: 'Unicidad.' },
           { claim: 'La aplicación $x_0\\mapsto x(\\cdot)$ (homogéneo) es lineal e inyectiva (unicidad) y sobre el espacio de soluciones: dimensión $n$. $n$ soluciones son independientes ⇔ sus valores en un $t_0$ lo son ⇔ $W(t_0)\\ne0$.', justification: 'Superposición y unicidad.' },
         ], conclusion: 'En los lineales no hay explosión en tiempo finito: el crecimiento es a lo sumo exponencial (Grönwall).' },
-      refs: [BO('cap. 7, §7.4, teoremas 7.4.1–7.4.2', '383–385', 'teoría básica de sistemas lineales; principio de superposición y conjunto fundamental', 'principal', OCR)] },
+      refs: [BO(['cap. 7, §7.4', 'teoremas 7.4.1–7.4.2'], '383–385', 'teoría básica de sistemas lineales; principio de superposición y conjunto fundamental', 'principal', OCR)] },
     { id: 'edo-exponencial', kind: 'teorema', name: 'Exponencial de una matriz y variación de parámetros', provenance: 'laboratorio', statement: 'Para $A$ constante, $e^{tA}=\\sum_k\\frac{t^kA^k}{k!}$ converge absolutamente, $\\frac{\\dd}{\\dd t}e^{tA}=Ae^{tA}$, $e^{(t+s)A}=e^{tA}e^{sA}$, y la solución de $x\'=Ax+b(t)$, $x(0)=x_0$ es $x(t)=e^{tA}x_0+\\int_0^te^{(t-\\tau)A}b(\\tau)\\dd\\tau$. En Laplace: $X(s)=(sI-A)^{-1}(x_0+B(s))$, y $e^{tA}=\\mathcal L^{-1}[(sI-A)^{-1}]$.', hypotheses: ['$A$ constante', '$b$ continua'], conclusion: 'fórmula de variación de parámetros', uses: ['nor-series', 'p-derivada', 'lp-convolucion', 'ld-reglas'],
       proof: { goal: 'Serie absolutamente convergente en el espacio de Banach de matrices.', strategy: '$\\|A^k\\|\\le\\|A\\|^k$.',
         steps: [
@@ -69,7 +70,7 @@ export const EDO: Unit = {
           { claim: 'Por Bromwich, cada entrada de $e^{tA}$ es $\\sum_\\lambda\\operatorname{Res}(e^{st}\\cdot,\\lambda)=\\sum_\\lambda p_\\lambda(t)e^{\\lambda t}$, con $p_\\lambda$ polinomios.', justification: 'Inversión por suma de residuos.', uses: ['br-residuos', 'edo-exponencial'] },
           { claim: '$|p_\\lambda(t)e^{\\lambda t}|\\le C_\\varepsilon e^{(\\operatorname{Re}\\lambda+\\varepsilon)t}$ para $t\\ge0$, y sumando se obtiene la cota. Si $Av=\\lambda v$, la solución $e^{\\lambda t}v$ crece si $\\operatorname{Re}\\lambda>0$.', justification: 'Los polinomios crecen más despacio que cualquier exponencial.' },
         ], conclusion: 'Con autovalores imaginarios puros simples hay estabilidad sin convergencia (centro); si son múltiples puede haber crecimiento polinómico (resonancia).' },
-      refs: [BO('cap. 9, §9.3, teorema 9.3.1', '495', 'estabilidad del punto crítico de un sistema lineal bidimensional según sus autovalores', 'principal', 'Boyce lo enuncia para n = 2 a partir del plano fase; la versión n-dimensional con la cota ‖e^{tA}‖ y la prueba por residuos son del laboratorio. ' + OCR)] },
+      refs: [BO(['cap. 9, §9.3', 'teorema 9.3.1'], '495', 'estabilidad del punto crítico de un sistema lineal bidimensional según sus autovalores', 'principal', 'Boyce lo enuncia para n = 2 a partir del plano fase; la versión n-dimensional con la cota ‖e^{tA}‖ y la prueba por residuos son del laboratorio. ' + OCR)] },
     { id: 'edo-markus-yamabe', kind: 'proposicion', name: 'Autovalores con parte real negativa no bastan si A depende de t (Markus–Yamabe)', provenance: 'laboratorio', statement: 'Sea $A(t)=\\begin{pmatrix}-1+\\frac32\\cos^2t&1-\\frac32\\sin t\\cos t\\\\-1-\\frac32\\sin t\\cos t&-1+\\frac32\\sin^2t\\end{pmatrix}$. Para todo $t$, los autovalores de $A(t)$ son $\\frac{-1\\pm i\\sqrt7}4$ (parte real $-\\frac14$), y sin embargo $x(t)=e^{t/2}\\begin{pmatrix}-\\cos t\\\\\\sin t\\end{pmatrix}$ es una solución de $x\'=A(t)x$ con $|x(t)|=e^{t/2}\\to\\infty$.', hypotheses: [], conclusion: 'el criterio de autovalores no se extiende a coeficientes variables', uses: ['edo-estabilidad'],
       proof: { goal: 'Comprobar las dos afirmaciones por cálculo directo.', strategy: 'Traza y determinante dan el polinomio característico; la solución se verifica componente a componente.',
         steps: [
@@ -79,7 +80,7 @@ export const EDO: Unit = {
           { claim: 'Para $x=e^{t/2}(-c,s)$: $x\'=e^{t/2}\\left(-\\frac12c+s,\\ \\frac12s+c\\right)$, y $A(t)x=e^{t/2}\\left(c-\\frac32c^3+s-\\frac32cs^2,\\ c+\\frac32sc^2-s+\\frac32s^3\\right)=e^{t/2}\\left(s-\\frac12c,\\ c+\\frac12s\\right)$.', justification: 'Producto matriz–vector y $c^2+s^2=1$.' },
           { claim: 'Las dos expresiones coinciden: $x$ es solución, y $|x(t)|=e^{t/2}$ no está acotada.', justification: 'Comparar componentes.' },
         ], conclusion: 'El criterio «todos los autovalores con parte real negativa ⇒ estabilidad asintótica» vale para $A$ constante (o para variaciones lentas), no en general. La estabilidad con coeficientes variables se estudia con funciones de Lyapunov o, para $A$ periódica, con la teoría de Floquet (los multiplicadores, no los autovalores instantáneos).' },
-      refs: [{ book: 'externa', citation: EXTERNAL.markusYamabe, where: 'ejemplo de sistema lineal con coeficientes periódicos', covers: 'contraejemplo a la estabilidad por autovalores instantáneos', verified: 'externa', role: 'principal', difference: 'El cálculo de esta proposición se comprobó directamente (y numéricamente en las pruebas del laboratorio); la página del artículo no se comprobó.' }] },
+      refs: [{ book: 'externa', citation: EXTERNAL.markusYamabe, section: 'ejemplo de sistema lineal con coeficientes periódicos', covers: 'contraejemplo a la estabilidad por autovalores instantáneos', verified: 'externa', role: 'principal', difference: 'El cálculo de esta proposición se comprobó directamente (y numéricamente en las pruebas del laboratorio); la página del artículo no se comprobó.' }] },
   ],
   examples: [
     { title: 'Iteraciones de Picard para y′ = y', level: 1, statement: 'Calcular las iteraciones de Picard con $y(0)=1$.', solution: ['$y_0=1$, $y_1=1+t$, $y_2=1+t+\\frac{t^2}2$, …, $y_k=\\sum_{j\\le k}\\frac{t^j}{j!}$.', 'Convergen uniformemente en compactos a $e^t$: Picard redescubre la serie de Taylor.'], why: 'Las iteraciones son constructivas.' },
@@ -153,6 +154,6 @@ export const EDO: Unit = {
   refs: [
     BO('cap. 2, §2.11', '111–117', 'teorema de existencia y unicidad por aproximaciones sucesivas', 'principal', OCR),
     BO('cap. 7, §7.4–7.9 y cap. 9, §9.1–9.3', '383–427, 473–507', 'sistemas lineales y estabilidad', 'complementaria', OCR),
-    { book: 'externa', citation: 'G. Teschl, Ordinary Differential Equations and Dynamical Systems, AMS 2012', where: 'caps. 2–3', covers: 'Picard–Lindelöf, Grönwall, sistemas lineales y exponencial de matrices', verified: 'externa', role: 'complementaria' },
+    { book: 'externa', citation: 'G. Teschl, Ordinary Differential Equations and Dynamical Systems, AMS 2012', section: 'caps. 2–3', covers: 'Picard–Lindelöf, Grönwall, sistemas lineales y exponencial de matrices', verified: 'externa', role: 'complementaria' },
   ],
 };

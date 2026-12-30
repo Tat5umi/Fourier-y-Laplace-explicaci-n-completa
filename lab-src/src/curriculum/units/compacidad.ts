@@ -1,6 +1,7 @@
 import type { Unit, Ref } from '../types';
+import { lugar, type Lugar } from '../types';
 
-const AM = (where: string, page: string, covers: string, role: Ref['role'] = 'principal', difference?: string): Ref => ({ book: 'apostol_am', where, page, covers, verified: 'texto', role, difference });
+const AM = (donde: Lugar, page: string, covers: string, role: Ref['role'] = 'principal', difference?: string): Ref => ({ book: 'apostol_am', ...lugar(donde), page, covers, verified: 'texto', role, difference });
 
 export const COMPACIDAD: Unit = {
   id: 'compacidad', concept: 'compacidad', block: 'III', title: 'Compacidad y conexión',
@@ -24,7 +25,7 @@ export const COMPACIDAD: Unit = {
       interpretation: ['No basta con **un** recubrimiento finito (siempre existe: $\\{M\\}$). La condición es sobre **todos** los recubrimientos.', 'Para probar que algo **no** es compacto basta exhibir un recubrimiento sin subrecubrimiento finito: $(0,1]\\subseteq\\bigcup_n(\\frac1n,2)$.'],
       refs: [AM('§3.15', '77', 'recubrimiento abierto, compacto y acotado en un espacio métrico'), AM('§3.12', '71', 'compacidad en ℝⁿ', 'complementaria')] },
     { id: 'k-secuencial-def', name: 'Compacidad secuencial', statement: '$S$ es **secuencialmente compacto** si toda sucesión de $S$ tiene una subsucesión que converge a un punto de $S$.', interpretation: ['Es la propiedad que usaron las pruebas de valores extremos y de Heine en $[a,b]$ (vía Bolzano–Weierstrass).', 'En espacios métricos equivale a la compacidad; aquí se prueba una implicación.'] },
-    { id: 'k-conexo', name: 'Conexo', statement: 'Un espacio métrico $S$ es **no conexo** si $S=A\\cup B$ con $A,B$ abiertos en $S$, disjuntos y no vacíos; si no, es **conexo**. Un subconjunto es conexo si lo es como subespacio.', interpretation: ['Conexo = no se puede partir en dos trozos abiertos separados.', 'Equivalente (Apostol 4.36): toda función continua de $S$ en $\\{0,1\\}$ es constante.'], refs: [AM('§4.16, definición 4.34 y teorema 4.36', '104–105', 'conexión y funciones a dos valores')] },
+    { id: 'k-conexo', name: 'Conexo', statement: 'Un espacio métrico $S$ es **no conexo** si $S=A\\cup B$ con $A,B$ abiertos en $S$, disjuntos y no vacíos; si no, es **conexo**. Un subconjunto es conexo si lo es como subespacio.', interpretation: ['Conexo = no se puede partir en dos trozos abiertos separados.', 'Equivalente (Apostol 4.36): toda función continua de $S$ en $\\{0,1\\}$ es constante.'], refs: [AM(['§4.16', 'definición 4.34 y teorema 4.36'], '104–105', 'conexión y funciones a dos valores')] },
   ],
   theorems: [
     { id: 'k-cerrado-acotado', kind: 'teorema', name: 'Compacto implica cerrado y acotado', provenance: 'libro', logic: 'condición necesaria, no suficiente', statement: 'Todo subconjunto compacto $S$ de un espacio métrico $M$ es cerrado y acotado.', hypotheses: ['$S$ compacto en $M$'], conclusion: '$S$ cerrado y acotado', uses: ['k-compacto', 'm-bola-abierta', 'm-uniones'],
@@ -35,7 +36,7 @@ export const COMPACIDAD: Unit = {
           { claim: 'Un subrecubrimiento finito se reduce a $U_N$ (son crecientes): $S\\subseteq U_N$, es decir $B(p;\\frac1N)\\cap S=\\varnothing$.', justification: 'Compacidad.' },
           { claim: 'Así todo punto de $M\\setminus S$ es interior a $M\\setminus S$: $S$ es cerrado.', justification: 'Definición de cerrado.', uses: ['m-bola'] },
         ], conclusion: 'El recíproco vale en $\\mathbb R^n$ (Heine–Borel) y falla en general: la bola unidad de $C[0,1]$, y $\\mathbb R$ con la métrica acotada $\\min\\{1,|x-y|\\}$.' },
-      refs: [AM('§3.15, teorema 3.38', '77', 'compacto ⇒ cerrado y acotado; todo subconjunto infinito tiene punto de acumulación', 'principal', 'Apostol remite a la prueba del teorema 3.31 en ℝⁿ; la versión métrica aquí escrita es del laboratorio.')] },
+      refs: [AM(['§3.15', 'teorema 3.38'], '77', 'compacto ⇒ cerrado y acotado; todo subconjunto infinito tiene punto de acumulación', 'principal', 'Apostol remite a la prueba del teorema 3.31 en ℝⁿ; la versión métrica aquí escrita es del laboratorio.')] },
     { id: 'k-intervalo', kind: 'teorema', name: '[a, b] es compacto', provenance: 'laboratorio', statement: 'Todo intervalo cerrado y acotado $[a,b]\\subset\\mathbb R$ es compacto.', hypotheses: ['$a\\le b$'], conclusion: '$[a,b]$ compacto', uses: ['k-compacto', 'r-completitud', 'r-caract'],
       proof: { goal: 'Dado un recubrimiento abierto $\\mathcal F$, mostrar que $[a,b]$ se cubre con finitos de sus abiertos.', strategy: 'Sea $c$ el supremo de los $x$ tales que $[a,x]$ se cubre con finitos abiertos de $\\mathcal F$; se prueba que $c=b$ y que se alcanza.',
         steps: [
@@ -44,7 +45,7 @@ export const COMPACIDAD: Unit = {
           { claim: 'Hay $x\\in E$ con $c-\\delta<x\\le c$; $[a,x]$ se cubre con finitos $A_1,\\dots,A_k$, y entonces $[a,y]\\subseteq A_1\\cup\\cdots\\cup A_k\\cup A$ para todo $y\\in[a,b]$ con $y<c+\\delta$.', justification: 'Caracterización del supremo; $[x,y]\\subseteq(c-\\delta,c+\\delta)\\subseteq A$.', uses: ['r-caract'] },
           { claim: 'Así $c\\in E$ y, si $c<b$, también $\\min\\{b,c+\\frac\\delta2\\}\\in E$, contra $c=\\sup E$. Luego $c=b\\in E$: $[a,b]$ se cubre con finitos abiertos.', justification: 'Definición de supremo.', hintTech: 'Prueba primero que $c\\in E$ y luego que $c$ no puede ser menor que $b$.' },
         ], conclusion: 'Es la misma técnica que el teorema de Bolzano: el supremo de los puntos «buenos». Se usa la completitud de $\\mathbb R$; en $\\mathbb Q\\cap[0,2]$ el resultado es falso.' },
-      refs: [AM('§3.11, teorema 3.29 (Heine–Borel)', '70', 'todo recubrimiento abierto de un cerrado y acotado de ℝⁿ tiene subrecubrimiento finito', 'principal', 'Apostol lo prueba en ℝⁿ con el teorema de Lindelöf y el de encaje de Cantor (3.25, p. 68); aquí se prueba sólo en ℝ con el axioma del supremo.')] },
+      refs: [AM(['§3.11', 'teorema 3.29 (Heine–Borel)'], '70', 'todo recubrimiento abierto de un cerrado y acotado de ℝⁿ tiene subrecubrimiento finito', 'principal', 'Apostol lo prueba en ℝⁿ con el teorema de Lindelöf y el de encaje de Cantor (3.25, p. 68); aquí se prueba sólo en ℝ con el axioma del supremo.')] },
     { id: 'k-cerrado-sub', kind: 'teorema', name: 'Un cerrado dentro de un compacto es compacto', provenance: 'libro', statement: 'Si $K$ es compacto y $X\\subseteq K$ es cerrado, entonces $X$ es compacto. En particular (Heine–Borel en $\\mathbb R$): $X\\subseteq\\mathbb R$ es compacto si y sólo si es cerrado y acotado.', hypotheses: ['$K$ compacto', '$X\\subseteq K$ cerrado'], conclusion: '$X$ compacto', uses: ['k-compacto', 'k-intervalo', 'k-cerrado-acotado'],
       proof: { goal: 'Completar un recubrimiento de $X$ con el abierto $M\\setminus X$ para cubrir $K$.', strategy: 'El abierto añadido no aporta nada sobre $X$ y se descarta al final.',
         steps: [
@@ -52,7 +53,7 @@ export const COMPACIDAD: Unit = {
           { claim: 'Por compacidad de $K$, finitos $A_1,\\dots,A_k\\in\\mathcal F$ junto con $M\\setminus X$ recubren $K$, y por tanto $X$; como $M\\setminus X$ no tiene puntos de $X$, $A_1,\\dots,A_k$ recubren $X$.', justification: 'Compacidad de $K$.', uses: ['k-compacto'] },
           { claim: 'Heine–Borel en $\\mathbb R$: si $X$ es cerrado y acotado, $X\\subseteq[-N,N]$, compacto, y $X$ es compacto. El recíproco es el teorema de compacto ⇒ cerrado y acotado.', justification: 'Teoremas anteriores.', uses: ['k-intervalo', 'k-cerrado-acotado'] },
         ], conclusion: 'En $\\mathbb R^n$ vale igual (con cubos en lugar de intervalos; Apostol 3.31).' },
-      refs: [AM('§3.15, teorema 3.39', '78', 'cerrado en un compacto es compacto'), AM('§3.12, teorema 3.31', '72', 'en ℝⁿ: compacto ⇔ cerrado y acotado ⇔ todo subconjunto infinito tiene punto de acumulación en S', 'complementaria')] },
+      refs: [AM(['§3.15', 'teorema 3.39'], '78', 'cerrado en un compacto es compacto'), AM(['§3.12', 'teorema 3.31'], '72', 'en ℝⁿ: compacto ⇔ cerrado y acotado ⇔ todo subconjunto infinito tiene punto de acumulación en S', 'complementaria')] },
     { id: 'k-secuencial', kind: 'teorema', name: 'Compacto implica secuencialmente compacto', provenance: 'laboratorio', statement: 'Si $K$ es compacto, toda sucesión $(x_n)$ en $K$ tiene una subsucesión que converge a un punto de $K$.', hypotheses: ['$K$ compacto en un espacio métrico'], conclusion: '$K$ secuencialmente compacto', uses: ['k-compacto', 'm-convergencia'],
       proof: { goal: 'Encontrar $p\\in K$ tal que toda bola $B(p;r)$ contiene $x_n$ para infinitos $n$; de ahí se extrae la subsucesión.', strategy: 'Por contradicción: si ningún punto tiene esa propiedad, las bolas «malas» recubren $K$ y una subfamilia finita sólo contiene finitos índices.',
         steps: [
@@ -61,7 +62,7 @@ export const COMPACIDAD: Unit = {
           { claim: 'Luego existe $p\\in K$ tal que cada $B(p;\\frac1k)$ contiene $x_n$ para infinitos $n$. Se eligen $n_1<n_2<\\cdots$ con $x_{n_k}\\in B(p;\\frac1k)$.', justification: 'Elección recursiva: como hay infinitos índices en cada bola, siempre hay uno mayor que $n_{k-1}$.' },
           { claim: '$d(x_{n_k},p)<\\frac1k\\to0$: la subsucesión converge a $p\\in K$.', justification: 'Definición de convergencia.', uses: ['m-convergencia'] },
         ], conclusion: 'En un espacio métrico también vale el recíproco (secuencialmente compacto ⇒ compacto), con una prueba más larga (número de Lebesgue y totalmente acotado). Con este teorema, las pruebas de valores extremos y de Heine valen en cualquier compacto.' },
-      refs: [AM('§3.15, teorema 3.38 (ii)', '77', 'todo subconjunto infinito de un compacto tiene un punto de acumulación en él', 'principal', 'Apostol lo formula con puntos de acumulación de subconjuntos infinitos; aquí con subsucesiones, que es la forma que se usa en análisis. La técnica de la prueba (recubrir con bolas que contienen finitos puntos) es la misma.')] },
+      refs: [AM(['§3.15', 'teorema 3.38 (ii)'], '77', 'todo subconjunto infinito de un compacto tiene un punto de acumulación en él', 'principal', 'Apostol lo formula con puntos de acumulación de subconjuntos infinitos; aquí con subsucesiones, que es la forma que se usa en análisis. La técnica de la prueba (recubrir con bolas que contienen finitos puntos) es la misma.')] },
     { id: 'k-imagen', kind: 'teorema', name: 'La imagen continua de un compacto es compacta', provenance: 'libro', statement: 'Si $f:S\\to T$ es continua y $X\\subseteq S$ es compacto, entonces $f(X)$ es compacto. En particular, si $T=\\mathbb R$, $f$ alcanza máximo y mínimo en $X$.', hypotheses: ['$f$ continua en $X$', '$X$ compacto'], conclusion: '$f(X)$ compacto; extremos alcanzados', uses: ['c-abiertos', 'k-compacto', 'k-cerrado-acotado'],
       proof: { goal: 'Transportar recubrimientos con preimágenes.', strategy: 'Las preimágenes de un recubrimiento de $f(X)$ recubren $X$.',
         steps: [
@@ -69,7 +70,7 @@ export const COMPACIDAD: Unit = {
           { claim: 'Finitos $f^{-1}(A_1),\\dots,f^{-1}(A_k)$ recubren $X$, luego $A_1,\\dots,A_k$ recubren $f(X)$.', justification: 'Compacidad de $X$; si $x\\in f^{-1}(A_j)$ entonces $f(x)\\in A_j$.', uses: ['k-compacto'] },
           { claim: 'Si $T=\\mathbb R$, $f(X)$ es cerrado y acotado; un conjunto cerrado y acotado de $\\mathbb R$ contiene su supremo y su ínfimo.', justification: 'Compacto ⇒ cerrado y acotado; el supremo es adherente al conjunto.', uses: ['k-cerrado-acotado'], hintTech: 'Hay puntos del conjunto arbitrariamente cerca del supremo.' },
         ], conclusion: 'Generaliza el teorema de valores extremos a cualquier compacto: por ejemplo, una función continua en la esfera alcanza su máximo.' },
-      refs: [AM('§4.13, teoremas 4.25–4.28', '100–101', 'imagen continua de compactos; acotación y extremos')] },
+      refs: [AM(['§4.13', 'teoremas 4.25–4.28'], '100–101', 'imagen continua de compactos; acotación y extremos')] },
     { id: 'k-intervalo-conexo', kind: 'teorema', name: 'Los intervalos son conexos', provenance: 'laboratorio', statement: 'Todo intervalo $I\\subseteq\\mathbb R$ es conexo.', hypotheses: ['$I$ intervalo'], conclusion: '$I$ conexo', uses: ['k-conexo', 'r-completitud', 'r-caract'],
       proof: { goal: 'Si $I=A\\cup B$ con $A,B$ abiertos disjuntos no vacíos, llegar a contradicción.', strategy: 'Tomar $a\\in A$, $b\\in B$ (con $a<b$) y $c=\\sup\\{x\\in[a,b]:x\\in A\\}$; $c$ no puede estar ni en $A$ ni en $B$.',
         steps: [
@@ -84,7 +85,7 @@ export const COMPACIDAD: Unit = {
           { claim: 'Si $f(X)=U\\cup V$ con $U,V$ abiertos en $f(X)$, disjuntos y no vacíos, entonces $X=f^{-1}(U)\\cup f^{-1}(V)$ con preimágenes abiertas en $X$, disjuntas y no vacías.', justification: 'Continuidad (preimágenes de abiertos relativos); $U,V$ no vacíos y contenidos en la imagen.', uses: ['c-abiertos'] },
           { claim: 'Contradice la conexión de $X$. Si $T=\\mathbb R$, $f(X)$ es un conexo de $\\mathbb R$, es decir un intervalo.', justification: 'Los conexos de $\\mathbb R$ son los intervalos.', uses: ['k-conexo'] },
         ], conclusion: 'El teorema de Bolzano es el caso $X=[a,b]$. La compacidad y la conexión son las dos propiedades topológicas que conservan las funciones continuas.' },
-      refs: [AM('§4.16, teoremas 4.37–4.38', '105–106', 'imagen continua de conexos; valor intermedio en conexos')] },
+      refs: [AM(['§4.16', 'teoremas 4.37–4.38'], '105–106', 'imagen continua de conexos; valor intermedio en conexos')] },
   ],
   examples: [
     { title: 'Un recubrimiento sin subrecubrimiento finito', level: 1, statement: 'Mostrar que $(0,1]$ no es compacto con el recubrimiento $\\{(\\frac1n,2):n\\ge1\\}$.', solution: ['Recubre: si $x\\in(0,1]$, hay $n$ con $\\frac1n<x$ (Arquímedes).', 'Una subfamilia finita tiene un $n$ máximo $N$ y su unión es $(\\frac1N,2)$, que no contiene $\\frac1{2N}$.'], why: 'Es el patrón para probar no compacidad. Concuerda con que $(0,1]$ no es cerrado.' },
@@ -156,9 +157,9 @@ export const COMPACIDAD: Unit = {
     '**Variable compleja:** la compacidad de los caminos y de los discos cerrados sostiene las estimaciones de Cauchy y el principio del máximo.',
   ],
   refs: [
-    AM('cap. 3, §3.8–3.12 y §3.15 (teoremas 3.24, 3.25, 3.29, 3.31, 3.38, 3.39)', '66–78', 'Bolzano–Weierstrass, Cantor, Heine–Borel, compactos en ℝⁿ y en espacios métricos'),
-    AM('cap. 4, §4.13 y §4.16 (teoremas 4.25–4.28, 4.36–4.38)', '100–106', 'continuidad y compactos; conexión'),
-    { book: 'marsden', where: 'cap. 3', covers: 'compacidad y conexión en ℝⁿ y espacios métricos', verified: 'indice', role: 'complementaria' },
-    { book: 'rosenlicht', where: 'cap. III', covers: 'compacidad y conexión en espacios métricos', verified: 'indice', role: 'complementaria' },
+    AM(['cap. 3, §3.8–3.12 y §3.15', 'teoremas 3.24, 3.25, 3.29, 3.31, 3.38, 3.39'], '66–78', 'Bolzano–Weierstrass, Cantor, Heine–Borel, compactos en ℝⁿ y en espacios métricos'),
+    AM(['cap. 4, §4.13 y §4.16', 'teoremas 4.25–4.28, 4.36–4.38'], '100–106', 'continuidad y compactos; conexión'),
+    { book: 'marsden', section: 'cap. 3', covers: 'compacidad y conexión en ℝⁿ y espacios métricos', verified: 'indice', role: 'complementaria' },
+    { book: 'rosenlicht', section: 'cap. III', covers: 'compacidad y conexión en espacios métricos', verified: 'indice', role: 'complementaria' },
   ],
 };

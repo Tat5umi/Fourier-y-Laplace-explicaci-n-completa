@@ -178,13 +178,13 @@ Verificación de las referencias: {verif_resumen(rs)}.'''
     filas = []
     def fila(dueno, r):
         libro = enlace(t_libro(r['book'])) if r['book'] != 'externa' else celda((r.get('citation') or '').split(',')[0])
-        filas.append(f'| {celda(dueno)} | {libro} | {celda(r["where"])} | {r.get("page") or "—"} | {r["verified"]} | {r.get("support") or "—"} |')
+        filas.append(f'| {celda(dueno)} | {libro} | {celda(r["section"] or "—")} | {celda(r["result"] or "—")} | {r.get("page") or "—"} | {r["verified"]} | {r.get("support") or "—"} |')
     for r in list(u['refs']) + list(c['refs']): fila('unidad', r)
     for t in u['theorems']:
         for r in t['refs']: fila(t['name'], r)
     for o in u['openProblems']:
         for r in o['refs']: fila(o['title'], r)
-    tabla = '| Resultado | Fuente | Sección | Página | Verificación | Apoyo |\n|---|---|---|---|---|---|\n' + '\n'.join(filas)
+    tabla = '| En el laboratorio | Fuente | Sección | Resultado citado | Página | Verificación | Apoyo |\n|---|---|---|---|---|---|---|\n' + '\n'.join(filas)
     cuerpo = f'# {t_citas(u)}\n\nUnidad: {enlace(t_unidad(u))}\n\n{tabla}\n\n«Verificación» dice dónde se comprobó la cita (texto del PDF, índice, encabezados o fuente externa); «apoyo», qué hace la fuente con el enunciado (demuestra, deriva, enuncia, menciona, define, ejercicio).'
     poner(f'05 Bibliografía/Citas por unidad/{nombre(t_citas(u))}.md', nota({'tipo': 'citas', 'bloque': u['block'], 'unidad': u['id'], 'verificación': verif_resumen(rs), 'tags': ['fl/citas']}, cuerpo))
 

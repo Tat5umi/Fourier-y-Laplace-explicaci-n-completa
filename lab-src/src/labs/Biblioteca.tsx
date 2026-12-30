@@ -3,7 +3,7 @@ import { useState } from 'react';
 import { CONCEPTS } from '../curriculum';
 import { BOOKS, BOOK_IDS } from '../curriculum/books';
 import { punto } from '../curriculum/catalog';
-import { BLOCKS, type Block, type Ref } from '../curriculum/types';
+import { BLOCKS, refWhere, type Block, type Ref } from '../curriculum/types';
 import { Md } from '../ui/kit';
 import { RefList, VerifBadge } from '../learn/LearnKit';
 
@@ -31,7 +31,7 @@ export default function Biblioteca() {
           ...CONCEPTS.filter((c) => c.block === bl).map((c) => (
             <tr key={c.id}><th><a href={c.status === 'completo' ? `#/u/${c.id}` : `#/ruta?c=${c.id}`}>{c.title}</a></th>
               {[...used, 'externa' as const].map((b) => { const rs = c.refs.filter((r) => r.book === b); if (!rs.length) return <td key={b} />; const r = rs[0];
-                return <td key={b}><button className={'cellref v-' + r.verified} onClick={() => setCell({ c: c.title, refs: rs })} title={rs.map((x) => x.where).join('; ')}>{r.role === 'principal' ? 'P' : r.role === 'complementaria' ? 'C' : 'A'}</button></td>; })}
+                return <td key={b}><button className={'cellref v-' + r.verified} onClick={() => setCell({ c: c.title, refs: rs })} title={rs.map((x) => refWhere(x)).join('; ')}>{r.role === 'principal' ? 'P' : r.role === 'complementaria' ? 'C' : 'A'}</button></td>; })}
             </tr>)),
         ])}</tbody></table></div>
       {cell && <div className="block cellpanel"><h3>{cell.c}</h3><RefList refs={cell.refs} /><button className="link" onClick={() => setCell(null)}>Cerrar</button></div>}

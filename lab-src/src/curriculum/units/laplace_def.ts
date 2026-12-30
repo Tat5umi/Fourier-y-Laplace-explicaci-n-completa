@@ -1,6 +1,7 @@
 import type { Unit, Ref } from '../types';
+import { lugar, type Lugar } from '../types';
 
-const SC = (where: string, page: string, covers: string, role: Ref['role'] = 'principal', difference?: string): Ref => ({ book: 'schiff', where, page, covers, verified: 'texto', role, difference });
+const SC = (donde: Lugar, page: string, covers: string, role: Ref['role'] = 'principal', difference?: string): Ref => ({ book: 'schiff', ...lugar(donde), page, covers, verified: 'texto', role, difference });
 const PC = 'Schiff trabaja con funciones continuas a trozos de orden exponencial e integral de Riemann impropia; aquí se admite cualquier f localmente integrable (Lebesgue) para la que la integral converja, lo que incluye t^{−1/2}.';
 
 export const LAPLACE_DEF: Unit = {
@@ -25,7 +26,7 @@ export const LAPLACE_DEF: Unit = {
   },
   notation: ['$F(s)=\\mathcal L[f](s)=\\int_0^\\infty e^{-st}f(t)\\dd t=\\lim_{T\\to\\infty}\\int_0^Te^{-st}f(t)\\dd t$, $s=\\sigma+i\\omega$. $\\sigma_c$ y $\\sigma_a$ son los ínfimos de los $\\operatorname{Re}s$ donde la integral converge y converge absolutamente. $u_a(t)=\\mathbf 1_{t\\ge a}$.'],
   definitions: [
-    { id: 'ld-def', name: 'Transformada de Laplace; orden exponencial', statement: 'Para $f$ localmente integrable en $[0,\\infty)$, $F(s)=\\int_0^\\infty e^{-st}f(t)\\dd t$ en los $s\\in\\mathbb C$ donde el límite existe. $f$ es de **orden exponencial** $\\alpha$ si $|f(t)|\\le Me^{\\alpha t}$ para $t\\ge t_0$.', interpretation: ['$\\mathcal L[1]=\\frac1s$, $\\mathcal L[e^{at}]=\\frac1{s-a}$ ($\\operatorname{Re}s>a$), $\\mathcal L[t^{-1/2}]=\\sqrt{\\pi/s}$.', '$e^{t^2}$ no tiene transformada: no hay amortiguamiento que la venza.'], refs: [SC('§1.1–1.5 (definición 1.10, teorema 1.11)', '1–15', 'definición, convergencia, continuidad a trozos, orden exponencial y la clase L', 'principal', PC)] },
+    { id: 'ld-def', name: 'Transformada de Laplace; orden exponencial', statement: 'Para $f$ localmente integrable en $[0,\\infty)$, $F(s)=\\int_0^\\infty e^{-st}f(t)\\dd t$ en los $s\\in\\mathbb C$ donde el límite existe. $f$ es de **orden exponencial** $\\alpha$ si $|f(t)|\\le Me^{\\alpha t}$ para $t\\ge t_0$.', interpretation: ['$\\mathcal L[1]=\\frac1s$, $\\mathcal L[e^{at}]=\\frac1{s-a}$ ($\\operatorname{Re}s>a$), $\\mathcal L[t^{-1/2}]=\\sqrt{\\pi/s}$.', '$e^{t^2}$ no tiene transformada: no hay amortiguamiento que la venza.'], refs: [SC(['§1.1–1.5', 'definición 1.10, teorema 1.11'], '1–15', 'definición, convergencia, continuidad a trozos, orden exponencial y la clase L', 'principal', PC)] },
   ],
   theorems: [
     { id: 'ld-existencia', kind: 'teorema', name: 'Existencia para funciones de orden exponencial', provenance: 'libro', statement: 'Si $f$ es localmente integrable en $[0,\\infty)$ y $|f(t)|\\le Me^{\\alpha t}$ para $t\\ge t_0$, entonces $\\int_0^\\infty e^{-st}f(t)\\dd t$ converge absolutamente y uniformemente en $\\operatorname{Re}s\\ge x_0$ para todo $x_0>\\alpha$.', hypotheses: ['$f\\in L^1_{loc}[0,\\infty)$', 'orden exponencial $\\alpha$'], conclusion: 'convergencia absoluta en $\\operatorname{Re}s>\\alpha$', uses: ['ld-def', 'se-comparacion', 'u-mtest'],
@@ -35,7 +36,7 @@ export const LAPLACE_DEF: Unit = {
           { claim: 'Para $t\\ge t_0$ y $\\operatorname{Re}s\\ge x_0>\\alpha$: $|e^{-st}f(t)|\\le Me^{-(x_0-\\alpha)t}$, que es integrable en $[t_0,\\infty)$ y no depende de $s$.', justification: '$|e^{-st}|=e^{-\\operatorname{Re}s\\,t}$.' },
           { claim: 'Por comparación, la cola $\\int_T^\\infty|e^{-st}f|\\le\\frac M{x_0-\\alpha}e^{-(x_0-\\alpha)T}\\to0$ uniformemente en $s$.', justification: 'Criterio de comparación (M-test de Weierstrass para integrales).', uses: ['se-comparacion', 'u-mtest'] },
         ], conclusion: 'Las funciones continuas a trozos acotadas, los polinomios, $e^{at}$, $\\sin\\omega t$ y sus productos tienen transformada en un semiplano.' },
-      refs: [SC('§1.4–1.5, definición 1.10 y teorema 1.11', '12–13', 'orden exponencial y existencia', 'principal', PC), SC('§1.2', '6–7', 'convergencia absoluta y uniforme de la integral de Laplace', 'complementaria')] },
+      refs: [SC(['§1.4–1.5', 'definición 1.10 y teorema 1.11'], '12–13', 'orden exponencial y existencia', 'principal', PC), SC('§1.2', '6–7', 'convergencia absoluta y uniforme de la integral de Laplace', 'complementaria')] },
     { id: 'ld-semiplano', kind: 'teorema', name: 'La región de convergencia es un semiplano', provenance: 'laboratorio', statement: 'Si $\\int_0^\\infty e^{-s_0t}f(t)\\dd t$ converge, entonces converge para todo $s$ con $\\operatorname{Re}s>\\operatorname{Re}s_0$. Por tanto la región de convergencia contiene el semiplano $\\operatorname{Re}s>\\sigma_c$ y está contenida en $\\operatorname{Re}s\\ge\\sigma_c$; lo mismo para la convergencia absoluta con $\\sigma_a$, y $\\sigma_c\\le\\sigma_a$.', hypotheses: ['convergencia en un punto $s_0$'], conclusion: 'convergencia en $\\operatorname{Re}s>\\operatorname{Re}s_0$', uses: ['cl-dominada-thm', 'fub-fubini', 'ld-def'],
       proof: { goal: 'Escribir $e^{-st}f=e^{-(s-s_0)t}\\cdot e^{-s_0t}f$ e integrar por partes contra la primitiva acotada $\\varphi(t)=\\int_0^te^{-s_0u}f(u)\\dd u$.', strategy: 'El factor $e^{-(s-s_0)t}$ decae; $\\varphi$ está acotada porque tiene límite.',
         steps: [
@@ -43,7 +44,7 @@ export const LAPLACE_DEF: Unit = {
           { claim: 'Con $w=s-s_0$, $\\operatorname{Re}w>0$: $\\int_0^Te^{-st}f\\dd t=\\int_0^Te^{-wt}g(t)\\dd t=e^{-wT}\\varphi(T)+w\\int_0^Te^{-wt}\\varphi(t)\\dd t$.', justification: 'Es una integración por partes, pero se obtiene con Fubini en el triángulo $0\\le u\\le t\\le T$ (no hace falta que $\\varphi$ sea derivable): $w\\int_0^Te^{-wt}\\varphi(t)\\dd t=\\int_0^Tg(u)\\int_u^Twe^{-wt}\\dd t\\dd u=\\int_0^Tg(u)\\left(e^{-wu}-e^{-wT}\\right)\\dd u$. El integrando doble está acotado por $|w||g(u)|$, integrable en el triángulo.', uses: ['fub-fubini'] },
           { claim: '$e^{-wT}\\varphi(T)\\to0$ y $\\int_0^\\infty|e^{-wt}\\varphi|\\le\\frac K{\\operatorname{Re}w}$: el límite existe y $F(s)=w\\int_0^\\infty e^{-wt}\\varphi(t)\\dd t$.', justification: 'Convergencia absoluta de la última integral.' },
         ], conclusion: 'Puede ser $\\sigma_c<\\sigma_a$: $f=e^t\\sin(e^t)$ tiene $\\sigma_c=0$ y $\\sigma_a=1$ (experimento). Para $f\\ge0$, $\\sigma_c=\\sigma_a$.' },
-      refs: [{ book: 'externa', citation: 'G. Doetsch, Introduction to the Theory and Application of the Laplace Transformation, Springer 1974', where: '§3', covers: 'semiplano de convergencia y abscisas', verified: 'externa', role: 'complementaria' }] },
+      refs: [{ book: 'externa', citation: 'G. Doetsch, Introduction to the Theory and Application of the Laplace Transformation, Springer 1974', section: '§3', covers: 'semiplano de convergencia y abscisas', verified: 'externa', role: 'complementaria' }] },
     { id: 'ld-analitica', kind: 'teorema', name: 'F es analítica y se deriva bajo la integral', provenance: 'libro', statement: 'En el semiplano $\\operatorname{Re}s>\\sigma_a$, $F$ es analítica y $F^{(n)}(s)=\\int_0^\\infty e^{-st}(-t)^nf(t)\\dd t$ para todo $n\\ge1$.', hypotheses: ['$\\operatorname{Re}s>\\sigma_a$'], conclusion: '$F$ analítica, $F^{(n)}=\\mathcal L[(-t)^nf]$', uses: ['ld-existencia', 'ca-morera', 'fub-fubini', 'u-uniforme', 'ca-derivadas'],
       proof: { goal: 'Ver que $F$ es límite uniforme de funciones enteras y aplicar Morera.', strategy: '$F_T(s)=\\int_0^Te^{-st}f(t)\\dd t$ es entera; la convergencia es uniforme en $\\operatorname{Re}s\\ge x_0>\\sigma_a$.',
         steps: [
@@ -51,7 +52,7 @@ export const LAPLACE_DEF: Unit = {
           { claim: '$F_T\\to F$ uniformemente en $\\operatorname{Re}s\\ge x_0$ (cola acotada por $\\int_T^\\infty e^{-x_0t}|f|\\to0$).', justification: 'Convergencia absoluta en $x_0>\\sigma_a$.', uses: ['ld-existencia'] },
           { claim: 'Las integrales sobre triángulos pasan al límite uniforme: $F$ es analítica (Morera). La fórmula de las derivadas se obtiene igual, porque $t^ne^{-x_0t}|f|$ también es integrable para $x_0>\\sigma_a$ (basta comparar con $e^{-x_1t}|f|$, $\\sigma_a<x_1<x_0$).', justification: 'Morera y derivadas de un límite uniforme de analíticas (fórmula de Cauchy).', uses: ['u-uniforme', 'ca-derivadas'] },
         ], conclusion: 'Ejemplo: $\\mathcal L[t^n]=(-1)^n\\frac{\\dd^n}{\\dd s^n}\\frac1s=\\frac{n!}{s^{n+1}}$. La analiticidad vale de hecho en $\\operatorname{Re}s>\\sigma_c$ (Doetsch), pero no se necesita aquí.' },
-      refs: [SC('cap. 3, teoremas 3.1 y 3.3', '124–126', 'F es analítica en Re s > α y F⁽ⁿ⁾ = L[(−1)ⁿtⁿf]', 'principal', PC + ' Schiff prueba la analiticidad con Cauchy–Riemann y derivación bajo la integral; aquí se usa Morera.'), SC('§1.9, teorema 1.34', '31', 'derivación de la transformada', 'complementaria')] },
+      refs: [SC(['cap. 3', 'teoremas 3.1 y 3.3'], '124–126', 'F es analítica en Re s > α y F⁽ⁿ⁾ = L[(−1)ⁿtⁿf]', 'principal', PC + ' Schiff prueba la analiticidad con Cauchy–Riemann y derivación bajo la integral; aquí se usa Morera.'), SC(['§1.9', 'teorema 1.34'], '31', 'derivación de la transformada', 'complementaria')] },
     { id: 'ld-limite', kind: 'teorema', name: 'F(s) → 0 cuando Re s → ∞', provenance: 'laboratorio', statement: 'Si $f\\in L^1_{loc}$ y $F$ converge absolutamente en algún punto, entonces $F(s)\\to0$ cuando $\\operatorname{Re}s\\to+\\infty$.', hypotheses: ['convergencia absoluta en algún $s_1$'], conclusion: '$\\lim_{\\operatorname{Re}s\\to\\infty}F(s)=0$', uses: ['cl-dominada-thm', 'ld-existencia'],
       proof: { goal: 'Convergencia dominada.', strategy: 'Dominante $e^{-x_1t}|f(t)|$.',
         steps: [
@@ -59,7 +60,7 @@ export const LAPLACE_DEF: Unit = {
           { claim: 'Para cada $t>0$, $e^{-xt}f(t)\\to0$ cuando $x\\to\\infty$.', justification: 'Límite puntual.' },
           { claim: 'Por convergencia dominada, $|F(s)|\\le\\int e^{-xt}|f|\\to0$.', justification: 'Convergencia dominada.', uses: ['cl-dominada-thm'] },
         ], conclusion: 'Consecuencia práctica: $s$, $\\frac{s^2}{s+1}$ o $e^{s}$ **no** son transformadas de Laplace de funciones (sí de distribuciones como $\\delta\'$).' },
-      refs: [SC('§1.7, teorema 1.20', '21', 'F(s) → 0 para f continua a trozos de orden exponencial', 'principal', PC)] },
+      refs: [SC(['§1.7', 'teorema 1.20'], '21', 'F(s) → 0 para f continua a trozos de orden exponencial', 'principal', PC)] },
     { id: 'ld-fourier', convention: 'ordinaria', kind: 'proposicion', name: 'Laplace es Fourier de la señal amortiguada', provenance: 'laboratorio', statement: 'Si $x>\\sigma_a$ y $g_x(t)=e^{-xt}f(t)\\mathbf 1_{t\\ge0}$, entonces $g_x\\in L^1(\\mathbb R)$ y $F(x+2\\pi i\\xi)=\\widehat{g_x}(\\xi)$ (convención $e^{-2\\pi it\\xi}$).', hypotheses: ['$x>\\sigma_a$'], conclusion: '$F(x+2\\pi i\\xi)=\\widehat{g_x}(\\xi)$', uses: ['ld-def', 'tf-def'],
       proof: { goal: 'Comparar las dos integrales.', strategy: 'Sustitución directa.',
         steps: [
@@ -73,7 +74,7 @@ export const LAPLACE_DEF: Unit = {
           { claim: 'En particular, para $x$ en el semiplano, $\\widehat{g_x}-\\widehat{h_x}\\equiv0$ con $g_x=e^{-xt}f\\mathbf 1$, $h_x=e^{-xt}g\\mathbf 1$.', justification: 'Proposición anterior.', uses: ['ld-fourier'] },
           { claim: 'Por unicidad de la transformada de Fourier en $L^1$, $e^{-xt}(f-g)=0$ c.t.p. en $[0,\\infty)$, luego $f=g$ c.t.p.', justification: 'Unicidad de Fourier (unidad de transformada en L¹).', uses: ['tf-inversion'] },
         ], conclusion: 'Justifica las tablas: si $F(s)=\\frac1{s-a}$, entonces $f=e^{at}$ c.t.p. «La» transformada inversa es única salvo conjuntos de medida nula.' },
-      refs: [SC('§1.7, teorema 1.23 (Lerch)', '24', 'funciones continuas distintas tienen transformadas distintas', 'principal', 'Schiff enuncia Lerch para funciones continuas y no lo demuestra en el texto; la prueba vía unicidad de Fourier es del laboratorio.')] },
+      refs: [SC(['§1.7', 'teorema 1.23 (Lerch)'], '24', 'funciones continuas distintas tienen transformadas distintas', 'principal', 'Schiff enuncia Lerch para funciones continuas y no lo demuestra en el texto; la prueba vía unicidad de Fourier es del laboratorio.')] },
     { id: 'ld-reglas', kind: 'proposicion', name: 'Traslaciones y regla de la derivada', provenance: 'libro', statement: '(a) $\\mathcal L[e^{at}f](s)=F(s-a)$. (b) $\\mathcal L[u_a(t)f(t-a)](s)=e^{-as}F(s)$ para $a\\ge0$. (c) Si $f$ es continua en $[0,\\infty)$ y de orden exponencial $\\alpha$, y $f\'$ es continua a trozos, entonces $\\mathcal L[f\'](s)$ converge para $\\operatorname{Re}s>\\alpha$ y vale $sF(s)-f(0)$ (la convergencia es absoluta si además $f\'$ es de orden exponencial); en general, si $f,\\dots,f^{(n-1)}$ son continuas de orden exponencial $\\alpha$ y $f^{(n)}$ continua a trozos, $\\mathcal L[f^{(n)}]=s^nF-\\sum_{k=0}^{n-1}s^{n-1-k}f^{(k)}(0)$. (d) Escala: $\\mathcal L[f(at)](s)=\\frac1aF\\left(\\frac sa\\right)$ para $a>0$.', hypotheses: ['las indicadas'], conclusion: 'reglas operacionales', uses: ['ld-existencia', 'ri-tfc2'],
       proof: { goal: 'Cambios de variable e integración por partes.', strategy: 'Igual que para Fourier, con el borde $t=0$.',
         steps: [
@@ -81,7 +82,7 @@ export const LAPLACE_DEF: Unit = {
           { claim: '(c) $\\int_0^Te^{-st}f\'\\dd t=e^{-sT}f(T)-f(0)+s\\int_0^Te^{-st}f\\dd t$ (por trozos, sumando; los términos interiores se cancelan por la continuidad de $f$).', justification: 'Integración por partes.', uses: ['ri-tfc2'] },
           { claim: '$|e^{-sT}f(T)|\\le Me^{-(\\operatorname{Re}s-\\alpha)T}\\to0$ y $s\\int_0^Te^{-st}f\\to sF(s)$: el lado izquierdo tiene límite, que es $\\mathcal L[f\'](s)=sF(s)-f(0)$. Sólo se usó el orden exponencial de $f$; el de $f\'$ sólo da convergencia absoluta.', justification: 'Orden exponencial de $f$ y existencia de $F$ (convergencia absoluta en $\\operatorname{Re}s>\\alpha$).', uses: ['ld-existencia'] },
         ], conclusion: 'Derivar en $t$ es multiplicar por $s$ y restar las condiciones iniciales: una EDO lineal con coeficientes constantes se convierte en una ecuación algebraica para $F$. Si $f$ salta en $0$, hay que usar $f(0^+)$; si salta en $t_0>0$, aparece $e^{-st_0}$ por el salto (unidad de distribuciones).' },
-      refs: [SC('§1.8, teoremas 1.27 y 1.31; §2.3, teorema 2.7', '27–29, 54', 'primera y segunda traslación; teorema de la derivada')] },
+      refs: [SC(['§1.8 y §2.3', 'teoremas 1.27, 1.31 y 2.7'], '27–29, 54', 'primera y segunda traslación; teorema de la derivada')] },
   ],
   examples: [
     { title: 'Transformadas básicas', level: 1, statement: 'Calcular $\\mathcal L[1]$, $\\mathcal L[e^{at}]$ y $\\mathcal L[\\sin\\omega t]$ con sus regiones.', solution: ['$\\int_0^\\infty e^{-st}\\dd t=\\frac1s$ para $\\operatorname{Re}s>0$.', '$\\mathcal L[e^{at}]=\\frac1{s-a}$, $\\operatorname{Re}s>\\operatorname{Re}a$.', '$\\sin\\omega t=\\frac{e^{i\\omega t}-e^{-i\\omega t}}{2i}$: $\\frac1{2i}\\left(\\frac1{s-i\\omega}-\\frac1{s+i\\omega}\\right)=\\frac\\omega{s^2+\\omega^2}$, $\\operatorname{Re}s>0$.'], why: 'La región de convergencia acompaña siempre a la fórmula.' },
@@ -153,8 +154,8 @@ export const LAPLACE_DEF: Unit = {
     '**EDO:** la regla de la derivada convierte un problema de valor inicial en uno algebraico (ejemplo de nivel 5).',
   ],
   refs: [
-    SC('cap. 1 (§1.1–1.9) y §2.2–2.3', '1–34, 47–58', 'definición, convergencia, orden exponencial, existencia, propiedades, Lerch, traslaciones, derivadas, funciones periódicas', 'principal', PC),
-    SC('cap. 3, teoremas 3.1 y 3.3', '124–126', 'analiticidad de la transformada', 'complementaria'),
-    { book: 'churchill', where: 'cap. 7, §62', page: '226–229', covers: 'transformadas inversas de Laplace por residuos', verified: 'texto', role: 'complementaria' },
+    SC('cap. 1, §1.1–1.9 y §2.2–2.3', '1–34, 47–58', 'definición, convergencia, orden exponencial, existencia, propiedades, Lerch, traslaciones, derivadas, funciones periódicas', 'principal', PC),
+    SC(['cap. 3', 'teoremas 3.1 y 3.3'], '124–126', 'analiticidad de la transformada', 'complementaria'),
+    { book: 'churchill', section: 'cap. 7, §62', page: '226–229', covers: 'transformadas inversas de Laplace por residuos', verified: 'texto', role: 'complementaria' },
   ],
 };

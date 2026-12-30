@@ -1,7 +1,8 @@
 import type { Unit, Ref } from '../types';
+import { lugar, type Lugar } from '../types';
 
-const AM = (where: string, page: string, covers: string, role: Ref['role'] = 'principal', difference?: string): Ref => ({ book: 'apostol_am', where, page, covers, verified: 'texto', role, difference });
-const CH = (where: string, page: string, covers: string, role: Ref['role'] = 'principal', difference?: string): Ref => ({ book: 'churchill', where, page, covers, verified: 'texto', role, difference });
+const AM = (donde: Lugar, page: string, covers: string, role: Ref['role'] = 'principal', difference?: string): Ref => ({ book: 'apostol_am', ...lugar(donde), page, covers, verified: 'texto', role, difference });
+const CH = (donde: Lugar, page: string, covers: string, role: Ref['role'] = 'principal', difference?: string): Ref => ({ book: 'churchill', ...lugar(donde), page, covers, verified: 'texto', role, difference });
 
 export const LAURENT: Unit = {
   id: 'laurent', concept: 'laurent', block: 'VIII', title: 'Series de Taylor y Laurent; singularidades',
@@ -23,7 +24,7 @@ export const LAURENT: Unit = {
   notation: ['$A(a;r_1,r_2)=\\{r_1<|z-a|<r_2\\}$ es un anillo; $B\'(a;r)=B(a;r)\\setminus\\{a\\}$ un disco perforado. $c_n=\\frac1{2\\pi i}\\oint_{|w-a|=r}\\frac{f(w)}{(w-a)^{n+1}}\\dd w$, $n\\in\\mathbb Z$. $\\operatorname{Res}(f,a)=c_{-1}$.'],
   definitions: [
     { id: 'la-laurent-def', name: 'Serie de Laurent; parte principal', statement: 'Una **serie de Laurent** centrada en $a$ es $\\sum_{n=-\\infty}^{\\infty}c_n(z-a)^n$; converge si convergen por separado $\\sum_{n\\ge0}c_n(z-a)^n$ (parte regular) y $\\sum_{n\\ge1}c_{-n}(z-a)^{-n}$ (**parte principal**). La región de convergencia es un anillo $r_1<|z-a|<r_2$.', interpretation: ['La parte regular converge en un disco $|z-a|<r_2$; la principal es una serie de potencias en $\\frac1{z-a}$, convergente en $|z-a|>r_1$.'], refs: [AM('§16.19', '554', 'series de Laurent como suma de dos series de potencias'), CH('cap. 5, §47', '164–167', 'series de Laurent', 'complementaria')] },
-    { id: 'la-singular-def', name: 'Singularidades aisladas y su clasificación', statement: '$a$ es una **singularidad aislada** de $f$ si $f$ es analítica en un disco perforado $B\'(a;r)$ y no en $a$. Según su serie de Laurent en $B\'(a;r)$: **evitable** si $c_{-n}=0$ para todo $n\\ge1$; **polo de orden $m$** si $c_{-m}\\ne0$ y $c_{-n}=0$ para $n>m$; **esencial** si $c_{-n}\\ne0$ para infinitos $n$. El **residuo** es $\\operatorname{Res}(f,a)=c_{-1}$.', interpretation: ['$\\frac{\\sin z}z$ en $0$: evitable. $\\frac1{z^2}$: polo doble. $e^{1/z}$: esencial, con $c_{-n}=\\frac1{n!}$.', '$\\oint_{|z-a|=r}f=2\\pi i\\,c_{-1}$: el residuo es lo que «queda» al integrar.'], refs: [AM('§16.20–16.21, definición 16.32', '557–559', 'singularidades aisladas, clasificación y residuo'), CH('cap. 6, §53 y §55', '190–197', 'residuos y parte principal', 'complementaria')] },
+    { id: 'la-singular-def', name: 'Singularidades aisladas y su clasificación', statement: '$a$ es una **singularidad aislada** de $f$ si $f$ es analítica en un disco perforado $B\'(a;r)$ y no en $a$. Según su serie de Laurent en $B\'(a;r)$: **evitable** si $c_{-n}=0$ para todo $n\\ge1$; **polo de orden $m$** si $c_{-m}\\ne0$ y $c_{-n}=0$ para $n>m$; **esencial** si $c_{-n}\\ne0$ para infinitos $n$. El **residuo** es $\\operatorname{Res}(f,a)=c_{-1}$.', interpretation: ['$\\frac{\\sin z}z$ en $0$: evitable. $\\frac1{z^2}$: polo doble. $e^{1/z}$: esencial, con $c_{-n}=\\frac1{n!}$.', '$\\oint_{|z-a|=r}f=2\\pi i\\,c_{-1}$: el residuo es lo que «queda» al integrar.'], refs: [AM(['§16.20–16.21', 'definición 16.32'], '557–559', 'singularidades aisladas, clasificación y residuo'), CH('cap. 6, §53 y §55', '190–197', 'residuos y parte principal', 'complementaria')] },
   ],
   theorems: [
     { id: 'la-taylor', kind: 'teorema', name: 'Desarrollo de Taylor de una función analítica', provenance: 'libro', statement: 'Si $f$ es analítica en un abierto $S$ y $B(a;R)\\subseteq S$, entonces $f(z)=\\sum_{n\\ge0}\\frac{f^{(n)}(a)}{n!}(z-a)^n$ para todo $z\\in B(a;R)$. Por tanto el radio de convergencia de la serie de Taylor en $a$ es al menos la distancia de $a$ a la frontera de $S$.', hypotheses: ['$f$ analítica en un disco'], conclusion: 'analítica ⇔ suma de su serie de potencias', uses: ['ca-formula', 'ca-derivadas', 'se-geometrica', 'u-serie', 'p-taylor-conv'],
@@ -33,7 +34,7 @@ export const LAURENT: Unit = {
           { claim: 'En la fórmula de Cauchy, multiplicar por $\\frac{f(w)}{2\\pi i}$ (acotada) e integrar término a término: $f(z)=\\sum_nc_n(z-a)^n$ con $c_n=\\frac1{2\\pi i}\\oint\\frac{f(w)}{(w-a)^{n+1}}\\dd w=\\frac{f^{(n)}(a)}{n!}$.', justification: 'Intercambio serie–integral por convergencia uniforme y fórmula de las derivadas.', uses: ['ca-formula', 'ca-derivadas', 'u-serie'] },
           { claim: 'Como $r<R$ es arbitrario, vale en todo $B(a;R)$.', justification: 'La serie no depende de $r$.' },
         ], conclusion: 'Junto con la unidad de series de potencias (una serie de potencias es analítica en su disco), da la equivalencia: analítica ⇔ localmente suma de una serie de potencias. El radio es exactamente la distancia a la singularidad más próxima.' },
-      refs: [AM('§16.13, teorema 16.20', '546–547', 'desarrollo en serie de potencias de una función analítica; radio de convergencia'), CH('cap. 5, §45–46', '156–163', 'series de Taylor y ejemplos', 'complementaria')] },
+      refs: [AM(['§16.13', 'teorema 16.20'], '546–547', 'desarrollo en serie de potencias de una función analítica; radio de convergencia'), CH('cap. 5, §45–46', '156–163', 'series de Taylor y ejemplos', 'complementaria')] },
     { id: 'la-ceros', kind: 'teorema', name: 'Ceros aislados y teorema de identidad', provenance: 'libro', statement: 'Sea $f$ analítica en una región (abierto conexo) $S$, no idénticamente nula. Entonces cada cero $a$ tiene un orden $k\\ge1$: $f(z)=(z-a)^kg(z)$ con $g$ analítica y $g(a)\\ne0$, y existe un disco alrededor de $a$ sin otros ceros. **Identidad:** si $f,g$ son analíticas en $S$ y coinciden en un conjunto con un punto de acumulación en $S$, entonces $f=g$ en $S$.', hypotheses: ['$S$ abierto conexo'], conclusion: 'rigidez de las analíticas', uses: ['la-taylor', 'k-conexo', 'c-continua'],
       proof: { goal: 'Factorizar con la serie de Taylor; extender por conexión.', strategy: 'El conjunto donde $f$ se anula en un entorno es abierto y cerrado.',
         steps: [
@@ -41,7 +42,7 @@ export const LAURENT: Unit = {
           { claim: 'Sea $A=\\{z\\in S:f\\equiv0$ cerca de $z\\}$. $A$ es abierto (por definición). $S\\setminus A$ también: si $z\\notin A$ y $f(z)\\ne0$, por continuidad; si $f(z)=0$, por el paso 1 los ceros cercanos son aislados.', justification: 'Paso 1 y continuidad.' },
           { claim: 'Por conexión, $A=\\varnothing$ o $A=S$. Si $f-g$ se anula en un conjunto con punto de acumulación $a\\in S$, $a$ no es un cero aislado, luego $a\\in A\\ne\\varnothing$ y $f-g\\equiv0$.', justification: 'Conexión de $S$.', uses: ['k-conexo'] },
         ], conclusion: 'Una analítica queda determinada por sus valores en un segmento: así $e^z$, $\\sin z$ son las **únicas** extensiones analíticas de las funciones reales, y las identidades reales ($\\sin^2+\\cos^2=1$) pasan a $\\mathbb C$.' },
-      refs: [AM('§16.15–16.16, teoremas 16.23–16.26', '550–551', 'separación de ceros y teorema de identidad'), CH('cap. 5, §51', '180–181', 'unicidad de las representaciones', 'complementaria')] },
+      refs: [AM(['§16.15–16.16', 'teoremas 16.23–16.26'], '550–551', 'separación de ceros y teorema de identidad'), CH('cap. 5, §51', '180–181', 'unicidad de las representaciones', 'complementaria')] },
     { id: 'la-maximo', kind: 'teorema', name: 'Principio del módulo máximo', provenance: 'libro', statement: 'Si $f$ es analítica y no constante en una región $S$, $|f|$ no alcanza un máximo local en ningún punto de $S$. En consecuencia, si $S$ es acotada y $f$ es continua en $\\bar S$, $\\max_{\\bar S}|f|$ se alcanza en la frontera.', hypotheses: ['$f$ analítica no constante en una región'], conclusion: 'sin máximos interiores de $|f|$', uses: ['ca-formula', 'ho-constante', 'la-ceros', 'k-imagen'],
       proof: { goal: 'Propiedad de la media.', strategy: 'Un máximo en $a$ obliga a $|f|$ constante en un disco.',
         steps: [
@@ -49,7 +50,7 @@ export const LAURENT: Unit = {
           { claim: 'La igualdad con integrando continuo $\\le|f(a)|$ obliga a $|f|=|f(a)|$ en cada circunferencia: $|f|$ es constante en el disco, luego $f$ también.', justification: '$|f|$ constante ⇒ $f$ constante.', uses: ['ho-constante'] },
           { claim: 'Por identidad, $f$ es constante en toda $S$: contradicción.', justification: 'Teorema de identidad.', uses: ['la-ceros'] },
         ], conclusion: 'Aplicado a $1/f$ (sin ceros) da el mínimo; a $e^{f}$ y $e^{-f}$, que las armónicas $\\operatorname{Re}f$ alcanzan máximo y mínimo en la frontera (página de EDP: Laplace).' },
-      refs: [AM('§16.17, teorema 16.27', '551–552', 'principio del máximo local del módulo'), CH('cap. 4, §42', '144–145', 'módulos máximos de funciones', 'complementaria')] },
+      refs: [AM(['§16.17', 'teorema 16.27'], '551–552', 'principio del máximo local del módulo'), CH('cap. 4, §42', '144–145', 'módulos máximos de funciones', 'complementaria')] },
     { id: 'la-laurent', kind: 'teorema', name: 'Existencia y unicidad del desarrollo de Laurent', provenance: 'libro', statement: 'Si $f$ es analítica en el anillo $A(a;r_1,r_2)$, entonces $f(z)=\\sum_{n=-\\infty}^\\infty c_n(z-a)^n$ en el anillo, con $c_n=\\frac1{2\\pi i}\\oint_{|w-a|=r}\\frac{f(w)}{(w-a)^{n+1}}\\dd w$ para cualquier $r\\in(r_1,r_2)$. El desarrollo es único.', hypotheses: ['$f$ analítica en un anillo'], conclusion: 'serie de Laurent', uses: ['ca-homotopia', 'ca-formula', 'se-geometrica', 'u-serie'],
       proof: { goal: 'Fórmula de Cauchy en el anillo: la circunferencia exterior da la parte regular; la interior, la principal.', strategy: 'Dos series geométricas, una en $\\frac{z-a}{w-a}$ y otra en $\\frac{w-a}{z-a}$.',
         steps: [
@@ -57,7 +58,7 @@ export const LAURENT: Unit = {
           { claim: 'En la exterior, $\\frac1{w-z}=\\sum_{n\\ge0}\\frac{(z-a)^n}{(w-a)^{n+1}}$; en la interior, $-\\frac1{w-z}=\\sum_{n\\ge1}\\frac{(w-a)^{n-1}}{(z-a)^n}$; ambas uniformemente.', justification: 'Series geométricas con razón $<1$.', uses: ['se-geometrica', 'u-serie'] },
           { claim: 'Integrando término a término y moviendo ambas circunferencias a $|w-a|=r$ (Cauchy en el anillo) se obtienen los $c_n$ del enunciado. Unicidad: si $f=\\sum c_n(z-a)^n$ uniformemente en $|z-a|=r$, al integrar $f(z)(z-a)^{-k-1}$ sólo sobrevive $n=k$.', justification: '$\\oint(z-a)^{n-k-1}\\dd z=2\\pi i\\delta_{nk}$.' },
         ], conclusion: 'La serie depende del anillo: $\\frac1{z(z-1)}$ tiene un desarrollo en $0<|z|<1$ y otro distinto en $|z|>1$ (experimento).' },
-      refs: [AM('§16.19, teorema 16.31', '554–557', 'desarrollo de Laurent en un anillo y unicidad'), CH('cap. 5, §47–48', '164–171', 'series de Laurent y ejemplos', 'complementaria')] },
+      refs: [AM(['§16.19', 'teorema 16.31'], '554–557', 'desarrollo de Laurent en un anillo y unicidad'), CH('cap. 5, §47–48', '164–171', 'series de Laurent y ejemplos', 'complementaria')] },
     { id: 'la-riemann', kind: 'teorema', name: 'Singularidades evitables (Riemann) y polos', provenance: 'laboratorio', statement: 'Sea $a$ una singularidad aislada de $f$. (a) Si $f$ está acotada en un disco perforado alrededor de $a$, la singularidad es evitable. (b) $a$ es un polo de orden $m$ si y sólo si $f(z)=\\frac{h(z)}{(z-a)^m}$ con $h$ analítica en $a$ y $h(a)\\ne0$; en tal caso $|f(z)|\\to\\infty$.', hypotheses: ['singularidad aislada'], conclusion: 'acotada ⇒ evitable', uses: ['la-laurent', 'ca-ml'],
       proof: { goal: 'Acotar los coeficientes negativos con la fórmula integral.', strategy: 'Hacer $r\\to0$ en $c_{-n}=\\frac1{2\\pi i}\\oint f(w)(w-a)^{n-1}\\dd w$.',
         steps: [
@@ -65,7 +66,7 @@ export const LAURENT: Unit = {
           { claim: 'Luego $c_{-n}=0$: la serie de Laurent es una serie de potencias y $f(a):=c_0$ la extiende analíticamente.', justification: 'Paso 1.' },
           { claim: '(b) Si el polo es de orden $m$, $h(z)=(z-a)^mf(z)=\\sum_{n\\ge-m}c_n(z-a)^{n+m}$ es analítica con $h(a)=c_{-m}\\ne0$; recíprocamente, desarrollando $h$ en Taylor se lee la parte principal.', justification: 'Laurent.', uses: ['la-laurent'] },
         ], conclusion: 'En la práctica: si $(z-a)^mf(z)$ tiene límite finito no nulo, es un polo de orden $m$.' },
-      refs: [AM('§16.20, clasificación y ejemplo 1', '558', 'evitables, polos y esenciales con ejemplos', 'principal', 'Apostol clasifica por la serie de Laurent; el criterio de acotación (Riemann) se prueba aquí.')] },
+      refs: [AM(['§16.20', 'clasificación y ejemplo 1'], '558', 'evitables, polos y esenciales con ejemplos', 'principal', 'Apostol clasifica por la serie de Laurent; el criterio de acotación (Riemann) se prueba aquí.')] },
     { id: 'la-casorati', kind: 'teorema', name: 'Casorati–Weierstrass', provenance: 'laboratorio', statement: 'Si $a$ es una singularidad esencial de $f$, entonces la imagen por $f$ de cualquier disco perforado $B\'(a;r)$ es densa en $\\mathbb C$.', hypotheses: ['singularidad esencial'], conclusion: '$f(B\'(a;r))$ densa', uses: ['la-riemann'],
       proof: { goal: 'Si la imagen evitara un disco $B(w_0;\\varepsilon)$, construir una función acotada.', strategy: 'Aplicar Riemann a $g=\\frac1{f-w_0}$.',
         steps: [
@@ -73,7 +74,7 @@ export const LAURENT: Unit = {
           { claim: 'Por Riemann, $g$ se extiende analíticamente a $a$. Si $g(a)\\ne0$, $f=w_0+\\frac1g$ es analítica en $a$ (evitable); si $g(a)=0$ con orden $m$, $f$ tiene un polo de orden $m$.', justification: 'Singularidades evitables y ceros.', uses: ['la-riemann'] },
           { claim: 'Ambas posibilidades contradicen que $a$ sea esencial.', justification: 'Clasificación.' },
         ], conclusion: '$e^{1/z}$ cerca de $0$ toma valores tan próximos como se quiera a cualquier complejo (de hecho, todos salvo $0$: teorema de Picard, fuera del alcance de la biblioteca).' },
-      refs: [{ book: 'externa', citation: 'L. V. Ahlfors, Complex Analysis, 3.ª ed., McGraw-Hill 1979', where: 'cap. 4, §3.3', covers: 'teorema de Weierstrass sobre singularidades esenciales', verified: 'externa', role: 'complementaria' }] },
+      refs: [{ book: 'externa', citation: 'L. V. Ahlfors, Complex Analysis, 3.ª ed., McGraw-Hill 1979', section: 'cap. 4, §3.3', covers: 'teorema de Weierstrass sobre singularidades esenciales', verified: 'externa', role: 'complementaria' }] },
   ],
   examples: [
     { title: 'Radio de convergencia de 1/(1 + z²)', level: 1, statement: 'Hallar el radio de la serie de Taylor de $\\frac1{1+z^2}$ en $0$ y en $1$.', solution: ['En $0$: las singularidades $\\pm i$ están a distancia $1$; la serie $\\sum(-1)^nz^{2n}$ tiene radio $1$.', 'En $1$: la distancia a $\\pm i$ es $\\sqrt2$, luego el radio es $\\sqrt2$.'], why: 'Explica el radio $1$ de la serie real de $\\frac1{1+x^2}$, que no tiene ningún problema en $\\mathbb R$.' },
@@ -145,7 +146,7 @@ export const LAURENT: Unit = {
     '**Señales discretas:** la transformada $Z$ es una serie de Laurent; sus polos dentro del círculo unidad dan estabilidad.',
   ],
   refs: [
-    AM('cap. 16, §16.13–16.21 (teoremas 16.20–16.31; definición 16.32)', '546–559', 'Taylor, ceros, identidad, módulo máximo, Laurent, singularidades y residuo'),
+    AM(['cap. 16, §16.13–16.21', 'teoremas 16.20–16.31; definición 16.32'], '546–559', 'Taylor, ceros, identidad, módulo máximo, Laurent, singularidades y residuo'),
     CH('cap. 5, §44–52', '150–189', 'convergencia de series, Taylor, Laurent, convergencia absoluta y uniforme, unicidad, multiplicación y división'),
     CH('cap. 6, §53–57', '190–205', 'residuos, parte principal, polos y ceros', 'complementaria'),
   ],
