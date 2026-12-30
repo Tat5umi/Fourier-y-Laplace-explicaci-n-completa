@@ -2,8 +2,8 @@
 
 Memoria compartida entre sesiones. Cada sesión la lee al empezar y la actualiza en el mismo commit que su trabajo.
 
-**Rama:** `editorial/obsidian`. Sin merge a `main` hasta que el autor lo apruebe.
-**En curso:** 30-12-2026 14:36 (Bogotá), punto 19f–19h (sesión paralela)
+**Rama:** `editorial/obsidian`. El autor fusiona a `main` con pull requests suyos (n.º 1 y 2, el 30-12). Las sesiones no fusionan.
+**En curso:** libre
 
 ## Reglas
 
@@ -27,7 +27,7 @@ Memoria compartida entre sesiones. Cada sesión la lee al empezar y la actualiza
 - Decimales: en el código y en las fórmulas fuente llevan punto; al mostrarlos, coma. En las páginas lo hacen `coma()` y `renderMath` (`assets/common.js`). Todo número calculado que se muestre fuera de una fórmula pasa por `coma()`. Lo que el lector escribe en el laboratorio y el código siguen con punto.
 - En el laboratorio, la coma se pone sola dentro de las fórmulas y en las gráficas; en el texto no, porque «teorema 9.2» no es un decimal: ahí, `coma()`. Los intervalos con extremos decimales separan con punto y coma. Al imprimir una unidad salen todas las demostraciones y los ejemplos; los ejercicios, tal como estén en pantalla.
 - Al imprimir `ejercicios.html` sólo salen las pistas y soluciones que el lector haya abierto, para que sirva de hoja de trabajo.
-- Quedan para el autor: licencias, DOI en Zenodo, artículo en JOSE, piloto en EAFIT, modelo de cobro del tutor de nivel 1, y el merge a `main`.
+- Quedan para el autor: licencias, DOI en Zenodo, artículo en JOSE, piloto en EAFIT, modelo de cobro del tutor de nivel 1, y cada merge a `main`.
 - En una cita, `section` es dónde está y `result` qué se cita; falta el que no se conozca, no se inventa. En los ayudantes de las unidades se escribe `'§9.6'` o `['§9.6', 'teorema 9.5']`.
 - MathML: vale el que genera KaTeX junto a cada fórmula (decimales en un solo número, «sen» en una palabra), con prueba. No se añade `intent`: KaTeX no lo genera, y ponerlo por reglas obligaría a adivinar qué significa cada `^`, `*` o `|·|`.
 - `creditos.json` (nombres y carpetas de los PDF del autor) no va en el repo, por decisión suya: vive en `90 Sistema/creditos.json` de la bóveda. No volver a subirlo ni copiar esos nombres a otros archivos.
@@ -80,15 +80,15 @@ Detalle de los puntos 1 a 12 en `EDITORIAL_FASE1_AUDITORIA.md`; del 13 en adelan
   - [x] 17a. Alojar KaTeX en el repo, como las fuentes, con prueba de que nadie lo pide fuera.
   - [x] 17b. `sw.js`: primero la red y, si falla, la copia. Sin versiones ni aviso de actualización, porque con red nunca se sirve algo viejo. El laboratorio entero (10 MB), sólo con el botón de la portada; Pyodide, al usarlo.
 - [x] 18. Unidad `transformada_z` (bloque XI): 2 definiciones, 8 resultados con prueba completa, 8 ejercicios y el experimento `polosz` (`experiments_z.ts`, `WidgetZ.tsx`). Citas comprobadas en el PDF de Oppenheim (cap. 10; página impresa = PDF − 30) y de Schiff (§2.9). ROC = convergencia absoluta, como en Oppenheim (10.21): con el anillo abierto, el criterio de estabilidad falla para 1/n².
-- [ ] 19. Revisión final: enlaces, móvil, modo oscuro, rendimiento y lectura completa. Informe de cierre.
+- [x] 19. Revisión final: enlaces, móvil, modo oscuro, rendimiento y lectura completa. Informe de cierre.
   - [x] 19a. Enlaces internos: `lab-src/tools/enlaces.py` (páginas, anclas, unidades, resultados, README y docs).
   - [x] 19b. Lectura completa de las 8 páginas de teoría y ejercicios: 17 precisiones de hipótesis o de redacción; ningún error de cálculo en los 49 ejercicios.
   - [x] 19c. Fuentes de la física de la RMN.
   - [x] 19d. Accesibilidad de las 69 vistas del laboratorio, tras la unidad nueva: sin avisos.
   - [x] 19e. Rendimiento y saltos al cargar en las páginas.
-  - [ ] 19f. Laboratorio: saltos al cargar (0,15 en unidades y en la ruta) y tiempo de la ruta en un móvil lento.
-  - [ ] 19g. Lectura de los textos de las 51 unidades que no hayan pasado por una auditoría posterior a la XIV.
-  - [ ] 19h. Informe de cierre para el autor, con lo que sólo él puede decidir.
+  - [x] 19f. Laboratorio: saltos al cargar (0,15 en unidades y en la ruta) y tiempo de la ruta en un móvil lento.
+  - [x] 19g. Lectura de los textos de las 51 unidades que no hayan pasado por una auditoría posterior a la XIV.
+  - [x] 19h. Informe de cierre para el autor, con lo que sólo él puede decidir.
 
 ## Bitácora
 
@@ -129,3 +129,4 @@ Detalle de los puntos 1 a 12 en `EDITORIAL_FASE1_AUDITORIA.md`; del 13 en adelan
 - 2026-12-30 (14:15): 63 notas copiadas a la bóveda y confirmadas (4 nuevas de la transformada Z, 59 actualizadas, casi todas por la columna «Resultado citado»), sin rechazos. El lienzo «Mapa de dependencias» de la bóveda no incluye la unidad nueva: los lienzos existentes no se reemplazan, y para regenerarlo el autor tiene que borrarlo antes. Al confirmar queda registrado como copiado, así que «cambios» ya no lo listará; si lo borra, hay que copiarlo a mano. No quedan puntos [PDF].
 - 2026-12-30 (14:17): punto 17, desde una sesión paralela. `tools/sinconexion.py` lo prueba con un servidor que se apaga: 9 páginas y 7 vistas del laboratorio se abren sin red. **Sin comprobar:** la copia de Pyodide (desde aquí no se llega a jsDelivr) y Safari o Firefox. No tendrá efecto en el sitio publicado hasta el merge a `main`.
 - 2026-12-30 (14:32): puntos 19a–19e, desde una sesión paralela. Las correcciones más importantes: Bromwich por residuos pide $F$ estrictamente propia; el muestreo pide $f\in L^2$; «una función continua» no garantiza coeficientes más pequeños que $1/n$, hace falta derivable a trozos. Las páginas componen primero la primera pantalla (`componer` en `common.js`): sin saltos y con las anclas en su sitio. Sigue el 19f.
+- 2026-12-30 (14:50): puntos 19f–19h. Salto del laboratorio: de 0,14 a 0,014 como máximo en las vistas medidas. Segunda lectura de enunciados (14 correcciones) y de ejemplos y ejercicios (6). Las dos graves: en `ri-e1` se marcaba como falsa una opción equivalente a la correcta, y $A_{10}$ de Gaver era $1{,}3\cdot10^9$, no $3\cdot10^{10}$. Hay ejercicios con el mismo id en unidades distintas (`lp-`, `nu-`): no se mezclan, porque el progreso se guarda por unidad, y renombrarlos borraría avances. Informe en `INFORME_CIERRE.md`. La lista está terminada: una sesión nueva sólo debe corregir fallos comprobados o copiar notas pendientes, no inventar puntos.

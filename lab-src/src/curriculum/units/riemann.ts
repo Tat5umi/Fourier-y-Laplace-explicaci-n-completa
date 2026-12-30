@@ -115,7 +115,7 @@ export const RIEMANN: Unit = {
       check: { type: 'opcion', options: [
         { text: 'f es integrable si y sólo si para cada ε hay una partición con U − L < ε.', correct: true, feedback: 'Es la condición necesaria y suficiente.' },
         { text: 'f es integrable si y sólo si es continua.', correct: false, feedback: 'Las monótonas y la función de Thomae son integrables y discontinuas.' },
-        { text: 'f es integrable si U(P) − L(P) → 0 para alguna sucesión de particiones, sin más.', correct: false, feedback: 'Eso es equivalente, pero el enunciado pide una partición por cada ε; la frase omite que f debe ser acotada.' },
+        { text: 'f es integrable si hay alguna partición con U − L < 1.', correct: false, feedback: 'No basta un ε fijo: ½·𝟏_ℚ en [0, 1] tiene U − L = ½ para toda partición y no es integrable.' },
         { text: 'f es integrable si L(P) ≤ U(P) para toda partición.', correct: false, feedback: 'Eso vale para toda función acotada, integrable o no.' }] },
       hints: ['Integrable significa que las integrales superior e inferior coinciden.', 'El hueco entre integrales está acotado por U(P) − L(P).'], solution: ['$f$ acotada es integrable ⇔ $\\forall\\varepsilon>0\\ \\exists P:\\ U(P,f)-L(P,f)<\\varepsilon$.'] },
     { id: 'ri-e2', skill: 'definicion', difficulty: 3, prompt: 'Marca las funciones **integrables Riemann** en $[0,1]$.',

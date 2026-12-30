@@ -1,4 +1,5 @@
 import { describe, it, expect } from 'vitest';
+import { UNITS } from '../src/curriculum/index';
 
 /** Comprobación numérica de dos enunciados corregidos en la lectura final. */
 describe('lectura final de enunciados', () => {
@@ -18,5 +19,18 @@ describe('lectura final de enunciados', () => {
     // por partes: e^{−T} sen(e^{T²}) − sen 1 + ∫₀ᵀ e^{−t} sen(e^{t²}) dt; con v = e^{t²}, el resto desde T es O(e^{−T²})
     const I = (T: number) => { const n = 4e6, h = T / n; let s = 0; for (let i = 0; i < n; i++) { const t = (i + 0.5) * h; s += Math.exp(-t) * Math.sin(Math.exp(t * t)); } return s * h; };
     expect(Math.abs(I(3.2) - I(2.8))).toBeLessThan(2e-4);
+  });
+  it('amplificación del ruido de Gaver: A₁₀ ≈ 1,3·10⁹ y A_n ≈ ln 2 · √(n/π) · 8ⁿ', () => {
+    const f = (m: number) => { let p = 1; for (let i = 2; i <= m; i++) p *= i; return p; };
+    const A = (n: number) => (Math.LN2 * f(2 * n) * 2 ** n) / (f(n) * f(n - 1));
+    expect(A(10) / 1e9).toBeCloseTo(1.311, 2);
+    expect(A(18) / (Math.LN2 * Math.sqrt(18 / Math.PI) * 8 ** 18)).toBeCloseTo(1, 1);
+    expect(A(18) * 1.1e-16).toBeGreaterThan(1); expect(A(16) * 1.1e-16).toBeLessThan(0.1);
+  });
+  it('ninguna opción marcada como incorrecta se declara equivalente a la correcta', () => {
+    const bad: string[] = [];
+    for (const u of UNITS) for (const e of u.exercises) if (e.check.type === 'opcion' || e.check.type === 'multiple')
+      for (const o of e.check.options) if (!o.correct && /es equivalente|también es (cierto|correcto|verdad)/i.test(o.feedback ?? '')) bad.push(u.id + ' ' + e.id + ': ' + o.text);
+    expect(bad).toEqual([]);
   });
 });
