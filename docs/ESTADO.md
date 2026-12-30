@@ -3,7 +3,7 @@
 Memoria compartida entre sesiones. Cada sesión la lee al empezar y la actualiza en el mismo commit que su trabajo.
 
 **Rama:** `editorial/obsidian`. Sin merge a `main` hasta que el autor lo apruebe.
-**En curso:** 30-12-2026 14:02 (Bogotá), punto 16d
+**En curso:** libre
 
 ## Reglas
 
@@ -56,7 +56,7 @@ Detalle de los puntos 1 a 12 en `EDITORIAL_FASE1_AUDITORIA.md`; del 13 en adelan
   - [x] 10b. Comillas «» y coma decimal en las páginas: texto, fórmulas, lecturas y rótulos de las gráficas, con prueba y comprobación en navegador.
   - [x] 10c. Estilos de impresión en las páginas: tema claro, demostraciones abiertas y gráficas redibujadas.
   - [x] 10d. Comillas, coma decimal e impresión en el laboratorio (`src/core/formato.ts`, `src/ui/impresion.ts`), con prueba y `tools/navegador_lab.py`, que recorre todas las vistas.
-- [ ] 11. Fuentes externas: separar «ficha comprobada» de «contenido leído»; DOI sólo si lo da un registro.
+- [x] 11. Fuentes externas: separar «ficha comprobada» de «contenido leído»; DOI sólo si lo da un registro.
   - [x] 11a. `EXTERNAL_RECORDS` en `catalog.ts`, con enlace en el laboratorio, `.bib` y notas, y prueba. 10 de 26 comprobadas; páginas de Talbot completadas (97–120).
   - [x] 11b. 25 de 26 fichas comprobadas (16 con DOI; el resto enlaza a un catálogo o a arXiv). Kolmogorov queda sin comprobar: las bibliografías discrepan en la página final (1328 o 1329) y la cita sólo da la inicial. Mallat es la 3.ª ed. (2009); Wu se publicó en *J. Anal. Math.* 149 (2023).
   - [x] 11c. Problemas abiertos con estado y fecha de consulta (`OpenProblem.status` en `types.ts`: «abierto» o «anunciado»), en el sitio y en las notas de unidad de Obsidian. OpenAI anunció el 26-10-2026 una demostración del suavizado local en toda dimensión, que implicaría restricción y Bochner–Riesz: ambos quedan como «anunciado», no como resueltos, porque no se encontró revisión por pares ni comprobación independiente (consultado el 30-12-2026). Las sumas esféricas en L² siguen «abierto»; búsqueda no exhaustiva. El artículo no se ha leído. Convergencia c.t.p. en L log L (OpenAI, 23-09-2026): no se menciona en el sitio, porque ningún texto suyo la da por abierta. **En la revisión final (19), volver a consultar y cambiar `checked`.**
@@ -77,6 +77,8 @@ Detalle de los puntos 1 a 12 en `EDITORIAL_FASE1_AUDITORIA.md`; del 13 en adelan
   - [x] 16c. RMN: decaimiento libre, espectro y lorentzianas (`aplicaciones.html`).
   - [x] 16d. El mismo análisis en $\mathbb Z/N$, $\mathbb T$ y $\mathbb R$: tabla y conexiones.
 - [ ] 17. Eje G: PWA sin conexión.
+  - [ ] 17a. Alojar KaTeX en el repo, como las fuentes, con prueba de que nadie lo pide fuera.
+  - [ ] 17b. Service worker con versión, aviso de actualización y sin guardar Pyodide (13 MB) salvo que el lector lo use.
 - [x] 18. Unidad `transformada_z` (bloque XI): 2 definiciones, 8 resultados con prueba completa, 8 ejercicios y el experimento `polosz` (`experiments_z.ts`, `WidgetZ.tsx`). Citas comprobadas en el PDF de Oppenheim (cap. 10; página impresa = PDF − 30) y de Schiff (§2.9). ROC = convergencia absoluta, como en Oppenheim (10.21): con el anillo abierto, el criterio de estabilidad falla para 1/n².
 - [ ] 19. Revisión final: enlaces, móvil, modo oscuro, rendimiento y lectura completa. Informe de cierre.
 
@@ -115,3 +117,4 @@ Detalle de los puntos 1 a 12 en `EDITORIAL_FASE1_AUDITORIA.md`; del 13 en adelan
 - 2026-12-30 (13:58): punto 16b (commit «DCT por bloques de 8×8…»). El laboratorio de compresión compara la FFT global con la DCT ortonormal por bloques, con el mismo número de coeficientes; la DCT gana desde un 2 % en la imagen de texto y un 5 % en la suave. Demostrado que la DCT es una DFT de la extensión par. El texto advierte de que JPEG cuantiza y no elige los mayores. Sigue el 16c.
 - 2026-12-30 (13:51): punto 18, desde una sesión paralela. Al revisarla apareció un fallo general: Plotly 4 ignora `title: 'texto'` y casi ninguna gráfica del laboratorio mostraba los títulos de los ejes. `conTitulos` (`viz/Plot.tsx`) los convierte, y la leyenda pasa arriba. Revisadas las 51 unidades y 8 laboratorios a 1280 y 390 px: 214 gráficas, sin solapes. Hay notas de Obsidian por copiar.
 - 2026-12-30 (14:02): punto 16c (commit «Resonancia magnética nuclear…»). Comprobadas numéricamente la anchura $1/\pi T_2$ y el criterio de separación con $1/\sqrt3$. La física del texto (precesión, $T_2^*$, imagen por gradientes) es conocimiento general **sin verificar** contra una fuente: falta una referencia. Revisadas en Chromium las 9 páginas, en claro y oscuro, a 1280 y 390 px, y con axe-core. Sigue el 16d.
+- 2026-12-30 (14:04): punto 16d (commit «Cuatro transformadas…»). Tabla de $\mathbb R$, circunferencia, $\mathbb Z$ y $\mathbb Z/N$ en `fourier.html#grupos`, con demostración completa en el caso finito. Con esto queda hecho el 16; el 11 se marca hecho porque sus tres subpuntos lo están. Integrada la unidad de la transformada Z de la otra sesión. Para el 19: buscar una fuente para la física de la RMN, probar en línea la descarga de Pyodide y de NumPy, y pasar `accesibilidad.py lab` completo tras la unidad nueva. Sigue el 17a.
