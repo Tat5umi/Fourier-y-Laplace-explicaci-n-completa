@@ -8,7 +8,7 @@ import { BLOCKS } from '../curriculum/types';
 import { exerciseCredit, unitMastery, type Attempt } from '../curriculum/check';
 import { attemptsFor, resetUnit } from '../storage/progress';
 import { Md } from '../ui/kit';
-import { ExerciseCard, ExperimentPanel, MasteryBar, RefList, TheoremCard, useProgressTick } from '../learn/LearnKit';
+import { ConventionTag, ExerciseCard, ExperimentPanel, MasteryBar, RefList, TheoremCard, useProgressTick } from '../learn/LearnKit';
 
 const SECTIONS = [['motivacion', 'Motivación'], ['prerrequisitos', 'Prerrequisitos'], ['definiciones', 'Definiciones'], ['teoremas', 'Resultados y demostraciones'], ['ejemplos', 'Ejemplos resueltos'], ['contraejemplos', 'Contraejemplos y errores'], ['experimentos', 'Experimentación'], ['ejercicios', 'Ejercicios'], ['abiertos', 'Problemas abiertos'], ['conexiones', 'Conexiones'], ['bibliografia', 'Bibliografía']] as const;
 
@@ -57,7 +57,7 @@ export default function Unidad() {
             {u.notation?.length ? <div className="note-box"><b>Notación y diferencias entre autores.</b>{u.notation.map((n, i) => <Md key={i}>{n}</Md>)}</div> : null}
           </section>
           <section id="sec-definiciones"><h2>Definiciones</h2>{u.definitions.map((d) => (
-            <article key={d.id} className="defcard" id={'item-' + d.id}><header><span className="kind">Definición</span> <b>{d.name}</b></header><Md as="div">{d.statement}</Md>
+            <article key={d.id} className="defcard" id={'item-' + d.id}><header><span className="kind">Definición</span> <b>{d.name}</b><ConventionTag c={d.convention} id={d.id} /></header><Md as="div">{d.statement}</Md>
               {d.symbols?.length ? <div className="symbols"><b>Símbolos.</b><ul>{d.symbols.map((s, i) => <li key={i}><Md as="span">{s}</Md></li>)}</ul></div> : null}
               {d.interpretation?.length ? <div className="interp"><b>Cómo leerla.</b><ul>{d.interpretation.map((s, i) => <li key={i}><Md as="span">{s}</Md></li>)}</ul></div> : null}
               {d.refs?.length ? <details className="thmrefs"><summary>Dónde está en la bibliografía</summary><RefList refs={d.refs} /></details> : null}

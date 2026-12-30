@@ -22,7 +22,7 @@ export const DFT: Unit = {
   },
   notation: ['$\\omega_N=e^{-2\\pi i/N}$; $X_k=\\sum_{n=0}^{N-1}x_n\\omega_N^{kn}$; índices módulo $N$. $(x\\circledast y)_n=\\sum_{m=0}^{N-1}x_my_{n-m}$ (convolución circular).'],
   definitions: [
-    { id: 'dft-def', name: 'DFT e IDFT', statement: 'Para $x\\in\\mathbb C^N$, su **DFT** es $X_k=\\sum_{n=0}^{N-1}x_ne^{-2\\pi ikn/N}$, $k=0,\\dots,N-1$. La **IDFT** es $x_n=\\frac1N\\sum_{k=0}^{N-1}X_ke^{2\\pi ikn/N}$.',
+    { id: 'dft-def', convention: 'dft', name: 'DFT e IDFT', statement: 'Para $x\\in\\mathbb C^N$, su **DFT** es $X_k=\\sum_{n=0}^{N-1}x_ne^{-2\\pi ikn/N}$, $k=0,\\dots,N-1$. La **IDFT** es $x_n=\\frac1N\\sum_{k=0}^{N-1}X_ke^{2\\pi ikn/N}$.',
       interpretation: ['$X_k$ mide la correlación de $x$ con la oscilación de $k$ ciclos en $N$ muestras.', '$X_k$ es $N$-periódica en $k$: $X_{k+N}=X_k$. Para $x$ real, $X_{N-k}=\\overline{X_k}$: las frecuencias por encima de $N/2$ son las negativas.', 'Es la serie de Fourier en el grupo $\\mathbb Z(N)$, con las funciones $e_k(n)=e^{2\\pi ikn/N}$ como sistema ortogonal.'],
       refs: [ST('cap. 7, §1.1–1.2', '219–223', 'el grupo ℤ(N) y el análisis de Fourier en él', 'principal', NORM), BR('cap. 6, §6.2–6.3', '92–97', 'desarrollo teórico de la DFT y su inversa')] },
   ],
@@ -34,7 +34,7 @@ export const DFT: Unit = {
           { claim: 'Si $z\\ne1$: $\\sum_{n=0}^{N-1}z^n=\\frac{1-z^N}{1-z}=0$.', justification: 'Suma geométrica finita.', uses: ['se-geometrica'] },
         ], conclusion: 'Son $N$ vectores ortogonales no nulos en un espacio de dimensión $N$: una base ortogonal. Ésa es toda la teoría.' },
       refs: [ST('cap. 7, lema 1.1', '222', 'la familia {e₀, …, e_{N−1}} es ortogonal')] },
-    { id: 'dft-inversion', kind: 'teorema', name: 'Inversión y Parseval discretos', provenance: 'libro', statement: 'Para todo $x\\in\\mathbb C^N$: $x_n=\\frac1N\\sum_kX_ke^{2\\pi ikn/N}$ y $\\sum_n|x_n|^2=\\frac1N\\sum_k|X_k|^2$. Más generalmente, $\\sum_nx_n\\overline{y_n}=\\frac1N\\sum_kX_k\\overline{Y_k}$.', hypotheses: ['$x,y\\in\\mathbb C^N$'], conclusion: 'inversión y Parseval', uses: ['dft-ortogonal'],
+    { id: 'dft-inversion', convention: 'dft', kind: 'teorema', name: 'Inversión y Parseval discretos', provenance: 'libro', statement: 'Para todo $x\\in\\mathbb C^N$: $x_n=\\frac1N\\sum_kX_ke^{2\\pi ikn/N}$ y $\\sum_n|x_n|^2=\\frac1N\\sum_k|X_k|^2$. Más generalmente, $\\sum_nx_n\\overline{y_n}=\\frac1N\\sum_kX_k\\overline{Y_k}$.', hypotheses: ['$x,y\\in\\mathbb C^N$'], conclusion: 'inversión y Parseval', uses: ['dft-ortogonal'],
       proof: { goal: 'Desarrollar $x$ en la base ortogonal $\\{e_k\\}$.', strategy: 'Los coeficientes en una base ortogonal son productos interiores divididos por la norma al cuadrado.',
         steps: [
           { claim: '$x=\\sum_kc_ke_k$ con $c_k=\\frac{\\langle x,e_k\\rangle}{\\|e_k\\|^2}=\\frac1N\\sum_nx_ne^{-2\\pi ikn/N}=\\frac{X_k}N$.', justification: 'Base ortogonal (lema).', uses: ['dft-ortogonal'] },
@@ -49,7 +49,7 @@ export const DFT: Unit = {
           { claim: 'Con relleno de ceros hasta $N\\ge L+M-1$, ningún índice $n-m$ «da la vuelta»: la circular coincide con la lineal.', justification: 'Los índices de la convolución lineal van de $0$ a $L+M-2<N$.' },
         ], conclusion: 'Convolución rápida: FFT, producto, IFFT, en $O(N\\log N)$ en lugar de $O(N^2)$. Sin relleno aparece el «enrollamiento» (contraejemplo).' },
       refs: [BR('cap. 7, §7.1; cap. 10', '118, 204', 'convolución discreta y convolución por FFT', 'principal', 'Brigham lo trata con gráficos y ejemplos; la prueba en dos líneas es del laboratorio.')] },
-    { id: 'dft-aliasing', kind: 'teorema', name: 'DFT de muestras y aliasing', provenance: 'laboratorio', statement: 'Sea $f$ continua y $1$-periódica con $\\sum_m|\\hat f(m)|<\\infty$, y $x_n=f(n/N)$. Entonces $\\frac{X_k}N=\\sum_{m\\in\\mathbb Z}\\hat f(k+mN)$. En particular $\\left|\\frac{X_k}N-\\hat f(k)\\right|\\le\\sum_{m\\ne0}|\\hat f(k+mN)|$.', hypotheses: ['$f$ periódica', 'coeficientes absolutamente sumables'], conclusion: 'fórmula de aliasing', uses: ['dft-ortogonal', 'u-mtest', 'den-unicidad'],
+    { id: 'dft-aliasing', convention: 'dft', kind: 'teorema', name: 'DFT de muestras y aliasing', provenance: 'laboratorio', statement: 'Sea $f$ continua y $1$-periódica con $\\sum_m|\\hat f(m)|<\\infty$, y $x_n=f(n/N)$. Entonces $\\frac{X_k}N=\\sum_{m\\in\\mathbb Z}\\hat f(k+mN)$. En particular $\\left|\\frac{X_k}N-\\hat f(k)\\right|\\le\\sum_{m\\ne0}|\\hat f(k+mN)|$.', hypotheses: ['$f$ periódica', 'coeficientes absolutamente sumables'], conclusion: 'fórmula de aliasing', uses: ['dft-ortogonal', 'u-mtest', 'den-unicidad'],
       proof: { goal: 'Meter la serie de Fourier de $f$ en la DFT.', strategy: 'Convergencia absoluta permite intercambiar; la ortogonalidad discreta selecciona $m\\equiv k$.',
         steps: [
           { claim: '$f(t)=\\sum_m\\hat f(m)e^{2\\pi imt}$ en todo $t$, con convergencia uniforme.', justification: 'M-test ($\\sum|\\hat f(m)|<\\infty$) y unicidad para continuas: el límite uniforme tiene los mismos coeficientes que $f$.', uses: ['u-mtest', 'den-unicidad'] },

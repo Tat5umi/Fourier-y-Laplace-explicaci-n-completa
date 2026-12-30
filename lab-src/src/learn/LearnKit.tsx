@@ -8,6 +8,7 @@ import { Md, Tex } from '../ui/kit';
 import { Plot, theme } from '../viz/Plot';
 import { BOOKS } from '../curriculum/books';
 import { ITEMS, UNITS } from '../curriculum';
+import { CONVENTION_LABEL, type Convention } from '../curriculum/convention';
 import type { Ref, Theorem, Exercise, Experiment, Proof } from '../curriculum/types';
 import { SKILL_NAMES } from '../curriculum/types';
 import { proofAudit, chainGaps, STATUS_LABEL, AUDIT_DATE } from '../curriculum/proofAudit';
@@ -103,6 +104,15 @@ function ProofStatusBox({ t }: { t: Theorem }) {
 }
 
 // ---------------------------------------------------------------- teoremas y demostraciones
+/** Etiqueta de convención de Fourier, enlazada con la tabla de la página de Fourier. */
+export function ConventionTag({ c, id }: { c?: Convention; id: string }) {
+  const table = '../fourier.html#convenciones';
+  if (id === 'pl-convenciones') return <a className="conv" href={table}>tabla de convenciones del sitio</a>;
+  if (!c || c === 'ambas') return null;
+  const l = CONVENTION_LABEL[c];
+  return <a className="conv" href={table} title={l.detail} aria-label={`Convención de Fourier de este resultado: ${l.short}`}>{l.short}</a>;
+}
+
 const KIND: Record<Theorem['kind'], string> = { teorema: 'Teorema', proposicion: 'Proposición', lema: 'Lema', corolario: 'Corolario', axioma: 'Axioma' };
 export function TheoremCard({ t }: { t: Theorem }) {
   const [mode, setMode] = useState<'enunciado' | ProofMode>('enunciado');
@@ -110,7 +120,7 @@ export function TheoremCard({ t }: { t: Theorem }) {
   const proof: Proof | undefined = alt < 0 ? t.proof : t.alternatives?.[alt].proof;
   return (
     <article className={'thmcard k-' + t.kind} id={'item-' + t.id}>
-      <header><span className="kind">{KIND[t.kind]}</span> <b>{t.name}</b>{t.provenance === 'laboratorio' && <span className="prov" title="Enunciado y demostración redactados por el laboratorio; las referencias indican dónde se trata el tema.">elaboración del laboratorio</span>}</header>
+      <header><span className="kind">{KIND[t.kind]}</span> <b>{t.name}</b>{t.provenance === 'laboratorio' && <span className="prov" title="Enunciado y demostración redactados por el laboratorio; las referencias indican dónde se trata el tema.">elaboración del laboratorio</span>}<ConventionTag c={t.convention} id={t.id} /></header>
       <Md as="div">{t.statement}</Md>
       <dl className="hyp">
         <dt>Hipótesis</dt><dd>{t.hypotheses.length ? <ul>{t.hypotheses.map((h, i) => <li key={i}><Md as="span">{h}</Md></li>)}</ul> : 'ninguna adicional'}</dd>

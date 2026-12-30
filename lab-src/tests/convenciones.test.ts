@@ -1,5 +1,7 @@
-/** Toda fórmula de las páginas con una transformada de Fourier está dentro de un bloque con data-conv. */
+/** Toda fórmula con una transformada de Fourier lleva su convención: data-conv en las páginas, `convention` en el laboratorio. */
 import { describe, expect, it } from 'vitest';
+import { UNITS } from '../src/curriculum';
+import { CONVENTION_LABEL, SERIES_UNITS } from '../src/curriculum/convention';
 import common from '../../assets/common.js?raw';
 
 const PAGINAS = import.meta.glob('../../*.html', { query: '?raw', import: 'default', eager: true }) as Record<string, string>;
@@ -35,5 +37,28 @@ describe('marcas de convención de Fourier en las páginas', () => {
     expect([...usados].sort()).toEqual(['ambas', 'angular', 'dft', 'ordinaria']);
     for (const u of usados) expect(common).toMatch(new RegExp(`\\n  ${u}:`));
     expect(Object.entries(PAGINAS).find(([p]) => p.endsWith('/fourier.html'))![1]).toContain('id="convenciones"');
+  });
+});
+
+describe('marcas de convención de Fourier en el laboratorio', () => {
+  /** Además de \hat y \widehat, los núcleos e^{±iω…} y e^{−2πi…}: hay resultados que escriben la integral sin nombrarla. */
+  const PIDE_LAB = /\\(?:wide)?hat(?![a-zA-Z])|e\^\{-?i\\omega(?![a-zA-Z_])|e\^\{-2\\pi i/;
+  const items = UNITS.filter((u) => !SERIES_UNITS.includes(u.id)).flatMap((u) => [
+    ...u.definitions.map((d) => ({ id: d.id, convention: d.convention, txt: d.statement })),
+    ...u.theorems.map((t) => ({ id: t.id, convention: t.convention, txt: [t.statement, ...(t.proof?.steps ?? []).map((s) => s.claim), t.proof?.conclusion ?? ''].join('\n') })),
+  ]);
+  it('ninguna definición ni resultado con transformada queda sin marca', () => {
+    expect(items.filter((x) => PIDE_LAB.test(x.txt) && !x.convention).map((x) => x.id)).toEqual([]);
+    expect(items.filter((x) => x.convention).length).toBeGreaterThanOrEqual(45);
+  });
+  it('la marca no contradice los núcleos escritos en el enunciado', () => {
+    const st = new Map(UNITS.flatMap((u) => [...u.definitions, ...u.theorems]).map((x) => [x.id, x]));
+    const malas = [...st.values()].filter((x) => x.id !== 'pl-convenciones' && x.convention && (
+      (/e\^\{-?i\\omega(?![a-zA-Z_])/.test(x.statement) && x.convention !== 'angular') ||
+      (/e\^\{-?2\\pi i/.test(x.statement) && !['ordinaria', 'dft'].includes(x.convention)))).map((x) => x.id);
+    expect(malas).toEqual([]);
+  });
+  it('los rótulos son los mismos que en las páginas', () => {
+    for (const [k, l] of Object.entries(CONVENTION_LABEL)) expect(common).toContain(`${k}:['${l.short}','${l.detail}']`);
   });
 });

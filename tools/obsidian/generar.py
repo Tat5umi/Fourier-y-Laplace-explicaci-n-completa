@@ -113,7 +113,14 @@ for u in CUR['units']:
     refs_unidad[u['id']] = rs
 
 # Propiedad en texto plano (Obsidian no compone fórmulas en las propiedades); la fórmula va en el cuerpo.
-CONVENCION_UNIDAD = {'transformada_l1': 'frecuencia ordinaria (ξ)', 'plancherel': 'frecuencia ordinaria (ξ), con conversión a ω'}
+# Sale del campo `convention` del currículo (convention.ts); no se escribe a mano.
+def rotulo(c): return CUR['conventions'][c]['short'] if c in CUR['conventions'] else 'vale en las dos convenciones'
+def convencion_unidad(u):
+    if u['id'] in CUR['seriesUnits']: return 'coeficientes de serie (normalización escrita en la fórmula)'
+    cs = Counter(x['convention'] for x in u['definitions'] + u['theorems'] if x['convention'])
+    propias = [c for c in CUR['conventions'] if cs[c]]
+    if propias: return '; '.join(rotulo(c) for c in propias)
+    return rotulo('ambas') if cs else 'sin transformada de Fourier en sus definiciones ni resultados'
 
 # ---------------------------------------------------------------- 01 Bloques: bloques y unidades
 for b in ROMANOS:
@@ -129,13 +136,15 @@ for u in CUR['units']:
     pre = '\n'.join(f'- {enlace(t_unidad(UNIDADES[p]))}' for p in u['prereqs']) or '- (ninguno: es un punto de partida)'
     hab = '\n'.join(f'- {enlace(t_unidad(UNIDADES[d]))}' for d in dependientes[u['id']]) or '- (ninguna unidad depende de esta)'
     defs = '\n'.join(f'- {enlace(t_def(d))}' for d in u['definitions']) or '- (sin definiciones propias)'
-    res = '\n'.join(f'- {md(t["name"])} — {ESTADO_ES.get(t["status"], t["status"])}' + (' · en Mathlib' if t['formal'] == 'mathlib' else ' · Mathlib, otra versión' if t['formal'] == 'mathlib-parcial' else '') for t in u['theorems'])
+    res = '\n'.join(f'- {md(t["name"])} — {ESTADO_ES.get(t["status"], t["status"])}' + (' · en Mathlib' if t['formal'] == 'mathlib' else ' · Mathlib, otra versión' if t['formal'] == 'mathlib-parcial' else '') + (f' · {rotulo(t["convention"])}' if t['convention'] else '') for t in u['theorems'])
     libs = libros_de(rs)
     cuerpo = f'''# {u["title"]}
 
 {md(c["summary"])}
 
 **Bloque:** {enlace(t_bloque(u["block"]))} · **En el sitio:** [abrir la unidad]({LAB}{u["id"]}) · **Citas:** {enlace(t_citas(u))}
+
+**Convención de Fourier:** {convencion_unidad(u)} ({enlace("Convenciones de Fourier", "tabla")})
 
 ## Prerrequisitos
 {pre}
@@ -153,7 +162,7 @@ for u in CUR['units']:
 {chr(10).join(f"- {enlace(t_libro(b))}" for b in libs) or "- (sólo fuentes externas)"}
 
 Verificación de las referencias: {verif_resumen(rs)}.'''
-    props = {'tipo': 'unidad', 'bloque': u['block'], 'unidad': u['id'], 'convención': CONVENCION_UNIDAD.get(u['id'], 'sin inventariar'),
+    props = {'tipo': 'unidad', 'bloque': u['block'], 'unidad': u['id'], 'convención': convencion_unidad(u),
              'libros': [enlace(t_libro(b)) for b in libs], 'verificación': verif_resumen(rs), 'estado': estado, 'url': LAB + u['id'],
              'aliases': [u['title']], 'tags': ['fl/unidad', f'fl/bloque/{u["block"]}']}
     poner(f'01 Bloques/{u["block"]}/{nombre(t_unidad(u))}.md', nota(props, cuerpo))
@@ -172,7 +181,7 @@ Verificación de las referencias: {verif_resumen(rs)}.'''
 
     # 03 Conceptos: una nota por definición
     for d in u['definitions']:
-        cuerpo = f'# {md(d["name"])}\n\nDefinición de la unidad {enlace(t_unidad(u))}. [Ver en el sitio]({LAB}{u["id"]}?ver={d["id"]})'
+        cuerpo = f'# {md(d["name"])}\n\nDefinición de la unidad {enlace(t_unidad(u))}. [Ver en el sitio]({LAB}{u["id"]}?ver={d["id"]})' + (f'\n\n**Convención de Fourier:** {rotulo(d["convention"])} ({enlace("Convenciones de Fourier", "tabla")})' if d['convention'] else '')
         poner(f'03 Conceptos/{nombre(t_def(d))}.md', nota({'tipo': 'concepto', 'bloque': u['block'], 'unidad': u['id'], 'url': f'{LAB}{u["id"]}?ver={d["id"]}', 'tags': ['fl/concepto']}, cuerpo))
 
 # ---------------------------------------------------------------- 05 Libros
@@ -260,7 +269,12 @@ Está demostrado en el laboratorio: [Las dos convenciones](''' + LAB + 'plancher
 - Strauss §12.3: $F(k)=\int f(x)e^{-ikx}\,\mathrm{d}x$ (falta ver el factor de la inversa).
 - Oppenheim, Brigham, Apostol, Körner, Marsden: sin verificar todavía.
 
-Ver la decisión pendiente en ''' + enlace('Decisiones')
+## Inventario del laboratorio
+La marca se refiere al enunciado; si en él no aparece ninguna transformada, a su demostración.
+
+''' + '\n'.join(f'- **{rotulo(c)[0].upper() + rotulo(c)[1:]}:** ' + '; '.join(
+    f'[{md(x["name"])}]({LAB}{u["id"]}?ver={x["id"]})' for u in CUR['units'] for x in u['definitions'] + u['theorems'] if x['convention'] == c) + '.'
+    for c in [*CUR['conventions'], 'ambas']) + '\n\nDecisión tomada: ' + enlace('Decisiones') + '.'
 poner(f'04 Convenciones/{nombre("Convenciones de Fourier")}.md', nota({'tipo': 'convención', 'convención': 'ambas', 'tags': ['fl/convencion']}, conv))
 
 # ---------------------------------------------------------------- 06, 07, 08
@@ -280,7 +294,7 @@ dec = '''# Decisiones
 
 | Decisión | Opciones | Estado |
 |---|---|---|
-| Convención de Fourier | marcar cada fórmula (recomendado) · unificar | pendiente |
+| Convención de Fourier | marcar cada fórmula (elegida) · unificar | hecho: páginas y laboratorio |
 | `\\sin` como «sen» | sí · no | pendiente |
 | Catálogo único de bibliografía | `catalog.ts` del que se generan books.ts, bibliografia.html, README, .bib y estas fichas | hecho |
 | Propiedades de las notas | sólo al crear (actual) · que el script también las actualice | pendiente |
@@ -298,7 +312,7 @@ pend = '''# Pendientes (de la auditoría de la fase 1)
 - [x] README: son 29 obras en 24 fichas (una es de notas de clase); las cuenta el catálogo.
 - [x] Completar el año y la editorial en el catálogo (ver las fichas de libro).
 - [ ] Fuentes externas: separar «consultada» de «no comprobada»; DOI sólo si se verifican.
-- [ ] Inventario de convenciones fórmula por fórmula en las páginas.
+- [x] Inventario de convenciones fórmula por fórmula en las páginas y el laboratorio.
 - [ ] Tipografía: tokens comunes, KaTeX igualado, mínimo de 12 px, contraste AA, impresión.
 - [ ] Mover a una carpeta estable los 11 PDF que están en `Downloads/Books`; si se mueven, cambiar `_carpeta` en `creditos.json` y regenerar.
 '''

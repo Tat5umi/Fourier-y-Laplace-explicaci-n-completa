@@ -3,7 +3,7 @@
 Memoria compartida entre sesiones. Cada sesión la lee al empezar y la actualiza en el mismo commit que su trabajo.
 
 **Rama:** `editorial/obsidian`. Sin merge a `main` hasta que el autor lo apruebe.
-**En curso:** 2026-12-30 08:21 — punto 7b (marca de convención en el laboratorio)
+**En curso:** 2026-12-30 08:24 — punto 8 (macros comunes, «sen» y versión de KaTeX)
 
 ## Reglas
 
@@ -36,9 +36,9 @@ Detalle de los puntos 1 a 12 en `EDITORIAL_FASE1_AUDITORIA.md`; del 13 en adelan
 - [ ] 4. [PDF] Releer lo que el repo ya da por leído en Boyce (652–663) y Marsden (272–273, 299–301), y leer Boyce 389–428 y 473–507, que hoy se citan por el índice.
 - [ ] 5. [PDF] Verificar los capítulos citados de Apostol, *Teoría analítica de los números*.
 - [ ] 6. [PDF] Convención de Fourier de Oppenheim, Brigham, Apostol, Körner, Marsden y la inversa de Strauss.
-- [ ] 7. Inventario y marca de convención fórmula por fórmula, enlazada con `pl-convenciones`.
+- [x] 7. Inventario y marca de convención fórmula por fórmula, enlazada con `pl-convenciones`.
   - [x] 7a. Páginas: atributo `data-conv`, etiqueta con enlace a la tabla de `fourier.html` y prueba que impide transformadas sin marca.
-  - [ ] 7b. Laboratorio: la misma marca en definiciones y teoremas (campo en el currículo), con `pl-convenciones` enlazado de vuelta a `fourier.html#convenciones`, y las propiedades «convención» de las notas de Obsidian a partir de ese campo.
+  - [x] 7b. Laboratorio: la misma marca en definiciones y teoremas (campo en el currículo), con `pl-convenciones` enlazado de vuelta a `fourier.html#convenciones`, y las propiedades «convención» de las notas de Obsidian a partir de ese campo.
 - [ ] 8. «sen» y macros comunes en páginas y laboratorio; KaTeX en la misma versión.
 - [ ] 9. Tokens tipográficos compartidos; mínimo de 12 px; contraste AA en claro y oscuro, con test.
 - [ ] 10. Fuentes alojadas en el repo, comillas «», coma decimal y estilos de impresión.
@@ -60,4 +60,5 @@ Detalle de los puntos 1 a 12 en `EDITORIAL_FASE1_AUDITORIA.md`; del 13 en adelan
 - 2026-12-30 (07:22): punto 3. `readPages` y prueba de precisión. Las pp. 652–663 de Boyce y las de Marsden sí constaban como leídas (`docs/AUDITORIA.md`, `revisionXIV.ts`): la nota estaba desactualizada. Dos citas de Boyce bajan a «índice» y una se ajusta a 111–117. Sigue el punto 7 (4, 5 y 6 son [PDF]).
 - 2026-12-30 (07:29): punto 7a, marcas de convención en las 6 páginas con transformadas (commit «Marcas de convención de Fourier en las páginas»). También se definió la función característica en el TCL de `aplicaciones.html`. Sigue el 7b.
 - 2026-12-30 (08:12): la tarea de la bóveda no copió nada: las carpetas del computador no estaban conectadas y el permiso sigue por aprobar allí. Quedan 28 notas por copiar (12 nuevas, 16 actualizadas); `sincronizado.json` sin confirmar. Tampoco se pudo avanzar en el grafo ni en los puntos [PDF].
+- 2026-12-30 (08:24): punto 7b, campo `convention` en 52 definiciones y resultados del laboratorio, con etiqueta enlazada a la tabla, prueba y propiedad en Obsidian (commit «Marca de convención de Fourier en el laboratorio»). Las notas de unidad llevan ahora la convención en el cuerpo, porque las propiedades sólo se escriben al crear; hay unas 94 notas por copiar. Sigue el 8.
 - Pendiente en Obsidian: añadir 7 grupos `tag:#fl/…` a `.obsidian/graph.json`; Obsidian lo reescribe mientras está abierto.

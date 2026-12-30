@@ -96,7 +96,7 @@ No se añadió ninguna dependencia nueva.
 
 El progreso se guarda en una base IndexedDB aparte (`aprendizaje-fourier-laplace`), y el dominio se calcula a partir de los intentos (`curriculum/check.ts`).
 
-## Marcas de convención de Fourier (páginas)
+## Marcas de convención de Fourier
 
 Todo bloque con una transformada (`\hat`, `\widehat`, `\Fou`) lleva `data-conv`, y `assets/common.js` le añade la etiqueta:
 
@@ -104,3 +104,5 @@ Todo bloque con una transformada (`\hat`, `\widehat`, `\Fou`) lleva `data-conv`,
 - `ambas`: la fórmula vale igual en las dos convenciones; queda inventariada, sin etiqueta.
 
 Los coeficientes de las series no se marcan, porque llevan su normalización escrita. `lab-src/tests/convenciones.test.ts` falla si aparece una transformada sin marca.
+
+En el laboratorio la marca es el campo `convention` de `Definition` y `Theorem` (rótulos en `curriculum/convention.ts`, iguales a los de las páginas). Se refiere al enunciado; si en él no hay transformadas, a su demostración. La misma prueba exige el campo donde aparece una transformada y comprueba que no contradiga el núcleo escrito. Las unidades de series (`SERIES_UNITS`) quedan fuera. Las notas de Obsidian toman la convención de este campo.

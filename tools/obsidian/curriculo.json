@@ -12,6 +12,26 @@
   "X": "EDO y EDP",
   "XI": "Señales y análisis espectral"
  },
+ "conventions": {
+  "angular": {
+   "short": "frecuencia angular ω",
+   "detail": "Convención angular: transformada ∫ f(t) e^(−iωt) dt; el factor 1/2π va en la inversa y en Plancherel."
+  },
+  "ordinaria": {
+   "short": "frecuencia ordinaria (Hz)",
+   "detail": "Convención ordinaria: transformada ∫ f(t) e^(−2πiξt) dt; la inversa no lleva factor. ω = 2πξ."
+  },
+  "dft": {
+   "short": "DFT, 1/N en la inversa",
+   "detail": "Transformada discreta: suma de xₙ e^(−2πikn/N); el factor 1/N va en la inversa."
+  }
+ },
+ "seriesUnits": [
+  "hilbert",
+  "densidad",
+  "fourier_l2",
+  "nucleos"
+ ],
  "units": [
   {
    "id": "reales",
@@ -25,19 +45,23 @@
    "definitions": [
     {
      "id": "r-cuantificadores",
-     "name": "Lectura de cuantificadores"
+     "name": "Lectura de cuantificadores",
+     "convention": null
     },
     {
      "id": "r-cota",
-     "name": "Cota superior; conjunto acotado"
+     "name": "Cota superior; conjunto acotado",
+     "convention": null
     },
     {
      "id": "r-max",
-     "name": "Máximo"
+     "name": "Máximo",
+     "convention": null
     },
     {
      "id": "r-sup",
-     "name": "Supremo"
+     "name": "Supremo",
+     "convention": null
     }
    ],
    "theorems": [
@@ -45,6 +69,7 @@
      "id": "r-completitud",
      "kind": "axioma",
      "name": "Axioma de completitud (del supremo)",
+     "convention": null,
      "status": "axioma",
      "chain": true,
      "formal": null,
@@ -71,6 +96,7 @@
      "id": "r-unicidad",
      "kind": "proposicion",
      "name": "Unicidad del supremo",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": null,
@@ -80,6 +106,7 @@
      "id": "r-caract",
      "kind": "teorema",
      "name": "Caracterización ε del supremo",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": null,
@@ -98,6 +125,7 @@
      "id": "r-arquimedes",
      "kind": "teorema",
      "name": "Propiedad arquimediana",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": null,
@@ -124,6 +152,7 @@
      "id": "r-densidad",
      "kind": "teorema",
      "name": "Densidad de ℚ en ℝ",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": null,
@@ -142,6 +171,7 @@
      "id": "r-raiz2",
      "kind": "teorema",
      "name": "Existencia de √2 en ℝ",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": null,
@@ -160,6 +190,7 @@
      "id": "r-irracional",
      "kind": "teorema",
      "name": "√2 no es racional",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": null,
@@ -178,6 +209,7 @@
      "id": "r-inf",
      "kind": "proposicion",
      "name": "El ínfimo a partir del supremo",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": null,
@@ -244,23 +276,28 @@
    "definitions": [
     {
      "id": "s-sucesion",
-     "name": "Sucesión"
+     "name": "Sucesión",
+     "convention": null
     },
     {
      "id": "s-limite",
-     "name": "Convergencia"
+     "name": "Convergencia",
+     "convention": null
     },
     {
      "id": "s-acotada",
-     "name": "Acotada; monótona"
+     "name": "Acotada; monótona",
+     "convention": null
     },
     {
      "id": "s-subsucesion",
-     "name": "Subsucesión"
+     "name": "Subsucesión",
+     "convention": null
     },
     {
      "id": "s-cauchy",
-     "name": "Sucesión de Cauchy"
+     "name": "Sucesión de Cauchy",
+     "convention": null
     }
    ],
    "theorems": [
@@ -268,6 +305,7 @@
      "id": "s-unicidad",
      "kind": "teorema",
      "name": "Unicidad del límite",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": null,
@@ -286,6 +324,7 @@
      "id": "s-acotacion",
      "kind": "proposicion",
      "name": "Toda sucesión convergente es acotada",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": null,
@@ -295,6 +334,7 @@
      "id": "s-algebra",
      "kind": "teorema",
      "name": "Álgebra de límites (suma y producto)",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": null,
@@ -313,6 +353,7 @@
      "id": "s-monotona",
      "kind": "teorema",
      "name": "Teorema de la sucesión monótona",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": null,
@@ -339,6 +380,7 @@
      "id": "s-picos",
      "kind": "lema",
      "name": "Toda sucesión real tiene una subsucesión monótona",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": null,
@@ -348,6 +390,7 @@
      "id": "s-bw",
      "kind": "teorema",
      "name": "Bolzano–Weierstrass (versión de sucesiones)",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": "mathlib",
@@ -366,6 +409,7 @@
      "id": "s-conv-cauchy",
      "kind": "teorema",
      "name": "Toda sucesión convergente es de Cauchy",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": null,
@@ -384,6 +428,7 @@
      "id": "s-cauchy-conv",
      "kind": "teorema",
      "name": "En ℝ, toda sucesión de Cauchy converge (completitud)",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": null,
@@ -476,15 +521,18 @@
    "definitions": [
     {
      "id": "se-serie",
-     "name": "Serie, suma parcial, suma"
+     "name": "Serie, suma parcial, suma",
+     "convention": null
     },
     {
      "id": "se-absoluta",
-     "name": "Convergencia absoluta y condicional"
+     "name": "Convergencia absoluta y condicional",
+     "convention": null
     },
     {
      "id": "se-reordenacion",
-     "name": "Reordenación"
+     "name": "Reordenación",
+     "convention": null
     }
    ],
    "theorems": [
@@ -492,6 +540,7 @@
      "id": "se-necesaria",
      "kind": "proposicion",
      "name": "Si la serie converge, su término general tiende a 0",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": null,
@@ -501,6 +550,7 @@
      "id": "se-cauchy",
      "kind": "teorema",
      "name": "Condición de Cauchy para series",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": null,
@@ -519,6 +569,7 @@
      "id": "se-geometrica",
      "kind": "teorema",
      "name": "Serie geométrica",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": null,
@@ -537,6 +588,7 @@
      "id": "se-comparacion",
      "kind": "teorema",
      "name": "Criterio de comparación",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": "mathlib",
@@ -555,6 +607,7 @@
      "id": "se-condensacion",
      "kind": "teorema",
      "name": "Condensación de Cauchy y series p",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": "mathlib",
@@ -573,6 +626,7 @@
      "id": "se-abs",
      "kind": "teorema",
      "name": "La convergencia absoluta implica la convergencia",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": null,
@@ -591,6 +645,7 @@
      "id": "se-cociente",
      "kind": "teorema",
      "name": "Criterio del cociente",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": null,
@@ -609,6 +664,7 @@
      "id": "se-leibniz",
      "kind": "teorema",
      "name": "Criterio de Leibniz (series alternadas)",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": "mathlib-parcial",
@@ -627,6 +683,7 @@
      "id": "se-reord-abs",
      "kind": "teorema",
      "name": "Las series absolutamente convergentes se pueden reordenar",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": null,
@@ -645,6 +702,7 @@
      "id": "se-riemann",
      "kind": "teorema",
      "name": "Teorema de Riemann sobre reordenaciones",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": null,
@@ -711,23 +769,28 @@
    "definitions": [
     {
      "id": "m-metrica",
-     "name": "Espacio métrico"
+     "name": "Espacio métrico",
+     "convention": null
     },
     {
      "id": "m-normas",
-     "name": "Las métricas d₁, d₂, d∞ en ℝⁿ"
+     "name": "Las métricas d₁, d₂, d∞ en ℝⁿ",
+     "convention": null
     },
     {
      "id": "m-bola",
-     "name": "Bola abierta, punto interior, abierto, cerrado"
+     "name": "Bola abierta, punto interior, abierto, cerrado",
+     "convention": null
     },
     {
      "id": "m-adherente",
-     "name": "Punto adherente y punto de acumulación"
+     "name": "Punto adherente y punto de acumulación",
+     "convention": null
     },
     {
      "id": "m-convergencia",
-     "name": "Convergencia en un espacio métrico"
+     "name": "Convergencia en un espacio métrico",
+     "convention": null
     }
    ],
    "theorems": [
@@ -735,6 +798,7 @@
      "id": "m-cs",
      "kind": "lema",
      "name": "Desigualdad de Cauchy–Schwarz en ℝⁿ",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": null,
@@ -753,6 +817,7 @@
      "id": "m-son-metricas",
      "kind": "proposicion",
      "name": "d₁, d₂ y d∞ son métricas en ℝⁿ",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": null,
@@ -771,6 +836,7 @@
      "id": "m-equivalencia",
      "kind": "proposicion",
      "name": "Equivalencia de d₁, d₂, d∞ en ℝⁿ",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": null,
@@ -780,6 +846,7 @@
      "id": "m-bola-abierta",
      "kind": "proposicion",
      "name": "Toda bola abierta es un conjunto abierto",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": null,
@@ -798,6 +865,7 @@
      "id": "m-uniones",
      "kind": "teorema",
      "name": "Uniones e intersecciones de abiertos",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": null,
@@ -816,6 +884,7 @@
      "id": "m-cerrado-sucesiones",
      "kind": "teorema",
      "name": "Caracterización secuencial de los cerrados",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": null,
@@ -834,6 +903,7 @@
      "id": "m-unicidad",
      "kind": "proposicion",
      "name": "Unicidad del límite en un espacio métrico",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": null,
@@ -892,19 +962,23 @@
    "definitions": [
     {
      "id": "c-limite",
-     "name": "Límite de una función"
+     "name": "Límite de una función",
+     "convention": null
     },
     {
      "id": "c-continua",
-     "name": "Continuidad"
+     "name": "Continuidad",
+     "convention": null
     },
     {
      "id": "c-uniforme",
-     "name": "Continuidad uniforme"
+     "name": "Continuidad uniforme",
+     "convention": null
     },
     {
      "id": "c-lipschitz",
-     "name": "Función de Lipschitz y módulo de continuidad"
+     "name": "Función de Lipschitz y módulo de continuidad",
+     "convention": null
     }
    ],
    "theorems": [
@@ -912,6 +986,7 @@
      "id": "c-secuencial",
      "kind": "teorema",
      "name": "Caracterización secuencial de la continuidad",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": null,
@@ -930,6 +1005,7 @@
      "id": "c-composicion",
      "kind": "teorema",
      "name": "La composición de continuas es continua",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": null,
@@ -948,6 +1024,7 @@
      "id": "c-abiertos",
      "kind": "teorema",
      "name": "Continuidad global y abiertos",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": null,
@@ -966,6 +1043,7 @@
      "id": "c-bolzano",
      "kind": "teorema",
      "name": "Teorema de Bolzano (de los ceros)",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": "mathlib",
@@ -984,6 +1062,7 @@
      "id": "c-extremos",
      "kind": "teorema",
      "name": "Valores extremos en [a, b] (Weierstrass)",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": "mathlib",
@@ -1002,6 +1081,7 @@
      "id": "c-lip-uc",
      "kind": "proposicion",
      "name": "Lipschitz implica uniformemente continua",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": null,
@@ -1011,6 +1091,7 @@
      "id": "c-heine",
      "kind": "teorema",
      "name": "Teorema de Heine",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": "mathlib",
@@ -1088,15 +1169,18 @@
    "definitions": [
     {
      "id": "u-puntual",
-     "name": "Convergencia puntual"
+     "name": "Convergencia puntual",
+     "convention": null
     },
     {
      "id": "u-uniforme",
-     "name": "Convergencia uniforme"
+     "name": "Convergencia uniforme",
+     "convention": null
     },
     {
      "id": "u-serie",
-     "name": "Serie de funciones"
+     "name": "Serie de funciones",
+     "convention": null
     }
    ],
    "theorems": [
@@ -1104,6 +1188,7 @@
      "id": "u-sup",
      "kind": "proposicion",
      "name": "Convergencia uniforme y norma del supremo",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": null,
@@ -1113,6 +1198,7 @@
      "id": "u-continuidad",
      "kind": "teorema",
      "name": "El límite uniforme de funciones continuas es continuo",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": "mathlib-parcial",
@@ -1131,6 +1217,7 @@
      "id": "u-cauchy",
      "kind": "teorema",
      "name": "Condición de Cauchy para la convergencia uniforme",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": null,
@@ -1157,6 +1244,7 @@
      "id": "u-mtest",
      "kind": "teorema",
      "name": "Criterio M de Weierstrass",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": "mathlib",
@@ -1175,6 +1263,7 @@
      "id": "u-serie-continua",
      "kind": "corolario",
      "name": "Suma de una serie uniformemente convergente de continuas",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": null,
@@ -1193,6 +1282,7 @@
      "id": "u-dini",
      "kind": "teorema",
      "name": "Teorema de Dini (convergencia monótona ⇒ uniforme)",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": null,
@@ -1259,15 +1349,18 @@
    "definitions": [
     {
      "id": "d-derivada",
-     "name": "Derivada"
+     "name": "Derivada",
+     "convention": null
     },
     {
      "id": "d-extremo",
-     "name": "Extremo local"
+     "name": "Extremo local",
+     "convention": null
     },
     {
      "id": "d-taylor-pol",
-     "name": "Polinomio de Taylor"
+     "name": "Polinomio de Taylor",
+     "convention": null
     }
    ],
    "theorems": [
@@ -1275,6 +1368,7 @@
      "id": "d-continua",
      "kind": "teorema",
      "name": "Derivable implica continua",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": null,
@@ -1293,6 +1387,7 @@
      "id": "d-cadena",
      "kind": "teorema",
      "name": "Regla de la cadena",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": null,
@@ -1311,6 +1406,7 @@
      "id": "d-fermat",
      "kind": "teorema",
      "name": "Extremos interiores (Fermat)",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": null,
@@ -1329,6 +1425,7 @@
      "id": "d-rolle",
      "kind": "teorema",
      "name": "Teorema de Rolle",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": "mathlib",
@@ -1347,6 +1444,7 @@
      "id": "d-tvm",
      "kind": "teorema",
      "name": "Teorema del valor medio",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": "mathlib",
@@ -1373,6 +1471,7 @@
      "id": "d-monotonia",
      "kind": "corolario",
      "name": "Signo de la derivada, constancia y Lipschitz",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": null,
@@ -1391,6 +1490,7 @@
      "id": "d-darboux",
      "kind": "teorema",
      "name": "Teorema de Darboux (valor intermedio para derivadas)",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": null,
@@ -1409,6 +1509,7 @@
      "id": "d-taylor",
      "kind": "teorema",
      "name": "Taylor con resto de Lagrange",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": null,
@@ -1467,11 +1568,13 @@
    "definitions": [
     {
      "id": "ri-sumas",
-     "name": "Partición, refinamiento, sumas de Darboux"
+     "name": "Partición, refinamiento, sumas de Darboux",
+     "convention": null
     },
     {
      "id": "ri-integrable",
-     "name": "Integrales superior e inferior; integrabilidad"
+     "name": "Integrales superior e inferior; integrabilidad",
+     "convention": null
     }
    ],
    "theorems": [
@@ -1479,6 +1582,7 @@
      "id": "ri-refinamiento",
      "kind": "lema",
      "name": "Refinar acerca las sumas; L(P) ≤ U(Q)",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": null,
@@ -1497,6 +1601,7 @@
      "id": "ri-condicion",
      "kind": "teorema",
      "name": "Condición de Riemann",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": null,
@@ -1515,6 +1620,7 @@
      "id": "ri-monotona",
      "kind": "proposicion",
      "name": "Las funciones monótonas son integrables",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": null,
@@ -1524,6 +1630,7 @@
      "id": "ri-continua",
      "kind": "teorema",
      "name": "Las funciones continuas son integrables",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": null,
@@ -1542,6 +1649,7 @@
      "id": "ri-valorabs",
      "kind": "proposicion",
      "name": "|f| es integrable y |∫f| ≤ ∫|f|",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": null,
@@ -1560,6 +1668,7 @@
      "id": "ri-tfc1",
      "kind": "teorema",
      "name": "Primer teorema fundamental",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": "mathlib-parcial",
@@ -1578,6 +1687,7 @@
      "id": "ri-tfc2",
      "kind": "teorema",
      "name": "Segundo teorema fundamental (Barrow)",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": "mathlib-parcial",
@@ -1645,7 +1755,8 @@
    "definitions": [
     {
      "id": "i-intercambio",
-     "name": "Intercambio de límites"
+     "name": "Intercambio de límites",
+     "convention": null
     }
    ],
    "theorems": [
@@ -1653,6 +1764,7 @@
      "id": "i-integral",
      "kind": "teorema",
      "name": "Límite uniforme e integral",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": null,
@@ -1671,6 +1783,7 @@
      "id": "i-serie-integral",
      "kind": "corolario",
      "name": "Integración término a término",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": null,
@@ -1689,6 +1802,7 @@
      "id": "i-derivada",
      "kind": "teorema",
      "name": "Límite de derivadas",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": null,
@@ -1707,6 +1821,7 @@
      "id": "i-serie-derivada",
      "kind": "corolario",
      "name": "Derivación término a término",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": null,
@@ -1774,11 +1889,13 @@
    "definitions": [
     {
      "id": "p-serie",
-     "name": "Serie de potencias y radio de convergencia"
+     "name": "Serie de potencias y radio de convergencia",
+     "convention": null
     },
     {
      "id": "p-taylor-serie",
-     "name": "Serie de Taylor; función analítica"
+     "name": "Serie de Taylor; función analítica",
+     "convention": null
     }
    ],
    "theorems": [
@@ -1786,6 +1903,7 @@
      "id": "p-lema-abel",
      "kind": "lema",
      "name": "Lema de Abel",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": null,
@@ -1795,6 +1913,7 @@
      "id": "p-radio",
      "kind": "teorema",
      "name": "Existencia del radio de convergencia",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": null,
@@ -1813,6 +1932,7 @@
      "id": "p-cociente",
      "kind": "proposicion",
      "name": "Radio por el criterio del cociente",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": null,
@@ -1822,6 +1942,7 @@
      "id": "p-derivada",
      "kind": "teorema",
      "name": "Derivación término a término y coeficientes de Taylor",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": null,
@@ -1848,6 +1969,7 @@
      "id": "p-taylor-conv",
      "kind": "teorema",
      "name": "Convergencia de la serie de Taylor con derivadas acotadas por Mⁿ",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": null,
@@ -1866,6 +1988,7 @@
      "id": "p-abel",
      "kind": "teorema",
      "name": "Teorema del límite de Abel",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": null,
@@ -1931,15 +2054,18 @@
    "definitions": [
     {
      "id": "k-compacto",
-     "name": "Recubrimiento abierto y compacto"
+     "name": "Recubrimiento abierto y compacto",
+     "convention": null
     },
     {
      "id": "k-secuencial-def",
-     "name": "Compacidad secuencial"
+     "name": "Compacidad secuencial",
+     "convention": null
     },
     {
      "id": "k-conexo",
-     "name": "Conexo"
+     "name": "Conexo",
+     "convention": null
     }
    ],
    "theorems": [
@@ -1947,6 +2073,7 @@
      "id": "k-cerrado-acotado",
      "kind": "teorema",
      "name": "Compacto implica cerrado y acotado",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": "mathlib",
@@ -1965,6 +2092,7 @@
      "id": "k-intervalo",
      "kind": "teorema",
      "name": "[a, b] es compacto",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": null,
@@ -1983,6 +2111,7 @@
      "id": "k-cerrado-sub",
      "kind": "teorema",
      "name": "Un cerrado dentro de un compacto es compacto",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": null,
@@ -2009,6 +2138,7 @@
      "id": "k-secuencial",
      "kind": "teorema",
      "name": "Compacto implica secuencialmente compacto",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": null,
@@ -2027,6 +2157,7 @@
      "id": "k-imagen",
      "kind": "teorema",
      "name": "La imagen continua de un compacto es compacta",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": null,
@@ -2045,6 +2176,7 @@
      "id": "k-intervalo-conexo",
      "kind": "teorema",
      "name": "Los intervalos son conexos",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": null,
@@ -2054,6 +2186,7 @@
      "id": "k-imagen-conexa",
      "kind": "teorema",
      "name": "La imagen continua de un conexo es conexa (valor intermedio)",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": null,
@@ -2122,15 +2255,18 @@
    "definitions": [
     {
      "id": "cmp-cauchy",
-     "name": "Sucesión de Cauchy en un espacio métrico"
+     "name": "Sucesión de Cauchy en un espacio métrico",
+     "convention": null
     },
     {
      "id": "cmp-completo",
-     "name": "Espacio completo"
+     "name": "Espacio completo",
+     "convention": null
     },
     {
      "id": "cmp-contraccion",
-     "name": "Contracción"
+     "name": "Contracción",
+     "convention": null
     }
    ],
    "theorems": [
@@ -2138,6 +2274,7 @@
      "id": "cmp-conv-cauchy",
      "kind": "proposicion",
      "name": "Toda sucesión convergente es de Cauchy",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": null,
@@ -2156,6 +2293,7 @@
      "id": "cmp-rn",
      "kind": "teorema",
      "name": "ℝⁿ es completo",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": null,
@@ -2174,6 +2312,7 @@
      "id": "cmp-cerrado",
      "kind": "proposicion",
      "name": "Completo y cerrado",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": null,
@@ -2183,6 +2322,7 @@
      "id": "cmp-C",
      "kind": "teorema",
      "name": "C[a, b] con la distancia del supremo es completo",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": null,
@@ -2201,6 +2341,7 @@
      "id": "cmp-banach",
      "kind": "teorema",
      "name": "Teorema del punto fijo de Banach",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": "mathlib",
@@ -2219,6 +2360,7 @@
      "id": "cmp-picard",
      "kind": "teorema",
      "name": "Existencia y unicidad para EDO (Picard)",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": null,
@@ -2287,15 +2429,18 @@
    "definitions": [
     {
      "id": "den-denso",
-     "name": "Conjunto denso; espacio separable"
+     "name": "Conjunto denso; espacio separable",
+     "convention": null
     },
     {
      "id": "den-nucleo",
-     "name": "Núcleo bueno (identidad aproximada)"
+     "name": "Núcleo bueno (identidad aproximada)",
+     "convention": null
     },
     {
      "id": "den-equicontinua",
-     "name": "Equicontinuidad"
+     "name": "Equicontinuidad",
+     "convention": null
     }
    ],
    "theorems": [
@@ -2303,6 +2448,7 @@
      "id": "den-sucesiones",
      "kind": "proposicion",
      "name": "Densidad por sucesiones",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": null,
@@ -2312,6 +2458,7 @@
      "id": "den-nucleos",
      "kind": "teorema",
      "name": "Convolución con un núcleo bueno",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": null,
@@ -2330,6 +2477,7 @@
      "id": "den-fejer-nucleo",
      "kind": "lema",
      "name": "El núcleo de Fejér es un núcleo bueno",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": null,
@@ -2356,6 +2504,7 @@
      "id": "den-fejer",
      "kind": "teorema",
      "name": "Teorema de Fejér",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": "ausente",
@@ -2390,6 +2539,7 @@
      "id": "den-unicidad",
      "kind": "corolario",
      "name": "Unicidad de los coeficientes de Fourier",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": null,
@@ -2408,6 +2558,7 @@
      "id": "den-weierstrass",
      "kind": "teorema",
      "name": "Teorema de aproximación de Weierstrass",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": "mathlib",
@@ -2442,6 +2593,7 @@
      "id": "den-bernstein",
      "kind": "teorema",
      "name": "Polinomios de Bernstein",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": null,
@@ -2451,6 +2603,7 @@
      "id": "den-arzela",
      "kind": "teorema",
      "name": "Teorema de Arzelà–Ascoli",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": "mathlib-parcial",
@@ -2518,11 +2671,13 @@
    "definitions": [
     {
      "id": "mz-cero",
-     "name": "Conjunto de medida cero; casi en todo punto"
+     "name": "Conjunto de medida cero; casi en todo punto",
+     "convention": null
     },
     {
      "id": "mz-oscilacion",
-     "name": "Oscilación"
+     "name": "Oscilación",
+     "convention": null
     }
    ],
    "theorems": [
@@ -2530,6 +2685,7 @@
      "id": "mz-union",
      "kind": "teorema",
      "name": "Unión numerable de conjuntos de medida cero",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": null,
@@ -2548,6 +2704,7 @@
      "id": "mz-intervalo",
      "kind": "proposicion",
      "name": "Un intervalo no degenerado no tiene medida cero",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": null,
@@ -2557,6 +2714,7 @@
      "id": "mz-cantor",
      "kind": "proposicion",
      "name": "El conjunto de Cantor tiene medida cero",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": null,
@@ -2575,6 +2733,7 @@
      "id": "mz-osc-uniforme",
      "kind": "lema",
      "name": "Oscilación pequeña en todo punto ⇒ pequeña en intervalos cortos",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": null,
@@ -2601,6 +2760,7 @@
      "id": "mz-cerrado",
      "kind": "lema",
      "name": "Los puntos de oscilación grande forman un cerrado",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": null,
@@ -2619,6 +2779,7 @@
      "id": "mz-criterio",
      "kind": "teorema",
      "name": "Criterio de Lebesgue para la integrabilidad de Riemann",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": null,
@@ -2676,19 +2837,23 @@
    "definitions": [
     {
      "id": "leb-escalonada",
-     "name": "Función escalonada en un intervalo"
+     "name": "Función escalonada en un intervalo",
+     "convention": null
     },
     {
      "id": "leb-superior",
-     "name": "Función superior"
+     "name": "Función superior",
+     "convention": null
     },
     {
      "id": "leb-L",
-     "name": "Función integrable Lebesgue"
+     "name": "Función integrable Lebesgue",
+     "convention": null
     },
     {
      "id": "leb-medible",
-     "name": "Funciones y conjuntos medibles"
+     "name": "Funciones y conjuntos medibles",
+     "convention": null
     }
    ],
    "theorems": [
@@ -2696,6 +2861,7 @@
      "id": "leb-fundamental",
      "kind": "lema",
      "name": "Lema fundamental: escalonadas decrecientes a 0 c.t.p.",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": null,
@@ -2714,6 +2880,7 @@
      "id": "leb-comparacion",
      "kind": "lema",
      "name": "Lema de comparación",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": null,
@@ -2732,6 +2899,7 @@
      "id": "leb-buena-def",
      "kind": "teorema",
      "name": "La integral de una función superior está bien definida",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": null,
@@ -2758,6 +2926,7 @@
      "id": "leb-U-algebra",
      "kind": "lema",
      "name": "Operaciones con funciones superiores",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": null,
@@ -2784,6 +2953,7 @@
      "id": "leb-riemann",
      "kind": "teorema",
      "name": "Toda función integrable Riemann es integrable Lebesgue, con la misma integral",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": null,
@@ -2802,6 +2972,7 @@
      "id": "leb-L-bien",
      "kind": "teorema",
      "name": "La integral en L(I) está bien definida y es lineal",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": null,
@@ -2828,6 +2999,7 @@
      "id": "leb-L-reticulo",
      "kind": "lema",
      "name": "Monotonía, valor absoluto y máximos en L(I)",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": null,
@@ -2854,6 +3026,7 @@
      "id": "leb-aprox-U",
      "kind": "lema",
      "name": "Aproximación de una integrable por una superior",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": null,
@@ -2872,6 +3045,7 @@
      "id": "leb-cero",
      "kind": "teorema",
      "name": "Lo que pasa en un conjunto de medida cero no cuenta",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": null,
@@ -2890,6 +3064,7 @@
      "id": "leb-invariancia",
      "kind": "teorema",
      "name": "Invariancia de la integral por traslación, escala y reflexión",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": null,
@@ -2957,7 +3132,8 @@
    "definitions": [
     {
      "id": "cl-dominada",
-     "name": "Sucesión dominada; lim inf"
+     "name": "Sucesión dominada; lim inf",
+     "convention": null
     }
    ],
    "theorems": [
@@ -2965,6 +3141,7 @@
      "id": "cl-levi-esc",
      "kind": "teorema",
      "name": "Levi para escalonadas",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": null,
@@ -2983,6 +3160,7 @@
      "id": "cl-levi-U",
      "kind": "teorema",
      "name": "Levi para funciones superiores",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": null,
@@ -3001,6 +3179,7 @@
      "id": "cl-levi",
      "kind": "teorema",
      "name": "Teorema de convergencia monótona (Levi)",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": "mathlib-parcial",
@@ -3019,6 +3198,7 @@
      "id": "cl-dominada-thm",
      "kind": "teorema",
      "name": "Teorema de convergencia dominada de Lebesgue",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": "mathlib",
@@ -3037,6 +3217,7 @@
      "id": "cl-medible-dominada",
      "kind": "teorema",
      "name": "Una medible dominada por una integrable es integrable",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": null,
@@ -3063,6 +3244,7 @@
      "id": "cl-medibles",
      "kind": "teorema",
      "name": "Operaciones y límites de funciones medibles",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": null,
@@ -3089,6 +3271,7 @@
      "id": "cl-acotada",
      "kind": "corolario",
      "name": "Convergencia acotada (Arzelà)",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": null,
@@ -3115,6 +3298,7 @@
      "id": "cl-fatou",
      "kind": "lema",
      "name": "Lema de Fatou",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": "mathlib-parcial",
@@ -3133,6 +3317,7 @@
      "id": "cl-sigma",
      "kind": "corolario",
      "name": "σ-aditividad de la medida de Lebesgue",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": null,
@@ -3151,6 +3336,7 @@
      "id": "cl-derivar",
      "kind": "teorema",
      "name": "Derivación bajo el signo integral",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": "mathlib-parcial",
@@ -3226,7 +3412,8 @@
    "definitions": [
     {
      "id": "fub-escalonada",
-     "name": "Escalonadas e integral de Lebesgue en ℝ²"
+     "name": "Escalonadas e integral de Lebesgue en ℝ²",
+     "convention": null
     }
    ],
    "theorems": [
@@ -3234,6 +3421,7 @@
      "id": "fub-heine-borel",
      "kind": "lema",
      "name": "Un rectángulo cerrado es compacto",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": null,
@@ -3252,6 +3440,7 @@
      "id": "fub-fundamental",
      "kind": "lema",
      "name": "Lema fundamental en el plano: escalonadas decrecientes a 0 c.t.p.",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": null,
@@ -3270,6 +3459,7 @@
      "id": "fub-transferencia",
      "kind": "proposicion",
      "name": "La teoría de Lebesgue de una variable vale en el plano",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": null,
@@ -3288,6 +3478,7 @@
      "id": "fub-escalonadas",
      "kind": "lema",
      "name": "Fubini para escalonadas",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": null,
@@ -3306,6 +3497,7 @@
      "id": "fub-cero-caract",
      "kind": "lema",
      "name": "Medida cero en el plano por recubrimientos repetidos",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": null,
@@ -3324,6 +3516,7 @@
      "id": "fub-cortes",
      "kind": "lema",
      "name": "Cortes de un conjunto de medida cero",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": null,
@@ -3342,6 +3535,7 @@
      "id": "fub-fubini",
      "kind": "teorema",
      "name": "Teorema de Fubini",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": "mathlib",
@@ -3368,6 +3562,7 @@
      "id": "fub-tonelli",
      "kind": "teorema",
      "name": "Tonelli (criterio de Tonelli–Hobson)",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": "mathlib-parcial",
@@ -3386,6 +3581,7 @@
      "id": "fub-traslacion-medible",
      "kind": "lema",
      "name": "Medibilidad de f(x − y) y de g(y) en el plano",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": null,
@@ -3404,6 +3600,7 @@
      "id": "fub-convolucion",
      "kind": "proposicion",
      "name": "La convolución de dos funciones de L¹ es de L¹",
+     "convention": "ambas",
      "status": "completa",
      "chain": true,
      "formal": null,
@@ -3462,11 +3659,13 @@
    "definitions": [
     {
      "id": "nor-norma",
-     "name": "Norma; espacio normado; espacio de Banach"
+     "name": "Norma; espacio normado; espacio de Banach",
+     "convention": null
     },
     {
      "id": "nor-operador",
-     "name": "Operador acotado y norma de operador"
+     "name": "Operador acotado y norma de operador",
+     "convention": null
     }
    ],
    "theorems": [
@@ -3474,6 +3673,7 @@
      "id": "nor-equivalencia",
      "kind": "teorema",
      "name": "En dimensión finita todas las normas son equivalentes",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": null,
@@ -3492,6 +3692,7 @@
      "id": "nor-series",
      "kind": "teorema",
      "name": "Criterio de completitud por series",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": null,
@@ -3518,6 +3719,7 @@
      "id": "nor-continuo",
      "kind": "teorema",
      "name": "Un operador lineal es continuo si y sólo si es acotado",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": null,
@@ -3585,7 +3787,8 @@
    "definitions": [
     {
      "id": "lp-espacio",
-     "name": "El espacio Lᵖ(I)"
+     "name": "El espacio Lᵖ(I)",
+     "convention": null
     }
    ],
    "theorems": [
@@ -3593,6 +3796,7 @@
      "id": "lp-young",
      "kind": "lema",
      "name": "Desigualdad de Young",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": null,
@@ -3602,6 +3806,7 @@
      "id": "lp-holder",
      "kind": "teorema",
      "name": "Desigualdad de Hölder",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": "mathlib-parcial",
@@ -3636,6 +3841,7 @@
      "id": "lp-minkowski",
      "kind": "teorema",
      "name": "Desigualdad de Minkowski",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": "mathlib",
@@ -3662,6 +3868,7 @@
      "id": "lp-riesz-fischer",
      "kind": "teorema",
      "name": "Teorema de Riesz–Fischer (completitud de Lᵖ)",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": "mathlib-parcial",
@@ -3688,6 +3895,7 @@
      "id": "lp-inclusion",
      "kind": "proposicion",
      "name": "Inclusiones en un intervalo acotado",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": null,
@@ -3736,15 +3944,18 @@
    "definitions": [
     {
      "id": "h-producto",
-     "name": "Producto interior; espacio de Hilbert"
+     "name": "Producto interior; espacio de Hilbert",
+     "convention": null
     },
     {
      "id": "h-ortonormal",
-     "name": "Sistema ortonormal; coeficientes"
+     "name": "Sistema ortonormal; coeficientes",
+     "convention": null
     },
     {
      "id": "h-completo",
-     "name": "Sistema ortonormal completo (base hilbertiana)"
+     "name": "Sistema ortonormal completo (base hilbertiana)",
+     "convention": null
     }
    ],
    "theorems": [
@@ -3752,6 +3963,7 @@
      "id": "h-cs",
      "kind": "teorema",
      "name": "Cauchy–Schwarz y desigualdad triangular",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": "mathlib-parcial",
@@ -3778,6 +3990,7 @@
      "id": "h-paralelogramo",
      "kind": "proposicion",
      "name": "Ley del paralelogramo",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": null,
@@ -3787,6 +4000,7 @@
      "id": "h-mejor",
      "kind": "teorema",
      "name": "Mejor aproximación por un sistema ortonormal finito",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": null,
@@ -3821,6 +4035,7 @@
      "id": "h-bessel",
      "kind": "corolario",
      "name": "Desigualdad de Bessel",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": "mathlib",
@@ -3839,6 +4054,7 @@
      "id": "h-rf",
      "kind": "teorema",
      "name": "Riesz–Fischer en un espacio de Hilbert",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": null,
@@ -3857,6 +4073,7 @@
      "id": "h-proyeccion",
      "kind": "teorema",
      "name": "Proyección sobre un subespacio cerrado",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": "mathlib-parcial",
@@ -3883,6 +4100,7 @@
      "id": "h-completitud",
      "kind": "teorema",
      "name": "Caracterizaciones de un sistema ortonormal completo",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": null,
@@ -3959,7 +4177,8 @@
    "definitions": [
     {
      "id": "fl-sistema",
-     "name": "Sistema trigonométrico; serie de Fourier en L²"
+     "name": "Sistema trigonométrico; serie de Fourier en L²",
+     "convention": null
     }
    ],
    "theorems": [
@@ -3967,6 +4186,7 @@
      "id": "fl-ortonormal",
      "kind": "lema",
      "name": "El sistema trigonométrico es ortonormal",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": "mathlib",
@@ -3985,6 +4205,7 @@
      "id": "fl-densidad",
      "kind": "teorema",
      "name": "Las continuas periódicas son densas en L²",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": null,
@@ -4011,6 +4232,7 @@
      "id": "fl-completo",
      "kind": "teorema",
      "name": "Completitud del sistema trigonométrico; convergencia en L²",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": "mathlib",
@@ -4037,6 +4259,7 @@
      "id": "fl-parseval",
      "kind": "teorema",
      "name": "Igualdad de Parseval (y su forma polarizada)",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": "mathlib",
@@ -4071,6 +4294,7 @@
      "id": "fl-isomorfismo",
      "kind": "corolario",
      "name": "L² ≅ ℓ²(ℤ)",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": "mathlib",
@@ -4089,6 +4313,7 @@
      "id": "fl-rl",
      "kind": "teorema",
      "name": "Lema de Riemann–Lebesgue",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": null,
@@ -4165,11 +4390,13 @@
    "definitions": [
     {
      "id": "nu-dirichlet-def",
-     "name": "Núcleo de Dirichlet; constantes de Lebesgue"
+     "name": "Núcleo de Dirichlet; constantes de Lebesgue",
+     "convention": null
     },
     {
      "id": "nu-vb",
-     "name": "Variación acotada"
+     "name": "Variación acotada",
+     "convention": null
     }
    ],
    "theorems": [
@@ -4177,6 +4404,7 @@
      "id": "nu-conv",
      "kind": "lema",
      "name": "Sₙf = f ∗ Dₙ y forma cerrada de Dₙ",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": null,
@@ -4203,6 +4431,7 @@
      "id": "nu-lebesgue",
      "kind": "proposicion",
      "name": "Las constantes de Lebesgue crecen como log N",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": null,
@@ -4221,6 +4450,7 @@
      "id": "nu-localizacion",
      "kind": "teorema",
      "name": "Principio de localización de Riemann",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": null,
@@ -4247,6 +4477,7 @@
      "id": "nu-dini",
      "kind": "teorema",
      "name": "Criterio de Dini",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": null,
@@ -4273,6 +4504,7 @@
      "id": "nu-jordan",
      "kind": "teorema",
      "name": "Criterio de Jordan",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": null,
@@ -4307,6 +4539,7 @@
      "id": "nu-fejer-punto",
      "kind": "teorema",
      "name": "Fejér en un punto: sumabilidad de Cesàro",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": null,
@@ -4333,6 +4566,7 @@
      "id": "nu-gibbs",
      "kind": "proposicion",
      "name": "Fenómeno de Gibbs para la onda cuadrada",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": null,
@@ -4351,6 +4585,7 @@
      "id": "fl-abs-uniforme",
      "kind": "teorema",
      "name": "Coeficientes sumables ⇒ convergencia uniforme",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": "mathlib-parcial",
@@ -4369,6 +4604,7 @@
      "id": "fl-c1-abs",
      "kind": "teorema",
      "name": "Funciones continuas con derivada en L²: coeficientes sumables",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": null,
@@ -4387,6 +4623,7 @@
      "id": "fl-modos",
      "kind": "proposicion",
      "name": "Relación entre los modos de convergencia de la serie de Fourier",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": null,
@@ -4413,6 +4650,7 @@
      "id": "nu-carleson",
      "kind": "teorema",
      "name": "Teorema de Carleson",
+     "convention": null,
      "status": "citado",
      "chain": false,
      "formal": "proyecto-externo",
@@ -4431,6 +4669,7 @@
      "id": "nu-kolmogorov",
      "kind": "teorema",
      "name": "Serie de Fourier de una función integrable que diverge en todo punto (Kolmogórov)",
+     "convention": null,
      "status": "citado",
      "chain": false,
      "formal": null,
@@ -4508,11 +4747,13 @@
    "definitions": [
     {
      "id": "tf-def",
-     "name": "Transformada de Fourier en L¹(ℝ)"
+     "name": "Transformada de Fourier en L¹(ℝ)",
+     "convention": "ordinaria"
     },
     {
      "id": "tf-conv-def",
-     "name": "Convolución en ℝ"
+     "name": "Convolución en ℝ",
+     "convention": null
     }
    ],
    "theorems": [
@@ -4520,6 +4761,7 @@
      "id": "tf-basicas",
      "kind": "proposicion",
      "name": "f̂ es continua y acotada",
+     "convention": "ambas",
      "status": "completa",
      "chain": true,
      "formal": "mathlib-parcial",
@@ -4538,6 +4780,7 @@
      "id": "tf-rl",
      "kind": "teorema",
      "name": "Riemann–Lebesgue en ℝ",
+     "convention": "ambas",
      "status": "completa",
      "chain": true,
      "formal": "mathlib",
@@ -4556,6 +4799,7 @@
      "id": "tf-dirichlet-integral",
      "kind": "lema",
      "name": "Integral de Dirichlet",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": null,
@@ -4565,6 +4809,7 @@
      "id": "tf-dini-recta",
      "kind": "teorema",
      "name": "Criterio de Dini en la recta (sumas de Dirichlet)",
+     "convention": "ordinaria",
      "status": "completa",
      "chain": true,
      "formal": null,
@@ -4574,6 +4819,7 @@
      "id": "tf-reglas",
      "kind": "proposicion",
      "name": "Traslación, modulación, dilatación y derivada",
+     "convention": "ordinaria",
      "status": "completa",
      "chain": true,
      "formal": "mathlib-parcial",
@@ -4592,6 +4838,7 @@
      "id": "tf-integral-gauss",
      "kind": "lema",
      "name": "La integral gaussiana, sin coordenadas polares",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": "mathlib",
@@ -4601,6 +4848,7 @@
      "id": "tf-gauss",
      "kind": "teorema",
      "name": "La gaussiana es su propia transformada",
+     "convention": "ordinaria",
      "status": "completa",
      "chain": true,
      "formal": "mathlib",
@@ -4627,6 +4875,7 @@
      "id": "tf-convolucion",
      "kind": "teorema",
      "name": "Teorema de convolución en L¹",
+     "convention": "ambas",
      "status": "completa",
      "chain": true,
      "formal": "mathlib-parcial",
@@ -4653,6 +4902,7 @@
      "id": "tf-multiplicacion",
      "kind": "lema",
      "name": "Fórmula de multiplicación",
+     "convention": "ambas",
      "status": "completa",
      "chain": true,
      "formal": null,
@@ -4671,6 +4921,7 @@
      "id": "tf-inversion",
      "kind": "teorema",
      "name": "Fórmula de inversión",
+     "convention": "ordinaria",
      "status": "completa",
      "chain": true,
      "formal": "mathlib-parcial",
@@ -4737,7 +4988,8 @@
    "definitions": [
     {
      "id": "pl-def",
-     "name": "Transformada de Fourier en L²(ℝ)"
+     "name": "Transformada de Fourier en L²(ℝ)",
+     "convention": "ordinaria"
     }
    ],
    "theorems": [
@@ -4745,6 +4997,7 @@
      "id": "pl-plancherel",
      "kind": "teorema",
      "name": "Plancherel en L¹ ∩ L²",
+     "convention": "ordinaria",
      "status": "completa",
      "chain": true,
      "formal": "mathlib-parcial",
@@ -4771,6 +5024,7 @@
      "id": "pl-extension",
      "kind": "teorema",
      "name": "Extensión de la transformada a L²",
+     "convention": "ordinaria",
      "status": "completa",
      "chain": true,
      "formal": "mathlib-parcial",
@@ -4797,6 +5051,7 @@
      "id": "pl-unitario",
      "kind": "teorema",
      "name": "ℱ es unitaria; inversión en L²",
+     "convention": "ordinaria",
      "status": "completa",
      "chain": true,
      "formal": "mathlib-parcial",
@@ -4815,6 +5070,7 @@
      "id": "pl-convenciones",
      "kind": "proposicion",
      "name": "Las dos convenciones: frecuencia ordinaria y angular",
+     "convention": "ambas",
      "status": "completa",
      "chain": true,
      "formal": null,
@@ -4824,6 +5080,7 @@
      "id": "pl-heisenberg",
      "kind": "teorema",
      "name": "Principio de incertidumbre de Heisenberg",
+     "convention": "ordinaria",
      "status": "completa",
      "chain": true,
      "formal": "ausente",
@@ -4898,7 +5155,8 @@
    "definitions": [
     {
      "id": "dft-def",
-     "name": "DFT e IDFT"
+     "name": "DFT e IDFT",
+     "convention": "dft"
     }
    ],
    "theorems": [
@@ -4906,6 +5164,7 @@
      "id": "dft-ortogonal",
      "kind": "lema",
      "name": "Ortogonalidad discreta",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": null,
@@ -4924,6 +5183,7 @@
      "id": "dft-inversion",
      "kind": "teorema",
      "name": "Inversión y Parseval discretos",
+     "convention": "dft",
      "status": "completa",
      "chain": true,
      "formal": null,
@@ -4950,6 +5210,7 @@
      "id": "dft-convolucion",
      "kind": "teorema",
      "name": "Teorema de convolución circular",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": null,
@@ -4968,6 +5229,7 @@
      "id": "dft-aliasing",
      "kind": "teorema",
      "name": "DFT de muestras y aliasing",
+     "convention": "dft",
      "status": "completa",
      "chain": true,
      "formal": null,
@@ -4994,6 +5256,7 @@
      "id": "dft-fft",
      "kind": "teorema",
      "name": "La FFT: coste O(N log N)",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": null,
@@ -5068,15 +5331,18 @@
    "definitions": [
     {
      "id": "dist-prueba",
-     "name": "Funciones de prueba; clase de Schwartz"
+     "name": "Funciones de prueba; clase de Schwartz",
+     "convention": null
     },
     {
      "id": "dist-def",
-     "name": "Distribución; distribución temperada"
+     "name": "Distribución; distribución temperada",
+     "convention": null
     },
     {
      "id": "dist-ft",
-     "name": "Transformada de Fourier de una distribución temperada"
+     "name": "Transformada de Fourier de una distribución temperada",
+     "convention": "ambas"
     }
    ],
    "theorems": [
@@ -5084,6 +5350,7 @@
      "id": "dist-schwartz",
      "kind": "proposicion",
      "name": "La transformada de Fourier es una biyección continua de S en S",
+     "convention": "ordinaria",
      "status": "completa",
      "chain": true,
      "formal": "mathlib",
@@ -5102,6 +5369,7 @@
      "id": "dist-regular",
      "kind": "proposicion",
      "name": "Las funciones localmente integrables son distribuciones",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": null,
@@ -5120,6 +5388,7 @@
      "id": "dist-derivada-L2",
      "kind": "proposicion",
      "name": "Regla de la derivada en L²",
+     "convention": "ordinaria",
      "status": "completa",
      "chain": true,
      "formal": null,
@@ -5129,6 +5398,7 @@
      "id": "dist-primitiva",
      "kind": "lema",
      "name": "Una función con derivada distribucional integrable es una primitiva",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": null,
@@ -5138,6 +5408,7 @@
      "id": "dist-heisenberg-L2",
      "kind": "teorema",
      "name": "Heisenberg en L² (versión general)",
+     "convention": "ordinaria",
      "status": "completa",
      "chain": true,
      "formal": null,
@@ -5147,6 +5418,7 @@
      "id": "dist-saltos",
      "kind": "proposicion",
      "name": "Derivadas de funciones con saltos: H′ = δ",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": null,
@@ -5173,6 +5445,7 @@
      "id": "dist-debil",
      "kind": "teorema",
      "name": "Convergencia débil: los núcleos buenos tienden a δ",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": null,
@@ -5199,6 +5472,7 @@
      "id": "dist-xT",
      "kind": "lema",
      "name": "Si ξT = 0, entonces T = cδ",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": null,
@@ -5208,6 +5482,7 @@
      "id": "dist-tf-ejemplos",
      "kind": "teorema",
      "name": "Transformadas de δ, constantes, exponenciales y del signo",
+     "convention": "ordinaria",
      "status": "completa",
      "chain": true,
      "formal": null,
@@ -5234,6 +5509,7 @@
      "id": "dist-poisson",
      "kind": "teorema",
      "name": "Peine de Dirac y fórmula de Poisson",
+     "convention": "ordinaria",
      "status": "completa",
      "chain": true,
      "formal": "mathlib",
@@ -5311,11 +5587,13 @@
    "definitions": [
     {
      "id": "cx-def",
-     "name": "Números complejos, conjugado y módulo"
+     "name": "Números complejos, conjugado y módulo",
+     "convention": null
     },
     {
      "id": "cx-exp-def",
-     "name": "Exponencial compleja; forma polar; argumento"
+     "name": "Exponencial compleja; forma polar; argumento",
+     "convention": null
     }
    ],
    "theorems": [
@@ -5323,6 +5601,7 @@
      "id": "cx-cuerpo",
      "kind": "teorema",
      "name": "ℂ es un cuerpo que no se puede ordenar",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": null,
@@ -5341,6 +5620,7 @@
      "id": "cx-triangular",
      "kind": "teorema",
      "name": "Módulo: multiplicatividad y desigualdad triangular",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": null,
@@ -5367,6 +5647,7 @@
      "id": "cx-exponencial",
      "kind": "teorema",
      "name": "Propiedades de la exponencial compleja",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": null,
@@ -5393,6 +5674,7 @@
      "id": "cx-polar",
      "kind": "teorema",
      "name": "Multiplicar es girar y escalar",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": null,
@@ -5419,6 +5701,7 @@
      "id": "cx-raices",
      "kind": "teorema",
      "name": "Raíces n-ésimas",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": null,
@@ -5445,6 +5728,7 @@
      "id": "cx-log",
      "kind": "teorema",
      "name": "Logaritmos complejos y discontinuidad del argumento",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": null,
@@ -5471,6 +5755,7 @@
      "id": "cx-completo",
      "kind": "proposicion",
      "name": "ℂ es completo",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": null,
@@ -5520,11 +5805,13 @@
    "definitions": [
     {
      "id": "ho-derivada",
-     "name": "Derivada compleja; función analítica"
+     "name": "Derivada compleja; función analítica",
+     "convention": null
     },
     {
      "id": "ho-armonica-def",
-     "name": "Función armónica; armónica conjugada"
+     "name": "Función armónica; armónica conjugada",
+     "convention": null
     }
    ],
    "theorems": [
@@ -5532,6 +5819,7 @@
      "id": "ho-reglas",
      "kind": "proposicion",
      "name": "Reglas de derivación",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": null,
@@ -5550,6 +5838,7 @@
      "id": "ho-cr",
      "kind": "teorema",
      "name": "Ecuaciones de Cauchy–Riemann (necesidad)",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": null,
@@ -5576,6 +5865,7 @@
      "id": "ho-suficiente",
      "kind": "teorema",
      "name": "Condición suficiente de derivabilidad",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": null,
@@ -5602,6 +5892,7 @@
      "id": "ho-geometria",
      "kind": "proposicion",
      "name": "La diferencial de una función analítica es girar y escalar",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": null,
@@ -5611,6 +5902,7 @@
      "id": "ho-constante",
      "kind": "teorema",
      "name": "Funciones con derivada nula o módulo constante",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": null,
@@ -5637,6 +5929,7 @@
      "id": "ho-armonica",
      "kind": "teorema",
      "name": "Partes real e imaginaria son armónicas",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": null,
@@ -5689,11 +5982,13 @@
    "definitions": [
     {
      "id": "ca-integral",
-     "name": "Integral de contorno"
+     "name": "Integral de contorno",
+     "convention": null
     },
     {
      "id": "ca-indice",
-     "name": "Índice de un circuito respecto de un punto"
+     "name": "Índice de un circuito respecto de un punto",
+     "convention": null
     }
    ],
    "theorems": [
@@ -5701,6 +5996,7 @@
      "id": "ca-ml",
      "kind": "proposicion",
      "name": "Linealidad y acotación ML",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": null,
@@ -5727,6 +6023,7 @@
      "id": "ca-primitiva",
      "kind": "teorema",
      "name": "Integral de una derivada; existencia de primitivas",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": null,
@@ -5753,6 +6050,7 @@
      "id": "ca-goursat",
      "kind": "teorema",
      "name": "Teorema de Cauchy–Goursat para triángulos",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": null,
@@ -5779,6 +6077,7 @@
      "id": "ca-convexo",
      "kind": "teorema",
      "name": "Teorema de Cauchy en un dominio convexo",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": null,
@@ -5797,6 +6096,7 @@
      "id": "ca-homotopia",
      "kind": "teorema",
      "name": "Invariancia por homotopía; dominios simplemente conexos",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": null,
@@ -5815,6 +6115,7 @@
      "id": "ca-formula",
      "kind": "teorema",
      "name": "Fórmula integral de Cauchy",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": "mathlib",
@@ -5841,6 +6142,7 @@
      "id": "ca-derivadas",
      "kind": "teorema",
      "name": "Las funciones analíticas son infinitamente derivables",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": null,
@@ -5867,6 +6169,7 @@
      "id": "ca-liouville",
      "kind": "teorema",
      "name": "Desigualdades de Cauchy, Liouville y teorema fundamental del álgebra",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": "mathlib-parcial",
@@ -5893,6 +6196,7 @@
      "id": "ca-morera",
      "kind": "teorema",
      "name": "Teorema de Morera",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": null,
@@ -5941,11 +6245,13 @@
    "definitions": [
     {
      "id": "la-laurent-def",
-     "name": "Serie de Laurent; parte principal"
+     "name": "Serie de Laurent; parte principal",
+     "convention": null
     },
     {
      "id": "la-singular-def",
-     "name": "Singularidades aisladas y su clasificación"
+     "name": "Singularidades aisladas y su clasificación",
+     "convention": null
     }
    ],
    "theorems": [
@@ -5953,6 +6259,7 @@
      "id": "la-taylor",
      "kind": "teorema",
      "name": "Desarrollo de Taylor de una función analítica",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": "mathlib",
@@ -5979,6 +6286,7 @@
      "id": "la-ceros",
      "kind": "teorema",
      "name": "Ceros aislados y teorema de identidad",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": "mathlib-parcial",
@@ -6005,6 +6313,7 @@
      "id": "la-maximo",
      "kind": "teorema",
      "name": "Principio del módulo máximo",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": "mathlib-parcial",
@@ -6031,6 +6340,7 @@
      "id": "la-laurent",
      "kind": "teorema",
      "name": "Existencia y unicidad del desarrollo de Laurent",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": null,
@@ -6057,6 +6367,7 @@
      "id": "la-riemann",
      "kind": "teorema",
      "name": "Singularidades evitables (Riemann) y polos",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": null,
@@ -6075,6 +6386,7 @@
      "id": "la-casorati",
      "kind": "teorema",
      "name": "Casorati–Weierstrass",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": null,
@@ -6132,7 +6444,8 @@
    "definitions": [
     {
      "id": "re-def",
-     "name": "Residuo en una singularidad aislada"
+     "name": "Residuo en una singularidad aislada",
+     "convention": null
     }
    ],
    "theorems": [
@@ -6140,6 +6453,7 @@
      "id": "re-teorema",
      "kind": "teorema",
      "name": "Teorema de los residuos",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": "ausente",
@@ -6166,6 +6480,7 @@
      "id": "re-polos",
      "kind": "proposicion",
      "name": "Cálculo de residuos en polos",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": null,
@@ -6192,6 +6507,7 @@
      "id": "re-racional",
      "kind": "teorema",
      "name": "Integrales de funciones racionales en ℝ",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": null,
@@ -6218,6 +6534,7 @@
      "id": "re-jordan",
      "kind": "teorema",
      "name": "Lema de Jordan e integrales con e^{iax}",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": null,
@@ -6236,6 +6553,7 @@
      "id": "re-trig",
      "kind": "teorema",
      "name": "Integrales trigonométricas en [0, 2π]",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": null,
@@ -6262,6 +6580,7 @@
      "id": "re-corte",
      "kind": "teorema",
      "name": "Integración a lo largo de un corte",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": null,
@@ -6280,6 +6599,7 @@
      "id": "re-series",
      "kind": "teorema",
      "name": "Suma de series por residuos",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": null,
@@ -6319,7 +6639,8 @@
    "definitions": [
     {
      "id": "ar-logder",
-     "name": "Derivada logarítmica; variación del argumento"
+     "name": "Derivada logarítmica; variación del argumento",
+     "convention": null
     }
    ],
    "theorems": [
@@ -6327,6 +6648,7 @@
      "id": "ar-residuos-logder",
      "kind": "lema",
      "name": "Residuos de la derivada logarítmica",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": null,
@@ -6336,6 +6658,7 @@
      "id": "ar-principio",
      "kind": "teorema",
      "name": "Principio del argumento",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": null,
@@ -6362,6 +6685,7 @@
      "id": "ar-rouche",
      "kind": "teorema",
      "name": "Teorema de Rouché",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": "ausente",
@@ -6380,6 +6704,7 @@
      "id": "ar-tfa",
      "kind": "corolario",
      "name": "Un polinomio de grado n tiene exactamente n raíces",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": null,
@@ -6398,6 +6723,7 @@
      "id": "ar-abierta",
      "kind": "teorema",
      "name": "Teorema de la aplicación abierta",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": null,
@@ -6416,6 +6742,7 @@
      "id": "ar-nyquist",
      "kind": "teorema",
      "name": "Criterio de estabilidad de Nyquist",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": null,
@@ -6467,7 +6794,8 @@
    "definitions": [
     {
      "id": "ld-def",
-     "name": "Transformada de Laplace; orden exponencial"
+     "name": "Transformada de Laplace; orden exponencial",
+     "convention": null
     }
    ],
    "theorems": [
@@ -6475,6 +6803,7 @@
      "id": "ld-existencia",
      "kind": "teorema",
      "name": "Existencia para funciones de orden exponencial",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": "ausente",
@@ -6501,6 +6830,7 @@
      "id": "ld-semiplano",
      "kind": "teorema",
      "name": "La región de convergencia es un semiplano",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": null,
@@ -6519,6 +6849,7 @@
      "id": "ld-analitica",
      "kind": "teorema",
      "name": "F es analítica y se deriva bajo la integral",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": null,
@@ -6545,6 +6876,7 @@
      "id": "ld-limite",
      "kind": "teorema",
      "name": "F(s) → 0 cuando Re s → ∞",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": null,
@@ -6563,6 +6895,7 @@
      "id": "ld-fourier",
      "kind": "proposicion",
      "name": "Laplace es Fourier de la señal amortiguada",
+     "convention": "ordinaria",
      "status": "completa",
      "chain": true,
      "formal": null,
@@ -6572,6 +6905,7 @@
      "id": "ld-lerch",
      "kind": "teorema",
      "name": "Unicidad (Lerch)",
+     "convention": "ambas",
      "status": "completa",
      "chain": true,
      "formal": null,
@@ -6590,6 +6924,7 @@
      "id": "ld-reglas",
      "kind": "proposicion",
      "name": "Traslaciones y regla de la derivada",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": null,
@@ -6649,7 +6984,8 @@
    "definitions": [
     {
      "id": "br-def",
-     "name": "Integral de Bromwich"
+     "name": "Integral de Bromwich",
+     "convention": "angular"
     }
    ],
    "theorems": [
@@ -6657,6 +6993,7 @@
      "id": "br-formula",
      "kind": "teorema",
      "name": "Fórmula de inversión de Bromwich",
+     "convention": "angular",
      "status": "completa",
      "chain": true,
      "formal": "ausente",
@@ -6683,6 +7020,7 @@
      "id": "br-arco",
      "kind": "lema",
      "name": "Lema del arco izquierdo",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": null,
@@ -6701,6 +7039,7 @@
      "id": "br-residuos",
      "kind": "teorema",
      "name": "Inversión por suma de residuos",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": null,
@@ -6727,6 +7066,7 @@
      "id": "br-heaviside",
      "kind": "corolario",
      "name": "Fórmula de expansión de Heaviside",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": null,
@@ -6753,6 +7093,7 @@
      "id": "br-mal-puesto",
      "kind": "proposicion",
      "name": "Invertir a partir de valores reales de F es inestable",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": null,
@@ -6771,6 +7112,7 @@
      "id": "br-gaver",
      "kind": "teorema",
      "name": "El funcional de Gaver es un promedio de f que se concentra en t",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": null,
@@ -6797,6 +7139,7 @@
      "id": "br-amplificacion",
      "kind": "proposicion",
      "name": "Amplificación del ruido en las aproximaciones de Gaver",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": null,
@@ -6815,6 +7158,7 @@
      "id": "br-stehfest",
      "kind": "teorema",
      "name": "Convergencia del algoritmo de Gaver–Stehfest",
+     "convention": null,
      "status": "citado",
      "chain": false,
      "formal": null,
@@ -6841,6 +7185,7 @@
      "id": "br-talbot",
      "kind": "teorema",
      "name": "Método de Talbot (contorno deformado y trapecio)",
+     "convention": null,
      "status": "citado",
      "chain": false,
      "formal": null,
@@ -6899,7 +7244,8 @@
    "definitions": [
     {
      "id": "lp-conv-def",
-     "name": "Convolución causal; función de transferencia"
+     "name": "Convolución causal; función de transferencia",
+     "convention": null
     }
    ],
    "theorems": [
@@ -6907,6 +7253,7 @@
      "id": "lp-convolucion",
      "kind": "teorema",
      "name": "Teorema de convolución de Laplace",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": null,
@@ -6933,6 +7280,7 @@
      "id": "lp-integral",
      "kind": "corolario",
      "name": "Transformada de la integral",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": null,
@@ -6942,6 +7290,7 @@
      "id": "lp-periodica",
      "kind": "teorema",
      "name": "Funciones periódicas",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": null,
@@ -6960,6 +7309,7 @@
      "id": "lp-delta",
      "kind": "proposicion",
      "name": "Impulsos: L[δ_a] = e^{−as}",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": null,
@@ -6986,6 +7336,7 @@
      "id": "lp-valores",
      "kind": "teorema",
      "name": "Teoremas del valor inicial y del valor final",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": null,
@@ -7004,6 +7355,7 @@
      "id": "lp-series",
      "kind": "teorema",
      "name": "Transformación de series término a término",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": null,
@@ -7055,7 +7407,8 @@
    "definitions": [
     {
      "id": "edo-pvi",
-     "name": "Problema de valor inicial; condición de Lipschitz"
+     "name": "Problema de valor inicial; condición de Lipschitz",
+     "convention": null
     }
    ],
    "theorems": [
@@ -7063,6 +7416,7 @@
      "id": "edo-picard",
      "kind": "teorema",
      "name": "Teorema de Picard–Lindelöf",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": "mathlib-parcial",
@@ -7081,6 +7435,7 @@
      "id": "edo-gronwall",
      "kind": "teorema",
      "name": "Desigualdad de Grönwall y dependencia continua",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": "mathlib-parcial",
@@ -7090,6 +7445,7 @@
      "id": "edo-lineal",
      "kind": "teorema",
      "name": "Sistemas lineales: existencia global y estructura",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": null,
@@ -7108,6 +7464,7 @@
      "id": "edo-exponencial",
      "kind": "teorema",
      "name": "Exponencial de una matriz y variación de parámetros",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": null,
@@ -7126,6 +7483,7 @@
      "id": "edo-estabilidad",
      "kind": "teorema",
      "name": "Estabilidad de x′ = Ax por los autovalores",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": null,
@@ -7144,6 +7502,7 @@
      "id": "edo-markus-yamabe",
      "kind": "proposicion",
      "name": "Autovalores con parte real negativa no bastan si A depende de t (Markus–Yamabe)",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": null,
@@ -7202,7 +7561,8 @@
    "definitions": [
     {
      "id": "le-transferencia",
-     "name": "Función de transferencia; respuesta al impulso; estabilidad BIBO"
+     "name": "Función de transferencia; respuesta al impulso; estabilidad BIBO",
+     "convention": null
     }
    ],
    "theorems": [
@@ -7210,6 +7570,7 @@
      "id": "le-metodo",
      "kind": "teorema",
      "name": "Justificación del método: respuesta libre + forzada",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": null,
@@ -7228,6 +7589,7 @@
      "id": "le-bibo",
      "kind": "teorema",
      "name": "Estabilidad BIBO ⇔ h ∈ L¹ ⇔ polos en Re s < 0",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": null,
@@ -7246,6 +7608,7 @@
      "id": "le-hurwitz3",
      "kind": "teorema",
      "name": "Criterio de Hurwitz para grado 3",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": null,
@@ -7264,6 +7627,7 @@
      "id": "le-segundo",
      "kind": "proposicion",
      "name": "Sistema de segundo orden: polos, respuesta al escalón y sobreimpulso",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": null,
@@ -7313,7 +7677,8 @@
    "definitions": [
     {
      "id": "op-dual",
-     "name": "Espacio dual; adjunto en un espacio de Hilbert"
+     "name": "Espacio dual; adjunto en un espacio de Hilbert",
+     "convention": null
     }
    ],
    "theorems": [
@@ -7321,6 +7686,7 @@
      "id": "op-banach",
      "kind": "teorema",
      "name": "B(X, Y) es de Banach si Y lo es",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": null,
@@ -7339,6 +7705,7 @@
      "id": "op-neumann",
      "kind": "teorema",
      "name": "Serie de Neumann",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": null,
@@ -7365,6 +7732,7 @@
      "id": "op-dual-lp",
      "kind": "teorema",
      "name": "Dual de ℓᵖ",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": null,
@@ -7391,6 +7759,7 @@
      "id": "op-riesz",
      "kind": "teorema",
      "name": "Teorema de representación de Riesz",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": "mathlib",
@@ -7417,6 +7786,7 @@
      "id": "op-adjunto",
      "kind": "teorema",
      "name": "Existencia y norma del adjunto",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": null,
@@ -7466,7 +7836,8 @@
    "definitions": [
     {
      "id": "af-categoria",
-     "name": "Conjunto denso en ninguna parte; primera categoría"
+     "name": "Conjunto denso en ninguna parte; primera categoría",
+     "convention": null
     }
    ],
    "theorems": [
@@ -7474,6 +7845,7 @@
      "id": "af-baire",
      "kind": "teorema",
      "name": "Teorema de categoría de Baire",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": null,
@@ -7500,6 +7872,7 @@
      "id": "af-bs",
      "kind": "teorema",
      "name": "Banach–Steinhaus (acotación uniforme)",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": "mathlib",
@@ -7526,6 +7899,7 @@
      "id": "af-fourier",
      "kind": "corolario",
      "name": "Existen funciones continuas con serie de Fourier divergente",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": null,
@@ -7544,6 +7918,7 @@
      "id": "af-abierta",
      "kind": "teorema",
      "name": "Aplicación abierta, inversa acotada y gráfico cerrado",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": "mathlib",
@@ -7570,6 +7945,7 @@
      "id": "af-hb",
      "kind": "teorema",
      "name": "Hahn–Banach (versión normada)",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": "mathlib",
@@ -7637,7 +8013,8 @@
    "definitions": [
     {
      "id": "es-compacto",
-     "name": "Operador compacto; operador de Hilbert–Schmidt"
+     "name": "Operador compacto; operador de Hilbert–Schmidt",
+     "convention": null
     }
    ],
    "theorems": [
@@ -7645,6 +8022,7 @@
      "id": "es-hs",
      "kind": "teorema",
      "name": "Hilbert–Schmidt ⇒ compacto",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": null,
@@ -7663,6 +8041,7 @@
      "id": "es-rayleigh",
      "kind": "teorema",
      "name": "La norma de un compacto autoadjunto es un autovalor",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": null,
@@ -7681,6 +8060,7 @@
      "id": "es-espectral",
      "kind": "teorema",
      "name": "Teorema espectral para compactos autoadjuntos",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": "ausente",
@@ -7707,6 +8087,7 @@
      "id": "es-minimax",
      "kind": "teorema",
      "name": "Principio de máximo de Rayleigh y minimax",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": null,
@@ -7725,6 +8106,7 @@
      "id": "es-fredholm",
      "kind": "corolario",
      "name": "Alternativa de Fredholm",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": "mathlib-parcial",
@@ -7743,6 +8125,7 @@
      "id": "es-mercer",
      "kind": "teorema",
      "name": "Teorema de Mercer",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": null,
@@ -7792,7 +8175,8 @@
    "definitions": [
     {
      "id": "st-problema",
-     "name": "Problema regular de Sturm–Liouville"
+     "name": "Problema regular de Sturm–Liouville",
+     "convention": null
     }
    ],
    "theorems": [
@@ -7800,6 +8184,7 @@
      "id": "st-lagrange",
      "kind": "lema",
      "name": "Identidad de Lagrange",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": null,
@@ -7826,6 +8211,7 @@
      "id": "st-reales",
      "kind": "teorema",
      "name": "Autovalores reales y autofunciones ortogonales",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": null,
@@ -7852,6 +8238,7 @@
      "id": "st-simples",
      "kind": "proposicion",
      "name": "Los autovalores son simples",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": null,
@@ -7870,6 +8257,7 @@
      "id": "st-green",
      "kind": "teorema",
      "name": "Función de Green de un problema de Sturm–Liouville",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": null,
@@ -7888,6 +8276,7 @@
      "id": "st-completitud",
      "kind": "teorema",
      "name": "Completitud y λₙ → +∞",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": null,
@@ -7914,6 +8303,7 @@
      "id": "st-oscilacion",
      "kind": "teorema",
      "name": "Teorema de oscilación de Sturm",
+     "convention": null,
      "status": "citado",
      "chain": false,
      "formal": null,
@@ -7963,11 +8353,13 @@
    "definitions": [
     {
      "id": "co-bienplanteado",
-     "name": "Problema bien planteado; energía"
+     "name": "Problema bien planteado; energía",
+     "convention": null
     },
     {
      "id": "co-tipos-solucion",
-     "name": "Tipos de solución"
+     "name": "Tipos de solución",
+     "convention": null
     }
    ],
    "theorems": [
@@ -7975,6 +8367,7 @@
      "id": "co-calor-serie",
      "kind": "teorema",
      "name": "Solución en serie del calor y regularización",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": null,
@@ -7993,6 +8386,7 @@
      "id": "co-maximo",
      "kind": "teorema",
      "name": "Principio del máximo débil para el calor; unicidad y estabilidad",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": null,
@@ -8011,6 +8405,7 @@
      "id": "co-energia",
      "kind": "teorema",
      "name": "Energía: decae para el calor, se conserva para las ondas",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": null,
@@ -8029,6 +8424,7 @@
      "id": "co-dalembert",
      "kind": "teorema",
      "name": "Fórmula de d’Alembert y velocidad finita de propagación",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": null,
@@ -8047,6 +8443,7 @@
      "id": "co-media",
      "kind": "teorema",
      "name": "Propiedad de la media y principio del máximo para Laplace",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": null,
@@ -8065,6 +8462,7 @@
      "id": "co-tychonoff",
      "kind": "teorema",
      "name": "Unicidad y no unicidad del calor en la recta (Tychonoff)",
+     "convention": null,
      "status": "citado",
      "chain": false,
      "formal": null,
@@ -8091,6 +8489,7 @@
      "id": "co-onda-debil",
      "kind": "teorema",
      "name": "La cuerda con dato discontinuo: solución débil que no es clásica",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": null,
@@ -8140,7 +8539,8 @@
    "definitions": [
     {
      "id": "gr-fundamental",
-     "name": "Solución fundamental; función de Green"
+     "name": "Solución fundamental; función de Green",
+     "convention": null
     }
    ],
    "theorems": [
@@ -8148,6 +8548,7 @@
      "id": "gr-divergencia",
      "kind": "teorema",
      "name": "Teorema de la divergencia y segunda identidad de Green",
+     "convention": null,
      "status": "citado",
      "chain": false,
      "formal": null,
@@ -8166,6 +8567,7 @@
      "id": "gr-representacion",
      "kind": "teorema",
      "name": "Fórmula de representación",
+     "convention": null,
      "status": "condicionada",
      "chain": false,
      "formal": null,
@@ -8184,6 +8586,7 @@
      "id": "gr-dirichlet",
      "kind": "teorema",
      "name": "Solución del problema de Dirichlet con la función de Green; simetría",
+     "convention": null,
      "status": "completa",
      "chain": false,
      "formal": null,
@@ -8202,6 +8605,7 @@
      "id": "gr-semiplano",
      "kind": "teorema",
      "name": "Núcleo de Poisson del semiplano: por imágenes y por Fourier",
+     "convention": "ordinaria",
      "status": "completa",
      "chain": false,
      "formal": null,
@@ -8228,6 +8632,7 @@
      "id": "gr-calor",
      "kind": "teorema",
      "name": "Calor en la recta: convolución con el núcleo gaussiano",
+     "convention": "ordinaria",
      "status": "completa",
      "chain": true,
      "formal": null,
@@ -8285,7 +8690,8 @@
    "definitions": [
     {
      "id": "nu-esquema",
-     "name": "Esquema explícito; consistencia; estabilidad"
+     "name": "Esquema explícito; consistencia; estabilidad",
+     "convention": null
     }
    ],
    "theorems": [
@@ -8293,6 +8699,7 @@
      "id": "nu-consistencia",
      "kind": "proposicion",
      "name": "Consistencia del esquema explícito",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": null,
@@ -8311,6 +8718,7 @@
      "id": "nu-convergencia",
      "kind": "teorema",
      "name": "Principio del máximo discreto y convergencia para s ≤ 1/2",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": null,
@@ -8329,6 +8737,7 @@
      "id": "nu-vonneumann",
      "kind": "proposicion",
      "name": "Análisis de von Neumann: inestabilidad para s > 1/2",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": null,
@@ -8347,6 +8756,7 @@
      "id": "nu-cfl",
      "kind": "proposicion",
      "name": "Condición CFL para la ecuación de ondas",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": null,
@@ -8365,6 +8775,7 @@
      "id": "nu-galerkin",
      "kind": "teorema",
      "name": "Elementos finitos en 1D: mejor aproximación, exactitud nodal y error O(h)",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": null,
@@ -8383,6 +8794,7 @@
      "id": "nu-convergencia-2d",
      "kind": "teorema",
      "name": "Calor en el cuadrado: estabilidad con s ≤ 1/4 y convergencia O(Δt + h²)",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": null,
@@ -8401,6 +8813,7 @@
      "id": "nu-cfl-2d",
      "kind": "proposicion",
      "name": "Membrana: salto de rana estable si ν ≤ 1/√2",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": null,
@@ -8419,6 +8832,7 @@
      "id": "nu-onda-2d",
      "kind": "teorema",
      "name": "Membrana: el salto de rana converge con orden h² en norma L² discreta",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": null,
@@ -8437,6 +8851,7 @@
      "id": "nu-fem-cinco-puntos",
      "kind": "proposicion",
      "name": "En la malla de triángulos rectángulos, la rigidez P1 es el laplaciano de cinco puntos",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": null,
@@ -8455,6 +8870,7 @@
      "id": "nu-fem-2d",
      "kind": "teorema",
      "name": "Error de los elementos finitos lineales en 2D",
+     "convention": null,
      "status": "citado",
      "chain": false,
      "formal": null,
@@ -8496,7 +8912,8 @@
    "definitions": [
     {
      "id": "so-debil",
-     "name": "Derivada débil; espacio de Sobolev H¹"
+     "name": "Derivada débil; espacio de Sobolev H¹",
+     "convention": null
     }
    ],
    "theorems": [
@@ -8504,6 +8921,7 @@
      "id": "so-hilbert",
      "kind": "teorema",
      "name": "H¹(I) es un espacio de Hilbert",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": null,
@@ -8522,6 +8940,7 @@
      "id": "so-continuidad",
      "kind": "teorema",
      "name": "En dimensión 1, H¹ ⊂ C^{1/2}",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": null,
@@ -8540,6 +8959,7 @@
      "id": "so-poincare",
      "kind": "proposicion",
      "name": "Desigualdad de Poincaré",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": null,
@@ -8566,6 +8986,7 @@
      "id": "so-laxmilgram",
      "kind": "teorema",
      "name": "Teorema de Lax–Milgram",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": "mathlib-parcial",
@@ -8584,6 +9005,7 @@
      "id": "so-variacional",
      "kind": "teorema",
      "name": "Solución débil de −(pu′)′ + qu = f; regularidad y lema de Céa",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": null,
@@ -8610,6 +9032,7 @@
      "id": "so-aubin-nitsche",
      "kind": "teorema",
      "name": "Error O(h²) en L² de los elementos finitos lineales (Aubin–Nitsche, caso 1D)",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": null,
@@ -8668,7 +9091,8 @@
    "definitions": [
     {
      "id": "lt-def",
-     "name": "Sistema LTI; respuesta al impulso; causalidad; BIBO"
+     "name": "Sistema LTI; respuesta al impulso; causalidad; BIBO",
+     "convention": null
     }
    ],
    "theorems": [
@@ -8676,6 +9100,7 @@
      "id": "lt-convolucion",
      "kind": "teorema",
      "name": "Todo sistema LTI continuo es una convolución (tiempo discreto)",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": null,
@@ -8694,6 +9119,7 @@
      "id": "lt-bibo",
      "kind": "teorema",
      "name": "BIBO ⇔ h absolutamente sumable/integrable; causalidad ⇔ h = 0 en t < 0",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": null,
@@ -8712,6 +9138,7 @@
      "id": "lt-autofunciones",
      "kind": "teorema",
      "name": "Las exponenciales son autofunciones; respuesta en frecuencia",
+     "convention": "angular",
      "status": "completa",
      "chain": true,
      "formal": null,
@@ -8738,6 +9165,7 @@
      "id": "lt-ideal",
      "kind": "proposicion",
      "name": "El paso bajo ideal no es causal ni BIBO-estable",
+     "convention": "angular",
      "status": "completa",
      "chain": true,
      "formal": null,
@@ -8756,6 +9184,7 @@
      "id": "lti-paley-wiener",
      "kind": "teorema",
      "name": "Criterio de Paley–Wiener para filtros causales",
+     "convention": "ambas",
      "status": "citado",
      "chain": false,
      "formal": null,
@@ -8806,7 +9235,8 @@
    "definitions": [
     {
      "id": "mu-def",
-     "name": "Señal de banda limitada; frecuencia de Nyquist; ventana"
+     "name": "Señal de banda limitada; frecuencia de Nyquist; ventana",
+     "convention": "ordinaria"
     }
    ],
    "theorems": [
@@ -8814,6 +9244,7 @@
      "id": "mu-periodizacion",
      "kind": "teorema",
      "name": "El espectro de las muestras es la periodización del espectro",
+     "convention": "ordinaria",
      "status": "completa",
      "chain": true,
      "formal": null,
@@ -8840,6 +9271,7 @@
      "id": "mu-shannon",
      "kind": "teorema",
      "name": "Teorema de muestreo de Whittaker–Shannon",
+     "convention": "ordinaria",
      "status": "completa",
      "chain": true,
      "formal": "ausente",
@@ -8866,6 +9298,7 @@
      "id": "mu-sinc",
      "kind": "proposicion",
      "name": "Las sinc trasladadas forman una base ortonormal de PW_{1/2}",
+     "convention": "ordinaria",
      "status": "completa",
      "chain": true,
      "formal": null,
@@ -8884,6 +9317,7 @@
      "id": "mu-alias",
      "kind": "proposicion",
      "name": "Frecuencia alias",
+     "convention": "ordinaria",
      "status": "completa",
      "chain": true,
      "formal": null,
@@ -8910,6 +9344,7 @@
      "id": "mu-ventana",
      "kind": "teorema",
      "name": "Fuga espectral y regularidad de la ventana",
+     "convention": "ordinaria",
      "status": "completa",
      "chain": true,
      "formal": null,
@@ -8968,7 +9403,8 @@
    "definitions": [
     {
      "id": "psd-def",
-     "name": "Autocorrelación, densidad espectral y periodograma"
+     "name": "Autocorrelación, densidad espectral y periodograma",
+     "convention": "ordinaria"
     }
    ],
    "theorems": [
@@ -8976,6 +9412,7 @@
      "id": "psd-wk",
      "kind": "teorema",
      "name": "Wiener–Khinchin para procesos de media móvil",
+     "convention": "ordinaria",
      "status": "completa",
      "chain": true,
      "formal": null,
@@ -8994,6 +9431,7 @@
      "id": "psd-sesgo",
      "kind": "teorema",
      "name": "La media del periodograma es S convolucionada con el núcleo de Fejér",
+     "convention": "ordinaria",
      "status": "completa",
      "chain": true,
      "formal": null,
@@ -9012,6 +9450,7 @@
      "id": "psd-inconsistente",
      "kind": "teorema",
      "name": "El periodograma del ruido blanco gaussiano es inconsistente",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": null,
@@ -9030,6 +9469,7 @@
      "id": "psd-welch",
      "kind": "teorema",
      "name": "Método de Welch: la varianza cae como 1/K",
+     "convention": "ordinaria",
      "status": "completa",
      "chain": true,
      "formal": null,
@@ -9071,7 +9511,8 @@
    "definitions": [
     {
      "id": "ht-def",
-     "name": "Transformada de Hilbert; señal analítica"
+     "name": "Transformada de Hilbert; señal analítica",
+     "convention": "ordinaria"
     }
    ],
    "theorems": [
@@ -9079,6 +9520,7 @@
      "id": "ht-multiplicador",
      "kind": "teorema",
      "name": "El núcleo vp(1/πx) tiene transformada −i·sgn ξ",
+     "convention": "ambas",
      "status": "completa",
      "chain": true,
      "formal": null,
@@ -9097,6 +9539,7 @@
      "id": "ht-unitario",
      "kind": "teorema",
      "name": "H es unitario en L², H² = −I, H* = −H",
+     "convention": "ambas",
      "status": "completa",
      "chain": true,
      "formal": null,
@@ -9115,6 +9558,7 @@
      "id": "ht-analitica",
      "kind": "teorema",
      "name": "La señal analítica tiene espectro unilateral y se extiende al semiplano superior",
+     "convention": "ordinaria",
      "status": "completa",
      "chain": false,
      "formal": null,
@@ -9141,6 +9585,7 @@
      "id": "ht-bedrosian",
      "kind": "teorema",
      "name": "Teorema de Bedrosian: envolvente de una señal modulada",
+     "convention": "ordinaria",
      "status": "completa",
      "chain": true,
      "formal": null,
@@ -9167,6 +9612,7 @@
      "id": "ht-kramers",
      "kind": "teorema",
      "name": "Kramers–Kronig: causalidad ⇔ parte real e imaginaria son transformadas de Hilbert",
+     "convention": "ambas",
      "status": "completa",
      "chain": true,
      "formal": null,
@@ -9185,6 +9631,7 @@
      "id": "ht-riesz",
      "kind": "teorema",
      "name": "Teorema de M. Riesz: la transformada de Hilbert es acotada en Lᵖ",
+     "convention": null,
      "status": "citado",
      "chain": false,
      "formal": null,
@@ -9234,7 +9681,8 @@
    "definitions": [
     {
      "id": "wv-def",
-     "name": "Wavelet admisible; transformada wavelet continua"
+     "name": "Wavelet admisible; transformada wavelet continua",
+     "convention": "ambas"
     }
    ],
    "theorems": [
@@ -9242,6 +9690,7 @@
      "id": "wv-calderon",
      "kind": "teorema",
      "name": "Fórmula de Calderón: la transformada wavelet es una isometría",
+     "convention": "ordinaria",
      "status": "completa",
      "chain": true,
      "formal": null,
@@ -9260,6 +9709,7 @@
      "id": "wv-haar",
      "kind": "teorema",
      "name": "La base de Haar es una base ortonormal de L²(ℝ)",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": null,
@@ -9278,6 +9728,7 @@
      "id": "wv-decaimiento",
      "kind": "proposicion",
      "name": "Coeficientes de Haar: pequeños donde f es suave",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": null,
@@ -9296,6 +9747,7 @@
      "id": "wv-rapida",
      "kind": "proposicion",
      "name": "Transformada rápida de Haar en O(N)",
+     "convention": null,
      "status": "completa",
      "chain": true,
      "formal": null,
@@ -9314,6 +9766,7 @@
      "id": "wv-daubechies",
      "kind": "teorema",
      "name": "Wavelets de Daubechies (soporte compacto y N momentos nulos)",
+     "convention": null,
      "status": "citado",
      "chain": false,
      "formal": null,
