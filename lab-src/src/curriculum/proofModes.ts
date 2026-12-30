@@ -22,7 +22,8 @@ export const MODE_STRATEGY: Record<ProofMode, string[]> = {
   ],
   guiado: [
     'Escribe tu propuesta del paso antes de revelarlo, aunque sea incompleta.',
-    'Pide primero la pista conceptual (qué idea usar) y sólo después la técnica (cómo hacer la cuenta).',
+    'Las pistas van de menos a más: 1, qué clase de herramienta; 2, elegir el resultado entre tres; 3, revisar sus hipótesis. Pide la siguiente sólo si la anterior no bastó.',
+    'Al ver cada paso, explica con tus palabras cómo se sigue de lo anterior antes de continuar: la autoexplicación mejora la comprensión de pruebas (Hodds, Alcock e Inglis, 2014).',
     'Si tuviste que mirar un paso, vuelve a intentarlo desde el principio al día siguiente.',
   ],
   reconstruccion: [

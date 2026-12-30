@@ -14,7 +14,7 @@ Esta es la versión de trabajo de la propuesta que salió de la investigación d
 | eje | contenido | estado |
 |---|---|---|
 | B · motor de aprendizaje | página «Hoy»: FSRS, intercalado, prioridad por el grafo | **hecho** (ver abajo) |
-| C · tutor socrático | nivel 0: escalera de pistas determinista; nivel 1: LLM con la clave del usuario; nivel 2: modelo local en escritorio | nivel 0 en curso |
+| C · tutor socrático | nivel 0: escalera de pistas determinista; nivel 1: LLM con la clave del usuario; nivel 2: modelo local en escritorio | **nivel 0 hecho**; niveles 1 y 2 pendientes |
 | A · capa formal | estado Mathlib por teorema, CI con `#check`, botón «Ábrelo en Lean», mapa de huecos, exportación a leanblueprint | pendiente |
 | E · accesibilidad | MathML junto al HTML de KaTeX, `intent` en notación ambigua | pendiente |
 | G · apertura | PWA sin conexión; licencias, DOI en Zenodo y artículo en JOSE (requieren decisión y cuentas del autor) | pendiente |
@@ -45,6 +45,21 @@ Además, un resultado nuevo sólo entra cuando sus dependencias de las unidades 
 **Datos.** Todo vive en el navegador. El estado viaja en la exportación de «Estudio»; al importar, por tarjeta gana la que tiene más repasos.
 
 Pruebas: `lab-src/tests/hoy.test.ts` y el flujo completo en Chromium (activar unidades, responder, recargar, problema intercalado).
+
+## Eje C, nivel 0 · escalera de pistas en el modo guiado (hecho)
+
+Cada paso de cada prueba (1120 pasos en las pruebas principales) ofrece pistas que no inventan texto matemático: todo sale de los datos de la prueba.
+
+1. **Qué herramienta.** Cuántos resultados previos usa el paso y de qué tipo, más la pista conceptual escrita a mano cuando existe (96 pasos).
+2. **Elegir entre tres.** Uno es un resultado que el paso usa; los otros dos salen primero de lo que usan los demás pasos de la misma prueba, después de la unidad y después de las unidades previas. Disponible en los 643 pasos que citan resultados. La pregunta es qué usa *esta* prueba: un distractor podría servir en otra prueba, y la interfaz lo dice.
+3. **Revisar hipótesis.** Las hipótesis de cada resultado usado (o el enunciado, si es una definición) y la pista técnica, con la instrucción de comprobar cuál falta.
+4. **Ver el paso.**
+
+Cada paso revelado registra en el navegador cuántas pistas se pidieron (`tutor.pistas`). Al terminar, la pasada se resume diciendo explícitamente que la métrica que cuenta es repetir con menos pistas otro día. La estrategia del modo incluye la autoexplicación (Hodds et al., 2014).
+
+Pruebas: `lab-src/tests/tutor.test.ts`, que en todos los pasos comprueba que la opción correcta está en `uses` y los distractores no; además, el flujo en Chromium.
+
+Límite: la pista 1 sólo cuenta y clasifica los resultados usados; no reconoce el *tipo de movimiento* (acotar, pasar al límite, cambiar de variable). Eso necesitaría etiquetar los pasos a mano.
 
 ## Evidencia (grado y límites)
 

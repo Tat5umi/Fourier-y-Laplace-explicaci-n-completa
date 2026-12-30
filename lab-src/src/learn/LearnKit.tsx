@@ -13,6 +13,8 @@ import { SKILL_NAMES } from '../curriculum/types';
 import { proofAudit, chainGaps, STATUS_LABEL, AUDIT_DATE } from '../curriculum/proofAudit';
 import { ModesWidget, InversionWidget, MeshWidget } from './WidgetsXIII';
 import { SUPPORT_LABEL } from '../curriculum/refSupport';
+import { ladderFor, summarize, type HintEvent } from '../curriculum/tutor';
+import { logHint } from '../storage/tutorLog';
 import { MODE_STRATEGY, rebuildTask, gradeRebuild, rebuildable, type ProofMode } from '../curriculum/proofModes';
 import { checkChoices, checkNumber, checkOrder, shuffled, type Verdict } from '../curriculum/check';
 import { saveAttempt } from '../storage/progress';
@@ -115,7 +117,7 @@ export function TheoremCard({ t }: { t: Theorem }) {
         </div>
         {mode !== 'enunciado' && t.alternatives?.length ? <div className="seg small">Estrategia: <button className={alt < 0 ? 'on' : ''} onClick={() => setAlt(-1)}>{t.proof.strategy.split(/[.:]/)[0].slice(0, 40)}</button>{t.alternatives.map((a, i) => a.proof.steps.length ? <button key={i} className={alt === i ? 'on' : ''} onClick={() => setAlt(i)}>{a.name}</button> : null)}</div> : null}
         {mode !== 'enunciado' && <details className="strategy-box"><summary>Cómo estudiar en este modo</summary><ul>{MODE_STRATEGY[mode].map((x, i) => <li key={i}>{x}</li>)}</ul></details>}
-        {mode === 'guiado' && proof && <ProofStudy key={alt} p={proof} />}
+        {mode === 'guiado' && proof && <ProofStudy key={alt} p={proof} thmId={t.id} altKey={String(alt)} />}
         {mode === 'lectura' && proof && <FullProof p={proof} />}
         {mode === 'reconstruccion' && t.proof && <ProofRebuild key={t.id} t={t} />}
       </>}
@@ -189,32 +191,61 @@ function FullProof({ p }: { p: Proof }) {
   );
 }
 
-/** Demostración paso a paso: cada paso se intenta antes de verlo, con pistas graduales. */
-function ProofStudy({ p }: { p: Proof }) {
+/**
+ * Demostración paso a paso: cada paso se intenta antes de verlo, con una escalera de pistas
+ * determinista (tutor de nivel 0, ver curriculum/tutor.ts). Las pistas pedidas se registran en este navegador.
+ */
+function ProofStudy({ p, thmId, altKey }: { p: Proof; thmId: string; altKey: string }) {
   const [k, setK] = useState(0);                       // pasos ya revelados
-  const [lvl, setLvl] = useState(0);                   // 0 nada, 1 conceptual, 2 técnica
+  const [lvl, setLvl] = useState<0 | 1 | 2 | 3>(0);   // escalones de pista abiertos en el paso actual
+  const [picked, setPicked] = useState<number | null>(null);
   const [strategy, setStrategy] = useState(false);
   const [notes, setNotes] = useState('');
+  const [ev, setEv] = useState<HintEvent[]>([]);
   const done = k >= p.steps.length, cur = p.steps[k];
+  const L = useMemo(() => (done ? null : ladderFor(thmId, p, k, altKey)), [thmId, p, k, altKey, done]);
+  const hasReview = !!L && (L.review.length > 0 || !!L.tech);
+  const open = (n: 1 | 2 | 3) => setLvl(n);
+  const reveal = () => {
+    const e: HintEvent = { thm: thmId, step: k, level: lvl, at: Date.now(), ...(picked !== null && L?.choice ? { pickedRight: picked === L.choice.correct } : {}) };
+    logHint(e); setEv([...ev, e]);
+    setK(k + 1); setLvl(0); setPicked(null); setNotes('');
+  };
+  const sum = done ? summarize(ev, p.steps.length) : null;
   return (
     <div className="proofstudy">
       <Md as="p">{`**Qué hay que demostrar.** ${p.goal}`}</Md>
       {!strategy ? <button className="link" onClick={() => setStrategy(true)}>Ver la estrategia general</button> : <Md as="p">{`**Estrategia.** ${p.strategy}`}</Md>}
       <ol className="steps">{p.steps.slice(0, k).map((s, i) => <li key={i}><Md as="div">{s.claim}</Md><div className="just"><Md as="span">{`*Por qué:* ${s.justification}`}</Md></div></li>)}</ol>
-      {!done ? <div className="nextstep">
+      {!done && L ? <div className="nextstep">
         <b>Paso {k + 1} de {p.steps.length}: ¿qué sigue?</b>
         <textarea value={notes} onChange={(e) => setNotes(e.target.value)} placeholder="Intenta escribir el siguiente paso antes de verlo (sólo para ti; no se guarda)." />
-        {lvl >= 1 && cur.hintConcept && <div className="hint-c"><b>Pista conceptual.</b> <Md as="span">{cur.hintConcept}</Md></div>}
-        {lvl >= 2 && cur.hintTech && <div className="hint-t"><b>Pista técnica.</b> <Md as="span">{cur.hintTech}</Md></div>}
+        {lvl >= 1 && <div className="hint-c tutor-1"><b>Pista 1 · qué herramienta.</b> <Md as="span">{L.kind}</Md>{L.concept ? <div><Md as="span">{L.concept}</Md></div> : null}</div>}
+        {lvl >= 2 && L.choice && <div className="hint-c tutor-2"><b>Pista 2 · ¿en cuál de estos se apoya el paso?</b>
+          <div className="hoy-opts">{L.choice.options.map((o, i) => <button key={o.id} disabled={picked !== null}
+            className={picked === null ? '' : i === L.choice!.correct ? 'ok' : i === picked ? 'bad' : ''} onClick={() => setPicked(i)}>{o.name}</button>)}</div>
+          {picked !== null && <div className={'verdict ' + (picked === L.choice.correct ? 'ok' : 'bad')}>{picked === L.choice.correct ? 'Sí: la prueba del laboratorio usa ese resultado aquí.' : 'No es el que usa esta prueba; el correcto está marcado. (Otro resultado podría servir en otra prueba: la pregunta es por esta.)'}</div>}
+        </div>}
+        {lvl >= 3 && <div className="hint-t tutor-3"><b>Pista 3 · revisa las hipótesis.</b>
+          {L.review.map((r) => <div key={r.id}><ItemLink id={r.id} />: <ul>{r.lines.map((x, i) => <li key={i}><Md as="span">{x}</Md></li>)}</ul></div>)}
+          {L.tech ? <div><Md as="span">{L.tech}</Md></div> : null}
+          {L.review.length ? <div className="note">Comprueba que cada hipótesis se cumple con lo que ya tienes: si falta una, ese es el hueco del paso.</div> : null}
+        </div>}
         <div className="actions">
-          {cur.hintConcept && lvl < 1 && <button onClick={() => setLvl(1)}>Pista conceptual</button>}
-          {cur.hintTech && lvl < 2 && (lvl >= 1 || !cur.hintConcept) && <button onClick={() => setLvl(2)}>Pista técnica</button>}
-          <button className="primary" onClick={() => { setK(k + 1); setLvl(0); setNotes(''); }}>Mostrar el paso y su justificación</button>
+          {lvl < 1 && <button onClick={() => open(1)}>Pista 1</button>}
+          {lvl === 1 && (L.choice ? <button onClick={() => open(2)}>Pista 2</button> : hasReview ? <button onClick={() => open(3)}>Pista 3</button> : null)}
+          {lvl === 2 && hasReview && <button onClick={() => open(3)}>Pista 3</button>}
+          <button className="primary" onClick={reveal}>Mostrar el paso y su justificación</button>
         </div>
       </div> : <>
         <Md as="p">{`**Conclusión.** ${p.conclusion}`}</Md>
         {p.pitfalls?.length ? <div className="pitfalls"><b>Errores frecuentes</b><ul>{p.pitfalls.map((x, i) => <li key={i}><Md as="span">{x}</Md></li>)}</ul></div> : null}
-        <button className="link" onClick={() => { setK(0); setStrategy(false); }}>Empezar de nuevo</button>
+        {sum && <div className="note-box tutor-sum">
+          <b>Tu pasada.</b> Viste {sum.total} pasos: {sum.levels[0]} sin pedir pistas, {sum.levels[1]} con una, {sum.levels[2]} con dos y {sum.levels[3]} con tres.
+          {sum.picks.length ? ` En la pista 2 acertaste ${sum.picks.filter(Boolean).length} de ${sum.picks.length}.` : ''}
+          {' '}Lo que mide si la aprendiste es repetirla mañana con menos pistas, no esta cifra.
+        </div>}
+        <button className="link" onClick={() => { setK(0); setStrategy(false); setEv([]); }}>Empezar de nuevo</button>
       </>}
     </div>
   );
