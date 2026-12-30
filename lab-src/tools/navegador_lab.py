@@ -11,7 +11,7 @@ BASE = 'http://sitio.local/'
 OUT = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else None
 if OUT: OUT.mkdir(parents=True, exist_ok=True)
 IDS = re.findall(r"\{ id: '([a-z0-9_]+)', title: '", (RAIZ / 'lab-src/src/curriculum/graph.ts').read_text())
-VISTAS = ['', 'ruta', 'biblioteca', 'constructor', 'verificacion', 'plano', 'edo', 'senales', 'convolucion', 'edp', 'incertidumbre', 'examen', 'hoy', 'formal', 'estudio', 'cuaderno', 'pruebas'] + ['u/' + i for i in IDS]
+VISTAS = ['', 'ruta', 'biblioteca', 'constructor', 'verificacion', 'plano', 'edo', 'senales', 'convolucion', 'edp', 'incertidumbre', 'python', 'examen', 'hoy', 'formal', 'estudio', 'cuaderno', 'pruebas'] + ['u/' + i for i in IDS]
 PDF = {'u/nucleos', 'u/muestreo', 'constructor', 'edp', 'senales', ''}
 TEXTO = r"""()=>{const out=[];
  const w=document.createTreeWalker(document.querySelector('main'),NodeFilter.SHOW_TEXT);

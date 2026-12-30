@@ -18,7 +18,7 @@ Esta es la versión de trabajo de la propuesta que salió de la investigación d
 | A · capa formal | estado Mathlib por teorema, CI con `#check`, botón «Ábrelo en Lean», mapa de huecos, exportación a leanblueprint | **hecho** |
 | E · accesibilidad | MathML junto al HTML de KaTeX, teclado, descripción de las gráficas, revisión con axe-core | **hecho**; sin `intent` (ver `ESTADO.md`) y sin probar con un lector de pantalla real |
 | G · apertura | PWA sin conexión; licencias, DOI en Zenodo y artículo en JOSE (requieren decisión y cuentas del autor) | pendiente |
-| D · cálculo y sonido | Pyodide en los laboratorios; sonificación de Gibbs y del aliasing; WebGPU | pendiente |
+| D · cálculo y sonido | Pyodide en el laboratorio; sonificación de Gibbs y del aliasing; WebGPU | **hecho** salvo WebGPU, que hoy no hace falta: ningún laboratorio lo necesita por velocidad |
 | F · conexiones | Poisson → ecuación funcional de $\theta$ y $\zeta$; Laplace como Fourier «girado»; JPEG y DCT; RMN; Carleson formalizado; análisis armónico en $\mathbb Z/N$, $\mathbb T$ y $\mathbb R$ | pendiente |
 
 ## Eje B · página «Hoy» (hecho)

@@ -50,6 +50,7 @@
 > - señales y audio (archivo o micrófono): ventanas, fuga, resolución, aliasing y espectrograma;
 > - convolución continua y discreta, y el teorema de convolución verificado;
 > - el principio de incertidumbre medido por dos caminos;
+> - programas propios en Python, ejecutados en el navegador;
 > - calor, ondas y Laplace por diferencias finitas frente a la solución exacta (estabilidad, CFL, energía, dispersión, SOR), también en dos dimensiones, y elementos finitos en triángulos;
 > - un cuaderno de investigación exportable;
 > - una página de estudio: búsqueda en definiciones y resultados, marcadores, notas, historial, registro de errores, progreso y exportación de tus datos;
@@ -73,7 +74,7 @@ Está pensado para un estudiante de Ingeniería Matemática que ve Ecuaciones Di
 | **Laboratorios** | 34 interactivos (8 en 3D, uno con sonido), más la portada animada |
 | **Ejercicios** | 49, graduados en tres niveles, con pista y solución, en 7 bloques |
 | **Bibliografía** | 29 obras con capítulo y sección exactos para cada tema |
-| **Dependencias** | Sólo KaTeX (fórmulas), desde jsDelivr. Las fuentes (STIX Two Text e IBM Plex Sans, licencia SIL OFL) están en `assets/fonts`. El 3D, la FFT y los integradores son código propio |
+| **Dependencias** | KaTeX (fórmulas), desde jsDelivr. El laboratorio de Python descarga Pyodide de ahí mismo, sólo al ejecutar el primer programa. Las fuentes (STIX Two Text e IBM Plex Sans, licencia SIL OFL) están en `assets/fonts`. El 3D, la FFT y los integradores son código propio |
 | **Funciona en** | Computador y celular, modo claro y oscuro |
 
 ---
