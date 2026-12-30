@@ -55,7 +55,7 @@ Detalle de los puntos 1 a 12 en `EDITORIAL_FASE1_AUDITORIA.md`; del 13 en adelan
   - [ ] 10d. Comillas, coma decimal e impresión en el laboratorio (`lab-src/src`).
 - [ ] 11. Fuentes externas: separar «ficha comprobada» de «contenido leído»; DOI sólo si lo da un registro.
   - [x] 11a. `EXTERNAL_RECORDS` en `catalog.ts`, con enlace en el laboratorio, `.bib` y notas, y prueba. 10 de 26 comprobadas; páginas de Talbot completadas (97–120).
-  - [ ] 11b. Faltan 16: mercer, nitsche, gaver, stehfest, abateWhitt, brennerScott, folland, kreyszigFA, mallat (sin año ni edición), paleyWiener, coddington, kolmogorov (las fuentes no coinciden en la página final: 1328 o 1329) y las cuatro de arXiv. Crossref se lee con WebFetch (`api.crossref.org/works?query.bibliographic=…`), de una en una porque limita las visitas; comprobar que el registro devuelto es el pedido, porque a veces llega otro.
+  - [ ] 11b. (TOMADO 11:37 por otra sesión: pasar al 12) Faltan 16: mercer, nitsche, gaver, stehfest, abateWhitt, brennerScott, folland, kreyszigFA, mallat (sin año ni edición), paleyWiener, coddington, kolmogorov (las fuentes no coinciden en la página final: 1328 o 1329) y las cuatro de arXiv. Crossref se lee con WebFetch (`api.crossref.org/works?query.bibliographic=…`), de una en una porque limita las visitas; comprobar que el registro devuelto es el pedido, porque a veces llega otro.
 - [ ] 12. Separar `seccion` y `resultado` en las referencias.
 - [ ] 13. Eje E: accesibilidad (MathML, teclado, lector de pantalla).
 - [ ] 14. Eje A: comprobar la CI de Lean y exportar a leanblueprint.
