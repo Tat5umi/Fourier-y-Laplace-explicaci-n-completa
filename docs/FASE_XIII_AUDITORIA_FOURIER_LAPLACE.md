@@ -226,3 +226,14 @@ Queda pendiente de aprobación; no se ha tocado código.
 | E | H6: rótulo en «Plano complejo», o resultados de la bilateral si se aprueba ampliar | `PlanoComplejo.tsx` | prueba en el navegador |
 
 Cada fase terminará con los recuentos actualizados, los tests, la mutación, el recorrido en el navegador y un informe de siete puntos, como en las fases anteriores.
+
+---
+
+## Registro de correcciones (aprobadas el 29 de diciembre de 2026)
+
+### Fase A · H1, H4, H11, H12 (sin cambiar enunciados)
+
+- **H1.** Lema nuevo `tf-integral-gauss`: $\int e^{-\pi x^2}=1$ con el cambio $y=xt$ en una variable (teorema fundamental y regla de la cadena en $[0,R]$, convergencia monótona) y Tonelli, sin coordenadas polares. `tf-gauss` lo usa. Test: ninguna justificación del currículo invoca coordenadas polares; comprobación numérica de las tres identidades del lema.
+- **H4.** `ld-semiplano`: la continuidad de $\varphi$ sale de la convergencia dominada y la «integración por partes», de Fubini en el triángulo $0\le u\le t\le T$. Ya no usa resultados de Riemann (test), y la identidad se comprueba con $g(u)=u^{-1/2}$, integrable pero sin primitiva de Riemann en $[0,T]$.
+- **H11.** `tf-inversion` cita `lp-riesz-fischer` para la subsucesión que converge c.t.p.
+- **H12.** `lt-ideal` calcula $h$ como transformada inversa en $L^2$ (`pl-unitario`), no con la inversión en $L^1$.
