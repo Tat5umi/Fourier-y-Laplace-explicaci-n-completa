@@ -11994,7 +11994,7 @@
    "level": "intermedio",
    "access": "ocr",
    "accessNote": "PDF escaneado: el índice se leyó por OCR (secciones verificadas). De los enunciados internos sólo se leyó el teorema de Arzelà–Ascoli (pp. 272–273, con la prueba en 299–301).",
-   "pageOffset": "página impresa = página del PDF − 11",
+   "pageOffset": "no es constante: página del PDF = impresa + 12 en los caps. 1–2, + 11 en el cap. 5 y + 10 en los caps. 7–10 y el apéndice C (comprobado por muestreo)",
    "readPages": "272–273, 299–301"
   },
   "rosenlicht": {

@@ -3,7 +3,7 @@
 Memoria compartida entre sesiones. Cada sesión la lee al empezar y la actualiza en el mismo commit que su trabajo.
 
 **Rama:** `editorial/obsidian`. Sin merge a `main` hasta que el autor lo apruebe.
-**En curso:** 2026-12-30 10:14, punto 4 (tarea programada de la bóveda)
+**En curso:** libre
 
 ## Reglas
 
@@ -70,3 +70,5 @@ Detalle de los puntos 1 a 12 en `EDITORIAL_FASE1_AUDITORIA.md`; del 13 en adelan
 - 2026-12-30 (09:27): punto 8b, 732 diferenciales pasados a `\dd`; al deshacer el cambio se recupera el texto original. Revisadas en Chromium las 9 páginas y las 50 unidades (11 541 fórmulas, sin errores). El comprobador de MathJax no avisaba de macros sin expandir: corregido, y con él tres fichas de libro. Para revisar unidades en navegador, la ruta es `#/u/<id>`. Sigue el 9.
 - 2026-12-30 (09:34): punto 9 (commit «Tokens compartidos…»). Se oscurecen un poco gris, rojo, verde, naranja y ámbar del tema claro, que no llegaban a 4,5:1. Medido en Chromium en 28 vistas, claro y oscuro, a 1280 y 390 px: ningún texto HTML por debajo de 4,5:1 ni de 12 px, sin desbordes; quedan fuera de esa medida las fórmulas, el texto dentro de SVG y las gráficas. El mapa de la ruta tiene ahora un ancho mínimo de 1180 px y se desplaza en horizontal. Sigue el 10; para el 19: en la vista previa del Constructor, los parámetros salen en cursiva y la variable $t$ en redonda.
 - 2026-12-30 (10:15): puntos 1b y 5. El libro citado como «Data Structures and Algorithms in C» es «… in C++» (Goodrich, Tamassia y Mount). Grafo de Obsidian: 7 grupos de color añadidos. Bóveda copiada desde una sesión con acceso; la tarea programada de la bóveda sigue esperando permiso sobre las carpetas.
+- 2026-12-30 (10:21): punto 4, primera ejecución de la tarea programada con acceso a las carpetas. Boyce y Marsden confirman las citas; en Marsden, la prueba de 5.6.2 sólo cubre una implicación, y el desfase de páginas cambia a lo largo del libro (12, 11 y 10). 6 notas copiadas a la bóveda y confirmadas. Sigue el 6 [PDF].
+- Pendiente en Obsidian: los 7 grupos `tag:#fl/…` de `.obsidian/graph.json`. Los añadidos a las 10:09 desaparecieron a las 10:14, con Obsidian abierto; se volvieron a añadir a las 10:21. Quitar este pendiente sólo si siguen ahí en la ejecución siguiente.

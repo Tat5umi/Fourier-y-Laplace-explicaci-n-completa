@@ -48,7 +48,7 @@ const WORKS_DEF = {
     accessNote: 'PDF escaneado sin índice al comienzo: los capítulos y sus rangos de páginas se verificaron leyendo por OCR los encabezados de página. No se citan números de teorema.' },
   marsden: { kind: 'referencia', short: 'Marsden y Hoffman', abbr: 'Marsden–H.', authors: ['Jerrold E. Marsden', 'Michael J. Hoffman'], title: 'Análisis clásico elemental', edition: '2.ª ed.', publisher: 'Addison-Wesley Iberoamericana', year: '1998', isbn: '0-201-65369-9', note: 'original inglés: W. H. Freeman, 1993',
     checked: true, source: 'créditos del PDF (OCR)', level: 'intermedio', access: 'ocr',
-    accessNote: 'PDF escaneado: el índice se leyó por OCR (secciones verificadas). De los enunciados internos sólo se leyó el teorema de Arzelà–Ascoli (pp. 272–273, con la prueba en 299–301).', pageOffset: 'página impresa = página del PDF − 11',
+    accessNote: 'PDF escaneado: el índice se leyó por OCR (secciones verificadas). De los enunciados internos sólo se leyó el teorema de Arzelà–Ascoli (pp. 272–273, con la prueba en 299–301).', pageOffset: 'no es constante: página del PDF = impresa + 12 en los caps. 1–2, + 11 en el cap. 5 y + 10 en los caps. 7–10 y el apéndice C (comprobado por muestreo)',
     readPages: '272–273, 299–301' /* revisionXIV.ts */ },
   rosenlicht: { kind: 'referencia', short: 'Rosenlicht', abbr: 'Rosenlicht', authors: ['Maxwell Rosenlicht'], title: 'Introduction to Analysis', publisher: 'Dover', year: '1986', isbn: '0-486-65038-3', note: 'reimpresión íntegra de la edición de Scott, Foresman and Co., 1968',
     checked: true, source: 'créditos del PDF', level: 'intermedio', access: 'ocr',
