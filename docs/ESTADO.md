@@ -51,7 +51,7 @@ Detalle de los puntos 1 a 12 en `EDITORIAL_FASE1_AUDITORIA.md`; del 13 en adelan
   - [ ] 10b. Comillas «» y coma decimal en las páginas: texto, fórmulas y lecturas de los laboratorios.
   - [ ] 10c. Estilos de impresión en las páginas.
   - [ ] 10d. Comillas, coma decimal e impresión en el laboratorio (`lab-src/src`).
-- [ ] 11. Fuentes externas: estado «consultada» o «no comprobada»; DOI sólo si se verifica.
+- [ ] 11. (TOMADO 10:30 por otra sesión: pasar al 12) Fuentes externas: estado «consultada» o «no comprobada»; DOI sólo si se verifica.
 - [ ] 12. Separar `seccion` y `resultado` en las referencias.
 - [ ] 13. Eje E: accesibilidad (MathML, teclado, lector de pantalla).
 - [ ] 14. Eje A: comprobar la CI de Lean y exportar a leanblueprint.
