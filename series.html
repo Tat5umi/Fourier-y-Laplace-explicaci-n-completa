@@ -20,7 +20,7 @@
 <h2 id="epiciclos">1. Primero, verlo: epiciclos</h2>
 <p>Cada término $a_n\cos nt+b_n\sin nt$ es un vector que gira con velocidad angular $n$. Si se encadenan todos los vectores, la punta del último dibuja la función. Los antiguos astrónomos hacían esto con los planetas; Fourier demostró que es un método universal.</p>
 <div class="lab"><span class="lbl">Laboratorio 2D animado</span>
-  <canvas id="epi" class="plot-lg"></canvas>
+  <canvas id="epi" role="img" aria-label="Epiciclos: círculos encadenados cuya punta dibuja la suma parcial de la serie" class="plot-lg"></canvas>
   <div class="controls">
     <label>Función <select id="efun"><option value="sq">Onda cuadrada</option><option value="saw">Diente de sierra</option><option value="tri">Triángulo |t|</option><option value="par">Parábola t²</option></select></label>
     <label>Armónico máximo $N$ <input type="range" id="eN" min="1" max="40" step="1" value="5"><output></output></label>
@@ -84,7 +84,7 @@ En particular converge a $f(t)$ donde $f$ es continua, y al <b>punto medio del s
 <li><b>En media cuadrática</b> ($L^2$): para <i>toda</i> $f\in L^2$, $\|f-S_N\|_2\to0$. Es la convergencia «natural».</li>
 </ul>
 <div class="lab"><span class="lbl">Laboratorio 2D</span>
-  <canvas id="gib" class="plot-lg"></canvas>
+  <canvas id="gib" role="img" aria-label="La función, su suma parcial y el error; junto a los saltos se ve la sobreoscilación de Gibbs" class="plot-lg"></canvas>
   <div class="controls">
     <label>Función <select id="gfun"><option value="sq">Onda cuadrada</option><option value="saw">Diente de sierra</option><option value="tri">Triángulo |t|</option><option value="par">Parábola t²</option></select></label>
     <label>$N$ <input type="range" id="gN" min="1" max="80" step="1" value="9"><output></output></label>
@@ -124,7 +124,7 @@ $$\frac1\pi\int_{-\pi}^{\pi}|f(t)|^2\dd t=\frac{a_0^2}{2}+\sum_{n=1}^{\infty}\le
 <h2 id="cascada">6. Vista 3D: tiempo vs. frecuencia</h2>
 <p>La misma señal tiene dos descripciones. Al frente está la suma en el <b>dominio del tiempo</b>; detrás, cada armónico en su propio carril. Al fondo, las barras forman el <b>espectro</b>: rota la figura hasta mirar a lo largo del eje $t$ y verás sólo el espectro.</p>
 <div class="lab"><span class="lbl">Laboratorio 3D animado</span>
-  <canvas id="cas" class="v3d"></canvas>
+  <canvas id="cas" role="img" aria-label="Suma parcial en primer plano y, detrás, cada armónico en su carril, con las barras del espectro al fondo, en 3D" class="v3d"></canvas>
   <div class="controls">
     <label>Función <select id="cfun"><option value="sq">Onda cuadrada</option><option value="saw">Diente de sierra</option><option value="tri">Triángulo |t|</option></select></label>
     <label>Armónicos <input type="range" id="cN" min="3" max="15" step="1" value="9"><output></output></label>
@@ -140,10 +140,10 @@ $$u_t=\kappa\,u_{xx},\qquad u(0,t)=u(\pi,t)=0,\qquad u(x,0)=f(x).$$
 $$u(x,t)=\sum_{n=1}^{\infty}b_n\,e^{-\kappa n^2 t}\sin nx,\qquad b_n=\frac2\pi\int_0^\pi f(x)\sin nx\dd x .$$
 <p>El factor $e^{-\kappa n^2t}$ es la clave: <b>los armónicos altos mueren muchísimo más rápido</b> ($n=10$ decae 100 veces más rápido que $n=1$). Por eso el calor suaviza cualquier perfil, por abrupto que sea, y al final sólo queda la «joroba» $\sin x$.</p>
 <div class="lab"><span class="lbl">Laboratorio 3D + 2D animado</span>
-  <canvas id="heat3" class="v3d-sm"></canvas>
+  <canvas id="heat3" role="img" aria-label="Temperatura de la varilla en función de la posición y el tiempo, en 3D" class="v3d-sm"></canvas>
   <div class="grid2">
-    <canvas id="heatp" class="plot-sm"></canvas>
-    <canvas id="heatb" class="plot-sm"></canvas>
+    <canvas id="heatp" role="img" aria-label="Perfil inicial de temperatura y perfil en el instante actual" class="plot-sm"></canvas>
+    <canvas id="heatb" role="img" aria-label="Amplitud de cada modo en el instante actual; los modos altos se apagan antes" class="plot-sm"></canvas>
   </div>
   <div class="controls">
     <label>Perfil inicial <select id="hfun"><option value="step">Escalón</option><option value="two">Dos pulsos</option><option value="tri">Triángulo</option><option value="saw">Rampa</option></select></label>
@@ -227,7 +227,9 @@ function SN(s,N,x){let y=s.a0;for(let n=1;n<=N;n++){const a=s.a(n),b=s.b(n);if(a
       ctx.strokeStyle=alpha(c1,.28);ctx.beginPath();ctx.arc(x,y,r*R,0,7);ctx.stroke();
       ctx.strokeStyle=c1;ctx.lineWidth=1.4;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(nx,ny);ctx.stroke();ctx.lineWidth=1;x=nx;y=ny;}
     const x0=Math.min(w*0.5,cx+h*0.5);
-    hist.unshift(y);if(hist.length>w-x0)hist.pop();
+    if(st.on)hist.unshift(y);
+    else if(!hist.length)for(let i=0;i<w-x0;i++){let v=s.a0;for(let n=1;n<=N;n++)v+=s.a(n)*Math.cos(n*(th-i/60))+s.b(n)*Math.sin(n*(th-i/60));hist.push(cy-v*R);} // parado: la curva ya trazada
+    if(hist.length>w-x0)hist.pop();
     ctx.strokeStyle=ax;ctx.setLineDash([2,4]);ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x0,y);ctx.stroke();ctx.setLineDash([]);
     ctx.strokeStyle=cssv('--grid');ctx.beginPath();ctx.moveTo(x0,cy);ctx.lineTo(w,cy);ctx.stroke();
     ctx.strokeStyle=c2;ctx.lineWidth=2.2;ctx.beginPath();hist.forEach((yy,i)=>i?ctx.lineTo(x0+i,yy):ctx.moveTo(x0,yy));ctx.stroke();

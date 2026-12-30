@@ -47,8 +47,8 @@ El paso 2 es un caso de $\big(p(x)X'\big)'+q(x)X+\lambda\,w(x)X=0$ con condicion
 $$u(x,t)=\frac{f(x-ct)+f(x+ct)}{2}.$$
 <p>La forma inicial se parte en <b>dos copias</b> que viajan en sentidos opuestos. Con extremos fijos se extiende $f$ de forma impar y periódica, y las ondas se reflejan invertidas en los bordes. Es la misma solución que la serie de Fourier $\sum b_n\sin(n\pi x)\cos(n\pi ct)$, porque $\sin a\cos b=\frac12[\sin(a-b)+\sin(a+b)]$.</p>
 <div class="lab"><span class="lbl">Laboratorio 3D + 2D animado</span>
-  <canvas id="da3" class="v3d-sm"></canvas>
-  <canvas id="da2" class="plot-sm"></canvas>
+  <canvas id="da3" role="img" aria-label="Superficie en 3D de la vibración de la cuerda en función de la posición y el tiempo, con el perfil del instante actual resaltado" class="v3d-sm"></canvas>
+  <canvas id="da2" role="img" aria-label="Forma de la cuerda en el instante actual y las dos ondas viajeras que la componen" class="plot-sm"></canvas>
   <div class="controls">
     <label>Forma inicial <select id="daf"><option value="tri">Cuerda pulsada</option><option value="bump">Pulso suave</option><option value="two">Dos pulsos</option></select></label>
     <button id="daplay"></button>
@@ -60,7 +60,7 @@ $$u(x,t)=\frac{f(x-ct)+f(x+ct)}{2}.$$
 <h2 id="tanque">4. Tanque de ondas en 2D</h2>
 <p>En dos dimensiones, $u_{tt}=c^2(u_{xx}+u_{yy})$. Aquí se resuelve numéricamente con diferencias finitas: $u^{n+1}_{ij}=2u^n_{ij}-u^{n-1}_{ij}+r^2\big(u^n_{i+1,j}+u^n_{i-1,j}+u^n_{i,j+1}+u^n_{i,j-1}-4u^n_{ij}\big)$, con $r=c\Delta t/\Delta x\le\frac{1}{\sqrt2}$ (condición de estabilidad de Courant–Friedrichs–Lewy). Toca el agua para lanzar piedras, o elige un experimento.</p>
 <div class="lab"><span class="lbl">Laboratorio 2D interactivo</span>
-  <canvas id="tank" style="height:340px;cursor:crosshair"></canvas>
+  <canvas id="tank" role="img" aria-label="Tanque de agua visto desde arriba; el color es la altura de la onda" style="height:340px;cursor:crosshair"></canvas>
   <div class="controls">
     <label>Experimento <select id="tmode"><option value="drop">Lanzar piedras (toca el agua)</option><option value="two" selected>Dos fuentes: interferencia</option><option value="slit2">Doble rendija</option><option value="slit1">Una rendija: difracción</option></select></label>
     <label>Frecuencia <input type="range" id="tw" min="0.15" max="0.6" step="0.01" value="0.32"><output></output></label>
@@ -72,7 +72,7 @@ $$u(x,t)=\frac{f(x-ct)+f(x+ct)}{2}.$$
 <h2 id="placa">5. Calor en una placa: píntala y mira cómo se enfría</h2>
 <p>En una placa periódica (un toro), la transformada de Fourier 2D diagonaliza el laplaciano: cada modo $e^{i(k_xx+k_yy)}$ decae como $e^{-\kappa(k_x^2+k_y^2)t}$. La simulación hace exactamente eso en cada cuadro: FFT 2D, multiplicar, FFT inversa. Arrastra sobre la placa para calentarla.</p>
 <div class="lab" data-conv="angular"><span class="lbl">Laboratorio 2D interactivo</span>
-  <div class="grid2"><canvas id="plate" style="height:300px;cursor:crosshair"></canvas><canvas id="plateF" style="height:300px"></canvas></div>
+  <div class="grid2"><canvas id="plate" role="img" aria-label="Temperatura en la placa; el color va de frío, oscuro, a caliente, claro" style="height:300px;cursor:crosshair"></canvas><canvas id="plateF" role="img" aria-label="Espectro de la temperatura en escala logarítmica, con la frecuencia cero en el centro" style="height:300px"></canvas></div>
   <div class="controls">
     <label>Difusividad $\kappa$ <input type="range" id="pk" min="0.05" max="2" step="0.05" value="0.6"><output></output></label>
     <button id="pplay"></button><button id="pclear">Enfriar todo</button><button id="pinit">Dibujo inicial</button>
@@ -86,7 +86,7 @@ $$u(x,t)=\frac{f(x-ct)+f(x+ct)}{2}.$$
 $$u(r,\theta)=\sum_{n\in\Z}c_n\,r^{|n|}e^{in\theta}=\frac{1}{2\pi}\int_{-\pi}^{\pi}P_r(\theta-\varphi)\,g(\varphi)\dd\varphi,\qquad P_r(\theta)=\frac{1-r^2}{1-2r\cos\theta+r^2}.$$
 <p>$P_r$ es el <b>núcleo de Poisson</b>, otro «buen núcleo» como el de Fejér. Los modos altos se atenúan como $r^{|n|}$ hacia el centro, por eso el interior siempre es suave. Y en el centro, $u(0)=c_0$: el promedio del borde (propiedad del valor medio).</p>
 <div class="lab"><span class="lbl">Laboratorio 3D animado</span>
-  <canvas id="pd3" class="v3d"></canvas>
+  <canvas id="pd3" role="img" aria-label="Temperatura de equilibrio en el disco, en 3D; el borde está fijado y el centro vale el promedio del borde" class="v3d"></canvas>
   <div class="controls">
     <label>Temperatura en el borde <select id="pdg"><option value="spot" selected>Un punto caliente que gira</option><option value="cos3">cos 3θ</option><option value="half">Mitad caliente, mitad fría</option><option value="rand">Aleatoria suave</option></select></label>
   </div>
@@ -98,7 +98,7 @@ $$u(r,\theta)=\sum_{n\in\Z}c_n\,r^{|n|}e^{in\theta}=\frac{1}{2\pi}\int_{-\pi}^{\
 $$u_{mn}(r,\theta,t)=J_m(j_{mn}r)\cos(m\theta)\cos(c\,j_{mn}t).$$
 <p>Los ceros $j_{mn}$ no son múltiplos de un número fijo, así que las frecuencias no son armónicas. Por eso un tambor suena a «golpe» y no a nota afinada (los timbales se afinan con trucos que acercan algunas de estas razones a números enteros).</p>
 <div class="lab"><span class="lbl">Laboratorio 3D animado</span>
-  <canvas id="drum" class="v3d"></canvas>
+  <canvas id="drum" role="img" aria-label="Modo normal del tambor circular vibrando, en 3D" class="v3d"></canvas>
   <div class="controls">
     <label>$m$ (diámetros nodales) <input type="range" id="dm" min="0" max="4" step="1" value="1"><output></output></label>
     <label>$n$ (círculos nodales) <input type="range" id="dn" min="1" max="3" step="1" value="2"><output></output></label>
@@ -163,7 +163,7 @@ const PI=Math.PI;
   $('tclear').addEventListener('click',setup);
   const c=$('tank');onDrag(c,(x,y,tp)=>{if(tp==='up')return;drop(Math.round(x/c.clientWidth*W),Math.round(y/c.clientHeight*H),tp==='down'?1.5:0.4);});
   animate(c,dt=>{if($('tmode').value!==mode)setup();const w=+$('tw').value;
-    for(let s=0;s<3;s++){t++;
+    for(let s=0;s<(dt?3:0);s++){t++;
       if(mode==='two'){const a=Math.sin(w*t)*0.6;[[0.32,0.38],[0.32,0.62]].forEach(([fx,fy])=>{u[Math.round(fy*H)*W+Math.round(fx*W)]=a*3;});}
       if(mode==='slit2'||mode==='slit1'){const a=Math.sin(w*t)*0.8;for(let y=1;y<H-1;y++)u[y*W+14]=a;}
       for(let y=1;y<H-1;y++)for(let x=1;x<W-1;x++){const i=y*W+x;if(wall[i]){un[i]=0;continue;}

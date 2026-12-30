@@ -41,7 +41,7 @@ La relación es $\omega=2\pi\xi$, y $\hat f_\omega(\omega)=\hat f_\xi\big(\tfrac
 <h2 id="enrollar">2. La máquina de enrollar</h2>
 <p data-conv="ordinaria">Una forma de ver la definición: $f(t)e^{-2\pi i\xi t}$ <b>enrolla</b> la gráfica de $f$ alrededor del origen, dando $\xi$ vueltas por segundo. Luego la integral mide el <b>centro de masa</b> de la figura enrollada. Si $\xi$ coincide con una frecuencia presente en $f$, los «picos» de la señal caen siempre del mismo lado y el centro de masa se aleja del origen. Si no coincide, la figura queda balanceada y el centro de masa está cerca de $0$.</p>
 <div class="lab" data-conv="ordinaria"><span class="lbl">Laboratorio 2D animado</span>
-  <div class="grid2"><canvas id="wind" class="plot-lg"></canvas><div><canvas id="wsig" class="plot-sm" style="height:130px"></canvas><canvas id="wcm" class="plot-sm" style="height:170px"></canvas></div></div>
+  <div class="grid2"><canvas id="wind" role="img" aria-label="Gráfica de la señal enrollada alrededor del origen a la frecuencia elegida, con su centro de masa" class="plot-lg"></canvas><div><canvas id="wsig" role="img" aria-label="Señal original contra el tiempo" class="plot-sm" style="height:130px"></canvas><canvas id="wcm" role="img" aria-label="Parte real del centro de masa contra la frecuencia de enrollado; tiene picos en las frecuencias de la señal" class="plot-sm" style="height:170px"></canvas></div></div>
   <div class="controls">
     <label>Señal <select id="wfun"><option value="one">1 + cos(2π·3t)</option><option value="two">1 + 0,6 cos(2π·2t) + 0,4 cos(2π·5t)</option></select></label>
     <label>Frecuencia de enrollado $\xi$ <input type="range" id="wxi" min="0" max="7" step="0.01" value="1.3"><output></output></label>
@@ -53,7 +53,7 @@ La relación es $\omega=2\pi\xi$, y $\hat f_\omega(\omega)=\hat f_\xi\big(\tfrac
 
 <h2 id="pares">3. Pares de transformadas</h2>
 <div class="lab" data-conv="angular"><span class="lbl">Laboratorio 2D</span>
-  <div class="grid2"><canvas id="pt" class="plot"></canvas><canvas id="pw" class="plot"></canvas></div>
+  <div class="grid2"><canvas id="pt" role="img" aria-label="La función elegida contra el tiempo" class="plot"></canvas><canvas id="pw" role="img" aria-label="Su transformada contra la frecuencia angular: parte real, parte imaginaria y módulo" class="plot"></canvas></div>
   <div class="controls">
     <label>$f(t)$ <select id="pfun">
       <option value="rect">Pulso rectangular</option><option value="gauss" selected>Gaussiana</option><option value="lap">e^(−|t|/a)</option><option value="one">e^(−t/a)·u(t)</option><option value="tri">Triángulo</option></select></label>
@@ -99,7 +99,7 @@ La relación es $\omega=2\pi\xi$, y $\hat f_\omega(\omega)=\hat f_\xi\big(\tfrac
 <h3>El desplazamiento en 3D</h3>
 <p data-conv="angular">Retrasar una señal no cambia $|\hat f|$, sólo la <b>fase</b>: multiplica por $e^{-i\omega t_0}$, que hace girar cada frecuencia un ángulo proporcional a $\omega$. Si se grafica $\hat f$ como curva en el espacio $(\omega,\Real,\Imag)$, la función sinc plana se <b>retuerce en una hélice</b>. La sombra en el suelo es $|\hat f|$, que no cambia.</p>
 <div class="lab" data-conv="angular"><span class="lbl">Laboratorio 3D animado</span>
-  <canvas id="shift3" class="v3d"></canvas>
+  <canvas id="shift3" role="img" aria-label="Transformada de la función desplazada como curva en 3D: frecuencia, parte real y parte imaginaria; el retraso la retuerce en hélice" class="v3d"></canvas>
   <div class="controls">
     <label>Retraso $t_0$ <input type="range" id="st0" min="-2" max="2" step="0.01" value="0.8"><output></output></label>
     <button id="splay"></button>
@@ -126,7 +126,7 @@ $$(f*g)(t)=\int_{-\infty}^{\infty}f(\tau)\,g(t-\tau)\dd\tau .$$
 Se refleja $g$, se desliza una distancia $t$, se multiplica por $f$ y se integra.
 </div>
 <div class="lab"><span class="lbl">Laboratorio 2D animado</span>
-  <canvas id="cv1" class="plot"></canvas><canvas id="cv2" class="plot-sm"></canvas>
+  <canvas id="cv1" role="img" aria-label="La función f, la función g reflejada y desplazada, y el área de su producto" class="plot"></canvas><canvas id="cv2" role="img" aria-label="Convolución de f y g contra el desplazamiento, trazada hasta el valor actual" class="plot-sm"></canvas>
   <div class="controls">
     <label>$g$ <select id="cvg"><option value="rect">Pulso rectangular</option><option value="exp" selected>3e^(−3t)·u(t) (circuito RC)</option><option value="tri">Triángulo</option></select></label>
     <button id="cvplay"></button>
@@ -160,7 +160,7 @@ $$f(t)=\sum_{n\in\Z}f\!\left(\tfrac{n}{f_s}\right)\sinc\!\big(\pi(f_s t-n)\big).
 </div>
 <p>Muestrear equivale a multiplicar por un peine, así que en frecuencia el espectro se <b>replica</b> cada $f_s$. Si $f_s&lt;2B$, las réplicas se solapan y una frecuencia alta se disfraza de una baja: eso es el <b>aliasing</b>. Es el efecto de las ruedas que parecen girar al revés en los videos.</p>
 <div class="lab"><span class="lbl">Laboratorio 2D</span>
-  <canvas id="al1" class="plot"></canvas><canvas id="al2" class="plot-sm"></canvas>
+  <canvas id="al1" role="img" aria-label="Señal original, sus muestras y la señal de baja frecuencia que pasa por las mismas muestras" class="plot"></canvas><canvas id="al2" role="img" aria-label="Espectro de la señal muestreada: réplicas cada frecuencia de muestreo y la banda de Nyquist" class="plot-sm"></canvas>
   <div class="controls">
     <label>Frecuencia de la señal $f$ (Hz) <input type="range" id="alf" min="0.5" max="20" step="0.1" value="7"><output></output></label>
     <label>Frecuencia de muestreo $f_s$ (Hz) <input type="range" id="alfs" min="3" max="40" step="0.5" value="10"><output></output></label>
@@ -177,7 +177,7 @@ Es un cambio de base ortogonal en $\C^N$: la matriz $\frac{1}{\sqrt N}\big(e^{-2
 </div>
 <p data-conv="dft">Calcularla directamente cuesta $N^2$ multiplicaciones. La <b>FFT</b> (Cooley–Tukey) separa índices pares e impares, $X_k=E_k+e^{-2\pi ik/N}O_k$, y repite de forma recursiva: $O(N\log_2N)$. Con $N=10^6$ son unas 20 millones de operaciones en vez de un billón.</p>
 <div class="lab"><span class="lbl">Laboratorio: filtrar ruido con la FFT</span>
-  <canvas id="ff1" class="plot"></canvas><canvas id="ff2" class="plot-sm"></canvas>
+  <canvas id="ff1" role="img" aria-label="Señal con ruido, señal limpia y señal filtrada contra el tiempo" class="plot"></canvas><canvas id="ff2" role="img" aria-label="Espectro de la señal con ruido, con la frecuencia de corte marcada" class="plot-sm"></canvas>
   <div class="controls">
     <label>Segunda frecuencia (Hz) <input type="range" id="ff_f2" min="8" max="60" step="1" value="23"><output></output></label>
     <label>Ruido $\sigma$ <input type="range" id="ff_n" min="0" max="2" step="0.05" value="0.8"><output></output></label>
@@ -193,7 +193,7 @@ Es un cambio de base ortogonal en $\C^N$: la matriz $\frac{1}{\sqrt N}\big(e^{-2
 <p class="note">La superficie muestra $20\log_{10}|S|$ normalizado (rango de 50 dB), sin suavizar: las aristas son las casillas reales de la FFT. Para mirar datos propios (CSV o audio) usa el <a href="lab/index.html#/senales">laboratorio de señales</a>.</p>
 <p>Por la incertidumbre, una ventana corta localiza bien en el tiempo pero mal en frecuencia, y al revés. Las <b>wavelets</b> resuelven parte de este dilema usando ventanas de ancho variable.</p>
 <div class="lab"><span class="lbl">Laboratorio 3D</span>
-  <canvas id="spec3" class="v3d"></canvas>
+  <canvas id="spec3" role="img" aria-label="Espectrograma en 3D: tiempo, frecuencia y nivel en decibelios" class="v3d"></canvas>
   <div class="controls">
     <label>Señal <select id="spfun"><option value="chirp">Chirp (barrido 100 → 700 Hz)</option><option value="notes">Do – Mi – Sol y luego el acorde</option><option value="click">Tono de 300 Hz + un golpe</option></select></label>
     <label>Ventana <select id="spwin"><option value="64">64 muestras (corta)</option><option value="256" selected>256 muestras</option><option value="512">512 muestras (larga)</option></select></label>

@@ -22,8 +22,8 @@
 $$H(s)=\frac{V(s)}{V_{in}(s)}=\frac{1}{LCs^2+RCs+1}.$$
 <p>Evaluada en $s=i\omega$, $|H(i\omega)|$ dice cuánto se amplifica cada frecuencia (es la parte de Fourier) y los polos de $H$ dicen cómo es el transitorio (la parte de Laplace). Aquí $L=C=1$, así que la frecuencia natural es $\omega_n=1$.</p>
 <div class="lab"><span class="lbl">Laboratorio animado</span>
-  <div class="grid2"><canvas id="rlcS" class="plot"></canvas><canvas id="rlcB" class="plot"></canvas></div>
-  <canvas id="rlcT" class="plot"></canvas>
+  <div class="grid2"><canvas id="rlcS" role="img" aria-label="Esquema del circuito RLC en serie: fuente, resistencia, bobina y capacitor, con la corriente circulando" class="plot"></canvas><canvas id="rlcB" role="img" aria-label="Diagrama de Bode: ganancia en decibelios contra el logaritmo de la frecuencia, con la frecuencia de entrada marcada" class="plot"></canvas></div>
+  <canvas id="rlcT" role="img" aria-label="Voltaje de entrada y voltaje del capacitor contra el tiempo" class="plot"></canvas>
   <div class="controls">
     <label>Entrada <select id="rin"><option value="sin">Seno</option><option value="sq">Onda cuadrada</option></select></label>
     <label>$\omega_{in}$ <input type="range" id="rw" min="0.2" max="3" step="0.02" value="0.9"><output></output></label>
@@ -40,7 +40,7 @@ $$H(s)=\frac{V(s)}{V_{in}(s)}=\frac{1}{LCs^2+RCs+1}.$$
 $$1+KG(s)=0\iff s^3+4s^2+3s+K=0 .$$
 <p>Al subir $K$ el sistema responde más rápido, pero los polos se mueven hacia la derecha. El criterio de Routh–Hurwitz da que el sistema es estable si y sólo si $0&lt;K&lt;12$.</p>
 <div class="lab"><span class="lbl">Laboratorio 2D</span>
-  <div class="grid2"><canvas id="rl" class="splane"></canvas><canvas id="rls" class="splane"></canvas></div>
+  <div class="grid2"><canvas id="rl" role="img" aria-label="Plano s con el lugar de las raíces: las ramas que recorren los polos al crecer la ganancia y los polos actuales" class="splane"></canvas><canvas id="rls" role="img" aria-label="Respuesta del sistema realimentado a un escalón, contra el tiempo, con el valor final 1 de referencia" class="splane"></canvas></div>
   <div class="controls">
     <label>Ganancia $K$ <input type="range" id="rk" min="0.1" max="16" step="0.1" value="2"><output></output></label>
     <button id="rkplay">▶ Animar K</button>
@@ -54,7 +54,7 @@ $$1+KG(s)=0\iff s^3+4s^2+3s+K=0 .$$
 $$u(x,y,t)=\sum_{m,n\ge1}a_{mn}\sin(m\pi x)\sin(n\pi y)\cos(\omega_{mn}t),\qquad \omega_{mn}=c\pi\sqrt{m^2+n^2}.$$
 <p>Cada <b>modo normal</b> vibra con su propia frecuencia. A diferencia de una cuerda, las frecuencias $\sqrt{m^2+n^2}$ no son múltiplos enteros de la fundamental: por eso un tambor no suena «afinado» como una guitarra.</p>
 <div class="lab"><span class="lbl">Laboratorio 3D animado</span>
-  <canvas id="mem" class="v3d"></canvas>
+  <canvas id="mem" role="img" aria-label="Membrana cuadrada vibrando, en 3D; la altura es el desplazamiento" class="v3d"></canvas>
   <div class="controls">
     <label>Vibración <select id="mmode"><option value="11">Modo (1,1)</option><option value="21">Modo (2,1)</option><option value="22">Modo (2,2)</option><option value="31">Modo (3,1)</option><option value="hit" selected>Golpe descentrado (mezcla de modos)</option></select></label>
     <label>Velocidad <input type="range" id="mspd" min="0.1" max="1.5" step="0.05" value="0.5"><output></output></label>
@@ -67,7 +67,7 @@ $$u(x,y,t)=\sum_{m,n\ge1}a_{mn}\sin(m\pi x)\sin(n\pi y)\cos(\omega_{mn}t),\qquad
 $$u(x,t)=\big(f*G_t\big)(x),\qquad G_t(x)=\frac{1}{\sqrt{4\pi\kappa t}}e^{-x^2/4\kappa t}.$$
 <p>El calor <b>promedia con una campana gaussiana</b> que se ensancha como $\sqrt t$. La ecuación de Black–Scholes para el precio de una opción se reduce a esta misma ecuación con un cambio de variables ($x=\ln S$ más ajustes de tasa), y por eso su solución contiene la función de distribución normal.</p>
 <div class="lab" data-conv="angular"><span class="lbl">Laboratorio 2D animado</span>
-  <div class="grid2"><canvas id="hx" class="plot"></canvas><canvas id="hw" class="plot"></canvas></div>
+  <div class="grid2"><canvas id="hx" role="img" aria-label="Temperatura contra la posición: el perfil inicial y el perfil actual, que se ensancha y se suaviza" class="plot"></canvas><canvas id="hw" role="img" aria-label="Módulo del espectro de la temperatura contra la frecuencia; las frecuencias altas se apagan primero" class="plot"></canvas></div>
   <div class="controls"><label>Perfil inicial <select id="hf"><option value="rect">Barra caliente</option><option value="two">Dos fuentes</option><option value="spike">Muy concentrado</option></select></label><button id="hplay"></button></div>
   <div class="legend"><span style="--k:var(--c2)">$u(x,t)$</span><span style="--k:var(--axis)">$f(x)$</span><span style="--k:var(--c1)">$|\hat u(\omega,t)|=|\hat f(\omega)|e^{-\kappa\omega^2t}$</span></div>
 </div>
@@ -75,7 +75,7 @@ $$u(x,t)=\big(f*G_t\big)(x),\qquad G_t(x)=\frac{1}{\sqrt{4\pi\kappa t}}e^{-x^2/4
 <h2 id="compresion">5. Compresión: JPEG y MP3</h2>
 <p>Las imágenes y sonidos naturales concentran casi toda su energía en pocas frecuencias (por Parseval, energía en el tiempo = energía en frecuencia). Comprimir consiste en <b>guardar sólo los coeficientes grandes</b>. JPEG usa la transformada coseno discreta en bloques de $8\times8$; MP3 usa una variante (MDCT) más un modelo de qué frecuencias no oye el oído.</p>
 <div class="lab"><span class="lbl">Laboratorio: compresión con la FFT 2D</span>
-  <div class="grid3"><canvas id="imO" style="height:200px;image-rendering:pixelated"></canvas><canvas id="imF" style="height:200px;image-rendering:pixelated"></canvas><canvas id="imR" style="height:200px;image-rendering:pixelated"></canvas></div>
+  <div class="grid3"><canvas id="imO" role="img" aria-label="Imagen original" style="height:200px;image-rendering:pixelated"></canvas><canvas id="imF" role="img" aria-label="Espectro de la imagen en escala logarítmica, con la frecuencia cero en el centro y en blanco los coeficientes conservados" style="height:200px;image-rendering:pixelated"></canvas><canvas id="imR" role="img" aria-label="Imagen reconstruida con los coeficientes conservados" style="height:200px;image-rendering:pixelated"></canvas></div>
   <div class="controls">
     <label>Coeficientes conservados <input type="range" id="imk" min="0.2" max="30" step="0.1" value="5"><output></output></label>
     <label>Imagen <select id="imsrc"><option value="txt">Texto y formas</option><option value="smooth">Paisaje suave</option></select></label>
@@ -89,7 +89,7 @@ $$u(x,t)=\big(f*G_t\big)(x),\qquad G_t(x)=\frac{1}{\sqrt{4\pi\kappa t}}e^{-x^2/4
 <div data-conv="angular">$$\varphi_{(S_n-n\mu)/\sigma\sqrt n}(\omega)=\left(1-\frac{\omega^2}{2n}+o\!\left(\tfrac1n\right)\right)^n\longrightarrow e^{-\omega^2/2},$$</div>
 <p>que es la función característica de la normal estándar. Esta es la demostración clásica del TCL (vía el teorema de continuidad de Lévy).</p>
 <div class="lab"><span class="lbl">Laboratorio 2D</span>
-  <div class="grid2"><canvas id="cltD" class="plot"></canvas><canvas id="cltF" class="plot"></canvas></div>
+  <div class="grid2"><canvas id="cltD" role="img" aria-label="Densidad de la suma estandarizada, comparada con la normal estándar" class="plot"></canvas><canvas id="cltF" role="img" aria-label="Módulo de la función característica de la suma estandarizada, comparado con el de la normal" class="plot"></canvas></div>
   <div class="controls">
     <label>Distribución <select id="cd"><option value="u">Uniforme</option><option value="e">Exponencial</option><option value="b">Bimodal</option></select></label>
     <label>$n$ <input type="range" id="cn" min="1" max="30" step="1" value="1"><output></output></label>
@@ -101,7 +101,7 @@ $$u(x,t)=\big(f*G_t\big)(x),\qquad G_t(x)=\frac{1}{\sqrt{4\pi\kappa t}}e^{-x^2/4
 <h2 id="cuantica">7. Mecánica cuántica: el paquete de ondas</h2>
 <p data-conv="angular">Para una partícula libre ($\hbar=m=1$), la ecuación de Schrödinger $i\psi_t=-\frac12\psi_{xx}$ en Fourier es $\hat\psi(k,t)=\hat\psi(k,0)e^{-ik^2t/2}$: <b>cada frecuencia sólo rota su fase</b>, a una velocidad que depende de $k$. Por eso el paquete avanza y a la vez se dispersa. Se resuelve exactamente con una FFT y una FFT inversa por cuadro.</p>
 <div class="lab"><span class="lbl">Laboratorio 2D animado</span>
-  <canvas id="qm" class="plot-lg"></canvas>
+  <canvas id="qm" role="img" aria-label="Paquete de ondas: parte real y densidad de probabilidad contra la posición; avanza y se dispersa" class="plot-lg"></canvas>
   <div class="controls">
     <label>Ancho inicial $\sigma_0$ <input type="range" id="qs" min="0.4" max="3" step="0.1" value="1"><output></output></label>
     <label>Momento $k_0$ <input type="range" id="qk" min="0" max="6" step="0.1" value="3"><output></output></label>
@@ -119,8 +119,8 @@ $$u(x,t)=\sum_{n\ge1}b_n\sin\frac{n\pi x}{L}\cos\frac{n\pi ct}{L},\qquad f_n=\fr
 $$b_n=\frac{2hL^2}{\pi^2n^2\,p(L-p)}\sin\frac{n\pi p}{L}.$$
 <p>Los armónicos con $\sin(n\pi p/L)=0$ <b>desaparecen</b>: pulsando en $L/3$ no hay armónicos $3,6,9,\dots$. Pulsar cerca del puente da muchos armónicos altos (sonido brillante); pulsar en el centro, pocos (sonido dulce). Eso es el <b>timbre</b>: la forma del espectro.</p>
 <div class="lab"><span class="lbl">Laboratorio animado con sonido</span>
-  <canvas id="gtr" class="plot" style="height:200px"></canvas>
-  <canvas id="gtrS" class="plot-sm"></canvas>
+  <canvas id="gtr" role="img" aria-label="Forma de la cuerda pulsada en movimiento, con el triángulo inicial de referencia" class="plot" style="height:200px"></canvas>
+  <canvas id="gtrS" role="img" aria-label="Amplitud de los armónicos 1 a 20 de la cuerda" class="plot-sm"></canvas>
   <div class="controls">
     <label>Punto de pulsación $p/L$ <input type="range" id="gp" min="0.05" max="0.5" step="0.005" value="0.2"><output></output></label>
     <button id="gplay"></button>
@@ -135,7 +135,7 @@ $$b_n=\frac{2hL^2}{\pi^2n^2\,p(L-p)}\sin\frac{n\pi p}{L}.$$
 $$V_R=RI,\qquad V_L=i\omega L\,I,\qquad V_C=\frac{I}{i\omega C},\qquad Z=R+i\left(\omega L-\frac{1}{\omega C}\right).$$
 <p>Es exactamente la idea de Fourier aplicada a una sola frecuencia. En resonancia, $\omega_0=1/\sqrt{LC}$, los fasores de $L$ y $C$ se cancelan y la impedancia es mínima: $Z=R$.</p>
 <div class="lab"><span class="lbl">Laboratorio 2D animado</span>
-  <div class="grid2"><canvas id="ph" class="splane" style="height:320px"></canvas><canvas id="phT" class="splane" style="height:320px"></canvas></div>
+  <div class="grid2"><canvas id="ph" role="img" aria-label="Fasores de los voltajes de R, L y C y su suma, girando en el plano complejo" class="splane" style="height:320px"></canvas><canvas id="phT" role="img" aria-label="Voltajes de R, L y C y voltaje total contra el tiempo" class="splane" style="height:320px"></canvas></div>
   <div class="controls">
     <label>$\omega$ <input type="range" id="pw" min="0.3" max="2.5" step="0.01" value="0.7"><output></output></label>
     <label>$R$ <input type="range" id="pR" min="0.2" max="2" step="0.05" value="0.6"><output></output></label>
@@ -149,7 +149,7 @@ $$V_R=RI,\qquad V_L=i\omega L\,I,\qquad V_C=\frac{I}{i\omega C},\qquad Z=R+i\lef
 <div data-conv="ordinaria">$$s(t)=\big(1+\mu\,m(t)\big)\cos(2\pi f_ct)\quad\Longrightarrow\quad \hat s=\tfrac12\big[\hat M_1(f-f_c)+\hat M_1(f+f_c)\big],\quad M_1=1+\mu m .$$</div>
 <p>Por la propiedad de modulación, el espectro del audio se <b>copia</b> alrededor de $\pm f_c$. Cada emisora usa un $f_c$ distinto y sus espectros no se pisan (multiplexación por división de frecuencia). Para recuperar el audio se vuelve a multiplicar por la portadora y se filtran las altas frecuencias.</p>
 <div class="lab" data-conv="ordinaria"><span class="lbl">Laboratorio 2D</span>
-  <canvas id="amT" class="plot"></canvas><canvas id="amF" class="plot-sm"></canvas>
+  <canvas id="amT" role="img" aria-label="Señal de AM y su envolvente contra el tiempo; con la casilla marcada, también el audio recuperado" class="plot"></canvas><canvas id="amF" role="img" aria-label="Espectro de la señal de AM: la portadora con las bandas laterales del audio a cada lado" class="plot-sm"></canvas>
   <div class="controls">
     <label>Portadora $f_c$ (Hz) <input type="range" id="afc" min="20" max="90" step="1" value="45"><output></output></label>
     <label>Índice $\mu$ <input type="range" id="amu" min="0.1" max="1" step="0.05" value="0.7"><output></output></label>
@@ -161,7 +161,7 @@ $$V_R=RI,\qquad V_L=i\omega L\,I,\qquad V_C=\frac{I}{i\omega C},\qquad Z=R+i\lef
 <h2 id="radar">11. Radar y sonar: encontrar un eco con correlación</h2>
 <p data-conv="ambas">Un radar emite un pulso $p(t)$ y recibe un eco débil, retrasado y con ruido: $r(t)=a\,p(t-d)+\text{ruido}$. Para encontrar $d$ se calcula la <b>correlación cruzada</b> $c(\tau)=\int r(t)\,p(t-\tau)\dd t$, que tiene un pico en $\tau=d$. En frecuencia es un producto, $\hat c=\hat r\,\overline{\hat p}$, así que se calcula con dos FFT y una FFT inversa. Es el <b>filtro acoplado</b>: la mejor forma de detectar una señal conocida en ruido blanco.</p>
 <div class="lab"><span class="lbl">Laboratorio 2D</span>
-  <canvas id="rdR" class="plot"></canvas><canvas id="rdC" class="plot-sm"></canvas>
+  <canvas id="rdR" role="img" aria-label="Señal recibida, con ruido, y el eco escondido en ella" class="plot"></canvas><canvas id="rdC" role="img" aria-label="Correlación de la señal recibida con el pulso contra el retraso; el pico señala el eco" class="plot-sm"></canvas>
   <div class="controls">
     <label>Retraso real $d$ <input type="range" id="rd" min="60" max="800" step="1" value="530"><output></output></label>
     <label>Ruido $\sigma$ <input type="range" id="rs" min="0" max="3" step="0.05" value="1.1"><output></output></label>
@@ -174,7 +174,7 @@ $$V_R=RI,\qquad V_L=i\omega L\,I,\qquad V_C=\frac{I}{i\omega C},\qquad Z=R+i\lef
 <p>Toma un número $\alpha$ y marca los puntos $\{\alpha\},\{2\alpha\},\{3\alpha\},\dots$ (partes fraccionarias) en $[0,1)$. Si $\alpha$ es racional, se repiten. Si es irracional, <b>llenan el intervalo de manera uniforme</b>. Weyl lo demostró con series de Fourier: basta comprobarlo para cada $e^{2\pi ik x}$, y para esas funciones la suma es geométrica:</p>
 $$\left|\frac1N\sum_{n=1}^{N}e^{2\pi ikn\alpha}\right|\le\frac{1}{N}\cdot\frac{2}{|1-e^{2\pi ik\alpha}|}\xrightarrow[N\to\infty]{}0 .$$
 <div class="lab"><span class="lbl">Laboratorio 2D animado</span>
-  <div class="grid2"><canvas id="wc" class="splane" style="height:300px"></canvas><canvas id="wh" class="splane" style="height:300px"></canvas></div>
+  <div class="grid2"><canvas id="wc" role="img" aria-label="Los puntos nα, módulo 1, sobre una circunferencia" class="splane" style="height:300px"></canvas><canvas id="wh" role="img" aria-label="Histograma de los puntos nα, módulo 1, comparado con la densidad uniforme" class="splane" style="height:300px"></canvas></div>
   <div class="controls">
     <label>$\alpha$ <select id="wa"><option value="0.41421356237">√2 − 1 (irracional)</option><option value="0.61803398875" selected>razón áurea − 1 (irracional)</option><option value="0.14159265359">π − 3 (irracional)</option><option value="0.2857142857">2/7 (racional)</option><option value="0.25">1/4 (racional)</option></select></label>
     <button id="wreset">Reiniciar</button>
@@ -187,7 +187,7 @@ $$\left|\frac1N\sum_{n=1}^{N}e^{2\pi ikn\alpha}\right|\le\frac{1}{N}\cdot\frac{2
 $$W(x)=\sum_{n=0}^{\infty}a^n\cos(b^n\pi x),\qquad 0&lt;a&lt;1,\quad ab\ge1 .$$
 <p>Converge uniformemente (criterio M con $\sum a^n$), así que es continua, pero cada término agrega oscilaciones cada vez más rápidas y la gráfica es «rugosa» a toda escala: <b>autosemejante</b>, un fractal. Haz zoom y verás el mismo dibujo una y otra vez.</p>
 <div class="lab"><span class="lbl">Laboratorio 2D animado</span>
-  <canvas id="wf" class="plot-lg"></canvas>
+  <canvas id="wf" role="img" aria-label="Gráfica de la función de Weierstrass con zoom creciente" class="plot-lg"></canvas>
   <div class="controls">
     <label>$b$ <input type="range" id="wb" min="2" max="9" step="1" value="3"><output></output></label>
     <label>$a$ <input type="range" id="waa" min="0.3" max="0.9" step="0.05" value="0.6"><output></output></label>
@@ -256,7 +256,7 @@ const PI=Math.PI;
     for(let k=0;k<steps;k++){const f=(tt,yy)=>[yy[1],vin(tt)-R*yy[1]-yy[0]];
       const k1=f(t,y),k2=f(t+h/2,[y[0]+h/2*k1[0],y[1]+h/2*k1[1]]),k3=f(t+h/2,[y[0]+h/2*k2[0],y[1]+h/2*k2[1]]),k4=f(t+h,[y[0]+h*k3[0],y[1]+h*k3[1]]);
       y=[y[0]+h/6*(k1[0]+2*k2[0]+2*k3[0]+k4[0]),y[1]+h/6*(k1[1]+2*k2[1]+2*k3[1]+k4[1])];t+=h;}
-    hist.push([t,vin(t),y[0]]);while(hist.length&&hist[0][0]<t-HT)hist.shift();
+    if(dt||!hist.length)hist.push([t,vin(t),y[0]]);while(hist.length&&hist[0][0]<t-HT)hist.shift();
     // esquema
     const{ctx,w:W,h:H}=setupCanvas($('rlcS'));const x0=W*0.15,x1=W*0.85,y0=H*0.2,y1=H*0.8,fg=cssv('--fg');
     ctx.strokeStyle=fg;ctx.lineWidth=1.8;ctx.beginPath();ctx.rect(x0,y0,x1-x0,y1-y0);ctx.stroke();
@@ -438,7 +438,7 @@ function cubicRoots(a,b,c){ // raíces de s^3+a s^2+b s+c (Durand–Kerner)
     arrow([0,0],r1,cssv('--c3'));arrow(r1,r2,cssv('--c1'));arrow(r2,r3,cssv('--c4'));arrow([0,0],rot(V),cssv('--c2'),3.2);
     ctx.setLineDash([3,3]);ctx.strokeStyle=cssv('--muted');ctx.lineWidth=1;const vv=rot(V);ctx.beginPath();ctx.moveTo(cx+vv[0]*S,cy-vv[1]*S);ctx.lineTo(cx+vv[0]*S,cy);ctx.stroke();ctx.setLineDash([]);
     ctx.fillStyle=cssv('--muted');ctx.font='12px "IBM Plex Sans",system-ui';ctx.textAlign='left';ctx.fillText('fasores girando; la proyección horizontal es el voltaje real',8,14);
-    hist.push([tm,r1[0],rot(VL)[0],rot(VC)[0],vv[0]]);while(hist.length&&hist[0][0]<tm-8)hist.shift();
+    if(dt||!hist.length)hist.push([tm,r1[0],rot(VL)[0],rot(VC)[0],vv[0]]);while(hist.length&&hist[0][0]<tm-8)hist.shift();
     const t=hist.map(q=>q[0]);
     plot($('phT'),[{x:t,y:hist.map(q=>q[1]),color:cssv('--c3'),width:1.6},{x:t,y:hist.map(q=>q[2]),color:cssv('--c1'),width:1.6},{x:t,y:hist.map(q=>q[3]),color:cssv('--c4'),width:1.6},{x:t,y:hist.map(q=>q[4]),color:cssv('--c2'),width:2.8}],{xmin:Math.max(0,tm-8),xmax:Math.max(8,tm),ymin:-M,ymax:M,xlabel:'t'});
   });
@@ -479,7 +479,7 @@ bindInputs(['rd','rs'],drawRadar);lab(drawRadar);
 /* ---------- 12. Weyl ---------- */
 (function(){let N=0,key='';const bins=24;
   $('wreset').addEventListener('click',()=>{key='';});
-  animate($('wc'),dt=>{const a=+$('wa').value;if(key!==$('wa').value){key=$('wa').value;N=0;}if(N<3000)N+=Math.max(1,Math.round(N*0.02));
+  animate($('wc'),dt=>{const a=+$('wa').value;if(key!==$('wa').value){key=$('wa').value;N=0;}if(N<3000&&(dt||!N))N+=SIN_MOV?3000:Math.max(1,Math.round(N*0.02));
     const{ctx,w,h}=setupCanvas($('wc'));const cx=w/2,cy=h/2,R=Math.min(w,h)*0.38;
     ctx.strokeStyle=cssv('--axis');ctx.lineWidth=1.2;ctx.beginPath();ctx.arc(cx,cy,R,0,7);ctx.stroke();
     const H=new Array(bins).fill(0);let sr=0,si=0;

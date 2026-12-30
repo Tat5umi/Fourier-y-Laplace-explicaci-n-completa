@@ -36,12 +36,27 @@ function markConventions(){
     if(lbl)lbl.append(' ',a);else if(el.classList.contains('tablewrap'))el.prepend(a);else el.append(' ',a);
   });
 }
+/* ===== Lector de pantalla: nombre hablado de los mandos y descripción de las gráficas ===== */
+const DICHO={sigma:'sigma',omega:'omega',xi:'xi',mu:'mu',zeta:'zeta',kappa:'kappa',theta:'theta',alpha:'alfa'};
+window.texDicho=t=>t.replace(/\\([a-z]+)/gi,(_,n)=>DICHO[n]||n).replace(/_\{?(\w+)\}?/g,' sub $1').replace(/[{}\\]/g,'').replace(/\//g,' sobre ').replace(/(\w)\((\w)\)/g,'$1 de $2').trim();
+function accesible(){
+  // Una etiqueta que sólo tiene una fórmula dejaría el mando sin nombre legible. Se lee antes de componer con KaTeX.
+  document.querySelectorAll('.controls label').forEach(l=>{const m=l.querySelector('input,select');if(!m)return;
+    const t=[...l.childNodes].filter(n=>n.nodeType===3).map(n=>n.data).join(' ').replace(/\$([^$]+)\$/g,(_,x)=>texDicho(x)).replace(/\s+/g,' ').trim();
+    if(t)m.setAttribute('aria-label',t);});
+  // El valor ya lo anuncia el deslizador (aria-valuetext).
+  document.querySelectorAll('.controls output').forEach(o=>o.setAttribute('aria-hidden','true'));
+  // La lectura numérica del laboratorio completa la descripción de sus gráficas.
+  document.querySelectorAll('.lab').forEach(l=>{const r=l.querySelector('.readout[id]');if(r)l.querySelectorAll('canvas').forEach(c=>c.setAttribute('aria-describedby',r.id));});
+}
 window.LOGO=function(id){return `<svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a5ea8"/><stop offset="1" stop-color="#14213d"/></linearGradient></defs><rect width="64" height="64" rx="14" fill="url(#${id})"/><path d="M5 41 C 13 23, 21 23, 29 36 S 45 50, 59 25" fill="none" stroke="#ff7a68" stroke-width="3.2" stroke-linecap="round"/><path d="M44.5 12.5 C 41 7.5, 35 9, 34.2 17 L 29.6 47 C 28.6 55, 22.5 56.5, 19 51.5" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/><circle cx="45" cy="14.8" r="3.3" fill="#fff"/><circle cx="19" cy="49.2" r="3.3" fill="#fff"/></svg>`;};
 document.addEventListener('DOMContentLoaded',()=>{
   const here=(location.pathname.split('/').pop()||'index.html');
-  const bar=document.createElement('div');bar.className='topbar';
-  bar.innerHTML='<div class="in"><a class="brand" href="index.html" aria-label="Inicio">'+LOGO('lg-top')+'<span>Fourier y Laplace</span></a><nav class="nav">'+PAGES.map(([h,t])=>`<a href="${h}"${h===here?' class="on" aria-current="page"':''}>${t}</a>`).join('')+'</nav></div><div class="progress"></div>';
+  const bar=document.createElement('header');bar.className='topbar';
+  bar.innerHTML='<div class="in"><a class="brand" href="index.html" aria-label="Fourier y Laplace: inicio">'+LOGO('lg-top')+'<span>Fourier y Laplace</span></a><nav class="nav" aria-label="Páginas del sitio">'+PAGES.map(([h,t])=>`<a href="${h}"${h===here?' class="on" aria-current="page"':''}>${t}</a>`).join('')+'</nav></div><div class="progress"></div>';
   document.body.prepend(bar);
+  const mn=document.querySelector('main');
+  if(mn){mn.id=mn.id||'contenido';mn.tabIndex=-1;const sk=document.createElement('a');sk.className='saltar';sk.href='#'+mn.id;sk.textContent='Saltar al contenido';document.body.prepend(sk);}
   const on=bar.querySelector('.nav a.on');if(on)on.scrollIntoView({block:'nearest',inline:'center'});
   const pr=bar.querySelector('.progress');
   const upd=()=>{const h=document.documentElement.scrollHeight-innerHeight;pr.style.width=(h>0?100*scrollY/h:0)+'%';};
@@ -50,14 +65,15 @@ document.addEventListener('DOMContentLoaded',()=>{
   sig.innerHTML='<div class="in">'+LOGO('lg-sig')+'<p><b>Juan Pablo Vega Ruiz</b><br>Ingeniería Matemática, Universidad EAFIT. Medellín, Colombia.</p><div class="links"><a href="https://github.com/Tat5umi/Fourier-y-Laplace-explicaci-n-completa">Código en GitHub</a><a href="bibliografia.html">Bibliografía</a></div></div>';
   document.body.append(sig);
   const toc=document.getElementById('toc');
-  if(toc){const hs=[...document.querySelectorAll('main h2[id]')];
+  if(toc){toc.setAttribute('aria-label','En esta página');const hs=[...document.querySelectorAll('main h2[id]')];
     toc.innerHTML='<b>En esta página</b><ol>'+hs.map(h=>`<li><a href="#${h.id}">${h.innerHTML.replace(/^\d+(½)?\.\s*/,'')}</a></li>`).join('')+'</ol>';}
   const pg=document.getElementById('pager');
-  if(pg){const i=PAGES.findIndex(p=>p[0]===here);let s='';
+  if(pg){pg.setAttribute('role','navigation');pg.setAttribute('aria-label','Página anterior y siguiente');const i=PAGES.findIndex(p=>p[0]===here);let s='';
     if(i>0)s+=`<a href="${PAGES[i-1][0]}"><small>Anterior</small>${PAGES[i-1][1]}</a>`;else s+='<span></span>';
     if(i>=0&&i<PAGES.length-1)s+=`<a class="next" href="${PAGES[i+1][0]}"><small>Siguiente</small>${PAGES[i+1][1]}</a>`;
     pg.innerHTML=s;}
   markConventions();
+  accesible();
   renderMath(document.body);
   // botones "paso a paso"
   document.querySelectorAll('[data-steps]').forEach(box=>{
@@ -161,16 +177,21 @@ let __rt;window.addEventListener('resize',()=>{clearTimeout(__rt);__rt=setTimeou
 window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>LABS.forEach(f=>f()));
 function bindInputs(ids,fn){ids.forEach(i=>{const el=$(i);el.addEventListener('input',fn);el.addEventListener('change',fn);});}
 /* muestra el valor de cada slider en su <output> hermano */
-function liveOutputs(fmt={}){document.querySelectorAll('.controls input[type=range]').forEach(r=>{const o=r.parentElement.querySelector('output');if(!o)return;const f=()=>o.textContent=coma(fmt[r.id]?fmt[r.id](+r.value):r.value);r.addEventListener('input',f);f();});}
+function liveOutputs(fmt={}){document.querySelectorAll('.controls input[type=range]').forEach(r=>{const o=r.parentElement.querySelector('output');if(!o)return;const f=()=>{o.textContent=coma(fmt[r.id]?fmt[r.id](+r.value):r.value);r.setAttribute('aria-valuetext',o.textContent);};r.addEventListener('input',f);f();});}
 
 /* ===== Bucle de animación: corre sólo mientras el canvas está visible ===== */
 const ANIMS=[];
+const SIN_MOV=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 function animate(c,fn){
   ANIMS.push([c,fn]);
+  // Todo laboratorio con movimiento se puede parar: si no trae su botón, se le pone uno.
+  const zona=c.closest('.lab');let st=null;
+  if(zona&&!zona.querySelector('[data-play]')){const b=document.createElement('button');let k=zona.querySelector('.controls');
+    if(!k){k=document.createElement('div');k.className='controls';c.after(k);}k.append(b);st=playToggle(b);}
   let vis=false,id=null,last=null;
   const req=()=>{if(id===null&&vis)id=requestAnimationFrame(frame);};
   function frame(ts){id=null;if(!vis){last=null;return;}const dt=last===null?0:Math.min(.05,(ts-last)/1000);last=ts;
-    try{fn(dt);}catch(e){console.error(e);return;}req();}
+    try{fn(st&&!st.on?0:dt);}catch(e){console.error(e);return;}req();}
   new IntersectionObserver(es=>{vis=es[0].isIntersecting;if(vis)req();else last=null;},{rootMargin:'80px'}).observe(c);
 }
 /* ===== Impresión: demostraciones abiertas y gráficas redibujadas con los colores claros ===== */
@@ -189,7 +210,7 @@ window.addEventListener('afterprint',()=>{
 });
 function redibujar(){LABS.forEach(f=>f());ANIMS.forEach(([c,f])=>{if(c.clientWidth)try{f(0);}catch(e){console.error(e);}});}
 /* botón play/pausa estándar */
-function playToggle(btn,init=true){const st={on:init};const upd=()=>btn.textContent=st.on?'❚❚ Pausa':'▶ Reproducir';btn.addEventListener('click',()=>{st.on=!st.on;upd();});upd();return st;}
+function playToggle(btn,init=true){btn.dataset.play='';const st={on:init&&!SIN_MOV};const z=btn.closest('.lab');const upd=()=>{btn.textContent=st.on?'❚❚ Pausa':'▶ Reproducir';if(z)z.classList.toggle('parado',!st.on);};btn.addEventListener('click',()=>{st.on=!st.on;upd();});upd();return st;}
 
 /* ===== Motor 3D minimalista sobre canvas 2D =====
    Coordenadas del mundo normalizadas aprox. a [-1,1]^3, eje z hacia arriba.
@@ -197,6 +218,7 @@ function playToggle(btn,init=true){const st={on:init};const upd=()=>btn.textCont
 function View3D(c,o={}){
   const RM=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const v={yaw:o.yaw??-0.8,pitch:o.pitch??0.42,scale:o.scale??0.36,D:o.D??6,spin:RM?0:(o.spin??0.12),prims:[],grabbed:false};
+  const zona=c.closest('.lab');
   let drag=null;c.style.touchAction='pan-y';c.style.cursor='grab';
   c.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,t:e.pointerType};v.grabbed=true;c.style.cursor='grabbing';});
   c.addEventListener('pointermove',e=>{if(!drag)return;v.yaw+=(e.clientX-drag.x)*0.01;
@@ -204,8 +226,12 @@ function View3D(c,o={}){
   const up=()=>{drag=null;c.style.cursor='grab';};
   c.addEventListener('pointerup',up);c.addEventListener('pointercancel',up);c.addEventListener('pointerleave',up);
   c.addEventListener('dblclick',()=>{v.grabbed=false;});
+  porTeclado(c,'gráfica 3D','Flechas: girar. Inicio: volver a la vista inicial.',{
+    ArrowLeft:()=>{v.yaw-=.12;v.grabbed=true;},ArrowRight:()=>{v.yaw+=.12;v.grabbed=true;},
+    ArrowUp:()=>{v.pitch=clamp(v.pitch-.08,-1.45,1.45);v.grabbed=true;},ArrowDown:()=>{v.pitch=clamp(v.pitch+.08,-1.45,1.45);v.grabbed=true;},
+    Home:()=>{v.yaw=o.yaw??-0.8;v.pitch=o.pitch??0.42;v.grabbed=false;}});
   v.begin=function(dt=0){const r=setupCanvas(c);v.ctx=r.ctx;v.w=r.w;v.h=r.h;v.prims=[];
-    if(!v.grabbed)v.yaw+=v.spin*dt;
+    if(!v.grabbed&&!zona?.classList.contains('parado'))v.yaw+=v.spin*dt;
     const cy=Math.cos(v.yaw),sy=Math.sin(v.yaw),cp=Math.cos(v.pitch),sp=Math.sin(v.pitch),S=Math.min(v.w,v.h*1.25)*v.scale,cx=v.w/2,cyy=v.h/2+(o.dy||0);
     v.P=(x,y,z)=>{const x1=x*cy-y*sy,y1=x*sy+y*cy;const up=z*cp+y1*sp,dep=y1*cp-z*sp;const f=v.D/(v.D+dep);return[cx+S*x1*f,cyy-S*up*f,dep];};
     v.light=[-0.35,-0.55,0.76];return v;};
@@ -280,9 +306,21 @@ function besselZero(m,k){let x=0.5,c=0,prev=besselJ(m,x);while(true){const nx=x+
 /* audio: reproduce un Float32Array mono */
 let __actx=null;function playBuffer(data,sr){try{__actx=__actx||new (window.AudioContext||window.webkitAudioContext)();const b=__actx.createBuffer(1,data.length,sr);b.getChannelData(0).set(data);const s=__actx.createBufferSource();s.buffer=b;s.connect(__actx.destination);s.start();return __actx;}catch(e){console.error(e);}}
 function audioRate(){try{__actx=__actx||new (window.AudioContext||window.webkitAudioContext)();return __actx.sampleRate;}catch(e){return 44100;}}
+/* gráfica que se maneja también con el teclado: teclas = {tecla: función} */
+function porTeclado(c,tipo,ayuda,teclas){
+  c.tabIndex=0;c.setAttribute('role','application');c.setAttribute('aria-roledescription',tipo);
+  c.setAttribute('aria-label',(c.getAttribute('aria-label')||'').replace(/\.?$/,'. ')+ayuda);
+  c.addEventListener('keydown',e=>{const f=teclas[e.key];if(!f||e.ctrlKey||e.metaKey||e.altKey)return;e.preventDefault();f(e);});}
 /* arrastre con puntero sobre un canvas: cb(x,y,tipo) en coords CSS */
 function onDrag(c,cb){let down=false;c.style.touchAction='none';
   const pos=e=>{const r=c.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top];};
   c.addEventListener('pointerdown',e=>{down=true;c.setPointerCapture(e.pointerId);cb(...pos(e),'down');});
   c.addEventListener('pointermove',e=>{if(down)cb(...pos(e),'move');});
-  const up=e=>{if(down){down=false;cb(...pos(e),'up');}};c.addEventListener('pointerup',up);c.addEventListener('pointercancel',up);}
+  const up=e=>{if(down){down=false;cb(...pos(e),'up');}};c.addEventListener('pointerup',up);c.addEventListener('pointercancel',up);
+  // Con teclado: las flechas mueven un cursor y Espacio o Intro equivalen a tocar ahí.
+  let kx=.5,ky=.5,p=null;
+  const ver=()=>{if(!p){p=document.createElement('span');p.className='puntero';c.after(p);}p.hidden=false;p.style.left=c.offsetLeft+kx*c.clientWidth+'px';p.style.top=c.offsetTop+ky*c.clientHeight+'px';};
+  const mover=(dx,dy)=>()=>{kx=clamp(kx+dx,.02,.98);ky=clamp(ky+dy,.02,.98);ver();};
+  const tocar=()=>{ver();cb(kx*c.clientWidth,ky*c.clientHeight,'down');cb(kx*c.clientWidth,ky*c.clientHeight,'up');};
+  porTeclado(c,'tablero','Flechas: mover el cursor. Espacio: tocar en ese punto.',{ArrowLeft:mover(-.04,0),ArrowRight:mover(.04,0),ArrowUp:mover(0,-.04),ArrowDown:mover(0,.04),' ':tocar,Enter:tocar});
+  c.addEventListener('blur',()=>{if(p)p.hidden=true;});}

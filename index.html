@@ -18,14 +18,14 @@
     <p class="sub">Series, transformadas de Fourier, Laplace y Z con 34 laboratorios interactivos en 2D y 3D y 49 ejercicios resueltos. Todo gira alrededor de una sola función, $e^{st}$ con $s=\sigma+i\omega$: Fourier se queda con las oscilaciones puras ($\sigma=0$) y Laplace permite además que crezcan o decaigan.</p>
     <p class="byline">Hecho por <b>Juan Pablo Vega Ruiz</b>, estudiante de Ingeniería Matemática en la Universidad EAFIT.</p>
   </div>
-  <figure class="cover-art" style="margin:0"><canvas id="sigil" aria-label="Epiciclos dibujando el símbolo de la integral"></canvas><figcaption id="sigcap"></figcaption></figure>
+  <figure class="cover-art" style="margin:0"><canvas role="img" id="sigil" aria-label="Epiciclos dibujando el símbolo de la integral"></canvas><figcaption id="sigcap"></figcaption></figure>
 </header>
 
 <div class="lab">
   <span class="lbl">Laboratorio 3D</span>
-  <h3 style="margin-top:4px">La espiral $e^{st}$</h3>
+  <h2 class="titulo-lab">La espiral $e^{st}$</h2>
   <p class="note">Eje horizontal: tiempo $t$. Los otros dos ejes son la parte real y la imaginaria. Con $\sigma=0$ es una hélice perfecta (Fourier). Con $\sigma\neq0$ la hélice se abre o se cierra (Laplace). Las sombras son $\Real(e^{st})=e^{\sigma t}\cos\omega t$ (suelo) y $\Imag(e^{st})=e^{\sigma t}\sin\omega t$ (pared).</p>
-  <canvas id="hero3d" class="v3d"></canvas>
+  <canvas id="hero3d" role="img" aria-label="Curva de la exponencial compleja e^(st) en 3D, con sus sombras: la parte real en el suelo y la imaginaria en la pared" class="v3d"></canvas>
   <div class="controls">
     <label>$\sigma$ <input type="range" id="hs" min="-0.25" max="0.25" step="0.01" value="0"><output></output></label>
     <label>$\omega$ <input type="range" id="hw" min="0.5" max="3" step="0.05" value="1.5"><output></output></label>

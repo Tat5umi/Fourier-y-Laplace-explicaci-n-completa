@@ -31,7 +31,7 @@ Si $\sigma=\Real s&gt;\alpha$: $\int_0^\infty|f(t)e^{-st}|\dd t\le M\int_0^\inft
 </div></details>
 <p>El conjunto donde converge es un semiplano $\Real s&gt;\sigma_c$: la <b>región de convergencia</b> (ROC). El número $\sigma_c$ es la <b>abscisa de convergencia</b>. Funciones como $e^{t^2}$ no son de orden exponencial y no tienen transformada.</p>
 <div class="lab"><span class="lbl">Laboratorio 2D: el factor de amortiguamiento</span>
-  <div class="grid2"><canvas id="cv_a" class="plot"></canvas><canvas id="cv_b" class="plot"></canvas></div>
+  <div class="grid2"><canvas id="cv_a" role="img" aria-label="La función f y la función amortiguada por el factor exponencial, contra el tiempo" class="plot"></canvas><canvas id="cv_b" role="img" aria-label="Valor de la integral entre 0 y T contra T; si se estabiliza, la transformada existe" class="plot"></canvas></div>
   <div class="controls">
     <label>$f(t)$ <select id="cvf"><option value="exp">e^t</option><option value="t2">t²</option><option value="sin">sen 3t</option><option value="osc">e^(0,5t)·cos 4t</option></select></label>
     <label>$\sigma$ <input type="range" id="cvs" min="-1" max="3" step="0.02" value="1.5"><output></output></label>
@@ -43,8 +43,8 @@ Si $\sigma=\Real s&gt;\alpha$: $\int_0^\infty|f(t)e^{-st}|\dd t\le M\int_0^\inft
 <h2 id="superficie">2. La superficie $|F(s)|$ en 3D</h2>
 <p data-conv="angular">Como $F$ es una función de variable compleja, se puede dibujar su módulo como una <b>superficie sobre el plano $s$</b>. Los polos aparecen como «volcanes» que suben al infinito; los ceros, como pozos. La recta $\sigma=0$ (en blanco) es el eje imaginario: el corte de la superficie por esa recta es exactamente $|\hat f(\omega)|$, la <b>transformada de Fourier</b>.</p>
 <div class="lab" data-conv="angular"><span class="lbl">Laboratorio 3D animado</span>
-  <canvas id="surf" class="v3d"></canvas>
-  <canvas id="slice" class="plot-sm"></canvas>
+  <canvas id="surf" role="img" aria-label="Superficie del módulo de la transformada sobre el plano s, en 3D; sube en los polos, y en blanco está el corte por el eje imaginario" class="v3d"></canvas>
+  <canvas id="slice" role="img" aria-label="Cortes de la superficie: el módulo sobre el eje imaginario y sobre la recta vertical móvil, contra la frecuencia" class="plot-sm"></canvas>
   <div class="controls">
     <label>$f(t)$ <select id="sf">
       <option value="p1">e^(−at)  →  1/(s+a)</option>
@@ -106,7 +106,7 @@ $$y(t)=3-4e^{-t}+2e^{-2t}.$$</div>
 <div class="step"><b>Paso 6 · leer los polos.</b> Los polos de $Y$ son $0,-1,-2$. El polo en $0$ da el término constante (la respuesta forzada) y los polos en $-1,-2$ dan transitorios que decaen. Abajo se compara con una solución numérica (RK4).</div>
 <div class="stepbar"><button class="primary next-step"></button><button class="reset-step">Reiniciar</button></div>
 </div>
-<canvas id="edoplot" class="plot-sm"></canvas>
+<canvas id="edoplot" role="img" aria-label="Solución exacta de la ecuación y puntos de la solución numérica, contra el tiempo; coinciden" class="plot-sm"></canvas>
 <div class="legend"><span style="--k:var(--c1)">fórmula de Laplace</span><span style="--k:var(--c2)">RK4 (puntos)</span></div>
 
 <h2 id="impulsos">5. Escalones, pulsos e impulsos</h2>
@@ -117,8 +117,8 @@ $$y(t)=u(t-c)\,h(t-c),\qquad h(t)=\frac{e^{-\zeta t}\sin\big(\sqrt{1-\zeta^2}\,t
 El golpe equivale a darle a la masa una velocidad $1$ de repente.
 </div>
 <div class="lab"><span class="lbl">Laboratorio 2D animado: masa y resorte</span>
-  <canvas id="ms" class="plot" style="height:150px"></canvas>
-  <canvas id="msy" class="plot"></canvas>
+  <canvas id="ms" role="img" aria-label="Masa unida a un resorte, moviéndose por la fuerza elegida" class="plot" style="height:150px"></canvas>
+  <canvas id="msy" role="img" aria-label="Posición de la masa y fuerza contra el tiempo" class="plot"></canvas>
   <div class="controls">
     <label>Fuerza <select id="mf"><option value="delta">Golpe δ(t−2)</option><option value="step">Escalón u(t−2)</option><option value="pulse">Pulso u(t−2) − u(t−5)</option><option value="train">Golpes cada 2π (resonancia)</option></select></label>
     <label>Amortiguamiento $\zeta$ <input type="range" id="mz" min="0" max="1.2" step="0.02" value="0.1"><output></output></label>
@@ -130,9 +130,9 @@ El golpe equivale a darle a la masa una velocidad $1$ de repente.
 <h2 id="polos">6. Polos y respuesta en el tiempo</h2>
 <p>Una fracción parcial $\frac{1}{s-p}$ se invierte como $e^{pt}$. Por eso <b>cada polo $p=\sigma+i\omega$ aporta un término $e^{\sigma t}e^{i\omega t}$</b>: la parte real decide si crece o decae, y la parte imaginaria cuánto oscila.</p>
 <div class="lab"><span class="lbl">Laboratorio 2D: arrastra los polos</span>
-  <div class="grid2"><canvas id="pz" class="splane"></canvas><div><canvas id="pzh" class="plot-sm" style="height:175px"></canvas><canvas id="pzs" class="plot-sm" style="height:175px"></canvas></div></div>
+  <div class="grid2"><canvas id="pz" role="img" aria-label="Plano s con el par de polos conjugados; a la izquierda del eje imaginario el sistema es estable" class="splane"></canvas><div><canvas id="pzh" role="img" aria-label="Respuesta al impulso del sistema contra el tiempo" class="plot-sm" style="height:175px"></canvas><canvas id="pzs" role="img" aria-label="Respuesta al escalón del sistema contra el tiempo" class="plot-sm" style="height:175px"></canvas></div></div>
   <div class="legend"><span style="--k:var(--c2)">polos $p,\bar p$ (arrástralos)</span><span style="--k:var(--c1)">respuesta al impulso $h(t)$</span><span style="--k:var(--c4)">respuesta al escalón</span></div>
-  <div class="readout" id="pzread"></div>
+  <div class="readout" id="pzread" aria-live="polite"></div>
 </div>
 <div class="tablewrap"><table>
 <tr><th>Ubicación del polo</th><th>Término en el tiempo</th><th>Comportamiento</th></tr>
@@ -154,7 +154,7 @@ donde $\gamma$ está a la derecha de todas las singularidades de $F$. Si $F$ es 
 $$f(t)=\sum_{\text{polos }p_k}\Res\big(F(s)e^{st},\,p_k\big).$$
 </div>
 <div class="lab"><span class="lbl">Ilustración (no es un cálculo): el contorno de Bromwich</span>
-  <canvas id="brom" class="plot-lg"></canvas>
+  <canvas id="brom" role="img" aria-label="Contorno de Bromwich: una recta vertical cerrada hacia la izquierda por un arco que crece y va encerrando polos" class="plot-lg"></canvas>
   <p class="note">La recta vertical $\Real s=\gamma$ se cierra con un semicírculo de radio $R$ hacia la izquierda. Al crecer $R$, el contorno encierra todos los polos, y por el lema de Jordan la contribución del arco tiende a $0$ para $t&gt;0$. Lo que queda es la suma de los residuos. La animación sólo dibuja el contorno; para <b>calcular</b> la inversión por residuos, Talbot, Stehfest o la integral de Bromwich discretizada, y comparar sus errores, usa el <a href="lab/index.html#/verificacion">laboratorio de verificación</a>.</p>
 </div>
 <p>Ejemplo: $F(s)=\frac{1}{(s+1)(s+2)}$. Los residuos de $F e^{st}$ son $e^{-t}$ en $s=-1$ y $-e^{-2t}$ en $s=-2$, así que $f(t)=e^{-t}-e^{-2t}$. Es lo mismo que dan las fracciones parciales, que en el fondo son el cálculo de residuos.</p>
@@ -182,7 +182,7 @@ $$u(x,t)=\erfc\!\left(\frac{x}{2\sqrt{\kappa t}}\right),\qquad \erfc(z)=\frac{2}
 <div class="stepbar"><button class="primary next-step"></button><button class="reset-step">Reiniciar</button></div>
 </div>
 <div class="lab"><span class="lbl">Laboratorio 2D animado</span>
-  <canvas id="erfc" class="plot"></canvas>
+  <canvas id="erfc" role="img" aria-label="Temperatura contra la posición en el instante actual, con perfiles de instantes anteriores; el calor penetra desde el borde" class="plot"></canvas>
   <div class="controls"><label>$\kappa$ <input type="range" id="ek" min="0.2" max="3" step="0.1" value="1"><output></output></label><button id="eplay"></button></div>
   <div class="legend"><span style="--k:var(--c2)">$u(x,t)$ en el instante actual</span><span style="--k:var(--axis)">instantes anteriores</span><span style="--k:var(--c4)">frente $x=2\sqrt{\kappa t}$</span></div>
 </div>
@@ -211,7 +211,7 @@ $$u(x,t)=\erfc\!\left(\frac{x}{2\sqrt{\kappa t}}\right),\qquad \erfc(z)=\frac{2}
 
 <h2 id="fourier-vs">10. Laplace vs. Fourier</h2>
 <div class="tablewrap" data-conv="angular"><table>
-<tr><th></th><th>Fourier</th><th>Laplace (unilateral)</th></tr>
+<tr><td></td><th>Fourier</th><th>Laplace (unilateral)</th></tr>
 <tr><td>Variable</td><td>$\omega\in\R$</td><td>$s=\sigma+i\omega\in\C$</td></tr>
 <tr><td>Dominio de $f$</td><td>$\R$</td><td>$[0,\infty)$</td></tr>
 <tr><td>Requisito</td><td>$f\in L^1$ o $L^2$ (o distribución)</td><td>orden exponencial</td></tr>
@@ -332,6 +332,8 @@ lab(function(){const ts=lin(0,6,300),r=rk4((t,y)=>[y[1],6-3*y[1]-2*y[0]],[1,0],0
   c.addEventListener('pointerdown',e=>{drag=true;c.setPointerCapture(e.pointerId);pick(e);});
   c.addEventListener('pointermove',e=>{if(drag)pick(e);});
   c.addEventListener('pointerup',()=>drag=false);
+  const paso=(ds,dw)=>e=>{const k=e.shiftKey?5:1;p=[clamp(p[0]+k*ds,S0+0.1,S1-0.1),clamp(Math.abs(p[1])+k*dw,0,W1-0.1)];draw();};
+  porTeclado(c,'plano con polos','Flechas: mover los polos. Con Mayúsculas, pasos grandes.',{ArrowLeft:paso(-.1,0),ArrowRight:paso(.1,0),ArrowUp:paso(0,.1),ArrowDown:paso(0,-.1)});
   lab(draw);
 })();
 
