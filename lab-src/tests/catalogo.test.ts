@@ -2,7 +2,7 @@
 import { describe, expect, it } from 'vitest';
 import { CONCEPTS, UNITS } from '../src/curriculum';
 import { BOOKS, BOOK_IDS } from '../src/curriculum/books';
-import { CATALOG, EXTERNAL, WORKS, editionLine } from '../src/curriculum/catalog';
+import { CATALOG, EXTERNAL, EXTERNAL_RECORDS, WORKS, editionLine, externalRecord, externalUrl } from '../src/curriculum/catalog';
 import type { Ref } from '../src/curriculum/types';
 import { FICHAS } from '../tools/bibliografia/fichas';
 import { bib, paginaBibliografia, readme } from '../tools/bibliografia/render';
@@ -22,6 +22,24 @@ describe('catálogo único de bibliografía', () => {
   it('la exportación para Obsidian lleva el mismo catálogo', () => {
     expect(curriculo.catalog).toEqual(JSON.parse(JSON.stringify(CATALOG)));
     expect(curriculo.external).toEqual(EXTERNAL);
+    expect(curriculo.externalRecords).toEqual(EXTERNAL_RECORDS);
+  });
+  it('un DOI externo tiene registro, fecha y forma válida, no se repite, y el .bib separa ficha de contenido', () => {
+    const regs = Object.entries(EXTERNAL_RECORDS);
+    expect(regs.length).toBeGreaterThanOrEqual(10);
+    for (const [k, r] of regs) {
+      expect(EXTERNAL, k).toHaveProperty(k);
+      expect(r.registro && r.fecha, k).toBeTruthy();
+      expect(r.doi || r.url, k).toBeTruthy();
+      if (r.doi) expect(r.doi, k).toMatch(/^10\.\d{4,}\/\S+$/);
+      expect(externalUrl(r), k).toMatch(/^https:\/\//);
+    }
+    const dois = regs.map(([, r]) => r.doi).filter(Boolean);
+    expect(new Set(dois).size).toBe(dois.length);
+    expect(externalRecord(EXTERNAL.welch)?.doi).toBe(EXTERNAL_RECORDS.welch!.doi);
+    expect(externalRecord(EXTERNAL.folland)).toBeUndefined();
+    expect(bib().match(/contenido no leído/g)).toHaveLength(regs.length);
+    expect(bib().match(/ficha y contenido sin comprobar/g)).toHaveLength(Object.keys(EXTERNAL).length - regs.length);
   });
   it('cada obra está en una ficha y sólo en una', () => {
     expect(FICHAS.flatMap((f) => f.obras).sort()).toEqual(WORKS.map((w) => w.id).sort());

@@ -235,8 +235,13 @@ for bid, b in LIBROS.items():
 # ---------------------------------------------------------------- 05 Artículos (fuentes externas)
 for key, txt in CUR['external'].items():
     titulo = limpio(txt.split(',')[0] + ' — ' + key)
-    cuerpo = f'# {txt.split(",")[0]} ({key})\n\n{md(txt)}\n\n- **Estado:** externa, no comprobada contra el texto.\n- **DOI:** sin verificar.'
-    poner(f'05 Bibliografía/Artículos/{nombre(titulo)}.md', nota({'tipo': 'fuente externa', 'verificación': 'externa no comprobada', 'estado': 'sin DOI', 'tags': ['fl/externa']}, cuerpo))
+    r = CUR['externalRecords'].get(key)
+    if r:
+        enl = f'[{r["doi"]}](https://doi.org/{r["doi"]})' if r.get('doi') else f'no tiene en el registro; [ver la ficha]({r["url"]})'
+        ficha = f'- **Ficha:** comprobada en {r["registro"]} ({r["fecha"]}).\n- **DOI:** {enl}'
+    else: ficha = '- **Ficha:** sin comprobar.\n- **DOI:** sin verificar.'
+    cuerpo = f'# {txt.split(",")[0]} ({key})\n\n{md(txt)}\n\n{ficha}\n- **Contenido:** no leído; lo que el sitio le atribuye no está comprobado contra el texto.'
+    poner(f'05 Bibliografía/Artículos/{nombre(titulo)}.md', nota({'tipo': 'fuente externa', 'verificación': 'externa: contenido no leído', 'estado': 'ficha comprobada' if r else 'ficha sin comprobar', 'tags': ['fl/externa']}, cuerpo))
 
 # ---------------------------------------------------------------- 05 bibliografia.bib (copia de la del repo)
 NOTAS['05 Bibliografía/bibliografia.bib'] = open(os.path.join(AQUI, '..', '..', 'bibliografia.bib'), encoding='utf8').read()

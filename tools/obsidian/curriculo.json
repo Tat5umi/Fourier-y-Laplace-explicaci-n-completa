@@ -7196,7 +7196,7 @@
        "page": null,
        "verified": "externa",
        "support": "demuestra",
-       "citation": "A. Talbot, \"The accurate numerical inversion of Laplace transforms\", *IMA J. Appl. Math.* 23(1), 97, 1979"
+       "citation": "A. Talbot, \"The accurate numerical inversion of Laplace transforms\", *IMA J. Appl. Math.* 23(1), 97–120, 1979"
       },
       {
        "book": "externa",
@@ -12522,7 +12522,7 @@
   "gaver": "D. P. Gaver, \"Observing stochastic processes, and approximate transform inversion\", *Operations Research* 14(3), 444–459, 1966",
   "stehfest": "H. Stehfest, \"Algorithm 368: Numerical inversion of Laplace transforms\", *Communications of the ACM* 13(1), 47–49, 1970",
   "kuznetsov": "A. Kuznetsov, \"On the convergence of the Gaver–Stehfest algorithm\", *SIAM J. Numer. Anal.* 51(6), 2984–2998, 2013",
-  "talbot": "A. Talbot, \"The accurate numerical inversion of Laplace transforms\", *IMA J. Appl. Math.* 23(1), 97, 1979",
+  "talbot": "A. Talbot, \"The accurate numerical inversion of Laplace transforms\", *IMA J. Appl. Math.* 23(1), 97–120, 1979",
   "abateValko": "J. Abate y P. P. Valkó, \"Multi-precision Laplace transform inversion\", *Int. J. Numer. Meth. Engng.* 60, 979–993, 2004",
   "abateWhitt": "J. Abate y W. Whitt, \"A unified framework for numerically inverting Laplace transforms\", *INFORMS J. Computing* 18(4), 408–421, 2006",
   "brennerScott": "S. C. Brenner y L. R. Scott, *The Mathematical Theory of Finite Element Methods*, 3.ª ed., Springer, 2008",
@@ -12531,5 +12531,57 @@
   "wuBR": "S. Wu, \"On the Bochner–Riesz operator in ℝ³\", arXiv:2008.13043, 2020",
   "wangWu": "H. Wang y S. Wu, \"Restriction estimates using decoupling theorems and two-ends Furstenberg inequalities\", arXiv:2411.08871, 2024",
   "coddington": "E. A. Coddington y N. Levinson, *Theory of Ordinary Differential Equations*, McGraw-Hill, 1955"
+ },
+ "externalRecords": {
+  "welch": {
+   "registro": "Crossref",
+   "doi": "10.1109/TAU.1967.1161901",
+   "fecha": "2026-12-30"
+  },
+  "carleson": {
+   "registro": "Crossref",
+   "doi": "10.1007/BF02392815",
+   "fecha": "2026-12-30"
+  },
+  "riesz": {
+   "registro": "Crossref",
+   "doi": "10.1007/BF01171098",
+   "fecha": "2026-12-30"
+  },
+  "talbot": {
+   "registro": "Crossref",
+   "doi": "10.1093/imamat/23.1.97",
+   "fecha": "2026-12-30"
+  },
+  "abateValko": {
+   "registro": "Crossref",
+   "doi": "10.1002/nme.995",
+   "fecha": "2026-12-30"
+  },
+  "brezis": {
+   "registro": "Crossref",
+   "doi": "10.1007/978-0-387-70914-7",
+   "fecha": "2026-12-30"
+  },
+  "kuznetsov": {
+   "registro": "catálogo de la red de bibliotecas de Baviera (BVB)",
+   "doi": "10.1137/13091974X",
+   "fecha": "2026-12-30"
+  },
+  "daubechies": {
+   "registro": "Scholars@Duke",
+   "doi": "10.1002/cpa.3160410705",
+   "fecha": "2026-12-30"
+  },
+  "markusYamabe": {
+   "registro": "repositorio de la Universidad de Osaka",
+   "doi": "10.18910/9397",
+   "fecha": "2026-12-30"
+  },
+  "tychonoff": {
+   "registro": "Math-Net.Ru",
+   "url": "https://www.mathnet.ru/eng/sm6410",
+   "fecha": "2026-12-30"
+  }
  }
 }

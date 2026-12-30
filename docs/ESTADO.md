@@ -51,7 +51,9 @@ Detalle de los puntos 1 a 12 en `EDITORIAL_FASE1_AUDITORIA.md`; del 13 en adelan
   - [ ] 10b. Comillas «» y coma decimal en las páginas: texto, fórmulas y lecturas de los laboratorios.
   - [ ] 10c. Estilos de impresión en las páginas.
   - [ ] 10d. Comillas, coma decimal e impresión en el laboratorio (`lab-src/src`).
-- [ ] 11. (TOMADO 10:30 por otra sesión: pasar al 12) Fuentes externas: estado «consultada» o «no comprobada»; DOI sólo si se verifica.
+- [ ] 11. Fuentes externas: separar «ficha comprobada» de «contenido leído»; DOI sólo si lo da un registro.
+  - [x] 11a. `EXTERNAL_RECORDS` en `catalog.ts`, con enlace en el laboratorio, `.bib` y notas, y prueba. 10 de 26 comprobadas; páginas de Talbot completadas (97–120).
+  - [ ] 11b. Faltan 16: mercer, nitsche, gaver, stehfest, abateWhitt, brennerScott, folland, kreyszigFA, mallat (sin año ni edición), paleyWiener, coddington, kolmogorov (las fuentes no coinciden en la página final: 1328 o 1329) y las cuatro de arXiv. Crossref se lee con WebFetch (`api.crossref.org/works?query.bibliographic=…`), de una en una porque limita las visitas; comprobar que el registro devuelto es el pedido, porque a veces llega otro.
 - [ ] 12. Separar `seccion` y `resultado` en las referencias.
 - [ ] 13. Eje E: accesibilidad (MathML, teclado, lector de pantalla).
 - [ ] 14. Eje A: comprobar la CI de Lean y exportar a leanblueprint.
@@ -78,3 +80,4 @@ Detalle de los puntos 1 a 12 en `EDITORIAL_FASE1_AUDITORIA.md`; del 13 en adelan
 - 2026-12-30 (10:21): punto 4, primera ejecución de la tarea programada con acceso a las carpetas. Boyce y Marsden confirman las citas; en Marsden, la prueba de 5.6.2 sólo cubre una implicación, y el desfase de páginas cambia a lo largo del libro (12, 11 y 10). 6 notas copiadas a la bóveda y confirmadas. Sigue el 6 [PDF].
 - Pendiente en Obsidian: los 7 grupos `tag:#fl/…` de `.obsidian/graph.json`. Los añadidos a las 10:09 desaparecieron a las 10:14, con Obsidian abierto; se volvieron a añadir a las 10:21. Quitar este pendiente sólo si siguen ahí en la ejecución siguiente.
 - 2026-12-30 (10:23): punto 6, desde una sesión con acceso a los libros. Tabla de `fourier.html`, catálogo y nota de convenciones actualizados. Con esto no quedan puntos [PDF].
+- 2026-12-30 (10:40): punto 11a, desde una sesión paralela. Sigue el 11b.

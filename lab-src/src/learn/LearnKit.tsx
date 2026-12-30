@@ -7,6 +7,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { Md, Tex } from '../ui/kit';
 import { Plot, theme } from '../viz/Plot';
 import { BOOKS } from '../curriculum/books';
+import { externalRecord, externalUrl } from '../curriculum/catalog';
 import { ITEMS, UNITS } from '../curriculum';
 import { CONVENTION_LABEL, type Convention } from '../curriculum/convention';
 import type { Ref, Theorem, Exercise, Experiment, Proof } from '../curriculum/types';
@@ -50,10 +51,11 @@ export function RefList({ refs }: { refs: Ref[] }) {
   return (
     <ul className="reflist">{refs.map((r, i) => {
       const b = r.book === 'externa' ? null : BOOKS[r.book];
+      const reg = b ? undefined : externalRecord(r.citation);
       return (
         <li key={i}>
           <span className={'role r-' + r.role}>{r.role === 'principal' ? 'Principal' : r.role === 'complementaria' ? 'Complementaria' : 'Ampliación'}</span>{' '}
-          {b ? <Md as="span">{`**${b.author}**, *${b.title}*${b.edition ? `, ${b.edition}` : ''} — ${r.where}${r.page ? `, p. ${r.page}` : ''}.`}</Md> : <Md as="span">{`${r.citation} — ${r.where}.`}</Md>}{' '}
+          {b ? <Md as="span">{`**${b.author}**, *${b.title}*${b.edition ? `, ${b.edition}` : ''} — ${r.where}${r.page ? `, p. ${r.page}` : ''}.`}</Md> : <><Md as="span">{`${r.citation} — ${r.where}.`}</Md>{reg && <> <a href={externalUrl(reg)} target="_blank" rel="noreferrer">{reg.doi ? `doi:${reg.doi}` : reg.registro}</a></>}</>}{' '}
           <VerifBadge v={r.verified} />{r.support && r.support !== 'contexto' ? <span className={'support s-' + r.support} title="Qué hace la fuente con este enunciado (independiente de si se verificó en el texto)">{SUPPORT_LABEL[r.support]}</span> : null}
           <div className="refcov"><Md as="span">{r.covers}</Md></div>
           {r.difference && <div className="refdiff"><b>Diferencia con el laboratorio:</b> <Md as="span">{r.difference}</Md></div>}
