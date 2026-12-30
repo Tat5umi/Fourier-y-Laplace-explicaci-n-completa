@@ -90,3 +90,4 @@ Detalle de los puntos 1 a 12 en `EDITORIAL_FASE1_AUDITORIA.md`; del 13 en adelan
 - 2026-12-30 (11:14): 28 notas copiadas a la bóveda y confirmadas (26 fichas externas, `bibliografia.bib` y pendientes), sin rechazos. No quedan puntos [PDF].
 - 2026-12-30 (11:42): punto 11b, desde una sesión paralela. Sigue el 11c, prioritario.
 - 2026-12-30 (11:48): punto 11c, desde una sesión paralela. De paso, corregida la ficha del teorema de Kolmogórov: sus fórmulas tenían una sola barra y se leían «fin L^1(-pi,pi)». Nueva prueba `barras.test.ts` que lo impide.
+- 2026-12-30 (11:51): 31 notas copiadas a la bóveda y confirmadas (punto 11c y comillas «» de las fichas externas), sin rechazos.
