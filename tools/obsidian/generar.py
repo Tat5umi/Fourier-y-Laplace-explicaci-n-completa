@@ -267,8 +267,10 @@ Está demostrado en el laboratorio: [Las dos convenciones](''' + LAB + 'plancher
 
 ## Libros (sólo lo comprobado en el texto)
 - Stein–Shakarchi, Osgood: frecuencia ordinaria.
-- Strauss §12.3: $F(k)=\int f(x)e^{-ikx}\,\mathrm{d}x$ (falta ver el factor de la inversa).
-- Oppenheim, Brigham, Apostol, Körner, Marsden: sin verificar todavía.
+- Brigham §2.1: frecuencia ordinaria, con $j$ en vez de $i$.
+- Oppenheim §4.1 (con $j$), Strauss §12.3 (la llama $k$) y Apostol, *Análisis*, §11.19: frecuencia angular, con $\frac{1}{2\pi}$ en la inversa.
+- Marsden §10.8: frecuencia angular, pero con $\frac{1}{2\pi}$ en la **directa**: su $\hat f$ es la de las páginas dividida por $2\pi$.
+- Körner: sin comprobar; la copia no incluye la parte de transformadas.
 
 ## Inventario del laboratorio
 La marca se refiere al enunciado; si en él no aparece ninguna transformada, a su demostración.

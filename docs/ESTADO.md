@@ -37,7 +37,7 @@ Detalle de los puntos 1 a 12 en `EDITORIAL_FASE1_AUDITORIA.md`; del 13 en adelan
 - [x] 3. Test de precisión: ninguna referencia `texto` fuera de las páginas leídas declaradas.
 - [x] 4. [PDF] Boyce 383–428, 473–507 y 652–663, y Marsden 272–273 y 299–301, leídos por OCR; las citas de §7.4–7.9, §9.1–9.3 y §11.3 suben a «texto».
 - [x] 5. [PDF] Apostol, *Teoría analítica de los números*: caps. 6 y 8 comprobados en el índice.
-- [ ] 6. [PDF] Convención de Fourier de Oppenheim, Brigham, Apostol, Körner, Marsden y la inversa de Strauss.
+- [x] 6. [PDF] Convención de Fourier leída en Oppenheim, Brigham, Apostol, Marsden y Strauss, con página. Marsden usa una cuarta, con $\frac{1}{2\pi}$ en la directa: añadida a la tabla. Körner no se puede comprobar: su copia no incluye las transformadas.
 - [x] 7. Inventario y marca de convención fórmula por fórmula, enlazada con `pl-convenciones`.
   - [x] 7a. Páginas: atributo `data-conv`, etiqueta con enlace a la tabla de `fourier.html` y prueba que impide transformadas sin marca.
   - [x] 7b. Laboratorio: la misma marca en definiciones y teoremas (campo en el currículo), con `pl-convenciones` enlazado de vuelta a `fourier.html#convenciones`, y las propiedades «convención» de las notas de Obsidian a partir de ese campo.
@@ -72,3 +72,4 @@ Detalle de los puntos 1 a 12 en `EDITORIAL_FASE1_AUDITORIA.md`; del 13 en adelan
 - 2026-12-30 (10:15): puntos 1b y 5. El libro citado como «Data Structures and Algorithms in C» es «… in C++» (Goodrich, Tamassia y Mount). Grafo de Obsidian: 7 grupos de color añadidos. Bóveda copiada desde una sesión con acceso; la tarea programada de la bóveda sigue esperando permiso sobre las carpetas.
 - 2026-12-30 (10:21): punto 4, primera ejecución de la tarea programada con acceso a las carpetas. Boyce y Marsden confirman las citas; en Marsden, la prueba de 5.6.2 sólo cubre una implicación, y el desfase de páginas cambia a lo largo del libro (12, 11 y 10). 6 notas copiadas a la bóveda y confirmadas. Sigue el 6 [PDF].
 - Pendiente en Obsidian: los 7 grupos `tag:#fl/…` de `.obsidian/graph.json`. Los añadidos a las 10:09 desaparecieron a las 10:14, con Obsidian abierto; se volvieron a añadir a las 10:21. Quitar este pendiente sólo si siguen ahí en la ejecución siguiente.
+- 2026-12-30 (10:23): punto 6, desde una sesión con acceso a los libros. Tabla de `fourier.html`, catálogo y nota de convenciones actualizados. Con esto no quedan puntos [PDF].

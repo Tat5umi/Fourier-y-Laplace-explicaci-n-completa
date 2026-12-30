@@ -31,12 +31,13 @@ $$\hat f(\omega)=\Fou\{f\}(\omega)=\int_{-\infty}^{\infty}f(t)\,e^{-i\omega t}\d
 Cada libro pone el $2\pi$ en un sitio distinto. Antes de usar una tabla, verifica cuál usa:
 <div class="tablewrap"><table>
 <tr><th>Convención</th><th>Transformada</th><th>Inversa</th><th>Usada en</th></tr>
-<tr><td>Frecuencia angular $\omega$</td><td>$\int f e^{-i\omega t}\dd t$</td><td>$\frac{1}{2\pi}\int \hat f e^{i\omega t}\dd\omega$</td><td>ingeniería, EDP, este sitio</td></tr>
-<tr><td>Frecuencia ordinaria $\xi$ (Hz)</td><td>$\int f e^{-2\pi i\xi t}\dd t$</td><td>$\int \hat f e^{2\pi i\xi t}\dd\xi$</td><td>Stein y Shakarchi, Osgood, señales</td></tr>
+<tr><td>Frecuencia angular $\omega$</td><td>$\int f e^{-i\omega t}\dd t$</td><td>$\frac{1}{2\pi}\int \hat f e^{i\omega t}\dd\omega$</td><td>Oppenheim y Willsky, Strauss, Apostol; las páginas de este sitio</td></tr>
+<tr><td>Frecuencia ordinaria $\xi$ (Hz)</td><td>$\int f e^{-2\pi i\xi t}\dd t$</td><td>$\int \hat f e^{2\pi i\xi t}\dd\xi$</td><td>Stein y Shakarchi, Osgood, Brigham; el laboratorio</td></tr>
 <tr><td>Simétrica</td><td>$\frac{1}{\sqrt{2\pi}}\int f e^{-i\omega t}\dd t$</td><td>$\frac{1}{\sqrt{2\pi}}\int \hat f e^{i\omega t}\dd\omega$</td><td>física cuántica</td></tr>
+<tr><td>Angular, factor en la directa</td><td>$\frac{1}{2\pi}\int f e^{-i\omega t}\dd t$</td><td>$\int \hat f e^{i\omega t}\dd\omega$</td><td>Marsden y Hoffman (§10.8)</td></tr>
 </table></div>
 La relación es $\omega=2\pi\xi$, y $\hat f_\omega(\omega)=\hat f_\xi\big(\tfrac{\omega}{2\pi}\big)$: el paso de una a otra está <a href="lab/index.html#/u/plancherel?ver=pl-convenciones">demostrado en el laboratorio</a>. Los bloques cuyas fórmulas dependen de la convención llevan una etiqueta que dice cuál usan. En la máquina de enrollar de abajo se usan Hz porque se lee más fácil.<br>
-<b>En tus libros:</b> Stein y Shakarchi y Osgood usan la frecuencia ordinaria con $e^{-2\pi i x\xi}$, que tiene la ventaja de que no aparece ningún $2\pi$ suelto en la inversa ni en Plancherel. Strauss (§12.3) usa la angular, como este sitio, pero la llama $k$. Osgood dedica la §3.8 a traducir fórmulas entre normalizaciones. Sin verificar todavía en el texto: Oppenheim y Willsky (angular, con $j$ en vez de $i$) y Brigham (ordinaria).
+<b>En tus libros:</b> Stein y Shakarchi y Osgood usan la frecuencia ordinaria con $e^{-2\pi i x\xi}$, que tiene la ventaja de que no aparece ningún $2\pi$ suelto en la inversa ni en Plancherel. Brigham usa la misma, pero escribe $j$ en vez de $i$. Oppenheim y Willsky (§4.1), Strauss (§12.3) y Apostol (<i>Análisis</i>, §11.19) usan la angular, como estas páginas; Oppenheim escribe $j$, y Strauss llama $k$ a la frecuencia. <b>Cuidado con Marsden y Hoffman (§10.8):</b> ponen el $\frac{1}{2\pi}$ en la transformada directa, así que su $\hat f$ es la de estas páginas dividida por $2\pi$, y su Plancherel queda $\int|\hat f|^2\dd\alpha=\frac{1}{2\pi}\int|f|^2\dd x$. Osgood dedica la §3.8 a traducir fórmulas entre normalizaciones. En Körner no se pudo comprobar: la copia no incluye la parte de transformadas.
 </div>
 
 <h2 id="enrollar">2. La máquina de enrollar</h2>
