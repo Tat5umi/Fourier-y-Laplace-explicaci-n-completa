@@ -3,7 +3,7 @@
 Memoria compartida entre sesiones. Cada sesión la lee al empezar y la actualiza en el mismo commit que su trabajo.
 
 **Rama:** `editorial/obsidian`. Sin merge a `main` hasta que el autor lo apruebe.
-**En curso:** libre
+**En curso:** 2026-12-30 10:14, punto 4 (tarea programada de la bóveda)
 
 ## Reglas
 
