@@ -129,3 +129,45 @@ describe('Fase C · H3, H10: invariancia de S y Dini en la recta', () => {
     expect(steps('br-formula').some((s) => /misma prueba/.test(s.justification))).toBe(false);
   });
 });
+
+describe('Fase D · H2, H8, H13, H14', () => {
+  it('H2: Heisenberg ya no afirma una versión con hipótesis más débiles que la prueba no cubre', () => {
+    const t = T.get('pl-heisenberg')!;
+    expect(JSON.stringify(t.hypotheses)).not.toMatch(/basta/);
+    expect(t.proof!.conclusion).toMatch(/no demuestra/);
+  });
+  it('H8: las relaciones entre convenciones, con f = e^{−|t|} (F_ω f = 2/(1+ω²))', () => {
+    const Fw = (w: number) => 2 / (1 + w * w), fhat = (xi: number) => 2 / (1 + 4 * Math.PI ** 2 * xi * xi);
+    for (const w of [0, 0.7, 3]) expect(Fw(w)).toBeCloseTo(fhat(w / (2 * Math.PI)), 12);
+    // Plancherel angular: ∫ |F_ω f|² dω = 2π ∫ e^{−2|t|} dt = 2π
+    let s = 0; const h = 1e-3; for (let w = -2000; w <= 2000; w += h) s += Fw(w) ** 2 * h;
+    expect(s).toBeCloseTo(2 * Math.PI, 3);
+    // inversa con 1/(2π) en t = 0: (1/2π)∫ 2/(1+ω²) dω = 1 = f(0)
+    let q = 0; for (let w = -1e5; w <= 1e5; w += 0.05) q += Fw(w) * 0.05;
+    expect(q / (2 * Math.PI)).toBeCloseTo(1, 4);
+  });
+  it('H8: todo resultado que escribe e^{±iωt} y cita una unidad de Fourier cita también el diccionario de convenciones', () => {
+    const fourierIds = new Set(UNITS.filter((u) => ['transformada_l1', 'plancherel'].includes(u.id)).flatMap((u) => u.theorems.map((t) => t.id)));
+    const offenders = [...T.values()].filter((t) => {
+      const txt = t.statement + (t.proof?.steps ?? []).map((s) => s.claim).join(' ');
+      const angular = /e\^\{-?i\\omega/.test(txt);
+      const citesFourier = [...(t.uses ?? []), ...(t.proof?.steps ?? []).flatMap((s) => s.uses ?? [])].some((x) => fourierIds.has(x) && x !== 'pl-convenciones');
+      return angular && citesFourier && !allUses(t.id).includes('pl-convenciones') && t.id !== 'pl-convenciones';
+    }).map((t) => t.id);
+    expect(offenders).toEqual([]);
+    // el test no es vacuo: hay resultados en convención angular que citan unidades de Fourier
+    const covered = [...T.values()].filter((t) => /e\^\{-?i\\omega/.test(t.statement + (t.proof?.steps ?? []).map((s) => s.claim).join(' ')) && allUses(t.id).includes('pl-convenciones')).map((t) => t.id);
+    expect(covered.length).toBeGreaterThanOrEqual(2);
+  });
+  it('H13: lp-delta separa la notación de lo demostrado; la respuesta a pulsos cortos converge a h', () => {
+    expect(steps('lp-delta').some((s) => /^Teorema de convolución en sentido distribucional\.$/.test(s.justification))).toBe(false);
+    const hF = (t: number) => Math.exp(-t) * Math.sin(3 * t), t0 = 1.3;
+    for (const eps of [0.1, 0.01, 0.001]) {
+      let s = 0; const n = 2000; for (let i = 0; i < n; i++) s += hF(t0 - eps + (i + 0.5) * (eps / n)) * (eps / n);
+      expect(Math.abs(s / eps - hF(t0))).toBeLessThanOrEqual(3.2 * eps);   // |h′| ≤ √10 < 3,2
+    }
+  });
+  it('H14: dist-xT escribe por qué θ ∈ S', () => {
+    expect(steps('dist-xT').some((s) => (s.uses ?? []).includes('cl-derivar') && /Leibniz/.test(s.justification))).toBe(true);
+  });
+});

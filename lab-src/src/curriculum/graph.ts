@@ -152,7 +152,7 @@ export const CONCEPTS: Concept[] = [
   { id: 'argumento', title: 'Principio del argumento y Rouché', block: 'VIII', status: 'completo', prereqs: ['residuos'],
     summary: 'Contar ceros y polos con integrales; estabilidad de polinomios.',
     refs: [R('churchill', '§63 y §105', 'residuos logarítmicos, Rouché, principio del argumento'), R('apostol_am', '§16.23', 'número de ceros y polos', 'indice', 'complementaria')] },
-  { id: 'bromwich', title: 'Fórmula de inversión de Bromwich', block: 'VIII', status: 'completo', prereqs: ['residuos', 'laplace_def', 'nucleos'],
+  { id: 'bromwich', title: 'Fórmula de inversión de Bromwich', block: 'VIII', status: 'completo', prereqs: ['residuos', 'laplace_def', 'nucleos', 'plancherel'],
     summary: 'Inversión de Laplace por integral de contorno; cierre del contorno y residuos.',
     labs: [{ href: '#/verificacion', label: 'Verificación · inversión' }],
     refs: [R('churchill', '§62', 'transformadas inversas de Laplace'), R('apostol_am', '§16.26', 'fórmula de inversión por residuos'), R('schiff', 'cap. 4', 'fórmula de inversión compleja')] },
