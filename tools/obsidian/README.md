@@ -8,3 +8,14 @@
 El script sólo escribe en `Fourier y Laplace/`, nunca en `09 Mis notas/`, y en las notas existentes sólo reescribe
 lo que está entre `<!-- AUTO:INICIO -->` y `<!-- AUTO:FIN -->`. `creditos.json` es provisional: se fundirá en el
 catálogo único de la bibliografía.
+
+
+## Copiar a la bóveda desde otro equipo
+
+`FL_CASA` es la carpeta personal del computador de la bóveda; no se guarda en el repo porque es público.
+
+1. `FL_CASA=… python3 tools/obsidian/sincronizar.py cambios` lista sólo lo que cambió.
+2. Traer de la bóveda las notas listadas que ya existan, a una réplica con la misma estructura.
+3. `FL_CASA=… python3 tools/obsidian/generar.py --destino <réplica>`: conserva lo escrito fuera de los marcadores.
+4. Copiar a la bóveda sólo las notas listadas. El lienzo existente nunca se reemplaza.
+5. `sincronizar.py confirmar` y commit de `sincronizado.json`.

@@ -2,3 +2,4 @@ lab-src/node_modules/
 *.log
 .DS_Store
 formal/.lake/
+__pycache__/

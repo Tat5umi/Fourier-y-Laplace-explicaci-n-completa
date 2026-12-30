@@ -10,6 +10,7 @@ Reglas que el script hace cumplir:
 - nunca entra en «09 Mis notas/»;
 - una nota nueva se crea completa; en una nota que ya existe sólo se reescribe lo que está entre
   <!-- AUTO:INICIO --> y <!-- AUTO:FIN -->. Si la nota existe sin esos marcadores, no se toca.
+- un lienzo (.canvas) que ya existe no se toca; para regenerarlo, bórralo antes.
   (Las propiedades del encabezado sólo se escriben al crear la nota.)
 - las fórmulas se escriben con las macros del sitio ya expandidas, para MathJax.
 
@@ -17,11 +18,14 @@ Fuentes: tools/obsidian/curriculo.json (lo exporta exportar.export.ts) y tools/o
 """
 import json, os, re, sys, unicodedata
 from collections import Counter, defaultdict
+from urllib.parse import quote
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
 CUR = json.load(open(os.path.join(AQUI, 'curriculo.json'), encoding='utf8'))
 CRED = json.load(open(os.path.join(AQUI, 'creditos.json'), encoding='utf8'))
 RAIZ_CARPETA = 'Fourier y Laplace'
+# Carpeta personal del computador donde está la bóveda. No se guarda en el repo, que es público.
+CASA = os.environ.get('FL_CASA', '').rstrip('/')
 SITIO = 'https://tat5umi.github.io/Fourier-y-Laplace-explicaci-n-completa/'
 LAB = SITIO + 'lab/#/u/'
 REPO = 'https://github.com/Tat5umi/Fourier-y-Laplace-explicaci-n-completa'
@@ -181,7 +185,10 @@ for u in CUR['units']:
     for r in refs_unidad[u['id']]:
         if r['book'] != 'externa': cita_por_libro[r['book']][u['id']] += 1
 for bid, b in LIBROS.items():
-    cr = CRED.get(bid, {}); pdf = CRED['_pdf'].get(bid)
+    cr = CRED.get(bid, {}); pdf = CRED['_pdf'].get(bid); carpeta = CRED['_carpeta'].get(bid)
+    # Ruta comprobada en el computador (bytes exactos del nombre); si no, se dice que falta.
+    if carpeta and CASA: abrir = f'[abrir el PDF](file://{quote(carpeta.replace("~", CASA, 1) + "/" + pdf)}) (en `{carpeta.replace("~", CASA, 1)}`)'
+    else: abrir = f'en `{carpeta}`' if carpeta else 'sin localizar en el computador'
     datos = [f'- **Autor:** {b["author"]}', f'- **Título:** *{b["title"]}*',
              f'- **Edición:** {cr.get("edicion") or b.get("edition") or "sin verificar"}',
              f'- **Editorial:** {cr.get("editorial") or "sin verificar"}',
@@ -199,7 +206,7 @@ for bid, b in LIBROS.items():
 
 ## Acceso
 - **Tipo de acceso:** {b["access"]}. {b.get("accessNote", "")}
-- **Archivo:** `{pdf or "sin localizar"}` · ruta en tu computador: sin verificar (se completa al conectar la bóveda).
+- **Archivo:** `{pdf or "sin localizar"}` · {abrir}.
 - **Desfase entre página impresa y página del PDF:** {CRED["_desfase"].get(bid, "sin verificar")}
 
 ## Convención de Fourier
@@ -291,7 +298,7 @@ dec = '''# Decisiones
 | `\\sin` como «sen» | sí · no | pendiente |
 | Catálogo único de bibliografía | `catalog.ts` del que se generan books.ts, bibliografia.html, README, .bib y estas fichas | propuesto |
 | Propiedades de las notas | sólo al crear (actual) · que el script también las actualice | pendiente |
-| Estilo CSS en Obsidian | copiar el snippet a `.obsidian/snippets` (requiere tu permiso: queda fuera de esta carpeta) | pendiente |
+| Estilo CSS en Obsidian | copiar el snippet a `.obsidian/snippets` | copiado; se activa en Ajustes → Apariencia |
 '''
 poner(f'07 Decisiones/{nombre("Decisiones")}.md', nota({'tipo': 'decisiones', 'estado': 'abierto', 'tags': ['fl/decision']}, dec))
 pend = '''# Pendientes (de la auditoría de la fase 1)
@@ -307,7 +314,7 @@ pend = '''# Pendientes (de la auditoría de la fase 1)
 - [ ] Fuentes externas: separar «consultada» de «no comprobada»; DOI sólo si se verifican.
 - [ ] Inventario de convenciones fórmula por fórmula en las páginas.
 - [ ] Tipografía: tokens comunes, KaTeX igualado, mínimo de 12 px, contraste AA, impresión.
-- [ ] Rutas de los PDF en tu computador (para los enlaces de las fichas).
+- [ ] Mover a una carpeta estable los 11 PDF que están en `Downloads/Books`; si se mueven, cambiar `_carpeta` en `creditos.json` y regenerar.
 '''
 poner(f'08 Pendientes/{nombre("Pendientes")}.md', nota({'tipo': 'pendientes', 'estado': 'abierto', 'tags': ['fl/pendiente']}, pend))
 
@@ -332,20 +339,20 @@ sistema = f'''# Sistema
 Esta carpeta se genera con `tools/obsidian/generar.py` en el [repositorio]({REPO}) (rama `editorial/obsidian`).
 
 - El script sólo reescribe lo que está entre los marcadores `AUTO:INICIO` y `AUTO:FIN`. Lo que escribas fuera de ellos (por ejemplo, bajo «Mis notas») se conserva.
-- Nunca toca `09 Mis notas`.
+- Nunca toca `09 Mis notas`, ni un lienzo que ya exista: para regenerar el mapa, bórralo antes.
 - Las propiedades del encabezado se escriben sólo al crear cada nota.
 - Las fórmulas usan las macros del sitio ya expandidas, porque Obsidian usa MathJax.
 
 ## El grafo
 Los prerrequisitos son enlaces reales entre notas, tomados de `graph.ts`, así que la vista de grafo de Obsidian muestra el mapa de dependencias del laboratorio.
 
-- **Filtro:** `path:"Fourier y Laplace" -path:"Fourier y Laplace/05 Bibliografía" -path:"Fourier y Laplace/90 Sistema"`
-- **Grupos de color:** `tag:#fl/bloque/I` … `tag:#fl/bloque/XI`; libros con `tag:#fl/libro`.
+- **Filtro para ver sólo este proyecto:** `path:"Fourier y Laplace"`. Es global: bórralo para volver a ver Real Analysis Lab.
+- **Grupos de color:** ámbar, bloques; azul, unidades; verde, conceptos; rosa, transformadas; violeta, libros; gris, citas.
 - **Grafo local:** en una unidad, con profundidad 2, muestra sus prerrequisitos y lo que habilita.
 - **Lienzo ordenado:** el mapa por bloques está en {enlace("Mapa de dependencias")}.
 
 ## Estilo
-`fourier-laplace.css` (en esta carpeta) se limita a `cssclasses: [fourier-laplace]`. Para activarlo hay que copiarlo a `.obsidian/snippets/`, que está fuera de esta carpeta, así que no lo hago sin tu permiso.
+`fourier-laplace.css` se limita a `cssclasses: [fourier-laplace]`. Hay una copia en `.obsidian/snippets/`; se activa en Ajustes → Apariencia → Fragmentos CSS.
 '''
 poner(f'90 Sistema/{nombre("Sistema")}.md', nota({'tipo': 'sistema', 'tags': ['fl/sistema']}, sistema))
 
@@ -421,9 +428,9 @@ def escribir(destino, simular):
             continue
         viejo = open(p, encoding='utf8').read()
         if not ruta.endswith('.md'):
-            # archivos sin marcadores (.bib, .css, .canvas): se reemplazan sólo si son generados
+            # .bib y .css se reemplazan sólo si son generados; un lienzo que ya existe no se toca (puede estar reordenado a mano)
             if viejo == txt: iguales += 1
-            elif viejo.startswith('% Generado') or viejo.startswith('/* Fourier y Laplace') or ruta.endswith('.canvas'):
+            elif viejo.startswith('% Generado') or viejo.startswith('/* Fourier y Laplace'):
                 actualizadas += 1
                 if not simular: open(p, 'w', encoding='utf8').write(txt)
             else: saltadas += 1
@@ -445,4 +452,4 @@ if __name__ == '__main__':
         print(f'{len(NOTAS)} archivos generados en memoria; 0 enlaces rotos. Usa --destino para escribir.'); sys.exit(0)
     d = sys.argv[sys.argv.index('--destino') + 1]
     c, a, i, s = escribir(d, '--simular' in sys.argv)
-    print(f'{len(NOTAS)} archivos: {c} nuevos, {a} actualizados, {i} sin cambios, {s} sin marcadores (no tocados).' + (' (simulación)' if '--simular' in sys.argv else ''))
+    print(f'{len(NOTAS)} archivos: {c} nuevos, {a} actualizados, {i} sin cambios, {s} no tocados.' + (' (simulación)' if '--simular' in sys.argv else ''))

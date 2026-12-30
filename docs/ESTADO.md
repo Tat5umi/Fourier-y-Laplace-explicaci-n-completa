@@ -1,0 +1,50 @@
+# Estado del trabajo
+
+Memoria compartida entre sesiones. Cada sesión la lee al empezar y la actualiza en el mismo commit que su trabajo.
+
+**Rama:** `editorial/obsidian`. Sin merge a `main` hasta que el autor lo apruebe.
+**En curso:** libre
+
+## Reglas
+
+1. Antes de cada commit: `npm run typecheck` y `npm test` en `lab-src`. Si cambia `lab-src/src`, también `npm run build`. Con pruebas rojas no hay push.
+2. Ningún dato bibliográfico, página, DOI ni enunciado de memoria. Lo que no se comprobó se marca «sin verificar».
+3. Un punto de la lista por commit, con mensaje en español.
+4. Tras cambiar el currículo: exportarlo y dejar que la tarea de la bóveda copie las notas (`tools/obsidian/README.md`).
+5. Nada de rutas personales, claves ni contenido de los PDF en el repo: es público.
+
+## Decisiones tomadas
+
+- Cada fórmula que dependa de la convención de Fourier lleva su marca; no se unifican las convenciones.
+- El seno se escribe «sen» en todo el sitio, con una macro común.
+- Quedan para el autor: licencias, DOI en Zenodo, artículo en JOSE, piloto en EAFIT, modelo de cobro del tutor de nivel 1 y el merge a `main`.
+
+## Lista de trabajo (en orden)
+
+Detalle de los puntos 1 a 12 en `EDITORIAL_FASE1_AUDITORIA.md`; del 13 en adelante, en `PROPUESTA_ATLAS.md`.
+[PDF] = necesita los libros del computador del autor.
+
+- [ ] 1. Catálogo único de bibliografía (`catalog.ts`) del que salgan `books.ts`, `bibliografia.html`, la tabla del README, `bibliografia.bib` y las fichas, con un test de coincidencia. Incluye Apostol *Teoría analítica* y *Calculus* II, *C++ Primer* y Stroustrup.
+- [ ] 2. Corregir los datos falsos de A2: Marsden, Schiff, Kreyszig en `fourier.html:39`, número de libros del README.
+- [ ] 3. Test de precisión: ninguna referencia `texto` fuera de las páginas leídas declaradas.
+- [ ] 4. [PDF] Reconciliar las citas de Boyce y `den-arzela` de Marsden.
+- [ ] 5. [PDF] Verificar los capítulos citados de Apostol, *Teoría analítica de los números*.
+- [ ] 6. [PDF] Convención de Fourier de Oppenheim, Brigham, Apostol, Körner, Marsden y la inversa de Strauss.
+- [ ] 7. Inventario y marca de convención fórmula por fórmula, enlazada con `pl-convenciones`.
+- [ ] 8. «sen» y macros comunes en páginas y laboratorio; KaTeX en la misma versión.
+- [ ] 9. Tokens tipográficos compartidos; mínimo de 12 px; contraste AA en claro y oscuro, con test.
+- [ ] 10. Fuentes alojadas en el repo, comillas «», coma decimal y estilos de impresión.
+- [ ] 11. Fuentes externas: estado «consultada» o «no comprobada»; DOI sólo si se verifica.
+- [ ] 12. Separar `seccion` y `resultado` en las referencias.
+- [ ] 13. Eje E: accesibilidad (MathML, teclado, lector de pantalla).
+- [ ] 14. Eje A: comprobar la CI de Lean y exportar a leanblueprint.
+- [ ] 15. Eje D: Pyodide y sonificación de Gibbs y del aliasing.
+- [ ] 16. Eje F: conexiones (Poisson y $\theta$, DCT y JPEG, RMN, $\mathbb Z/N$).
+- [ ] 17. Eje G: PWA sin conexión.
+- [ ] 18. Unidad de la transformada Z en el laboratorio.
+- [ ] 19. Revisión final: enlaces, móvil, modo oscuro, rendimiento y lectura completa. Informe de cierre.
+
+## Bitácora
+
+- 2026-12-30: bóveda creada (261 archivos), PDF de las 17 fichas localizados y sincronizador añadido.
+- Pendiente en Obsidian: añadir 7 grupos `tag:#fl/…` a `.obsidian/graph.json`; Obsidian lo reescribe mientras está abierto.
