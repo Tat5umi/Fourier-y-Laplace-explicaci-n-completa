@@ -1,6 +1,7 @@
 /** Accesibilidad que se puede comprobar en el código (lo demás, en `tools/accesibilidad.py`, con navegador). */
 import { describe, expect, it } from 'vitest';
 import katex from 'katex';
+import leeme from '../../README.md?raw';
 import { MACROS } from '../src/ui/macros';
 import { comaTex } from '../src/core/formato';
 
@@ -36,6 +37,14 @@ describe('accesibilidad de las páginas', () => {
       expect(html, f).not.toMatch(/<th[^>]*>\s*<\/th>/);
     }
   });
+});
+
+it('la portada y el README cuentan bien los laboratorios de las páginas', () => {
+  const todo = PAGINAS.map((p) => p.html).join('\n'), cuenta = (r: RegExp) => [...todo.matchAll(r)].length;
+  const n = cuenta(/class="lab"/g), en3d = cuenta(/=View3D\(/g);
+  expect(PAGINAS.find((p) => p.f === 'index.html')!.html).toContain(`con ${n} laboratorios`);
+  expect(leeme).toContain(`${n} laboratorios en 2D y 3D`);
+  expect(leeme).toContain(`${n} (${en3d} en 3D`);
 });
 
 describe('MathML que lee el lector de pantalla', () => {

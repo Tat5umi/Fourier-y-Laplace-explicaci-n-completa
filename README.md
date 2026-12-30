@@ -5,7 +5,7 @@
 # Fourier y Laplace, explicados con las manos
 
 **Un cuaderno interactivo para entender de verdad las series de Fourier, la transformada de Fourier, la transformada de Laplace y la transformada Z.**
-34 laboratorios animados en 2D y 3D (uno con sonido), 49 ejercicios resueltos y un mapa exacto de dónde leer cada tema en 29 obras.
+40 laboratorios en 2D y 3D (tres con sonido), 49 ejercicios resueltos y un mapa exacto de dónde leer cada tema en 29 obras.
 
 ### [👉 Abrir el sitio](https://tat5umi.github.io/Fourier-y-Laplace-explicaci-n-completa/)
 
@@ -71,7 +71,7 @@ Está pensado para un estudiante de Ingeniería Matemática que ve Ecuaciones Di
 | | |
 |---|---|
 | **Páginas** | 8: inicio, series, Fourier, Laplace, Z, aplicaciones, ejercicios y bibliografía |
-| **Laboratorios** | 34 interactivos (8 en 3D, uno con sonido), más la portada animada |
+| **Laboratorios** | 40 (11 en 3D, tres con sonido), más la portada animada |
 | **Ejercicios** | 49, graduados en tres niveles, con pista y solución, en 7 bloques |
 | **Bibliografía** | 29 obras con capítulo y sección exactos para cada tema |
 | **Dependencias** | KaTeX (fórmulas), desde jsDelivr. El laboratorio de Python descarga Pyodide de ahí mismo, sólo al ejecutar el primer programa. Las fuentes (STIX Two Text e IBM Plex Sans, licencia SIL OFL) están en `assets/fonts`. El 3D, la FFT y los integradores son código propio |
@@ -175,6 +175,7 @@ También tiene un ejemplo paso a paso (la onda cuadrada que termina en la serie 
 | Convolución animada | $g$ reflejada y deslizándose, el área sombreada y $(f*g)(t)$ construyéndose | Qué es convolucionar, y por qué un circuito RC "suaviza" |
 | Aliasing | Señal, muestras, el alias que se ve y las réplicas del espectro con la banda de Nyquist | Por qué hace falta $f_s>2B$ y de dónde sale la frecuencia fantasma |
 | Filtrar ruido con la FFT | Señal con ruido, espectro, corte, reconstrucción y error RMS | FFT → cortar → FFT inversa; y cuánto ahorra $N\log N$ |
+| Función theta | Las dos sumas de Poisson para la gaussiana, truncadas en $N$ | El mismo número con costes opuestos: donde una necesita muchos términos, a la otra le basta uno |
 | 3D: espectrograma | Superficie tiempo-frecuencia de un chirp, tres notas o un golpe, con tres tamaños de ventana | La incertidumbre en la práctica: no se puede tener todo a la vez |
 
 Además: propiedades, Riemann–Lebesgue, inversión, Plancherel, demostración de Heisenberg, distribuciones, sumación de Poisson, DFT y FFT.

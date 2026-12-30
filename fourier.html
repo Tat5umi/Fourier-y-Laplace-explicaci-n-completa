@@ -151,7 +151,35 @@ Por Fubini (válido si $f,g\in L^1$): $\widehat{f*g}(\omega)=\iint f(\tau)g(t-\t
 <h3>La fórmula de sumación de Poisson</h3>
 <p>Una de las fórmulas más sorprendentes del análisis: si $f$ decae suficientemente rápido (por ejemplo, $f$ en la clase de Schwartz),</p>
 <div data-conv="angular">$$\sum_{n\in\Z}f(n)=\sum_{k\in\Z}\hat f(2\pi k).$$</div>
-<p>Sumar una función en los enteros es lo mismo que sumar su transformada en los múltiplos de $2\pi$. Es la versión «con funciones» del hecho de que la transformada de un peine es un peine. Aplicada a la gaussiana da la identidad de la función theta de Jacobi, $\vartheta(s)=s^{-1/2}\vartheta(1/s)$ con $\vartheta(s)=\sum_n e^{-\pi n^2 s}$, que Riemann usó para estudiar la función zeta. Ver Stein y Shakarchi, cap. 5 §3.</p>
+<p>Sumar una función en los enteros es lo mismo que sumar su transformada en los múltiplos de $2\pi$. Es la versión «con funciones» del hecho de que la transformada de un peine es un peine. Ver Stein y Shakarchi, cap. 5 §3.</p>
+<details><summary>Demostración, para $f$ en la clase de Schwartz</summary><div data-conv="angular">
+La función $F(x)=\sum_n f(x+n)$ tiene periodo $1$. Como $f$ y $f'$ decaen más rápido que cualquier potencia, esa serie y la de sus derivadas convergen uniformemente, así que $F$ es $C^1$. Sus coeficientes de Fourier salen juntando los trozos de la integral:
+$$c_k=\int_0^1F(x)e^{-2\pi ikx}\dd x=\sum_{n}\int_n^{n+1}f(x)e^{-2\pi ikx}\dd x=\int_{-\infty}^{\infty}f(x)e^{-2\pi ikx}\dd x=\hat f(2\pi k).$$
+La serie de Fourier de una función $C^1$ converge a ella en cada punto. En $x=0$: $\sum_nf(n)=F(0)=\sum_kc_k=\sum_k\hat f(2\pi k)$. <span class="qed">∎</span>
+</div></details>
+
+<h3 id="theta">De Poisson a la función theta y a la función zeta</h3>
+<p data-conv="angular">Con la gaussiana $f(t)=e^{-\pi st^2}$, $s&gt;0$, la tabla de pares da $\hat f(\omega)=s^{-1/2}e^{-\omega^2/4\pi s}$, y en $\omega=2\pi k$ vale $s^{-1/2}e^{-\pi k^2/s}$. Poisson se convierte en la identidad de Jacobi:</p>
+$$\vartheta(s)=\frac{1}{\sqrt s}\,\vartheta\!\left(\frac1s\right),\qquad \vartheta(s)=\sum_{n\in\Z}e^{-\pi n^2s}.$$
+<p>Los dos lados son el mismo número, pero no cuestan lo mismo. Con $s$ pequeño, las gaussianas de la izquierda son anchas y hacen falta muchas; las de la derecha son angostas y basta una. Es la incertidumbre otra vez: ancho en un lado, angosto en el otro.</p>
+<div class="lab"><span class="lbl">Laboratorio 2D: una suma, dos maneras</span>
+  <canvas id="thc" role="img" aria-label="La función theta y las dos sumas truncadas en N, contra s; la directa falla cerca de 0 y la transformada falla para s grande" class="plot"></canvas>
+  <div class="controls">
+    <label>Términos $N$ a cada lado del $0$ <input type="range" id="thN" min="0" max="6" step="1" value="1"><output></output></label>
+    <label>Punto $s$ <input type="range" id="ths" min="0.05" max="3" step="0.05" value="0.2"><output></output></label>
+  </div>
+  <div class="legend"><span style="--k:var(--axis)">$\vartheta(s)$</span><span style="--k:var(--c1)">suma directa hasta $N$</span><span style="--k:var(--c2)">suma transformada hasta $N$</span></div>
+  <div class="readout" id="thread"></div>
+</div>
+<p>Riemann usó esta simetría para prolongar la función zeta. La idea cabe en unas líneas:</p>
+<details><summary>La ecuación funcional de $\zeta$ a partir de $\vartheta$</summary><div>
+Sea $w(s)=\sum_{n\ge1}e^{-\pi n^2s}=\frac12(\vartheta(s)-1)$. Con el cambio $u=\pi n^2s$, para $\Real z&gt;1$,
+$$\int_0^\infty e^{-\pi n^2s}s^{z/2}\frac{\dd s}{s}=\pi^{-z/2}\,\Gamma\!\left(\tfrac z2\right)n^{-z},\qquad\text{y sumando en }n:\qquad \pi^{-z/2}\,\Gamma\!\left(\tfrac z2\right)\zeta(z)=\int_0^\infty w(s)\,s^{z/2}\frac{\dd s}{s}.$$
+Intercambiar suma e integral está permitido porque todo converge absolutamente. En $(0,1)$ la identidad de Jacobi da $w(s)=s^{-1/2}w(1/s)+\frac12(s^{-1/2}-1)$. El último término se integra a mano y aporta $\frac1{z-1}-\frac1z$. En el otro se cambia $s$ por $1/s$, y queda
+$$\pi^{-z/2}\,\Gamma\!\left(\tfrac z2\right)\zeta(z)=\int_1^\infty w(s)\left(s^{z/2}+s^{(1-z)/2}\right)\frac{\dd s}{s}-\frac1z-\frac1{1-z}.$$
+Como $w$ decae exponencialmente, la integral converge para <b>todo</b> $z\in\C$: el lado derecho prolonga el izquierdo a todo el plano, salvo $z=0$ y $z=1$. Además no cambia si se sustituye $z$ por $1-z$. Esa es la ecuación funcional. <span class="qed">∎</span><br>
+<b>Dónde está Laplace.</b> Con $s=e^{-u}$, la integral $\int_0^\infty w(s)s^{z/2}\frac{\dd s}{s}$ (una transformada de Mellin) es la transformada de Laplace bilateral de $w(e^{-u})$ evaluada en $z/2$.
+</div></details>
 
 <h2 id="muestreo">8. Muestreo y aliasing</h2>
 <div class="box thm"><span class="lbl">Teorema de muestreo (Nyquist–Shannon)</span>
@@ -335,6 +363,21 @@ function drawAlias(){
   renderMath($('alread'));
 }
 bindInputs(['alf','alfs'],drawAlias);lab(drawAlias);
+
+/* ---------- Theta ---------- */
+const thetaN=(s,N)=>{let y=1;for(let n=1;n<=N;n++)y+=2*Math.exp(-PI*n*n*s);return y;};
+const theta=s=>s>=1?thetaN(s,8):thetaN(1/s,8)/Math.sqrt(s); // por el lado que converge antes
+function drawTheta(){
+  const N=+$('thN').value,s=+$('ths').value,xs=lin(.03,3,600);
+  const P=plot($('thc'),[{x:xs,y:xs.map(theta),color:cssv('--axis'),width:4},{x:xs,y:xs.map(x=>thetaN(x,N)),color:cssv('--c1'),width:2},{x:xs,y:xs.map(x=>thetaN(1/x,N)/Math.sqrt(x)),color:cssv('--c2'),width:2,dash:[6,4]}],{xmin:0,xmax:3,ymin:0,ymax:4,xlabel:'s'});
+  P.ctx.strokeStyle=cssv('--muted');P.ctx.lineWidth=1;P.ctx.beginPath();P.ctx.moveTo(P.X(s),P.Y(0));P.ctx.lineTo(P.X(s),P.Y(4));P.ctx.stroke();
+  const v=theta(s),faltan=g=>{let k=0;while(k<60&&Math.abs(g(k)-v)>1e-10)k++;return k;};
+  const kd=faltan(k=>thetaN(s,k)),kt=faltan(k=>thetaN(1/s,k)/Math.sqrt(s));
+  const er=e=>e<1e-15?'menor que 10⁻¹⁵':coma(e.toExponential(1).replace('-','−'));
+  $('thread').innerHTML=`$\\vartheta(${s})\\approx${v.toFixed(8)}$. Error con $N=${N}$: suma directa, <b>${er(Math.abs(thetaN(s,N)-v))}</b>; transformada, <b>${er(Math.abs(thetaN(1/s,N)/Math.sqrt(s)-v))}</b>. Para bajar de $10^{-10}$ hacen falta $N=${kd}$ en la directa y $N=${kt}$ en la transformada.`;
+  renderMath($('thread'));
+}
+bindInputs(['thN','ths'],drawTheta);lab(drawTheta);
 $('alson').addEventListener('click',()=>{
   const f=+$('alf').value,fs=+$('alfs').value,fa=Math.abs(f-fs*Math.round(f/fs)),sr=audioRate();
   playBuffer(tramosDeSonido([f,fa].map(q=>t=>Math.cos(2*PI*100*q*t)),1.2,sr),sr);
