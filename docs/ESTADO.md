@@ -3,7 +3,7 @@
 Memoria compartida entre sesiones. Cada sesión la lee al empezar y la actualiza en el mismo commit que su trabajo.
 
 **Rama:** `editorial/obsidian`. Sin merge a `main` hasta que el autor lo apruebe.
-**En curso:** 2026-12-30 09:27, punto 9
+**En curso:** libre
 
 ## Reglas
 
@@ -22,6 +22,7 @@ Memoria compartida entre sesiones. Cada sesión la lee al empezar y la actualiza
 - Un dato editorial no leído en el PDF lleva `checked: false` y sale como «sin verificar» en todas partes.
 - Una cita `texto` sólo vale con página dentro de `readPages` (`catalog.ts`). Ese campo se amplía después de leer, no para que pase la prueba.
 - `\dd` se define como `\mathop{}\!\mathrm{d}`: pone el espacio fino sólo donde hace falta. No se escribe `\,` delante.
+- Los colores y las familias se definen sólo en `assets/tokens.css`. Los dos cuerpos de texto (18 px en páginas, 17 px en el laboratorio) se mantienen a propósito: lectura larga frente a controles y tablas.
 - Los coeficientes de las series de Fourier no llevan marca de convención: su normalización está escrita en la propia fórmula.
 - Quedan para el autor: licencias, DOI en Zenodo, artículo en JOSE, piloto en EAFIT, modelo de cobro del tutor de nivel 1, el merge a `main`, y si `tools/obsidian/creditos.json` (nombres de los PDF y carpetas del computador) debe seguir en un repo público.
 
@@ -43,7 +44,7 @@ Detalle de los puntos 1 a 12 en `EDITORIAL_FASE1_AUDITORIA.md`; del 13 en adelan
 - [x] 8. «sen» y macros comunes en páginas y laboratorio; KaTeX en la misma versión.
   - [x] 8a. Macros únicas en páginas, laboratorio y notas, «sen» en fórmulas y texto, KaTeX 0.19.1 en todas partes, con prueba (`tipografia.test.ts`).
   - [x] 8b. Diferenciales con `\dd` (d recta) en laboratorio, exámenes y páginas, también en `\frac{\dd}{\dd t}`; prueba que distingue diferenciales de distancias, índices y límites.
-- [ ] 9. Tokens tipográficos compartidos; mínimo de 12 px; contraste AA en claro y oscuro, con test.
+- [x] 9. Tokens compartidos en `assets/tokens.css`; mínimo de 12 px; contraste AA en claro y oscuro, con prueba (`estilos.test.ts`).
 - [ ] 10. Fuentes alojadas en el repo, comillas «», coma decimal y estilos de impresión.
 - [ ] 11. Fuentes externas: estado «consultada» o «no comprobada»; DOI sólo si se verifica.
 - [ ] 12. Separar `seccion` y `resultado` en las referencias.
@@ -67,4 +68,5 @@ Detalle de los puntos 1 a 12 en `EDITORIAL_FASE1_AUDITORIA.md`; del 13 en adelan
 - 2026-12-30 (08:28): punto 8a. `\sin` se compone «sen» con una macro común; también en rótulos y textos sueltos. El analizador de expresiones acepta `sen`, `senh` y `arcsen`. Páginas a KaTeX 0.19.1: revisadas en Chromium las 9 páginas y las 50 unidades con los archivos de npm, sin errores; la descarga desde jsDelivr no se pudo probar desde aquí. Sigue el 8b.
 - 2026-12-30 (09:15): la tarea de la bóveda sigue sin acceso: el permiso de las carpetas espera aprobación en el computador. Quedan 88 notas por copiar (12 nuevas, 76 actualizadas); `sincronizado.json` sin confirmar. Grafo y puntos [PDF], sin avance.
 - 2026-12-30 (09:27): punto 8b, 732 diferenciales pasados a `\dd`; al deshacer el cambio se recupera el texto original. Revisadas en Chromium las 9 páginas y las 50 unidades (11 541 fórmulas, sin errores). El comprobador de MathJax no avisaba de macros sin expandir: corregido, y con él tres fichas de libro. Para revisar unidades en navegador, la ruta es `#/u/<id>`. Sigue el 9.
+- 2026-12-30 (09:34): punto 9 (commit «Tokens compartidos…»). Se oscurecen un poco gris, rojo, verde, naranja y ámbar del tema claro, que no llegaban a 4,5:1. Medido en Chromium en 28 vistas, claro y oscuro, a 1280 y 390 px: ningún texto HTML por debajo de 4,5:1 ni de 12 px, sin desbordes; quedan fuera de esa medida las fórmulas, el texto dentro de SVG y las gráficas. El mapa de la ruta tiene ahora un ancho mínimo de 1180 px y se desplaza en horizontal. Sigue el 10; para el 19: en la vista previa del Constructor, los parámetros salen en cursiva y la variable $t$ en redonda.
 - Pendiente en Obsidian: añadir 7 grupos `tag:#fl/…` a `.obsidian/graph.json`; Obsidian lo reescribe mientras está abierto.

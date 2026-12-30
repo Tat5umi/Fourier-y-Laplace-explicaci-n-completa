@@ -92,7 +92,7 @@ function plot(c,series,o={}){
     if(ymin===undefined)ymin=Math.min(lo,0);if(ymax===undefined)ymax=Math.max(hi,0);
     if(ymax-ymin<1e-9){ymax+=1;ymin-=1;}const m=(ymax-ymin)*.08;ymax+=m;if(ymin<0)ymin-=m;}
   const X=x=>p.l+(x-xmin)/(xmax-xmin)*(w-p.l-p.r),Y=y=>h-p.b-(y-ymin)/(ymax-ymin)*(h-p.t-p.b);
-  ctx.font='11px "IBM Plex Sans",system-ui';ctx.lineWidth=1;
+  ctx.font='12px "IBM Plex Sans",system-ui';ctx.lineWidth=1;
   ctx.strokeStyle=cssv('--grid');ctx.fillStyle=cssv('--muted');
   (o.xticks?o.xticks(xmin,xmax):niceTicks(xmin,xmax,w<500?4:7)).forEach(v=>{const val=typeof v==='object'?v.v:v,lab=typeof v==='object'?v.l:fmtNum(v);ctx.beginPath();ctx.moveTo(X(val),p.t);ctx.lineTo(X(val),h-p.b);ctx.stroke();ctx.textAlign='center';ctx.fillText(lab,X(val),h-7);});
   niceTicks(ymin,ymax,4).forEach(v=>{ctx.beginPath();ctx.moveTo(p.l,Y(v));ctx.lineTo(w-p.r,Y(v));ctx.stroke();ctx.textAlign='right';ctx.fillText(fmtNum(v),p.l-5,Y(v)+4);});
@@ -219,7 +219,7 @@ function View3D(c,o={}){
   v.floorGrid=function(ext,n=8,z){const[x,y]=ext,g=cssv('--grid'),zz=z??ext[2][0];
     for(let i=0;i<=n;i++){const a=x[0]+(x[1]-x[0])*i/n,b=y[0]+(y[1]-y[0])*i/n;v.seg([a,y[0],zz],[a,y[1],zz],g,1);v.seg([x[0],b,zz],[x[1],b,zz],g,1);}};
   v.render=function(){v.prims.sort((a,b)=>b.d-a.d);const ctx=v.ctx;ctx.lineCap='round';ctx.lineJoin='round';v.prims.forEach(p=>p.f(ctx));
-    ctx.fillStyle=cssv('--muted');ctx.font='11px "IBM Plex Sans",system-ui';ctx.textAlign='right';ctx.globalAlpha=.75;ctx.fillText(v.grabbed?'doble clic: reanudar giro':'arrastra para rotar ↻',v.w-8,v.h-8);ctx.globalAlpha=1;};
+    ctx.fillStyle=cssv('--muted');ctx.font='12px "IBM Plex Sans",system-ui';ctx.textAlign='right';ctx.globalAlpha=.75;ctx.fillText(v.grabbed?'doble clic: reanudar giro':'arrastra para rotar ↻',v.w-8,v.h-8);ctx.globalAlpha=1;};
   return v;
 }
 

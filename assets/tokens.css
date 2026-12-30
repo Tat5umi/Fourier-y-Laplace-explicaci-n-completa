@@ -1,0 +1,31 @@
+/* ==========================================================
+   Tokens compartidos por las páginas (assets/style.css) y el laboratorio (lab-src/src/ui/lab.css).
+   Son la única definición de colores y tipografía. lab-src/tests/estilos.test.ts comprueba que
+   ninguna otra hoja los redefina, que el texto llegue a 4,5:1 (WCAG AA) en claro y en oscuro
+   y que nada se componga por debajo de 12 px.
+   ========================================================== */
+:root{
+  color-scheme:light dark;
+  --paper:#f5f7fa; --sheet:#ffffff; --ink:#14213d; --ink-2:#3d4a66; --muted:#5b6580;
+  --rule:#dfe4ec; --grid:#e8ecf2; --axis:#a7b0c2; --codebg:#eef2f7;
+  --accent:#1f4e8c; --accent-soft:#e6eef8; --pencil:#b03225;
+  --c3:#28704f; --c4:#6a4c93; --c5:#b03a74; --ej:#9a5417; --warn:#8f5200;
+}
+@media (prefers-color-scheme:dark){:root{
+  --paper:#0e1726; --sheet:#132036; --ink:#e7ecf4; --ink-2:#b9c3d6; --muted:#8d99b3;
+  --rule:#24324d; --grid:#1b2840; --axis:#4a5a7a; --codebg:#18263f;
+  --accent:#8db7ff; --accent-soft:#16284a; --pencil:#ff7a68;
+  --c3:#6fd3a0; --c4:#c3a6ff; --c5:#ff8fc4; --ej:#f0a35e; --warn:#f3c26b;
+}}
+/* Alias por función: no llevan color propio, así cambian solos con el tema. */
+:root{
+  --c1:var(--accent); --c2:var(--pencil);
+  --thm:var(--accent); --def:var(--c3); --ok:var(--c3); --bad:var(--pencil);
+  --bg:var(--paper); --card:var(--sheet); --fg:var(--ink); --line:var(--rule);
+  --serif:"STIX Two Text","STIX Two Math",Cambria,Georgia,serif;
+  --sans:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  /* Dos cuerpos a propósito: lectura larga en las páginas, más denso entre controles y tablas en el laboratorio. */
+  --lectura:18px/1.7; --densa:17px/1.6;
+  --min:.75rem; /* 12 px: piso de cualquier texto */
+  --measure:70ch;
+}

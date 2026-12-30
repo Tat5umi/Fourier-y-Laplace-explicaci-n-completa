@@ -11,19 +11,19 @@ export const loadPlotly = () => (plotlyP ??= import('plotly.js-dist-min').then((
 const css = (v: string) => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
 export function theme() {
   return {
-    fg: css('--fg') || '#14213d', muted: css('--muted') || '#6b7590', grid: css('--grid') || '#e8ecf2', line: css('--line') || '#dfe4ec',
+    fg: css('--fg') || '#14213d', muted: css('--muted') || '#5b6580', grid: css('--grid') || '#e8ecf2', line: css('--line') || '#dfe4ec',
     c1: css('--c1'), c2: css('--c2'), c3: css('--c3'), c4: css('--c4'), c5: css('--c5'), axis: css('--axis'), accent: css('--accent'), card: css('--card'),
   };
 }
 
 export function baseLayout(extra: any = {}) {
   const t = theme();
-  const ax = { gridcolor: t.grid, zerolinecolor: t.axis, linecolor: t.line, tickfont: { size: 11 }, titlefont: { size: 12 } };
+  const ax = { gridcolor: t.grid, zerolinecolor: t.axis, linecolor: t.line, tickfont: { size: 12 }, titlefont: { size: 12 } };
   return {
     paper_bgcolor: 'rgba(0,0,0,0)', plot_bgcolor: 'rgba(0,0,0,0)',
     font: { family: '"IBM Plex Sans", system-ui, sans-serif', color: t.fg, size: 12 },
     margin: { l: 56, r: 14, t: 30, b: 44 },
-    legend: { orientation: 'h', y: -0.22, font: { size: 11 } },
+    legend: { orientation: 'h', y: -0.22, font: { size: 12 } },
     hoverlabel: { font: { family: '"IBM Plex Sans", system-ui' } },
     ...extra,
     xaxis: { ...ax, ...(extra.xaxis ?? {}) },

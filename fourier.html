@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.css">
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/contrib/auto-render.min.js"></script>
-<link rel="stylesheet" href="assets/style.css"><script src="assets/common.js"></script>
+<link rel="stylesheet" href="assets/tokens.css"><link rel="stylesheet" href="assets/style.css"><script src="assets/common.js"></script>
 </head><body><main>
 
 <header class="hero">
@@ -329,7 +329,7 @@ function drawAlias(){
   const xs=[],ys=[];for(let k=-6;k<=6;k++){[f,-f].forEach(q=>{const x=q+k*fs;if(Math.abs(x)<=45){xs.push(x);ys.push(k===0?1:0.55);}});}
   const P=plot($('al2'),[{x:xs,y:ys,color:cssv('--c1'),stems:true}],{xmin:-45,xmax:45,ymin:0,ymax:1.2,xlabel:'frecuencia (Hz)'});
   P.ctx.fillStyle=alpha(cssv('--c3'),.12);P.ctx.fillRect(P.X(-fs/2),10,P.X(fs/2)-P.X(-fs/2),P.h-34);
-  P.ctx.fillStyle=cssv('--c3');P.ctx.font='11px system-ui';P.ctx.textAlign='center';P.ctx.fillText('banda de Nyquist [−fs/2, fs/2]',P.X(0),22);
+  P.ctx.fillStyle=cssv('--c3');P.ctx.font='12px system-ui';P.ctx.textAlign='center';P.ctx.fillText('banda de Nyquist [−fs/2, fs/2]',P.X(0),22);
   $('alread').innerHTML=f<fs/2?`$f_s=${fs}$ Hz $&gt; 2f=${(2*f).toFixed(1)}$ Hz: <b>muestreo correcto</b>, la señal se reconstruye.`:`$f_s=${fs}$ Hz $\\le 2f=${(2*f).toFixed(1)}$ Hz: <b>aliasing</b>. La señal de ${f.toFixed(1)} Hz se ve como una de <b>${fa.toFixed(2)} Hz</b>. En el espectro, una réplica cae dentro de la banda de Nyquist.`;
   renderMath($('alread'));
 }

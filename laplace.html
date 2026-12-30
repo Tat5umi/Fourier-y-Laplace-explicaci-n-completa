@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.css">
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/contrib/auto-render.min.js"></script>
-<link rel="stylesheet" href="assets/style.css"><script src="assets/common.js"></script>
+<link rel="stylesheet" href="assets/tokens.css"><link rel="stylesheet" href="assets/style.css"><script src="assets/common.js"></script>
 </head><body><main>
 
 <header class="hero">
@@ -317,7 +317,7 @@ lab(function(){const ts=lin(0,6,300),r=rk4((t,y)=>[y[1],6-3*y[1]-2*y[0]],[1,0],0
     ctx.fillStyle=alpha(cssv('--c3'),.08);ctx.fillRect(m.X(S0),10,m.X(0)-m.X(S0),h-30);ctx.fillStyle=alpha(cssv('--c5'),.08);ctx.fillRect(m.X(0),10,m.X(S1)-m.X(0),h-30);
     ctx.strokeStyle=cssv('--grid');ctx.lineWidth=1;for(let s=S0;s<=S1;s++){ctx.beginPath();ctx.moveTo(m.X(s),10);ctx.lineTo(m.X(s),h-20);ctx.stroke();}for(let o=W0;o<=W1;o++){ctx.beginPath();ctx.moveTo(m.X(S0),m.Y(o));ctx.lineTo(m.X(S1),m.Y(o));ctx.stroke();}
     ctx.strokeStyle=cssv('--axis');ctx.beginPath();ctx.moveTo(m.X(0),10);ctx.lineTo(m.X(0),h-20);ctx.moveTo(m.X(S0),m.Y(0));ctx.lineTo(m.X(S1),m.Y(0));ctx.stroke();
-    ctx.fillStyle=cssv('--muted');ctx.font='11px system-ui';ctx.textAlign='left';ctx.fillText('estable',m.X(S0)+6,24);ctx.fillText('inestable',m.X(0)+6,24);ctx.textAlign='center';ctx.fillText('σ',m.X(S1)-8,m.Y(0)-6);ctx.fillText('iω',m.X(0)+12,20);
+    ctx.fillStyle=cssv('--muted');ctx.font='12px system-ui';ctx.textAlign='left';ctx.fillText('estable',m.X(S0)+6,24);ctx.fillText('inestable',m.X(0)+6,24);ctx.textAlign='center';ctx.fillText('σ',m.X(S1)-8,m.Y(0)-6);ctx.fillText('iω',m.X(0)+12,20);
     [[p[0],p[1]],[p[0],-p[1]]].forEach(q=>{const x=m.X(q[0]),y=m.Y(q[1]);ctx.strokeStyle=cssv('--c2');ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(x-7,y-7);ctx.lineTo(x+7,y+7);ctx.moveTo(x+7,y-7);ctx.lineTo(x-7,y+7);ctx.stroke();});
     const ts=lin(0,12,800),sg=p[0],om=Math.abs(p[1]);
     const hf=t=>om<0.05?t*Math.exp(sg*t):Math.exp(sg*t)*Math.sin(om*t)/om;
