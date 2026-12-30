@@ -57,6 +57,21 @@ describe('tipografía común', () => {
     const orig = Object.fromEntries(Object.entries(PAQUETE).map(([r, f]) => [r.split('/').pop()!, f]));
     for (const [r, datos] of Object.entries(ALOJADAS)) { const n = r.split('/').pop()!; expect(datos.length, n).toBeGreaterThan(1000); expect((await orig[n]()) === datos, n).toBe(true); }
   });
+  it('las páginas usan comillas «» y coma decimal; en el código y las fórmulas fuente el decimal lleva punto', () => {
+    const malos: string[] = [];
+    for (const [p, h] of Object.entries(PAGINAS)) {
+      const texto = h.replace(/<(script|style|pre|code)\b[\s\S]*?<\/\1>|<!--[\s\S]*?-->/g, '').replace(/<[^>]*>/g, '');
+      for (const m of texto.matchAll(/.{0,20}["“”].{0,20}/g)) malos.push(`${p}: ${m[0]}`);
+      expect((texto.match(/«/g) ?? []).length, p).toBe((texto.match(/»/g) ?? []).length);
+      // Un número con toFixed que se muestra fuera de una fórmula pasa por coma().
+      for (const m of h.matchAll(/(?:textContent=|<b>)\$\{(?!coma\()[^}`]*toFixed[^}]*\}/g)) malos.push(`${p}: ${m[0]}`);
+    }
+    expect(malos).toEqual([]);
+    const f = (n: string) => { const m = common.match(new RegExp(`${n}=(\\w+)=>(.*?);\\n`))!; return new Function(m[1], `return ${m[2]}`) as (s: unknown) => string; };
+    expect(f('window\\.coma')('0.5 y -1.25e-3, §3')).toBe('0,5 y -1,25e-3, §3');
+    expect(f('const comaTex')('0.5\\pm1.25i')).toBe('0{,}5\\pm1{,}25i');
+    expect(common).toContain('preProcess:comaTex');
+  });
   it('\\sin se compone «sen», también con exponente', () => {
     for (const t of ['\\sin x', '\\sin^2 x', '\\frac{\\sin x}{x}']) {
       const h = katex.renderToString(t, { macros: { ...MACROS }, output: 'html' }).replace(/<[^>]+>/g, '');

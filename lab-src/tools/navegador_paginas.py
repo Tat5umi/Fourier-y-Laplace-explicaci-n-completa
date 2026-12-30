@@ -1,5 +1,5 @@
 """Revisa las páginas del sitio y la portada del laboratorio en Chromium headless: errores, fórmulas
-sin componer, fuentes no cargadas, peticiones a otros servidores y desborde horizontal.
+sin componer, decimales con punto, fuentes no cargadas, peticiones a otros servidores y desborde horizontal.
 
 No levanta servidor: responde desde el repo, y KaTeX desde node_modules.
 Uso: python3 tools/navegador_paginas.py [carpeta_de_capturas]   (con carpeta, guarda además los PDF de impresión)
@@ -35,15 +35,19 @@ with sync_playwright() as p:
             ctx.route('**/*', servir)
             for pag in sorted(x.name for x in RAIZ.glob('*.html')) + ['lab/index.html']:
                 pg = ctx.new_page(); errs = []
+                pg.add_init_script("const f0=CanvasRenderingContext2D.prototype.fillText;window.__txt=new Set();CanvasRenderingContext2D.prototype.fillText=function(t,...a){__txt.add(String(t));return f0.call(this,t,...a);}")
                 pg.on('pageerror', lambda e: errs.append(str(e)))
                 pg.on('response', lambda r: r.status >= 400 and errs.append(f'{r.status} {r.url}'))
                 pg.goto(BASE + pag); pg.wait_for_timeout(1500)
-                r = pg.evaluate("""async()=>{await document.fonts.ready;return{
+                r = pg.evaluate("""async(pagina)=>{await document.fonts.ready;
+                  dispatchEvent(new Event('beforeprint'));dispatchEvent(new Event('afterprint')); // dibuja también lo que está fuera de la vista
+                  return{
                   fuentes:[...document.fonts].filter(f=>f.status==='loaded'&&/STIX|Plex/.test(f.family)).length,
                   fallidas:[...document.fonts].filter(f=>f.status==='error').map(f=>f.family),
                   katex:document.querySelectorAll('.katex').length, mal:document.querySelectorAll('.katex-error').length,
-                  ancho:document.documentElement.scrollWidth}}""")
-                mal = errs or r['fallidas'] or r['mal'] or r['fuentes'] < 2 or r['ancho'] > ancho
+                  punto:pagina?[...[...document.querySelectorAll('.lab *,.katex')].filter(e=>e.matches('.katex')||!e.closest('.katex')).flatMap(e=>e.matches('.katex')?[e.querySelector('annotation')?.textContent||'']:[...e.childNodes].filter(n=>n.nodeType===3).map(n=>n.data)),...__txt].flatMap(t=>t.match(/.{0,15}\\d\\.\\d.{0,5}/g)||[]).slice(0,5):[],
+                  ancho:document.documentElement.scrollWidth}}""", not pag.startswith('lab/'))
+                mal = errs or r['fallidas'] or r['mal'] or r['punto'] or r['fuentes'] < 2 or r['ancho'] > ancho
                 malos += bool(mal)
                 print('MAL' if mal else 'ok ', ancho, tema, pag, r, errs[:3])
                 if OUT:

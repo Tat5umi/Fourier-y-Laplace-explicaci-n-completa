@@ -81,7 +81,7 @@ En particular converge a $f(t)$ donde $f$ es continua, y al <b>punto medio del s
 <ul>
 <li><b>Puntual</b> (Dirichlet): punto a punto, bajo hipótesis de regularidad a trozos.</li>
 <li><b>Uniforme</b>: si $f$ es continua, periódica y $C^1$ a trozos. Nunca puede ser uniforme si $f$ tiene saltos, porque cada suma parcial es continua.</li>
-<li><b>En media cuadrática</b> ($L^2$): para <i>toda</i> $f\in L^2$, $\|f-S_N\|_2\to0$. Es la convergencia "natural".</li>
+<li><b>En media cuadrática</b> ($L^2$): para <i>toda</i> $f\in L^2$, $\|f-S_N\|_2\to0$. Es la convergencia «natural».</li>
 </ul>
 <div class="lab"><span class="lbl">Laboratorio 2D</span>
   <canvas id="gib" class="plot-lg"></canvas>
@@ -103,7 +103,7 @@ $$\left(\frac1\pi\int_0^\pi\frac{\sin x}{x}\dd x-\frac12\right)J\approx 0.0895\,
 <div class="box thm"><span class="lbl">Teorema de Fejér: cómo quitar el efecto Gibbs</span>
 En vez de las sumas parciales $S_N$, se promedian: $\sigma_N=\frac{S_0+S_1+\cdots+S_N}{N+1}=\sum_{|n|\le N}\left(1-\frac{|n|}{N+1}\right)c_ne^{int}$. Si $f$ es continua y periódica, $\sigma_N\to f$ <b>uniformemente</b>, y para cualquier $f$ acotada $\sigma_N$ nunca se sale del rango de $f$: no hay sobreimpulso.
 </div>
-<p>La razón: $\sigma_N=f*F_N$, donde el <b>núcleo de Fejér</b> $F_N$ es positivo (es un "buen núcleo"), mientras que el núcleo de Dirichlet $D_N$ de las sumas parciales toma valores negativos. Activa "medias de Fejér" en el laboratorio de arriba y compara. Esta idea de <i>sumabilidad</i> (Cesàro, Abel) es el hilo de Stein y Shakarchi, cap. 2 §4–5.</p>
+<p>La razón: $\sigma_N=f*F_N$, donde el <b>núcleo de Fejér</b> $F_N$ es positivo (es un «buen núcleo»), mientras que el núcleo de Dirichlet $D_N$ de las sumas parciales toma valores negativos. Activa «medias de Fejér» en el laboratorio de arriba y compara. Esta idea de <i>sumabilidad</i> (Cesàro, Abel) es el hilo de Stein y Shakarchi, cap. 2 §4–5.</p>
 
 <h2 id="parseval">5. Energía: identidad de Parseval</h2>
 <div class="box thm"><span class="lbl">Identidad de Parseval</span>
@@ -138,7 +138,7 @@ $$\frac1\pi\int_{-\pi}^{\pi}|f(t)|^2\dd t=\frac{a_0^2}{2}+\sum_{n=1}^{\infty}\le
 $$u_t=\kappa\,u_{xx},\qquad u(0,t)=u(\pi,t)=0,\qquad u(x,0)=f(x).$$
 <p>Separando variables, $u=X(x)T(t)$, cada modo $\sin nx$ evoluciona de forma independiente:</p>
 $$u(x,t)=\sum_{n=1}^{\infty}b_n\,e^{-\kappa n^2 t}\sin nx,\qquad b_n=\frac2\pi\int_0^\pi f(x)\sin nx\dd x .$$
-<p>El factor $e^{-\kappa n^2t}$ es la clave: <b>los armónicos altos mueren muchísimo más rápido</b> ($n=10$ decae 100 veces más rápido que $n=1$). Por eso el calor suaviza cualquier perfil, por abrupto que sea, y al final sólo queda la "joroba" $\sin x$.</p>
+<p>El factor $e^{-\kappa n^2t}$ es la clave: <b>los armónicos altos mueren muchísimo más rápido</b> ($n=10$ decae 100 veces más rápido que $n=1$). Por eso el calor suaviza cualquier perfil, por abrupto que sea, y al final sólo queda la «joroba» $\sin x$.</p>
 <div class="lab"><span class="lbl">Laboratorio 3D + 2D animado</span>
   <canvas id="heat3" class="v3d-sm"></canvas>
   <div class="grid2">
@@ -249,12 +249,12 @@ function drawGibbs(){
   // sus coeficientes son (1−n/(N+1))·(a_n,b_n), y su error añade Σ_{n≤N} (n/(N+1))²(a_n²+b_n²).
   let e=s.a0*s.a0*2,d=0;for(let n=1;n<=N;n++){const q=s.a(n)**2+s.b(n)**2;e+=q;d+=(n/(N+1))**2*q;}
   const relS=Math.sqrt(Math.max(0,s.E-e)/s.E),relF=Math.sqrt(Math.max(0,s.E-e+d)/s.E);
-  let txt=fej?`Error cuadrático relativo $\\|f-\\sigma_N\\|_2/\\|f\\|_2$ = <b>${relF.toExponential(2)}</b> (con $S_N$ sería ${relS.toExponential(2)}: en $L^2$ la suma parcial es la mejor aproximación de grado $N$; Fejér gana en otra cosa). `
-    :`Energía capturada (Parseval): <b>${(100*e/s.E).toFixed(3)} %</b>; error relativo $\\|f-S_N\\|_2/\\|f\\|_2$ = ${relS.toExponential(2)}. `;
+  let txt=fej?`Error cuadrático relativo $\\|f-\\sigma_N\\|_2/\\|f\\|_2$ = <b>${coma(relF.toExponential(2))}</b> (con $S_N$ sería ${coma(relS.toExponential(2))}: en $L^2$ la suma parcial es la mejor aproximación de grado $N$; Fejér gana en otra cosa). `
+    :`Energía capturada (Parseval): <b>${coma((100*e/s.E).toFixed(3))} %</b>; error relativo $\\|f-S_N\\|_2/\\|f\\|_2$ = ${coma(relS.toExponential(2))}. `;
   if(disc){let mx=-1e9;const lo=fk==='sq'?0:0.5,hi=fk==='sq'?PI/2:PI;for(let i=1;i<4000;i++){const x=lo+(hi-lo)*i/4000;mx=Math.max(mx,SS(s,N,x));}
-    const ov=(mx-s.sup)/s.J;txt+=fej?`Con Fejér, el máximo cerca del salto queda <b>${(100*ov).toFixed(2)} %</b> por encima de $f$ (≤ 0): <b>no hay sobreimpulso</b>, a cambio de una convergencia más lenta.`:`Sobreimpulso cerca del salto: <b>${(100*ov).toFixed(2)} %</b> del salto (límite teórico ≈ 8.95 %).`;}
+    const ov=(mx-s.sup)/s.J;txt+=fej?`Con Fejér, el máximo cerca del salto queda <b>${coma((100*ov).toFixed(2))} %</b> por encima de $f$ (≤ 0): <b>no hay sobreimpulso</b>, a cambio de una convergencia más lenta.`:`Sobreimpulso cerca del salto: <b>${coma((100*ov).toFixed(2))} %</b> del salto (límite teórico ≈ 8,95 %).`;}
   else{let me=0;for(let i=0;i<=2000;i++){const x=-PI+2*PI*i/2000;me=Math.max(me,Math.abs(s.f(x)-SS(s,N,x)));}
-    txt+=`Error máximo $\\|f-${fej?'\\sigma_N':'S_N'}\\|_\\infty$ = <b>${me.toExponential(2)}</b>: la función es continua, así que la convergencia es uniforme.`;}
+    txt+=`Error máximo $\\|f-${fej?'\\sigma_N':'S_N'}\\|_\\infty$ = <b>${coma(me.toExponential(2))}</b>: la función es continua, así que la convergencia es uniforme.`;}
   $('gread').innerHTML=txt;renderMath($('gread'));
 }
 bindInputs(['gfun','gN','gzoom','gfej'],drawGibbs);lab(drawGibbs);
@@ -310,7 +310,7 @@ bindInputs(['gfun','gN','gzoom','gfej'],drawGibbs);lab(drawGibbs);
     plot($('heatp'),[{x:xs,y:xs.map(x=>F[$('hfun').value](x)),color:cssv('--axis'),width:1.2,dash:[4,3]},{x:xs,y:xs.map(x=>u(x,tm,k)),color:cssv('--c2'),width:2.4}],{ymin:-0.2,ymax:1.15,xlabel:'x'});
     const ns=Array.from({length:20},(_,i)=>i+1);
     plot($('heatb'),[{x:ns,y:ns.map(n=>Math.abs(B[n]*Math.exp(-k*n*n*tm))),color:cssv('--c1'),stems:true}],{ymin:0,ymax:1.4,xmin:0,xmax:21,xlabel:'n'});
-    $('hread').innerHTML=`t = ${tm.toFixed(3)} · amplitud del modo 1: ${Math.abs(B[1]*Math.exp(-k*tm)).toFixed(3)} · modo 5: ${Math.abs(B[5]*Math.exp(-25*k*tm)).toExponential(1)}`;
+    $('hread').innerHTML=`t = ${coma(tm.toFixed(3))} · amplitud del modo 1: ${coma(Math.abs(B[1]*Math.exp(-k*tm)).toFixed(3))} · modo 5: ${coma(Math.abs(B[5]*Math.exp(-25*k*tm)).toExponential(1))}`;
   });
 })();
 </script>

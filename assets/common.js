@@ -14,8 +14,11 @@ const PAGES=[
 ];
 const MACROS={"\\sin":"\\operatorname{sen}","\\sinh":"\\operatorname{senh}","\\arcsin":"\\operatorname{arcsen}","\\sinc":"\\operatorname{sinc}","\\Res":"\\operatorname{Res}","\\R":"\\mathbb{R}","\\C":"\\mathbb{C}","\\N":"\\mathbb{N}","\\Z":"\\mathbb{Z}",
   "\\Lap":"\\mathcal{L}","\\Fou":"\\mathcal{F}","\\Real":"\\operatorname{Re}","\\Imag":"\\operatorname{Im}","\\dd":"\\mathop{}\\!\\mathrm{d}","\\sgn":"\\operatorname{sgn}","\\erfc":"\\operatorname{erfc}","\\rect":"\\operatorname{rect}"};
+// En el código y en las fórmulas fuente los decimales van con punto; al mostrarlos, con coma.
+window.coma=s=>String(s).replace(/(\d)\.(?=\d)/g,'$1,');
+const comaTex=t=>t.replace(/(\d)\.(?=\d)/g,'$1{,}');
 window.renderMath=function(el){
-  if(window.renderMathInElement) renderMathInElement(el||document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],macros:MACROS,throwOnError:false});
+  if(window.renderMathInElement) renderMathInElement(el||document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],macros:MACROS,preProcess:comaTex,throwOnError:false});
 };
 // Marca de convención de Fourier: cada bloque con una fórmula que depende de ella lleva data-conv (docs/ARQUITECTURA.md).
 const CONV={
@@ -77,7 +80,7 @@ function setupCanvas(c){const d=window.devicePixelRatio||1,w=c.clientWidth,h=c.c
   if(c.width!==W||c.height!==H){c.width=W;c.height=H;}
   const ctx=c.getContext('2d');ctx.setTransform(d,0,0,d,0,0);ctx.clearRect(0,0,w,h);return{ctx,w,h};}
 function niceTicks(a,b,n){const s0=(b-a)/n,m=Math.pow(10,Math.floor(Math.log10(s0))),r=s0/m,st=(r<1.5?1:r<3?2:r<7?5:10)*m,o=[];for(let v=Math.ceil(a/st)*st;v<=b+st*1e-6;v+=st)o.push(Math.abs(v)<st*1e-6?0:v);return o;}
-function fmtNum(v){const a=Math.abs(v);if(v===0)return'0';if(a>=1e4||a<1e-3)return v.toExponential(0);return(+v.toPrecision(3)).toString();}
+function fmtNum(v){const a=Math.abs(v);if(v===0)return'0';if(a>=1e4||a<1e-3)return v.toExponential(0);return coma(+v.toPrecision(3));}
 const piTicks=(a,b)=>{const o=[];const st=(b-a)>10*Math.PI?2*Math.PI:Math.PI;for(let k=Math.ceil(a/st);k*st<=b+1e-9;k++){const m=k*st/Math.PI;o.push({v:k*st,l:m===0?'0':(m===1?'π':m===-1?'−π':(m<0?'−':'')+Math.abs(m)+'π')});}return o;};
 
 /* plot(canvas, series, opts)
@@ -158,16 +161,33 @@ let __rt;window.addEventListener('resize',()=>{clearTimeout(__rt);__rt=setTimeou
 window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>LABS.forEach(f=>f()));
 function bindInputs(ids,fn){ids.forEach(i=>{const el=$(i);el.addEventListener('input',fn);el.addEventListener('change',fn);});}
 /* muestra el valor de cada slider en su <output> hermano */
-function liveOutputs(fmt={}){document.querySelectorAll('.controls input[type=range]').forEach(r=>{const o=r.parentElement.querySelector('output');if(!o)return;const f=()=>o.textContent=fmt[r.id]?fmt[r.id](+r.value):r.value;r.addEventListener('input',f);f();});}
+function liveOutputs(fmt={}){document.querySelectorAll('.controls input[type=range]').forEach(r=>{const o=r.parentElement.querySelector('output');if(!o)return;const f=()=>o.textContent=coma(fmt[r.id]?fmt[r.id](+r.value):r.value);r.addEventListener('input',f);f();});}
 
 /* ===== Bucle de animación: corre sólo mientras el canvas está visible ===== */
+const ANIMS=[];
 function animate(c,fn){
+  ANIMS.push([c,fn]);
   let vis=false,id=null,last=null;
   const req=()=>{if(id===null&&vis)id=requestAnimationFrame(frame);};
   function frame(ts){id=null;if(!vis){last=null;return;}const dt=last===null?0:Math.min(.05,(ts-last)/1000);last=ts;
     try{fn(dt);}catch(e){console.error(e);return;}req();}
   new IntersectionObserver(es=>{vis=es[0].isIntersecting;if(vis)req();else last=null;},{rootMargin:'80px'}).observe(c);
 }
+/* ===== Impresión: demostraciones abiertas y gráficas redibujadas con los colores claros ===== */
+let __imp=null;
+window.addEventListener('beforeprint',()=>{
+  if(__imp)return;
+  const ds=[...document.querySelectorAll('main details:not([open])')].filter(()=>!/ejercicios\.html$/.test(location.pathname));
+  const reglas=[];
+  for(const h of document.styleSheets){try{for(const r of h.cssRules)if(r.media&&/prefers-color-scheme: ?dark/.test(r.media.mediaText))reglas.push([r,r.media.mediaText]);}catch(e){/* hoja de otro origen */}}
+  __imp={ds,reglas};
+  ds.forEach(d=>d.open=true);reglas.forEach(([r])=>r.media.mediaText='not all');redibujar();
+});
+window.addEventListener('afterprint',()=>{
+  if(!__imp)return;
+  __imp.ds.forEach(d=>d.open=false);__imp.reglas.forEach(([r,m])=>r.media.mediaText=m);__imp=null;redibujar();
+});
+function redibujar(){LABS.forEach(f=>f());ANIMS.forEach(([c,f])=>{if(c.clientWidth)try{f(0);}catch(e){console.error(e);}});}
 /* botón play/pausa estándar */
 function playToggle(btn,init=true){const st={on:init};const upd=()=>btn.textContent=st.on?'❚❚ Pausa':'▶ Reproducir';btn.addEventListener('click',()=>{st.on=!st.on;upd();});upd();return st;}
 

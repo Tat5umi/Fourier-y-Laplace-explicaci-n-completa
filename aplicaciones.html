@@ -52,7 +52,7 @@ $$1+KG(s)=0\iff s^3+4s^2+3s+K=0 .$$
 <h2 id="membrana">3. El tambor: series de Fourier en dos dimensiones</h2>
 <p>Una membrana cuadrada fija en los bordes cumple la ecuación de ondas $u_{tt}=c^2\Delta u$. Separando variables:</p>
 $$u(x,y,t)=\sum_{m,n\ge1}a_{mn}\sin(m\pi x)\sin(n\pi y)\cos(\omega_{mn}t),\qquad \omega_{mn}=c\pi\sqrt{m^2+n^2}.$$
-<p>Cada <b>modo normal</b> vibra con su propia frecuencia. A diferencia de una cuerda, las frecuencias $\sqrt{m^2+n^2}$ no son múltiplos enteros de la fundamental: por eso un tambor no suena "afinado" como una guitarra.</p>
+<p>Cada <b>modo normal</b> vibra con su propia frecuencia. A diferencia de una cuerda, las frecuencias $\sqrt{m^2+n^2}$ no son múltiplos enteros de la fundamental: por eso un tambor no suena «afinado» como una guitarra.</p>
 <div class="lab"><span class="lbl">Laboratorio 3D animado</span>
   <canvas id="mem" class="v3d"></canvas>
   <div class="controls">
@@ -185,7 +185,7 @@ $$\left|\frac1N\sum_{n=1}^{N}e^{2\pi ikn\alpha}\right|\le\frac{1}{N}\cdot\frac{2
 <h2 id="weierstrass">13. Una función continua que no es derivable en ningún punto</h2>
 <p>Weierstrass (1872) sorprendió a todos con una serie de Fourier lacunar (con huecos enormes entre las frecuencias):</p>
 $$W(x)=\sum_{n=0}^{\infty}a^n\cos(b^n\pi x),\qquad 0&lt;a&lt;1,\quad ab\ge1 .$$
-<p>Converge uniformemente (criterio M con $\sum a^n$), así que es continua, pero cada término agrega oscilaciones cada vez más rápidas y la gráfica es "rugosa" a toda escala: <b>autosemejante</b>, un fractal. Haz zoom y verás el mismo dibujo una y otra vez.</p>
+<p>Converge uniformemente (criterio M con $\sum a^n$), así que es continua, pero cada término agrega oscilaciones cada vez más rápidas y la gráfica es «rugosa» a toda escala: <b>autosemejante</b>, un fractal. Haz zoom y verás el mismo dibujo una y otra vez.</p>
 <div class="lab"><span class="lbl">Laboratorio 2D animado</span>
   <canvas id="wf" class="plot-lg"></canvas>
   <div class="controls">
@@ -331,7 +331,7 @@ function cubicRoots(a,b,c){ // raíces de s^3+a s^2+b s+c (Durand–Kerner)
     const re=new Float64Array(N),im=new Float64Array(N);for(let i=0;i<N;i++){const e=Math.exp(-ks[i]*ks[i]*tm);re[i]=fre[i]*e;im[i]=fim[i]*e;}
     const mag=[],kk=[];for(let i=N/2+1;i<N;i++){kk.push(ks[i]);mag.push(Math.hypot(re[i],im[i])*L/N);}for(let i=0;i<=N/2;i++){kk.push(ks[i]);mag.push(Math.hypot(re[i],im[i])*L/N);}
     fft(re,im,true);
-    plot($('hx'),[{x:xs,y:f0,color:cssv('--axis'),width:1.2,dash:[4,3]},{x:xs,y:Array.from(re),color:cssv('--c2'),width:2.4,fill:alpha(cssv('--c2'),.12)}],{xmin:-10,xmax:10,ymin:0,ymax:3.1,xlabel:'x',ylabel:`t = ${tm.toFixed(2)}`});
+    plot($('hx'),[{x:xs,y:f0,color:cssv('--axis'),width:1.2,dash:[4,3]},{x:xs,y:Array.from(re),color:cssv('--c2'),width:2.4,fill:alpha(cssv('--c2'),.12)}],{xmin:-10,xmax:10,ymin:0,ymax:3.1,xlabel:'x',ylabel:`t = ${coma(tm.toFixed(2))}`});
     plot($('hw'),[{x:kk,y:mag,color:cssv('--c1'),width:2}],{xmin:-8,xmax:8,ymin:0,xlabel:'ω'});
   });
 })();
@@ -357,7 +357,7 @@ function cubicRoots(a,b,c){ // raíces de s^3+a s^2+b s+c (Durand–Kerner)
     show($('imF'),null,(a,i)=>{const y=Math.floor(i/N),x=i%N,j=((y+N/2)%N)*N+(x+N/2)%N;if(mask[j])return[255,255,255];return cmap(Math.log1p(Math.hypot(FR[j],FI[j]))/lm);});
     show($('imR'),re,(a,i)=>{const c=Math.round(255*clamp(a[i],0,1));return[c,c,c];});
     let e=0,n=0;for(let i=0;i<N*N;i++){e+=(re[i]-img[i])**2;n+=img[i]**2;}
-    $('imread').innerHTML=`Se guardan ${keep} de ${N*N} coeficientes. Error relativo: <b>${(100*Math.sqrt(e/n)).toFixed(2)} %</b>. La imagen suave se comprime mucho mejor que la de bordes nítidos: los bordes son "saltos" y necesitan muchas frecuencias altas (con efecto Gibbs alrededor).`;}
+    $('imread').innerHTML=`Se guardan ${keep} de ${N*N} coeficientes. Error relativo: <b>${coma((100*Math.sqrt(e/n)).toFixed(2))} %</b>. La imagen suave se comprime mucho mejor que la de bordes nítidos: los bordes son «saltos» y necesitan muchas frecuencias altas (con efecto Gibbs alrededor).`;}
   bindInputs(['imk','imsrc'],draw);lab(draw);
 })();
 
@@ -394,7 +394,7 @@ function cubicRoots(a,b,c){ // raíces de s^3+a s^2+b s+c (Durand–Kerner)
   animate($('qm'),dt=>{const k=$('qs').value+'|'+$('qk').value;if(k!==key){key=k;init();}if(st.on){tm+=dt*2.5;if(tm>40)key='';}
     const re=new Float64Array(N),im=new Float64Array(N);for(let i=0;i<N;i++){const ph=-ks[i]*ks[i]*tm/2,c=Math.cos(ph),s=Math.sin(ph);re[i]=P0r[i]*c-P0i[i]*s;im[i]=P0r[i]*s+P0i[i]*c;}
     fft(re,im,true);const d=Array.from(re,(r,i)=>r*r+im[i]*im[i]);
-    plot($('qm'),[{x:xs,y:Array.from(re),color:alpha(cssv('--c1'),.8),width:1.2},{x:xs,y:d,color:cssv('--c4'),width:2.4,fill:alpha(cssv('--c4'),.15)}],{xmin:-45,xmax:55,ymin:-0.7,ymax:0.75,xlabel:'x',ylabel:`t = ${tm.toFixed(1)}`});
+    plot($('qm'),[{x:xs,y:Array.from(re),color:alpha(cssv('--c1'),.8),width:1.2},{x:xs,y:d,color:cssv('--c4'),width:2.4,fill:alpha(cssv('--c4'),.15)}],{xmin:-45,xmax:55,ymin:-0.7,ymax:0.75,xlabel:'x',ylabel:`t = ${coma(tm.toFixed(1))}`});
     const s0=+$('qs').value,sig=s0*Math.sqrt(1+(tm/(2*s0*s0))**2);
     if(fr++%15===0){$('qread').innerHTML=`Ancho teórico $\\sigma(t)=\\sigma_0\\sqrt{1+\\left(\\frac{t}{2\\sigma_0^2}\\right)^2}=${sig.toFixed(2)}$ · velocidad de grupo $=k_0=${(+$('qk').value).toFixed(1)}$`;
     renderMath($('qread'));}
@@ -472,7 +472,7 @@ function drawRadar(){const N=1024,L=200,d=+$('rd').value,sg=+$('rs').value,r=mul
   const P=plot($('rdC'),[{x:n,y:Array.from(Cr),color:cssv('--c4'),width:1.6}],{xmin:0,xmax:N,xlabel:'retraso τ'});
   P.ctx.strokeStyle=cssv('--c2');P.ctx.setLineDash([4,3]);P.ctx.beginPath();P.ctx.moveTo(P.X(best),10);P.ctx.lineTo(P.X(best),P.h-24);P.ctx.stroke();P.ctx.setLineDash([]);
   let snr=0;for(let i=0;i<L;i++)snr+=(0.8*p[i])**2;snr=10*Math.log10(snr/L/(sg*sg+1e-9));
-  $('rdread').innerHTML=`Retraso detectado: <b>${best}</b> (real: ${d}) `+(Math.abs(best-d)<=2?'✓':'✗ <b>el ruido ganó</b>')+`. Relación señal/ruido por muestra: ${sg>0?snr.toFixed(1)+' dB':'sin ruido'}. Con mucho ruido el eco no se ve a simple vista, pero la correlación suma la energía de todo el pulso.`;
+  $('rdread').innerHTML=`Retraso detectado: <b>${best}</b> (real: ${d}) `+(Math.abs(best-d)<=2?'✓':'✗ <b>el ruido ganó</b>')+`. Relación señal/ruido por muestra: ${coma(sg>0?snr.toFixed(1)+' dB':'sin ruido')}. Con mucho ruido el eco no se ve a simple vista, pero la correlación suma la energía de todo el pulso.`;
 }
 bindInputs(['rd','rs'],drawRadar);lab(drawRadar);
 
@@ -489,7 +489,7 @@ bindInputs(['rd','rs'],drawRadar);lab(drawRadar);
     const xs=Array.from({length:bins},(_,i)=>(i+0.5)/bins);
     plot($('wh'),[{x:xs,y:H.map(v=>v/N*bins),color:cssv('--c2'),stems:true,r:3},{x:[0,1],y:[1,1],color:cssv('--axis'),width:1,dash:[4,3]}],{xmin:0,xmax:1,ymin:0,ymax:Math.max(2,Math.max(...H)/N*bins*1.1),xlabel:'{nα}',ylabel:'densidad'});
     const rat=a===0.25||Math.abs(a-2/7)<1e-6;
-    $('wread').textContent=`Suma de Weyl con k = 1: |(1/N) Σ e^(2πinα)| = ${(Math.hypot(sr,si)/N).toExponential(2)}. `+(rat?'α racional: los puntos caen en unas pocas posiciones y el histograma nunca se aplana.':'α irracional: la suma tiende a 0 y el histograma se aplana.');
+    $('wread').textContent=`Suma de Weyl con k = 1: |(1/N) Σ e^(2πinα)| = ${coma((Math.hypot(sr,si)/N).toExponential(2))}. `+(rat?'α racional: los puntos caen en unas pocas posiciones y el histograma nunca se aplana.':'α irracional: la suma tiende a 0 y el histograma se aplana.');
   });})();
 
 /* ---------- 13. Weierstrass ---------- */
@@ -497,7 +497,7 @@ bindInputs(['rd','rs'],drawRadar);lab(drawRadar);
   animate($('wf'),dt=>{if(st.on)tm+=dt;const b=+$('wb').value,a=+$('waa').value,x0=0.2,z=Math.pow(b,(tm*0.35)%3),wd=1/z;
     const xs=lin(x0-wd,x0+wd,1400),Nmax=Math.floor(Math.log(1e12)/Math.log(b));
     const W=x=>{let s=0,an=1,bn=1;for(let n=0;n<=Nmax;n++){s+=an*Math.cos(bn*PI*x);an*=a;bn*=b;}return s;};
-    plot($('wf'),[{x:xs,y:xs.map(W),color:cssv('--c1'),width:1.4}],{xlabel:'x',ylabel:`zoom ×${z.toFixed(1)}`});
+    plot($('wf'),[{x:xs,y:xs.map(W),color:cssv('--c1'),width:1.4}],{xlabel:'x',ylabel:`zoom ×${coma(z.toFixed(1))}`});
     const txt=`Zoom alrededor de $x=0.2$ · $ab=${(a*b).toFixed(2)}$ `+(a*b>=1?'(≥ 1: no derivable en ningún punto)':'(&lt; 1: la serie de derivadas converge uniformemente y $W$ sí es derivable)');
     if(txt!==last){last=txt;$('wfread').innerHTML=txt;renderMath($('wfread'));}});
 })();

@@ -39,16 +39,16 @@ La relación es $\omega=2\pi\xi$, y $\hat f_\omega(\omega)=\hat f_\xi\big(\tfrac
 </div>
 
 <h2 id="enrollar">2. La máquina de enrollar</h2>
-<p data-conv="ordinaria">Una forma de ver la definición: $f(t)e^{-2\pi i\xi t}$ <b>enrolla</b> la gráfica de $f$ alrededor del origen, dando $\xi$ vueltas por segundo. Luego la integral mide el <b>centro de masa</b> de la figura enrollada. Si $\xi$ coincide con una frecuencia presente en $f$, los "picos" de la señal caen siempre del mismo lado y el centro de masa se aleja del origen. Si no coincide, la figura queda balanceada y el centro de masa está cerca de $0$.</p>
+<p data-conv="ordinaria">Una forma de ver la definición: $f(t)e^{-2\pi i\xi t}$ <b>enrolla</b> la gráfica de $f$ alrededor del origen, dando $\xi$ vueltas por segundo. Luego la integral mide el <b>centro de masa</b> de la figura enrollada. Si $\xi$ coincide con una frecuencia presente en $f$, los «picos» de la señal caen siempre del mismo lado y el centro de masa se aleja del origen. Si no coincide, la figura queda balanceada y el centro de masa está cerca de $0$.</p>
 <div class="lab" data-conv="ordinaria"><span class="lbl">Laboratorio 2D animado</span>
   <div class="grid2"><canvas id="wind" class="plot-lg"></canvas><div><canvas id="wsig" class="plot-sm" style="height:130px"></canvas><canvas id="wcm" class="plot-sm" style="height:170px"></canvas></div></div>
   <div class="controls">
-    <label>Señal <select id="wfun"><option value="one">1 + cos(2π·3t)</option><option value="two">1 + 0.6 cos(2π·2t) + 0.4 cos(2π·5t)</option></select></label>
+    <label>Señal <select id="wfun"><option value="one">1 + cos(2π·3t)</option><option value="two">1 + 0,6 cos(2π·2t) + 0,4 cos(2π·5t)</option></select></label>
     <label>Frecuencia de enrollado $\xi$ <input type="range" id="wxi" min="0" max="7" step="0.01" value="1.3"><output></output></label>
     <button id="wplay"></button>
   </div>
   <div class="legend"><span style="--k:var(--c1)">figura enrollada</span><span style="--k:var(--c2)">centro de masa</span><span style="--k:var(--c4)">$\Real$ del centro de masa vs. $\xi$</span></div>
-  <p class="note">El botón activa un barrido automático de $\xi$. El pico en $\xi=0$ corresponde a la componente constante (el "$1$").</p>
+  <p class="note">El botón activa un barrido automático de $\xi$. El pico en $\xi=0$ corresponde a la componente constante (el «$1$»).</p>
 </div>
 
 <h2 id="pares">3. Pares de transformadas</h2>
@@ -146,12 +146,12 @@ Por Fubini (válido si $f,g\in L^1$): $\widehat{f*g}(\omega)=\iint f(\tau)g(t-\t
 <h2 id="distribuciones">7. La delta de Dirac y las distribuciones</h2>
 <p>Funciones como $1$, $\cos t$ o $u(t)$ no son integrables, así que la integral de Fourier no converge. La solución de Schwartz es definir la transformada <b>por dualidad</b>: para una distribución temperada $T$,</p>
 <div data-conv="ambas">$$\langle\hat T,\varphi\rangle:=\langle T,\hat\varphi\rangle\quad\text{para toda función de prueba }\varphi\in\mathcal S(\R).$$</div>
-<p data-conv="angular">Con esto, $\hat\delta=1$, $\hat 1=2\pi\delta$, y la delta queda como el "impulso ideal" que contiene todas las frecuencias con la misma amplitud. El <b>peine de Dirac</b> $\sum_n\delta(t-nT)$ se transforma en otro peine, $\frac{2\pi}{T}\sum_k\delta\!\left(\omega-\frac{2\pi k}{T}\right)$, y de ahí sale el teorema de muestreo.</p>
+<p data-conv="angular">Con esto, $\hat\delta=1$, $\hat 1=2\pi\delta$, y la delta queda como el «impulso ideal» que contiene todas las frecuencias con la misma amplitud. El <b>peine de Dirac</b> $\sum_n\delta(t-nT)$ se transforma en otro peine, $\frac{2\pi}{T}\sum_k\delta\!\left(\omega-\frac{2\pi k}{T}\right)$, y de ahí sale el teorema de muestreo.</p>
 
 <h3>La fórmula de sumación de Poisson</h3>
 <p>Una de las fórmulas más sorprendentes del análisis: si $f$ decae suficientemente rápido (por ejemplo, $f$ en la clase de Schwartz),</p>
 <div data-conv="angular">$$\sum_{n\in\Z}f(n)=\sum_{k\in\Z}\hat f(2\pi k).$$</div>
-<p>Sumar una función en los enteros es lo mismo que sumar su transformada en los múltiplos de $2\pi$. Es la versión "con funciones" del hecho de que la transformada de un peine es un peine. Aplicada a la gaussiana da la identidad de la función theta de Jacobi, $\vartheta(s)=s^{-1/2}\vartheta(1/s)$ con $\vartheta(s)=\sum_n e^{-\pi n^2 s}$, que Riemann usó para estudiar la función zeta. Ver Stein y Shakarchi, cap. 5 §3.</p>
+<p>Sumar una función en los enteros es lo mismo que sumar su transformada en los múltiplos de $2\pi$. Es la versión «con funciones» del hecho de que la transformada de un peine es un peine. Aplicada a la gaussiana da la identidad de la función theta de Jacobi, $\vartheta(s)=s^{-1/2}\vartheta(1/s)$ con $\vartheta(s)=\sum_n e^{-\pi n^2 s}$, que Riemann usó para estudiar la función zeta. Ver Stein y Shakarchi, cap. 5 §3.</p>
 
 <h2 id="muestreo">8. Muestreo y aliasing</h2>
 <div class="box thm"><span class="lbl">Teorema de muestreo (Nyquist–Shannon)</span>
@@ -165,7 +165,7 @@ $$f(t)=\sum_{n\in\Z}f\!\left(\tfrac{n}{f_s}\right)\sinc\!\big(\pi(f_s t-n)\big).
     <label>Frecuencia de la señal $f$ (Hz) <input type="range" id="alf" min="0.5" max="20" step="0.1" value="7"><output></output></label>
     <label>Frecuencia de muestreo $f_s$ (Hz) <input type="range" id="alfs" min="3" max="40" step="0.5" value="10"><output></output></label>
   </div>
-  <div class="legend"><span style="--k:var(--axis)">señal real</span><span style="--k:var(--c1)">muestras</span><span style="--k:var(--c2)">lo que "ve" el muestreo (alias)</span></div>
+  <div class="legend"><span style="--k:var(--axis)">señal real</span><span style="--k:var(--c1)">muestras</span><span style="--k:var(--c2)">lo que «ve» el muestreo (alias)</span></div>
   <div class="readout" id="alread"></div>
 </div>
 
@@ -258,7 +258,7 @@ const PI=Math.PI;
     ctx.strokeStyle=alpha(cssv('--c1'),.85);ctx.lineWidth=1.3;ctx.beginPath();
     ts.forEach((t,i)=>{const r=g(t)*R,a=-2*PI*xi*t,x=cx+r*Math.cos(a),y=cy-r*Math.sin(a);i?ctx.lineTo(x,y):ctx.moveTo(x,y);});ctx.stroke();
     const m=CM(g,xi);ctx.fillStyle=cssv('--c2');ctx.beginPath();ctx.arc(cx+m[0]*R,cy-m[1]*R,6,0,7);ctx.fill();
-    ctx.fillStyle=cssv('--muted');ctx.font='12px system-ui';ctx.textAlign='left';ctx.fillText(`ξ = ${xi.toFixed(2)} vueltas/s`,8,16);
+    ctx.fillStyle=cssv('--muted');ctx.font='12px system-ui';ctx.textAlign='left';ctx.fillText(`ξ = ${coma(xi.toFixed(2))} vueltas/s`,8,16);
     const s=lin(0,T,600);
     plot($('wsig'),[{x:s,y:s.map(g),color:cssv('--c3'),width:1.6}],{ymin:0,ymax:2.1,xlabel:'t (s)'});
     const P=plot($('wcm'),[{x:xis,y:cmRe,color:cssv('--c4'),width:2}],{ymin:-0.15,ymax:1.1,xlabel:'ξ (Hz)'});
@@ -278,7 +278,7 @@ function drawPairs(){
   plot($('pt'),[{x:ts,y:ts.map(F.f),color:cssv('--c3'),width:2.2,fill:alpha(cssv('--c3'),.12)}],{ymin:-0.1,ymax:1.1,xlabel:'t'});
   plot($('pw'),[{x:ws,y:Fv.map(z=>Math.hypot(z[0],z[1])),color:cssv('--axis'),width:1.2,dash:[4,3]},{x:ws,y:Fv.map(z=>z[0]),color:cssv('--c1'),width:2},{x:ws,y:Fv.map(z=>z[1]),color:cssv('--c2'),width:2}],{xlabel:'ω'});
   const pr=F.st*F.sw;
-  $('pread').innerHTML=`$\\sigma_t=${F.st.toFixed(3)}$, $\\sigma_\\omega=${isFinite(F.sw)?F.sw.toFixed(3):'\\infty'}$ ⇒ $\\sigma_t\\sigma_\\omega=${isFinite(pr)?pr.toFixed(3):'\\infty'}$ `+(fk==='gauss'?'(<b>igualdad: la gaussiana es óptima</b>)':isFinite(pr)?'(≥ 0.5, como exige Heisenberg)':'(la discontinuidad hace que $|\\hat f|^2$ decaiga como $1/\\omega^2$ y la varianza en frecuencia diverja)');
+  $('pread').innerHTML=`$\\sigma_t=${F.st.toFixed(3)}$, $\\sigma_\\omega=${isFinite(F.sw)?F.sw.toFixed(3):'\\infty'}$ ⇒ $\\sigma_t\\sigma_\\omega=${isFinite(pr)?pr.toFixed(3):'\\infty'}$ `+(fk==='gauss'?'(<b>igualdad: la gaussiana es óptima</b>)':isFinite(pr)?'(≥ 0,5, como exige Heisenberg)':'(la discontinuidad hace que $|\\hat f|^2$ decaiga como $1/\\omega^2$ y la varianza en frecuencia diverja)');
   renderMath($('pread'));
 }
 bindInputs(['pfun','pa'],drawPairs);lab(drawPairs);
@@ -329,7 +329,7 @@ function drawAlias(){
   const P=plot($('al2'),[{x:xs,y:ys,color:cssv('--c1'),stems:true}],{xmin:-45,xmax:45,ymin:0,ymax:1.2,xlabel:'frecuencia (Hz)'});
   P.ctx.fillStyle=alpha(cssv('--c3'),.12);P.ctx.fillRect(P.X(-fs/2),10,P.X(fs/2)-P.X(-fs/2),P.h-34);
   P.ctx.fillStyle=cssv('--c3');P.ctx.font='12px system-ui';P.ctx.textAlign='center';P.ctx.fillText('banda de Nyquist [−fs/2, fs/2]',P.X(0),22);
-  $('alread').innerHTML=f<fs/2?`$f_s=${fs}$ Hz $&gt; 2f=${(2*f).toFixed(1)}$ Hz: <b>muestreo correcto</b>, la señal se reconstruye.`:`$f_s=${fs}$ Hz $\\le 2f=${(2*f).toFixed(1)}$ Hz: <b>aliasing</b>. La señal de ${f.toFixed(1)} Hz se ve como una de <b>${fa.toFixed(2)} Hz</b>. En el espectro, una réplica cae dentro de la banda de Nyquist.`;
+  $('alread').innerHTML=f<fs/2?`$f_s=${fs}$ Hz $&gt; 2f=${(2*f).toFixed(1)}$ Hz: <b>muestreo correcto</b>, la señal se reconstruye.`:`$f_s=${fs}$ Hz $\\le 2f=${(2*f).toFixed(1)}$ Hz: <b>aliasing</b>. La señal de ${coma(f.toFixed(1))} Hz se ve como una de <b>${coma(fa.toFixed(2))} Hz</b>. En el espectro, una réplica cae dentro de la banda de Nyquist.`;
   renderMath($('alread'));
 }
 bindInputs(['alf','alfs'],drawAlias);lab(drawAlias);
@@ -348,7 +348,7 @@ function drawFFT(){
   const P=plot($('ff2'),[{x:fr,y:mag,color:cssv('--c4'),width:1.6}],{ymin:0,xlabel:'Hz'});
   P.ctx.fillStyle=alpha(cssv('--c2'),.12);P.ctx.fillRect(P.X(fc),10,P.X(128)-P.X(fc),P.h-34);
   let err=0;for(let n=0;n<N;n++)err+=(re[n]-clean[n])**2;err=Math.sqrt(err/N);
-  $('ffread').innerHTML=`Error RMS tras filtrar: <b>${err.toFixed(3)}</b> (ruido original: ${sg.toFixed(2)}). `+(fc<f2?'<b>El corte está por debajo de la segunda frecuencia: también la eliminaste.</b> ':'')+`DFT directa: ${N*N} productos; FFT: aprox. ${N*Math.log2(N)} → ${(N/Math.log2(N)).toFixed(0)} veces menos.`;
+  $('ffread').innerHTML=`Error RMS tras filtrar: <b>${coma(err.toFixed(3))}</b> (ruido original: ${coma(sg.toFixed(2))}). `+(fc<f2?'<b>El corte está por debajo de la segunda frecuencia: también la eliminaste.</b> ':'')+`DFT directa: ${N*N} productos; FFT: aprox. ${N*Math.log2(N)} → ${coma((N/Math.log2(N)).toFixed(0))} veces menos.`;
 }
 bindInputs(['ff_f2','ff_n','ff_c'],drawFFT);lab(drawFFT);
 
@@ -368,12 +368,12 @@ bindInputs(['ff_f2','ff_n','ff_c'],drawFFT);lab(drawFFT);
     S={t:[],f:[],z:[]};for(let i=0;i<frames.length;i+=fstep){S.t.push(frames[i].t);const row=[];for(let b=0;b<nb;b+=bstep){let v=0;for(let q=b;q<Math.min(nb,b+bstep);q++)v=Math.max(v,frames[i].m[q]);row.push(clamp((20*Math.log10(v/mx+1e-9)+50)/50,0,1));}S.z.push(row);}
     for(let b=0;b<nb;b+=bstep)S.f.push(b*binHz);nf=S.t.length;
     // Sin suavizado: cada cara es una medición |STFT| en dB (máximo sobre las casillas agrupadas).
-    $('spread').innerHTML=`Resolución: ${binHz.toFixed(1)} Hz en frecuencia, ${(W/fs*1000).toFixed(0)} ms de ventana en el tiempo. `+(W===64?'Ventana corta: el golpe se ve nítido, pero las frecuencias se emborronan.':W===512?'Ventana larga: frecuencias finas, pero el tiempo se emborrona.':'Compromiso intermedio. Prueba las otras ventanas.');}
+    $('spread').innerHTML=`Resolución: ${coma(binHz.toFixed(1))} Hz en frecuencia, ${coma((W/fs*1000).toFixed(0))} ms de ventana en el tiempo. `+(W===64?'Ventana corta: el golpe se ve nítido, pero las frecuencias se emborronan.':W===512?'Ventana larga: frecuencias finas, pero el tiempo se emborrona.':'Compromiso intermedio. Prueba las otras ventanas.');}
   const c=$('spec3'),v=View3D(c,{yaw:-0.45,pitch:0.8,scale:0.3,spin:0.06});
   animate(c,dt=>{compute();v.begin(dt);const nt=S.t.length,nfq=S.f.length;
     v.floorGrid([[-1.3,1.3],[-1.1,1.1]],8,-0.6);
     v.surface((i,j)=>{i=Math.round(i);j=Math.round(j);return[-1.3+2.6*i/(nt-1),-1.1+2.2*j/(nfq-1),-0.6+0.55*S.z[i][j]];},0,nt-1,nt-1,0,nfq-1,nfq-1,(a,b,p)=>cmap((p[2]+0.6)/0.55),{});
-    const mu=cssv('--muted');v.text([0,-1.35,-0.6],'tiempo →',mu);v.text([1.55,0,-0.6],'frecuencia →',mu);v.text([-1.45,-1.1,-0.75],'0 s',mu,'10px system-ui');v.text([1.45,-1.1,-0.75],dur+' s',mu,'10px system-ui');v.text([1.4,1.2,-0.75],fmax+' Hz',mu,'10px system-ui');
+    const mu=cssv('--muted');v.text([0,-1.35,-0.6],'tiempo →',mu);v.text([1.55,0,-0.6],'frecuencia →',mu);v.text([-1.45,-1.1,-0.75],'0 s',mu,'10px system-ui');v.text([1.45,-1.1,-0.75],coma(dur)+' s',mu,'10px system-ui');v.text([1.4,1.2,-0.75],fmax+' Hz',mu,'10px system-ui');
     v.render();});
 })();
 </script>

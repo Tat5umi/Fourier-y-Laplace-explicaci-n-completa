@@ -167,3 +167,28 @@ main>footer{margin-top:30px;color:var(--muted);font-size:.9rem}
 @media (max-width:820px){.cover{grid-template-columns:1fr}.cover-art{max-width:460px;width:100%;margin:0 auto}}
 
 @media (max-width:700px){body{font-size:17px}h2{font-size:1.4rem;margin-top:56px}.controls input[type=range]{width:120px}main{padding:6px 16px 30px}.lab{padding:14px 12px;border-radius:12px}}
+
+/* ---------- impresión ----------
+   Tema claro (assets/tokens.css), sin navegación ni mandos. assets/common.js abre las demostraciones
+   y redibuja las gráficas antes de imprimir. En los ejercicios sólo salen las soluciones abiertas. */
+@page{margin:16mm 15mm}
+@media print{
+  body{font-size:10.5pt;line-height:1.5;background:none;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+  main{max-width:none;padding:0;overflow:visible}
+  main p,main li,.timeline div{max-width:none}
+  .topbar,.toc,.pager,.stepbar,.controls button,.controls input,.signature .links,details:not([open]){display:none}
+  header.hero,.cover{padding-top:0}
+  h1{font-size:24pt} h2{font-size:15pt;margin-top:24pt} h3{font-size:12.5pt;margin-top:16pt}
+  h1,h2,h3,h4,.lbl,summary{break-after:avoid}
+  p,li{orphans:3;widows:3}
+  .tablewrap>a.conv{display:block;width:fit-content;break-after:avoid}
+  thead{break-after:avoid} h2{break-inside:avoid}
+  .box,.lab,.card,.navcard,tr,figure,canvas,.katex-display,.timeline div,.book{break-inside:avoid}
+  .katex-display,.tablewrap{overflow:visible}
+  .lab,.card{box-shadow:none}
+  .grid2{grid-template-columns:1fr 1fr}
+  canvas{height:auto!important;max-height:170mm;object-fit:contain}
+  .step{display:block;animation:none}
+  a{color:inherit;text-decoration-color:var(--rule)}
+  .signature{background:none}
+}

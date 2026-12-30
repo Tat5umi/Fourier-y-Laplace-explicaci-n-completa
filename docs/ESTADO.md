@@ -3,7 +3,7 @@
 Memoria compartida entre sesiones. Cada sesión la lee al empezar y la actualiza en el mismo commit que su trabajo.
 
 **Rama:** `editorial/obsidian`. Sin merge a `main` hasta que el autor lo apruebe.
-**En curso:** punto 10 — 2026-12-30 10:21 (Bogotá)
+**En curso:** libre
 
 ## Reglas
 
@@ -24,6 +24,8 @@ Memoria compartida entre sesiones. Cada sesión la lee al empezar y la actualiza
 - `\dd` se define como `\mathop{}\!\mathrm{d}`: pone el espacio fino sólo donde hace falta. No se escribe `\,` delante.
 - Los colores y las familias se definen sólo en `assets/tokens.css`. Los dos cuerpos de texto (18 px en páginas, 17 px en el laboratorio) se mantienen a propósito: lectura larga frente a controles y tablas.
 - Los coeficientes de las series de Fourier no llevan marca de convención: su normalización está escrita en la propia fórmula.
+- Decimales: en el código y en las fórmulas fuente llevan punto; al mostrarlos, coma. En las páginas lo hacen `coma()` y `renderMath` (`assets/common.js`). Todo número calculado que se muestre fuera de una fórmula pasa por `coma()`. Lo que el lector escribe en el laboratorio y el código siguen con punto.
+- Al imprimir `ejercicios.html` sólo salen las pistas y soluciones que el lector haya abierto, para que sirva de hoja de trabajo.
 - Quedan para el autor: licencias, DOI en Zenodo, artículo en JOSE, piloto en EAFIT, modelo de cobro del tutor de nivel 1, y el merge a `main`.
 - `creditos.json` (nombres y carpetas de los PDF del autor) no va en el repo, por decisión suya: vive en `90 Sistema/creditos.json` de la bóveda. No volver a subirlo ni copiar esos nombres a otros archivos.
 
@@ -48,8 +50,8 @@ Detalle de los puntos 1 a 12 en `EDITORIAL_FASE1_AUDITORIA.md`; del 13 en adelan
 - [x] 9. Tokens compartidos en `assets/tokens.css`; mínimo de 12 px; contraste AA en claro y oscuro, con prueba (`estilos.test.ts`).
 - [ ] 10. Fuentes alojadas en el repo, comillas «», coma decimal y estilos de impresión.
   - [x] 10a. Fuentes en `assets/fonts` (STIX Two Text e IBM Plex Sans variables, OFL, sin modificar) con `npm run fuentes`; prueba de que nadie las pide fuera. KaTeX sigue en jsDelivr hasta el punto 17.
-  - [ ] 10b. Comillas «» y coma decimal en las páginas: texto, fórmulas y lecturas de los laboratorios.
-  - [ ] 10c. Estilos de impresión en las páginas.
+  - [x] 10b. Comillas «» y coma decimal en las páginas: texto, fórmulas, lecturas y rótulos de las gráficas, con prueba y comprobación en navegador.
+  - [x] 10c. Estilos de impresión en las páginas: tema claro, demostraciones abiertas y gráficas redibujadas.
   - [ ] 10d. Comillas, coma decimal e impresión en el laboratorio (`lab-src/src`).
 - [ ] 11. Fuentes externas: separar «ficha comprobada» de «contenido leído»; DOI sólo si lo da un registro.
   - [x] 11a. `EXTERNAL_RECORDS` en `catalog.ts`, con enlace en el laboratorio, `.bib` y notas, y prueba. 10 de 26 comprobadas; páginas de Talbot completadas (97–120).
@@ -81,3 +83,4 @@ Detalle de los puntos 1 a 12 en `EDITORIAL_FASE1_AUDITORIA.md`; del 13 en adelan
 - Pendiente en Obsidian: los 7 grupos `tag:#fl/…` de `.obsidian/graph.json`. Los añadidos a las 10:09 desaparecieron a las 10:14, con Obsidian abierto; se volvieron a añadir a las 10:21. Quitar este pendiente sólo si siguen ahí en la ejecución siguiente.
 - 2026-12-30 (10:23): punto 6, desde una sesión con acceso a los libros. Tabla de `fourier.html`, catálogo y nota de convenciones actualizados. Con esto no quedan puntos [PDF].
 - 2026-12-30 (10:40): punto 11a, desde una sesión paralela. Sigue el 11b.
+- 2026-12-30 (10:38): puntos 10a (commit «Fuentes alojadas…»), 10b y 10c (commit «Comillas, coma decimal e impresión en las páginas»). Nuevo `lab-src/tools/navegador_paginas.py`: revisa las 9 páginas y la portada del laboratorio en claro y oscuro, a 1280 y 390 px, y con una carpeta como argumento guarda capturas y PDF. Impresión revisada en PDF en 4 páginas (Fourier, Series, Aplicaciones, Ejercicios) y la portada. Las carpetas `lab/` generadas chocan si dos sesiones trabajan a la vez: se resuelve reconstruyendo. Sigue el 10d.
