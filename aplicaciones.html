@@ -74,15 +74,22 @@ $$u(x,t)=\big(f*G_t\big)(x),\qquad G_t(x)=\frac{1}{\sqrt{4\pi\kappa t}}e^{-x^2/4
 
 <h2 id="compresion">5. Compresión: JPEG y MP3</h2>
 <p>Las imágenes y sonidos naturales concentran casi toda su energía en pocas frecuencias (por Parseval, energía en el tiempo = energía en frecuencia). Comprimir consiste en <b>guardar sólo los coeficientes grandes</b>. JPEG usa la transformada coseno discreta en bloques de $8\times8$; MP3 usa una variante (MDCT) más un modelo de qué frecuencias no oye el oído.</p>
-<div class="lab"><span class="lbl">Laboratorio: compresión con la FFT 2D</span>
-  <div class="grid3"><canvas id="imO" role="img" aria-label="Imagen original" style="height:200px;image-rendering:pixelated"></canvas><canvas id="imF" role="img" aria-label="Espectro de la imagen en escala logarítmica, con la frecuencia cero en el centro y en blanco los coeficientes conservados" style="height:200px;image-rendering:pixelated"></canvas><canvas id="imR" role="img" aria-label="Imagen reconstruida con los coeficientes conservados" style="height:200px;image-rendering:pixelated"></canvas></div>
+<div class="lab"><span class="lbl">Laboratorio: compresión con la FFT 2D y con la DCT por bloques</span>
+  <div class="grid3"><canvas id="imO" role="img" aria-label="Imagen original" style="height:200px;image-rendering:pixelated"></canvas><canvas id="imF" role="img" aria-label="Coeficientes de la imagen en escala logarítmica, con los conservados en blanco: el espectro completo, con la frecuencia cero en el centro, o los bloques de 8 por 8 de la DCT" style="height:200px;image-rendering:pixelated"></canvas><canvas id="imR" role="img" aria-label="Imagen reconstruida con los coeficientes conservados" style="height:200px;image-rendering:pixelated"></canvas></div>
   <div class="controls">
     <label>Coeficientes conservados <input type="range" id="imk" min="0.2" max="30" step="0.1" value="5"><output></output></label>
     <label>Imagen <select id="imsrc"><option value="txt">Texto y formas</option><option value="smooth">Paisaje suave</option></select></label>
+    <label>Método <select id="imm"><option value="fft">FFT de toda la imagen</option><option value="dct">DCT en bloques de 8×8</option></select></label>
   </div>
-  <p class="note">Izquierda: original (128×128). Centro: $\log|X_{k\ell}|$ con la frecuencia cero en el centro; en blanco, los coeficientes que se conservan. Derecha: reconstrucción.</p>
+  <p class="note">Izquierda: original (128×128). Centro: $\log|X_{k\ell}|$; en blanco, los coeficientes que se conservan. Con la FFT, la frecuencia cero está en el centro; con la DCT, en la esquina superior izquierda de cada bloque. Derecha: reconstrucción.</p>
   <div class="readout" id="imread"></div>
 </div>
+<p><b>Por qué coseno y no la DFT.</b> La DFT de un bloque supone que el bloque se repite, y al pegar el final con el principio suele aparecer un salto que no está en la imagen. La DCT refleja antes el bloque: la extensión par $x_0,\dots,x_{N-1},x_{N-1},\dots,x_0$ no salta en las uniones. Es una DFT del doble de largo, salvo una fase:</p>
+$$C_k=\sum_{n=0}^{N-1}x_n\cos\frac{\pi k(2n+1)}{2N}=\frac12\,e^{-i\pi k/2N}\,Y_k,\qquad Y=\text{DFT}_{2N}(x_0,\dots,x_{N-1},x_{N-1},\dots,x_0).$$
+<details><summary>Demostración</summary><div>
+En $Y_k$, el término $n$ y su reflejo, el $2N-1-n$, llevan el mismo $x_n$. Con $\theta=\frac{\pi k}{2N}$, sus exponenciales son $e^{-2i\theta n}$ y $e^{-2i\theta(2N-1-n)}=e^{2i\theta(n+1)}$, porque $e^{-4i\theta N}=e^{-2\pi ik}=1$. Al sacar $e^{i\theta}$, la suma de las dos es $e^{i\theta}\big(e^{-i\theta(2n+1)}+e^{i\theta(2n+1)}\big)=2e^{i\theta}\cos\theta(2n+1)$. Por tanto $Y_k=2e^{i\theta}C_k$. <span class="qed">∎</span>
+</div></details>
+<p>Es la misma razón por la que los coeficientes de una función continua decaen más rápido que los de una con saltos (<a href="series.html">series de Fourier</a>). Los bloques aportan otra cosa: un borde sólo ensucia el suyo. El JPEG real no elige los coeficientes más grandes: divide cada uno por un número de una tabla y redondea, con pasos más gruesos en las frecuencias altas, y después comprime los ceros. Con pocos coeficientes se ven las fronteras de los bloques, el defecto típico de un JPEG muy comprimido.</p>
 
 <h2 id="clt">6. Probabilidad: el teorema central del límite</h2>
 <p>La densidad de una suma de variables independientes es la <b>convolución</b> de sus densidades. En Fourier, la convolución es un producto: la función característica $\varphi_X(\omega)=\mathbb E\big[e^{i\omega X}\big]$ (la transformada de la densidad con el signo contrario en el exponente) de $S_n=X_1+\dots+X_n$, con las $X_j$ independientes y de la misma ley, es $\varphi_X(\omega)^n$. Normalizando y desarrollando $\varphi$ alrededor de $0$:</p>
@@ -338,7 +345,15 @@ function cubicRoots(a,b,c){ // raíces de s^3+a s^2+b s+c (Durand–Kerner)
 
 /* ---------- 5. Compresión 2D ---------- */
 (function(){
-  const N=128;let img=null,key='',FR=null,FI=null,order=null;
+  const N=128;let img=null,key='',FR=null,FI=null,order=null,D=null,orderD=null;
+  // DCT-II ortonormal de 8 puntos: filas B[k][n]
+  const B=Array.from({length:8},(_,k)=>Array.from({length:8},(_,n)=>Math.sqrt((k?2:1)/8)*Math.cos(PI*k*(2*n+1)/16)));
+  function dct8(a,inv){const o=new Float64Array(N*N),t=new Float64Array(64);
+    for(let by=0;by<N;by+=8)for(let bx=0;bx<N;bx+=8){
+      for(let y=0;y<8;y++)for(let k=0;k<8;k++){let v=0;for(let n=0;n<8;n++)v+=(inv?B[n][k]:B[k][n])*a[(by+y)*N+bx+n];t[8*y+k]=v;}
+      for(let x=0;x<8;x++)for(let k=0;k<8;k++){let v=0;for(let n=0;n<8;n++)v+=(inv?B[n][k]:B[k][n])*t[8*n+x];o[(by+k)*N+bx+x]=v;}}
+    return o;}
+  const error=r=>{let e=0,n=0;for(let i=0;i<N*N;i++){e+=(r[i]-img[i])**2;n+=img[i]**2;}return 100*Math.sqrt(e/n);};
   function makeImg(kind){const cv=document.createElement('canvas');cv.width=cv.height=N;const g=cv.getContext('2d');
     if(kind==='txt'){g.fillStyle='#fff';g.fillRect(0,0,N,N);g.fillStyle='#000';g.font='bold 34px serif';g.textAlign='center';g.fillText('∑ e',N/2,48);g.fillStyle='#555';g.beginPath();g.arc(36,92,22,0,7);g.fill();g.fillStyle='#999';g.fillRect(72,72,40,40);g.strokeStyle='#000';g.lineWidth=3;g.beginPath();for(let x=0;x<N;x++)g.lineTo(x,120+4*Math.sin(x/4));g.stroke();}
     else{for(let y=0;y<N;y++)for(let x=0;x<N;x++){const v=0.5+0.25*Math.sin(x/14)+0.15*Math.cos(y/9+x/30)+0.1*Math.exp(-((x-80)**2+(y-40)**2)/300);const c=Math.round(255*clamp(v,0,1));g.fillStyle=`rgb(${c},${c},${c})`;g.fillRect(x,y,1,1);}}
@@ -348,17 +363,22 @@ function cubicRoots(a,b,c){ // raíces de s^3+a s^2+b s+c (Durand–Kerner)
     for(let x=0;x<N;x++){for(let y=0;y<N;y++){r[y]=re[y*N+x];i2[y]=im[y*N+x];}fft(r,i2,inv);for(let y=0;y<N;y++){re[y*N+x]=r[y];im[y*N+x]=i2[y];}}}
   function show(cv,arr,fn){cv.width=cv.height=N;const g=cv.getContext('2d'),id=g.createImageData(N,N);for(let i=0;i<N*N;i++){const c=fn(arr,i);id.data[4*i]=c[0];id.data[4*i+1]=c[1];id.data[4*i+2]=c[2];id.data[4*i+3]=255;}g.putImageData(id,0,0);}
   function draw(){const k=$('imsrc').value;if(k!==key){key=k;img=makeImg(k);FR=Float64Array.from(img);FI=new Float64Array(N*N);fft2(FR,FI,false);
-      order=Array.from({length:N*N},(_,i)=>i).sort((a,b)=>Math.hypot(FR[b],FI[b])-Math.hypot(FR[a],FI[a]));}
+      order=Array.from({length:N*N},(_,i)=>i).sort((a,b)=>Math.hypot(FR[b],FI[b])-Math.hypot(FR[a],FI[a]));
+      D=dct8(img,false);orderD=Array.from({length:N*N},(_,i)=>i).sort((a,b)=>Math.abs(D[b])-Math.abs(D[a]));}
     const keep=Math.max(1,Math.round(N*N*(+$('imk').value)/100)),mask=new Uint8Array(N*N);for(let i=0;i<keep;i++)mask[order[i]]=1;
     const re=new Float64Array(N*N),im=new Float64Array(N*N);for(let i=0;i<N*N;i++)if(mask[i]){re[i]=FR[i];im[i]=FI[i];}
     fft2(re,im,true);
+    const maskD=new Uint8Array(N*N),dq=new Float64Array(N*N);for(let i=0;i<keep;i++){maskD[orderD[i]]=1;dq[orderD[i]]=D[orderD[i]];}
+    const rd=dct8(dq,true),porDct=$('imm').value==='dct',ver=porDct?rd:re;
     show($('imO'),img,(a,i)=>{const c=Math.round(255*a[i]);return[c,c,c];});
     let lm=0;for(let i=0;i<N*N;i++)lm=Math.max(lm,Math.log1p(Math.hypot(FR[i],FI[i])));
-    show($('imF'),null,(a,i)=>{const y=Math.floor(i/N),x=i%N,j=((y+N/2)%N)*N+(x+N/2)%N;if(mask[j])return[255,255,255];return cmap(Math.log1p(Math.hypot(FR[j],FI[j]))/lm);});
-    show($('imR'),re,(a,i)=>{const c=Math.round(255*clamp(a[i],0,1));return[c,c,c];});
-    let e=0,n=0;for(let i=0;i<N*N;i++){e+=(re[i]-img[i])**2;n+=img[i]**2;}
-    $('imread').innerHTML=`Se guardan ${keep} de ${N*N} coeficientes. Error relativo: <b>${coma((100*Math.sqrt(e/n)).toFixed(2))} %</b>. La imagen suave se comprime mucho mejor que la de bordes nítidos: los bordes son «saltos» y necesitan muchas frecuencias altas (con efecto Gibbs alrededor).`;}
-  bindInputs(['imk','imsrc'],draw);lab(draw);
+    if(porDct){let ld=0;for(let i=0;i<N*N;i++)ld=Math.max(ld,Math.log1p(20*Math.abs(D[i])));
+      show($('imF'),null,(a,i)=>maskD[i]?[255,255,255]:cmap(Math.log1p(20*Math.abs(D[i]))/ld));}
+    else show($('imF'),null,(a,i)=>{const y=Math.floor(i/N),x=i%N,j=((y+N/2)%N)*N+(x+N/2)%N;if(mask[j])return[255,255,255];return cmap(Math.log1p(Math.hypot(FR[j],FI[j]))/lm);});
+    show($('imR'),ver,(a,i)=>{const c=Math.round(255*clamp(a[i],0,1));return[c,c,c];});
+    const p=x=>coma(x.toFixed(2))+' %';
+    $('imread').innerHTML=`Se guardan ${keep} de ${N*N} coeficientes. Error relativo: <b>${p(error(re))}</b> con la FFT de toda la imagen y <b>${p(error(rd))}</b> con la DCT por bloques${keep<N*N/64?` (hay ${N*N/64} bloques: con menos coeficientes que bloques, algunos quedan en negro)`:''}. La imagen suave se comprime mucho mejor que la de bordes nítidos: los bordes son «saltos» y necesitan muchas frecuencias altas (con efecto Gibbs alrededor).`;}
+  bindInputs(['imk','imsrc','imm'],draw);lab(draw);
 })();
 
 /* ---------- 6. TCL ---------- */

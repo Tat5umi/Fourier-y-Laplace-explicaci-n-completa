@@ -3,7 +3,7 @@
 Memoria compartida entre sesiones. Cada sesión la lee al empezar y la actualiza en el mismo commit que su trabajo.
 
 **Rama:** `editorial/obsidian`. Sin merge a `main` hasta que el autor lo apruebe.
-**En curso:** 30-12-2026 13:57 (Bogotá), punto 16b
+**En curso:** 30-12-2026 13:58 (Bogotá), punto 16c
 
 ## Reglas
 
@@ -73,7 +73,7 @@ Detalle de los puntos 1 a 12 en `EDITORIAL_FASE1_AUDITORIA.md`; del 13 en adelan
   - [x] 15b. Python en el laboratorio con Pyodide, cargado sólo cuando el lector lo pide.
 - [ ] 16. Eje F: conexiones (Poisson y $\theta$, DCT y JPEG, RMN, $\mathbb Z/N$).
   - [x] 16a. Poisson, $\vartheta$ y la ecuación funcional de $\zeta$ (`fourier.html#theta`), con laboratorio.
-  - [ ] 16b. DCT y JPEG: bloques de 8×8 frente a la FFT global (`aplicaciones.html#compresion`).
+  - [x] 16b. DCT y JPEG: bloques de 8×8 frente a la FFT global (`aplicaciones.html#compresion`).
   - [ ] 16c. RMN: decaimiento libre, espectro y lorentzianas (`aplicaciones.html`).
   - [ ] 16d. El mismo análisis en $\mathbb Z/N$, $\mathbb T$ y $\mathbb R$: tabla y conexiones.
 - [ ] 17. Eje G: PWA sin conexión.
@@ -112,3 +112,4 @@ Detalle de los puntos 1 a 12 en `EDITORIAL_FASE1_AUDITORIA.md`; del 13 en adelan
 - 2026-12-30 (13:52): punto 15a (commit «Gibbs y aliasing se oyen…»). Comprobado con el espectro del sonido generado, no de oído: con 7 Hz muestreada a 10 Hz salen 700 y 300 Hz, y la suma parcial lleva sólo los armónicos hasta N. Sigue el 15b.
 - 2026-12-30 (13:55): punto 15b (commit «Python en el laboratorio…»). Vista nueva `#/python` con tres programas de partida; Pyodide 314.0.8 corre en un worker que se puede detener y sólo se descarga al pulsar «Ejecutar». `python.test.ts` ejecuta los programas con esa versión, y se revisó en Chromium sirviendo el paquete de npm: error del programa, bucle infinito, salida larga y sin conexión. **Sin comprobar:** la descarga real desde jsDelivr y la de NumPy, que aquí bloquea la red. Los programas no se guardan. Al cambiar de versión hay que cambiar a la vez `src/python/config.ts` y `package.json` (lo exige la prueba). Sigue el 16.
 - 2026-12-30 (13:57): punto 16a (commit «De Poisson a theta y zeta…»). Demostradas Poisson (en Schwartz), la identidad de Jacobi y la ecuación funcional; comprobadas además con mpmath a 28 cifras en 7 puntos. El README decía 34 laboratorios y eran 39: corregido a 40, con prueba que los cuenta. Sigue el 16b.
+- 2026-12-30 (13:58): punto 16b (commit «DCT por bloques de 8×8…»). El laboratorio de compresión compara la FFT global con la DCT ortonormal por bloques, con el mismo número de coeficientes; la DCT gana desde un 2 % en la imagen de texto y un 5 % en la suave. Demostrado que la DCT es una DFT de la extensión par. El texto advierte de que JPEG cuantiza y no elige los mayores. Sigue el 16c.
