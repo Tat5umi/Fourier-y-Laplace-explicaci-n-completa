@@ -5938,6 +5938,160 @@
   Ventana más suave ⇒ menos fuga lejana, pero peor resolución de frecuencias cercanas (principio de incertidumbre). El nivel del primer lóbulo lateral de Hann ($\approx-31{,}5$ dB) es un valor numérico que mide el experimento, no una consecuencia de la cota.
 \end{proof}
 
+\chapter{Transformada Z y sistemas en tiempo discreto}
+\label{cap:transformada_z}
+
+\begin{definition}[{Transformada Z y región de convergencia}]
+  \label{tz-def}
+  La \textbf{transformada Z} (bilateral) de $x:\mathbb Z\to\mathbb C$ es $X(z)=\sum_{n=-\infty}^{\infty}x[n]z^{-n}$. Su \textbf{región de convergencia} (ROC) es el conjunto de los $z\ne0$ con $\sum_n|x[n]|\,|z|^{-n}<\infty$. La transformada \textbf{unilateral} es $X_+(z)=\sum_{n=0}^\infty x[n]z^{-n}$: la bilateral de $x[n]u[n]$.
+\end{definition}
+
+\begin{definition}[{Transformada de Fourier en tiempo discreto (DTFT)}]
+  \label{tz-dtft}
+  Si $\sum_n|x[n]|<\infty$, la \textbf{DTFT} de $x$ es $X(e^{i\Omega})=\sum_nx[n]e^{-i\Omega n}$, $\Omega\in\mathbb R$: la transformada Z sobre la circunferencia unidad. Es continua y $2\pi$-periódica, y $x[n]=\frac1{2\pi}\int_{-\pi}^{\pi}X(e^{i\Omega})e^{i\Omega n}\dd\Omega$.
+\end{definition}
+
+\begin{theorem}[{La región de convergencia es un anillo}]
+  \label{tz-anillo}
+  \uses{tz-def, la-laurent-def, se-geometrica, se-comparacion, se-necesaria, u-mtest, ca-morera}
+  Dada $x$, existen $r_1,r_2\in[0,\infty]$ tales que la serie de $X(z)$ converge absolutamente si $r_1<|z|<r_2$ y no converge si $0<|z|<r_1$ o $|z|>r_2$. Si $r_1<r_2$, la convergencia es uniforme en cada corona cerrada $\rho_1\le|z|\le\rho_2$ con $r_1<\rho_1\le\rho_2<r_2$, y $X$ es analítica en el anillo. Si $x$ es causal, $r_2=\infty$. Sobre las circunferencias $|z|=r_1$ y $|z|=r_2$ puede ocurrir cualquier cosa.
+\end{theorem}
+\begin{proof}
+  \uses{se-necesaria, se-geometrica, se-comparacion, u-mtest, ca-morera}
+  La parte $n\ge0$ es una serie de potencias en $\frac1z$ y converge fuera de un disco; la parte $n<0$ lo es en $z$ y converge dentro de otro.
+  \begin{enumerate}
+    \item Si $\sum_{n\ge0}x[n]z_0^{-n}$ converge en un $z_0\ne0$, entonces $\sum_{n\ge0}|x[n]||z|^{-n}<\infty$ para todo $|z|>|z_0|$. \emph{Razón:} El término general tiende a $0$, luego $|x[n]||z_0|^{-n}\le M$, y $|x[n]||z|^{-n}\le M\left(\frac{|z_0|}{|z|}\right)^n$, término de una geométrica de razón menor que $1$.
+    \item Sea $r_1$ el ínfimo de los $r>0$ con $\sum_{n\ge0}|x[n]|r^{-n}<\infty$ ($r_1=\infty$ si no hay ninguno). La parte $n\ge0$ converge absolutamente si $|z|>r_1$ y diverge si $0<|z|<r_1$. \emph{Razón:} Lo primero, por la definición de ínfimo y porque $|x[n]|r^{-n}$ decrece con $r$. Lo segundo: si convergiera en un $z_0$ con $|z_0|<r_1$, el paso anterior daría convergencia absoluta para radios entre $|z_0|$ y $r_1$, contra la definición de $r_1$.
+    \item Del mismo modo hay un $r_2$ para la parte $n<0$: converge absolutamente si $|z|<r_2$ y diverge si $|z|>r_2$. Si $x$ es causal, esa parte es nula y $r_2=\infty$. \emph{Razón:} Se aplica lo anterior a $x[-n]$ con $\frac1z$ en lugar de $z$.
+    \item En $\rho_1\le|z|\le\rho_2$ la convergencia es uniforme. \emph{Razón:} Criterio M con $M_n=|x[n]|\rho_1^{-n}$ para $n\ge0$ y $M_n=|x[n]|\rho_2^{-n}$ para $n<0$; ambas series convergen porque $\rho_1>r_1$ y $\rho_2<r_2$.
+    \item $X$ es analítica en $r_1<|z|<r_2$. \emph{Razón:} Es límite uniforme, en cada corona cerrada, de sumas finitas de potencias de $z$, que son analíticas. El límite es continuo y sus integrales sobre triángulos son límite de integrales nulas: Morera.
+  \end{enumerate}
+  Si $r_1>r_2$ la serie no converge en ningún punto, y si $r_1=r_2$ sólo puede hacerlo sobre una circunferencia: hay señales sin transformada Z (contraejemplo 2).
+\end{proof}
+
+\begin{theorem}[{Unicidad e inversión}]
+  \label{tz-inversion}
+  \uses{tz-anillo, ca-ml, la-laurent, re-teorema}
+  Si $X(z)=\sum_nx[n]z^{-n}$ en $r_1<|z|<r_2$, con $r_1<r_2$, entonces para todo $r\in(r_1,r_2)$ y todo $n\in\mathbb Z$: $x[n]=\frac1{2\pi i}\oint_{|z|=r}X(z)z^{n-1}\dd z$, con la circunferencia recorrida en sentido positivo. En particular, dos señales con la misma transformada en un mismo anillo son iguales. Si $X$ sólo tiene singularidades aisladas en $|z|<r$, y son finitas, $x[n]$ es la suma de los residuos de $X(z)z^{n-1}$ en $|z|<r$.
+\end{theorem}
+\begin{proof}
+  \uses{tz-anillo, ca-ml, re-teorema}
+  Multiplicar por $z^{n-1}$ e integrar término a término: sólo sobrevive uno.
+  \begin{enumerate}
+    \item $\oint_{|z|=r}z^{k-1}\dd z=2\pi i$ si $k=0$ y $0$ si $k\in\mathbb Z\setminus\{0\}$. \emph{Razón:} Con $z=re^{i\theta}$ la integral es $ir^k\int_0^{2\pi}e^{ik\theta}\dd\theta$.
+    \item $\oint_{|z|=r}X(z)z^{n-1}\dd z=\sum_mx[m]\oint_{|z|=r}z^{n-m-1}\dd z$. \emph{Razón:} La serie converge uniformemente en $|z|=r$. Por la acotación ML, la integral del resto está acotada por $2\pi r\cdot r^{n-1}$ por el supremo del resto, que tiende a $0$.
+    \item Sólo queda el término $m=n$, y la integral vale $2\pi i\,x[n]$. \emph{Razón:} Primer paso con $k=n-m$.
+    \item Si $X$ tiene un número finito de singularidades en $|z|<r$, la integral es $2\pi i$ por la suma de los residuos de $X(z)z^{n-1}$ en ellas (y en $0$, si lo es). \emph{Razón:} Teorema de los residuos.
+  \end{enumerate}
+  Es la unicidad del desarrollo de Laurent escrita con otros índices. Hace de Bromwich en tiempo discreto, pero más sencilla: el contorno es compacto y no hay ningún límite que tomar.
+\end{proof}
+
+\begin{proposition}[{Retardo, escala y derivada}]
+  \label{tz-operaciones}
+  \uses{tz-anillo, ca-derivadas}
+  Sea $X$ la transformada de $x$ en $r_1<|z|<r_2$. (a) $x[n-k]$ tiene transformada $z^{-k}X(z)$ en el mismo anillo, para todo $k\in\mathbb Z$. (b) Si $a\ne0$, $a^nx[n]$ tiene transformada $X\left(\frac za\right)$ en $|a|r_1<|z|<|a|r_2$. (c) $n\,x[n]$ tiene transformada $-z\frac{\dd X}{\dd z}$ en el mismo anillo.
+\end{proposition}
+\begin{proof}
+  \uses{tz-anillo, ca-derivadas}
+  Cambios de índice, y derivación término a término para (c).
+  \begin{enumerate}
+    \item (a) $\sum_nx[n-k]z^{-n}=\sum_mx[m]z^{-m-k}=z^{-k}X(z)$. \emph{Razón:} Cambio $m=n-k$. El factor $z^{-k}$ no altera la convergencia si $z\ne0$.
+    \item (b) $\sum_na^nx[n]z^{-n}=\sum_nx[n]\left(\frac za\right)^{-n}=X\left(\frac za\right)$, y converge si $r_1<\left|\frac za\right|<r_2$. \emph{Razón:} Reagrupar potencias.
+    \item (c) $\frac{\dd X}{\dd z}=\sum_n(-n)x[n]z^{-n-1}$ en el anillo. \emph{Razón:} Las sumas parciales son analíticas y convergen uniformemente en coronas cerradas. La fórmula integral de la derivada sobre un círculo pequeño contenido en el anillo permite pasar al límite.
+    \item Multiplicando por $-z$ queda $\sum_nn\,x[n]z^{-n}$. \emph{Razón:} Producto término a término.
+  \end{enumerate}
+  El retardo $z^{-1}$ es a las recurrencias lo que el factor $s$ a las ecuaciones diferenciales.
+\end{proof}
+
+\begin{theorem}[{Teorema de convolución}]
+  \label{tz-convolucion}
+  \uses{tz-def, tz-operaciones, se-abs}
+  Si $z$ está en la ROC de $x$ y en la de $h$, la convolución $y[n]=\sum_kx[k]h[n-k]$ converge absolutamente para todo $n$, $z$ está en la ROC de $y$ y $Y(z)=X(z)H(z)$.
+\end{theorem}
+\begin{proof}
+  \uses{se-abs, tz-operaciones}
+  Truncar $x$: para una suma finita de retardos la fórmula es inmediata. Después se acota lo que falta.
+  \begin{enumerate}
+    \item Sean $r=|z|$, $A=\sum_k|x[k]|r^{-k}$ y $B=\sum_m|h[m]|r^{-m}$, ambos finitos. Para todo $n$: $r^{-n}\sum_k|x[k]||h[n-k]|\le AB$, y la convolución converge absolutamente. \emph{Razón:} $r^{-n}|x[k]||h[n-k]|=|x[k]|r^{-k}\cdot|h[n-k]|r^{-(n-k)}$, y el segundo factor es a lo sumo $B$.
+    \item Con $y_K[n]=\sum_{|k|\le K}x[k]h[n-k]$: $\sum_ny_K[n]z^{-n}=\left(\sum_{|k|\le K}x[k]z^{-k}\right)H(z)$. \emph{Razón:} Es una suma finita de retardos de $h$.
+    \item $\sum_n|y[n]-y_K[n]|r^{-n}\le B\sum_{|k|>K}|x[k]|r^{-k}$, que tiende a $0$ cuando $K\to\infty$. \emph{Razón:} Para $|n|\le N$ y $K<|k|\le K_1$ la suma doble es finita y está acotada por $B\sum_{|k|>K}|x[k]|r^{-k}$; se hace $K_1\to\infty$ y después $N\to\infty$. La cola de una serie convergente tiende a $0$.
+    \item Por tanto $\sum_n|y[n]|r^{-n}<\infty$ y $Y(z)=\lim_K\left(\sum_{|k|\le K}x[k]z^{-k}\right)H(z)=X(z)H(z)$. \emph{Razón:} Desigualdad triangular y paso al límite en el paso 2.
+  \end{enumerate}
+  La ROC de $y$ contiene la intersección, y puede ser mayor: si un cero de $H$ cancela un polo de $X$, se amplía.
+\end{proof}
+
+\begin{theorem}[{Transformada unilateral: adelanto y valores inicial y final}]
+  \label{tz-unilateral}
+  \uses{tz-def, tz-anillo, p-abel}
+  Sea $X_+(z)=\sum_{n\ge0}x[n]z^{-n}$, convergente para $|z|>r_1$ con $r_1<\infty$. (a) Para $k\ge1$, la transformada unilateral de $x[n+k]$ es $z^k\left(X_+(z)-\sum_{j=0}^{k-1}x[j]z^{-j}\right)$. (b) $\lim_{|z|\to\infty}X_+(z)=x[0]$. (c) Si \textbf{existe} $L=\lim_{n\to\infty}x[n]$, entonces $\lim_{z\to1^+}(1-z^{-1})X_+(z)=L$, con $z$ real.
+\end{theorem}
+\begin{proof}
+  \uses{p-abel}
+  (a) es un cambio de índice; (b) usa la convergencia uniforme cerca de infinito; (c) es el teorema de Abel aplicado a una serie telescópica.
+  \begin{enumerate}
+    \item (a) $\sum_{n\ge0}x[n+k]z^{-n}=z^k\sum_{m\ge k}x[m]z^{-m}$, que es la expresión del enunciado. \emph{Razón:} Cambio $m=n+k$; faltan los $k$ primeros términos.
+    \item (b) Sea $\rho>r_1$. Si $|z|\ge\rho$, $|X_+(z)-x[0]|\le\frac{\rho}{|z|}\sum_{n\ge1}|x[n]|\rho^{-n}$, que tiende a $0$ cuando $|z|\to\infty$. \emph{Razón:} Para $n\ge1$, $|z|^{-n}=\rho^{-n}\left(\frac\rho{|z|}\right)^n\le\rho^{-n}\frac\rho{|z|}$.
+    \item (c) Con $d[0]=x[0]$ y $d[n]=x[n]-x[n-1]$ para $n\ge1$: $(1-z^{-1})X_+(z)=\sum_{n\ge0}d[n]z^{-n}$ para $z>1$. \emph{Razón:} Una sucesión convergente está acotada, así que $X_+$ converge si $|z|>1$; se resta la serie retardada.
+    \item $\sum_{n=0}^Nd[n]=x[N]\to L$. \emph{Razón:} Suma telescópica. Aquí se usa que el límite existe.
+    \item $\lim_{z\to1^+}\sum_nd[n]z^{-n}=L$. \emph{Razón:} Teorema del límite de Abel con $t=\frac1z\to1^-$, en las partes real e imaginaria.
+  \end{enumerate}
+  El recíproco de (c) es falso: $(1-z^{-1})X_+(z)$ puede tener límite aunque $x[n]$ no lo tenga (contraejemplo 5).
+\end{proof}
+
+\begin{theorem}[{Recurrencias lineales y polos}]
+  \label{tz-recurrencias}
+  \uses{tz-unilateral, tz-inversion, tz-operaciones, se-geometrica}
+  Sea $y[n]$, $n\ge0$, solución de $y[n+N]+a_1y[n+N-1]+\dots+a_Ny[n]=0$, con $N\ge1$ y $a_N\ne0$. Sean $p_1,\dots,p_q$ las raíces distintas de $A(z)=z^N+a_1z^{N-1}+\dots+a_N$, con multiplicidades $m_1,\dots,m_q$. Entonces $y[n]=\sum_{j=1}^qP_j(n)\,p_j^n$ para todo $n\ge0$, donde cada $P_j$ es un polinomio de grado menor que $m_j$. En particular, toda solución tiende a $0$ si y sólo si $|p_j|<1$ para todo $j$.
+\end{theorem}
+\begin{proof}
+  \uses{tz-unilateral, se-geometrica, tz-inversion}
+  Transformar, descomponer en fracciones simples e invertir cada una.
+  \begin{enumerate}
+    \item Hay $C,M>0$ con $|y[n]|\le CM^n$, así que $Y_+$ converge para $|z|>M$. \emph{Razón:} Con $M=1+\sum_i|a_i|$ y $C=\max_{n<N}|y[n]|$, por inducción: $|y[n+N]|\le\sum_i|a_i|\,CM^{n+N-1}\le CM^{n+N}$.
+    \item $A(z)Y_+(z)=z\,R(z)$ con $R$ un polinomio de grado menor que $N$ que depende de $y[0],\dots,y[N-1]$. \emph{Razón:} Fórmula del adelanto: cada término $y[n+k]$ aporta $z^kY_+(z)$ menos $\sum_{j<k}y[j]z^{k-j}$, y esos exponentes van de $1$ a $N$.
+    \item $\frac{Y_+(z)}z=\frac{R(z)}{A(z)}=\sum_j\sum_{l=1}^{m_j}\frac{c_{jl}}{(z-p_j)^l}$. \emph{Razón:} Fracciones simples: el numerador tiene grado menor que el denominador.
+    \item Para $|z|>|p|$, $\frac z{(z-p)^l}=\sum_{n\ge0}\binom n{l-1}p^{n-l+1}z^{-n}$. \emph{Razón:} Para $l=1$ es la geométrica $\sum p^nz^{-n}$. El caso $l$ se obtiene del $l=1$ derivando $l-1$ veces respecto de $p$ y dividiendo por $(l-1)!$; la serie es de potencias en $p$.
+    \item $y[n]=\sum_j\sum_lc_{jl}\binom n{l-1}p_j^{n-l+1}$, de la forma $\sum_jP_j(n)p_j^n$ con $\deg P_j<m_j$. \emph{Razón:} Unicidad de la transformada; $p_j\ne0$ permite sacar $p_j^{-(l-1)}$.
+    \item Si $|p_j|<1$ para todo $j$, $n^kp_j^n\to0$ y toda solución tiende a $0$. Si algún $|p_j|\ge1$, $y[n]=p_j^n$ es una solución que no tiende a $0$. \emph{Razón:} $p_j^n$ cumple la recurrencia porque $A(p_j)=0$.
+  \end{enumerate}
+  El radio de cada polo dice si su término crece o se apaga; su ángulo, con qué frecuencia oscila; su multiplicidad, el grado del polinomio.
+\end{proof}
+
+\begin{theorem}[{Estabilidad y polos}]
+  \label{tz-estabilidad}
+  \uses{lt-bibo, tz-anillo, tz-inversion, la-laurent, la-riemann}
+  (a) Un sistema LTI discreto $y=h*x$ es BIBO-estable si y sólo si su ROC contiene la circunferencia $|z|=1$. (b) Si además es causal y $H=\frac BA$ es racional, con $A$ y $B$ polinomios en $z$ \textbf{sin raíces comunes}, es BIBO-estable si y sólo si todos los polos cumplen $|p|<1$.
+\end{theorem}
+\begin{proof}
+  \uses{lt-bibo, tz-def, la-laurent, tz-inversion, tz-anillo, la-riemann}
+  (a) es la definición de ROC. En (b), un sentido usa la unicidad de Laurent; el otro, que una serie absolutamente convergente está acotada y una función cerca de un polo no.
+  \begin{enumerate}
+    \item (a) BIBO-estable $\iff\sum_n|h[n]|<\infty\iff$ la serie de $H$ converge absolutamente en $|z|=1$. \emph{Razón:} Caracterización de la estabilidad BIBO y definición de ROC: en $|z|=1$, $|h[n]z^{-n}|=|h[n]|$.
+    \item (b, ⇐) Sea $\rho=\max|p|<1$. $H$ es analítica en $|z|>\rho$ y tiene ahí un desarrollo de Laurent, que coincide con $\sum_nh[n]z^{-n}$. \emph{Razón:} Existencia del desarrollo en $|z|>\rho$; como la ROC de una señal causal es exterior a un disco, ambos coinciden para $|z|$ grande, y los coeficientes son únicos.
+    \item Entonces $\sum_nh[n]z^{-n}$ converge absolutamente en $|z|=1$ y el sistema es estable. \emph{Razón:} Converge en todo $|z|>\rho$, luego $r_1\le\rho<1$; se aplica (a).
+    \item (b, ⇒) Si $h\in\ell^1$ es causal, para $|z|>1$ la serie converge a $H(z)$ y $|H(z)|\le\sum_{n\ge0}|h[n]|=\|h\|_1$. \emph{Razón:} $|z|^{-n}\le1$ para $n\ge0$.
+    \item Ningún polo cumple $|p|\ge1$. \emph{Razón:} Si $p$ fuera un polo con $|p|\ge1$, al tomar $z=tp$ con $t\to1^+$ se tendría $|z|>1$ y $|H(z)|\to\infty$, contra la cota anterior.
+  \end{enumerate}
+  Es la imagen por $z=e^{sT}$ del criterio «polos en el semiplano izquierdo» de Laplace.
+\end{proof}
+
+\begin{proposition}[{Laplace, Fourier y DFT en el plano z}]
+  \label{tz-muestreo}
+  \uses{tz-def, lp-delta, cx-exponencial, dft-def}
+  Sean $T>0$ y $x[n]=f(nT)$, $n\ge0$, con transformada $X$ convergente en $|z|>r_1$. (a) Si $|e^{sT}|>r_1$, la transformada de Laplace del tren de impulsos $\sum_{n\ge0}f(nT)\delta_{nT}$ es $X(e^{sT})$. (b) $s\mapsto e^{sT}$ lleva $\operatorname{Re}s<0$ sobre $0<|z|<1$ y el eje imaginario sobre $|z|=1$, y es inyectiva en la franja $-\frac\pi T<\operatorname{Im}s\le\frac\pi T$. (c) Si $x[n]=0$ fuera de $0\le n<N$, su DFT es $X_k=X(e^{2\pi ik/N})$.
+\end{proposition}
+\begin{proof}
+  \uses{lp-delta, cx-exponencial, dft-def}
+  Sustituir en las definiciones.
+  \begin{enumerate}
+    \item (a) $\sum_{n\ge0}f(nT)e^{-snT}=\sum_{n\ge0}x[n]\left(e^{sT}\right)^{-n}=X(e^{sT})$. \emph{Razón:} La transformada de $\delta_{nT}$ es $e^{-snT}$. La serie converge absolutamente porque $|e^{sT}|>r_1$.
+    \item (b) Si $s=\sigma+i\omega$, $|e^{sT}|=e^{\sigma T}$ y un argumento es $\omega T$. Así $|z|<1\iff\sigma<0$ y $|z|=1\iff\sigma=0$, y se alcanza todo $z\ne0$. \emph{Razón:} Forma polar de la exponencial; $\sigma=\frac{\ln|z|}T$.
+    \item $e^{sT}=e^{s_1T}$ si y sólo si $s-s_1=\frac{2\pi im}T$ con $m\in\mathbb Z$; en la franja sólo cabe $m=0$. \emph{Razón:} Periodo $2\pi i$ de la exponencial.
+    \item (c) $X(e^{2\pi ik/N})=\sum_{n=0}^{N-1}x[n]e^{-2\pi ikn/N}$. \emph{Razón:} Es la definición de la DFT.
+  \end{enumerate}
+  El aliasing se ve en (b): frecuencias que difieren en $\frac{2\pi}T$ caen en el mismo punto de la circunferencia.
+\end{proof}
+
 \chapter{Densidad espectral de potencia, periodograma y método de Welch}
 \label{cap:psd}
 

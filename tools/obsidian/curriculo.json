@@ -10094,6 +10094,252 @@
    ]
   },
   {
+   "id": "transformada_z",
+   "concept": "transformada_z",
+   "title": "Transformada Z y sistemas en tiempo discreto",
+   "block": "XI",
+   "prereqs": [
+    "residuos",
+    "lti",
+    "muestreo",
+    "laplace_prop"
+   ],
+   "definitions": [
+    {
+     "id": "tz-def",
+     "name": "Transformada Z y región de convergencia",
+     "convention": null
+    },
+    {
+     "id": "tz-dtft",
+     "name": "Transformada de Fourier en tiempo discreto (DTFT)",
+     "convention": "angular"
+    }
+   ],
+   "theorems": [
+    {
+     "id": "tz-anillo",
+     "kind": "teorema",
+     "name": "La región de convergencia es un anillo",
+     "convention": null,
+     "status": "completa",
+     "chain": true,
+     "formal": null,
+     "refs": [
+      {
+       "book": "oppenheim",
+       "section": "cap. 10, §10.2",
+       "result": "propiedades 1–6",
+       "page": "748–751",
+       "verified": "texto",
+       "support": "deriva",
+       "citation": null
+      }
+     ]
+    },
+    {
+     "id": "tz-inversion",
+     "kind": "teorema",
+     "name": "Unicidad e inversión",
+     "convention": null,
+     "status": "completa",
+     "chain": true,
+     "formal": null,
+     "refs": [
+      {
+       "book": "oppenheim",
+       "section": "cap. 10, §10.3",
+       "result": "ec. (10.41)",
+       "page": "757–758",
+       "verified": "texto",
+       "support": "deriva",
+       "citation": null
+      }
+     ]
+    },
+    {
+     "id": "tz-operaciones",
+     "kind": "proposicion",
+     "name": "Retardo, escala y derivada",
+     "convention": null,
+     "status": "completa",
+     "chain": true,
+     "formal": null,
+     "refs": [
+      {
+       "book": "oppenheim",
+       "section": "cap. 10, §10.5",
+       "result": "subsecciones 10.5.2 y 10.5.3",
+       "page": "767–768",
+       "verified": "texto",
+       "support": "ejercicio",
+       "citation": null
+      },
+      {
+       "book": "oppenheim",
+       "section": "cap. 10, §10.5",
+       "result": "subsección 10.5.8",
+       "page": "772",
+       "verified": "texto",
+       "support": "deriva",
+       "citation": null
+      }
+     ]
+    },
+    {
+     "id": "tz-convolucion",
+     "kind": "teorema",
+     "name": "Teorema de convolución",
+     "convention": null,
+     "status": "completa",
+     "chain": true,
+     "formal": null,
+     "refs": [
+      {
+       "book": "oppenheim",
+       "section": "cap. 10, §10.5",
+       "result": "subsección 10.5.7",
+       "page": "770–772",
+       "verified": "texto",
+       "support": "ejercicio",
+       "citation": null
+      }
+     ]
+    },
+    {
+     "id": "tz-unilateral",
+     "kind": "teorema",
+     "name": "Transformada unilateral: adelanto y valores inicial y final",
+     "convention": null,
+     "status": "completa",
+     "chain": true,
+     "formal": null,
+     "refs": [
+      {
+       "book": "oppenheim",
+       "section": "cap. 10, §10.9",
+       "result": "ec. (10.146) y (10.149), tabla 10.3",
+       "page": "793–795",
+       "verified": "texto",
+       "support": "ejercicio",
+       "citation": null
+      },
+      {
+       "book": "oppenheim",
+       "section": "cap. 10, §10.5",
+       "result": "subsección 10.5.9",
+       "page": "773",
+       "verified": "texto",
+       "support": "deriva",
+       "citation": null
+      }
+     ]
+    },
+    {
+     "id": "tz-recurrencias",
+     "kind": "teorema",
+     "name": "Recurrencias lineales y polos",
+     "convention": null,
+     "status": "completa",
+     "chain": true,
+     "formal": null,
+     "refs": [
+      {
+       "book": "oppenheim",
+       "section": "cap. 10, §10.9",
+       "result": "ejemplo 10.37",
+       "page": "795–796",
+       "verified": "texto",
+       "support": "relacionado",
+       "citation": null
+      },
+      {
+       "book": "schiff",
+       "section": "cap. 2, §2.9",
+       "result": "ejemplos 2.46–2.48",
+       "page": "108–110",
+       "verified": "texto",
+       "support": "relacionado",
+       "citation": null
+      }
+     ]
+    },
+    {
+     "id": "tz-estabilidad",
+     "kind": "teorema",
+     "name": "Estabilidad y polos",
+     "convention": null,
+     "status": "completa",
+     "chain": true,
+     "formal": null,
+     "refs": [
+      {
+       "book": "oppenheim",
+       "section": "cap. 10, §10.7",
+       "result": "subsección 10.7.2",
+       "page": "777–778",
+       "verified": "texto",
+       "support": "deriva",
+       "citation": null
+      }
+     ]
+    },
+    {
+     "id": "tz-muestreo",
+     "kind": "proposicion",
+     "name": "Laplace, Fourier y DFT en el plano z",
+     "convention": "dft",
+     "status": "completa",
+     "chain": true,
+     "formal": null,
+     "refs": [
+      {
+       "book": "oppenheim",
+       "section": "cap. 10, §10.1",
+       "result": null,
+       "page": "741–743",
+       "verified": "texto",
+       "support": "relacionado",
+       "citation": null
+      }
+     ]
+    }
+   ],
+   "openProblems": [],
+   "refs": [
+    {
+     "book": "oppenheim",
+     "section": "cap. 10, §10.1–10.9",
+     "result": null,
+     "page": "741–796",
+     "verified": "texto",
+     "support": "contexto",
+     "citation": null,
+     "covers": "transformada Z, ROC, inversión, propiedades, sistemas LTI y transformada unilateral"
+    },
+    {
+     "book": "oppenheim",
+     "section": "cap. 5, §5.1",
+     "result": null,
+     "page": "358–366",
+     "verified": "texto",
+     "support": "contexto",
+     "citation": null,
+     "covers": "DTFT"
+    },
+    {
+     "book": "schiff",
+     "section": "cap. 2, §2.9",
+     "result": null,
+     "page": "108–110",
+     "verified": "texto",
+     "support": "contexto",
+     "citation": null,
+     "covers": "ecuaciones en diferencias por Laplace"
+    }
+   ]
+  },
+  {
    "id": "psd",
    "concept": "psd",
    "title": "Densidad espectral de potencia, periodograma y método de Welch",
@@ -12466,6 +12712,41 @@
      "support": null,
      "citation": null,
      "covers": "aplicaciones de la FFT"
+    }
+   ]
+  },
+  {
+   "id": "transformada_z",
+   "title": "Transformada Z y sistemas discretos",
+   "block": "XI",
+   "summary": "Serie de Laurent de una señal discreta: región de convergencia, inversión, recurrencias, polos y estabilidad.",
+   "prereqs": [
+    "residuos",
+    "lti",
+    "muestreo"
+   ],
+   "status": "completo",
+   "labs": [],
+   "refs": [
+    {
+     "book": "oppenheim",
+     "section": "cap. 10",
+     "result": null,
+     "page": "741–796",
+     "verified": "texto",
+     "support": null,
+     "citation": null,
+     "covers": "transformada Z"
+    },
+    {
+     "book": "schiff",
+     "section": "§2.9",
+     "result": null,
+     "page": "108–110",
+     "verified": "texto",
+     "support": null,
+     "citation": null,
+     "covers": "ecuaciones en diferencias por Laplace"
     }
    ]
   },

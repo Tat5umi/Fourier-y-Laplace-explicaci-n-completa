@@ -236,6 +236,13 @@ export const TEMPLATES: Gen[] = [
       hints: ['El espectro de las muestras es periódico de periodo $f_s$.', 'Busca $|f_0-mf_s|\\le f_s/2$.', `$m=${m}$.`],
       solution: [`$|${f0}-${m}\\cdot${fs}|=${ans}$ Hz.`] };
   } },
+  { id: 'z_fracciones', unit: 'transformada_z', title: 'Inversión de una transformada Z', difficulty: 2, gen: (r) => {
+    const [a, b] = r.pick([[0.5, 0.25], [0.5, -0.5], [0.8, 0.4], [2, 0.5], [-0.5, 0.25]]), k = r.int(2, 4), h = (m: number) => (a ** (m + 1) - b ** (m + 1)) / (a - b), ans = h(k);
+    const f = (p: number) => `1${p < 0 ? '+' : '-'}${n(Math.abs(p))}z^{-1}`;
+    return { prompt: `Sea $x$ causal con $X(z)=\\frac1{(${f(a)})(${f(b)})}$. Calcula $x[${k}]$.`, answer: ans, tol: 1e-6,
+      hints: ['Fracciones simples en $z^{-1}$.', '$\\frac1{1-pz^{-1}}$ con ROC exterior es $p^nu[n]$.', `$x[n]=\\frac{a^{n+1}-b^{n+1}}{a-b}$ con $a=${n(a)}$, $b=${n(b)}$.`],
+      solution: [`$x[${k}]=\\sum_{j=0}^{${k}}a^jb^{${k}-j}=${n(+ans.toFixed(6))}$.`], misconceptions: [{ value: (a * b) ** k, tol: 1e-6, feedback: 'El producto de transformadas es la convolución, no el producto de las señales.' }] };
+  } },
   { id: 'psd_ma', unit: 'psd', title: 'Densidad de una media móvil', difficulty: 2, gen: (r) => {
     const c = r.real(-0.9, 0.9, 1), s2 = r.pick([1, 2, 4]), ans = s2 * (1 + c) ** 2;
     return { prompt: `$y[n]=x[n]+${n(c)}\\,x[n-1]$ con $x$ ruido blanco de varianza $${s2}$. Calcula $S(0)$.`, answer: ans, tol: 1e-6,

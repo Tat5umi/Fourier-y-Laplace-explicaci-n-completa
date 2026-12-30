@@ -68,8 +68,8 @@ describe('XIII-E · diagnóstico', () => {
 });
 
 describe('XIII-E · ejercicios', () => {
-  it('auditoría: 413 ejercicios; ids únicos dentro de cada unidad; toda unidad tiene demostración, dificultad ≥ 4 y ≥ 5 habilidades', () => {
-    expect(UNITS.reduce((s, u) => s + u.exercises.length, 0)).toBe(413);
+  it('auditoría: 421 ejercicios; ids únicos dentro de cada unidad; toda unidad tiene demostración, dificultad ≥ 4 y ≥ 5 habilidades', () => {
+    expect(UNITS.reduce((s, u) => s + u.exercises.length, 0)).toBe(421);
     for (const u of UNITS) {
       expect(new Set(u.exercises.map((e) => e.id)).size, u.id).toBe(u.exercises.length);
       expect(u.exercises.some((e) => e.skill === 'demostracion'), u.id).toBe(true);

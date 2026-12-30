@@ -256,10 +256,10 @@ TRANSF = [
     ('Series de Fourier', 'series.html', ['fourier_l2', 'nucleos', 'densidad', 'hilbert']),
     ('Transformada de Fourier', 'fourier.html', ['transformada_l1', 'plancherel', 'distribuciones', 'dft', 'muestreo']),
     ('Transformada de Laplace', 'laplace.html', ['laplace_def', 'laplace_prop', 'laplace_edo', 'bromwich']),
-    ('Transformada Z', 'transformada-z.html', []),
+    ('Transformada Z', 'transformada-z.html', ['transformada_z']),
 ]
 for titulo, pagina, us in TRANSF:
-    lista = '\n'.join(f'- {enlace(t_unidad(UNIDADES[x]))}' for x in us) or '- El laboratorio todavía no tiene una unidad propia de la transformada Z.'
+    lista = '\n'.join(f'- {enlace(t_unidad(UNIDADES[x]))}' for x in us)
     cuerpo = f'# {titulo}\n\n- **Página del sitio:** [{pagina}]({SITIO}{pagina})\n- **Convenciones:** {enlace("Convenciones de Fourier")}\n\n## Unidades del laboratorio\n{lista}'
     poner(f'02 Transformadas/{nombre(titulo)}.md', nota({'tipo': 'transformada', 'url': SITIO + pagina, 'tags': ['fl/transformada']}, cuerpo))
 

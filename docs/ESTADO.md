@@ -77,7 +77,7 @@ Detalle de los puntos 1 a 12 en `EDITORIAL_FASE1_AUDITORIA.md`; del 13 en adelan
   - [ ] 16c. RMN: decaimiento libre, espectro y lorentzianas (`aplicaciones.html`).
   - [ ] 16d. El mismo análisis en $\mathbb Z/N$, $\mathbb T$ y $\mathbb R$: tabla y conexiones.
 - [ ] 17. Eje G: PWA sin conexión.
-- [ ] 18. (TOMADO 13:36 por otra sesión: pasar al siguiente) Unidad de la transformada Z en el laboratorio.
+- [x] 18. Unidad `transformada_z` (bloque XI): 2 definiciones, 8 resultados con prueba completa, 8 ejercicios y el experimento `polosz` (`experiments_z.ts`, `WidgetZ.tsx`). Citas comprobadas en el PDF de Oppenheim (cap. 10; página impresa = PDF − 30) y de Schiff (§2.9). ROC = convergencia absoluta, como en Oppenheim (10.21): con el anillo abierto, el criterio de estabilidad falla para 1/n².
 - [ ] 19. Revisión final: enlaces, móvil, modo oscuro, rendimiento y lectura completa. Informe de cierre.
 
 ## Bitácora
@@ -113,3 +113,4 @@ Detalle de los puntos 1 a 12 en `EDITORIAL_FASE1_AUDITORIA.md`; del 13 en adelan
 - 2026-12-30 (13:55): punto 15b (commit «Python en el laboratorio…»). Vista nueva `#/python` con tres programas de partida; Pyodide 314.0.8 corre en un worker que se puede detener y sólo se descarga al pulsar «Ejecutar». `python.test.ts` ejecuta los programas con esa versión, y se revisó en Chromium sirviendo el paquete de npm: error del programa, bucle infinito, salida larga y sin conexión. **Sin comprobar:** la descarga real desde jsDelivr y la de NumPy, que aquí bloquea la red. Los programas no se guardan. Al cambiar de versión hay que cambiar a la vez `src/python/config.ts` y `package.json` (lo exige la prueba). Sigue el 16.
 - 2026-12-30 (13:57): punto 16a (commit «De Poisson a theta y zeta…»). Demostradas Poisson (en Schwartz), la identidad de Jacobi y la ecuación funcional; comprobadas además con mpmath a 28 cifras en 7 puntos. El README decía 34 laboratorios y eran 39: corregido a 40, con prueba que los cuenta. Sigue el 16b.
 - 2026-12-30 (13:58): punto 16b (commit «DCT por bloques de 8×8…»). El laboratorio de compresión compara la FFT global con la DCT ortonormal por bloques, con el mismo número de coeficientes; la DCT gana desde un 2 % en la imagen de texto y un 5 % en la suave. Demostrado que la DCT es una DFT de la extensión par. El texto advierte de que JPEG cuantiza y no elige los mayores. Sigue el 16c.
+- 2026-12-30 (13:51): punto 18, desde una sesión paralela. Al revisarla apareció un fallo general: Plotly 4 ignora `title: 'texto'` y casi ninguna gráfica del laboratorio mostraba los títulos de los ejes. `conTitulos` (`viz/Plot.tsx`) los convierte, y la leyenda pasa arriba. Revisadas las 51 unidades y 8 laboratorios a 1280 y 390 px: 214 gráficas, sin solapes. Hay notas de Obsidian por copiar.

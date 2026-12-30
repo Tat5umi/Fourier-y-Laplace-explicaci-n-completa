@@ -99,7 +99,7 @@ $$z^2F-z=\big(zF-zF_0\big)+F=zF+F .$$</div>
 
 <h2 id="estabilidad">6. Estabilidad: el círculo unitario</h2>
 <div class="box thm"><span class="lbl">Estabilidad en tiempo discreto</span>
-Un sistema causal con $H(z)$ racional es BIBO estable si y sólo si <b>todos sus polos están dentro del círculo unitario</b>, $|p_k|&lt;1$. Es la imagen exacta, por $z=e^{sT}$, del criterio «polos en el semiplano izquierdo».
+Un sistema causal con $H(z)$ racional, escrita como fracción irreducible, es BIBO estable si y sólo si <b>todos sus polos están dentro del círculo unitario</b>, $|p_k|&lt;1$. Es la imagen exacta, por $z=e^{sT}$, del criterio «polos en el semiplano izquierdo». La demostración, y por qué hace falta que la fracción sea irreducible, están en la <a href="lab/index.html#/u/transformada_z">unidad del laboratorio</a>.
 </div>
 <div class="lab"><span class="lbl">Laboratorio 2D: arrastra los polos</span>
   <div class="grid2"><canvas id="pzz" role="img" aria-label="Plano z con el par de polos conjugados; dentro del disco unitario el sistema es estable" class="splane"></canvas><canvas id="pzh" role="img" aria-label="Respuesta al impulso del sistema contra el número de muestra" class="splane"></canvas></div>

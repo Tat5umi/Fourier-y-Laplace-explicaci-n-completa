@@ -38,7 +38,7 @@
 
 ## 1. Qué es esto
 
-> **Nuevo: la [ruta de estudio](lab/index.html#/ruta)**, 50 unidades completas desde los números reales hasta las wavelets: análisis real, Lebesgue, Hilbert, Fourier, distribuciones, variable compleja, Laplace, EDO, análisis funcional, EDP (Sturm–Liouville, Green, diferencias finitas, Sobolev) y señales (LTI, muestreo, Welch, Hilbert, wavelets). Cada unidad tiene demostraciones guiadas paso a paso, ejemplos, contraejemplos, un experimento, ocho ejercicios con corrección y un mapa bibliográfico verificado contra los PDF.
+> **Nuevo: la [ruta de estudio](lab/index.html#/ruta)**, 51 unidades completas desde los números reales hasta las wavelets: análisis real, Lebesgue, Hilbert, Fourier, distribuciones, variable compleja, Laplace, EDO, análisis funcional, EDP (Sturm–Liouville, Green, diferencias finitas, Sobolev) y señales (LTI, muestreo, transformada Z, Welch, Hilbert, wavelets). Cada unidad tiene demostraciones guiadas paso a paso, ejemplos, contraejemplos, un experimento, ocho ejercicios con corrección y un mapa bibliográfico verificado contra los PDF.
 >
 > **Nuevo: el [modo examen](lab/index.html#/examen)**, con problemas de parámetros aleatorios (reproducibles con una semilla), pistas graduales y corrección con retroalimentación sobre errores típicos.
 >
