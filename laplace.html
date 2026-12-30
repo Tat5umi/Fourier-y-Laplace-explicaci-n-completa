@@ -30,7 +30,7 @@ Si $f$ es continua a trozos en cada $[0,T]$ y de <b>orden exponencial</b> $\alph
 <details><summary>Demostración</summary><div>
 Si $\sigma=\Real s&gt;\alpha$: $\int_0^\infty|f(t)e^{-st}|\dd t\le M\int_0^\infty e^{-(\sigma-\alpha)t}\dd t=\frac{M}{\sigma-\alpha}&lt;\infty$. La convergencia absoluta y uniforme en cada semiplano $\Real s\ge\sigma_0&gt;\alpha$ permite derivar bajo la integral, lo que da la analiticidad. La cota $\frac{M}{\sigma-\alpha}\to0$ da el límite. <span class="qed">∎</span>
 </div></details>
-<p>El conjunto donde converge es un semiplano $\Real s&gt;\sigma_c$: la <b>región de convergencia</b> (ROC). El número $\sigma_c$ es la <b>abscisa de convergencia</b>. Funciones como $e^{t^2}$ no son de orden exponencial y no tienen transformada.</p>
+<p>El conjunto donde converge es un semiplano $\Real s&gt;\sigma_c$, salvo quizá puntos de la recta frontera: la <b>región de convergencia</b> (ROC). El número $\sigma_c$ es la <b>abscisa de convergencia</b>. La función $e^{t^2}$ crece más que cualquier exponencial y no tiene transformada.</p>
 <div class="lab"><span class="lbl">Laboratorio 2D: el factor de amortiguamiento</span>
   <div class="grid2"><canvas id="cv_a" role="img" aria-label="La función f y la función amortiguada por el factor exponencial, contra el tiempo" class="plot"></canvas><canvas id="cv_b" role="img" aria-label="Valor de la integral entre 0 y T contra T; si se estabiliza, la transformada existe" class="plot"></canvas></div>
   <div class="controls">
@@ -83,7 +83,7 @@ Si $\sigma=\Real s&gt;\alpha$: $\int_0^\infty|f(t)e^{-st}|\dd t\le M\int_0^\inft
 <tr><td>Desplaz. en $s$</td><td>$e^{at}f$</td><td>$F(s-a)$</td></tr>
 <tr><td>Desplaz. en $t$</td><td>$u(t-c)f(t-c)$</td><td>$e^{-cs}F$</td></tr>
 <tr><td>Multiplicar por $t$</td><td>$tf$</td><td>$-F'(s)$</td></tr>
-<tr><td>Dividir por $t$</td><td>$f/t$</td><td>$\int_s^\infty F$</td></tr>
+<tr><td>Dividir por $t$</td><td>$f/t$, si $\lim_{t\to0^+}\frac{f(t)}t$ existe</td><td>$\int_s^\infty F$</td></tr>
 <tr><td>Convolución</td><td>$\int_0^tf(\tau)g(t-\tau)\dd\tau$</td><td>$FG$</td></tr>
 <tr><td>Periódica ($T$)</td><td>$f(t+T)=f(t)$</td><td>$\frac{\int_0^Te^{-st}f}{1-e^{-sT}}$</td></tr>
 </table></div>
@@ -144,14 +144,14 @@ El golpe equivale a darle a la masa una velocidad $1$ de repente.
 <tr><td>Polo doble</td><td>$t\,e^{pt}$</td><td>factor polinomial extra</td></tr>
 </table></div>
 <div class="box thm"><span class="lbl">Estabilidad BIBO</span>
-Un sistema con función de transferencia racional y propia $H(s)$ es estable (toda entrada acotada produce salida acotada) si y sólo si <b>todos sus polos tienen parte real negativa</b>. Equivale a que la respuesta al impulso sea absolutamente integrable.
+Un sistema con función de transferencia racional y propia $H(s)$ es estable (toda entrada acotada produce salida acotada) si y sólo si <b>todos sus polos tienen parte real negativa</b>. Equivale a que la respuesta al impulso sea absolutamente integrable, aparte de la $\delta$ que aparece si numerador y denominador tienen el mismo grado. La fracción debe estar simplificada.
 </div>
 
 <h2 id="inversion">7. La inversión: fracciones parciales, residuos y Bromwich</h2>
 <p data-conv="angular">En la práctica se invierte con tablas y fracciones parciales. La fórmula general viene de Fourier: como $F(\sigma+i\omega)$ es la transformada de Fourier de $f(t)e^{-\sigma t}$, aplicando la inversa de Fourier y multiplicando por $e^{\sigma t}$:</p>
 <div class="box thm"><span class="lbl">Fórmula de inversión de Bromwich (Mellin–Fourier)</span>
 $$f(t)=\frac{1}{2\pi i}\int_{\gamma-i\infty}^{\gamma+i\infty}F(s)\,e^{st}\dd s,\qquad t&gt;0,$$
-donde $\gamma$ está a la derecha de todas las singularidades de $F$. Si $F$ es racional y propia, cerrando el contorno hacia la izquierda:
+donde $\gamma$ está a la derecha de todas las singularidades de $F$. Si $F$ es racional y estrictamente propia (el numerador, de grado menor que el denominador), cerrando el contorno hacia la izquierda:
 $$f(t)=\sum_{\text{polos }p_k}\Res\big(F(s)e^{st},\,p_k\big).$$
 </div>
 <div class="lab"><span class="lbl">Ilustración (no es un cálculo): el contorno de Bromwich</span>

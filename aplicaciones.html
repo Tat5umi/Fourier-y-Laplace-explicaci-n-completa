@@ -39,7 +39,7 @@ $$H(s)=\frac{V(s)}{V_{in}(s)}=\frac{1}{LCs^2+RCs+1}.$$
 <h2 id="control">2. Control por realimentación: lugar de las raíces</h2>
 <p>Un motor con planta $G(s)=\frac{1}{s(s+1)(s+3)}$ se controla con ganancia $K$ en lazo cerrado. Los polos del sistema realimentado son las raíces de</p>
 $$1+KG(s)=0\iff s^3+4s^2+3s+K=0 .$$
-<p>Al subir $K$ el sistema responde más rápido, pero los polos se mueven hacia la derecha. El criterio de Routh–Hurwitz da que el sistema es estable si y sólo si $0&lt;K&lt;12$.</p>
+<p>Al subir $K$ el sistema responde más rápido, pero los polos dominantes se mueven hacia la derecha. El criterio de Routh–Hurwitz da que el sistema es estable si y sólo si $0&lt;K&lt;12$.</p>
 <div class="lab"><span class="lbl">Laboratorio 2D</span>
   <div class="grid2"><canvas id="rl" role="img" aria-label="Plano s con el lugar de las raíces: las ramas que recorren los polos al crecer la ganancia y los polos actuales" class="splane"></canvas><canvas id="rls" role="img" aria-label="Respuesta del sistema realimentado a un escalón, contra el tiempo, con el valor final 1 de referencia" class="splane"></canvas></div>
   <div class="controls">
@@ -53,7 +53,7 @@ $$1+KG(s)=0\iff s^3+4s^2+3s+K=0 .$$
 <h2 id="membrana">3. El tambor: series de Fourier en dos dimensiones</h2>
 <p>Una membrana cuadrada fija en los bordes cumple la ecuación de ondas $u_{tt}=c^2\Delta u$. Separando variables:</p>
 $$u(x,y,t)=\sum_{m,n\ge1}a_{mn}\sin(m\pi x)\sin(n\pi y)\cos(\omega_{mn}t),\qquad \omega_{mn}=c\pi\sqrt{m^2+n^2}.$$
-<p>Cada <b>modo normal</b> vibra con su propia frecuencia. A diferencia de una cuerda, las frecuencias $\sqrt{m^2+n^2}$ no son múltiplos enteros de la fundamental: por eso un tambor no suena «afinado» como una guitarra.</p>
+<p>Cada <b>modo normal</b> vibra con su propia frecuencia. A diferencia de una cuerda, las frecuencias, proporcionales a $\sqrt{m^2+n^2}$, casi nunca son múltiplos enteros de la fundamental: por eso un tambor no suena «afinado» como una guitarra.</p>
 <div class="lab"><span class="lbl">Laboratorio 3D animado</span>
   <canvas id="mem" role="img" aria-label="Membrana cuadrada vibrando, en 3D; la altura es el desplazamiento" class="v3d"></canvas>
   <div class="controls">
@@ -90,10 +90,10 @@ $$C_k=\sum_{n=0}^{N-1}x_n\cos\frac{\pi k(2n+1)}{2N}=\frac12\,e^{-i\pi k/2N}\,Y_k
 <details><summary>Demostración</summary><div>
 En $Y_k$, el término $n$ y su reflejo, el $2N-1-n$, llevan el mismo $x_n$. Con $\theta=\frac{\pi k}{2N}$, sus exponenciales son $e^{-2i\theta n}$ y $e^{-2i\theta(2N-1-n)}=e^{2i\theta(n+1)}$, porque $e^{-4i\theta N}=e^{-2\pi ik}=1$. Al sacar $e^{i\theta}$, la suma de las dos es $e^{i\theta}\big(e^{-i\theta(2n+1)}+e^{i\theta(2n+1)}\big)=2e^{i\theta}\cos\theta(2n+1)$. Por tanto $Y_k=2e^{i\theta}C_k$. <span class="qed">∎</span>
 </div></details>
-<p>Es la misma razón por la que los coeficientes de una función continua decaen más rápido que los de una con saltos (<a href="series.html">series de Fourier</a>). Los bloques aportan otra cosa: un borde sólo ensucia el suyo. El JPEG real no elige los coeficientes más grandes: divide cada uno por un número de una tabla y redondea, con pasos más gruesos en las frecuencias altas, y después comprime los ceros. Con pocos coeficientes se ven las fronteras de los bloques, el defecto típico de un JPEG muy comprimido.</p>
+<p>Es la misma razón por la que los coeficientes de una función continua y derivable a trozos decaen al menos como $1/n^2$, y los de una con saltos sólo como $1/n$ (<a href="series.html">series de Fourier</a>). Los bloques aportan otra cosa: un borde sólo ensucia el suyo. El JPEG real no elige los coeficientes más grandes: divide cada uno por un número de una tabla y redondea, con pasos más gruesos en las frecuencias altas, y después comprime los ceros. Con pocos coeficientes se ven las fronteras de los bloques, el defecto típico de un JPEG muy comprimido.</p>
 
 <h2 id="clt">6. Probabilidad: el teorema central del límite</h2>
-<p>La densidad de una suma de variables independientes es la <b>convolución</b> de sus densidades. En Fourier, la convolución es un producto: la función característica $\varphi_X(\omega)=\mathbb E\big[e^{i\omega X}\big]$ (la transformada de la densidad con el signo contrario en el exponente) de $S_n=X_1+\dots+X_n$, con las $X_j$ independientes y de la misma ley, es $\varphi_X(\omega)^n$. Normalizando y desarrollando $\varphi$ alrededor de $0$:</p>
+<p>La densidad de una suma de variables independientes es la <b>convolución</b> de sus densidades. En Fourier, la convolución es un producto: la función característica $\varphi_X(\omega)=\mathbb E\big[e^{i\omega X}\big]$ (la transformada de la densidad con el signo contrario en el exponente) de $S_n=X_1+\dots+X_n$, con las $X_j$ independientes, de la misma ley y con varianza finita, es $\varphi_X(\omega)^n$. Normalizando y desarrollando $\varphi$ alrededor de $0$:</p>
 <div data-conv="angular">$$\varphi_{(S_n-n\mu)/\sigma\sqrt n}(\omega)=\left(1-\frac{\omega^2}{2n}+o\!\left(\tfrac1n\right)\right)^n\longrightarrow e^{-\omega^2/2},$$</div>
 <p>que es la función característica de la normal estándar. Esta es la demostración clásica del TCL (vía el teorema de continuidad de Lévy).</p>
 <div class="lab"><span class="lbl">Laboratorio 2D</span>
@@ -167,7 +167,7 @@ $$V_R=RI,\qquad V_L=i\omega L\,I,\qquad V_C=\frac{I}{i\omega C},\qquad Z=R+i\lef
 </div>
 
 <h2 id="radar">11. Radar y sonar: encontrar un eco con correlación</h2>
-<p data-conv="ambas">Un radar emite un pulso $p(t)$ y recibe un eco débil, retrasado y con ruido: $r(t)=a\,p(t-d)+\text{ruido}$. Para encontrar $d$ se calcula la <b>correlación cruzada</b> $c(\tau)=\int r(t)\,p(t-\tau)\dd t$, que tiene un pico en $\tau=d$. En frecuencia es un producto, $\hat c=\hat r\,\overline{\hat p}$, así que se calcula con dos FFT y una FFT inversa. Es el <b>filtro acoplado</b>: la mejor forma de detectar una señal conocida en ruido blanco.</p>
+<p data-conv="ambas">Un radar emite un pulso $p(t)$ y recibe un eco débil, retrasado y con ruido: $r(t)=a\,p(t-d)+\text{ruido}$. Para encontrar $d$ se calcula la <b>correlación cruzada</b> $c(\tau)=\int r(t)\,p(t-\tau)\dd t$, que tiene un pico en $\tau=d$. En frecuencia es un producto, $\hat c=\hat r\,\overline{\hat p}$, así que se calcula con dos FFT y una FFT inversa. Es el <b>filtro acoplado</b>: de todos los filtros lineales, el que da la mayor relación señal-ruido para una señal conocida en ruido blanco.</p>
 <div class="lab"><span class="lbl">Laboratorio 2D</span>
   <canvas id="rdR" role="img" aria-label="Señal recibida, con ruido, y el eco escondido en ella" class="plot"></canvas><canvas id="rdC" role="img" aria-label="Correlación de la señal recibida con el pulso contra el retraso; el pico señala el eco" class="plot-sm"></canvas>
   <div class="controls">
@@ -179,7 +179,7 @@ $$V_R=RI,\qquad V_L=i\omega L\,I,\qquad V_C=\frac{I}{i\omega C},\qquad Z=R+i\lef
 </div>
 
 <h2 id="weyl">12. Teoría de números: la equidistribución de Weyl</h2>
-<p>Toma un número $\alpha$ y marca los puntos $\{\alpha\},\{2\alpha\},\{3\alpha\},\dots$ (partes fraccionarias) en $[0,1)$. Si $\alpha$ es racional, se repiten. Si es irracional, <b>llenan el intervalo de manera uniforme</b>. Weyl lo demostró con series de Fourier: basta comprobarlo para cada $e^{2\pi ik x}$, y para esas funciones la suma es geométrica:</p>
+<p>Toma un número $\alpha$ y marca los puntos $\{\alpha\},\{2\alpha\},\{3\alpha\},\dots$ (partes fraccionarias) en $[0,1)$. Si $\alpha$ es racional, se repiten. Si es irracional, <b>llenan el intervalo de manera uniforme</b>. Weyl lo demostró con series de Fourier: basta comprobarlo para cada $e^{2\pi ik x}$ con $k\neq0$, y para esas funciones la suma es geométrica:</p>
 $$\left|\frac1N\sum_{n=1}^{N}e^{2\pi ikn\alpha}\right|\le\frac{1}{N}\cdot\frac{2}{|1-e^{2\pi ik\alpha}|}\xrightarrow[N\to\infty]{}0 .$$
 <div class="lab"><span class="lbl">Laboratorio 2D animado</span>
   <div class="grid2"><canvas id="wc" role="img" aria-label="Los puntos nα, módulo 1, sobre una circunferencia" class="splane" style="height:300px"></canvas><canvas id="wh" role="img" aria-label="Histograma de los puntos nα, módulo 1, comparado con la densidad uniforme" class="splane" style="height:300px"></canvas></div>
@@ -227,10 +227,11 @@ $$\Delta\nu&gt;\frac{1}{\sqrt3}\cdot\frac1{\pi T_2}.$$
 Por debajo de ese valor sólo se ve un pico, por poco ruido que haya. Promediar no lo arregla: reduce el ruido como $1/\sqrt M$, pero no estrecha las líneas. <span class="qed">∎</span>
 </div></details>
 <p class="note">En un equipo real la anchura la fija $T_2^*\le T_2$, que incluye la falta de uniformidad del imán. La resonancia magnética de los hospitales usa la misma idea al revés: hace que el campo dependa a propósito de la posición, y entonces la frecuencia dice de dónde viene la señal.</p>
+<p class="note"><b>De dónde sale la física</b> (no está en tus libros): <a href="https://web.eecs.umich.edu/~fessler/papers/files/talk/03/mic,mri,note.pdf">apuntes de J. Fessler</a> (Universidad de Michigan, 2003) para la precesión, el efecto de los átomos vecinos, el espectro como suma y los gradientes; <a href="https://nmr.chem.ucsb.edu/education/part1.html">UC Santa Bárbara</a> para la anchura $\frac1{\pi T_2}$, y <a href="https://mrrl.ucla.edu/file/225780/Lecture03_Residents_Gradient_Echoes_Imaging_and_kspace.pdf">UCLA</a> para $T_2^*$.</p>
 
 <h2 id="mas">15. Más aplicaciones, en breve</h2>
 <div class="box app"><span class="lbl">Desigualdad isoperimétrica</span>
-De todas las curvas cerradas de longitud $\ell$, el círculo encierra el área máxima: $A\le\frac{\ell^2}{4\pi}$. La prueba de Hurwitz escribe la curva parametrizada por longitud de arco como serie de Fourier $\gamma(s)=\sum c_ne^{ins}$; entonces $\ell^2/(2\pi)^2=\sum n^2|c_n|^2$ y $A/\pi=\sum n|c_n|^2$, y como $n\le n^2$ sale la desigualdad, con igualdad sólo si $c_n=0$ para todo $n\neq0,1$: un círculo.
+De todas las curvas cerradas de longitud $\ell$, el círculo encierra el área máxima: $A\le\frac{\ell^2}{4\pi}$. La prueba de Hurwitz escribe la curva, recorrida con rapidez constante en $[0,2\pi]$, como serie de Fourier $\gamma(s)=\sum c_ne^{ins}$; entonces $\ell^2/(2\pi)^2=\sum n^2|c_n|^2$ y $A/\pi=\sum n|c_n|^2$, y como $n\le n^2$ sale la desigualdad, con igualdad sólo si $c_n=0$ para todo $n\neq0,1$: un círculo.
 </div>
 <div class="box app"><span class="lbl">Control PID</span>
 Un controlador PID calcula $u(t)=K_pe(t)+K_i\int_0^te+K_d\,e'(t)$. En Laplace es $C(s)=K_p+\frac{K_i}{s}+K_ds$: el término integral agrega un polo en $s=0$ (elimina el error estacionario) y el derivativo un cero (anticipa y amortigua). Las reglas de Ziegler–Nichols dan valores iniciales a partir de la ganancia en el límite de estabilidad, la misma que aparece en el <a href="#control">lugar de las raíces</a>.

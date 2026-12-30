@@ -69,7 +69,7 @@ La relación es $\omega=2\pi\xi$, y $\hat f_\omega(\omega)=\hat f_\xi\big(\tfrac
 <tr><td>$e^{-t^2/2a^2}$</td><td>$a\sqrt{2\pi}\,e^{-a^2\omega^2/2}$</td><td>la gaussiana es (casi) su propia transformada</td></tr>
 <tr><td>e^(−|t|/a)</td><td>$\dfrac{2a}{1+a^2\omega^2}$</td><td>Lorentziana (Cauchy)</td></tr>
 <tr><td>e^(−t/a)·u(t)</td><td>$\dfrac{a}{1+ia\omega}$</td><td>no es par ⇒ $\hat f$ compleja</td></tr>
-<tr><td>$(1-|t|/a)_+$</td><td>$a\,\sinc^2(a\omega/2)$</td><td>es rect $*$ rect</td></tr>
+<tr><td>$(1-|t|/a)_+$</td><td>$a\,\sinc^2(a\omega/2)$</td><td>es $\frac1a$ por la convolución de un rect de ancho $a$ consigo mismo</td></tr>
 <tr><td>$\delta(t)$</td><td>$1$</td><td>todas las frecuencias por igual</td></tr>
 <tr><td>$1$</td><td>$2\pi\delta(\omega)$</td><td>sólo frecuencia cero</td></tr>
 <tr><td>$\cos\omega_0 t$</td><td>$\pi[\delta(\omega-\omega_0)+\delta(\omega+\omega_0)]$</td><td>dos líneas espectrales</td></tr>
@@ -184,7 +184,7 @@ Como $w$ decae exponencialmente, la integral converge para <b>todo</b> $z\in\C$:
 
 <h2 id="muestreo">8. Muestreo y aliasing</h2>
 <div class="box thm"><span class="lbl">Teorema de muestreo (Nyquist–Shannon)</span>
-Si $f$ no tiene frecuencias por encima de $B$ Hz (banda limitada), entonces se reconstruye exactamente a partir de muestras tomadas con frecuencia $f_s&gt;2B$:
+Si $f\in L^2(\R)$ no tiene frecuencias por encima de $B$ Hz (banda limitada), entonces se reconstruye exactamente a partir de muestras tomadas con frecuencia $f_s&gt;2B$:
 $$f(t)=\sum_{n\in\Z}f\!\left(\tfrac{n}{f_s}\right)\sinc\!\big(\pi(f_s t-n)\big).$$
 </div>
 <p>Muestrear equivale a multiplicar por un peine, así que en frecuencia el espectro se <b>replica</b> cada $f_s$. Si $f_s&lt;2B$, las réplicas se solapan y una frecuencia alta se disfraza de una baja: eso es el <b>aliasing</b>. Es el efecto de las ruedas que parecen girar al revés en los videos.</p>

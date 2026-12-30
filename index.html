@@ -44,7 +44,7 @@ $$F(\text{parámetro})=\int f(t)\,\overline{\text{(función de referencia)}}\,\d
 $$\frac{\dd}{\dd t}e^{st}=s\,e^{st}.$$
 <p>Por eso, al escribir una señal como «suma» de exponenciales, derivar se vuelve multiplicar por $s$ (o por $i\omega$), y una ecuación diferencial lineal se vuelve una ecuación algebraica. Esa es la razón práctica de todo lo que sigue.</p>
 
-<div class="box thm"><span class="lbl">La misma idea, cuatro versiones</span>
+<div class="box thm"><span class="lbl">La misma idea, cinco versiones</span>
 <div class="tablewrap"><table>
 <tr><th>Herramienta</th><th>Señal</th><th>Se descompone en</th><th>Fórmula</th></tr>
 <tr><td><a href="series.html">Serie de Fourier</a></td><td>periódica, periodo $T$</td><td>frecuencias discretas $n\omega_0$</td><td>$c_n=\frac1T\int_0^T f(t)e^{-in\omega_0 t}\dd t$</td></tr>
@@ -53,7 +53,7 @@ $$\frac{\dd}{\dd t}e^{st}=s\,e^{st}.$$
 <tr><td><a href="laplace.html">Transformada de Laplace</a></td><td>en $[0,\infty)$, orden exponencial</td><td>exponenciales complejas $e^{st}$</td><td>$F(s)=\int_0^\infty f(t)e^{-st}\dd t$</td></tr>
 <tr><td><a href="transformada-z.html">Transformada Z</a></td><td>sucesión $x[n]$</td><td>potencias $z^n$</td><td>$X(z)=\sum_n x[n]z^{-n}$</td></tr>
 </table></div>
-<p style="margin:6px 0 0">La transformada $Z$ es a la DFT lo que Laplace es a Fourier: la versión discreta, con $z=e^{sT}$ recorriendo todo el plano complejo.</p>
+<p style="margin:6px 0 0">La transformada $Z$ es a la DTFT (y a su muestreo, la DFT) lo que Laplace es a Fourier: la versión discreta, con $z=e^{sT}$ recorriendo todo el plano complejo.</p>
 </div>
 
 <h2 id="mapa">2. Mapa del sitio</h2>

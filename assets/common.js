@@ -1,5 +1,9 @@
 /* Utilidades compartidas: navegación, KaTeX, gráficas 2D, motor 3D, animación, FFT, integradores. */
 (function(){
+// La página se enseña cuando están compuestas las fórmulas de la primera pantalla; las demás siguen por debajo, sin que el texto a la vista salte.
+// Lo pone y lo quita este guion (sin JavaScript se ve todo desde el principio); si algo falla, se muestra a los 1,5 s.
+const raiz=document.documentElement,muestra=()=>raiz.classList.remove('componiendo');
+raiz.classList.add('componiendo');setTimeout(muestra,1500);
 const PAGES=[
   ['index.html','Inicio'],
   ['series.html','Series de Fourier'],
@@ -27,6 +31,25 @@ const CONV={
   dft:['DFT, 1/N en la inversa','Transformada discreta: suma de xₙ e^(−2πikn/N); el factor 1/N va en la inversa.'],
   ambas:null // vale igual en las dos: queda inventariada, sin rótulo
 };
+/* Compone por bloques, de arriba abajo. Si se llega con un ancla o se va a imprimir, todo de una vez. */
+function componer(){
+  const principal=document.querySelector('main'),destino=location.hash.length>1&&document.getElementById(decodeURIComponent(location.hash.slice(1)));
+  const cola=[...document.body.children].flatMap(e=>e===principal?[...e.children]:e.matches('script')?[]:[e]);
+  const tanda=hasta=>{while(cola.length&&!hasta())renderMath(cola.shift());};
+  const todo=()=>tanda(()=>false);
+  addEventListener('beforeprint',todo);
+  if(destino){
+    todo();muestra();
+    // Al llegar las fuentes y dibujarse las gráficas todavía cambia algo de altura: se recoloca mientras el lector no toque nada.
+    let quieto=true;['wheel','touchstart','keydown','pointerdown'].forEach(t=>addEventListener(t,()=>{quieto=false;},{once:true,passive:true}));
+    const va=()=>{if(quieto)destino.scrollIntoView({behavior:'instant'});};
+    va();document.fonts.ready.then(va);addEventListener('load',()=>{va();setTimeout(va,300);});
+    return;
+  }
+  tanda(()=>cola[0].getBoundingClientRect().top>innerHeight*1.5);muestra();
+  const sigue=()=>{const t=performance.now();tanda(()=>performance.now()-t>12);if(cola.length)setTimeout(sigue);};
+  requestAnimationFrame(()=>setTimeout(sigue));
+}
 function markConventions(){
   document.querySelectorAll('[data-conv]').forEach(el=>{
     const c=CONV[el.dataset.conv];if(!c)return;
@@ -74,7 +97,7 @@ document.addEventListener('DOMContentLoaded',()=>{
     pg.innerHTML=s;}
   markConventions();
   accesible();
-  renderMath(document.body);
+  componer();
   // botones "paso a paso"
   document.querySelectorAll('[data-steps]').forEach(box=>{
     const steps=[...box.querySelectorAll('.step')];let k=0;
