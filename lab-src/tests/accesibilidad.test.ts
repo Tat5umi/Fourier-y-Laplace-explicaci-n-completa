@@ -1,10 +1,8 @@
 /** Accesibilidad que se puede comprobar en el código (lo demás, en `tools/accesibilidad.py`, con navegador). */
 import { describe, expect, it } from 'vitest';
-import { readdirSync, readFileSync } from 'node:fs';
-import { resolve } from 'node:path';
 
-const RAIZ = resolve(__dirname, '../..');
-const PAGINAS = readdirSync(RAIZ).filter((f) => f.endsWith('.html')).map((f) => ({ f, html: readFileSync(resolve(RAIZ, f), 'utf8') }));
+const PAGINAS = Object.entries(import.meta.glob('../../*.html', { query: '?raw', import: 'default', eager: true }) as Record<string, string>)
+  .map(([ruta, html]) => ({ f: ruta.split('/').pop()!, html }));
 
 describe('accesibilidad de las páginas', () => {
   it('cada gráfica lleva una descripción propia', () => {
