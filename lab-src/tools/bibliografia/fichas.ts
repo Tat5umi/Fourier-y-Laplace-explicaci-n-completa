@@ -21,7 +21,7 @@ export const FICHAS: Ficha[] = [
     tags: ['curso EDO'], uso: 'El curso: Laplace (cap. 6), series de Fourier y EDP (cap. 10)' },
   { grupo: 'nucleo', color: '#5b3f8c', obras: ['oppenheim'],
     html: 'Cap. 3: series de Fourier y filtros. Cap. 4: transformada continua. Cap. 5: transformada de tiempo discreto (DTFT). Cap. 7: muestreo (aliasing en §7.3). Cap. 9: Laplace con región de convergencia, evaluación geométrica, estabilidad, unilateral. Cap. 10: transformada Z.',
-    tags: ['ingeniería', 'convención $\\omega$, $j$'], uso: 'Señales: Fourier continua y discreta, muestreo, Laplace (cap. 9), Z (cap. 10)' },
+    tags: ['ingeniería', 'convención $\\omega$, $j$ (sin verificar)'], uso: 'Señales: Fourier continua y discreta, muestreo, Laplace (cap. 9), Z (cap. 10)' },
   { grupo: 'nucleo', color: '#1f6f8b', obras: ['brigham'],
     html: 'Todo sobre la FFT con gráficos de cada paso. Caps. 2–5: transformada, propiedades, convolución, muestreo. Cap. 6: DFT. Cap. 8: el algoritmo FFT. Caps. 9–14: aplicaciones, convolución rápida, FFT 2D y filtros digitales.',
     tags: ['FFT', 'gráfico'], uso: 'Todo sobre la FFT y sus aplicaciones' },

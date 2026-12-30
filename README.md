@@ -140,7 +140,7 @@ La portada del sitio lo muestra con una espiral 3D de $e^{st}$: con $\sigma=0$ e
 | suavidad | decaimiento rápido |
 | un polo en $p$ | un término $e^{pt}$ (o $p^n$) |
 
-> **Ojo con las convenciones.** Este sitio usa $\hat f(\omega)=\int f e^{-i\omega t}dt$, igual que Oppenheim y Willsky y Kreyszig. Stein y Shakarchi, Osgood y Brigham usan $\int f e^{-2\pi i x\xi}dx$. Antes de copiar una fórmula de una tabla, verifica cuál usa.
+> **Ojo con las convenciones.** Este sitio usa $\hat f(\omega)=\int f e^{-i\omega t}dt$, con frecuencia angular, como Strauss (§12.3, que la llama $k$). Stein y Shakarchi y Osgood usan $\int f e^{-2\pi i x\xi}dx$. Las convenciones de Oppenheim y Willsky y de Brigham están sin verificar en el texto. Antes de copiar una fórmula de una tabla, verifica cuál usa.
 
 ---
 

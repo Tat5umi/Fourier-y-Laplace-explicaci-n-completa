@@ -29,7 +29,7 @@ Detalle de los puntos 1 a 12 en `EDITORIAL_FASE1_AUDITORIA.md`; del 13 en adelan
 
 - [x] 1. Catálogo único de bibliografía (`catalog.ts`) del que salgan `books.ts`, `bibliografia.html`, la tabla del README, `bibliografia.bib` y las fichas, con un test de coincidencia. Incluye Apostol *Teoría analítica* y *Calculus* II, *C++ Primer* y Stroustrup.
 - [ ] 1b. [PDF] Contrastar con portada y créditos las obras con `checked: false` en `catalog.ts` (Spivak, Rosenlicht, Stewart, Young, Serway, algoritmos, C++, Apostol *Calculus* II y *Teoría analítica*).
-- [ ] 2. Corregir los datos falsos de A2: Marsden, Schiff, Kreyszig en `fourier.html:39`, número de libros del README.
+- [x] 2. Corregir los datos falsos de A2: Marsden, Schiff, Kreyszig en `fourier.html:39`, número de libros del README.
 - [ ] 3. Test de precisión: ninguna referencia `texto` fuera de las páginas leídas declaradas.
 - [ ] 4. [PDF] Reconciliar las citas de Boyce y `den-arzela` de Marsden.
 - [ ] 5. [PDF] Verificar los capítulos citados de Apostol, *Teoría analítica de los números*.
@@ -51,5 +51,6 @@ Detalle de los puntos 1 a 12 en `EDITORIAL_FASE1_AUDITORIA.md`; del 13 en adelan
 ## Bitácora
 
 - 2026-12-30: bóveda creada (261 archivos), PDF de las 17 fichas localizados y sincronizador añadido.
-- 2026-12-30 (07:22): punto 1, catálogo único con generador y 5 pruebas de coincidencia; 12 fichas de libro nuevas para la bóveda. Commit «Catálogo único de la bibliografía». Sigue el punto 2 (sólo falta `fourier.html:39`).
+- 2026-12-30 (07:22): punto 1, catálogo único con generador y 5 pruebas de coincidencia; 12 fichas de libro nuevas para la bóveda. Commit «Catálogo único de la bibliografía». 
+- 2026-12-30 (07:22): punto 2. Kreyszig retirado de la nota de convenciones; Oppenheim y Brigham quedan «sin verificar» (punto 6). Marsden, Schiff y el recuento ya salen del catálogo.
 - Pendiente en Obsidian: añadir 7 grupos `tag:#fl/…` a `.obsidian/graph.json`; Obsidian lo reescribe mientras está abierto.

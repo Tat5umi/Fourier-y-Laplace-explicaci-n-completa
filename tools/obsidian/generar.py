@@ -292,7 +292,7 @@ pend = '''# Pendientes (de la auditoría de la fase 1)
 - [ ] Apostol, *Teoría analítica de los números* y *Calculus* II: citados de memoria en `bibliografia.html`; verificar o marcar como externos.
 - [x] Marsden–Hoffman: corregido a 1998, Addison-Wesley Iberoamericana.
 - [ ] Schiff: año y serie sin verificar.
-- [ ] `fourier.html:39`: quitar a Kreyszig (su transformada de Fourier está en el vol. 2).
+- [x] `fourier.html:39`: quitado Kreyszig (su transformada de Fourier está en el vol. 2).
 - [ ] Boyce: citas `texto` fuera de las páginas leídas por OCR.
 - [ ] Marsden, `den-arzela`: cita `texto` en un libro con acceso por OCR.
 - [x] README: son 29 obras en 24 fichas (una es de notas de clase); las cuenta el catálogo.
