@@ -22,7 +22,7 @@ const allRefs = () => {
 describe('XIII-F · «demuestra» frente a «menciona»', () => {
   const rows = allRefs();
   it('toda referencia tiene una clasificación de apoyo', () => {
-    expect(rows.length).toBe(686);
+    expect(rows.length).toBe(687);
     for (const x of rows) expect(x.r.support, x.owner).toBeTruthy();
   });
   it('reglas: unidad → contexto, definición → define, «lo enuncia para…» no es «sólo enuncia», «enuncia sin prueba» sí', () => {
@@ -44,7 +44,7 @@ describe('XIII-F · «demuestra» frente a «menciona»', () => {
     const thm = UNITS.flatMap((u) => u.theorems.filter((t) => !t.cited));
     const dem = thm.filter((t) => (t.refs ?? []).some((r) => r.support === 'demuestra'));
     const demTexto = thm.filter((t) => (t.refs ?? []).some((r) => r.support === 'demuestra' && r.verified === 'texto'));
-    expect(thm.length).toBe(324);   // XIV-C: +5 nuevos y Mercer deja de ser citado
+    expect(thm.length).toBe(326);   // XIV-C: +5 nuevos y Mercer deja de ser citado
     expect(dem.length).toBe(218);   // XIII-F: 240; XIV-B: 217 (23 pasan a «deriva», «relacionado» o «ejercicio»); XIV-C: +Mercer (artículo de 1909, externa)
     expect(demTexto.length).toBe(193);   // XIII-F: 213
   });

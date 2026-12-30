@@ -107,7 +107,7 @@ export const FUBINI: Unit = {
       proof: { goal: 'Aplicar Tonelli a $F(x,y)=f(x-y)g(y)$.', strategy: 'Integrar primero en $x$: la invariancia por traslación da $\\int|f(x-y)|dx=\\int|f|$.',
         steps: [
           { claim: '$F(x,y)=f(x-y)g(y)$ es medible en $\\mathbb R^2$.', justification: 'Lema de medibilidad de $f(x-y)$ y $g(y)$.', uses: ['fub-traslacion-medible'] },
-          { claim: '$\\int\\!\\left(\\int|f(x-y)|\\,|g(y)|\\,dx\\right)dy=\\int|g(y)|\\left(\\int|f|\\right)dy=\\|f\\|_1\\|g\\|_1<\\infty$.', justification: 'Invariancia por traslación de la integral (Apostol 10.17).', hintTech: 'En la integral interior, $y$ está fijo.' },
+          { claim: '$\\int\\!\\left(\\int|f(x-y)|\\,|g(y)|\\,dx\\right)dy=\\int|g(y)|\\left(\\int|f|\\right)dy=\\|f\\|_1\\|g\\|_1<\\infty$.', justification: 'Invariancia por traslación de la integral (Apostol 10.17).', hintTech: 'En la integral interior, $y$ está fijo.' , uses: ['leb-invariancia'] },
           { claim: 'Por Tonelli, $F\\in L(\\mathbb R^2)$; por Fubini, $x\\mapsto\\int F(x,y)dy=(f*g)(x)$ existe c.t.p., es integrable, $\\int f*g=\\int\\!\\int F\\,dx\\,dy=\\int f\\int g$, y $\\int|f*g|\\le\\int\\!\\int|F|=\\|f\\|_1\\|g\\|_1$.', justification: 'Tonelli y Fubini.', uses: ['fub-tonelli', 'fub-fubini'] },
         ], conclusion: 'Con el mismo cálculo, $\\widehat{f*g}=\\hat f\\,\\hat g$: la propiedad central de la transformada de Fourier (página de convolución del laboratorio).' } },
   ],

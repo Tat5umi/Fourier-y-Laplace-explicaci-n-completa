@@ -279,3 +279,11 @@ Cada fase terminará con los recuentos actualizados, los tests, la mutación, el
 | hallazgos abiertos | 17 | 0 |
 
 Quedan fuera, como se decidió: la teoría de la transformada bilateral (sólo el aviso) y la regla de la derivada en $L^2$ (la conclusión de Heisenberg lo dice). Tampoco se demuestra la invariancia de la integral de Lebesgue por escalado: la regla de dilatación la usa y se apoya en ella sin un teorema propio. No es un error, pero queda sin demostrar.
+
+### Después del cierre · huecos anotados
+
+- **Invariancia de la integral.** Teorema `leb-invariancia`: $\int f(\delta x+a)\,dx=|\delta|^{-1}\int f$ para $f\in L(\mathbb R)$, probado capa por capa (escalonadas, medida cero, superiores, $L$). Lo citan los cinco pasos que la usaban sin teorema: la regla de dilatación, los teoremas de convolución en $\mathbb R$ y en el plano, el diccionario de convenciones y la fuga de las ventanas. Apostol (teorema 10.17, pp. 320–321, verificado en el PDF) describe el procedimiento y omite los detalles: «deriva».
+- **Regla de la derivada en $L^2$.** Proposición `dist-derivada-L2`: si $\psi,\psi'\in L^2$, con derivada distribucional, entonces $\mathcal F(\psi')=2\pi i\xi\,\mathcal F\psi$. Se prueba con Parseval contra $\mathcal S$ y la unicidad de las distribuciones regulares. Comprobado con $\psi=e^{-|x|}$, que no es $C^1$. Heisenberg sigue enunciado en $\mathcal S$; su conclusión dice ahora con precisión qué falta para la versión general (el paso 1, por aproximación).
+- **Corrección de un error de proceso.** El commit de la fase E (`2b49e40`) se publicó con un error de `tsc` en su test (usaba `fs` sin tipos de Node): se comprobó el tipado antes de añadir ese test y no después. Ahora el test usa una importación `?raw` de Vite y `tsc` pasa.
+
+Estado: 337 resultados, 324 con prueba completa, 322 con cadena completa; 348 tests; mutación 11 de 11; 50 unidades sin errores en el navegador.

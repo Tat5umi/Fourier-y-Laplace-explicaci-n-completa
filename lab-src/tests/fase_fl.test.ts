@@ -134,7 +134,7 @@ describe('Fase D · H2, H8, H13, H14', () => {
   it('H2: Heisenberg ya no afirma una versión con hipótesis más débiles que la prueba no cubre', () => {
     const t = T.get('pl-heisenberg')!;
     expect(JSON.stringify(t.hypotheses)).not.toMatch(/basta/);
-    expect(t.proof!.conclusion).toMatch(/no demuestra/);
+    expect(t.proof!.conclusion).toMatch(/no está escrito/);
   });
   it('H8: las relaciones entre convenciones, con f = e^{−|t|} (F_ω f = 2/(1+ω²))', () => {
     const Fw = (w: number) => 2 / (1 + w * w), fhat = (xi: number) => 2 / (1 + 4 * Math.PI ** 2 * xi * xi);
@@ -172,14 +172,37 @@ describe('Fase D · H2, H8, H13, H14', () => {
   });
 });
 
-import { readFileSync } from 'fs';
+import planoSrc from '../src/labs/PlanoComplejo.tsx?raw';
 describe('Fase E · H6: el laboratorio «Plano complejo» no presenta como demostrado lo que el currículo no contiene', () => {
   it('el enunciado sobre la bilateral va precedido del aviso y dice «estrictamente propias»', () => {
-    const src = readFileSync(new URL('../src/labs/PlanoComplejo.tsx', import.meta.url), 'utf8');
+    const src: string = planoSrc;
     const iAviso = src.indexOf('Sin demostración en el laboratorio'), iEnun = src.indexOf('Enunciado (causalidad y estabilidad');
     expect(iAviso).toBeGreaterThan(0);
     expect(iEnun).toBeGreaterThan(iAviso);
     expect(src).not.toMatch(/<h3>Teorema \(causalidad y estabilidad/);
     expect(src.slice(iEnun, iEnun + 200)).toMatch(/estrictamente propias/);
+  });
+});
+
+describe('Cierre de huecos anotados: invariancia de la integral y regla de la derivada en L²', () => {
+  it('leb-invariancia tiene prueba completa y la citan los cambios de variable lineales de Fourier', () => {
+    expect(proofAudit(T.get('leb-invariancia')!).status).toBe('completa');
+    for (const id of ['tf-reglas', 'tf-convolucion', 'fub-convolucion', 'pl-convenciones', 'mu-ventana']) expect(allUses(id), id).toContain('leb-invariancia');
+  });
+  it('leb-invariancia en números: ∫ e^{−|δx+a|} dx = 2/|δ|', () => {
+    for (const [d, a] of [[2, 0.3], [-0.5, 1], [3, -2]]) {
+      let s = 0; const h = 1e-4; for (let x = -60; x <= 60; x += h) s += Math.exp(-Math.abs(d * x + a)) * h;
+      expect(s).toBeCloseTo(2 / Math.abs(d), 3);
+    }
+  });
+  it('dist-derivada-L2 con ψ = e^{−|x|} (no es C¹): F(ψ′) = 2πiξ·Fψ, comprobado por cuadratura', () => {
+    expect(proofAudit(T.get('dist-derivada-L2')!).status).toBe('completa');
+    const P = Math.PI;
+    for (const xi of [0.1, 0.4, 1.3]) {
+      // F(ψ′)(ξ) = ∫ −sgn(x) e^{−|x|} e^{−2πixξ} dx: parte real nula por simetría; parte imaginaria = 2∫₀^∞ e^{−x} sin(2πxξ) dx
+      let im = 0; const h = 1e-4; for (let x = h / 2; x < 40; x += h) im += 2 * Math.exp(-x) * Math.sin(2 * P * x * xi) * h;
+      const Fpsi = 2 / (1 + 4 * P * P * xi * xi);
+      expect(im).toBeCloseTo(2 * P * xi * Fpsi, 5);   // 2πiξ·Fψ es imaginario puro
+    }
   });
 });
