@@ -3,7 +3,7 @@
 Memoria compartida entre sesiones. Cada sesión la lee al empezar y la actualiza en el mismo commit que su trabajo.
 
 **Rama:** `editorial/obsidian`. Sin merge a `main` hasta que el autor lo apruebe.
-**En curso:** 30-12-2026 11:22 (Bogotá), punto 10d
+**En curso:** 30-12-2026 11:47 (Bogotá), punto 12 (el 11c, en una sesión paralela)
 
 ## Reglas
 
@@ -25,6 +25,7 @@ Memoria compartida entre sesiones. Cada sesión la lee al empezar y la actualiza
 - Los colores y las familias se definen sólo en `assets/tokens.css`. Los dos cuerpos de texto (18 px en páginas, 17 px en el laboratorio) se mantienen a propósito: lectura larga frente a controles y tablas.
 - Los coeficientes de las series de Fourier no llevan marca de convención: su normalización está escrita en la propia fórmula.
 - Decimales: en el código y en las fórmulas fuente llevan punto; al mostrarlos, coma. En las páginas lo hacen `coma()` y `renderMath` (`assets/common.js`). Todo número calculado que se muestre fuera de una fórmula pasa por `coma()`. Lo que el lector escribe en el laboratorio y el código siguen con punto.
+- En el laboratorio, la coma se pone sola dentro de las fórmulas y en las gráficas; en el texto no, porque «teorema 9.2» no es un decimal: ahí, `coma()`. Los intervalos con extremos decimales separan con punto y coma. Al imprimir una unidad salen todas las demostraciones y los ejemplos; los ejercicios, tal como estén en pantalla.
 - Al imprimir `ejercicios.html` sólo salen las pistas y soluciones que el lector haya abierto, para que sirva de hoja de trabajo.
 - Quedan para el autor: licencias, DOI en Zenodo, artículo en JOSE, piloto en EAFIT, modelo de cobro del tutor de nivel 1, y el merge a `main`.
 - `creditos.json` (nombres y carpetas de los PDF del autor) no va en el repo, por decisión suya: vive en `90 Sistema/creditos.json` de la bóveda. No volver a subirlo ni copiar esos nombres a otros archivos.
@@ -48,11 +49,11 @@ Detalle de los puntos 1 a 12 en `EDITORIAL_FASE1_AUDITORIA.md`; del 13 en adelan
   - [x] 8a. Macros únicas en páginas, laboratorio y notas, «sen» en fórmulas y texto, KaTeX 0.19.1 en todas partes, con prueba (`tipografia.test.ts`).
   - [x] 8b. Diferenciales con `\dd` (d recta) en laboratorio, exámenes y páginas, también en `\frac{\dd}{\dd t}`; prueba que distingue diferenciales de distancias, índices y límites.
 - [x] 9. Tokens compartidos en `assets/tokens.css`; mínimo de 12 px; contraste AA en claro y oscuro, con prueba (`estilos.test.ts`).
-- [ ] 10. Fuentes alojadas en el repo, comillas «», coma decimal y estilos de impresión.
+- [x] 10. Fuentes alojadas en el repo, comillas «», coma decimal y estilos de impresión.
   - [x] 10a. Fuentes en `assets/fonts` (STIX Two Text e IBM Plex Sans variables, OFL, sin modificar) con `npm run fuentes`; prueba de que nadie las pide fuera. KaTeX sigue en jsDelivr hasta el punto 17.
   - [x] 10b. Comillas «» y coma decimal en las páginas: texto, fórmulas, lecturas y rótulos de las gráficas, con prueba y comprobación en navegador.
   - [x] 10c. Estilos de impresión en las páginas: tema claro, demostraciones abiertas y gráficas redibujadas.
-  - [ ] 10d. Comillas, coma decimal e impresión en el laboratorio (`lab-src/src`).
+  - [x] 10d. Comillas, coma decimal e impresión en el laboratorio (`src/core/formato.ts`, `src/ui/impresion.ts`), con prueba y `tools/navegador_lab.py`, que recorre todas las vistas.
 - [ ] 11. Fuentes externas: separar «ficha comprobada» de «contenido leído»; DOI sólo si lo da un registro.
   - [x] 11a. `EXTERNAL_RECORDS` en `catalog.ts`, con enlace en el laboratorio, `.bib` y notas, y prueba. 10 de 26 comprobadas; páginas de Talbot completadas (97–120).
   - [x] 11b. 25 de 26 fichas comprobadas (16 con DOI; el resto enlaza a un catálogo o a arXiv). Kolmogorov queda sin comprobar: las bibliografías discrepan en la página final (1328 o 1329) y la cita sólo da la inicial. Mallat es la 3.ª ed. (2009); Wu se publicó en *J. Anal. Math.* 149 (2023).
@@ -85,5 +86,6 @@ Detalle de los puntos 1 a 12 en `EDITORIAL_FASE1_AUDITORIA.md`; del 13 en adelan
 - 2026-12-30 (10:23): punto 6, desde una sesión con acceso a los libros. Tabla de `fourier.html`, catálogo y nota de convenciones actualizados. Con esto no quedan puntos [PDF].
 - 2026-12-30 (10:40): punto 11a, desde una sesión paralela. Sigue el 11b.
 - 2026-12-30 (10:38): puntos 10a (commit «Fuentes alojadas…»), 10b y 10c (commit «Comillas, coma decimal e impresión en las páginas»). Nuevo `lab-src/tools/navegador_paginas.py`: revisa las 9 páginas y la portada del laboratorio en claro y oscuro, a 1280 y 390 px, y con una carpeta como argumento guarda capturas y PDF. Impresión revisada en PDF en 4 páginas (Fourier, Series, Aplicaciones, Ejercicios) y la portada. Las carpetas `lab/` generadas chocan si dos sesiones trabajan a la vez: se resuelve reconstruyendo. Sigue el 10d.
+- 2026-12-30 (11:47): punto 10d (commit «Coma decimal, comillas «» e impresión en el laboratorio…»). Revisadas en Chromium las 67 vistas en su estado inicial y sus tres niveles: sin errores ni decimales con punto a la vista; lo que sale al cambiar parámetros lo cubre sólo la prueba de código. Impresión revisada en PDF en 6 vistas. Al imprimir apareció un enunciado roto (`nu-kolmogorov` decía «finL^1(-pi,pi)»: barras inversas perdidas): corregido, y una prueba impide que vuelva a pasar. Sigue el 12.
 - 2026-12-30 (11:14): 28 notas copiadas a la bóveda y confirmadas (26 fichas externas, `bibliografia.bib` y pendientes), sin rechazos. No quedan puntos [PDF].
 - 2026-12-30 (11:42): punto 11b, desde una sesión paralela. Sigue el 11c, prioritario.
