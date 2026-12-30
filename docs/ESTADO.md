@@ -3,7 +3,7 @@
 Memoria compartida entre sesiones. Cada sesión la lee al empezar y la actualiza en el mismo commit que su trabajo.
 
 **Rama:** `editorial/obsidian`. Sin merge a `main` hasta que el autor lo apruebe.
-**En curso:** 30-12-2026 13:34 (Bogotá), punto 13b
+**En curso:** 30-12-2026 13:45 (Bogotá), punto 13c
 
 ## Reglas
 
@@ -62,7 +62,7 @@ Detalle de los puntos 1 a 12 en `EDITORIAL_FASE1_AUDITORIA.md`; del 13 en adelan
 - [x] 12. Referencias con `section` y `result` por separado (`types.ts`), en el laboratorio y en la tabla de citas de Obsidian (columna «Resultado citado»), con prueba.
 - [ ] 13. Eje E: accesibilidad (MathML, teclado, lector de pantalla).
   - [x] 13a. Páginas: descripción de las 71 gráficas, nombre hablado de los mandos, teclado en las 3D y en los tableros, botón de pausa, movimiento reducido, salto al contenido.
-  - [ ] 13b. Laboratorio: lo mismo con axe-core en todas las vistas, foco al cambiar de vista y descripción de las gráficas de Plotly.
+  - [x] 13b. Laboratorio: lo mismo con axe-core en todas las vistas, foco al cambiar de vista y descripción de las gráficas de Plotly.
   - [ ] 13c. MathML: comprobar lo que genera KaTeX (macros, `\dd`, coma decimal) y decidir sobre `intent`.
 - [ ] 14. Eje A: comprobar la CI de Lean y exportar a leanblueprint.
 - [ ] 15. Eje D: Pyodide y sonificación de Gibbs y del aliasing.
@@ -97,3 +97,4 @@ Detalle de los puntos 1 a 12 en `EDITORIAL_FASE1_AUDITORIA.md`; del 13 en adelan
 - 2026-12-30 (12:14): bóveda al día, 0 notas por copiar. Los 7 grupos `tag:#fl/…` de `.obsidian/graph.json` siguen completos una hora después de añadirlos: grafo terminado, pendiente quitado. No quedan puntos [PDF].
 - 2026-12-30 (13:32): punto 12 (commit «Sección y resultado por separado…»). Migradas las 700 citas exportadas y comprobadas una a una contra el texto anterior: sólo cambian la puntuación y la forma de abreviar («cap. 2, §4»). Dos secciones completadas con otras citas del propio currículo (teoremas 4.6 y 4.8 de Apostol) y corregido «§3.1» en Stein, cap. 2, que según `revisionXIV.ts` no existe. Revisadas en Chromium las 67 vistas, sin errores. Hay notas de Obsidian por copiar: cambia la tabla de citas de todas las unidades. Sigue el 13a.
 - 2026-12-30 (13:34): punto 13a (commit «Accesibilidad de las páginas…»). Nuevo `lab-src/tools/accesibilidad.py` (axe-core; `paginas` o `lab`) y prueba `accesibilidad.test.ts`. En las 9 páginas axe no da avisos, salvo cabeceras de tabla con sólo una fórmula, que son falsos positivos. En pausa no se mueve ninguna gráfica de los laboratorios, y las 15 que se manejan con flechas responden. Con «movimiento reducido» todo arranca parado. La portada tiene un adorno animado sin botón de pausa. No se ha probado con un lector de pantalla real. Sigue el 13b.
+- 2026-12-30 (13:45): punto 13b (commit «Accesibilidad del laboratorio…»). axe-core en las 67 vistas del laboratorio: sin avisos, salvo los títulos recortados del mapa de la ruta, que llevan el nombre completo en la etiqueta. Cada gráfica se resume sola a partir de sus datos (`src/viz/descripcion.ts`): series, número de puntos y rangos, sin interpretarlas. El foco pasa al contenido al cambiar de vista, las pestañas de nivel se mueven con las flechas y los encabezados no saltan niveles. axe sólo revisa la vista inicial de cada laboratorio, no lo que aparece al cambiar de nivel. En la bitácora del 13a: el commit de ese punto (2d53002) se publicó sin pasar el typecheck, por tres errores de tipos en la prueba nueva; corregido en a61b47d. Sigue el 13c.

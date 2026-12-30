@@ -80,8 +80,8 @@ export default function Senales() {
         <aside className="controls-panel">
           <Block title="Señal">
             <div className="seg" role="group" aria-label="Origen">
-              <button className={st.src === 'preset' ? 'on' : ''} onClick={() => set({ src: 'preset' })}>Sintética</button>
-              <button className={st.src === 'datos' ? 'on' : ''} onClick={() => set({ src: 'datos' })}>Mis datos</button>
+              <button aria-pressed={st.src === 'preset'} className={st.src === 'preset' ? 'on' : ''} onClick={() => set({ src: 'preset' })}>Sintética</button>
+              <button aria-pressed={st.src === 'datos'} className={st.src === 'datos' ? 'on' : ''} onClick={() => set({ src: 'datos' })}>Mis datos</button>
             </div>
             {st.src === 'preset' ? <>
               <Select id="pre" label="Experimento" value={st.preset} onChange={(preset) => set({ preset })} options={PRESETS} />
@@ -169,7 +169,7 @@ export default function Senales() {
                     { label: 'Tiempo: espectro / STFT', value: `${coma(r.timing.spectrum.toFixed(1))} ms / ${coma(r.timing.stft.toFixed(1))} ms`, kind: 'info', note: `${r.stft.frames} tramas` },
                     ...(r.filtered ? [{ label: 'Energía que conserva el filtro', value: r.filtered.energyRatio, kind: 'info' as const }] : []),
                   ]} />
-                  <h4>Picos detectados</h4>
+                  <h3 className="menor">Picos detectados</h3>
                   <div className="tablewrap"><table className="metrics"><thead><tr><th>f (Hz)</th><th>Amplitud</th><th>dB</th></tr></thead><tbody>{r.peaks.map((p: any, i: number) => <tr key={i}><td>{coma(p.f.toFixed(4))}</td><td>{coma(p.amp.toPrecision(5))}</td><td>{coma(p.db.toFixed(2))}</td></tr>)}</tbody></table></div>
                   <Actions lab="senales" title={useData ? `Espectro de ${data!.name}` : `Señal: ${PRESETS.find((p) => p.value === st.preset)?.label}`} method={`FFT ${st.win}, relleno ×${st.pad}; STFT W=${st.W}, salto ${st.hop}`}
                     params={{ ...(useData ? { archivo: data!.name, huella: data!.fp, fs: data!.fs, N: data!.x.length } : { experimento: st.preset, fs: st.fs, duracion: st.dur }), ventana: st.win, relleno: st.pad, W: st.W, salto: st.hop }}
@@ -205,25 +205,25 @@ function WindowTable({ rows, busy }: { rows: any[] | null; busy: boolean }) {
 function SignalTheory() {
   return (
     <div className="theory">
-      <h3>Lo que calcula la FFT</h3>
+      <h2>Lo que calcula la FFT</h2>
       <Md>{'Sea $x(t)$ una señal y $x[n]=x(n/f_s)$, $n=0,\\dots,N-1$, sus muestras multiplicadas por una ventana $w[n]$. La DFT con relleno a $M\\ge N$ puntos es'}</Md>
       <Md>{'$$X[k]=\\sum_{n=0}^{N-1}w[n]\\,x[n]\\,e^{-2\\pi i kn/M}=X_w\\!\\left(\\tfrac{k f_s}{M}\\right),\\qquad X_w(f)=\\sum_n w[n]x[n]e^{-2\\pi i f n/f_s}.$$'}</Md>
       <Md>{'Es decir: **muestras de la transformada en tiempo discreto (DTFT) de la señal enventanada**. Tres cosas separan $X[k]$ de $\\hat x(f)$, y cada una produce un artefacto distinto.'}</Md>
-      <h3>1. Muestreo: aliasing</h3>
+      <h2>1. Muestreo: aliasing</h2>
       <Md>{'**Teorema (Poisson).** Si $\\hat x$ es integrable y decae lo suficiente, la DTFT de las muestras es la periodización $\\;X_d(f)=f_s\\sum_{m\\in\\mathbb Z}\\hat x(f-mf_s)$. Las réplicas se superponen salvo que $\\hat x(f)=0$ para $|f|\\ge f_s/2$.'}</Md>
       <Md>{'**Teorema (Shannon).** Si además $\\hat x(f)=0$ para $|f|\\ge f_s/2$, entonces $x(t)=\\sum_n x[n]\\,\\mathrm{sinc}(f_st-n)$, con $\\mathrm{sinc}\\,u=\\sin(\\pi u)/(\\pi u)$, y las muestras determinan $x$. La hipótesis es **estricta**: $\\sin(\\pi f_s t)$ tiene frecuencia exactamente $f_s/2$ y todas sus muestras son $0$.'}</Md>
       <Md>{'**Consecuencia.** Un tono de frecuencia $f$ produce las mismas muestras que uno de frecuencia $|f-mf_s|$ para todo entero $m$; tras muestrear se ve en $f_a=|f-f_s\\,\\mathrm{round}(f/f_s)|$. Ningún cálculo posterior puede deshacerlo: el filtro antialiasing tiene que actuar **antes** del muestreo.'}</Md>
-      <h3>2. Truncamiento y ventana: fuga</h3>
+      <h2>2. Truncamiento y ventana: fuga</h2>
       <Md>{'Multiplicar por $w$ en el tiempo es convolucionar en frecuencia: $X_w=X_d*W$. Un tono puro $A\\cos(2\\pi f_0 t)$ se convierte en $\\tfrac A2[W(f-f_0)+W(f+f_0)]$: la forma de $W$ (lóbulo principal y lóbulos laterales) aparece en el espectro. Con la ventana rectangular, $|W(f)|=|\\sin(\\pi Nf/f_s)/\\sin(\\pi f/f_s)|$, cuyo primer lóbulo lateral está a $-13{,}26$ dB y decae sólo como $1/f$: un tono fuerte **tapa** a uno débil aunque estén lejos.'}</Md>
       <Md>{'**Sin fuga, por excepción.** Si $f_0$ es un múltiplo exacto de $f_s/N$ (el tono hace un número entero de ciclos), la DFT sin relleno muestrea $W$ justo en sus ceros y no hay fuga. Con señales reales esto no ocurre.'}</Md>
-      <h3>3. Resolución y relleno con ceros</h3>
+      <h2>3. Resolución y relleno con ceros</h2>
       <Md>{'**Proposición.** Rellenar con ceros hasta $M$ puntos no cambia $X_w(f)$: sólo la muestrea más fino. *Prueba:* los términos añadidos son nulos en la suma que define $X_w$. $\\square$'}</Md>
       <Md>{'Por tanto, si dos tonos se separan o se funden lo decide $X_w$, es decir, el ancho del lóbulo principal de $W$: del orden de $f_s/N=1/T$ multiplicado por un factor propio de cada ventana (1 para la rectangular, 1,6 para Blackman, 3,7 para flat-top, a −3 dB). El relleno no cambia $X_w$, pero sí cuántas muestras de $X_w$ vemos: sin relleno las casillas están a $1/T$ y dos picos separados $1{,}2/T$ pueden caer en una sola casilla. El experimento «Resolución» lo mide: sin relleno no se separan con ninguna ventana; con relleno ×8 sí con la rectangular, Hann y Hamming, y nunca con Blackman ni flat-top.'}</Md>
-      <h3>Ruido y ganancia de procesamiento</h3>
+      <h2>Ruido y ganancia de procesamiento</h2>
       <Md>{'Para ruido blanco de varianza $\\sigma^2$, el valor esperado de $|X[k]|^2$ es $\\sigma^2\\sum w^2$, y el de un tono en su casilla es $(A\\sum w/2)^2$. El cociente señal/ruido por casilla mejora respecto del de la señal en el tiempo ($A^2/2\\sigma^2$) en un factor $N/(2\\,\\mathrm{ENBW})$, con $\\mathrm{ENBW}=N\\sum w^2/(\\sum w)^2$. Por eso un tono 23 dB por debajo del ruido aparece nítido en el espectro de 8000 muestras.'}</Md>
-      <h3>Tiempo y frecuencia: la STFT</h3>
+      <h2>Tiempo y frecuencia: la STFT</h2>
       <Md>{'$S(t,f)=\\sum_n x[n]\\,w[n-t f_s]\\,e^{-2\\pi i fn/f_s}$ analiza tramos de $W$ muestras. Cada casilla mide $\\Delta t=W/f_s$ por $\\Delta f=f_s/W$, y su producto es $1$ sea cual sea $W$: no se puede afinar una sin engrosar la otra. Es la versión discreta del principio de incertidumbre (ver el laboratorio **Incertidumbre**); Gabor (1946) mostró que la ventana gaussiana minimiza el producto de las dispersiones.'}</Md>
-      <h3>Lo que este laboratorio no hace</h3>
+      <h2>Lo que este laboratorio no hace</h2>
       <Md>{'No filtra antes de muestrear (los datos ya llegan muestreados), no remuestrea datos con muestreo no uniforme (los rechaza) y no promedia tramas (método de Welch): cada espectro es una sola realización, con la varianza que eso implica en el ruido.'}</Md>
       <Refs items={[REF.OSG_6, REF.BRI, REF.SS_7, REF.SS_5_3, REF.SS_5_4, REF.HARRIS, REF.SHANNON, REF.GABOR]} />
     </div>

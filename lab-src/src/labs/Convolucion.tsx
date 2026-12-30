@@ -33,8 +33,8 @@ export default function Convolucion() {
       <LabHeader kicker="Laboratorio 6 · Convolución" title="Convolución: definición, cálculo y teorema"
         problem="$(f*g)(t)=\int f(\tau)g(t-\tau)\dd\tau$ promedia $f$ con el peso $g$ invertido y desplazado. ¿Cuándo existe? ¿Por qué la FFT la calcula en $O(N\log N)$ y cuándo da un resultado equivocado?"
         objective="Calcular convoluciones de funciones arbitrarias por cuadratura adaptativa y por FFT, compararlas con formas cerradas, verificar $\widehat{f*g}=\hat f\hat g$, y medir el error de la convolución circular y el costo de cada método." />
-      <div className="seg big" role="tablist" aria-label="Modo">
-        {(['continua', 'discreta', 'rendimiento'] as const).map((m) => <button key={m} role="tab" aria-selected={st.mode === m} className={st.mode === m ? 'on' : ''} onClick={() => set({ mode: m })}>{m === 'continua' ? 'Funciones' : m === 'discreta' ? 'Secuencias: lineal y circular' : 'Rendimiento'}</button>)}
+      <div className="seg big" role="radiogroup" aria-label="Modo">
+        {(['continua', 'discreta', 'rendimiento'] as const).map((m) => <button key={m} role="radio" aria-checked={st.mode === m} className={st.mode === m ? 'on' : ''} onClick={() => set({ mode: m })}>{m === 'continua' ? 'Funciones' : m === 'discreta' ? 'Secuencias: lineal y circular' : 'Rendimiento'}</button>)}
       </div>
       {st.mode === 'continua' ? <Continua st={st} set={set} reset={reset} names={names} params={params} /> : st.mode === 'discreta' ? <Discreta st={st} set={set} /> : <Rendimiento st={st} set={set} />}
     </div>
@@ -186,20 +186,20 @@ function Rendimiento({ st, set }: any) {
 function ConvTheory() {
   return (
     <div className="theory">
-      <h3>Definición y existencia</h3>
+      <h2>Definición y existencia</h2>
       <Md>{'Para $f,g:\\mathbb R\\to\\mathbb C$ medibles, $(f*g)(t)=\\int_{\\mathbb R}f(\\tau)g(t-\\tau)\\dd\\tau$ cuando la integral converge.'}</Md>
       <Md>{'**Teorema.** (i) Si $f,g\\in L^1$, la integral converge absolutamente para casi todo $t$, $f*g\\in L^1$ y $\\|f*g\\|_1\\le\\|f\\|_1\\|g\\|_1$. (ii) Si $f\\in L^1$ y $g$ es acotada y uniformemente continua, $f*g$ es acotada y uniformemente continua. (iii) Si además $g\\in C^1$ con $g\'$ acotada, $(f*g)\'=f*g\'$. *Prueba de (i):* por Tonelli, $\\iint|f(\\tau)||g(t-\\tau)|\\dd\\tau\\dd t=\\|f\\|_1\\|g\\|_1<\\infty$. $\\square$'}</Md>
       <Md>{'**Contraejemplo** (por qué (i) no da continuidad): $f=g=|t|^{-1/2}\\mathbf 1_{(-1,1)}\\in L^1$, pero $(f*g)(0)=\\int_{-1}^1|\\tau|^{-1}\\dd\\tau=\\infty$. La convolución está en $L^1$ y no es acotada cerca de $0$.'}</Md>
-      <h3>Teorema de convolución</h3>
+      <h2>Teorema de convolución</h2>
       <Md>{'**Teorema.** Si $f,g\\in L^1(\\mathbb R)$, entonces $\\widehat{f*g}=\\hat f\\,\\hat g$ (con $\\hat f(\\omega)=\\int f(t)e^{-i\\omega t}\\dd t$).'}</Md>
       <Md>{'*Prueba.* $\\widehat{f*g}(\\omega)=\\int\\!\\!\\int f(\\tau)g(t-\\tau)e^{-i\\omega t}\\dd\\tau\\dd t$. El integrando es absolutamente integrable en $\\mathbb R^2$ por (i), así que Fubini permite cambiar el orden; con $u=t-\\tau$: $\\int f(\\tau)e^{-i\\omega\\tau}\\left(\\int g(u)e^{-i\\omega u}\\dd u\\right)\\dd\\tau=\\hat f(\\omega)\\hat g(\\omega)$. $\\square$'}</Md>
-      <h3>Suavizar: identidades aproximadas</h3>
+      <h2>Suavizar: identidades aproximadas</h2>
       <Md>{'Una familia $K_\\varepsilon\\ge0$ con $\\int K_\\varepsilon=1$ y $\\int_{|t|>\\delta}K_\\varepsilon\\to0$ para cada $\\delta>0$ es un **buen núcleo**. **Teorema:** si $f$ es acotada y continua en $t$, $(f*K_\\varepsilon)(t)\\to f(t)$; si $f$ es uniformemente continua, la convergencia es uniforme. El ejemplo «suavizar un salto» usa la gaussiana de desviación $s$: cada $f*K_s$ es $C^\\infty$, y en el salto el límite es el promedio $0$. Es el mismo mecanismo que las medias de Fejér en las series.'}</Md>
-      <h3>Convolución discreta y FFT</h3>
+      <h2>Convolución discreta y FFT</h2>
       <Md>{'Para secuencias de longitud $N$ y $M$, $(x*h)[n]=\\sum_kx[k]h[n-k]$ tiene $N+M-1$ términos y cuesta $NM$ multiplicaciones. La **circular** de longitud $L$ es $(x\\circledast h)[n]=\\sum_{k=0}^{L-1}x[k]h[(n-k)\\bmod L]$.'}</Md>
       <Md>{'**Teorema (DFT).** $\\mathrm{DFT}_L(x\\circledast h)=\\mathrm{DFT}_L(x)\\cdot\\mathrm{DFT}_L(h)$. *Prueba:* sustituir la definición e intercambiar las sumas finitas; $e^{-2\\pi ik(n-m)/L}$ sólo depende de $n-m$ módulo $L$. $\\square$'}</Md>
       <Md>{'**Proposición.** $x\\circledast h=$ la convolución lineal doblada módulo $L$: $(x\\circledast h)[n]=\\sum_{j\\ge0}(x*h)[n+jL]$. Por tanto coinciden si y sólo si $L\\ge N+M-1$ (salvo cancelaciones accidentales). Por eso hay que rellenar con ceros: con la FFT de longitud $L=2^p\\ge N+M-1$ el costo es $O(L\\log L)$ en vez de $O(NM)$.'}</Md>
-      <h3>De la integral a la suma</h3>
+      <h2>De la integral a la suma</h2>
       <Md>{'La suma de Riemann $\\Delta t\\sum_if(\\tau_i)g(t-\\tau_i)$ es una regla de cuadratura: su error es $O(\\Delta t^2)$ si el integrando es $C^2$ (punto medio) y $O(\\Delta t)$ si tiene saltos que no caen en la malla. La cuadratura adaptativa de este laboratorio, en cambio, parte el intervalo en los saltos de $f$ y en $t-$(saltos de $g$), y alcanza error $\\sim10^{-12}$.'}</Md>
       <Refs items={[REF.SS_2, REF.SS_5_1, REF.OSG_2_3, REF.SS_7, REF.SCH_2, REF.BD_6, REF.BRI]} />
     </div>

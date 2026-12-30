@@ -105,17 +105,17 @@ function Quadrature({ st, set, reset }: any) {
 function QuadTheory() {
   return (
     <div className="theory">
-      <h3>Teorema (error del trapecio y de Simpson)</h3>
+      <h2>Teorema (error del trapecio y de Simpson)</h2>
       <Md>{'**Hipótesis:** $f\\in C^2[a,b]$. **Conclusión:** $T_n-\\int_a^bf=\\frac{(b-a)h^2}{12}f\'\'(\\xi)$ para algún $\\xi$; el error es $O(h^2)=O(n^{-2})$. Si $f\\in C^4$, Simpson tiene error $-\\frac{(b-a)h^4}{180}f^{(4)}(\\xi)=O(n^{-4})$.'}</Md>
       <details><summary>Demostración para el trapecio</summary><div>
         <Md>{'En un subintervalo $[x_0,x_0+h]$, sea $p$ la recta que interpola $f$ en los extremos. El error de interpolación es $f(x)-p(x)=\\frac{f\'\'(\\eta_x)}{2}(x-x_0)(x-x_0-h)$. Como $(x-x_0)(x-x_0-h)\\le0$ no cambia de signo, el teorema del valor medio integral da $\\int(f-p)=\\frac{f\'\'(\\xi)}{2}\\int_{x_0}^{x_0+h}(x-x_0)(x-x_0-h)\\dd x=-\\frac{h^3}{12}f\'\'(\\xi)$. Sumando los $n$ subintervalos y usando el teorema del valor intermedio para $f\'\'$ continua se obtiene $-\\frac{(b-a)h^2}{12}f\'\'(\\xi)$. ∎'}</Md>
       </div></details>
       <Md>{'**Qué pasa si falla la hipótesis:** con $f=\\sqrt t$, $f\'\'$ no está acotada en $0$ y el orden observado baja a $1.5$. Con un salto, ambos métodos caen a orden $1$. Esto se ve en los casos de estudio.'}</Md>
-      <h3>Teorema (Gauss–Legendre)</h3>
+      <h2>Teorema (Gauss–Legendre)</h2>
       <Md>{'La regla de $n$ nodos (raíces de $P_n$) es exacta para polinomios de grado $\\le 2n-1$, el máximo posible con $n$ nodos. Si $f$ es analítica en una elipse de Bernstein que contiene $[a,b]$, el error decae geométricamente en $n$.'}</Md>
-      <h3>Teorema (trapecio para funciones periódicas)</h3>
+      <h2>Teorema (trapecio para funciones periódicas)</h2>
       <Md>{'Si $f$ es periódica y analítica, la regla del trapecio en un periodo converge **exponencialmente**: es la serie de Fourier de $f$ evaluada con aliasing, y $c_n$ decae exponencialmente. Por eso la FFT es tan precisa para calcular coeficientes de funciones suaves. Pruébalo con $e^{\\cos t}$.'}</Md>
-      <h3>Gauss–Kronrod adaptativa</h3>
+      <h2>Gauss–Kronrod adaptativa</h2>
       <Md>{'Usa 15 nodos de Kronrod que contienen los 7 de Gauss; $|K_{15}-G_7|$ estima el error y se subdivide siempre el subintervalo con mayor error (estrategia de QUADPACK). Es un **estimador**, no una cota garantizada.'}</Md>
       <Refs items={[REF.NUM, REF.SS_7]} />
     </div>
@@ -219,15 +219,15 @@ function Inversion({ st, set, reset }: any) {
 function InversionTheory() {
   return (
     <div className="theory">
-      <h3>Fórmula de Bromwich</h3>
+      <h2>Fórmula de Bromwich</h2>
       <Md>{'Si $f$ es continua a trozos, de orden exponencial $\\alpha$ y de variación acotada cerca de $t$, entonces para $\\gamma>\\alpha$: $\\frac{f(t^+)+f(t^-)}{2}=\\lim_{R\\to\\infty}\\frac{1}{2\\pi i}\\int_{\\gamma-iR}^{\\gamma+iR}F(s)e^{st}\\dd s$. Es la inversión de Fourier aplicada a $f(t)e^{-\\gamma t}$.'}</Md>
-      <h3>Residuos</h3>
+      <h2>Residuos</h2>
       <Md>{'Si $F$ es racional propia, $F(s)e^{st}\\to0$ sobre semicírculos grandes a la izquierda (lema de Jordan, $t>0$), y el teorema de los residuos da $f(t)=\\sum_k\\mathrm{Res}(F(s)e^{st},p_k)$. El laboratorio calcula cada residuo como integral sobre una circunferencia pequeña con la regla del trapecio, que converge geométricamente porque el integrando es analítico en un anillo; así no hace falta derivar para polos múltiples. **Hipótesis que se usan:** $F$ racional, propia (si no, aparecen deltas), polos conocidos.'}</Md>
-      <h3>Talbot fijo (Abate–Valkó)</h3>
+      <h2>Talbot fijo (Abate–Valkó)</h2>
       <Md>{'Deforma la recta de Bromwich en $s(\\theta)=r\\theta(\\cot\\theta+i)$, $-\\pi<\\theta<\\pi$, $r=\\frac{2M}{5t}$, donde $e^{st}$ decae rápido, y aplica el trapecio en $\\theta$. **Hipótesis:** las singularidades de $F$ deben quedar dentro del contorno (cerca del eje real negativo). Con polos complejos de parte imaginaria grande, o $t$ grande, el contorno puede pasar cerca de un polo y la precisión cae: es lo que se ve con $1/((s+1)^2+4)$ a $t$ grandes.'}</Md>
-      <h3>Gaver–Stehfest</h3>
+      <h2>Gaver–Stehfest</h2>
       <Md>{'$f(t)\\approx\\frac{\\ln2}{t}\\sum_{k=1}^{N}V_kF\\left(\\frac{k\\ln2}{t}\\right)$ sólo con $F$ en reales. Los $V_k$ alternan y crecen enormemente, por lo que con doble precisión el óptimo es $N\\approx14$–$18$; aumentar $N$ **empeora** el resultado por cancelación. **Falla con funciones oscilantes**: $F$ en el eje real no "ve" bien las oscilaciones.'}</Md>
-      <h3>Bromwich discretizado (Dubner–Abate)</h3>
+      <h2>Bromwich discretizado (Dubner–Abate)</h2>
       <Md>{'Aproxima la integral sobre $\\mathrm{Re}\\,s=\\gamma$ por una serie de Fourier de periodo $2T$: error de discretización $\\sim e^{-2\\gamma T}$ y error de truncamiento lento (como $1/K$ si $F\\sim1/s$). Es el más simple y el más lento: sirve de referencia independiente.'}</Md>
       <Refs items={[REF.SCH_4, REF.APO_16, REF.BC_6, REF.OW_9, REF.NUM]} />
     </div>
@@ -241,7 +241,7 @@ function FFTBench({ st, reset }: any) {
   const r: any = q.data, t = theme(), plotRef = useRef<HTMLElement | null>(null);
   if (st.level === 'teorico') return (
     <div className="theory">
-      <h3>DFT y FFT</h3>
+      <h2>DFT y FFT</h2>
       <Md>{'$X_k=\\sum_{n=0}^{N-1}x_ne^{-2\\pi ikn/N}$. La matriz $\\frac1{\\sqrt N}(e^{-2\\pi ikn/N})$ es unitaria, así que la DFT es un cambio de base ortonormal en $\\mathbb C^N$ (Parseval discreto). La FFT de Cooley–Tukey separa índices pares e impares: $X_k=E_k+e^{-2\\pi ik/N}O_k$, $X_{k+N/2}=E_k-e^{-2\\pi ik/N}O_k$, y resuelve $T(N)=2T(N/2)+O(N)$, es decir $O(N\\log N)$. Para $N$ que no es potencia de 2 se usa Bluestein: $2kn=k^2+n^2-(k-n)^2$ convierte la DFT en una convolución, que se calcula con FFT de tamaño potencia de 2.'}</Md>
       <Refs items={[REF.SS_7, REF.OSG_6, REF.BRI]} />
     </div>);

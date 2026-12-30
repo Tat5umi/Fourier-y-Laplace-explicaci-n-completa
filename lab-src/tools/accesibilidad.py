@@ -3,6 +3,7 @@
 - axe-core en cada vista (con las demostraciones abiertas), en claro.
 - Páginas: con todo en pausa ninguna gráfica se mueve, y las que se manejan con las flechas responden.
 Las cabeceras de tabla que sólo tienen una fórmula no cuentan como vacías: axe no lee el MathML, los lectores sí.
+Tampoco los nodos del mapa de la ruta: su nombre es el título completo y a la vista va recortado con «…».
 
 Uso: python3 tools/accesibilidad.py [paginas|lab]   (sin argumento, las dos partes; el laboratorio tarda varios minutos)
 """
@@ -16,7 +17,7 @@ AXE = (RAIZ / 'lab-src/node_modules/axe-core/axe.min.js').read_text()
 IDS = re.findall(r"\{ id: '([a-z0-9_]+)', title: '", (RAIZ / 'lab-src/src/curriculum/graph.ts').read_text())
 LAB = ['', 'ruta', 'biblioteca', 'constructor', 'verificacion', 'plano', 'edo', 'senales', 'convolucion', 'edp', 'incertidumbre', 'examen', 'hoy', 'formal', 'estudio', 'cuaderno', 'pruebas'] + ['u/' + i for i in IDS]
 CORRER = """()=>axe.run(document,{resultTypes:['violations']}).then(r=>r.violations.map(v=>({regla:v.id,
-  nodos:v.nodes.filter(n=>!(v.id==='empty-table-header'&&document.querySelector(n.target[0])?.querySelector('math'))).map(n=>n.html.slice(0,140))}))
+  nodos:v.nodes.filter(n=>!(v.id==='empty-table-header'&&document.querySelector(n.target[0])?.querySelector('math'))&&!(v.id==='label-content-name-mismatch'&&document.querySelector(n.target[0])?.closest('.depmap'))).map(n=>n.html.slice(0,140))}))
   .filter(v=>v.nodos.length).map(v=>`${v.regla} ×${v.nodos.length}: ${v.nodos.slice(0,2).join(' ⏎ ')}`))"""
 
 

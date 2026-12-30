@@ -49,10 +49,10 @@ export default function Unidad() {
           <section id="sec-prerrequisitos"><h2>Prerrequisitos y objetivos</h2>
             <ul>{u.prereqs.map((p) => { const c = CONCEPT_BY_ID.get(p.id); return <li key={p.id}>{c ? <a href={c.status === 'completo' ? `#/u/${c.id}` : `#/ruta?c=${c.id}`}><b>{c.title}</b></a> : null} <Md as="span">{p.why}</Md></li>; })}</ul>
             <div className="goals">
-              <div><h4>Conceptos que hay que dominar</h4><ul>{u.goals.concepts.map((x) => <li key={x}>{x}</li>)}</ul></div>
-              <div><h4>Resultados que hay que comprender</h4><ul>{u.goals.results.map((x) => <li key={x}>{x}</li>)}</ul></div>
-              <div><h4>Demostraciones que hay que poder reproducir</h4><ul>{u.goals.proofs.map((x) => <li key={x}>{x}</li>)}</ul></div>
-              <div><h4>Lo que esta unidad habilita</h4><ul>{u.goals.enables.map((x) => <li key={x}>{x}</li>)}</ul></div>
+              <div><h3>Conceptos que hay que dominar</h3><ul>{u.goals.concepts.map((x) => <li key={x}>{x}</li>)}</ul></div>
+              <div><h3>Resultados que hay que comprender</h3><ul>{u.goals.results.map((x) => <li key={x}>{x}</li>)}</ul></div>
+              <div><h3>Demostraciones que hay que poder reproducir</h3><ul>{u.goals.proofs.map((x) => <li key={x}>{x}</li>)}</ul></div>
+              <div><h3>Lo que esta unidad habilita</h3><ul>{u.goals.enables.map((x) => <li key={x}>{x}</li>)}</ul></div>
             </div>
             {u.notation?.length ? <div className="note-box"><b>Notación y diferencias entre autores.</b>{u.notation.map((n, i) => <Md key={i}>{n}</Md>)}</div> : null}
           </section>

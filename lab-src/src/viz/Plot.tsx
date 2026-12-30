@@ -3,7 +3,8 @@
  * el cursor, ejes logarítmicos, superficies 3D en WebGL y descarga en PNG.
  * Se carga de forma diferida para que la primera pantalla sea rápida.
  */
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { describirGrafica } from './descripcion';
 
 let plotlyP: Promise<any> | null = null;
 export const loadPlotly = () => (plotlyP ??= import('plotly.js-dist-min').then((m: any) => m.default ?? m));
@@ -32,7 +33,7 @@ export function baseLayout(extra: any = {}) {
   };
 }
 
-export function Plot({ data, layout, height = 320, onReady, ariaLabel }: { data: any[]; layout?: any; height?: number; onReady?: (el: HTMLDivElement) => void; ariaLabel?: string }) {
+export function Plot({ data, layout, height = 320, onReady, ariaLabel }: { data: any[]; layout?: any; height?: number; onReady?: (el: HTMLDivElement) => void; ariaLabel: string }) {
   const ref = useRef<HTMLDivElement>(null);
   const [err, setErr] = useState<string | null>(null);
   useEffect(() => {
@@ -50,8 +51,9 @@ export function Plot({ data, layout, height = 320, onReady, ariaLabel }: { data:
     return () => { alive = false; };
   }, [data, layout, height]);
   useEffect(() => () => { if (ref.current) loadPlotly().then((P) => ref.current && P.purge(ref.current)); }, []);
-  if (err) return <div className="fail">{err}</div>;
-  return <div ref={ref} className="plot-box" style={{ minHeight: height }} role="img" aria-label={ariaLabel} />;
+  const descripcion = useMemo(() => describirGrafica(ariaLabel, data, layout), [ariaLabel, data, layout]);
+  if (err) return <div className="fail" role="alert">{err}</div>;
+  return <div ref={ref} className="plot-box" style={{ minHeight: height }} role="group" aria-roledescription="gráfica" aria-label={descripcion} />;
 }
 
 /** PNG de una gráfica ya dibujada (para el cuaderno). */

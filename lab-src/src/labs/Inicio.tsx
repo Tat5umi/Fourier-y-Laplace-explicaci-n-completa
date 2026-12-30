@@ -22,9 +22,9 @@ export default function Inicio() {
         <p className="sub">Un lugar para hacer experimentos matemáticos: proponer una función, calcular, medir el error, comparar métodos y decidir qué se puede afirmar. Todo se calcula en tu dispositivo.</p>
       </header>
       <section className="three">
-        <div><h3>Visual</h3><Md>{'Observar el fenómeno: gráficas, superficies, animaciones. Sirve para formular conjeturas. **No demuestra nada.**'}</Md></div>
-        <div><h3>Computacional</h3><Md>{'Calcular con algoritmos de error controlado, medir normas $L^1$, $L^2$, $L^\\infty$, órdenes de convergencia y tiempos, y comparar métodos.'}</Md></div>
-        <div><h3>Teórico</h3><Md>{'Definiciones, hipótesis, teoremas, demostraciones y contraejemplos, con referencia al libro y la sección.'}</Md></div>
+        <div><h2>Visual</h2><Md>{'Observar el fenómeno: gráficas, superficies, animaciones. Sirve para formular conjeturas. **No demuestra nada.**'}</Md></div>
+        <div><h2>Computacional</h2><Md>{'Calcular con algoritmos de error controlado, medir normas $L^1$, $L^2$, $L^\\infty$, órdenes de convergencia y tiempos, y comparar métodos.'}</Md></div>
+        <div><h2>Teórico</h2><Md>{'Definiciones, hipótesis, teoremas, demostraciones y contraejemplos, con referencia al libro y la sección.'}</Md></div>
       </section>
       <section className="labcards">
         {LABS.map((l) => (
@@ -36,7 +36,7 @@ export default function Inicio() {
         ))}
       </section>
       <section className="honest">
-        <h3>Qué garantiza este laboratorio y qué no</h3>
+        <h2>Qué garantiza este laboratorio y qué no</h2>
         <ul>
           <li><Md as="span">{'Cada resultado numérico viene con su método y una estimación de error. Cuando el resultado es exacto (simbólico o por residuos), se marca como **exacto**; cuando es aproximado, como **aprox.**'}</Md></li>
           <li><Md as="span">{'Si los parámetros no tienen sentido (una integral que diverge, una función no definida, un crecimiento superexponencial), el laboratorio **lo dice y se detiene** en vez de mostrar una gráfica falsa.'}</Md></li>

@@ -1,5 +1,8 @@
 /** Accesibilidad que se puede comprobar en el código (lo demás, en `tools/accesibilidad.py`, con navegador). */
 import { describe, expect, it } from 'vitest';
+import katex from 'katex';
+import { MACROS } from '../src/ui/macros';
+import { comaTex } from '../src/core/formato';
 
 const PAGINAS = Object.entries(import.meta.glob('../../*.html', { query: '?raw', import: 'default', eager: true }) as Record<string, string>)
   .map(([ruta, html]) => ({ f: ruta.split('/').pop()!, html }));
@@ -32,5 +35,17 @@ describe('accesibilidad de las páginas', () => {
       expect(niveles.every((n, i) => !i || n <= niveles[i - 1] + 1), f).toBe(true);
       expect(html, f).not.toMatch(/<th[^>]*>\s*<\/th>/);
     }
+  });
+});
+
+describe('MathML que lee el lector de pantalla', () => {
+  const ml = (t: string) => katex.renderToString(comaTex(t), { macros: { ...MACROS } });
+  it('KaTeX lo pone junto al dibujo, que queda oculto', () => {
+    expect(ml('x')).toMatch(/<span class="katex-mathml"><math[\s\S]*<span class="katex-html" aria-hidden="true">/);
+  });
+  it('un decimal es un solo número y «sen» una sola palabra', () => {
+    expect(ml('0.25')).toContain('<mn>0,25</mn>');
+    expect(ml('\\sin t')).toContain('>sen</mi>');
+    expect(ml('\\int f\\dd t')).toMatch(/>d<\/mi><mi>t<\/mi>/);
   });
 });

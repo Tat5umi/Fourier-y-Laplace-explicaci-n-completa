@@ -145,13 +145,13 @@ export function TheoremCard({ t }: { t: Theorem }) {
       <ProofStatusBox t={t} />
       <FormalBox id={t.id} />
       {t.proof && <>
-        <div className="seg" role="tablist">
-          <button className={mode === 'enunciado' ? 'on' : ''} onClick={() => setMode('enunciado')}>Sólo el enunciado</button>
-          <button className={mode === 'lectura' ? 'on' : ''} onClick={() => setMode('lectura')}>Lectura</button>
-          <button className={mode === 'guiado' ? 'on' : ''} onClick={() => setMode('guiado')}>Guiado</button>
-          {rebuildable(t) && <button className={mode === 'reconstruccion' ? 'on' : ''} onClick={() => setMode('reconstruccion')}>Reconstrucción</button>}
+        <div className="seg" role="group" aria-label="Cómo estudiar la demostración">
+          <button aria-pressed={mode === 'enunciado'} className={mode === 'enunciado' ? 'on' : ''} onClick={() => setMode('enunciado')}>Sólo el enunciado</button>
+          <button aria-pressed={mode === 'lectura'} className={mode === 'lectura' ? 'on' : ''} onClick={() => setMode('lectura')}>Lectura</button>
+          <button aria-pressed={mode === 'guiado'} className={mode === 'guiado' ? 'on' : ''} onClick={() => setMode('guiado')}>Guiado</button>
+          {rebuildable(t) && <button aria-pressed={mode === 'reconstruccion'} className={mode === 'reconstruccion' ? 'on' : ''} onClick={() => setMode('reconstruccion')}>Reconstrucción</button>}
         </div>
-        {mode !== 'enunciado' && t.alternatives?.length ? <div className="seg small">Estrategia: <button className={alt < 0 ? 'on' : ''} onClick={() => setAlt(-1)}>{t.proof.strategy.split(/[.:]/)[0].slice(0, 40)}</button>{t.alternatives.map((a, i) => a.proof.steps.length ? <button key={i} className={alt === i ? 'on' : ''} onClick={() => setAlt(i)}>{a.name}</button> : null)}</div> : null}
+        {mode !== 'enunciado' && t.alternatives?.length ? <div className="seg small">Estrategia: <button aria-pressed={alt < 0} className={alt < 0 ? 'on' : ''} onClick={() => setAlt(-1)}>{t.proof.strategy.split(/[.:]/)[0].slice(0, 40)}</button>{t.alternatives.map((a, i) => a.proof.steps.length ? <button key={i} aria-pressed={alt === i} className={alt === i ? 'on' : ''} onClick={() => setAlt(i)}>{a.name}</button> : null)}</div> : null}
         {mode !== 'enunciado' && <details className="strategy-box"><summary>Cómo estudiar en este modo</summary><ul>{MODE_STRATEGY[mode].map((x, i) => <li key={i}>{x}</li>)}</ul></details>}
         {mode === 'guiado' && proof && <ProofStudy key={alt} p={proof} thmId={t.id} altKey={String(alt)} />}
         {mode === 'lectura' && proof && <FullProof p={proof} />}
@@ -346,7 +346,7 @@ export function ExerciseCard({ e, unitId, credit }: { e: Exercise; unitId: strin
 export function ExperimentPanel({ x }: { x: Experiment }) {
   return (
     <section className="experiment">
-      <h4><Md as="span">{x.title}</Md></h4>
+      <h3><Md as="span">{x.title}</Md></h3>
       <dl className="exp-meta">
         <dt>Qué se estudia</dt><dd><Md as="span">{x.studies}</Md></dd><dt>Hipótesis del cálculo</dt><dd><Md as="span">{x.hypotheses}</Md></dd><dt>Qué puedes cambiar</dt><dd><Md as="span">{x.params}</Md></dd><dt>Qué se espera ver</dt><dd><Md as="span">{x.expected}</Md></dd>
       </dl>
@@ -413,7 +413,7 @@ function SeriesWidget() {
   const stride = Math.max(1, Math.ceil(n / 600)), idx = Array.from({ length: Math.ceil(n / stride) }, (_, i) => i * stride);
   return (
     <div className="widget">
-      <div className="seg"><button className={mode === 'sumas' ? 'on' : ''} onClick={() => setMode('sumas')}>Sumas parciales</button><button className={mode === 'riemann' ? 'on' : ''} onClick={() => setMode('riemann')}>Reordenación de Riemann</button></div>
+      <div className="seg"><button aria-pressed={mode === 'sumas'} className={mode === 'sumas' ? 'on' : ''} onClick={() => setMode('sumas')}>Sumas parciales</button><button aria-pressed={mode === 'riemann'} className={mode === 'riemann' ? 'on' : ''} onClick={() => setMode('riemann')}>Reordenación de Riemann</button></div>
       <div className="row3">
         {mode === 'sumas' ? <label className="select">Serie<select value={fam} onChange={(e) => setFam(e.target.value)}>{SERIES_FAMILIES.map((s) => <option key={s.id} value={s.id}>{s.label}</option>)}</select></label>
           : <label className="numfield">objetivo x<input type="number" step={0.1} value={target} onChange={(e) => setTarget(+e.target.value)} /></label>}
@@ -450,7 +450,7 @@ function MetricWidget() {
           ...[1, 2, Infinity].map((q, i) => { const b = unitSphere(q); return { x: b.xs, y: b.ys, name: `‖·‖${fmtP(q)}`, line: { color: colors[i], width: 1, dash: 'dot' } }; }),
           ...(![1, 2, Infinity].includes(p) ? [(() => { const b = unitSphere(p); return { x: b.xs, y: b.ys, name: `‖·‖${fmtP(p)}`, line: { color: t.c4, width: 2.5 } }; })()] : []),
         ]} layout={{ xaxis: { range: [-1.2, 1.2] }, yaxis: { range: [-1.2, 1.2], scaleanchor: 'x' }, title: { text: 'Bola unidad en ℝ²', font: { size: 12 } } }} />
-        <Plot ariaLabel="tienda" height={280} data={[{ x: xs, y: xs.map(tn), name: `T${n}`, line: { color: t.c2 }, fill: 'tozeroy' }]} layout={{ yaxis: { range: [0, 1.1] }, title: { text: `Tienda T${n} en C[0,1]`, font: { size: 12 } } }} />
+        <Plot ariaLabel="función tienda" height={280} data={[{ x: xs, y: xs.map(tn), name: `T${n}`, line: { color: t.c2 }, fill: 'tozeroy' }]} layout={{ yaxis: { range: [0, 1.1] }, title: { text: `Tienda T${n} en C[0,1]`, font: { size: 12 } } }} />
       </div>
       <table className="metrics"><tbody>
         <tr><th>Peor terna de la rejilla para d{fmtP(p)}: máx d(x,z) / (d(x,y) + d(y,z))</th><td>{coma(worst.ratio.toFixed(4))}</td>

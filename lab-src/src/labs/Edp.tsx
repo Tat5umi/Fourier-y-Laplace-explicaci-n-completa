@@ -57,8 +57,8 @@ export default function Edp() {
       <LabHeader kicker="Laboratorio 8 · Ecuaciones en derivadas parciales" title="Diferencias finitas frente a la solución exacta"
         problem="Un esquema de diferencias finitas reemplaza derivadas por cocientes. ¿Cuándo converge a la solución verdadera? ¿Por qué un paso de tiempo apenas mayor hace explotar el cálculo, y por qué un esquema «incondicionalmente estable» puede dar oscilaciones falsas?"
         objective="Resolver calor, ondas y Laplace con varios esquemas, compararlos con la serie de Fourier o la fórmula de d'Alembert, y medir órdenes de convergencia, estabilidad (von Neumann, CFL), conservación de energía, dispersión y velocidad de las iteraciones; en dos dimensiones, calor y ondas en el cuadrado y elementos finitos lineales." />
-      <div className="seg big" role="tablist" aria-label="Ecuación">
-        {(['calor', 'ondas', 'laplace', 'dos_d', 'fem2d'] as const).map((m) => <button key={m} role="tab" aria-selected={st.mode === m} className={st.mode === m ? 'on' : ''} onClick={() => set({ mode: m })}>{m === 'calor' ? 'Calor  uₜ = α uₓₓ' : m === 'ondas' ? 'Ondas  uₜₜ = c² uₓₓ' : m === 'laplace' ? 'Laplace  Δu = 0' : m === 'dos_d' ? 'Calor y ondas en 2D' : 'Elementos finitos 2D'}</button>)}
+      <div className="seg big" role="radiogroup" aria-label="Ecuación">
+        {(['calor', 'ondas', 'laplace', 'dos_d', 'fem2d'] as const).map((m) => <button key={m} role="radio" aria-checked={st.mode === m} className={st.mode === m ? 'on' : ''} onClick={() => set({ mode: m })}>{m === 'calor' ? 'Calor  uₜ = α uₓₓ' : m === 'ondas' ? 'Ondas  uₜₜ = c² uₓₓ' : m === 'laplace' ? 'Laplace  Δu = 0' : m === 'dos_d' ? 'Calor y ondas en 2D' : 'Elementos finitos 2D'}</button>)}
       </div>
       {st.mode === 'calor' ? <Calor st={st} set={set} reset={reset} /> : st.mode === 'ondas' ? <Ondas st={st} set={set} reset={reset} /> : st.mode === 'laplace' ? <LaplaceLab st={st} set={set} reset={reset} /> : st.mode === 'dos_d' ? <Edp2DTime st={st} set={set} /> : <Fem2D st={st} set={set} />}
     </div>
@@ -93,7 +93,7 @@ function ConvStudy({ args, label }: { args: any; label: string }) {
       {q.busy && go > 0 && <Busy label="Refinando la malla…" />}
       {q.error && <Failure message={q.error} />}
       {r && <>
-        <Plot ariaLabel="orden" height={260} data={[{ x: r.rows.map((x: any) => x.N), y: r.rows.map((x: any) => (Number.isFinite(x.err) ? x.err : null)), mode: 'lines+markers', line: { color: t.c1 }, name: 'error ‖·‖∞' }]}
+        <Plot ariaLabel="error según N" height={260} data={[{ x: r.rows.map((x: any) => x.N), y: r.rows.map((x: any) => (Number.isFinite(x.err) ? x.err : null)), mode: 'lines+markers', line: { color: t.c1 }, name: 'error ‖·‖∞' }]}
           layout={{ xaxis: { title: 'N', type: 'log' }, yaxis: { title: 'error', type: 'log', exponentformat: 'power' } }} />
         <Metrics rows={[{ label: 'Orden medido (pendiente de los tres últimos puntos)', value: r.order, kind: 'approx' }, ...r.rows.map((x: any) => ({ label: `N = ${x.N}`, value: x.err, kind: 'error' as const, note: `${x.ms.toFixed(0)} ms` }))]} />
       </>}
@@ -138,7 +138,7 @@ function Calor({ st, set, reset }: any) {
             </Block>
             <Block title="Corte en un instante: esquema frente a solución exacta">
               <TimeScrub n={r.snapT.length} k={kk} setK={setK} times={r.snapT} />
-              <Plot ariaLabel="corte" height={280} onReady={(el) => (plotRef.current = el)} data={[
+              <Plot ariaLabel="perfil en un instante" height={280} onReady={(el) => (plotRef.current = el)} data={[
                 { x: r.xsS, y: r.exSnap[kk], name: kk === 0 ? 'f(x)' : 'exacta (serie de Fourier)', line: { color: t.axis, width: 5 } },
                 { x: r.xs, y: r.snapU[kk], name: r.scheme, mode: r.xs.length <= 120 ? 'lines+markers' : 'lines', marker: { size: 4 }, line: { color: t.c2, width: 1.6 } },
               ]} layout={{ xaxis: { title: 'x' } }} />
@@ -146,7 +146,7 @@ function Calor({ st, set, reset }: any) {
             </Block>
             {st.level === 'computacional' && <>
               <Block title="Estabilidad: factor de amplificación de von Neumann">
-                <Plot ariaLabel="G" height={260} data={[{ x: r.thetas, y: r.G, name: 'G(θ)', line: { color: t.c1, width: 2 } }]}
+                <Plot ariaLabel="factor de amplificación G" height={260} data={[{ x: r.thetas, y: r.G, name: 'G(θ)', line: { color: t.c1, width: 2 } }]}
                   layout={{ xaxis: { title: 'θ = kΔx' }, yaxis: { title: 'G', range: [-1.6, 1.1] }, shapes: [{ type: 'rect', x0: 0, x1: Math.PI, y0: -1, y1: 1, fillcolor: t.c3 + '18', line: { width: 0 } }] }} />
                 <Md>{'Cada modo $e^{ijθ}$ se multiplica por $G(θ)$ en cada paso. El esquema es estable si $|G|\\le1$ para todo $θ$ (banda verde).'}</Md>
                 <Metrics rows={[
@@ -210,7 +210,7 @@ function Ondas({ st, set, reset }: any) {
             </Block>
             <Block title="La cuerda en un instante">
               <TimeScrub n={r.snapT.length} k={kk} setK={setK} times={r.snapT} />
-              <Plot ariaLabel="cuerda" height={260} onReady={(el) => (plotRef.current = el)} data={[
+              <Plot ariaLabel="forma de la cuerda" height={260} onReady={(el) => (plotRef.current = el)} data={[
                 { x: r.xs, y: r.exSnap[kk], name: "exacta (d'Alembert)", line: { color: t.axis, width: 5 } },
                 { x: r.xs, y: r.snapU[kk], name: 'salto de rana', line: { color: t.c1, width: 1.6 } },
               ]} layout={{ xaxis: { title: 'x' } }} />
@@ -283,7 +283,7 @@ function LaplaceLab({ st, set, reset }: any) {
             </Block>
             {st.level === 'computacional' && <>
               <Block title="Velocidad de la iteración">
-                <Plot ariaLabel="historia" height={260} data={[{ x: r.history.map((h: any) => h[0]), y: r.history.map((h: any) => h[1]), line: { color: t.c1 }, name: 'corrección máxima' }]} layout={{ xaxis: { title: 'iteración' }, yaxis: { title: 'max |uᵏ⁺¹ − uᵏ|', type: 'log', exponentformat: 'power' } }} />
+                <Plot ariaLabel="corrección máxima según la iteración" height={260} data={[{ x: r.history.map((h: any) => h[0]), y: r.history.map((h: any) => h[1]), line: { color: t.c1 }, name: 'corrección máxima' }]} layout={{ xaxis: { title: 'iteración' }, yaxis: { title: 'max |uᵏ⁺¹ − uᵏ|', type: 'log', exponentformat: 'power' } }} />
                 <Metrics rows={[
                   { label: 'Radio espectral medido (cociente de correcciones)', value: r.rho, kind: 'approx', note: r.method === 'sor' && Math.abs(omega - r.omegaOpt) < 0.02 ? 'en ω óptimo la matriz de iteración no es diagonalizable: el cociente oscila y converge despacio a ρ. Compara lejos de ω_opt' : '' },
                   { label: 'Radio espectral teórico', value: r.rhoTheory, kind: 'exact', note: r.method === 'jacobi' ? '$\\cos\\pi h$' : r.method === 'gs' ? '$\\cos^2\\pi h$' : 'Young' },
@@ -294,7 +294,7 @@ function LaplaceLab({ st, set, reset }: any) {
                 ]} />
                 <div className="actions"><button onClick={() => setSweep(sweep + 1)} disabled={st.lN > 64}>Barrer ω (SOR, N ≤ 64)</button></div>
                 {sweep > 0 && sq.busy && <Busy label="Resolviendo con 16 valores de ω…" />}
-                {s && <Plot ariaLabel="barrido omega" height={260} data={[{ x: s.rows.map((x: any) => x.omega), y: s.rows.map((x: any) => x.iterations), mode: 'lines+markers', line: { color: t.c2 }, name: 'iteraciones' }]}
+                {s && <Plot ariaLabel="iteraciones según omega" height={260} data={[{ x: s.rows.map((x: any) => x.omega), y: s.rows.map((x: any) => x.iterations), mode: 'lines+markers', line: { color: t.c2 }, name: 'iteraciones' }]}
                   layout={{ xaxis: { title: 'ω' }, yaxis: { title: 'iteraciones (tol 1e−8)', type: 'log' }, shapes: [{ type: 'line', x0: s.omegaOpt, x1: s.omegaOpt, y0: 0, y1: 1, yref: 'paper', line: { color: t.c3, dash: 'dash' } }] }} />}
                 <Actions lab="edp-laplace" title={`Laplace: h = ${st.lh}`} method={`${st.method}${st.method === 'sor' ? ` ω = ${coma(omega.toFixed(4))}` : ''}, N = ${st.lN}`} params={{ h: st.lh, N: st.lN, metodo: st.method, omega, tol: st.tol, ...params }}
                   metrics={{ iteraciones: r.iterations, rho_medido: r.rho, rho_teorico: r.rhoTheory, error: r.err }} plotEl={() => plotRef.current} onReset={reset} />
@@ -312,15 +312,15 @@ function LaplaceLab({ st, set, reset }: any) {
 function HeatTheory() {
   return (
     <div className="theory">
-      <h3>La solución exacta</h3>
+      <h2>La solución exacta</h2>
       <Md>{'Separando variables (ver la página EDP del sitio), con $u=0$ en los extremos: $u(x,t)=\\sum_{n\\ge1}b_ne^{-\\alpha(n\\pi/L)^2t}\\sin\\frac{n\\pi x}{L}$, con $b_n=\\frac2L\\int_0^Lf(x)\\sin\\frac{n\\pi x}{L}\\dd x$. Con $u_x=0$ se usan cosenos y el término $a_0/2$, que es el promedio y se conserva. El laboratorio calcula los $b_n$ por cuadratura adaptativa partiendo en los saltos de $f$ y suma hasta 600 modos; para $t>0$ la cola decae como $e^{-\\alpha(n\\pi/L)^2t}$ y su cota se informa.'}</Md>
       <Md>{'**Principio del máximo.** Si $u$ resuelve la ecuación del calor en $[0,L]\\times[0,T]$, su máximo y su mínimo se alcanzan en $t=0$ o en los extremos. La versión discreta vale para FTCS con $r\\le\\frac12$ (cada valor nuevo es una media ponderada con pesos $r,1-2r,r\\ge0$) y para BTCS con cualquier $r$. Crank–Nicolson **no** la cumple si $r>1$.'}</Md>
-      <h3>Los tres esquemas</h3>
+      <h2>Los tres esquemas</h2>
       <Md>{'Con $u_j^n\\approx u(j\\Delta x,n\\Delta t)$, $\\delta^2u_j=u_{j+1}-2u_j+u_{j-1}$ y $r=\\alpha\\Delta t/\\Delta x^2$: **FTCS** $u^{n+1}=u^n+r\\,\\delta^2u^n$; **BTCS** $u^{n+1}-r\\,\\delta^2u^{n+1}=u^n$ (sistema tridiagonal, algoritmo de Thomas); **Crank–Nicolson** $u^{n+1}-\\frac r2\\delta^2u^{n+1}=u^n+\\frac r2\\delta^2u^n$. Errores de truncamiento: $O(\\Delta t+\\Delta x^2)$, $O(\\Delta t+\\Delta x^2)$ y $O(\\Delta t^2+\\Delta x^2)$.'}</Md>
-      <h3>Estabilidad de von Neumann</h3>
+      <h2>Estabilidad de von Neumann</h2>
       <Md>{'Sustituyendo $u_j^n=G^ne^{ij\\theta}$ y usando $\\delta^2e^{ij\\theta}=-4\\sin^2\\frac\\theta2\\,e^{ij\\theta}$, con $s=4r\\sin^2\\frac\\theta2$: $G_{\\rm FTCS}=1-s$, $G_{\\rm BTCS}=\\frac1{1+s}$, $G_{\\rm CN}=\\frac{1-s/2}{1+s/2}$. **FTCS** cumple $|G|\\le1$ para todo $\\theta$ si y sólo si $r\\le\\frac12$; los otros dos, para todo $r$.'}</Md>
       <Md>{'**Pero «estable» no es «bueno».** En Crank–Nicolson, $G(\\pi)\\to-1$ cuando $r\\to\\infty$: las frecuencias altas de un dato discontinuo cambian de signo en cada paso y apenas se amortiguan, mientras que en la ecuación exacta desaparecen casi al instante ($e^{-\\alpha k^2t}$). El laboratorio lo detecta porque la variación total crece, cosa que la solución exacta nunca hace.'}</Md>
-      <h3>Teorema de equivalencia de Lax</h3>
+      <h2>Teorema de equivalencia de Lax</h2>
       <Md>{'Para un problema lineal bien planteado y un esquema **consistente**, el esquema **converge** si y sólo si es **estable**. Consistencia (el error de truncamiento tiende a $0$) es fácil de comprobar; la estabilidad es la condición real. FTCS con $r=0{,}52$ es consistente y no converge.'}</Md>
       <Refs items={[REF.STR_2, REF.STR_4, REF.STR_8, REF.BD_10]} />
     </div>
@@ -329,13 +329,13 @@ function HeatTheory() {
 function WaveTheory() {
   return (
     <div className="theory">
-      <h3>La solución exacta: d'Alembert</h3>
+      <h2>La solución exacta: d'Alembert</h2>
       <Md>{'En la recta, $u(x,t)=\\frac12[f(x-ct)+f(x+ct)]+\\frac1{2c}\\int_{x-ct}^{x+ct}g(s)\\dd s$. Con extremos fijos en $[0,L]$, la misma fórmula vale con las **extensiones impares y $2L$-periódicas** de $f$ y $g$: la imparidad fuerza $u(0,t)=0$ y la periodicidad, $u(L,t)=0$. Esta es la referencia del laboratorio. Es exacta para cualquier $f$, incluso con esquinas, sin truncar ninguna serie.'}</Md>
-      <h3>El salto de rana y la condición CFL</h3>
+      <h2>El salto de rana y la condición CFL</h2>
       <Md>{'$u_j^{n+1}=2u_j^n-u_j^{n-1}+\\nu^2\\delta^2u_j^n$, con $\\nu=c\\Delta t/\\Delta x$. Von Neumann da $G^2-2(1-2\\nu^2\\sin^2\\frac\\theta2)G+1=0$; el producto de las raíces es $1$, así que $|G|=1$ (estable, sin disipación) si y sólo si $\\nu\\sin\\frac\\theta2\\le1$ para todo $\\theta$, es decir, $\\nu\\le1$.'}</Md>
       <Md>{'**Interpretación (Courant, Friedrichs, Lewy, 1928).** $u_j^n$ depende de los datos en $[x_j-n\\Delta x,x_j+n\\Delta x]$; la solución exacta, de $[x_j-ct,x_j+ct]$. Si $\\nu>1$, el dominio numérico no contiene al físico: el esquema no puede «ver» datos de los que la solución depende, y no puede converger.'}</Md>
       <Md>{'**$\\nu=1$ es exacto.** Entonces $u_j^{n+1}=u_{j+1}^n+u_{j-1}^n-u_j^{n-1}$, una identidad que cumple cualquier $F(x-ct)+G(x+ct)$ en los nodos. El laboratorio lo verifica con error $\\sim10^{-16}$.'}</Md>
-      <h3>Energía y dispersión</h3>
+      <h2>Energía y dispersión</h2>
       <Md>{'La ecuación conserva $E=\\frac12\\int(u_t^2+c^2u_x^2)$ (Strauss §2.2). El salto de rana conserva exactamente una versión discreta, $E^{n+\\frac12}=\\frac{\\Delta x}2\\sum_j\\left[\\left(\\frac{u_j^{n+1}-u_j^n}{\\Delta t}\\right)^2+c^2\\frac{(u_{j+1}^{n+1}-u_j^{n+1})(u_{j+1}^n-u_j^n)}{\\Delta x^2}\\right]$, que es positiva si $\\nu\\le1$. Lo que no conserva es la **velocidad**: de $\\sin\\frac{\\omega\\Delta t}2=\\nu\\sin\\frac{k\\Delta x}2$ sale que la onda de número $k$ viaja a $\\frac{2\\arcsin(\\nu\\sin(k\\Delta x/2))}{\\nu k\\Delta x}\\,c<c$.'}</Md>
       <Refs items={[REF.STR_2, REF.STR_4, REF.STR_8]} />
     </div>
@@ -344,10 +344,10 @@ function WaveTheory() {
 function LaplaceTheory() {
   return (
     <div className="theory">
-      <h3>La solución exacta</h3>
+      <h2>La solución exacta</h2>
       <Md>{'Separando variables en el cuadrado con $u(x,1)=h(x)$ y $u=0$ en los otros lados: $u(x,y)=\\sum_{n\\ge1}b_n\\frac{\\sinh n\\pi y}{\\sinh n\\pi}\\sin n\\pi x$, con $b_n=2\\int_0^1h\\sin n\\pi x$. El cociente de senos hiperbólicos se evalúa como $e^{n\\pi(y-1)}\\frac{1-e^{-2n\\pi y}}{1-e^{-2n\\pi}}$ para que no haya desbordamiento.'}</Md>
       <Md>{'**Principio del máximo** (Strauss §6.1): una función armónica en un dominio acotado alcanza su máximo y su mínimo en el borde. El esquema de cinco puntos, $u_{i,j}=\\frac14(u_{i\\pm1,j}+u_{i,j\\pm1})$, lo hereda: cada valor es un promedio de sus vecinos.'}</Md>
-      <h3>Tres iteraciones</h3>
+      <h2>Tres iteraciones</h2>
       <Md>{'**Jacobi** usa sólo valores viejos; **Gauss–Seidel** usa los nuevos en cuanto los tiene; **SOR** extrapola la corrección de Gauss–Seidel: $u\\leftarrow u+\\omega(u_{\\rm GS}-u)$. En la malla $N\\times N$ con $h=1/N$: $\\rho_J=\\cos\\pi h$, $\\rho_{GS}=\\rho_J^2$ y, por el teorema de Young, $\\omega_{\\rm opt}=\\frac{2}{1+\\sqrt{1-\\rho_J^2}}=\\frac2{1+\\sin\\pi h}$ con $\\rho_{\\rm SOR}=\\omega_{\\rm opt}-1$.'}</Md>
       <Md>{'Como $\\rho_J\\approx1-\\frac{\\pi^2h^2}2$, Jacobi necesita $O(N^2)$ iteraciones para reducir el error en un factor fijo, mientras que SOR óptimo necesita $O(N)$: con $N=64$, unas 30 veces menos. El laboratorio mide $\\rho$ como el cociente entre correcciones sucesivas, y debe coincidir con la teoría.'}</Md>
       <Md>{'**Dos errores distintos.** La tolerancia controla el error de la iteración (qué tan cerca estamos de la solución del sistema discreto); el error de discretización, $O(h^2)$, es la distancia entre ese sistema y la ecuación. No sirve iterar hasta $10^{-12}$ si $h^2\\approx10^{-3}$.'}</Md>

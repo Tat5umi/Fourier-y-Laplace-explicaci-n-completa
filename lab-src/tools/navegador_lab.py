@@ -18,7 +18,7 @@ TEXTO = r"""()=>{const out=[];
  while(w.nextNode()){const e=w.currentNode.parentElement;if(e.closest('code,pre,style,script,.mathinput input,textarea'))continue;
    if(e.closest('.katex')&&!e.closest('annotation'))continue;
    const t=e.closest('annotation')?'':w.currentNode.data;
-   for(const m of t.matchAll(/\d\.\d/g))out.push((e.closest('.block,article,section')?.querySelector('h3,b')?.textContent||'').slice(0,25)+' » '+t.slice(Math.max(0,m.index-45),m.index+12));
+   for(const m of t.matchAll(/\d\.\d/g))out.push((e.closest('.block,article,section')?.querySelector('h2,h3,b')?.textContent||'').slice(0,25)+' » '+t.slice(Math.max(0,m.index-45),m.index+12));
    for(const m of t.matchAll(/.{0,15}["“”].{0,15}/g))out.push('comillas » '+m[0]);}
  for(const k of document.querySelectorAll('.katex-html')){const s=k.textContent;const m=s.match(/.{0,10}\d\.\d.{0,5}/);if(m)out.push('fórmula » '+m[0]);}
  return out}"""

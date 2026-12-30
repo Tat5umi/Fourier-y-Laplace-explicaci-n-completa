@@ -1,4 +1,4 @@
-import { Component, lazy, Suspense, useEffect, useState, type ComponentType, type ReactNode } from 'react';
+import { Component, lazy, Suspense, useEffect, useRef, useState, type ComponentType, type ReactNode } from 'react';
 import { Busy } from './ui/kit';
 import { Impresion, useImpresion } from './ui/impresion';
 import Inicio from './labs/Inicio';
@@ -43,18 +43,22 @@ export default function App() {
   useEffect(() => { const h = () => { const n = route(); setR((o) => { if (o !== n) window.scrollTo(0, 0); return n; }); setNav((k) => k + 1); }; addEventListener('hashchange', h); return () => removeEventListener('hashchange', h); }, []);
   const cur = ROUTES[r] ?? ROUTES[''];
   useEffect(() => { document.title = `${cur.title} · Laboratorio de Fourier y Laplace`; }, [cur]);
+  // Al cambiar de vista, el foco pasa al contenido: si no, el lector de pantalla se queda en el menú.
+  const main = useRef<HTMLElement>(null);
+  useEffect(() => { if (nav && !main.current?.contains(document.activeElement)) main.current?.focus({ preventScroll: true }); }, [nav]);
   const C = cur.C;
   const imprimiendo = useImpresion();
   return (
     <Impresion.Provider value={imprimiendo}>
-      <div className="topbar"><div className="in">
-        <a className="brand" href="../index.html" aria-label="Volver al sitio"><Logo /><span>Fourier y Laplace</span></a>
+      <button className="saltar" onClick={() => main.current?.focus()}>Saltar al contenido</button>
+      <header className="topbar"><div className="in">
+        <a className="brand" href="../index.html" aria-label="Fourier y Laplace: volver al sitio"><Logo /><span>Fourier y Laplace</span></a>
         <nav className="nav" aria-label="Laboratorios">
           {Object.entries(ROUTES).filter(([, v]) => !v.hidden).map(([k, v]) => <a key={k} href={'#/' + k} className={k === r ? 'on' : ''} aria-current={k === r ? 'page' : undefined}>{k === '' ? 'Laboratorio' : v.title}</a>)}
           <a href="../index.html" className="back">Sitio</a>
         </nav>
-      </div></div>
-      <main className="lab-main">
+      </div></header>
+      <main className="lab-main" ref={main} tabIndex={-1} aria-label={cur.title}>
         <Guard key={r + ':' + nav}><Suspense fallback={<Busy label="Cargando el laboratorio…" />}><C /></Suspense></Guard>
       </main>
       <footer className="lab-foot"><p>Juan Pablo Vega Ruiz · Ingeniería Matemática, Universidad EAFIT. Cálculo local en el navegador; ningún dato sale de tu dispositivo. <a href="https://github.com/Tat5umi/Fourier-y-Laplace-explicaci-n-completa">Código</a></p></footer>
