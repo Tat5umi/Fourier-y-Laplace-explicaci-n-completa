@@ -46,7 +46,7 @@ export const DENSIDAD: Unit = {
           { claim: 'Por (iii), el último término es $<\\varepsilon$ para $n$ grande, sin depender de $x$: $\\|f*K_n-f\\|_\\infty\\le(M+1)\\varepsilon$.', justification: 'Propiedad (iii).', uses: ['den-nucleo'] },
         ], conclusion: 'El mismo argumento, en un solo punto, da convergencia en cada punto de continuidad de una $f$ integrable acotada.' },
       refs: [ST('cap. 2, teorema 4.1', '49', 'convolución con núcleos buenos', 'principal', 'Stein da también la convergencia en puntos de continuidad para f integrable.')] },
-    { id: 'den-fejer-nucleo', kind: 'lema', name: 'El núcleo de Fejér es un núcleo bueno', provenance: 'libro', statement: '$\\sigma_Nf=f*F_N$ con $F_N(x)=\\frac{\\sin^2(Nx/2)}{N\\sin^2(x/2)}$, y $(F_N)$ es un núcleo bueno.', hypotheses: ['$N\\ge1$'], conclusion: '$F_N\\ge0$, $\\frac1{2\\pi}\\int F_N=1$, $\\int_{\\delta\\le|x|\\le\\pi}F_N\\to0$', uses: ['den-nucleo'],
+    { id: 'den-fejer-nucleo', kind: 'lema', name: 'El núcleo de Fejér es un núcleo bueno', provenance: 'laboratorio', statement: '$\\sigma_Nf=f*F_N$ con $F_N(x)=\\frac{\\sin^2(Nx/2)}{N\\sin^2(x/2)}$, y $(F_N)$ es un núcleo bueno.', hypotheses: ['$N\\ge1$'], conclusion: '$F_N\\ge0$, $\\frac1{2\\pi}\\int F_N=1$, $\\int_{\\delta\\le|x|\\le\\pi}F_N\\to0$', uses: ['den-nucleo'],
       proof: { goal: 'Verificar las tres propiedades.', strategy: 'La positividad viene de la fórmula cerrada; la integral, de que cada $D_k$ integra $2\\pi$; la cola, de acotar $\\sin^2(x/2)$ por debajo lejos de $0$.',
         steps: [
           { claim: '$S_kf=f*D_k$ (definición de los coeficientes y linealidad de la integral), luego $\\sigma_Nf=f*\\frac1N\\sum_{k<N}D_k=f*F_N$.', justification: 'Linealidad de la convolución.' },

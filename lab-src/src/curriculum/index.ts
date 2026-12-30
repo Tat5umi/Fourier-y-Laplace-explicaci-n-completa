@@ -53,11 +53,15 @@ import { SOBOLEV } from './units/sobolev';
 import { LTI } from './units/lti';
 import { MUESTREO } from './units/muestreo';
 import { PSD } from './units/psd';
+import { REVIEW } from './revisionXIV';
 import { HILBERT_T } from './units/hilbert_t';
 import { WAVELETS } from './units/wavelets';
 
 export const UNITS: Unit[] = [REALES, SUCESIONES, SERIES, METRICOS, CONTINUIDAD, CONV_UNIFORME, DERIVADA, RIEMANN, INTERCAMBIO, POTENCIAS, COMPACIDAD, COMPLETITUD, DENSIDAD, MEDIDA, LEBESGUE, CONVERGENCIA_LEBESGUE, FUBINI, NORMADOS, LP, HILBERT, FOURIER_L2, NUCLEOS, TRANSFORMADA_L1, PLANCHEREL, DFT, DISTRIBUCIONES, COMPLEJOS, HOLOMORFAS, CAUCHY, LAURENT, RESIDUOS, ARGUMENTO, LAPLACE_DEF, BROMWICH, LAPLACE_PROP, EDO, LAPLACE_EDO, OPERADORES, TEOREMAS_AF, ESPECTRAL, STURM, CALOR_ONDAS, GREEN, NUMERICO_EDP, SOBOLEV, LTI, MUESTREO, PSD, HILBERT_T, WAVELETS];
 
+// XIV-B: revisión pasaje por pasaje de las fuentes que no son Apostol (antes de clasificar el apoyo,
+// para que un `support` explícito de la revisión gane a las reglas).
+for (const rv of REVIEW) for (const u of UNITS) for (const t of u.theorems) if (t.id === rv.owner) for (const r of t.refs ?? []) if (r.book === rv.book) Object.assign(r, rv.set);
 // XIII-F: anota en cada referencia qué hace la fuente con el enunciado (demuestra, enuncia, menciona…).
 for (const u of UNITS) {
   for (const r of u.refs ?? []) r.support = refSupport(r, 'unidad', u.id);

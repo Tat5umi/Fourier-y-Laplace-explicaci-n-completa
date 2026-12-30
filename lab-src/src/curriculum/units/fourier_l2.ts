@@ -30,7 +30,7 @@ export const FOURIER_L2: Unit = {
       refs: [AM('§11.4, ejemplo del sistema trigonométrico', '376', 'serie de Fourier respecto del sistema trigonométrico'), ST('cap. 3, §1', '70', 'el espacio R de funciones integrables Riemann en el círculo y su producto interior', 'principal', 'Stein trabaja con funciones integrables Riemann, no con L² de Lebesgue.')] },
   ],
   theorems: [
-    { id: 'fl-ortonormal', kind: 'lema', name: 'El sistema trigonométrico es ortonormal', provenance: 'libro', statement: '$\\langle e_n,e_m\\rangle=\\delta_{nm}$ en $L^2(-\\pi,\\pi)$.', hypotheses: ['normalización $\\frac1{2\\pi}$'], conclusion: 'ortonormalidad', uses: ['fl-sistema', 'ri-tfc2'],
+    { id: 'fl-ortonormal', kind: 'lema', name: 'El sistema trigonométrico es ortonormal', provenance: 'laboratorio', statement: '$\\langle e_n,e_m\\rangle=\\delta_{nm}$ en $L^2(-\\pi,\\pi)$.', hypotheses: ['normalización $\\frac1{2\\pi}$'], conclusion: 'ortonormalidad', uses: ['fl-sistema', 'ri-tfc2'],
       proof: { goal: 'Calcular la integral.', strategy: 'Primitiva de la exponencial.',
         steps: [
           { claim: 'Si $n=m$, $\\frac1{2\\pi}\\int_{-\\pi}^{\\pi}1=1$.', justification: 'Cálculo directo.' },

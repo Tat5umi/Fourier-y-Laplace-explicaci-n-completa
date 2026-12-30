@@ -45,8 +45,8 @@ describe('XIII-F · «demuestra» frente a «menciona»', () => {
     const dem = thm.filter((t) => (t.refs ?? []).some((r) => r.support === 'demuestra'));
     const demTexto = thm.filter((t) => (t.refs ?? []).some((r) => r.support === 'demuestra' && r.verified === 'texto'));
     expect(thm.length).toBe(313);
-    expect(dem.length).toBe(240);
-    expect(demTexto.length).toBe(213);
+    expect(dem.length).toBe(217);   // XIII-F: 240; XIV-B: 23 pasan a «deriva», «relacionado» o «ejercicio» tras leer los pasajes
+    expect(demTexto.length).toBe(193);   // XIII-F: 213
   });
   it('un resultado marcado como «libro» tiene alguna fuente que lo demuestra', () => {
     const bad = UNITS.flatMap((u) => u.theorems).filter((t) => t.provenance === 'libro' && !t.cited && !(t.refs ?? []).some((r) => r.support === 'demuestra'));

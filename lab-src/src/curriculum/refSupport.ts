@@ -65,6 +65,6 @@ export function refSupport(r: Ref, ctx: RefContext, owner: string): Support {
 }
 
 export const SUPPORT_LABEL: Record<Support, string> = {
-  demuestra: 'demuestra', enuncia: 'sólo enuncia', menciona: 'sólo menciona', define: 'define',
+  demuestra: 'demuestra', deriva: 'argumento formal o parcial', enuncia: 'sólo enuncia', menciona: 'sólo menciona', define: 'define',
   ejercicio: 'lo plantea como ejercicio', contexto: 'contexto de la unidad', relacionado: 'relacionado',
 };

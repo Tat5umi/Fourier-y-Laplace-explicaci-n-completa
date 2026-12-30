@@ -33,3 +33,33 @@ describe('XIV-A · evaluación acumulativa', () => {
     }
   });
 });
+
+import { REVIEW, CONFIRMED } from '../src/curriculum/revisionXIV';
+import { ITEMS } from '../src/curriculum';
+
+describe('XIV-B · revisión de fuentes no-Apostol', () => {
+  const thm = (id: string) => UNITS.flatMap((u) => u.theorems).find((t) => t.id === id);
+  it('cada entrada de la revisión corresponde a exactamente una referencia y quedó aplicada', () => {
+    for (const rv of REVIEW) {
+      const t = thm(rv.owner); expect(t, rv.owner).toBeTruthy();
+      const rs = (t!.refs ?? []).filter((r) => r.book === rv.book);
+      expect(rs.length, `${rv.owner}/${rv.book}`).toBe(1);
+      for (const [k, v] of Object.entries(rv.set)) expect((rs[0] as any)[k], `${rv.owner}.${k}`).toBe(v);
+      expect(rv.evidence.length).toBeGreaterThan(20);
+    }
+  });
+  it('las confirmadas existen y conservan su referencia del libro', () => {
+    for (const c of CONFIRMED) for (const o of c.owners) expect(thm(o)?.refs?.some((r) => r.book === c.book), `${o}/${c.book}`).toBe(true);
+  });
+  it('«deriva» y «relacionado» no cuentan como fuente que demuestra', () => {
+    for (const rv of REVIEW.filter((x) => x.set.support && x.set.support !== 'demuestra')) {
+      const r = thm(rv.owner)!.refs!.find((q) => q.book === rv.book)!;
+      expect(r.support).not.toBe('demuestra');
+    }
+  });
+  it('los 12 resultados que se quedaron sin fuente que los demuestre pasan a «demostración del laboratorio»', () => {
+    for (const id of ['den-fejer-nucleo', 'fl-ortonormal', 'ld-limite', 'br-formula', 'es-minimax', 'es-fredholm', 'lt-bibo', 'mu-periodizacion', 'mu-shannon', 'mu-sinc', 'mu-alias', 'ht-unitario'])
+      expect(thm(id)!.provenance, id).toBe('laboratorio');
+  });
+  it('ITEMS sigue indexando todo', () => { expect(ITEMS.size).toBeGreaterThan(400); });
+});

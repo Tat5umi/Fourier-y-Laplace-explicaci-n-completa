@@ -824,3 +824,38 @@ detector sí detecta una macro inexistente, una llave sin cerrar y un `$` suelto
 
 Límites: Chromium es el único motor probado (no Safari ni Firefox); las fuentes de Google no cargan en el entorno
 de prueba, así que la tipografía real no se vio; la interacción táctil se simuló con clics.
+
+## 13. Fase XIV-B · revisión pasaje por pasaje de las fuentes que no son Apostol
+
+Alcance: las 94 referencias a libros distintos de Apostol que figuraban como «demuestra» en un resultado.
+`tools/verificar_paginas.py` traduce la página impresa a la del PDF (con un caso explícito para Churchill,
+escaneado a dos páginas por hoja: la hoja $i$ contiene las páginas $2i-16$ y $2i-15$), busca los rótulos de la
+cita y un marcador de demostración. Todo lo que no pasó las tres pruebas se leyó a mano; Boyce y Marsden, que son
+escaneos sin texto, se leyeron con OCR de las páginas citadas. Las decisiones, con la evidencia de cada una, están
+en `lab-src/src/curriculum/revisionXIV.ts` (31 cambios y 25 confirmaciones sin cambio), y un test exige que
+cada entrada coincida con exactamente una referencia.
+
+Categoría nueva: **deriva** — la fuente da un argumento, pero formal (operaciones sin justificar) o parcial (deja
+pasos al lector, usa hipótesis más fuertes o cubre un caso particular). Antes estos casos sólo podían quedar como
+«demuestra» (exagerado) o «enuncia» (injusto).
+
+| hallazgo | referencias |
+|---|---|
+| Schiff no demuestra la inversión de Fourier (su teorema A.14 remite a Jerri), así que su prueba de Bromwich es una reducción | `br-formula` → deriva, página corregida a 151–152 |
+| Strauss prueba los principios variacionales para el laplaciano **suponiendo** que el mínimo existe, y la completitud sólo para funciones de prueba; no trata la versión abstracta de operadores compactos | 4 resultados `es-*` → relacionado |
+| Osgood: derivaciones formales con distribuciones (peine III, valor principal de $1/x$) | 7 → deriva |
+| Oppenheim: convolución por superposición sin convergencia; BIBO con la necesidad como problema; aliasing cualitativo | 4 → deriva |
+| Stein deja la fórmula del núcleo de Fejér al ejercicio 15; observa la ortonormalidad sin cálculo (p. 77, no 72–73) | 2 |
+| Schiff prueba $F(s)\to0$ sólo con orden exponencial | `ld-limite` → deriva |
+| Citas que apuntaban a ejemplos o a rótulos inexistentes | `br-residuos`, `nu-conv`, `gr-dirichlet`, 4 rótulos de Strauss |
+| El semiplano es un ejercicio en Strauss; §8.5 no tiene ortogonalidad de Galerkin ni errores | `gr-semiplano` → ejercicio, `nu-galerkin` → relacionado |
+| Páginas comprobadas en el texto: suben de «índice» a «texto» | 4 de Brigham, Arzelà–Ascoli en Marsden (pp. 272–273, prueba en 299–301) |
+| Confirmadas sin cambios tras leerlas | Churchill (10, pruebas en prosa), Boyce (4, por OCR), Strauss (6), Stein, Schiff, Ogata, Oppenheim (1 cada uno) |
+
+Consecuencias: 12 resultados quedaron sin ninguna fuente que los demuestre y pasan a «demostración del
+laboratorio» (sus pruebas no cambian). Resultados no citados con una fuente que los demuestra: 240 → **217**;
+con esa fuente verificada en el texto: 213 → **193**. Las cifras bajan porque ahora miden lo que las fuentes hacen,
+no lo que se presumía.
+
+Límites: la lectura manual de Churchill se hizo sobre un OCR de dos columnas mezcladas; la de Boyce y Marsden,
+sobre OCR propio. Las referencias «relacionado» y las de unidades completas no se revisaron con este detalle.
