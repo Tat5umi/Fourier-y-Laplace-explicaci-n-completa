@@ -5,7 +5,7 @@
 # Fourier y Laplace, explicados con las manos
 
 **Un cuaderno interactivo para entender de verdad las series de Fourier, la transformada de Fourier, la transformada de Laplace y la transformada Z.**
-40 laboratorios en 2D y 3D (tres con sonido), 49 ejercicios resueltos y un mapa exacto de dónde leer cada tema en 29 obras.
+41 laboratorios en 2D y 3D (tres con sonido), 49 ejercicios resueltos y un mapa exacto de dónde leer cada tema en 29 obras.
 
 ### [👉 Abrir el sitio](https://tat5umi.github.io/Fourier-y-Laplace-explicaci-n-completa/)
 
@@ -71,7 +71,7 @@ Está pensado para un estudiante de Ingeniería Matemática que ve Ecuaciones Di
 | | |
 |---|---|
 | **Páginas** | 8: inicio, series, Fourier, Laplace, Z, aplicaciones, ejercicios y bibliografía |
-| **Laboratorios** | 40 (11 en 3D, tres con sonido), más la portada animada |
+| **Laboratorios** | 41 (11 en 3D, tres con sonido), más la portada animada |
 | **Ejercicios** | 49, graduados en tres niveles, con pista y solución, en 7 bloques |
 | **Bibliografía** | 29 obras con capítulo y sección exactos para cada tema |
 | **Dependencias** | KaTeX (fórmulas), desde jsDelivr. El laboratorio de Python descarga Pyodide de ahí mismo, sólo al ejecutar el primer programa. Las fuentes (STIX Two Text e IBM Plex Sans, licencia SIL OFL) están en `assets/fonts`. El 3D, la FFT y los integradores son código propio |
@@ -212,7 +212,7 @@ Además: Fibonacci resuelto con la transformada Z hasta la fórmula de Binet.
 | Lugar de las raíces | Polos de $s^3+4s^2+3s+K$ moviéndose con $K$ y la respuesta al escalón | Routh–Hurwitz: estable si $0<K<12$ |
 | 3D: el tambor | Membrana cuadrada vibrando en un modo $(m,n)$ o después de un golpe | Series dobles de Fourier; por qué un tambor no "afina" |
 | Calor en $\mathbb R$ | $u(x,t)$ y $\lvert\hat u(\omega,t)\rvert$ al mismo tiempo | El núcleo gaussiano y la conexión con Black–Scholes |
-| Compresión con FFT 2D | Imagen original, espectro con los coeficientes conservados y reconstrucción | La idea detrás de JPEG; por qué los bordes cuestan |
+| Compresión con FFT 2D | Imagen original, espectro con los coeficientes conservados y reconstrucción | La idea detrás de JPEG; por qué los bordes cuestan; la FFT global frente a la DCT en bloques de 8×8 |
 | Teorema central del límite | Densidad de $S_n$ y $\lvert\varphi\rvert^n$ acercándose a la normal | El TCL es un teorema de Fourier |
 | Paquete de ondas cuántico | $\operatorname{Re}\psi$ y $\lvert\psi\rvert^2$ avanzando y dispersándose | Schrödinger libre resuelto exactamente con FFT |
 | Cuerda de guitarra (con sonido) | La cuerda vibrando, su espectro y un botón que sintetiza el sonido con esos armónicos | Pulsar en $L/3$ borra los armónicos 3, 6, 9: eso es el timbre |
@@ -221,6 +221,7 @@ Además: Fibonacci resuelto con la transformada Z hasta la fórmula de Binet.
 | Radar por correlación | Un eco invisible en el ruido y el pico de la correlación calculada con FFT | El filtro acoplado |
 | Equidistribución de Weyl | Puntos $\{n\alpha\}$ llenando la circunferencia y su histograma | Fourier en teoría de números |
 | Función de Weierstrass | Zoom infinito sobre una función continua sin derivada | Series lacunares y fractales |
+| Resonancia magnética nuclear | Un decaimiento con dos frecuencias y ruido, y su espectro | La duración fija la anchura de las líneas; promediar quita ruido, pero no separa picos |
 
 ### ✍️ Ejercicios — `ejercicios.html`
 

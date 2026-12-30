@@ -203,7 +203,31 @@ $$W(x)=\sum_{n=0}^{\infty}a^n\cos(b^n\pi x),\qquad 0&lt;a&lt;1,\quad ab\ge1 .$$
   <div class="readout" id="wfread"></div>
 </div>
 
-<h2 id="mas">14. Más aplicaciones, en breve</h2>
+<h2 id="rmn">14. Resonancia magnética nuclear: leer moléculas en un decaimiento</h2>
+<p>En un campo magnético intenso, los núcleos de hidrógeno de una muestra giran como trompos a una frecuencia proporcional al campo que sienten. Ese campo cambia un poco según los átomos vecinos, así que cada grupo de la molécula tiene su frecuencia. Tras un pulso de radio, la antena recibe la suma de todas, que se apaga con el tiempo:</p>
+$$s(t)=\sum_jA_j\,e^{2\pi i\nu_jt}\,e^{-t/T_2},\qquad t\ge0 .$$
+<p>A simple vista es una maraña. La transformada de Fourier separa los sumandos, y cada uno se integra directamente:</p>
+<div data-conv="ordinaria">$$\hat s(\nu)=\sum_j\frac{A_j}{\frac1{T_2}+2\pi i(\nu-\nu_j)},\qquad \Real\hat s(\nu)=\sum_j\frac{A_jT_2}{1+\big(2\pi T_2(\nu-\nu_j)\big)^2}.$$</div>
+<p>Cada línea es una lorentziana centrada en $\nu_j$, con altura $A_jT_2$ y anchura a media altura $\frac1{\pi T_2}$. Lo que dura poco no puede tener una frecuencia bien definida: es la <a href="fourier.html#incertidumbre">incertidumbre</a> otra vez. La transformada de Laplace de la señal tiene sus polos en $-\frac1{T_2}+2\pi i\nu_j$, y el espectro es su corte por el eje imaginario: cuanto más cerca está el polo, más alto y angosto es el pico, como en la <a href="laplace.html">superficie $|F(s)|$</a>.</p>
+<div class="lab"><span class="lbl">Laboratorio 2D: dos líneas y ruido</span>
+  <canvas id="nmT" role="img" aria-label="Parte real de la señal recibida, que oscila y decae, contra el tiempo" class="plot-sm"></canvas>
+  <canvas id="nmF" role="img" aria-label="Parte real del espectro medido con la FFT y curva exacta sin ruido, contra la frecuencia" class="plot"></canvas>
+  <div class="controls">
+    <label>Separación $\Delta\nu$ (Hz) <input type="range" id="nmd" min="0.1" max="6" step="0.1" value="2"><output></output></label>
+    <label>$T_2$ (s) <input type="range" id="nmt" min="0.05" max="1.5" step="0.05" value="0.5"><output></output></label>
+    <label>Repeticiones promediadas <select id="nmm"><option value="1">1</option><option value="16" selected>16</option><option value="256">256</option></select></label>
+  </div>
+  <div class="legend"><span style="--k:var(--c3)">señal recibida</span><span style="--k:var(--c1)">espectro con la FFT</span><span style="--k:var(--c2)">espectro exacto, sin ruido</span></div>
+  <div class="readout" id="nmread"></div>
+</div>
+<details><summary>¿Cuándo se distinguen dos líneas iguales?</summary><div>
+Mide la frecuencia desde el centro, en unidades de la semianchura $\frac1{2\pi T_2}$. La suma es $g(x)=L(x-d)+L(x+d)$ con $L(x)=\frac1{1+x^2}$ y separación $2d$. Por simetría $g'(0)=0$, y hay un valle en el centro si $g''(0)=2L''(d)&gt;0$. Como $L''(x)=\frac{6x^2-2}{(1+x^2)^3}$, eso pasa si y sólo si $d&gt;\frac1{\sqrt3}$. En hercios:
+$$\Delta\nu&gt;\frac{1}{\sqrt3}\cdot\frac1{\pi T_2}.$$
+Por debajo de ese valor sólo se ve un pico, por poco ruido que haya. Promediar no lo arregla: reduce el ruido como $1/\sqrt M$, pero no estrecha las líneas. <span class="qed">∎</span>
+</div></details>
+<p class="note">En un equipo real la anchura la fija $T_2^*\le T_2$, que incluye la falta de uniformidad del imán. La resonancia magnética de los hospitales usa la misma idea al revés: hace que el campo dependa a propósito de la posición, y entonces la frecuencia dice de dónde viene la señal.</p>
+
+<h2 id="mas">15. Más aplicaciones, en breve</h2>
 <div class="box app"><span class="lbl">Desigualdad isoperimétrica</span>
 De todas las curvas cerradas de longitud $\ell$, el círculo encierra el área máxima: $A\le\frac{\ell^2}{4\pi}$. La prueba de Hurwitz escribe la curva parametrizada por longitud de arco como serie de Fourier $\gamma(s)=\sum c_ne^{ins}$; entonces $\ell^2/(2\pi)^2=\sum n^2|c_n|^2$ y $A/\pi=\sum n|c_n|^2$, y como $n\le n^2$ sale la desigualdad, con igualdad sólo si $c_n=0$ para todo $n\neq0,1$: un círculo.
 </div>
@@ -520,6 +544,24 @@ bindInputs(['rd','rs'],drawRadar);lab(drawRadar);
     plot($('wf'),[{x:xs,y:xs.map(W),color:cssv('--c1'),width:1.4}],{xlabel:'x',ylabel:`zoom ×${coma(z.toFixed(1))}`});
     const txt=`Zoom alrededor de $x=0.2$ · $ab=${(a*b).toFixed(2)}$ `+(a*b>=1?'(≥ 1: no derivable en ningún punto)':'(&lt; 1: la serie de derivadas converge uniformemente y $W$ sí es derivable)');
     if(txt!==last){last=txt;$('wfread').innerHTML=txt;renderMath($('wfread'));}});
+})();
+
+/* ---------- 14. RMN ---------- */
+(function(){
+  const N=1024,fs=128,Z=8192,NU0=20,R=mulberry(11),ruido=Array.from({length:2*N},()=>gaussRand(R));
+  function draw(){const d=+$('nmd').value,T2=+$('nmt').value,M=+$('nmm').value,sg=0.6/Math.sqrt(M);
+    const re=new Float64Array(Z),im=new Float64Array(Z),nus=[NU0-d/2,NU0+d/2];
+    for(let n=0;n<N;n++){const t=n/fs,e=Math.exp(-t/T2);nus.forEach(v=>{re[n]+=e*Math.cos(2*PI*v*t);im[n]+=e*Math.sin(2*PI*v*t);});re[n]+=sg*ruido[2*n];im[n]+=sg*ruido[2*n+1];}
+    const tt=lin(0,(N/2-1)/fs,N/2);
+    plot($('nmT'),[{x:tt,y:Array.from(re.slice(0,N/2)),color:cssv('--c3'),width:1.2}],{ymin:-3,ymax:3,xlabel:'t (s)'});
+    re[0]/=2;im[0]/=2; // regla del trapecio en el salto de t = 0
+    fft(re,im,false);
+    const x=[],y=[];for(let k=0;k<Z/2;k++){const v=k*fs/Z;if(v>=10&&v<=30){x.push(v);y.push(re[k]/fs);}}
+    const ex=x.map(v=>nus.reduce((a,q)=>a+T2/(1+(2*PI*T2*(v-q))**2),0)),mx=Math.max(...ex,...y);
+    plot($('nmF'),[{x,y,color:cssv('--c1'),width:1.4},{x,y:ex,color:cssv('--c2'),width:2,dash:[6,4]}],{xmin:10,xmax:30,ymin:Math.min(-.15*mx,...y),ymax:1.1*mx,xlabel:'ν (Hz)'});
+    const w=1/(PI*T2),lim=w/Math.sqrt(3);
+    $('nmread').innerHTML=`Anchura de cada línea: $1/\\pi T_2=${w.toFixed(2)}$ Hz. Separación mínima para ver dos picos: $${lim.toFixed(2)}$ Hz. Con $\\Delta\\nu=${d.toFixed(1)}$ Hz ${d>lim?'<b>hay dos picos</b>':'<b>sólo hay uno</b>'} en el espectro exacto.`;renderMath($('nmread'));}
+  bindInputs(['nmd','nmt','nmm'],draw);lab(draw);
 })();
 </script>
 </body></html>

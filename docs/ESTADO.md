@@ -3,7 +3,7 @@
 Memoria compartida entre sesiones. Cada sesión la lee al empezar y la actualiza en el mismo commit que su trabajo.
 
 **Rama:** `editorial/obsidian`. Sin merge a `main` hasta que el autor lo apruebe.
-**En curso:** 30-12-2026 13:58 (Bogotá), punto 16c
+**En curso:** 30-12-2026 14:02 (Bogotá), punto 16d
 
 ## Reglas
 
@@ -74,7 +74,7 @@ Detalle de los puntos 1 a 12 en `EDITORIAL_FASE1_AUDITORIA.md`; del 13 en adelan
 - [ ] 16. Eje F: conexiones (Poisson y $\theta$, DCT y JPEG, RMN, $\mathbb Z/N$).
   - [x] 16a. Poisson, $\vartheta$ y la ecuación funcional de $\zeta$ (`fourier.html#theta`), con laboratorio.
   - [x] 16b. DCT y JPEG: bloques de 8×8 frente a la FFT global (`aplicaciones.html#compresion`).
-  - [ ] 16c. RMN: decaimiento libre, espectro y lorentzianas (`aplicaciones.html`).
+  - [x] 16c. RMN: decaimiento libre, espectro y lorentzianas (`aplicaciones.html`).
   - [ ] 16d. El mismo análisis en $\mathbb Z/N$, $\mathbb T$ y $\mathbb R$: tabla y conexiones.
 - [ ] 17. Eje G: PWA sin conexión.
 - [x] 18. Unidad `transformada_z` (bloque XI): 2 definiciones, 8 resultados con prueba completa, 8 ejercicios y el experimento `polosz` (`experiments_z.ts`, `WidgetZ.tsx`). Citas comprobadas en el PDF de Oppenheim (cap. 10; página impresa = PDF − 30) y de Schiff (§2.9). ROC = convergencia absoluta, como en Oppenheim (10.21): con el anillo abierto, el criterio de estabilidad falla para 1/n².
@@ -114,3 +114,4 @@ Detalle de los puntos 1 a 12 en `EDITORIAL_FASE1_AUDITORIA.md`; del 13 en adelan
 - 2026-12-30 (13:57): punto 16a (commit «De Poisson a theta y zeta…»). Demostradas Poisson (en Schwartz), la identidad de Jacobi y la ecuación funcional; comprobadas además con mpmath a 28 cifras en 7 puntos. El README decía 34 laboratorios y eran 39: corregido a 40, con prueba que los cuenta. Sigue el 16b.
 - 2026-12-30 (13:58): punto 16b (commit «DCT por bloques de 8×8…»). El laboratorio de compresión compara la FFT global con la DCT ortonormal por bloques, con el mismo número de coeficientes; la DCT gana desde un 2 % en la imagen de texto y un 5 % en la suave. Demostrado que la DCT es una DFT de la extensión par. El texto advierte de que JPEG cuantiza y no elige los mayores. Sigue el 16c.
 - 2026-12-30 (13:51): punto 18, desde una sesión paralela. Al revisarla apareció un fallo general: Plotly 4 ignora `title: 'texto'` y casi ninguna gráfica del laboratorio mostraba los títulos de los ejes. `conTitulos` (`viz/Plot.tsx`) los convierte, y la leyenda pasa arriba. Revisadas las 51 unidades y 8 laboratorios a 1280 y 390 px: 214 gráficas, sin solapes. Hay notas de Obsidian por copiar.
+- 2026-12-30 (14:02): punto 16c (commit «Resonancia magnética nuclear…»). Comprobadas numéricamente la anchura $1/\pi T_2$ y el criterio de separación con $1/\sqrt3$. La física del texto (precesión, $T_2^*$, imagen por gradientes) es conocimiento general **sin verificar** contra una fuente: falta una referencia. Revisadas en Chromium las 9 páginas, en claro y oscuro, a 1280 y 390 px, y con axe-core. Sigue el 16d.
