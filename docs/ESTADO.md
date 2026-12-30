@@ -3,7 +3,7 @@
 Memoria compartida entre sesiones. Cada sesión la lee al empezar y la actualiza en el mismo commit que su trabajo.
 
 **Rama:** `editorial/obsidian`. Sin merge a `main` hasta que el autor lo apruebe.
-**En curso:** 30-12-2026 13:46 (Bogotá), punto 14a
+**En curso:** 30-12-2026 13:50 (Bogotá), punto 15
 
 ## Reglas
 
@@ -11,7 +11,7 @@ Memoria compartida entre sesiones. Cada sesión la lee al empezar y la actualiza
 2. Ningún dato bibliográfico, página, DOI ni enunciado de memoria. Lo que no se comprobó se marca «sin verificar».
 3. Un punto de la lista por commit, con mensaje en español.
 4. La bibliografía se edita sólo en `lab-src/src/curriculum/catalog.ts` (datos) y `lab-src/tools/bibliografia/fichas.ts` (qué aporta cada obra); después, `npm run bibliografia` en `lab-src`.
-5. Tras cambiar el currículo o la bibliografía: exportarlo y dejar que la tarea de la bóveda copie las notas (`tools/obsidian/README.md`).
+5. Tras cambiar el currículo o la bibliografía: `npm run blueprint` en `lab-src`, exportarlo y dejar que la tarea de la bóveda copie las notas (`tools/obsidian/README.md`).
 6. Nada de rutas personales, claves ni contenido de los PDF en el repo: es público.
 
 ## Decisiones tomadas
@@ -65,9 +65,9 @@ Detalle de los puntos 1 a 12 en `EDITORIAL_FASE1_AUDITORIA.md`; del 13 en adelan
   - [x] 13a. Páginas: descripción de las 71 gráficas, nombre hablado de los mandos, teclado en las 3D y en los tableros, botón de pausa, movimiento reducido, salto al contenido.
   - [x] 13b. Laboratorio: lo mismo con axe-core en todas las vistas, foco al cambiar de vista y descripción de las gráficas de Plotly.
   - [x] 13c. MathML: comprobar lo que genera KaTeX (macros, `\dd`, coma decimal) y decidir sobre `intent`.
-- [ ] 14. Eje A: comprobar la CI de Lean y exportar a leanblueprint.
-  - [ ] 14a. Leer el registro de la CI y corregir lo que el sitio y los documentos dicen de ella.
-  - [ ] 14b. Exportar el atlas al formato de leanblueprint.
+- [x] 14. Eje A: comprobar la CI de Lean y exportar a leanblueprint.
+  - [x] 14a. Leer el registro de la CI y corregir lo que el sitio y los documentos dicen de ella.
+  - [x] 14b. Exportar el atlas al formato de leanblueprint.
 - [ ] 15. Eje D: Pyodide y sonificación de Gibbs y del aliasing.
 - [ ] 16. Eje F: conexiones (Poisson y $\theta$, DCT y JPEG, RMN, $\mathbb Z/N$).
 - [ ] 17. Eje G: PWA sin conexión.
@@ -102,3 +102,4 @@ Detalle de los puntos 1 a 12 en `EDITORIAL_FASE1_AUDITORIA.md`; del 13 en adelan
 - 2026-12-30 (13:34): punto 13a (commit «Accesibilidad de las páginas…»). Nuevo `lab-src/tools/accesibilidad.py` (axe-core; `paginas` o `lab`) y prueba `accesibilidad.test.ts`. En las 9 páginas axe no da avisos, salvo cabeceras de tabla con sólo una fórmula, que son falsos positivos. En pausa no se mueve ninguna gráfica de los laboratorios, y las 15 que se manejan con flechas responden. Con «movimiento reducido» todo arranca parado. La portada tiene un adorno animado sin botón de pausa. No se ha probado con un lector de pantalla real. Sigue el 13b.
 - 2026-12-30 (13:45): punto 13b (commit «Accesibilidad del laboratorio…»). axe-core en las 67 vistas del laboratorio: sin avisos, salvo los títulos recortados del mapa de la ruta, que llevan el nombre completo en la etiqueta. Cada gráfica se resume sola a partir de sus datos (`src/viz/descripcion.ts`): series, número de puntos y rangos, sin interpretarlas. El foco pasa al contenido al cambiar de vista, las pestañas de nivel se mueven con las flechas y los encabezados no saltan niveles. axe sólo revisa la vista inicial de cada laboratorio, no lo que aparece al cambiar de nivel. En la bitácora del 13a: el commit de ese punto (2d53002) se publicó sin pasar el typecheck, por tres errores de tipos en la prueba nueva; corregido en a61b47d. Sigue el 13c.
 - 2026-12-30 (13:46): punto 13c. El MathML ya lo genera KaTeX en las páginas y en el laboratorio; la prueba está en `accesibilidad.test.ts` y entró con el commit del 13b. Decidido no usar `intent`. Sigue el 14a.
+- 2026-12-30 (13:50): puntos 14a y 14b (commit «Atlas exportado a leanblueprint…»). El registro de la CI (ejecución 52780966576) muestra las 79 declaraciones compiladas; una está obsoleta en Mathlib y queda anotada en `PROPUESTA_ATLAS.md`. `npm run blueprint` escribe `formal/blueprint/src/content.tex` (50 capítulos); compilado con leanblueprint 0.0.20, y todas sus fórmulas pasan por MathJax 3 sin errores. Sólo los 31 resultados con estado `mathlib` llevan marca. No se publica la web ni hay PDF. **Al cambiar el currículo hay que repetir `npm run blueprint`** (lo exige `blueprint.test.ts`). Sigue el 15.

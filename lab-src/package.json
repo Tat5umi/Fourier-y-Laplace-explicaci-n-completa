@@ -10,6 +10,7 @@
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
     "bibliografia": "vitest run -c tools/bibliografia/vitest.config.ts",
+    "blueprint": "vitest run -c ../tools/blueprint/vitest.config.ts",
     "fuentes": "node tools/fuentes.mjs"
   },
   "dependencies": {
