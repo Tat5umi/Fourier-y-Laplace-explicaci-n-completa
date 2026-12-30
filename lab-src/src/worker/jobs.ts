@@ -19,6 +19,7 @@ import { WINDOWS, windowMetrics, amplitudeSpectrum, findPeaks, matchTruth, parse
 import { convDirect, convFFT, convCircular, convContinuous, convSampled, convBenchmark, convAt, convBreakpoints } from '../transforms/convolution';
 import { uncertainty } from '../transforms/uncertainty';
 import { heatSolve, heatExactFactory, heatAmplification, waveSolve, waveExactFactory, waveDispersion, laplaceSolve, laplaceExactFactory, type HeatScheme, type IterMethod } from '../transforms/pde';
+import { coma } from '../core/formato';
 
 type P = Record<string, number>;
 const now = () => performance.now();
@@ -30,7 +31,7 @@ export function fourierTransformJob(a: { f: string; params: P; t0: number; t1: n
   const ts = linspace(a.t0, a.t1, 1201), ft = ts.map(f);
   if (!ft.every(Number.isFinite)) throw new Error('f(t) no es finita en algún punto del intervalo: revisa la expresión o el intervalo.');
   const peak = normInf(ft), edge = Math.max(Math.abs(ft[0]), Math.abs(ft[ft.length - 1]));
-  if (peak > 0 && edge > 1e-3 * peak) warnings.push(`f no es despreciable en los extremos (|f| = ${edge.toExponential(2)} frente a un máximo de ${peak.toExponential(2)}): la transformada calculada es la de f truncada a [${a.t0}, ${a.t1}], no la de f.`);
+  if (peak > 0 && edge > 1e-3 * peak) warnings.push(`f no es despreciable en los extremos (|f| = ${coma(edge.toExponential(2))} frente a un máximo de ${coma(peak.toExponential(2))}): la transformada calculada es la de f truncada a [${coma(a.t0)}; ${coma(a.t1)}], no la de f.`);
   const jumps = detectJumps(f, a.t0, a.t1);
   const omegas = linspace(-a.Omega, a.Omega, a.nOmega);
   const t1 = now();
@@ -58,7 +59,7 @@ export function fourierTransformJob(a: { f: string; params: P; t0: number; t1: n
   const disp = dispersions(ts, ft, omegas, Q.re, Q.im);
   const edgeF = Math.max(Math.hypot(Q.re[0], Q.im[0]), Math.hypot(Q.re[a.nOmega - 1], Q.im[a.nOmega - 1]));
   const peakF = Math.max(...Q.re.map((r, i) => Math.hypot(r, Q.im[i])));
-  if (edgeF > 1e-3 * peakF) warnings.push(`|F(ω)| no es despreciable en ±Ω = ±${a.Omega} (${(edgeF / peakF).toExponential(1)} del máximo): Plancherel, σ_ω y la reconstrucción usan F truncada. Aumenta Ω.`);
+  if (edgeF > 1e-3 * peakF) warnings.push(`|F(ω)| no es despreciable en ±Ω = ±${coma(a.Omega)} (${coma((edgeF / peakF).toExponential(1))} del máximo): Plancherel, σ_ω y la reconstrucción usan F truncada. Aumenta Ω.`);
   // reconstrucción con la inversa (trapecio sobre la malla de ω)
   const tr = linspace(a.t0, a.t1, 241), fr = tr.map((t) => inverseFromSamples(omegas, Q.re, Q.im, t)), fx = tr.map(f);
   const away = tr.map((t) => jumps.every((j) => Math.abs(t - j) > 0.05 * (a.t1 - a.t0)));
@@ -101,7 +102,7 @@ export function fourierSeriesJob(a: { f: string; params: P; L: number; N: number
   const gibbs = jumps.map((x0) => ({ x0, overshoot: gibbsOvershoot(f, c, x0, a.N) }));
   // salto en la frontera periódica
   const fl = f(-L + 1e-9), fr = f(L - 1e-9);
-  if (Math.abs(fl - fr) > 1e-6 * Math.max(1, normInf(fx))) warnings.push(`f(−L) ≠ f(L): la extensión periódica tiene un salto en ±L (de ${fr.toPrecision(4)} a ${fl.toPrecision(4)}). Ahí la serie converge al promedio y aparece Gibbs aunque f sea continua en (−L, L).`);
+  if (Math.abs(fl - fr) > 1e-6 * Math.max(1, normInf(fx))) warnings.push(`f(−L) ≠ f(L): la extensión periódica tiene un salto en ±L (de ${coma(fr.toPrecision(4))} a ${coma(fl.toPrecision(4))}). Ahí la serie converge al promedio y aparece Gibbs aunque f sea continua en (−L, L).`);
   return { xs, fx, SN, FN, cRe: c.cRe, cIm: c.cIm, mags, decay, rows, orders, energy, parseval, jumps, gibbs, coefError: c.error, warnings, ms: now() - T0 };
 }
 
@@ -167,7 +168,7 @@ export function inverseCompareJob(a: { F: string; params: P; exact?: string; tMa
   run(`Talbot (M = ${a.talbotM})`, 'Contorno deformado; F en ℂ', (t) => talbot(F, t, a.talbotM));
   run(`Stehfest (N = ${a.stehfestN})`, 'Sólo F real; no sirve para f oscilantes', (t) => stehfest(F, t, a.stehfestN));
   const gamma = Math.max(a.bromGamma, maxRe + 0.5);
-  run(`Bromwich-trapecio (K = ${a.bromK}, γ = ${gamma.toFixed(2)})`, 'Serie de Fourier sobre Re s = γ', (t) => bromwichFourier(F, t, { gamma, T: a.tMax * 1.05, K: a.bromK }));
+  run(`Bromwich-trapecio (K = ${a.bromK}, γ = ${coma(gamma.toFixed(2))})`, 'Serie de Fourier sobre Re s = γ', (t) => bromwichFourier(F, t, { gamma, T: a.tMax * 1.05, K: a.bromK }));
   const sym = iltSym(Fsub);
   let symVals: number[] | null = null;
   if (sym.ok) { try { const g = compileReal(sym.text!, 't'); symVals = ts.map((t) => g.f(t)); } catch { symVals = null; } }
@@ -181,7 +182,7 @@ export function quadConvergenceJob(a: { f: string; params: P; a: number; b: numb
   const f = realFn(a.f, a.params);
   let ref: number, refNote: string;
   if (a.exact && a.exact.trim()) { ref = compileReal(a.exact, 't').f(0, a.params); refNote = 'valor exacto escrito por ti'; }
-  else { const r = quad(f, a.a, a.b, { absTol: 1e-15, relTol: 1e-14, maxEval: 2e6 }); ref = r.value; refNote = `Gauss–Kronrod con tolerancia 1e−14 (error estimado ${r.error.toExponential(1)})`; }
+  else { const r = quad(f, a.a, a.b, { absTol: 1e-15, relTol: 1e-14, maxEval: 2e6 }); ref = r.value; refNote = `Gauss–Kronrod con tolerancia 1e−14 (error estimado ${coma(r.error.toExponential(1))})`; }
   const methods = {
     Trapecio: a.Ns.map((n) => Math.abs(trapezoid(f, a.a, a.b, n) - ref)),
     Simpson: a.Ns.map((n) => Math.abs(simpson(f, a.a, a.b, n % 2 ? n + 1 : n) - ref)),
@@ -365,7 +366,7 @@ export function signalJob(a: { preset?: string; fs: number; dur: number; samples
   }
   if (a.W / fs > 0.5 * N / fs) warnings.push('La ventana del espectrograma cubre más de la mitad de la señal: casi no hay resolución temporal.');
   const info: string[] = [];
-  if (a.pad > 1) info.push(`El relleno con ceros (×${a.pad}) muestrea más fino el mismo espectro de la señal enventanada: suaviza las curvas, localiza mejor los picos y puede revelar dos picos que la malla de casillas no veía, pero **no** separa tonos que el lóbulo principal de la ventana funde (ancho a −3 dB: ${(wm.bw3 * resHz).toPrecision(3)} Hz).`);
+  if (a.pad > 1) info.push(`El relleno con ceros (×${a.pad}) muestrea más fino el mismo espectro de la señal enventanada: suaviza las curvas, localiza mejor los picos y puede revelar dos picos que la malla de casillas no veía, pero **no** separa tonos que el lóbulo principal de la ventana funde (ancho a −3 dB: ${coma((wm.bw3 * resHz).toPrecision(3))} Hz).`);
   return {
     N, fs, dur: N / fs, note: s.note, truth: s.truth, env, spectrum: { f: spf, db: spdb, grouped: grp, df: sp.df, M: sp.M },
     peaks, match, window: { name: a.win, ...wm, response: undefined }, resHz, binHz: sp.df,
@@ -380,7 +381,7 @@ export function convolutionJob(a: { f: string; g: string; params: P; sf: [number
   for (const [nm, iv] of [['f', a.sf], ['g', a.sg]] as const) if (!(iv[1] > iv[0])) throw new Error(`El soporte de ${nm} debe cumplir a < b.`);
   const ts = linspace(a.sf[0] + a.sg[0], a.sf[1] + a.sg[1], a.nPts);
   const fv = ts.map(f), gv = ts.map(g);
-  for (const [nm, fn, iv] of [['f', f, a.sf], ['g', g, a.sg]] as const) { const xs = linspace(iv[0], iv[1], 801); if (!xs.map(fn).every(Number.isFinite)) throw new Error(`${nm} no es finita en algún punto de su soporte [${iv[0]}, ${iv[1]}].`); }
+  for (const [nm, fn, iv] of [['f', f, a.sf], ['g', g, a.sg]] as const) { const xs = linspace(iv[0], iv[1], 801); if (!xs.map(fn).every(Number.isFinite)) throw new Error(`${nm} no es finita en algún punto de su soporte [${coma(iv[0])}; ${coma(iv[1])}].`); }
   const T1 = now(), cq = convContinuous(f, g, a.sf, a.sg, ts), tq = now() - T1;
   if (!cq.allConverged) warnings.push('La cuadratura adaptativa no alcanzó la tolerancia en algún t: el error estimado puede ser mayor que el indicado.');
   const T2 = now(), cs = convSampled(f, g, a.sf, a.sg, a.dt), tsamp = now() - T2;
@@ -438,10 +439,10 @@ export function uncertaintyJob(a: { f: string; params: P; a: number; b: number; 
   const xs = linspace(a.a, a.b, 1201), fx = xs.map(f);
   if (!fx.every(Number.isFinite)) throw new Error('f no es finita en algún punto del intervalo.');
   const r = uncertainty(f, a.a, a.b, a.Omega);
-  if (r.edge > 1e-4) warnings.push(`f no es despreciable en los extremos (|f(borde)|/máx = ${r.edge.toExponential(2)}): se mide la f truncada a [${a.a}, ${a.b}], que tiene saltos en los bordes y por tanto σ_ω = ∞.`);
+  if (r.edge > 1e-4) warnings.push(`f no es despreciable en los extremos (|f(borde)|/máx = ${coma(r.edge.toExponential(2))}): se mide la f truncada a [${coma(a.a)}; ${coma(a.b)}], que tiene saltos en los bordes y por tanto σ_ω = ∞.`);
   if (!r.quadOk) warnings.push('Alguna cuadratura no alcanzó la tolerancia pedida.');
   const last = r.spectral[r.spectral.length - 1];
-  if (!r.diverges && last.captured < 0.999) warnings.push(`En [−Ω, Ω] sólo está el ${(100 * last.captured).toFixed(3)} % de la energía de F: la σ_ω espectral está subestimada. Aumenta Ω o confía en la identidad de la derivada.`);
+  if (!r.diverges && last.captured < 0.999) warnings.push(`En [−Ω, Ω] sólo está el ${coma((100 * last.captured).toFixed(3))} % de la energía de F: la σ_ω espectral está subestimada. Aumenta Ω o confía en la identidad de la derivada.`);
   // densidades para dibujar
   const E = r.energy, dens = fx.map((v) => (v * v) / E);
   const om = linspace(-a.Omega, a.Omega, 801), F = ctftQuad(f, a.a, a.b, om.filter((w) => w >= 0), r.jumps);
@@ -469,7 +470,7 @@ const SCHEME_NAME: Record<HeatScheme, string> = { ftcs: 'FTCS (explícito)', btc
 export function heatJob(a: { f: string; params: P; alpha: number; L: number; T: number; N: number; r: number; scheme: HeatScheme; bc: 'dirichlet' | 'neumann' }) {
   const T0 = now(), f = realFn(a.f, a.params), warnings: string[] = [];
   const o = { alpha: a.alpha, L: a.L, T: a.T, N: Math.round(a.N), r: a.r, scheme: a.scheme, bc: a.bc };
-  if (a.bc === 'dirichlet' && (Math.abs(f(0)) > 1e-9 || Math.abs(f(a.L)) > 1e-9)) warnings.push(`f(0) = ${f(0).toPrecision(3)}, f(L) = ${f(a.L).toPrecision(3)}: no son compatibles con u = 0 en los bordes. La solución exacta existe, pero tiene un salto en t = 0 en las esquinas; cerca de ellas los esquemas convergen más despacio.`);
+  if (a.bc === 'dirichlet' && (Math.abs(f(0)) > 1e-9 || Math.abs(f(a.L)) > 1e-9)) warnings.push(`f(0) = ${coma(f(0).toPrecision(3))}, f(L) = ${coma(f(a.L).toPrecision(3))}: no son compatibles con u = 0 en los bordes. La solución exacta existe, pero tiene un salto en t = 0 en las esquinas; cerca de ellas los esquemas convergen más despacio.`);
   const num = heatSolve(f, o), T1 = now();
   const ex = heatExactFactory(f, o);
   const tEx = now() - T1;
@@ -483,9 +484,9 @@ export function heatJob(a: { f: string; params: P; alpha: number; L: number; T: 
   const uFinalS = num.u.filter((_, j) => j % stride === 0), exFinal = xsS.map((x) => ex.at(x, num.tFinal));
   const errFinal = num.blewUp > 0 ? Infinity : linf(uFinalS, exFinal);
   const thetas = linspace(0, Math.PI, 121), G = heatAmplification(a.scheme, num.r, thetas), Gmax = Math.max(...G.map(Math.abs));
-  if (a.scheme === 'ftcs' && num.r > 0.5) warnings.push(`r = ${num.r.toFixed(4)} > 1/2: FTCS es **inestable**. El modo de mayor frecuencia se multiplica por |G(π)| = ${Gmax.toFixed(4)} en cada paso; tras ${num.steps} pasos, un error de redondeo de 10⁻¹⁶ crece hasta ~${(1e-16 * Gmax ** num.steps).toExponential(1)}.`);
-  if (num.blewUp > 0) warnings.push(`La solución numérica explotó en el paso ${num.blewUp} (t = ${num.tFinal.toPrecision(4)}).`);
-  if (num.tvMax > 1 + 1e-6) warnings.push(`La variación total creció hasta ${num.tvMax.toFixed(3)} veces la inicial: la solución exacta nunca la aumenta, así que son **oscilaciones espurias** del esquema${a.scheme === 'cn' ? ' (en Crank–Nicolson, G(π) → −1 cuando r es grande: las frecuencias altas cambian de signo en cada paso y casi no se amortiguan)' : ''}.`);
+  if (a.scheme === 'ftcs' && num.r > 0.5) warnings.push(`r = ${coma(num.r.toFixed(4))} > 1/2: FTCS es **inestable**. El modo de mayor frecuencia se multiplica por |G(π)| = ${coma(Gmax.toFixed(4))} en cada paso; tras ${num.steps} pasos, un error de redondeo de 10⁻¹⁶ crece hasta ~${coma((1e-16 * Gmax ** num.steps).toExponential(1))}.`);
+  if (num.blewUp > 0) warnings.push(`La solución numérica explotó en el paso ${num.blewUp} (t = ${coma(num.tFinal.toPrecision(4))}).`);
+  if (num.tvMax > 1 + 1e-6) warnings.push(`La variación total creció hasta ${coma(num.tvMax.toFixed(3))} veces la inicial: la solución exacta nunca la aumenta, así que son **oscilaciones espurias** del esquema${a.scheme === 'cn' ? ' (en Crank–Nicolson, G(π) → −1 cuando r es grande: las frecuencias altas cambian de signo en cada paso y casi no se amortiguan)' : ''}.`);
   const tail = ex.tailBound(Math.min(...num.snapT.filter((t) => t > 0)));
   return {
     xs: num.xs, snapT: num.snapT, snapU: num.snapU, u: num.u, xsS, exSnap, stride, exFinal, uFinalS, errFinal, errHist, dt: num.dt, dx: num.dx, r: num.r, steps: num.steps, tFinal: num.tFinal,
@@ -503,7 +504,7 @@ export function waveJob(a: { f: string; g: string; params: P; c: number; L: numb
   const exFinal = num.xs.map((x) => ex(x, num.tFinal)), errFinal = num.blewUp > 0 ? Infinity : linf(num.u, exFinal);
   const exSnap = num.snapT.map((t) => num.xs.map((x) => ex(x, t)));
   const thetas = linspace(0.01, Math.PI, 120), disp = waveDispersion(num.nu, thetas);
-  if (num.nu > 1) warnings.push(`ν = cΔt/Δx = ${num.nu.toFixed(4)} > 1: se viola la condición CFL. El dominio de dependencia numérico (|x − x₀| ≤ Δx/Δt · t) no contiene al físico (|x − x₀| ≤ ct), y el esquema es inestable.`);
+  if (num.nu > 1) warnings.push(`ν = cΔt/Δx = ${coma(num.nu.toFixed(4))} > 1: se viola la condición CFL. El dominio de dependencia numérico (|x − x₀| ≤ Δx/Δt · t) no contiene al físico (|x − x₀| ≤ ct), y el esquema es inestable.`);
   if (num.blewUp > 0) warnings.push(`La solución numérica explotó en el paso ${num.blewUp}.`);
   return { xs: num.xs, snapT: num.snapT, snapU: num.snapU, u: num.u, exFinal, exSnap, errFinal, errHist, dt: num.dt, dx: num.dx, nu: num.nu, steps: num.steps, tFinal: num.tFinal, energyDrift: num.energyDrift, energy: num.energy, blewUp: num.blewUp, thetas, disp, warnings, ms: now() - T0 };
 }
@@ -515,7 +516,7 @@ export function laplacePdeJob(a: { h: string; params: P; N: number; method: Iter
   const ex = laplaceExactFactory(h), n = N + 1, exact = new Array(n * n);
   for (let j = 0; j <= N; j++) for (let i = 0; i <= N; i++) exact[j * n + i] = j === N ? h(i / N) : ex(i / N, j / N);
   let err = 0; for (let k = 0; k < n * n; k++) { const j = Math.floor(k / n), i = k % n; if (j === N || i === 0 || i === N) continue; err = Math.max(err, Math.abs(r.u[k] - exact[k])); }
-  if (!r.converged) warnings.push(`No alcanzó la tolerancia en ${r.iterations} iteraciones (última corrección ${r.lastDelta.toExponential(2)}).`);
+  if (!r.converged) warnings.push(`No alcanzó la tolerancia en ${r.iterations} iteraciones (última corrección ${coma(r.lastDelta.toExponential(2))}).`);
   const grid = (v: number[]) => Array.from({ length: n }, (_, j) => v.slice(j * n, (j + 1) * n));
   return { N, u: grid(r.u), exact: grid(exact), err, iterations: r.iterations, converged: r.converged, history: r.history, rho: r.rho, rhoTheory: r.rhoTheory, omegaOpt: r.omegaOpt, rhoJ: r.rhoJ, warnings, ms: tSolve, method: a.method };
 }

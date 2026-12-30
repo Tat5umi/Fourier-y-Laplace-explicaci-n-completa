@@ -9,6 +9,9 @@ import { MACROS } from '../src/ui/macros';
 import { UNITS } from '../src/curriculum';
 import { TEMPLATES, generate } from '../src/curriculum/exam';
 import { compileReal, compileComplex } from '../src/core/expr';
+import { coma, comaTex, entero } from '../src/core/formato';
+import { EXTERNAL } from '../src/curriculum/catalog';
+import * as REFS from '../src/content/refs';
 import { laplaceSym } from '../src/symbolic/symbolic';
 
 const PAGINAS = import.meta.glob('../../*.html', { query: '?raw', import: 'default', eager: true }) as Record<string, string>;
@@ -71,6 +74,22 @@ describe('tipografía común', () => {
     expect(f('window\\.coma')('0.5 y -1.25e-3, §3')).toBe('0,5 y -1,25e-3, §3');
     expect(f('const comaTex')('0.5\\pm1.25i')).toBe('0{,}5\\pm1{,}25i');
     expect(common).toContain('preProcess:comaTex');
+  });
+  it('el laboratorio muestra los números con coma y las citas con «»', () => {
+    expect(coma('0.5 y -1.25e-3, §3')).toBe('0,5 y -1,25e-3, §3');
+    expect(comaTex('0.5\\pm1.25i')).toBe('0{,}5\\pm1{,}25i');
+    expect([entero(4096), entero(16001), entero(1234567)]).toEqual(['4096', '16\u202f001', '1\u202f234\u202f567']);
+    const malos = Object.entries(FUENTES).filter(([p]) => /\/(?:labs|learn)\//.test(p)).flatMap(([p, s]) => [
+      // número calculado que se muestra tal cual: <td>{x.toFixed(4)}</td>
+      ...[...s.matchAll(/<(?:td|th|b|p|span|output|option)[^<>]*>[^<>{}]*\{(?!coma\()[^{}?]*\.to(?:Fixed|Precision|Exponential)\([1-9]\d*\)\}/g)].map((m) => `${p}: ${m[0]}`),
+      ...[...s.matchAll(/toLocaleString\('es-CO'\)/g)].filter((m) => !/Date\([^)]*\)\.$/.test(s.slice(0, m.index))).map(() => `${p}: toLocaleString (usar entero())`),
+    ]);
+    expect(malos).toEqual([]);
+    for (const c of [...Object.values(EXTERNAL), ...Object.values(REFS).flatMap((x) => (x && typeof x === 'object' ? Object.values(x) : [x]))]) if (typeof c === 'string') expect(c).not.toMatch(/["“”]/);
+  });
+  it('ninguna fórmula de las unidades pierde la barra inversa («\\in» escrito «\in» en el código se lee «in»)', () => {
+    const malos = Object.entries(FUENTES).filter(([p]) => p.includes('/curriculum/units/')).flatMap(([p, s]) => [...s.matchAll(/(?<!\\)(?:\\\\)*\\[a-mo-tv-zA-Z|{}].{0,25}/g)].map((m) => `${p}: ${m[0]}`));
+    expect(malos).toEqual([]);
   });
   it('\\sin se compone «sen», también con exponente', () => {
     for (const t of ['\\sin x', '\\sin^2 x', '\\frac{\\sin x}{x}']) {

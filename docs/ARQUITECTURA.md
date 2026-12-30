@@ -112,5 +112,8 @@ En el laboratorio la marca es el campo `convention` de `Definition` y `Theorem` 
 Las macros están en `assets/common.js` (páginas), `lab-src/src/ui/macros.ts` (laboratorio) y `tools/obsidian/generar.py` (notas); `tests/tipografia.test.ts` exige que sean iguales y que las páginas carguen la versión de KaTeX instalada en `lab-src`. En el código de las fórmulas se escribe `\sin`, que se compone «sen»; en el texto corrido se escribe «sen». Las expresiones que teclea el usuario aceptan `sin` y `sen`.
 
 **Decimales.** En el código y en las fórmulas fuente se escriben con punto. En las páginas, `renderMath` los compone con coma (`{,}`) y los números que se muestran fuera de una fórmula pasan por `coma()`. `python3 lab-src/tools/navegador_paginas.py` avisa de los que se escapen, también en los rótulos de las gráficas.
+En el laboratorio, `Tex` y `Md` ponen la coma dentro de las fórmulas; en el texto, no, porque «teorema 9.2» no es un decimal: ahí el número calculado pasa por `coma()` (`src/core/formato.ts`). Plotly lo hace con `separators`. `python3 lab-src/tools/navegador_lab.py` recorre los 17 laboratorios y las 50 unidades del build y avisa de los que se escapen.
+
+**Impresión del laboratorio.** `src/ui/impresion.ts` recompone la página en `beforeprint` (tema claro, ancho de una hoja, ejemplos y demostraciones abiertos) y la restaura en `afterprint`; los estilos están al final de `lab.css`.
 
 **Fuentes.** `npm run fuentes` (en `lab-src`) copia a `assets/fonts` las de lectura, sin modificar y con su licencia, y escribe `assets/fuentes.css`. El laboratorio enlaza esa misma hoja (`../assets/fuentes.css`), así que con `npm run dev` se ven las de respaldo.

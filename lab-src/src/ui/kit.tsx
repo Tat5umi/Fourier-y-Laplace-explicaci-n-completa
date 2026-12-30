@@ -7,10 +7,11 @@ import katex from 'katex';
 import { MACROS } from './macros';
 import { previewTex } from '../core/expr';
 import { saveRun, toCSV, download } from '../storage/notebook';
+import { coma, comaTex } from '../core/formato';
 
 // ---------------------------------------------------------------- tipografía matemática
 export function Tex({ tex, display = false }: { tex: string; display?: boolean }) {
-  const html = useMemo(() => { try { return katex.renderToString(tex, { displayMode: display, throwOnError: false, strict: false, macros: { ...MACROS } }); } catch { return tex; } }, [tex, display]);
+  const html = useMemo(() => { try { return katex.renderToString(comaTex(tex), { displayMode: display, throwOnError: false, strict: false, macros: { ...MACROS } }); } catch { return tex; } }, [tex, display]);
   return <span className={display ? 'tex-display' : 'tex'} dangerouslySetInnerHTML={{ __html: html }} />;
 }
 /** Texto con matemáticas entre $…$ (en línea) y $$…$$ (en bloque). */
@@ -21,8 +22,8 @@ export function Md({ children, as = 'p' }: { children: string; as?: 'p' | 'div' 
     const esc = (s: string) => s.split(/(`[^`\n]+`)/g).map((q) => q.length > 2 && q.startsWith('`') && q.endsWith('`') ? `<code>${ent(q.slice(1, -1))}</code>`
       : ent(q).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/(^|[^*\w])\*([^*\n]+?)\*(?![*\w])/g, '$1<i>$2</i>').replace(/_(.+?)_/g, '<i>$1</i>')).join('');
     return children.split(/(\$\$[\s\S]+?\$\$|\$[^$]+?\$)/g).map((p) => {
-      if (p.startsWith('$$')) return katex.renderToString(p.slice(2, -2), { displayMode: true, throwOnError: false, strict: false, macros: { ...MACROS } });
-      if (p.startsWith('$')) return katex.renderToString(p.slice(1, -1), { throwOnError: false, strict: false, macros: { ...MACROS } });
+      if (p.startsWith('$$')) return katex.renderToString(comaTex(p.slice(2, -2)), { displayMode: true, throwOnError: false, strict: false, macros: { ...MACROS } });
+      if (p.startsWith('$')) return katex.renderToString(comaTex(p.slice(1, -1)), { throwOnError: false, strict: false, macros: { ...MACROS } });
       return esc(p);
     }).join('');
   }, [children]);
@@ -89,7 +90,7 @@ export function Slider({ label, value, onChange, min, max, step, id }: { label: 
   return (
     <label className="slider" htmlFor={id}><span>{label}</span>
       <input id={id} type="range" min={min} max={max} step={step} value={value} onChange={(e) => onChange(Number(e.target.value))} />
-      <output>{Number(value.toPrecision(4))}</output>
+      <output>{coma(Number(value.toPrecision(4)))}</output>
     </label>
   );
 }
@@ -158,7 +159,7 @@ export function Busy({ label = 'Calculando en segundo plano…' }: { label?: str
 
 export interface MetricRow { label: string; value: number | string | null | undefined; note?: string; kind?: 'exact' | 'approx' | 'error' | 'info' }
 export function Metrics({ rows }: { rows: MetricRow[] }) {
-  const fmt = (v: MetricRow['value']) => v === null || v === undefined ? '—' : typeof v === 'number' ? (Number.isFinite(v) ? (Math.abs(v) !== 0 && (Math.abs(v) < 1e-3 || Math.abs(v) >= 1e5) ? v.toExponential(3) : Number(v.toPrecision(6)).toString()) : String(v)) : v;
+  const fmt = (v: MetricRow['value']) => v === null || v === undefined ? '—' : typeof v === 'number' ? (Number.isFinite(v) ? coma(Math.abs(v) !== 0 && (Math.abs(v) < 1e-3 || Math.abs(v) >= 1e5) ? v.toExponential(3) : Number(v.toPrecision(6))) : String(v)) : v;
   return (
     <table className="metrics">
       <tbody>{rows.map((r, i) => (

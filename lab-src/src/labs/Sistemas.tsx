@@ -8,15 +8,16 @@ import { compute } from '../worker/client';
 import { Plot, theme } from '../viz/Plot';
 import { REF } from '../content/refs';
 import { Actions, Block, Busy, Failure, LabHeader, LevelTabs, MathInput, Md, Metrics, NumField, Refs, Select, Tex, Warnings, useCompute, useHashState, type Level } from '../ui/kit';
+import { coma } from '../core/formato';
 
 const PRESETS = [
-  { label: 'Oscilador amortiguado forzado: y″ + 0.4y′ + 4y = sen t', coeffs: [1, 0.4, 4], g: 'sin(t)', y0: [1, 0], impulse: false },
+  { label: 'Oscilador amortiguado forzado: y″ + 0,4y′ + 4y = sen t', coeffs: [1, 0.4, 4], g: 'sin(t)', y0: [1, 0], impulse: false },
   { label: 'Resonancia pura: y″ + y = sen t (polo doble en ±i)', coeffs: [1, 0, 1], g: 'sin(t)', y0: [0, 0], impulse: false },
-  { label: 'Golpe: y″ + 0.2y′ + y = δ(t)', coeffs: [1, 0.2, 1], g: '0', y0: [0, 0], impulse: true },
+  { label: 'Golpe: y″ + 0,2y′ + y = δ(t)', coeffs: [1, 0.2, 1], g: '0', y0: [0, 0], impulse: true },
   { label: 'Sobreamortiguado al escalón: y″ + 5y′ + 4y = u(t)', coeffs: [1, 5, 4], g: '1', y0: [0, 0], impulse: false },
   { label: 'Circuito RC: y′ + 2y = cos 3t', coeffs: [1, 2], g: 'cos(3*t)', y0: [0], impulse: false },
   { label: 'Tercer orden: y‴ + 2y″ + 2y′ + y = e^{−t}', coeffs: [1, 2, 2, 1], g: 'exp(-t)', y0: [0, 1, 0], impulse: false },
-  { label: 'Inestable: y″ − 0.1y′ + y = 0', coeffs: [1, -0.1, 1], g: '0', y0: [1, 0], impulse: false },
+  { label: 'Inestable: y″ − 0,1y′ + y = 0', coeffs: [1, -0.1, 1], g: '0', y0: [1, 0], impulse: false },
   { label: 'Ejemplo del sitio: y″ + 3y′ + 2y = 6, y(0) = 1', coeffs: [1, 3, 2], g: '6', y0: [1, 0], impulse: false },
 ];
 const DEF = { coeffs: [1, 0.4, 4] as number[], g: 'sin(t)', y0: [1, 0] as number[], impulse: false, tMax: 30, level: 'visual' as Level };
@@ -76,8 +77,8 @@ export default function Sistemas() {
               </Block>
               {st.level === 'computacional' && <>
                 <Metrics rows={[
-                  { label: '$\\|y_{\\rm DOPRI}-y_{\\rm cerrada}\\|_\\infty$', value: r.errs.dopriVsSym, kind: 'error', note: `${r.stats.dopriSteps} pasos aceptados, ${r.stats.dopriRejected} rechazados, ${r.stats.msD.toFixed(1)} ms` },
-                  { label: '$\\|y_{\\rm RK4}-y_{\\rm cerrada}\\|_\\infty$', value: r.errs.rk4VsSym, kind: 'error', note: `400 pasos fijos, ${r.stats.msR.toFixed(1)} ms` },
+                  { label: '$\\|y_{\\rm DOPRI}-y_{\\rm cerrada}\\|_\\infty$', value: r.errs.dopriVsSym, kind: 'error', note: `${r.stats.dopriSteps} pasos aceptados, ${r.stats.dopriRejected} rechazados, ${coma(r.stats.msD.toFixed(1))} ms` },
+                  { label: '$\\|y_{\\rm RK4}-y_{\\rm cerrada}\\|_\\infty$', value: r.errs.rk4VsSym, kind: 'error', note: `400 pasos fijos, ${coma(r.stats.msR.toFixed(1))} ms` },
                   { label: '$\\|y_{\\rm RK4}-y_{\\rm DOPRI}\\|_\\infty$', value: r.errs.rk4VsDopri, kind: 'error', note: 'sin solución exacta, esta es la única comparación posible' },
                   { label: '$P(s)$', value: r.P, kind: 'info' }, { label: '$Q(s)$ (condiciones iniciales)', value: r.Q, kind: 'info' }, { label: '$G(s)$', value: r.Gs || '—', kind: 'info' },
                 ]} />

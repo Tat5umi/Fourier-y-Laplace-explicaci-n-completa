@@ -10,6 +10,7 @@ import { REF } from '../content/refs';
 import { compileReal } from '../core/expr';
 import { Edp2DTime, Fem2D } from './Edp2D';
 import { Actions, Block, Busy, Failure, LabHeader, LevelTabs, MathInput, Md, Metrics, NumField, ParamSliders, Refs, Select, Slider, Tex, Warnings, useCompute, useHashState, type Level } from '../ui/kit';
+import { coma, entero } from '../core/formato';
 
 type Mode = 'calor' | 'ondas' | 'laplace' | 'dos_d' | 'fem2d';
 const DEF = {
@@ -157,7 +158,7 @@ function Calor({ st, set, reset }: any) {
                   { label: 'Tiempo total / de la serie exacta', value: `${r.timing.total.toFixed(0)} ms / ${r.timing.exact.toFixed(0)} ms`, kind: 'info' },
                 ]} />
                 <Plot ariaLabel="error en el tiempo" height={220} data={[{ x: r.errHist.map((e: any) => e.t), y: r.errHist.map((e: any) => e.err), mode: 'lines+markers', line: { color: t.c2 }, name: 'error' }]} layout={{ xaxis: { title: 't' }, yaxis: { title: '‖u_num − u‖∞', type: 'log', exponentformat: 'power' } }} />
-                <Actions lab="edp-calor" title={`Calor: ${st.hf}, ${r.scheme}`} method={`${r.scheme}, N = ${st.hN}, r = ${r.r.toPrecision(4)}`} params={{ f: st.hf, alpha: st.alpha, T: st.hT, N: st.hN, r: st.r, esquema: st.scheme, borde: st.bc, ...params }}
+                <Actions lab="edp-calor" title={`Calor: ${st.hf}, ${r.scheme}`} method={`${r.scheme}, N = ${st.hN}, r = ${coma(r.r.toPrecision(4))}`} params={{ f: st.hf, alpha: st.alpha, T: st.hT, N: st.hN, r: st.r, esquema: st.scheme, borde: st.bc, ...params }}
                   metrics={{ error_final: r.errFinal, Gmax: r.Gmax, tv_max: r.tvMax, violacion_max: r.maxViolation, pasos: r.steps }}
                   csv={() => ({ columns: ['x', 'u_num', 'u_exacta'], rows: r.xsS.map((x: number, i: number) => [x, r.uFinalS[i], r.exFinal[i]]) })} plotEl={() => plotRef.current} onReset={reset} />
               </Block>
@@ -213,7 +214,7 @@ function Ondas({ st, set, reset }: any) {
                 { x: r.xs, y: r.exSnap[kk], name: "exacta (d'Alembert)", line: { color: t.axis, width: 5 } },
                 { x: r.xs, y: r.snapU[kk], name: 'salto de rana', line: { color: t.c1, width: 1.6 } },
               ]} layout={{ xaxis: { title: 'x' } }} />
-              <Md>{`$\\nu=${r.nu.toPrecision(4)}$, ${r.steps} pasos. Error final ${Number.isFinite(r.errFinal) ? r.errFinal.toExponential(2) : '$\\infty$'}.`}</Md>
+              <Md>{`$\\nu=${r.nu.toPrecision(4)}$, ${r.steps} pasos. Error final ${Number.isFinite(r.errFinal) ? coma(r.errFinal.toExponential(2)) : '$\\infty$'}.`}</Md>
             </Block>
             {st.level === 'computacional' && <>
               <Block title="Energía y dispersión">
@@ -222,11 +223,11 @@ function Ondas({ st, set, reset }: any) {
                   { label: 'Deriva relativa de la energía discreta', value: r.energyDrift, kind: 'error', note: 'el salto de rana la conserva exactamente (salvo redondeo) si ν ≤ 1' },
                   { label: 'Tiempo', value: `${r.ms.toFixed(0)} ms`, kind: 'info' },
                 ]} />
-                <Plot ariaLabel="dispersión" height={260} data={[{ x: r.thetas, y: r.disp, name: `ν = ${r.nu.toPrecision(3)}`, line: { color: t.c1, width: 2 } }, { x: [0, Math.PI], y: [1, 1], name: 'exacto', line: { color: t.axis, dash: 'dash' } }]}
+                <Plot ariaLabel="dispersión" height={260} data={[{ x: r.thetas, y: r.disp, name: `ν = ${coma(r.nu.toPrecision(3))}`, line: { color: t.c1, width: 2 } }, { x: [0, Math.PI], y: [1, 1], name: 'exacto', line: { color: t.axis, dash: 'dash' } }]}
                   layout={{ xaxis: { title: 'kΔx (π = la onda más corta de la malla)' }, yaxis: { title: 'velocidad de fase numérica / c' } }} />
                 <Md>{'Las ondas cortas viajan más despacio que $c$ en la malla: un pulso estrecho se deforma y deja una estela de oscilaciones detrás. Es **dispersión numérica**, no difusión: la energía se conserva. Con $\\nu=1$ la curva es exactamente $1$.'}</Md>
                 <Plot ariaLabel="error en el tiempo" height={220} data={[{ x: r.errHist.map((e: any) => e.t), y: r.errHist.map((e: any) => e.err), mode: 'lines+markers', line: { color: t.c2 }, name: 'error' }]} layout={{ xaxis: { title: 't' }, yaxis: { title: '‖u_num − u‖∞', type: 'log', exponentformat: 'power' } }} />
-                <Actions lab="edp-ondas" title={`Ondas: f = ${st.wf}, g = ${st.wg}`} method={`Salto de rana, N = ${st.wN}, ν = ${r.nu.toPrecision(4)}`} params={{ f: st.wf, g: st.wg, c: st.c, T: st.wT, N: st.wN, nu: st.nu, ...params }}
+                <Actions lab="edp-ondas" title={`Ondas: f = ${st.wf}, g = ${st.wg}`} method={`Salto de rana, N = ${st.wN}, ν = ${coma(r.nu.toPrecision(4))}`} params={{ f: st.wf, g: st.wg, c: st.c, T: st.wT, N: st.wN, nu: st.nu, ...params }}
                   metrics={{ error_final: r.errFinal, deriva_energia: r.energyDrift, pasos: r.steps }}
                   csv={() => ({ columns: ['x', 'u_num', 'u_exacta'], rows: r.xs.map((x: number, i: number) => [x, r.u[i], r.exFinal[i]]) })} plotEl={() => plotRef.current} onReset={reset} />
               </Block>
@@ -261,7 +262,7 @@ function LaplaceLab({ st, set, reset }: any) {
         <Block title="Iteración">
           <Select id="met" label="Método" value={st.method} onChange={(method) => set({ method })} options={[{ value: 'jacobi', label: 'Jacobi' }, { value: 'gs', label: 'Gauss–Seidel' }, { value: 'sor', label: 'SOR (sobrerrelajación)' }]} />
           <NumField id="lN" label="N (malla N×N)" value={st.lN} step={8} min={4} max={256} onChange={(lN) => set({ lN: Math.round(lN) })} />
-          {st.method === 'sor' && <NumField id="om" label={`ω (0 = óptimo ${(2 / (1 + Math.sin(Math.PI / st.lN))).toFixed(4)})`} value={st.omega} step={0.05} min={0} max={1.999} onChange={(o) => set({ omega: o })} />}
+          {st.method === 'sor' && <NumField id="om" label={`ω (0 = óptimo ${coma((2 / (1 + Math.sin(Math.PI / st.lN))).toFixed(4))})`} value={st.omega} step={0.05} min={0} max={1.999} onChange={(o) => set({ omega: o })} />}
           <Select id="tol" label="Tolerancia (corrección máxima)" value={String(st.tol)} onChange={(v) => set({ tol: Number(v) })} options={[1e-6, 1e-8, 1e-10, 1e-12].map((x) => ({ value: String(x), label: x.toExponential(0) }))} />
         </Block>
       </aside>
@@ -275,7 +276,7 @@ function LaplaceLab({ st, set, reset }: any) {
             <Block title="Solución">
               <Plot ariaLabel="u(x,y)" height={380} onReady={(el) => (plotRef.current = el)} data={[{ type: 'surface', x: axis, y: axis, z: r.u, colorscale: HEAT, showscale: false, contours: { z: { show: true, usecolormap: true, project: { z: true } } } }]}
                 layout={{ margin: { l: 0, r: 0, t: 10, b: 0 }, scene: { xaxis: { title: 'x', gridcolor: t.grid }, yaxis: { title: 'y', gridcolor: t.grid }, zaxis: { title: 'u', gridcolor: t.grid }, camera: { eye: { x: 1.5, y: -1.5, z: 1.1 } } } }} />
-              <Md>{`${r.iterations.toLocaleString('es-CO')} iteraciones de ${r.method === 'jacobi' ? 'Jacobi' : r.method === 'gs' ? 'Gauss–Seidel' : `SOR (ω = ${omega.toFixed(4)})`}, ${r.ms.toFixed(0)} ms. Error frente a la serie exacta: ${r.err.toExponential(2)}.`}</Md>
+              <Md>{`${entero(r.iterations)} iteraciones de ${r.method === 'jacobi' ? 'Jacobi' : r.method === 'gs' ? 'Gauss–Seidel' : `SOR (ω = ${coma(omega.toFixed(4))})`}, ${r.ms.toFixed(0)} ms. Error frente a la serie exacta: ${coma(r.err.toExponential(2))}.`}</Md>
             </Block>
             <Block title="Error frente a la solución exacta">
               <Plot ariaLabel="error" height={300} data={[{ type: 'heatmap', x: axis, y: axis, z: r.u.map((row: number[], j: number) => row.map((v, i) => v - r.exact[j][i])), colorscale: DIV, zmid: 0, colorbar: { title: 'error', thickness: 10, exponentformat: 'power' } }]} layout={{ xaxis: { title: 'x', range: [0, 1] }, yaxis: { title: 'y', range: [0, 1] }, margin: { r: 60 } }} />
@@ -295,7 +296,7 @@ function LaplaceLab({ st, set, reset }: any) {
                 {sweep > 0 && sq.busy && <Busy label="Resolviendo con 16 valores de ω…" />}
                 {s && <Plot ariaLabel="barrido omega" height={260} data={[{ x: s.rows.map((x: any) => x.omega), y: s.rows.map((x: any) => x.iterations), mode: 'lines+markers', line: { color: t.c2 }, name: 'iteraciones' }]}
                   layout={{ xaxis: { title: 'ω' }, yaxis: { title: 'iteraciones (tol 1e−8)', type: 'log' }, shapes: [{ type: 'line', x0: s.omegaOpt, x1: s.omegaOpt, y0: 0, y1: 1, yref: 'paper', line: { color: t.c3, dash: 'dash' } }] }} />}
-                <Actions lab="edp-laplace" title={`Laplace: h = ${st.lh}`} method={`${st.method}${st.method === 'sor' ? ` ω = ${omega.toFixed(4)}` : ''}, N = ${st.lN}`} params={{ h: st.lh, N: st.lN, metodo: st.method, omega, tol: st.tol, ...params }}
+                <Actions lab="edp-laplace" title={`Laplace: h = ${st.lh}`} method={`${st.method}${st.method === 'sor' ? ` ω = ${coma(omega.toFixed(4))}` : ''}, N = ${st.lN}`} params={{ h: st.lh, N: st.lN, metodo: st.method, omega, tol: st.tol, ...params }}
                   metrics={{ iteraciones: r.iterations, rho_medido: r.rho, rho_teorico: r.rhoTheory, error: r.err }} plotEl={() => plotRef.current} onReset={reset} />
               </Block>
               <ConvStudy args={{ kind: 'laplace', f: st.lh.replace(/\bx\b/g, 't'), params, ratio: 'r', value: 0 }} label={'El esquema de cinco puntos tiene error $O(h^2)$ si la solución es $C^4$ hasta el borde (dato $h$ suave y nulo en las esquinas).'} />

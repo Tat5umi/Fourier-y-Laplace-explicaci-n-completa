@@ -9,6 +9,7 @@ import { REF } from '../content/refs';
 import { compileReal, compileComplex } from '../core/expr';
 import { noisyError, noisyF, runMethod, stehfestAmplification, NOISE_LEVELS, type NoisyMethod } from '../transforms/noisy';
 import { Actions, Block, Busy, Failure, LabHeader, LevelTabs, MathInput, Md, Metrics, NumField, Refs, Select, Tex, Warnings, useCompute, useHashState, type Level } from '../ui/kit';
+import { coma } from '../core/formato';
 
 type Exp = 'cuadratura' | 'series' | 'inversion' | 'ruido' | 'fft';
 const DEF = {
@@ -21,7 +22,7 @@ const QPRESETS = [
   { label: 'Suave: eᵗ cos t en [0, 2]', f: 'exp(t)*cos(t)', a: 0, b: 2, exact: '' },
   { label: 'Periódica y analítica en un periodo: e^{cos t} en [0, 2π] (el trapecio converge exponencialmente)', f: 'exp(cos(t))', a: 0, b: 6.283185307179586, exact: '' },
   { label: 'Derivada no acotada: √t en [0, 1] (orden reducido)', f: 'sqrt(t)', a: 0, b: 1, exact: '2/3' },
-  { label: 'Discontinua: escalón en t = 0.3 (orden 1)', f: 'u(t-0.3)', a: 0, b: 1, exact: '0.7' },
+  { label: 'Discontinua: escalón en t = 0,3 (orden 1)', f: 'u(t-0.3)', a: 0, b: 1, exact: '0.7' },
   { label: 'Pico estrecho: 1/(1+100t²) en [−1, 1]', f: '1/(1+100*t^2)', a: -1, b: 1, exact: '0.2*atan(10)' },
 ];
 const IPRESETS = [
@@ -30,7 +31,7 @@ const IPRESETS = [
   { label: 'Resonancia: 1/(s²+1)² (crece como t)', F: '1/(s^2+1)^2', exact: '(sin(t)-t*cos(t))/2' },
   { label: 'No racional: 1/√s', F: '1/sqrt(s)', exact: '1/sqrt(pi*t)' },
   { label: 'Retardo: e^{−2s}/(s+1) (salto en t = 2)', F: 'exp(-2*s)/(s+1)', exact: 'u(t-2)*exp(-(t-2))' },
-  { label: 'Inestable: 1/(s−0.5)', F: '1/(s-0.5)', exact: 'exp(0.5*t)' },
+  { label: 'Inestable: 1/(s − 0,5)', F: '1/(s-0.5)', exact: 'exp(0.5*t)' },
 ];
 
 export default function Verificacion() {
@@ -78,17 +79,17 @@ function Quadrature({ st, set, reset }: any) {
         {r && <>
           <Block title="Error contra número de evaluaciones">
             <Plot ariaLabel="convergencia de cuadraturas" height={360} onReady={(el) => (plotRef.current = el)} data={[
-              ...Object.entries(r.methods).map(([k, e]: any, i) => ({ x: r.evals[k], y: e.map((v: number) => Math.max(v, 1e-17)), name: `${k} (orden ≈ ${Number.isFinite(r.orders[k].p) ? r.orders[k].p.toFixed(2) : '—'})`, mode: 'lines+markers', line: { color: [t.c1, t.c3, t.c2][i] }, marker: { symbol: ['circle', 'square', 'triangle-up'][i], size: 7 } })),
+              ...Object.entries(r.methods).map(([k, e]: any, i) => ({ x: r.evals[k], y: e.map((v: number) => Math.max(v, 1e-17)), name: `${k} (orden ≈ ${Number.isFinite(r.orders[k].p) ? coma(r.orders[k].p.toFixed(2)) : '—'})`, mode: 'lines+markers', line: { color: [t.c1, t.c3, t.c2][i] }, marker: { symbol: ['circle', 'square', 'triangle-up'][i], size: 7 } })),
               { x: [r.gk.evals], y: [Math.max(r.gk.err, 1e-17)], name: 'Gauss–Kronrod adaptativa', mode: 'markers', marker: { color: t.c4, size: 12, symbol: 'star' } },
               { x: [4, 1024], y: [1e-1, 1e-1 * (4 / 1024) ** 2], name: 'pendiente −2', mode: 'lines', line: { color: t.axis, dash: 'dot', width: 1 } },
               { x: [4, 1024], y: [1e-2, 1e-2 * (4 / 1024) ** 4], name: 'pendiente −4', mode: 'lines', line: { color: t.axis, dash: 'dash', width: 1 } },
             ]} layout={{ xaxis: { title: 'evaluaciones de f', type: 'log' }, yaxis: { title: 'error absoluto', type: 'log', exponentformat: 'power' } }} />
-            <Md>{`Referencia: ${r.refNote}, valor ${r.ref.toPrecision(16)}. Los errores por debajo de $10^{-15}$ son redondeo y no cuentan para el orden.`}</Md>
+            <Md>{`Referencia: ${r.refNote}, valor ${coma(r.ref.toPrecision(16))}. Los errores por debajo de $10^{-15}$ son redondeo y no cuentan para el orden.`}</Md>
           </Block>
           {st.level === 'computacional' && <>
             <Metrics rows={[
               ...Object.entries(r.orders).map(([k, o]: any) => ({ label: `Orden empírico de ${k}`, value: o.p, note: `ajuste con ${o.used} puntos`, kind: 'approx' as const })),
-              { label: 'Gauss–Kronrod adaptativa: error real', value: r.gk.err, kind: 'error', note: `estimado ${r.gk.estimated.toExponential(2)} con ${r.gk.evals} evaluaciones` },
+              { label: 'Gauss–Kronrod adaptativa: error real', value: r.gk.err, kind: 'error', note: `estimado ${coma(r.gk.estimated.toExponential(2))} con ${r.gk.evals} evaluaciones` },
             ]} />
             <Actions lab="verificacion-cuadratura" title={`∫ ${st.qf} en [${st.qa}, ${st.qb}]`} method="Trapecio, Simpson, Gauss–Legendre, GK 7–15"
               params={{ f: st.qf, a: st.qa, b: st.qb }} plotEl={() => plotRef.current}
@@ -148,7 +149,7 @@ function SeriesHyp({ st, reset }: any) {
       </Block>
       <Block title="Lectura">
         <table className="metrics"><thead><tr><th>Función</th><th>Orden L∞</th><th>Orden L²</th><th>|c_n| ~ n^−p</th><th>Hipótesis</th></tr></thead>
-          <tbody>{rs.map((r, i) => <tr key={i}><td>{FAMILIES[i].label}</td><td>{Number.isFinite(r.orders.LinfS) ? r.orders.LinfS.toFixed(2) : '—'}</td><td>{r.orders.L2S.toFixed(2)}</td><td>{Number.isFinite(r.decay.p) ? r.decay.p.toFixed(2) : 'exp.'}</td><td>{FAMILIES[i].hyp}</td></tr>)}</tbody></table>
+          <tbody>{rs.map((r, i) => <tr key={i}><td>{FAMILIES[i].label}</td><td>{Number.isFinite(r.orders.LinfS) ? coma(r.orders.LinfS.toFixed(2)) : '—'}</td><td>{coma(r.orders.L2S.toFixed(2))}</td><td>{Number.isFinite(r.decay.p) ? coma(r.decay.p.toFixed(2)) : 'exp.'}</td><td>{FAMILIES[i].hyp}</td></tr>)}</tbody></table>
         <Md>{'Observa: (1) con saltos, el orden en $L^\\infty$ es $\\approx0$ (no hay convergencia uniforme) pero en $L^2$ es $\\approx1/2$; (2) con esquinas, $L^\\infty$ decae como $N^{-1}$; (3) la función analítica alcanza el redondeo con pocos términos; (4) para $|t|^{-1/3}$ el error $L^\\infty$ es infinito (la función no está acotada) y sólo tiene sentido $L^2$. Las cifras exactas dependen de la malla; lo que importa son las pendientes.'}</Md>
       </Block>
       {st.level === 'computacional' && <Actions lab="verificacion-series" title="Hipótesis de convergencia (4 familias)" method="c_n por GK; normas en 1601 puntos"
@@ -200,9 +201,9 @@ function Inversion({ st, set, reset }: any) {
           </Block>}
           {st.level === 'computacional' && <>
             <Metrics rows={[
-              ...r.errors.map((e: any) => ({ label: e.name, value: e.maxAbs, note: `${e.note} · ${e.ms.toFixed(1)} ms`, kind: 'error' as const })),
+              ...r.errors.map((e: any) => ({ label: e.name, value: e.maxAbs, note: `${e.note} · ${coma(e.ms.toFixed(1))} ms`, kind: 'error' as const })),
               { label: 'Referencia', value: r.refSource ?? 'ninguna (escribe la f exacta)', kind: 'info' },
-              { label: 'Polos encontrados', value: r.poles.length ? r.poles.map((p: any) => `${p.p[0].toFixed(4)}${p.p[1] >= 0 ? '+' : '−'}${Math.abs(p.p[1]).toFixed(4)}i${p.mult > 1 ? ` (×${p.mult})` : ''}`).join(', ') : '—', kind: 'info' },
+              { label: 'Polos encontrados', value: r.poles.length ? r.poles.map((p: any) => `${coma(p.p[0].toFixed(4))}${p.p[1] >= 0 ? '+' : '−'}${coma(Math.abs(p.p[1]).toFixed(4))}i${p.mult > 1 ? ` (×${p.mult})` : ''}`).join('; ') : '—', kind: 'info' },
             ]} />
             <Actions lab="verificacion-inversion" title={`L⁻¹{${st.F}}`} method="Residuos, Talbot, Stehfest, Bromwich-trapecio"
               params={{ F: st.F, exacta: st.Fexact, M: st.talbotM, N: st.stehfestN, K: st.bromK }} plotEl={() => plotRef.current}
@@ -258,7 +259,7 @@ function FFTBench({ st, reset }: any) {
       </Block>
       {st.level === 'computacional' && <>
         <table className="metrics"><thead><tr><th>N</th><th>FFT (ms)</th><th>DFT (ms)</th><th>DFT/FFT</th><th>máx |FFT − DFT|</th></tr></thead>
-          <tbody>{rows.map((q: any) => <tr key={q.n}><td>{q.n}</td><td>{q.fft.toFixed(4)}</td><td>{Number.isFinite(q.dft) ? q.dft.toFixed(2) : '—'}</td><td>{Number.isFinite(q.ratio) ? q.ratio.toFixed(0) : '—'}</td><td>{Number.isFinite(q.err) ? q.err.toExponential(1) : '—'}</td></tr>)}</tbody></table>
+          <tbody>{rows.map((q: any) => <tr key={q.n}><td>{q.n}</td><td>{coma(q.fft.toFixed(4))}</td><td>{Number.isFinite(q.dft) ? coma(q.dft.toFixed(2)) : '—'}</td><td>{Number.isFinite(q.ratio) ? q.ratio.toFixed(0) : '—'}</td><td>{Number.isFinite(q.err) ? coma(q.err.toExponential(1)) : '—'}</td></tr>)}</tbody></table>
         <Actions lab="verificacion-fft" title="FFT frente a DFT" method="Radix-2 iterativa, Bluestein, DFT directa"
           params={{ Ns: Ns.join(',') }} plotEl={() => plotRef.current} metrics={Object.fromEntries(rows.filter((q: any) => Number.isFinite(q.ratio)).map((q: any) => ['N=' + q.n, q.ratio]))}
           csv={() => ({ columns: ['N', 'fft_ms', 'dft_ms', 'max_err'], rows: rows.map((q: any) => [q.n, q.fft, q.dft, q.err]) })} onReset={reset} />

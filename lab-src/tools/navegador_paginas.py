@@ -40,9 +40,10 @@ with sync_playwright() as p:
                 pg.on('response', lambda r: r.status >= 400 and errs.append(f'{r.status} {r.url}'))
                 pg.goto(BASE + pag); pg.wait_for_timeout(1500)
                 r = pg.evaluate("""async(pagina)=>{await document.fonts.ready;
+                  const fuentes=[...document.fonts].filter(f=>f.status==='loaded'&&/STIX|Plex/.test(f.family)).length; // antes de tocar las hojas de estilo
                   dispatchEvent(new Event('beforeprint'));dispatchEvent(new Event('afterprint')); // dibuja también lo que está fuera de la vista
                   return{
-                  fuentes:[...document.fonts].filter(f=>f.status==='loaded'&&/STIX|Plex/.test(f.family)).length,
+                  fuentes,
                   fallidas:[...document.fonts].filter(f=>f.status==='error').map(f=>f.family),
                   katex:document.querySelectorAll('.katex').length, mal:document.querySelectorAll('.katex-error').length,
                   punto:pagina?[...[...document.querySelectorAll('.lab *,.katex')].filter(e=>e.matches('.katex')||!e.closest('.katex')).flatMap(e=>e.matches('.katex')?[e.querySelector('annotation')?.textContent||'']:[...e.childNodes].filter(n=>n.nodeType===3).map(n=>n.data)),...__txt].flatMap(t=>t.match(/.{0,15}\\d\\.\\d.{0,5}/g)||[]).slice(0,5):[],

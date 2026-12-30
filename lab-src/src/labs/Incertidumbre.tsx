@@ -8,6 +8,7 @@ import { Plot, theme } from '../viz/Plot';
 import { REF } from '../content/refs';
 import { compileReal } from '../core/expr';
 import { Actions, Block, Busy, Failure, LabHeader, LevelTabs, MathInput, Md, Metrics, NumField, ParamSliders, Refs, Select, Tex, Warnings, useCompute, useHashState, type Level } from '../ui/kit';
+import { coma, entero } from '../core/formato';
 
 const PRESETS: { label: string; f: string; a: number; b: number; params?: Record<string, number>; exact?: string; value?: (p: Record<string, number>) => number }[] = [
   { label: 'Gaussiana (igualdad, para todo σ)', f: 'exp(-t^2/(2*s^2))', a: -12, b: 12, params: { s: 1 }, exact: '\\tfrac12', value: () => 0.5 },
@@ -75,15 +76,15 @@ export default function Incertidumbre() {
                 <Block title="Dos cálculos independientes de σ_ω">
                   <Metrics rows={[
                     { label: '(A) $\\sigma_\\omega^2=\\int|f\'|^2/\\int|f|^2$', value: r.sigmaW_deriv, kind: 'approx', note: r.jumps.length ? 'hay saltos: ∞' : 'derivada con Richardson, partida en las esquinas' },
-                    { label: `(B) momentos de $|\\hat f|^2$ en $[-\\Omega,\\Omega]$, $\\Omega=${st.Omega}$`, value: r.sigmaW_spec, kind: 'approx', note: `energía capturada ${(100 * r.spectral[r.spectral.length - 1].captured).toFixed(5)} %` },
+                    { label: `(B) momentos de $|\\hat f|^2$ en $[-\\Omega,\\Omega]$, $\\Omega=${st.Omega}$`, value: r.sigmaW_spec, kind: 'approx', note: `energía capturada ${coma((100 * r.spectral[r.spectral.length - 1].captured).toFixed(5))} %` },
                     { label: '$|$(A) $-$ (B)$|$', value: Number.isFinite(r.sigmaW_deriv) ? Math.abs(r.sigmaW_deriv - r.sigmaW_spec) : null, kind: 'error' },
                     ...(exactVal !== null && Number.isFinite(exactVal) ? [{ label: '$|\\sigma_t\\sigma_\\omega-$ valor teórico$|$', value: Math.abs(r.productDeriv - exactVal), kind: 'error' as const }] : []),
-                    { label: 'Evaluaciones de f / tiempo', value: `${r.evals.toLocaleString('es-CO')} / ${r.ms.toFixed(0)} ms`, kind: 'info' },
+                    { label: 'Evaluaciones de f / tiempo', value: `${entero(r.evals)} / ${r.ms.toFixed(0)} ms`, kind: 'info' },
                   ]} />
                   <Plot ariaLabel="sigma omega contra Omega" height={260} data={[{ x: r.spectral.map((s: any) => s.Omega), y: r.spectral.map((s: any) => s.sigmaW), mode: 'lines+markers', line: { color: t.c1 }, name: 'σ_ω(Ω)' },
                     ...(Number.isFinite(r.sigmaW_deriv) ? [{ x: [r.spectral[0].Omega, st.Omega], y: [r.sigmaW_deriv, r.sigmaW_deriv], line: { color: t.axis, dash: 'dash' }, name: 'identidad (A)' }] : [])]}
                     layout={{ xaxis: { title: 'Ω', type: 'log' }, yaxis: { title: 'σ_ω medida en [−Ω, Ω]', type: 'log' } }} />
-                  <Md>{`Pendiente entre las dos últimas $\\Omega$: ${r.growth.toFixed(3)}. Si $\\sigma_\\omega<\\infty$, la curva se aplana; con un salto crece como $\\Omega^{1/2}$ porque $|\\hat f|^2\\sim\\omega^{-2}$.`}</Md>
+                  <Md>{`Pendiente entre las dos últimas $\\Omega$: ${coma(r.growth.toFixed(3))}. Si $\\sigma_\\omega<\\infty$, la curva se aplana; con un salto crece como $\\Omega^{1/2}$ porque $|\\hat f|^2\\sim\\omega^{-2}$.`}</Md>
                   <Actions lab="incertidumbre" title={`Incertidumbre de ${st.f}`} method="Momentos por Gauss–Kronrod; σ_ω por la identidad de la derivada y por momentos espectrales" params={{ f: st.f, a: st.a, b: st.b, Omega: st.Omega, ...params }}
                     metrics={{ sigma_t: r.sigmaT, sigma_w: r.sigmaW_deriv, producto: r.productDeriv, producto_espectral: r.productSpec, pendiente: r.growth }}
                     csv={() => ({ columns: ['Omega', 'sigma_w'], rows: r.spectral.map((s: any) => [s.Omega, s.sigmaW]) })} plotEl={() => plotRef.current} onReset={reset} />

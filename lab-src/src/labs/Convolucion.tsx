@@ -8,6 +8,7 @@ import { Plot, theme } from '../viz/Plot';
 import { REF } from '../content/refs';
 import { compileReal } from '../core/expr';
 import { Actions, Block, Busy, Failure, LabHeader, LevelTabs, MathInput, Md, Metrics, NumField, ParamSliders, Refs, Select, Slider, Tex, Warnings, useCompute, useHashState, type Level } from '../ui/kit';
+import { coma, entero } from '../core/formato';
 
 const PRESETS = [
   { label: 'rect * rect = triángulo', f: '1', g: '1', sf: [-1, 1], sg: [-1, 1], exact: '2*tri(t/2)' },
@@ -76,28 +77,28 @@ function Continua({ st, set, reset, names, params }: any) {
                 { x: s.tau, y: s.fv, name: 'f(τ)', line: { color: t.c1, width: 2 } },
                 { x: s.tau, y: s.gv, name: 'g(t₀−τ)', line: { color: t.c2, width: 2 } },
               ]} layout={{ xaxis: { title: 'τ' } }} />}
-              {s && <Md>{`El área verde es $(f*g)(t_0)=${s.value.toPrecision(8)}$ (cuadratura adaptativa, error estimado ${s.error.toExponential(1)}). Al mover $t_0$, el punto recorre la curva de abajo.`}</Md>}
+              {s && <Md>{`El área verde es $(f*g)(t_0)=${s.value.toPrecision(8)}$ (cuadratura adaptativa, error estimado ${coma(s.error.toExponential(1))}). Al mover $t_0$, el punto recorre la curva de abajo.`}</Md>}
               <Plot ariaLabel="convolución" height={290} onReady={(el) => (plotRef.current = el)} data={[
                 ...(r.exact ? [{ x: r.ts, y: r.exact, name: 'forma cerrada', line: { color: t.axis, width: 5 } }] : []),
                 { x: r.ts, y: r.quad, name: 'cuadratura adaptativa', line: { color: t.c1, width: 2 } },
-                { x: r.sampled.ts, y: r.sampled.values, name: `suma de Riemann por FFT (Δt = ${st.dt})`, line: { color: t.c2, width: 1.3, dash: 'dot' } },
+                { x: r.sampled.ts, y: r.sampled.values, name: `suma de Riemann por FFT (Δt = ${coma(st.dt)})`, line: { color: t.c2, width: 1.3, dash: 'dot' } },
                 ...(s ? [{ x: [t0], y: [s.value], mode: 'markers', marker: { color: t.c3, size: 11 }, name: '(f*g)(t₀)' }] : []),
               ]} layout={{ xaxis: { title: 't', range: [r.ts[0], r.ts[r.ts.length - 1]] } }} />
             </Block>
             <Block title="Teorema de convolución">
               <Md>{'Se calcula $\\widehat{f*g}(\\omega)$ integrando la convolución misma (cuadratura sobre cuadratura) y se compara con $\\hat f(\\omega)\\,\\hat g(\\omega)$, calculadas por separado.'}</Md>
               <div className="tablewrap"><table className="metrics"><thead><tr><th>ω</th><th>F(f*g)</th><th>F(f)·F(g)</th><th>error relativo</th></tr></thead><tbody>
-                {r.thm.map((x: any) => <tr key={x.omega}><td>{x.omega}</td><td>{x.lhsRe.toPrecision(10)} {x.lhsIm < 0 ? '−' : '+'} {Math.abs(x.lhsIm).toPrecision(10)}i</td><td>{x.rhsRe.toPrecision(10)} {x.rhsIm < 0 ? '−' : '+'} {Math.abs(x.rhsIm).toPrecision(10)}i</td><td>{x.err.toExponential(2)}</td></tr>)}
+                {r.thm.map((x: any) => <tr key={x.omega}><td>{coma(x.omega)}</td><td>{coma(x.lhsRe.toPrecision(10))} {x.lhsIm < 0 ? '−' : '+'} {coma(Math.abs(x.lhsIm).toPrecision(10))}i</td><td>{coma(x.rhsRe.toPrecision(10))} {x.rhsIm < 0 ? '−' : '+'} {coma(Math.abs(x.rhsIm).toPrecision(10))}i</td><td>{coma(x.err.toExponential(2))}</td></tr>)}
               </tbody></table></div>
             </Block>
             {st.level === 'computacional' && <Block title="Errores y costo">
               <Metrics rows={[
-                ...(r.exact ? [{ label: '$\\|$cuadratura $-$ exacta$\\|_\\infty$', value: r.errQ, kind: 'error' as const, note: `${r.evals.toLocaleString('es-CO')} evaluaciones, ${r.timing.quad.toFixed(1)} ms` },
-                  { label: '$\\|$Riemann $-$ exacta$\\|_\\infty$', value: r.errS, kind: 'error' as const, note: `${r.timing.sampled.toFixed(1)} ms. Punto medio: $O(\\Delta t^2)$ si los saltos caen en bordes de celda, $O(\\Delta t)$ si caen dentro` }] : []),
+                ...(r.exact ? [{ label: '$\\|$cuadratura $-$ exacta$\\|_\\infty$', value: r.errQ, kind: 'error' as const, note: `${entero(r.evals)} evaluaciones, ${coma(r.timing.quad.toFixed(1))} ms` },
+                  { label: '$\\|$Riemann $-$ exacta$\\|_\\infty$', value: r.errS, kind: 'error' as const, note: `${coma(r.timing.sampled.toFixed(1))} ms. Punto medio: $O(\\Delta t^2)$ si los saltos caen en bordes de celda, $O(\\Delta t)$ si caen dentro` }] : []),
                 { label: '$\\|$Riemann $-$ cuadratura$\\|_\\infty$', value: r.errSQ, kind: 'error', note: 'Reduce Δt a la mitad y mide cómo baja' },
                 { label: 'Error estimado máximo de la cuadratura', value: Math.max(...r.quadErr), kind: 'approx' },
               ]} />
-              <Actions lab="convolucion" title={`(${st.f}) * (${st.g})`} method={`Gauss–Kronrod punto a punto; Riemann por FFT con Δt = ${st.dt}`} params={{ f: st.f, g: st.g, sf: st.sf.join('..'), sg: st.sg.join('..'), dt: st.dt, ...params }}
+              <Actions lab="convolucion" title={`(${st.f}) * (${st.g})`} method={`Gauss–Kronrod punto a punto; Riemann por FFT con Δt = ${coma(st.dt)}`} params={{ f: st.f, g: st.g, sf: st.sf.join('..'), sg: st.sg.join('..'), dt: st.dt, ...params }}
                 metrics={{ errCuadratura: r.errQ, errRiemann: r.errS, errRiemannVsCuad: r.errSQ, errTeorema: Math.max(...r.thm.map((x: any) => x.err)) }}
                 csv={() => ({ columns: ['t', 'cuadratura', ...(r.exact ? ['exacta'] : [])], rows: r.ts.map((x: number, i: number) => [x, r.quad[i], ...(r.exact ? [r.exact[i]] : [])]) })} plotEl={() => plotRef.current} onReset={reset} />
             </Block>}
@@ -131,10 +132,10 @@ function Discreta({ st, set }: any) {
             <Block title="Lineal y circular">
               <Plot ariaLabel="convoluciones" height={300} data={[stem(r.lin, 'lineal x*h', t.c1), stem(r.circ, `circular de longitud ${st.L}`, t.c2, 0.15)]} layout={{ xaxis: { title: 'n', dtick: 1, range: [-0.6, n - 0.4] } }} />
               <div className="tablewrap"><table className="metrics"><thead><tr><th>n</th>{r.lin.map((_: any, i: number) => <th key={i}>{i}</th>)}</tr></thead><tbody>
-                <tr><th>lineal</th>{r.lin.map((v: number, i: number) => <td key={i}>{+v.toPrecision(10)}</td>)}</tr>
-                <tr><th>circular</th>{r.lin.map((_: any, i: number) => <td key={i}>{i < r.circ.length ? +r.circ[i].toPrecision(10) : ''}</td>)}</tr>
+                <tr><th>lineal</th>{r.lin.map((v: number, i: number) => <td key={i}>{coma(+v.toPrecision(10))}</td>)}</tr>
+                <tr><th>circular</th>{r.lin.map((_: any, i: number) => <td key={i}>{i < r.circ.length ? coma(+r.circ[i].toPrecision(10)) : ''}</td>)}</tr>
               </tbody></table></div>
-              {r.aliased && <Md>{`Cada término $n\\ge L$ de la lineal se suma al término $n-L$: la circular es la lineal **doblada módulo $L$**. Diferencia máxima entre la circular calculada con la FFT y la lineal doblada: ${r.errFold.toExponential(1)}.`}</Md>}
+              {r.aliased && <Md>{`Cada término $n\\ge L$ de la lineal se suma al término $n-L$: la circular es la lineal **doblada módulo $L$**. Diferencia máxima entre la circular calculada con la FFT y la lineal doblada: ${coma(r.errFold.toExponential(1))}.`}</Md>}
             </Block>
             {st.level === 'computacional' && <Metrics rows={[
               { label: '$\\|$FFT con relleno $-$ directa$\\|_\\infty$', value: r.errFFT, kind: 'error' },

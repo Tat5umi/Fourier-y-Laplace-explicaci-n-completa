@@ -1,5 +1,6 @@
 import { Component, lazy, Suspense, useEffect, useState, type ComponentType, type ReactNode } from 'react';
 import { Busy } from './ui/kit';
+import { Impresion, useImpresion } from './ui/impresion';
 import Inicio from './labs/Inicio';
 
 const ROUTES: Record<string, { title: string; C: ComponentType; hidden?: boolean }> = {
@@ -43,8 +44,9 @@ export default function App() {
   const cur = ROUTES[r] ?? ROUTES[''];
   useEffect(() => { document.title = `${cur.title} · Laboratorio de Fourier y Laplace`; }, [cur]);
   const C = cur.C;
+  const imprimiendo = useImpresion();
   return (
-    <>
+    <Impresion.Provider value={imprimiendo}>
       <div className="topbar"><div className="in">
         <a className="brand" href="../index.html" aria-label="Volver al sitio"><Logo /><span>Fourier y Laplace</span></a>
         <nav className="nav" aria-label="Laboratorios">
@@ -56,6 +58,6 @@ export default function App() {
         <Guard key={r + ':' + nav}><Suspense fallback={<Busy label="Cargando el laboratorio…" />}><C /></Suspense></Guard>
       </main>
       <footer className="lab-foot"><p>Juan Pablo Vega Ruiz · Ingeniería Matemática, Universidad EAFIT. Cálculo local en el navegador; ningún dato sale de tu dispositivo. <a href="https://github.com/Tat5umi/Fourier-y-Laplace-explicaci-n-completa">Código</a></p></footer>
-    </>
+    </Impresion.Provider>
   );
 }

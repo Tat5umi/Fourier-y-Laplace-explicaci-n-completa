@@ -8,6 +8,7 @@
  * f₀ en una casilla da |X[k]| = A·Σw/2, de ahí la corrección de amplitud 2|X|/Σw.
  */
 import { fft, nextPow2 } from '../numeric/fft';
+import { coma } from '../core/formato';
 
 export type Win = 'rect' | 'hann' | 'hamming' | 'blackman' | 'flattop';
 export const WINDOWS: { value: Win; label: string }[] = [
@@ -178,7 +179,7 @@ export function synth(name: string, fs: number, dur: number): Synthetic {
   if (N < 64) throw new Error('Se necesitan al menos 64 muestras: aumenta fs o la duración.');
   const x = new Float32Array(N), T = (n: number) => n / fs, tone = (f: number, A: number, ph = 0) => { for (let n = 0; n < N; n++) x[n] += A * Math.cos(2 * Math.PI * f * T(n) + ph); };
   const df = 1 / dur, nyq = fs / 2;
-  const need = (f: number) => { if (f >= nyq) throw new Error(`Este experimento usa ${f.toFixed(0)} Hz y fs/2 = ${nyq} Hz: aumenta fs.`); };
+  const need = (f: number) => { if (f >= nyq) throw new Error(`Este experimento usa ${f.toFixed(0)} Hz y fs/2 = ${coma(nyq)} Hz: aumenta fs.`); };
   switch (name) {
     case 'fuga': {
       const f1 = Math.round(0.125 * fs * dur) / dur + 0.5 * df, f2 = f1 + 10 * df; need(f2);
@@ -188,7 +189,7 @@ export function synth(name: string, fs: number, dur: number): Synthetic {
     case 'cercanos': {
       const f1 = Math.round(0.125 * fs * dur) / dur, f2 = f1 + 1.2 * df; need(f2);
       tone(f1, 1); tone(f2, 1, 0.7);
-      return { x, fs, truth: [{ f: f1, amp: 1, label: 'tono 1' }, { f: f2, amp: 1, label: 'tono 2 (a 1,2 casillas)' }], note: `Separación ${(1.2 * df).toPrecision(3)} Hz = 1,2/T. Sin relleno, las casillas están a 1/T y ninguna ventana muestra dos picos. Con relleno ×8, la rectangular, Hann y Hamming los separan; Blackman y flat-top no, porque su lóbulo principal es más ancho que la separación. El relleno revela lo que la ventana ya resolvía; no puede resolver lo que ella funde.` };
+      return { x, fs, truth: [{ f: f1, amp: 1, label: 'tono 1' }, { f: f2, amp: 1, label: 'tono 2 (a 1,2 casillas)' }], note: `Separación ${coma((1.2 * df).toPrecision(3))} Hz = 1,2/T. Sin relleno, las casillas están a 1/T y ninguna ventana muestra dos picos. Con relleno ×8, la rectangular, Hann y Hamming los separan; Blackman y flat-top no, porque su lóbulo principal es más ancho que la separación. El relleno revela lo que la ventana ya resolvía; no puede resolver lo que ella funde.` };
     }
     case 'am': {
       const fc = Math.min(1000, 0.2 * fs), fm = fc / 25; need(fc + fm);
@@ -203,12 +204,12 @@ export function synth(name: string, fs: number, dur: number): Synthetic {
     case 'alias': {
       const f0 = 0.85 * fs, fa = aliasOf(f0, fs);
       tone(f0, 1); tone(0.1 * fs, 0.5);
-      return { x, fs, truth: [{ f: 0.1 * fs, amp: 0.5, label: 'tono legítimo' }, { f: fa, amp: 1, label: `alias del tono de ${f0.toFixed(0)} Hz` }], note: `Se muestreó cos(2π·${f0.toFixed(0)}·t) con fs = ${fs}: como ${f0.toFixed(0)} > fs/2, las muestras son idénticas a las de un tono de |f − fs| = ${fa.toFixed(0)} Hz. Después del muestreo no hay forma de distinguirlos.` };
+      return { x, fs, truth: [{ f: 0.1 * fs, amp: 0.5, label: 'tono legítimo' }, { f: fa, amp: 1, label: `alias del tono de ${f0.toFixed(0)} Hz` }], note: `Se muestreó cos(2π·${f0.toFixed(0)}·t) con fs = ${coma(fs)}: como ${f0.toFixed(0)} > fs/2, las muestras son idénticas a las de un tono de |f − fs| = ${fa.toFixed(0)} Hz. Después del muestreo no hay forma de distinguirlos.` };
     }
     case 'chirp': {
       const fa = 100, fb = Math.min(3000, 0.45 * fs), k = (fb - fa) / dur;
       for (let n = 0; n < N; n++) { const t = T(n); x[n] = Math.cos(2 * Math.PI * (fa * t + 0.5 * k * t * t)); }
-      return { x, fs, truth: [], note: `Frecuencia instantánea f(t) = ${fa} + ${k.toFixed(0)}·t Hz. El espectro global no dice cuándo suena cada frecuencia; el espectrograma sí.` };
+      return { x, fs, truth: [], note: `Frecuencia instantánea f(t) = ${coma(fa)} + ${k.toFixed(0)}·t Hz. El espectro global no dice cuándo suena cada frecuencia; el espectrograma sí.` };
     }
     case 'notas': {
       const fr = [261.63, 329.63, 392.0], seg = dur / 4; need(3 * 392);

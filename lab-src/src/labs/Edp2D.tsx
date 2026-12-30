@@ -6,6 +6,7 @@ import { useMemo } from 'react';
 import { Plot, theme } from '../viz/Plot';
 import { Block, Md, Select, Tex } from '../ui/kit';
 import { sine2Coeffs, exact2D, heat2D, wave2D, heatAmp2D, maxDiff, waveEnergy2D, femPoisson2D, FEM_PROBLEMS, PDE2D_DATA, type Grid } from '../core/edp2d';
+import { coma } from '../core/formato';
 
 const HEAT = [[0, '#0e1726'], [0.25, '#1f4e8c'], [0.5, '#2e7d5b'], [0.75, '#f3c26b'], [1, '#c0392b']];
 const DIV = [[0, '#1f4e8c'], [0.5, '#f5f7fa'], [1, '#c0392b']];
@@ -43,7 +44,7 @@ export function Edp2DTime({ st, set }: any) {
         </Block>
       </aside>
       <div className="results-panel">
-        <Block title={`Esquema en t = ${run.t.toFixed(4)} (${run.steps} pasos)`}>{heat(run.u.map((r) => r.map((v) => (Number.isFinite(v) ? Math.max(-1e3, Math.min(1e3, v)) : 0))), st.p2N, 'esquema', kind === 'calor' ? HEAT : DIV, kind === 'ondas')}</Block>
+        <Block title={`Esquema en t = ${coma(run.t.toFixed(4))} (${run.steps} pasos)`}>{heat(run.u.map((r) => r.map((v) => (Number.isFinite(v) ? Math.max(-1e3, Math.min(1e3, v)) : 0))), st.p2N, 'esquema', kind === 'calor' ? HEAT : DIV, kind === 'ondas')}</Block>
         <Block title="Serie doble de senos (30 × 30 modos)">{heat(ex, st.p2N, 'exacta', kind === 'calor' ? HEAT : DIV, kind === 'ondas')}</Block>
         <Block title="Medidas">
           <Md>{`Error $\\max|u_{\\rm num}-u|=${blown ? '\\text{explosión}' : sci(err)}$. ${kind === 'calor' ? `Factor del peor modo $1-8s=${heatAmp2D(st.p2s).toFixed(3)}$ (${stable ? 'estable' : 'inestable: $|\\xi|>1$'}).` : `CFL: $\\nu\\sqrt2=${(st.p2nu * Math.SQRT2).toFixed(3)}$ (${stable ? 'estable' : 'inestable'}). Energía exacta (constante): $${waveEnergy2D(b).toFixed(4)}$.`}`}</Md>
@@ -64,7 +65,7 @@ export function Fem2D({ st, set }: any) {
   const study = useMemo(() => Ns.map((N) => femPoisson2D(P, N)), [P]);
   const t = theme();
   const errGrid = r.grid.map((row, i) => row.map((v, j) => v - P.u(i / st.femN, j / st.femN)));
-  const ord = (a: number, b: number) => Math.log2(a / b).toFixed(2);
+  const ord = (a: number, b: number) => coma(Math.log2(a / b).toFixed(2));
   return (
     <div className="lab-grid">
       <aside className="controls-panel">

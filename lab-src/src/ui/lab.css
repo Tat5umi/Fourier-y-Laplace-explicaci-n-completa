@@ -371,3 +371,24 @@ table.books td{vertical-align:top}
 .btn-lean{display:inline-block;margin:6px 0 2px;padding:6px 10px;border:1px solid var(--accent);border-radius:6px;text-decoration:none;font:500 .82rem/1.2 var(--sans)}
 .formal-table{width:100%;border-collapse:collapse;font:400 .84rem/1.45 var(--sans)}
 .formal-table td,.formal-table th{border-bottom:1px solid var(--line);padding:5px 6px;text-align:left;vertical-align:top}
+
+/* Impresión. «imprimiendo» lo pone ui/impresion.ts antes de repartir en hojas: las gráficas toman ese ancho. */
+.imprimiendo .lab-main{width:690px;max-width:none;padding:0}
+.imprimiendo :is(.lab-grid,.unit-grid,.nb-grid,.ruta-grid,.widget .row2){grid-template-columns:minmax(0,1fr)}
+@media print{
+  body{font-size:10.5pt;line-height:1.5;background:none;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+  .imprimiendo .lab-main{width:auto;overflow:visible}
+  .topbar,.lab-foot,.levels,.unit-toc,.studytools,.actions,.exam-bar button,.nb-bar,.run-actions,.scrub>button,.mv,.order-btns,.diag,.thmcard .seg,.seg button:not(.on),.strategy-box,.busy,.modebar-container,input[type=range],button.link,button.primary,.selfeval>button,details:not([open]){display:none!important}
+  .labhead{padding-top:0}
+  .labhead h1{font-size:22pt} .unit-body h2{font-size:15pt}
+  .unit-body,.theory,.empty,.honest{max-width:none}
+  h1,h2,h3,h4,summary,.block>h3,.defcard header,.thmcard header,.cexcard header,.excard header,thead{break-after:avoid}
+  p,li{orphans:3;widows:3}
+  .defcard,.hyp,.verdict,.model,.note-box,.plot-box,.katex-display,.labcard,.goals>div,tr,figure,img{break-inside:avoid}
+  .defcard,.thmcard,.excard,.cexcard,.tablewrap,.preview,.result-tex,.tex-display,.katex-display,.mapwrap{overflow:visible}
+  .controls-panel,.ruta-side{position:static;max-height:none;overflow:visible}
+  .controls-panel{columns:2;column-gap:20px} .controls-panel .block,.controls-panel label,.mathinput{break-inside:avoid}
+  .widget table.metrics td{white-space:normal}
+  .depmap{min-width:0}
+  a{color:inherit;text-decoration-color:var(--rule)}
+}

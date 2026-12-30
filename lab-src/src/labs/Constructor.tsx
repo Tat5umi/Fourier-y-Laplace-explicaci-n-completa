@@ -11,6 +11,7 @@ import {
   Actions, Block, Busy, Failure, LabHeader, LevelTabs, MathInput, Md, Metrics, NumField, ParamSliders, Refs, Select, Tex, Warnings,
   useCompute, useHashState, type Level,
 } from '../ui/kit';
+import { coma } from '../core/formato';
 
 type Mode = 'fourier' | 'serie' | 'laplace';
 const PRESETS: { label: string; f: string; mode?: Mode; params?: Record<string, number>; note: string }[] = [
@@ -139,9 +140,9 @@ function FourierView({ st, params, onReset }: { st: typeof DEF; params: Record<s
             { label: '$\\sigma_t$', value: r.dispersions.sigmaT }, { label: '$\\sigma_\\omega$', value: r.dispersions.sigmaW },
             { label: '$\\sigma_t\\,\\sigma_\\omega$ (Heisenberg exige $\\ge 1/2$)', value: r.dispersions.product, kind: r.dispersions.product < 0.5 - 1e-6 ? 'error' : 'info', note: r.dispersions.product < 0.5 - 1e-6 ? 'menor que 1/2: el truncamiento en $\\Omega$ o en $[t_0,t_1]$ invalida la medición' : undefined },
             { label: 'Error estimado de la cuadratura', value: r.quadError, kind: 'error', note: `${r.quadEvals} evaluaciones de f · ${r.quadConverged ? 'convergió' : 'NO convergió'}` },
-            { label: 'Máx. $|F_{\\rm FFT}-F_{\\rm cuad}|$ en $|\\omega|\\le\\Omega$', value: r.fftErr, kind: 'error', note: `Nyquist $\\pi/\\Delta t$ = ${r.fft.nyquist.toFixed(2)}, resolución $\\Delta\\omega$ = ${r.fft.dOmega.toExponential(2)}` },
+            { label: 'Máx. $|F_{\\rm FFT}-F_{\\rm cuad}|$ en $|\\omega|\\le\\Omega$', value: r.fftErr, kind: 'error', note: `Nyquist $\\pi/\\Delta t$ = ${coma(r.fft.nyquist.toFixed(2))}, resolución $\\Delta\\omega$ = ${coma(r.fft.dOmega.toExponential(2))}` },
             { label: 'Error de reconstrucción $\\|f-f_\\Omega\\|_\\infty$ (lejos de saltos)', value: r.recon.err.Linf, kind: 'error' },
-            { label: 'Tiempos', value: `${r.timings.quad.toFixed(0)} ms cuadratura · ${r.timings.fft.toFixed(1)} ms FFT`, kind: 'info' },
+            { label: 'Tiempos', value: `${r.timings.quad.toFixed(0)} ms cuadratura · ${coma(r.timings.fft.toFixed(1))} ms FFT`, kind: 'info' },
           ]} />
         </Block>
         <Block title="Método">
@@ -210,7 +211,7 @@ function SeriesView({ st, params, onReset }: { st: typeof DEF; params: Record<st
         <Block title="Coeficientes: |c_n| en escala logarítmica">
           <Plot ariaLabel="coeficientes" height={260} data={[
             { x: n.slice(1), y: r.mags.slice(1), mode: 'markers', name: '|c_n|', marker: { color: t.c4, size: 5 } },
-            ...(Number.isFinite(r.decay.p) ? [{ x: n.slice(1), y: n.slice(1).map((k: number) => r.decay.C * k ** -r.decay.p), name: `ajuste C·n^(−${r.decay.p.toFixed(2)})`, line: { color: t.c2, dash: 'dot' } }] : []),
+            ...(Number.isFinite(r.decay.p) ? [{ x: n.slice(1), y: n.slice(1).map((k: number) => r.decay.C * k ** -r.decay.p), name: `ajuste C·n^(−${coma(r.decay.p.toFixed(2))})`, line: { color: t.c2, dash: 'dot' } }] : []),
           ]} layout={{ xaxis: { title: 'n', type: 'log' }, yaxis: { type: 'log', exponentformat: 'power' } }} />
           <Md>{`Decaimiento medido: $|c_n|\\approx C\\,n^{-${Number.isFinite(r.decay.p) ? r.decay.p.toFixed(2) : '?'}}$. Un salto da exponente 1; una esquina, 2; cada derivada continua adicional suma 1; una función analítica decae exponencialmente (la recta se curva hacia abajo).`}</Md>
         </Block>
@@ -230,7 +231,7 @@ function SeriesView({ st, params, onReset }: { st: typeof DEF; params: Record<st
             { label: 'Orden de Fejér en $L^2$', value: r.orders.L2F, note: 'Fejér converge más lento en $L^2$ pero sin sobreimpulso' },
             ...r.gibbs.map((g: any) => ({ label: `Sobreimpulso de Gibbs en $t=${g.x0.toFixed(4)}$`, value: g.overshoot, kind: 'approx' as const, note: 'límite teórico $\\frac1\\pi\\mathrm{Si}(\\pi)-\\frac12\\approx0.08949$ del salto' })),
             { label: 'Energía $\\frac1{2L}\\int_{-L}^{L}|f|^2$', value: r.energy },
-            { label: `Parseval: $\\sum_{|n|\\le${st.N}}|c_n|^2$`, value: r.parseval[st.N], note: `falta ${(r.energy - r.parseval[st.N]).toExponential(2)} (desigualdad de Bessel: nunca negativo salvo redondeo)` },
+            { label: `Parseval: $\\sum_{|n|\\le${st.N}}|c_n|^2$`, value: r.parseval[st.N], note: `falta ${coma((r.energy - r.parseval[st.N]).toExponential(2))} (desigualdad de Bessel: nunca negativo salvo redondeo)` },
             { label: 'Error estimado en los coeficientes', value: r.coefError, kind: 'error' },
           ]} />
         </Block>
@@ -302,8 +303,8 @@ function LaplaceView({ st, params, onReset }: { st: typeof DEF; params: Record<s
       </Block>}
       <Block title="¿Converge la integral? Integrales truncadas">
         <Plot ariaLabel="truncadas" height={260} data={[
-          { x: r.truncated.Ts, y: r.truncated.below, name: `σ = ${r.truncated.sBelow.toFixed(2)} (debajo de σ_c)`, line: { color: t.c2 } },
-          { x: r.truncated.Ts, y: r.truncated.above, name: `σ = ${r.truncated.sAbove.toFixed(2)} (encima)`, line: { color: t.c1 } },
+          { x: r.truncated.Ts, y: r.truncated.below, name: `σ = ${coma(r.truncated.sBelow.toFixed(2))} (debajo de σ_c)`, line: { color: t.c2 } },
+          { x: r.truncated.Ts, y: r.truncated.above, name: `σ = ${coma(r.truncated.sAbove.toFixed(2))} (encima)`, line: { color: t.c1 } },
         ]} layout={{ xaxis: { title: 'T' }, yaxis: { title: '∫₀ᵀ f e^{−σt} dt' } }} />
         <Md>{'Encima de la abscisa la integral truncada se estabiliza (converge); debajo, crece o oscila sin límite.'}</Md>
       </Block>

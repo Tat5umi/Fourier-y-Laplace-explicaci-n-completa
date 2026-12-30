@@ -5,13 +5,14 @@
 import { useEffect, useMemo, useState } from 'react';
 import { deleteInvestigation, deleteRun, download, exportAll, importAll, listInvestigations, listRuns, saveInvestigation, toCSV, uid, type Investigation, type Run } from '../storage/notebook';
 import { Block, LabHeader, Md } from '../ui/kit';
+import { coma } from '../core/formato';
 
 const LAB_NAMES: Record<string, string> = {
   'constructor-fourier': 'Constructor · Fourier', 'constructor-serie': 'Constructor · Serie', 'constructor-laplace': 'Constructor · Laplace',
   'verificacion-cuadratura': 'Verificación · Cuadratura', 'verificacion-series': 'Verificación · Series', 'verificacion-inversion': 'Verificación · Inversión', 'verificacion-fft': 'Verificación · FFT',
   'plano-complejo': 'Plano complejo', 'sistemas-edo': 'Sistemas dinámicos',
 };
-const fmt = (v: unknown) => typeof v === 'number' ? (Number.isFinite(v) ? (Math.abs(v) < 1e-3 && v !== 0 ? v.toExponential(3) : Number(v.toPrecision(6)).toString()) : '—') : v === null || v === undefined ? '—' : String(v);
+const fmt = (v: unknown) => typeof v === 'number' ? (Number.isFinite(v) ? coma(Math.abs(v) < 1e-3 && v !== 0 ? v.toExponential(3) : Number(v.toPrecision(6))) : '—') : v === null || v === undefined ? '—' : String(v);
 const date = (t: number) => new Date(t).toLocaleString('es-CO', { dateStyle: 'medium', timeStyle: 'short' });
 
 export default function Cuaderno() {

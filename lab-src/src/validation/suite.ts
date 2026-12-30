@@ -20,6 +20,7 @@ import { convDirect, convFFT, convCircular, convContinuous } from '../transforms
 import { uncertainty } from '../transforms/uncertainty';
 import { parseSignalCSV } from '../core/csv';
 import { heatSolve, heatExactFactory, waveSolve, waveExactFactory, waveDispersion, laplaceSolve, laplaceExactFactory } from '../transforms/pde';
+import { coma } from '../core/formato';
 
 export interface TestOutcome { value: number; expected: number; error: number; tol: number; pass: boolean; detail?: string }
 export interface TestCase { id: string; group: string; name: string; method: string; run: () => TestOutcome; symbolic?: boolean }
@@ -40,7 +41,7 @@ export const SUITE: TestCase[] = [
       for (let i = 0; i < 200; i++) { const t = 10 * r(); m = Math.max(m, Math.abs(c.f(t) - referenceEval(src, { t }))); }
       return res(m, 0, 1e-12);
     } },
-  { id: 'expr-2', group: 'Expresiones', name: 'Un símbolo desconocido produce un error explícito', method: 'Compilar "foo(t)"',
+  { id: 'expr-2', group: 'Expresiones', name: 'Un símbolo desconocido produce un error explícito', method: 'Compilar «foo(t)»',
     run: () => { try { compileReal('foo(t)'); return res(1, 0, 0, 'No lanzó error'); } catch (e) { return res(e instanceof ExprError ? 0 : 1, 0, 0); } } },
   { id: 'expr-3', group: 'Expresiones', name: 'Evaluación compleja: e^{iπ} = −1', method: 'compileComplex',
     run: () => { const c = compileComplex('exp(i*s)'); const v = c.f([Math.PI, 0]); return res(Math.hypot(v[0] + 1, v[1]), 0, 1e-15); } },
@@ -48,9 +49,9 @@ export const SUITE: TestCase[] = [
   // ---------- Funciones especiales ----------
   { id: 'sp-1', group: 'Funciones especiales', name: 'Γ(1/2) = √π', method: 'Lanczos', run: () => res(gamma(0.5), Math.sqrt(Math.PI), 1e-14, undefined, true) },
   { id: 'sp-2', group: 'Funciones especiales', name: 'Γ(6) = 120', method: 'Lanczos', run: () => res(gamma(6), 120, 1e-13, undefined, true) },
-  { id: 'sp-3', group: 'Funciones especiales', name: 'erf(1) = 0.8427007929497149', method: 'Serie de Taylor', run: () => res(erf(1), 0.8427007929497149, 1e-14) },
-  { id: 'sp-4', group: 'Funciones especiales', name: 'erfc(3) = 2.209049699858544e−5', method: 'Fracción continua', run: () => res(erfc(3), 2.209049699858544e-5, 1e-12, undefined, true) },
-  { id: 'sp-5', group: 'Funciones especiales', name: 'J₀(2.404825557695773) = 0 (primer cero)', method: 'Integral de Bessel + trapecio', run: () => res(besselJ(0, 2.404825557695773), 0, 1e-14) },
+  { id: 'sp-3', group: 'Funciones especiales', name: 'erf(1) = 0,8427007929497149', method: 'Serie de Taylor', run: () => res(erf(1), 0.8427007929497149, 1e-14) },
+  { id: 'sp-4', group: 'Funciones especiales', name: 'erfc(3) = 2,209049699858544e−5', method: 'Fracción continua', run: () => res(erfc(3), 2.209049699858544e-5, 1e-12, undefined, true) },
+  { id: 'sp-5', group: 'Funciones especiales', name: 'J₀(2,404825557695773) = 0 (primer cero)', method: 'Integral de Bessel + trapecio', run: () => res(besselJ(0, 2.404825557695773), 0, 1e-14) },
 
   // ---------- FFT ----------
   { id: 'fft-1', group: 'FFT', name: 'FFT = DFT directa (N = 256)', method: 'Radix-2',
@@ -80,14 +81,14 @@ export const SUITE: TestCase[] = [
     run: () => { const c = seriesCoefficients((t) => Math.sign(t), Math.PI, 3, [0]); return res(-2 * c.cIm[1], 4 / Math.PI, 1e-12); } },
   { id: 'fs-2', group: 'Series de Fourier', name: 'Onda cuadrada: b₂ = 0', method: 'c_n por GK',
     run: () => { const c = seriesCoefficients((t) => Math.sign(t), Math.PI, 3, [0]); return res(-2 * c.cIm[2], 0, 1e-12); } },
-  { id: 'fs-3', group: 'Series de Fourier', name: 'Gibbs: sobreimpulso de S₄₀₀ ≈ 0.0895 del salto', method: 'Máximo de S_N junto al salto',
+  { id: 'fs-3', group: 'Series de Fourier', name: 'Gibbs: sobreimpulso de S₄₀₀ ≈ 0,0895 del salto', method: 'Máximo de S_N junto al salto',
     run: () => { const f = (t: number) => Math.sign(t); const c = seriesCoefficients(f, Math.PI, 400, [0]); return res(gibbsOvershoot(f, c, 0, 400), 0.08948987223608362, 2e-4); } },
   { id: 'fs-4', group: 'Series de Fourier', name: 'Parseval: Σ|c_n|² → (1/2L)∫|f|² para f = t', method: 'Cola analítica añadida',
     run: () => { const L = Math.PI, N = 200, c = seriesCoefficients((t) => t, L, N); let s = c.cRe[0] ** 2; for (let n = 1; n <= N; n++) s += 2 * (c.cRe[n] ** 2 + c.cIm[n] ** 2);
       // cola exacta Σ_{n>N} 2/n² por Euler–Maclaurin (error ≈ 1/(42N⁷))
       const tail = 2 * (1 / N - 1 / (2 * N * N) + 1 / (6 * N ** 3) - 1 / (30 * N ** 5)); return res(s + tail, (L * L) / 3, 1e-9); } },
   { id: 'fs-5', group: 'Series de Fourier', name: 'Fejér no sobrepasa: max σ_N(sgn) ≤ 1', method: 'Medias de Cesàro',
-    run: () => { const c = seriesCoefficients((t) => Math.sign(t), Math.PI, 100, [0]); let m = -Infinity; for (const t of linspace(-Math.PI, Math.PI, 4001)) m = Math.max(m, partialSum(c, t, 100, true)); return res(Math.max(0, m - 1), 0, 1e-12, `max σ₁₀₀ = ${m.toFixed(6)}`); } },
+    run: () => { const c = seriesCoefficients((t) => Math.sign(t), Math.PI, 100, [0]); let m = -Infinity; for (const t of linspace(-Math.PI, Math.PI, 4001)) m = Math.max(m, partialSum(c, t, 100, true)); return res(Math.max(0, m - 1), 0, 1e-12, `max σ₁₀₀ = ${coma(m.toFixed(6))}`); } },
 
   // ---------- Transformada de Fourier ----------
   { id: 'ft-1', group: 'Transformada de Fourier', name: 'F{e^{−t²/2}}(ω) = √(2π) e^{−ω²/2}', method: 'GK en [−12, 12]',
@@ -120,13 +121,13 @@ export const SUITE: TestCase[] = [
     run: () => res(growthRate((t) => Math.exp(2 * t) * Math.cos(5 * t), 30).sigma, 2, 0.05) },
 
   // ---------- Inversión ----------
-  { id: 'il-1', group: 'Inversión de Laplace', name: 'Talbot: L⁻¹{1/(s+1)²}(t) = t e^{−t}', method: 'Talbot fijo, M = 32, t ∈ [0.5, 8]',
+  { id: 'il-1', group: 'Inversión de Laplace', name: 'Talbot: L⁻¹{1/(s+1)²}(t) = t e^{−t}', method: 'Talbot fijo, M = 32, t ∈ [0,5; 8]',
     run: () => { const F = (s: Cx): Cx => { const d: Cx = [(s[0] + 1) ** 2 - s[1] ** 2, 2 * (s[0] + 1) * s[1]]; const m = d[0] ** 2 + d[1] ** 2; return [d[0] / m, -d[1] / m]; };
       const ts = linspace(0.5, 8, 16); return res(Math.max(...ts.map((t) => Math.abs(talbot(F, t, 32) - t * Math.exp(-t)))), 0, 1e-9); } },
   { id: 'il-2', group: 'Inversión de Laplace', name: 'Stehfest: L⁻¹{1/(s+1)} = e^{−t}', method: 'Gaver–Stehfest, N = 16',
     run: () => { const F = (s: Cx): Cx => [1 / (s[0] + 1), 0]; const ts = linspace(0.5, 5, 10); return res(Math.max(...ts.map((t) => Math.abs(stehfest(F, t, 16) - Math.exp(-t)))), 0, 1e-4); } },
   { id: 'il-3', group: 'Inversión de Laplace', name: 'Stehfest falla con funciones oscilantes (esperado)', method: 'L⁻¹{1/(s²+1)} = sen t en t = 10',
-    run: () => { const F = (s: Cx): Cx => [1 / (s[0] * s[0] + 1), 0]; const e = Math.abs(stehfest(F, 10, 16) - Math.sin(10)); return res(e > 0.05 ? 1 : 0, 1, 0, `Error de Stehfest: ${e.toExponential(2)} (debe ser grande: el método no sirve aquí)`); } },
+    run: () => { const F = (s: Cx): Cx => [1 / (s[0] * s[0] + 1), 0]; const e = Math.abs(stehfest(F, 10, 16) - Math.sin(10)); return res(e > 0.05 ? 1 : 0, 1, 0, `Error de Stehfest: ${coma(e.toExponential(2))} (debe ser grande: el método no sirve aquí)`); } },
   { id: 'il-4', group: 'Inversión de Laplace', name: 'Residuos: L⁻¹{(s+3)/(s²+2s+5)} = e^{−t}(cos 2t + sen 2t)', method: 'Integral de contorno alrededor de cada polo',
     run: () => { const F = compileComplex('(s+3)/(s^2+2*s+5)').f; const P = polesOf([1, 2, 5]); const ts = linspace(0, 6, 13);
       return res(Math.max(...ts.map((t) => Math.abs(inverseByResidues((s) => F(s), P, t) - Math.exp(-t) * (Math.cos(2 * t) + Math.sin(2 * t))))), 0, 1e-11); } },
@@ -137,7 +138,7 @@ export const SUITE: TestCase[] = [
     run: () => res(bromwichFourier((s) => { const d = (s[0] + 1) ** 2 + s[1] ** 2; return [(s[0] + 1) / d, -s[1] / d]; }, 1, { gamma: 1, T: 8, K: 20000 }), Math.exp(-1), 2e-3, 'Converge lento: es el método más simple, por eso se compara') },
 
   // ---------- EDO ----------
-  { id: 'ode-1', group: 'EDO', name: 'RK4: y″ + y = 0, y(0)=1 → cos(10)', method: 'Paso h = 0.01',
+  { id: 'ode-1', group: 'EDO', name: 'RK4: y″ + y = 0, y(0)=1 → cos(10)', method: 'Paso h = 0,01',
     run: () => { const r = rk4((t, y) => [y[1], -y[0]], [1, 0], 0, 10, 1000); return res(r.y[1000][0], Math.cos(10), 1e-8); } },
   { id: 'ode-2', group: 'EDO', name: 'Orden de RK4 ≈ 4', method: 'Ajuste log-log',
     run: () => { const Ns = [20, 40, 80, 160]; const e = Ns.map((n) => Math.abs(rk4((t, y) => [-y[0]], [1], 0, 2, n).y[n][0] - Math.exp(-2))); return res(convergenceOrder(Ns, e).p, 4, 0.1); } },
@@ -201,7 +202,7 @@ export const SUITE: TestCase[] = [
   { id: 'unc-3', group: 'Incertidumbre', name: 'e^{−|t|}: σ_t σ_ω = 1/√2 (con una esquina en 0)', method: 'Derivada unilateral a cada lado de la esquina',
     run: () => res(uncertainty((t) => Math.exp(-Math.abs(t)), -40, 40, 40).productDeriv, Math.SQRT1_2, 1e-7) },
   { id: 'unc-4', group: 'Incertidumbre', name: 'Rectángulo: σ_ω = ∞, crece como Ω^{1/2}', method: 'Pendiente log-log de σ_ω(Ω)',
-    run: () => { const r = uncertainty((t) => (Math.abs(t) < 1 ? 1 : 0), -2, 2, 60); return res(r.growth, 0.5, 0.05, `Identidad de la derivada: ${r.productDeriv} (hay saltos)`); } },
+    run: () => { const r = uncertainty((t) => (Math.abs(t) < 1 ? 1 : 0), -2, 2, 60); return res(r.growth, 0.5, 0.05, `Identidad de la derivada: ${coma(r.productDeriv)} (hay saltos)`); } },
   // ---------- EDP ----------
   { id: 'pde-1', group: 'EDP', name: 'Calor, FTCS con r fijo: orden 2 en Δx', method: 'N = 20…160, r = 0,4, contra la serie exacta',
     run: () => { const f = (x: number) => Math.sin(Math.PI * x) + 0.5 * Math.sin(3 * Math.PI * x), o = { alpha: 1, L: 1, T: 0.1, bc: 'dirichlet' as const }, ex = heatExactFactory(f, o), Ns = [20, 40, 80, 160];
@@ -217,7 +218,7 @@ export const SUITE: TestCase[] = [
       const a = heatSolve(f, { ...o, r: 0.48, scheme: 'ftcs' }), b = heatSolve(f, { ...o, r: 0.52, scheme: 'ftcs' }); return res(a.blewUp < 0 && b.blewUp > 0 ? 0 : 1, 0, 0, 'Esta prueba exige que la inestabilidad ocurra'); } },
   { id: 'pde-5', group: 'EDP', name: 'Crank–Nicolson con r = 50 crea oscilaciones; BTCS no', method: 'Variación total con dato escalón',
     run: () => { const f = (x: number) => (x > 0.3 && x < 0.6 ? 1 : 0), o = { alpha: 1, L: 1, T: 0.05, N: 100, r: 50, bc: 'dirichlet' as const };
-      const cn = heatSolve(f, { ...o, scheme: 'cn' }), bt = heatSolve(f, { ...o, scheme: 'btcs' }); return res(cn.tvMax > 1.5 && bt.tvMax <= 1 + 1e-9 ? 0 : 1, 0, 0, `TV máx: CN ${cn.tvMax.toFixed(2)}, BTCS ${bt.tvMax.toFixed(4)}`); } },
+      const cn = heatSolve(f, { ...o, scheme: 'cn' }), bt = heatSolve(f, { ...o, scheme: 'btcs' }); return res(cn.tvMax > 1.5 && bt.tvMax <= 1 + 1e-9 ? 0 : 1, 0, 0, `TV máx: CN ${coma(cn.tvMax.toFixed(2))}, BTCS ${coma(bt.tvMax.toFixed(4))}`); } },
   { id: 'pde-6', group: 'EDP', name: 'Calor con Neumann: el promedio se conserva', method: 'FTCS con nodos fantasma; suma trapezoidal',
     run: () => { const f = (x: number) => x * x, s = heatSolve(f, { alpha: 1, L: 1, T: 0.2, N: 64, r: 0.4, scheme: 'ftcs', bc: 'neumann' }); const m = (u: number[]) => (u.reduce((a, b) => a + b, 0) - 0.5 * (u[0] + u[u.length - 1])) / 64; return res(m(s.u), m(s.snapU[0]), 1e-13); } },
   { id: 'pde-7', group: 'EDP', name: 'Ondas, salto de rana con ν = 1: exacto en la malla', method: 'Cuerda pulsada contra d\'Alembert',
@@ -241,7 +242,7 @@ export const SUITE: TestCase[] = [
 export async function symbolicCases(): Promise<TestCase[]> {
   const { laplaceSym, iltSym, rationalCoefficients } = await import('../symbolic/symbolic');
   return [
-    { id: 'sym-1', group: 'Simbólico', name: 'L{e^{−t} sen 3t} simbólica = numérica en s = 0.5, 2, 5', method: 'Nerdamer + GK', symbolic: true,
+    { id: 'sym-1', group: 'Simbólico', name: 'L{e^{−t} sen 3t} simbólica = numérica en s = 0,5; 2; 5', method: 'Nerdamer + GK', symbolic: true,
       run: () => { const r = laplaceSym('exp(-t)*sin(3*t)'); if (!r.ok) return res(1, 0, 0, r.reason); const F = compileComplex(r.text!).f;
         const m = Math.max(...[0.5, 2, 5].map((s) => Math.abs(F([s, 0])[0] - laplaceAt((t) => Math.exp(-t) * Math.sin(3 * t), [s, 0]).F[0]))); return res(m, 0, 1e-10, r.text); } },
     { id: 'sym-2', group: 'Simbólico', name: 'L⁻¹ simbólica de 1/(s²(s+1)) = t − 1 + e^{−t}', method: 'Nerdamer', symbolic: true,

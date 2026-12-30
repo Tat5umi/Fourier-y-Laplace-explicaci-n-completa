@@ -22,6 +22,7 @@ export function baseLayout(extra: any = {}) {
   return {
     paper_bgcolor: 'rgba(0,0,0,0)', plot_bgcolor: 'rgba(0,0,0,0)',
     font: { family: '"IBM Plex Sans", system-ui, sans-serif', color: t.fg, size: 12 },
+    separators: ',\u202f', // coma decimal en ejes y etiquetas
     margin: { l: 56, r: 14, t: 30, b: 44 },
     legend: { orientation: 'h', y: -0.22, font: { size: 12 } },
     hoverlabel: { font: { family: '"IBM Plex Sans", system-ui' } },
@@ -38,7 +39,9 @@ export function Plot({ data, layout, height = 320, onReady, ariaLabel }: { data:
     let alive = true;
     loadPlotly().then((P) => {
       if (!alive || !ref.current) return;
-      P.react(ref.current, data, { ...baseLayout(layout), height }, {
+      // al imprimir no hay cambio de tamaño de ventana que avise a Plotly: se le da el ancho de la hoja
+      const ancho = document.documentElement.classList.contains('imprimiendo') ? { width: ref.current.clientWidth } : { autosize: true };
+      P.react(ref.current, data, { ...baseLayout(layout), height, ...ancho }, {
         responsive: true, displaylogo: false, scrollZoom: false,
         toImageButtonOptions: { format: 'png', filename: 'laboratorio-fourier-laplace', scale: 2 },
         modeBarButtonsToRemove: ['select2d', 'lasso2d'],

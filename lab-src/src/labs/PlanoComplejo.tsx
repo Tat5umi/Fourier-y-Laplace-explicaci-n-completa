@@ -9,6 +9,7 @@ import { Plot, theme } from '../viz/Plot';
 import { REF } from '../content/refs';
 import { compileComplex } from '../core/expr';
 import { Actions, Block, Busy, Failure, LabHeader, LevelTabs, MathInput, Md, Metrics, NumField, ParamSliders, Refs, Select, Tex, useCompute, useHashState, type Level } from '../ui/kit';
+import { coma } from '../core/formato';
 
 const PHASE_SCALE = [[0, '#e0435c'], [1 / 6, '#f2a541'], [2 / 6, '#e9e15b'], [3 / 6, '#4cc38a'], [4 / 6, '#3ba7e0'], [5 / 6, '#8a63d2'], [1, '#e0435c']];
 const PRESETS = [
@@ -97,8 +98,8 @@ export default function PlanoComplejo() {
               </Block> : <div className="note-box"><Md>{'**F no es racional** (o el motor simbólico no la reconoce como tal): no se listan regiones de convergencia automáticamente. Para $e^{-s}/s$ la región es $\\mathrm{Re}\\,s>0$; para $1/\\sqrt s$ hay un corte de rama sobre el semieje real negativo y la región es $\\mathrm{Re}\\,s>0$.'}</Md></div>}
               {st.level === 'computacional' && <>
                 <Metrics rows={[
-                  { label: 'Polos', value: r.poles.length ? r.poles.map((p: any) => `${p.p[0].toFixed(5)}${p.p[1] >= 0 ? '+' : '−'}${Math.abs(p.p[1]).toFixed(5)}i (orden ${p.mult})`).join('; ') : 'ninguno detectado', kind: 'info' },
-                  { label: 'Ceros', value: r.zeros.length ? r.zeros.map((p: any) => `${p.p[0].toFixed(5)}${p.p[1] >= 0 ? '+' : '−'}${Math.abs(p.p[1]).toFixed(5)}i (orden ${p.mult})`).join('; ') : 'ninguno', kind: 'info' },
+                  { label: 'Polos', value: r.poles.length ? r.poles.map((p: any) => `${coma(p.p[0].toFixed(5))}${p.p[1] >= 0 ? '+' : '−'}${coma(Math.abs(p.p[1]).toFixed(5))}i (orden ${p.mult})`).join('; ') : 'ninguno detectado', kind: 'info' },
+                  { label: 'Ceros', value: r.zeros.length ? r.zeros.map((p: any) => `${coma(p.p[0].toFixed(5))}${p.p[1] >= 0 ? '+' : '−'}${coma(Math.abs(p.p[1]).toFixed(5))}i (orden ${p.mult})`).join('; ') : 'ninguno', kind: 'info' },
                   { label: 'Método', value: 'Raíces del denominador por Aberth–Ehrlich; multiplicidades por agrupamiento; f(t) por integrales de contorno', kind: 'info' },
                 ]} />
                 <Actions lab="plano-complejo" title={`F(s) = ${st.F}`} method="Evaluación compleja en malla; Aberth; residuos por contorno"
