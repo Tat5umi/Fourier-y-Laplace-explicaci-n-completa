@@ -92,7 +92,7 @@ export const SUITE: TestCase[] = [
   // ---------- Transformada de Fourier ----------
   { id: 'ft-1', group: 'Transformada de Fourier', name: 'F{e^{−t²/2}}(ω) = √(2π) e^{−ω²/2}', method: 'GK en [−12, 12]',
     run: () => { const om = linspace(-6, 6, 25); const F = ctftQuad((t) => Math.exp(-t * t / 2), -12, 12, om); return res(maxErr(F.re, om.map((w) => Math.sqrt(2 * Math.PI) * Math.exp(-w * w / 2))), 0, 1e-9); } },
-  { id: 'ft-2', group: 'Transformada de Fourier', name: 'F{rect}(ω) = 2 sin(ω)/ω (|t| < 1)', method: 'GK separando en ±1',
+  { id: 'ft-2', group: 'Transformada de Fourier', name: 'F{rect}(ω) = 2 sen(ω)/ω (|t| < 1)', method: 'GK separando en ±1',
     run: () => { const om = linspace(0.1, 20, 30); const F = ctftQuad((t) => (Math.abs(t) < 1 ? 1 : 0), -2, 2, om, [-1, 1]); return res(maxErr(F.re, om.map((w) => 2 * Math.sin(w) / w)), 0, 1e-10); } },
   { id: 'ft-3', group: 'Transformada de Fourier', name: 'F{e^{−t}u(t)}: parte imaginaria −ω/(1+ω²)', method: 'GK en [0, 60]',
     run: () => { const om = linspace(-5, 5, 21); const F = ctftQuad((t) => (t >= 0 ? Math.exp(-t) : 0), 0, 60, om); return res(maxErr(F.im, om.map((w) => -w / (1 + w * w))), 0, 1e-9); } },
@@ -107,7 +107,7 @@ export const SUITE: TestCase[] = [
     run: () => { const ts = linspace(-12, 12, 4001), om = linspace(-12, 12, 4001); const d = dispersions(ts, ts.map((t) => Math.exp(-t * t / 2)), om, om.map((w) => Math.sqrt(2 * Math.PI) * Math.exp(-w * w / 2)), om.map(() => 0)); return res(d.product, 0.5, 1e-8); } },
 
   // ---------- Laplace ----------
-  { id: 'lt-1', group: 'Laplace', name: 'L{e^{−t} sin 3t}(1) = 3/13', method: 'GK semiinfinita',
+  { id: 'lt-1', group: 'Laplace', name: 'L{e^{−t} sen 3t}(1) = 3/13', method: 'GK semiinfinita',
     run: () => res(laplaceAt((t) => Math.exp(-t) * Math.sin(3 * t), [1, 0]).F[0], 3 / 13, 1e-11) },
   { id: 'lt-2', group: 'Laplace', name: 'L{t²}(2) = 1/4', method: 'GK semiinfinita', run: () => res(laplaceAt((t) => t * t, [2, 0]).F[0], 0.25, 1e-11) },
   { id: 'lt-3', group: 'Laplace', name: 'L{cos t}(1 + 2i) = s/(s²+1)', method: 'GK con s complejo',
@@ -125,12 +125,12 @@ export const SUITE: TestCase[] = [
       const ts = linspace(0.5, 8, 16); return res(Math.max(...ts.map((t) => Math.abs(talbot(F, t, 32) - t * Math.exp(-t)))), 0, 1e-9); } },
   { id: 'il-2', group: 'Inversión de Laplace', name: 'Stehfest: L⁻¹{1/(s+1)} = e^{−t}', method: 'Gaver–Stehfest, N = 16',
     run: () => { const F = (s: Cx): Cx => [1 / (s[0] + 1), 0]; const ts = linspace(0.5, 5, 10); return res(Math.max(...ts.map((t) => Math.abs(stehfest(F, t, 16) - Math.exp(-t)))), 0, 1e-4); } },
-  { id: 'il-3', group: 'Inversión de Laplace', name: 'Stehfest falla con funciones oscilantes (esperado)', method: 'L⁻¹{1/(s²+1)} = sin t en t = 10',
+  { id: 'il-3', group: 'Inversión de Laplace', name: 'Stehfest falla con funciones oscilantes (esperado)', method: 'L⁻¹{1/(s²+1)} = sen t en t = 10',
     run: () => { const F = (s: Cx): Cx => [1 / (s[0] * s[0] + 1), 0]; const e = Math.abs(stehfest(F, 10, 16) - Math.sin(10)); return res(e > 0.05 ? 1 : 0, 1, 0, `Error de Stehfest: ${e.toExponential(2)} (debe ser grande: el método no sirve aquí)`); } },
-  { id: 'il-4', group: 'Inversión de Laplace', name: 'Residuos: L⁻¹{(s+3)/(s²+2s+5)} = e^{−t}(cos 2t + sin 2t)', method: 'Integral de contorno alrededor de cada polo',
+  { id: 'il-4', group: 'Inversión de Laplace', name: 'Residuos: L⁻¹{(s+3)/(s²+2s+5)} = e^{−t}(cos 2t + sen 2t)', method: 'Integral de contorno alrededor de cada polo',
     run: () => { const F = compileComplex('(s+3)/(s^2+2*s+5)').f; const P = polesOf([1, 2, 5]); const ts = linspace(0, 6, 13);
       return res(Math.max(...ts.map((t) => Math.abs(inverseByResidues((s) => F(s), P, t) - Math.exp(-t) * (Math.cos(2 * t) + Math.sin(2 * t))))), 0, 1e-11); } },
-  { id: 'il-5', group: 'Inversión de Laplace', name: 'Residuos con polo doble: L⁻¹{1/(s²+1)²} = (sin t − t cos t)/2', method: 'Contorno (sin fórmula de multiplicidad)',
+  { id: 'il-5', group: 'Inversión de Laplace', name: 'Residuos con polo doble: L⁻¹{1/(s²+1)²} = (sen t − t cos t)/2', method: 'Contorno (sin fórmula de multiplicidad)',
     run: () => { const F = compileComplex('1/(s^2+1)^2').f; const P = polesOf([1, 0, 2, 0, 1]); const ts = linspace(0, 10, 11);
       return res(Math.max(...ts.map((t) => Math.abs(inverseByResidues((s) => F(s), P, t) - (Math.sin(t) - t * Math.cos(t)) / 2))), 0, 1e-9, `Polos hallados: ${P.map((p) => p.mult).join(', ')} (multiplicidades)`); } },
   { id: 'il-6', group: 'Inversión de Laplace', name: 'Bromwich discretizado: L⁻¹{1/(s+1)}(1) = e^{−1}', method: 'Dubner–Abate, K = 20000, γ = 1, T = 8',
@@ -152,7 +152,7 @@ export const SUITE: TestCase[] = [
   { id: 'r-3', group: 'Raíces', name: 'Brent: raíz de cos x − x = 0', method: 'Brent en [0, 1]', run: () => res(brent((x) => Math.cos(x) - x, 0, 1), 0.7390851332151607, 1e-14) },
   // ---------- Análisis espectral ----------
   { id: 'win-1', group: 'Análisis espectral', name: 'Lóbulo lateral máximo de la rectangular: −13,26 dB', method: 'Transformada de la ventana con relleno ×64',
-    run: () => res(windowMetrics('rect').psl, -13.2615, 0.01, 'Valor clásico: |sin(πx)/(πx)| en su primer máximo lateral') },
+    run: () => res(windowMetrics('rect').psl, -13.2615, 0.01, 'Valor clásico: |sen(πx)/(πx)| en su primer máximo lateral') },
   { id: 'win-2', group: 'Análisis espectral', name: 'Hann: lóbulo lateral −31,47 dB y ENBW = 1,5 casillas', method: 'Ídem',
     run: () => { const m = windowMetrics('hann'); return res(Math.abs(m.psl + 31.47) + Math.abs(m.enbw - 1.5), 0, 0.01); } },
   { id: 'win-3', group: 'Análisis espectral', name: 'Hamming: ENBW = (a₀² + a₁²/2)/a₀²', method: 'Σw² N/(Σw)² frente a la fórmula exacta',
@@ -224,10 +224,10 @@ export const SUITE: TestCase[] = [
     run: () => { const f = (x: number) => 0.1 * (x < 0.3 ? x / 0.3 : (1 - x) / 0.7), ex = waveExactFactory(f, null, { c: 1, L: 1 }), s = waveSolve(f, null, { c: 1, L: 1, T: 1.37, N: 100, nu: 1 }); return res(maxErr(s.u, s.xs.map((x) => ex(x, s.tFinal))), 0, 1e-13); } },
   { id: 'pde-8', group: 'EDP', name: 'Salto de rana: la energía discreta se conserva', method: 'ν = 0,7, 2000 pasos',
     run: () => res(waveSolve((x) => Math.sin(Math.PI * x) * x, (x) => Math.sin(2 * Math.PI * x), { c: 1, L: 1, T: 10, N: 140, nu: 0.7 }).energyDrift, 0, 1e-11) },
-  { id: 'pde-9', group: 'EDP', name: 'Ondas con velocidad inicial: orden 2', method: 'g = sin πx, ν = 0,8, N = 50…200',
+  { id: 'pde-9', group: 'EDP', name: 'Ondas con velocidad inicial: orden 2', method: 'g = sen πx, ν = 0,8, N = 50…200',
     run: () => { const g = (x: number) => Math.sin(Math.PI * x), ex = waveExactFactory(() => 0, g, { c: 1, L: 1 }), Ns = [50, 100, 200];
       const e = Ns.map((N) => { const s = waveSolve(() => 0, g, { c: 1, L: 1, T: 0.7, N, nu: 0.8 }); return maxErr(s.u, s.xs.map((x) => ex(x, s.tFinal))); }); return res(convergenceOrder(Ns, e).p, 2, 0.1); } },
-  { id: 'pde-10', group: 'EDP', name: 'Dispersión numérica: con ν = 1 la velocidad de fase es exacta', method: 'sin(ωΔt/2) = ν sin(kΔx/2)',
+  { id: 'pde-10', group: 'EDP', name: 'Dispersión numérica: con ν = 1 la velocidad de fase es exacta', method: 'sen(ωΔt/2) = ν sen(kΔx/2)',
     run: () => res(Math.max(...waveDispersion(1, linspace(0.01, 3.1, 50)).map((v) => Math.abs(v - 1))), 0, 1e-12) },
   { id: 'pde-11', group: 'EDP', name: 'SOR: radio espectral medido = teoría de Young', method: 'N = 32, ω = 1,6 (subóptimo)',
     run: () => { const r = laplaceSolve((x) => Math.sin(Math.PI * x), 32, 'sor', 1.6, 1e-12); return res(r.rho, r.rhoTheory, 2e-3, '', true); } },
@@ -241,7 +241,7 @@ export const SUITE: TestCase[] = [
 export async function symbolicCases(): Promise<TestCase[]> {
   const { laplaceSym, iltSym, rationalCoefficients } = await import('../symbolic/symbolic');
   return [
-    { id: 'sym-1', group: 'Simbólico', name: 'L{e^{−t} sin 3t} simbólica = numérica en s = 0.5, 2, 5', method: 'Nerdamer + GK', symbolic: true,
+    { id: 'sym-1', group: 'Simbólico', name: 'L{e^{−t} sen 3t} simbólica = numérica en s = 0.5, 2, 5', method: 'Nerdamer + GK', symbolic: true,
       run: () => { const r = laplaceSym('exp(-t)*sin(3*t)'); if (!r.ok) return res(1, 0, 0, r.reason); const F = compileComplex(r.text!).f;
         const m = Math.max(...[0.5, 2, 5].map((s) => Math.abs(F([s, 0])[0] - laplaceAt((t) => Math.exp(-t) * Math.sin(3 * t), [s, 0]).F[0]))); return res(m, 0, 1e-10, r.text); } },
     { id: 'sym-2', group: 'Simbólico', name: 'L⁻¹ simbólica de 1/(s²(s+1)) = t − 1 + e^{−t}', method: 'Nerdamer', symbolic: true,

@@ -88,7 +88,7 @@ export const NORMADOS: Unit = {
     { id: 'nor-e2', skill: 'definicion', difficulty: 3, prompt: 'Marca los operadores lineales **acotados**.',
       check: { type: 'multiple', options: [
         { text: 'f ↦ ∫₀ˣ f en (C[0, 1], ‖·‖∞)', correct: true, feedback: 'Norma 1.' },
-        { text: 'f ↦ f′ de (C¹[0, π], ‖·‖∞) a (C[0, π], ‖·‖∞)', correct: false, feedback: 'sin(nx): cociente n.' },
+        { text: 'f ↦ f′ de (C¹[0, π], ‖·‖∞) a (C[0, π], ‖·‖∞)', correct: false, feedback: 'sen(nx): cociente n.' },
         { text: 'f ↦ f(0) en (C[0, 1], ‖·‖∞)', correct: true, feedback: '|f(0)| ≤ ‖f‖∞.' },
         { text: 'f ↦ f(0) en (C[0, 1], ‖·‖₁)', correct: false, feedback: 'Tiendas estrechas de altura 1.' },
         { text: 'x ↦ Ax en ℝⁿ (A matriz)', correct: true, feedback: 'Dimensión finita.' }] },
@@ -107,7 +107,7 @@ export const NORMADOS: Unit = {
       check: { type: 'multiple', options: [
         { text: 'Las tiendas Tₙ: ‖Tₙ‖₁ = 1/n, ‖Tₙ‖∞ = 1.', correct: true, feedback: 'No hay C con ‖f‖∞ ≤ C‖f‖₁.' },
         { text: 'f(x) = x: ‖f‖₁ = 1/2, ‖f‖∞ = 1.', correct: false, feedback: 'Una sola función no refuta una desigualdad con constante.' },
-        { text: 'sin(nx): ‖·‖∞ = 1 para todo n.', correct: false, feedback: '‖sin(nx)‖₁ también se queda acotada lejos de 0.' },
+        { text: 'sen(nx): ‖·‖∞ = 1 para todo n.', correct: false, feedback: '‖sen(nx)‖₁ también se queda acotada lejos de 0.' },
         { text: 'xⁿ: ‖xⁿ‖₁ → 0 y ‖xⁿ‖∞ = 1.', correct: true, feedback: 'También sirve: ‖xⁿ‖₁ = 1/(n+1).' }] },
       hints: ['Hace falta una sucesión cuyo cociente de normas no esté acotado.', 'Funciones con altura fija y área que tiende a 0.'], solution: ['Las tiendas o $x^n$: el cociente $\\|f\\|_\\infty/\\|f\\|_1$ no está acotado.'] },
     { id: 'nor-e6', skill: 'computacional', difficulty: 2, prompt: 'En el experimento, ¿cuál es la mejor constante $C$ en $\\|x\\|_1\\le C\\|x\\|_2$ para $n=16$?',

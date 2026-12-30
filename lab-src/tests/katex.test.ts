@@ -5,6 +5,7 @@
  */
 import { describe, expect, it } from 'vitest';
 import katex from 'katex';
+import { MACROS } from '../src/ui/macros';
 import { UNITS } from '../src/curriculum';
 import { TEMPLATES, generate } from '../src/curriculum/exam';
 import { INV_FAMILIES, MODE_FAMILIES } from '../src/curriculum/experiments_xiii';
@@ -23,9 +24,9 @@ function problems(s: string): string[] {
   const parts = s.split(/(\$\$[\s\S]+?\$\$|\$[^$]+?\$)/g);
   for (const p of parts) {
     if (p.startsWith('$$') && p.endsWith('$$') && p.length > 4) {
-      try { katex.renderToString(p.slice(2, -2), { displayMode: true, throwOnError: true, strict: false }); } catch (e) { errs.push(`${p.slice(0, 60)} → ${(e as Error).message.slice(0, 90)}`); }
+      try { katex.renderToString(p.slice(2, -2), { displayMode: true, throwOnError: true, strict: false, macros: { ...MACROS } }); } catch (e) { errs.push(`${p.slice(0, 60)} → ${(e as Error).message.slice(0, 90)}`); }
     } else if (p.startsWith('$') && p.endsWith('$') && p.length > 2) {
-      try { katex.renderToString(p.slice(1, -1), { throwOnError: true, strict: false }); } catch (e) { errs.push(`${p.slice(0, 60)} → ${(e as Error).message.slice(0, 90)}`); }
+      try { katex.renderToString(p.slice(1, -1), { throwOnError: true, strict: false, macros: { ...MACROS } }); } catch (e) { errs.push(`${p.slice(0, 60)} → ${(e as Error).message.slice(0, 90)}`); }
     } else if (p.includes('$')) errs.push(`$ suelto en «…${p.slice(Math.max(0, p.indexOf('$') - 30), p.indexOf('$') + 20)}…»`);
   }
   return errs;
@@ -56,7 +57,7 @@ describe('KaTeX · todo el texto matemático compila', () => {
   });
   it('fórmulas sueltas de los widgets de XIII (se pasan a <Tex> sin delimitadores)', () => {
     const tex = [...INV_FAMILIES.flatMap((f) => [f.Ftex, f.ftex, `F=${f.Ftex}`]), ...MODE_FAMILIES.map((f) => f.tex)];
-    for (const t of tex) expect(() => katex.renderToString(t, { throwOnError: true, strict: false }), t).not.toThrow();
+    for (const t of tex) expect(() => katex.renderToString(t, { throwOnError: true, strict: false, macros: { ...MACROS } }), t).not.toThrow();
     for (const f of [...INV_FAMILIES, ...MODE_FAMILIES]) expect(problems(f.note), f.note).toEqual([]);
   });
 });

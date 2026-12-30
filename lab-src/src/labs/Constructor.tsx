@@ -47,7 +47,7 @@ export default function Constructor() {
         <aside className="controls-panel" aria-label="Controles del experimento">
           <Block title="Definición del experimento">
             <MathInput id="fx" label="Función f(t)" variable="t" value={st.f} onChange={(f) => set({ f })}
-              hint="Ejemplos: exp(-t^2), sin(3*t)*u(t), rect(t/2), t^2*exp(-t), abs(t)^(-1/3). Disponibles: u, rect, tri, sinc(x)=sin(x)/x, sign, abs, erf, gamma, condicionales (t<0 ? 0 : 1)." />
+              hint="Ejemplos: exp(-t^2), sin(3*t)*u(t), rect(t/2), t^2*exp(-t), abs(t)^(-1/3). Se puede escribir sin o sen. Disponibles: u, rect, tri, sinc(x)=sin(x)/x, sign, abs, erf, gamma, condicionales (t<0 ? 0 : 1)." />
             <Select id="preset" label="O elige un ejemplo" value={''} onChange={(v) => { const p = PRESETS[Number(v)]; if (p) set({ f: p.f, params: { ...(p.params ?? {}) }, ...(p.mode ? { mode: p.mode } : {}) }); }}
               options={[{ value: '', label: '—' }, ...PRESETS.map((p, i) => ({ value: String(i), label: `${p.label} · ${p.note}` }))]} />
             <ParamSliders idp="p" names={comp.c?.params ?? []} values={params} onChange={(p) => set({ params: p })} />

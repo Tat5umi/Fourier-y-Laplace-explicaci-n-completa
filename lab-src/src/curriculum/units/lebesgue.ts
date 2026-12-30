@@ -134,7 +134,7 @@ export const LEBESGUE: Unit = {
   experiments: [
     { id: 'lebesgue', title: 'Rebanar el dominio (Riemann) o el recorrido (Lebesgue)', studies: 'las sumas de Darboux en $n$ subintervalos frente a las sumas por capas $\\sum_{k=1}^Kh\\,\\lambda(kh)$, con $\\lambda(y)=|\\{f>y\\}|$, para funciones acotadas, no acotadas y para la de Dirichlet',
       hypotheses: 'λ(y) se calcula con fórmulas exactas (no muestreando); las sumas de Darboux usan ínfimos y supremos exactos cuando la función es monótona por tramos, y se marcan como no definidas para funciones no acotadas',
-      params: 'la función, el paso h y la altura máxima K h', expected: 'x² y sin πx: ambas sumas convergen al mismo valor; 1/√x y −ln x: las sumas superiores de Riemann son infinitas y las capas convergen a 2 y a 1 (al subir K h); Dirichlet: las capas dan 0 para todo h',
+      params: 'la función, el paso h y la altura máxima K h', expected: 'x² y sen πx: ambas sumas convergen al mismo valor; 1/√x y −ln x: las sumas superiores de Riemann son infinitas y las capas convergen a 2 y a 1 (al subir K h); Dirichlet: las capas dan 0 para todo h',
       conclusion: 'la integral de Lebesgue (vista como ∫ λ) existe en casos donde las sumas de Riemann no tienen sentido, y coincide con Riemann donde ambas existen',
       cannotConclude: 'la fórmula ∫f = ∫₀^∞ λ(y) dy se usa aquí como ilustración; su prueba general es un caso de Fubini. Y λ se calcula a mano: un ordenador no puede medir {𝟏_ℚ > y} muestreando puntos (todo número de punto flotante es racional).' },
   ],
@@ -151,7 +151,7 @@ export const LEBESGUE: Unit = {
         { text: '𝟏_ℚ', correct: true, feedback: 'Nula c.t.p.' },
         { text: '1/√x (con f(0) = 0)', correct: true, feedback: 'Integral 2.' },
         { text: '1/x (con f(0) = 0)', correct: false, feedback: '∫ min(n, 1/x) = 1 + ln n → ∞.' },
-        { text: 'sin(1/x)', correct: true, feedback: 'Acotada y continua c.t.p.: integrable Riemann.' },
+        { text: 'sen(1/x)', correct: true, feedback: 'Acotada y continua c.t.p.: integrable Riemann.' },
         { text: '−ln x', correct: true, feedback: 'Integral 1.' }] },
       hints: ['Integrable Lebesgue exige ∫|f| < ∞.', 'Prueba con truncaciones min(n, f).'], solution: ['Están: $\\mathbf 1_{\\mathbb Q}$, $x^{-1/2}$, $\\sin\\frac1x$, $-\\ln x$. No: $\\frac1x$.'] },
     { id: 'leb-e3', skill: 'calculo', difficulty: 2, prompt: 'Para $f(x)=-\\ln x$ en $(0,1]$, $\\lambda(y)=|\\{x:-\\ln x>y\\}|=e^{-y}$. Calcula $\\int_0^\\infty\\lambda(y)\\,dy$.',
@@ -166,7 +166,7 @@ export const LEBESGUE: Unit = {
       hints: ['¿Qué puntos son problemáticos?', 'Puntos malos → puntos buenos → compacidad → estimación.'], solution: ['Es la demostración del lema fundamental (Apostol 10.2).'] },
     { id: 'leb-e5', skill: 'contraejemplo', difficulty: 3, prompt: '¿Qué función tiene integral impropia de Riemann convergente en $[1,\\infty)$ pero no es integrable Lebesgue allí?',
       check: { type: 'opcion', options: [
-        { text: 'sin x / x', correct: true, feedback: 'Converge condicionalmente; ∫|sin x|/x = ∞.' },
+        { text: 'sen x / x', correct: true, feedback: 'Converge condicionalmente; ∫|sen x|/x = ∞.' },
         { text: '1/x²', correct: false, feedback: 'Es integrable Lebesgue (positiva con integral 1).' },
         { text: '1/x', correct: false, feedback: 'Ni siquiera la impropia converge.' },
         { text: 'e^{−x}', correct: false, feedback: 'Integrable en ambos sentidos.' }] },

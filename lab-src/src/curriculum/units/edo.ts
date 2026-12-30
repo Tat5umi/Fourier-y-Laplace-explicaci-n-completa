@@ -111,7 +111,7 @@ export const EDO: Unit = {
       hints: ['¿Qué teorema de punto fijo conoces?', 'Luego piensa en qué espacio vive la incógnita.'], solution: ['Para aplicar Banach en $C(I)$.'] },
     { id: 'edo-e2', skill: 'definicion', difficulty: 2, prompt: 'Marca las funciones $f(y)$ globalmente Lipschitz en $\\mathbb R$.',
       check: { type: 'multiple', options: [
-        { text: 'sin y', correct: true, feedback: 'L = 1.' },
+        { text: 'sen y', correct: true, feedback: 'L = 1.' },
         { text: '3y + 2', correct: true, feedback: 'L = 3.' },
         { text: 'y²', correct: false, feedback: 'Sólo localmente.' },
         { text: '√|y|', correct: false, feedback: 'Ni siquiera localmente en 0.' },
@@ -131,7 +131,7 @@ export const EDO: Unit = {
       check: { type: 'opcion', options: [
         { text: 'y′ = √|y|', correct: true, feedback: 'No es Lipschitz en 0.' },
         { text: 'y′ = y', correct: false, feedback: 'Lipschitz: única (y = 0).' },
-        { text: 'y′ = sin y', correct: false, feedback: 'Lipschitz.' },
+        { text: 'y′ = sen y', correct: false, feedback: 'Lipschitz.' },
         { text: 'y′ = y²', correct: false, feedback: 'Localmente Lipschitz: única.' }] },
       hints: ['Busca una f no Lipschitz.', 'Error = e − suma parcial = Σ_{j≥5} 1/j!.'], solution: ['$y\'=\\sqrt{|y|}$.'] },
     { id: 'edo-e6', skill: 'computacional', difficulty: 3, prompt: 'En el experimento, para $y\'=y$ con $y(0)=1$, la iteración $k=4$ en $t=1$ vale $\\sum_{j\\le4}\\frac1{j!}$. Calcula su error respecto de $e$.',

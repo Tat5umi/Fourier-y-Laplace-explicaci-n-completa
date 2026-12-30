@@ -3,7 +3,7 @@
 Memoria compartida entre sesiones. Cada sesión la lee al empezar y la actualiza en el mismo commit que su trabajo.
 
 **Rama:** `editorial/obsidian`. Sin merge a `main` hasta que el autor lo apruebe.
-**En curso:** 2026-12-30 08:24 — punto 8 (macros comunes, «sen» y versión de KaTeX)
+**En curso:** libre
 
 ## Reglas
 
@@ -40,6 +40,8 @@ Detalle de los puntos 1 a 12 en `EDITORIAL_FASE1_AUDITORIA.md`; del 13 en adelan
   - [x] 7a. Páginas: atributo `data-conv`, etiqueta con enlace a la tabla de `fourier.html` y prueba que impide transformadas sin marca.
   - [x] 7b. Laboratorio: la misma marca en definiciones y teoremas (campo en el currículo), con `pl-convenciones` enlazado de vuelta a `fourier.html#convenciones`, y las propiedades «convención» de las notas de Obsidian a partir de ese campo.
 - [ ] 8. «sen» y macros comunes en páginas y laboratorio; KaTeX en la misma versión.
+  - [x] 8a. Macros únicas en páginas, laboratorio y notas, «sen» en fórmulas y texto, KaTeX 0.19.1 en todas partes, con prueba (`tipografia.test.ts`).
+  - [ ] 8b. Diferenciales: las páginas usan `\dd` (d recta) y el laboratorio escribe `dx` (d cursiva). Pasar el laboratorio a `\dd` revisando caso por caso: hay `d` que no son diferenciales (distancias, exponentes).
 - [ ] 9. Tokens tipográficos compartidos; mínimo de 12 px; contraste AA en claro y oscuro, con test.
 - [ ] 10. Fuentes alojadas en el repo, comillas «», coma decimal y estilos de impresión.
 - [ ] 11. Fuentes externas: estado «consultada» o «no comprobada»; DOI sólo si se verifica.
@@ -61,4 +63,5 @@ Detalle de los puntos 1 a 12 en `EDITORIAL_FASE1_AUDITORIA.md`; del 13 en adelan
 - 2026-12-30 (07:29): punto 7a, marcas de convención en las 6 páginas con transformadas (commit «Marcas de convención de Fourier en las páginas»). También se definió la función característica en el TCL de `aplicaciones.html`. Sigue el 7b.
 - 2026-12-30 (08:12): la tarea de la bóveda no copió nada: las carpetas del computador no estaban conectadas y el permiso sigue por aprobar allí. Quedan 28 notas por copiar (12 nuevas, 16 actualizadas); `sincronizado.json` sin confirmar. Tampoco se pudo avanzar en el grafo ni en los puntos [PDF].
 - 2026-12-30 (08:24): punto 7b, campo `convention` en 52 definiciones y resultados del laboratorio, con etiqueta enlazada a la tabla, prueba y propiedad en Obsidian (commit «Marca de convención de Fourier en el laboratorio»). Las notas de unidad llevan ahora la convención en el cuerpo, porque las propiedades sólo se escriben al crear; hay unas 94 notas por copiar. Sigue el 8.
+- 2026-12-30 (08:28): punto 8a. `\sin` se compone «sen» con una macro común; también en rótulos y textos sueltos. El analizador de expresiones acepta `sen`, `senh` y `arcsen`. Páginas a KaTeX 0.19.1: revisadas en Chromium las 9 páginas y las 50 unidades con los archivos de npm, sin errores; la descarga desde jsDelivr no se pudo probar desde aquí. Sigue el 8b.
 - Pendiente en Obsidian: añadir 7 grupos `tag:#fl/…` a `.obsidian/graph.json`; Obsidian lo reescribe mientras está abierto.

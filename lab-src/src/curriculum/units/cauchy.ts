@@ -154,7 +154,7 @@ export const CAUCHY: Unit = {
       hints: ['¿Dónde se usa la derivabilidad?', 'Sólo en el punto límite.'], solution: ['Ver la prueba del teorema.'] },
     { id: 'ca-e5', skill: 'contraejemplo', difficulty: 3, prompt: '¿Qué función muestra que «acotada + infinitamente derivable» no implica constante en $\\mathbb R$?',
       check: { type: 'opcion', options: [
-        { text: 'sin x', correct: true, feedback: 'En ℂ deja de ser acotada: |sin(iy)| = sinh|y|.' },
+        { text: 'sen x', correct: true, feedback: 'En ℂ deja de ser acotada: |sen(iy)| = senh|y|.' },
         { text: 'e^x', correct: false, feedback: 'No es acotada en ℝ.' },
         { text: 'x²', correct: false, feedback: 'No es acotada.' },
         { text: '1', correct: false, feedback: 'Es constante.' }] },

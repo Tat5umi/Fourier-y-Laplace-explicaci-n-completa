@@ -60,7 +60,7 @@ export const waveEnergy2D = (b: number[][]) => (Math.PI ** 2 / 8) * b.reduce((s,
 // ------------------------------------------------------------------ elementos finitos P1
 export interface FemProblem { id: string; label: string; f: (x: number, y: number) => number; u: (x: number, y: number) => number; ux: (x: number, y: number) => number; uy: (x: number, y: number) => number }
 export const FEM_PROBLEMS: FemProblem[] = [
-  { id: 'seno', label: 'u = sin πx · sin πy', f: (x, y) => 2 * Math.PI ** 2 * Math.sin(Math.PI * x) * Math.sin(Math.PI * y), u: (x, y) => Math.sin(Math.PI * x) * Math.sin(Math.PI * y), ux: (x, y) => Math.PI * Math.cos(Math.PI * x) * Math.sin(Math.PI * y), uy: (x, y) => Math.PI * Math.sin(Math.PI * x) * Math.cos(Math.PI * y) },
+  { id: 'seno', label: 'u = sen πx · sen πy', f: (x, y) => 2 * Math.PI ** 2 * Math.sin(Math.PI * x) * Math.sin(Math.PI * y), u: (x, y) => Math.sin(Math.PI * x) * Math.sin(Math.PI * y), ux: (x, y) => Math.PI * Math.cos(Math.PI * x) * Math.sin(Math.PI * y), uy: (x, y) => Math.PI * Math.sin(Math.PI * x) * Math.cos(Math.PI * y) },
   { id: 'polinomio', label: 'u = 16x(1−x)y(1−y)', f: (x, y) => 32 * (x * (1 - x) + y * (1 - y)), u: (x, y) => 16 * x * (1 - x) * y * (1 - y), ux: (x, y) => 16 * (1 - 2 * x) * y * (1 - y), uy: (x, y) => 16 * x * (1 - x) * (1 - 2 * y) },
   { id: 'pico', label: 'u con pico: x(1−x)y(1−y)e^{−50|x−p|²}', f: (x, y) => { const q = picoParts(x, y); return q.f; }, u: (x, y) => picoParts(x, y).u, ux: (x, y) => picoParts(x, y).ux, uy: (x, y) => picoParts(x, y).uy },
 ];
@@ -107,7 +107,7 @@ export function femPoisson2D(P: FemProblem, N: number) {
 }
 
 export const PDE2D_DATA: { id: string; label: string; f: (x: number, y: number) => number }[] = [
-  { id: 'modos', label: 'dos modos: sin πx sin πy + ½ sin 3πx sin 2πy', f: (x, y) => Math.sin(Math.PI * x) * Math.sin(Math.PI * y) + 0.5 * Math.sin(3 * Math.PI * x) * Math.sin(2 * Math.PI * y) },
+  { id: 'modos', label: 'dos modos: sen πx sen πy + ½ sen 3πx sen 2πy', f: (x, y) => Math.sin(Math.PI * x) * Math.sin(Math.PI * y) + 0.5 * Math.sin(3 * Math.PI * x) * Math.sin(2 * Math.PI * y) },
   { id: 'gauss', label: 'bulto gaussiano descentrado', f: (x, y) => Math.exp(-80 * ((x - 0.35) ** 2 + (y - 0.6) ** 2)) },
   { id: 'bloque', label: 'bloque caliente (discontinuo)', f: (x, y) => (x > 0.3 && x < 0.6 && y > 0.4 && y < 0.8 ? 1 : 0) },
 ];

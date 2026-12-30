@@ -148,7 +148,7 @@ export const SERIES: Unit = {
       check: { type: 'multiple', options: [
         { text: 'Σ (−1)ⁿ/n', correct: false, feedback: 'Converge (Leibniz), pero Σ1/n diverge: es condicional.' },
         { text: 'Σ (−1)ⁿ/n²', correct: true, feedback: 'Σ1/n² converge.' },
-        { text: 'Σ sin(n)/n²', correct: true, feedback: '|sin n/n²| ≤ 1/n²: comparación.' },
+        { text: 'Σ sen(n)/n²', correct: true, feedback: '|sen n/n²| ≤ 1/n²: comparación.' },
         { text: 'Σ (−1)ⁿ n/(n+1)', correct: false, feedback: 'Ni siquiera converge: el término no tiende a 0.' },
         { text: 'Σ (−2)ⁿ/n!', correct: true, feedback: 'Cociente: 2/(n+1) → 0 < 1.' }] },
       hints: ['Mira la serie de los valores absolutos.', 'Para la última usa el criterio del cociente.'], solution: ['Convergen absolutamente: $\\sum(-1)^n/n^2$, $\\sum\\sin n/n^2$, $\\sum(-2)^n/n!$.'] },

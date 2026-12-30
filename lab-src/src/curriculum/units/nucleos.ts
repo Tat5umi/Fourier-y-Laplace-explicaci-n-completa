@@ -179,10 +179,10 @@ export const NUCLEOS: Unit = {
     { id: 'nu-e4', skill: 'demostracion', difficulty: 3, prompt: 'Ordena los pasos de la prueba del criterio de Dini.',
       check: { type: 'orden', steps: [
         'Por paridad de Dₙ, Sₙf(x₀) − s = (1/π)∫₀^π (g(t) − s) Dₙ(t) dt.',
-        'Como sin(t/2) ≥ t/π, q(t) = (g(t) − s)/sin(t/2) es integrable por la hipótesis de Dini.',
-        'Sₙf(x₀) − s = (1/π)∫₀^π q(t) sin((N + ½)t) dt.',
+        'Como sen(t/2) ≥ t/π, q(t) = (g(t) − s)/sen(t/2) es integrable por la hipótesis de Dini.',
+        'Sₙf(x₀) − s = (1/π)∫₀^π q(t) sen((N + ½)t) dt.',
         'Por Riemann–Lebesgue, esa integral tiende a 0.'], feedbackWrong: 'Primero la representación, luego la integrabilidad de q, y Riemann–Lebesgue al final.' },
-      hints: ['¿Qué se hace con el denominador sin(t/2)?', 'Riemann–Lebesgue cierra la prueba.'], solution: ['Representación → integrabilidad → Riemann–Lebesgue.'] },
+      hints: ['¿Qué se hace con el denominador sen(t/2)?', 'Riemann–Lebesgue cierra la prueba.'], solution: ['Representación → integrabilidad → Riemann–Lebesgue.'] },
     { id: 'nu-e5', skill: 'contraejemplo', difficulty: 3, prompt: '¿Qué hecho muestra que la convergencia de $S_Nf$ en los puntos de continuidad **no** puede deducirse sólo de que $D_N$ tenga integral $1$ y se concentre en $0$?',
       check: { type: 'opcion', options: [
         { text: 'Existe f continua cuya serie diverge en un punto.', correct: true, feedback: 'Y la razón es que ∫|Dₙ| → ∞.' },

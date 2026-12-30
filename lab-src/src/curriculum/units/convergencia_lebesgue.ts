@@ -147,7 +147,7 @@ export const CONVERGENCIA_LEBESGUE: Unit = {
       check: { type: 'multiple', options: [
         { text: 'xⁿ', correct: true, feedback: 'Dominada por 1.' },
         { text: 'n·𝟏_(0,1/n)', correct: false, feedback: 'La menor dominante es ≈ 1/x, no integrable.' },
-        { text: 'x^{−1/2}·sin(nx)', correct: false, feedback: 'Está dominada por x^{−1/2}, integrable, pero sin(nx) no converge en casi ningún punto: falta la hipótesis fₙ → f c.t.p. Que ∫₀¹ x^{−1/2} sin(nx) dx → 0 es cierto, pero lo da Riemann–Lebesgue, no la convergencia dominada.' },
+        { text: 'x^{−1/2}·sen(nx)', correct: false, feedback: 'Está dominada por x^{−1/2}, integrable, pero sen(nx) no converge en casi ningún punto: falta la hipótesis fₙ → f c.t.p. Que ∫₀¹ x^{−1/2} sen(nx) dx → 0 es cierto, pero lo da Riemann–Lebesgue, no la convergencia dominada.' },
         { text: 'n²x·e^{−nx}', correct: false, feedback: 'Para x fijo, el máximo en n (n ≈ 2/x) es ≈ 4/(e²x): la envolvente no es integrable cerca de 0.' },
         { text: '1/(1 + x^n)', correct: true, feedback: 'Dominada por 1.' }] },
       hints: ['Son dos hipótesis: convergencia c.t.p. y una dominante integrable. Comprueba las dos.', 'Para la dominante, mira sup_n |fₙ(x)| cerca de 0; para la convergencia, fija x y estudia la sucesión fₙ(x).'], solution: ['Sí: $x^n$ y $\\frac1{1+x^n}$ (convergen c.t.p. y están dominadas por $1$). No: $n\\mathbf 1_{(0,1/n)}$ y $n^2xe^{-nx}$ (convergen a $0$, pero su menor dominante no es integrable cerca de $0$), y $x^{-1/2}\\sin nx$, que está dominada por $x^{-1/2}$ pero **no converge** en casi ningún punto. Para esta última, $\\int_0^1x^{-1/2}\\sin nx\\,dx\\to0$ por el lema de Riemann–Lebesgue.'] },
@@ -166,7 +166,7 @@ export const CONVERGENCIA_LEBESGUE: Unit = {
         { text: '𝟏_[n, n+1] en [0, ∞)', correct: true, feedback: '|fₙ| ≤ 1, fₙ → 0, ∫fₙ = 1.' },
         { text: 'n·𝟏_(0,1/n) en [0, 1]', correct: false, feedback: 'Ahí el intervalo es acotado; lo que falla es la acotación uniforme.' },
         { text: 'xⁿ en [0, 1]', correct: false, feedback: 'Cumple todas las hipótesis.' },
-        { text: 'sin(nx)/n en ℝ', correct: false, feedback: 'No es integrable en ℝ para ningún n; no es un buen ejemplo.' }] },
+        { text: 'sen(nx)/n en ℝ', correct: false, feedback: 'No es integrable en ℝ para ningún n; no es un buen ejemplo.' }] },
       hints: ['Acotada por una constante, en un dominio infinito.', 'Masa que se va al infinito.'], solution: ['$\\mathbf 1_{[n,n+1]}$ en $[0,\\infty)$.'] },
     { id: 'cl-e6', skill: 'computacional', difficulty: 2, prompt: 'En el experimento, para $f_n=n\\mathbf 1_{(0,1/n)}$ la integral de la envolvente $\\sup_{k\\le n}f_k$ es el número armónico $H_n=1+\\frac12+\\cdots+\\frac1n$. Calcula $H_{10}$ (redondeado a 4 decimales).',
       check: { type: 'numero', value: 2.9290, tol: 2e-5, misconceptions: [{ value: 1, tol: 1e-9, feedback: 'Ésa es la integral de f₁₀, no la de la envolvente.' }, { value: Math.log(10), tol: 1e-3, feedback: 'ln 10 es una aproximación: H_n ≈ ln n + 0,5772.' }] },

@@ -3,7 +3,7 @@ import type { Unit, Ref } from '../types';
 const ST = (where: string, page: string, covers: string, role: Ref['role'] = 'principal', difference?: string): Ref => ({ book: 'stein', where, page, covers, verified: 'texto', role, difference });
 const STR = (where: string, page: string, covers: string, role: Ref['role'] = 'principal', difference?: string): Ref => ({ book: 'strauss', where, page, covers, verified: 'texto', role, difference });
 const OS = (where: string, page: string, covers: string, role: Ref['role'] = 'principal', difference?: string): Ref => ({ book: 'osgood', where, page, covers, verified: 'texto', role, difference });
-const STRDIF = 'Strauss usa funciones de prueba de soporte compacto (distribuciones en D′) y la convención e^{−ikx} sin 2π; aquí, para la transformada, se usan distribuciones temperadas (S′) con la convención e^{−2πixξ}.';
+const STRDIF = 'Strauss usa funciones de prueba de soporte compacto (distribuciones en D′) y la convención e^{−ikx} sin el factor 2π; aquí, para la transformada, se usan distribuciones temperadas (S′) con la convención e^{−2πixξ}.';
 const OSDIF = 'Osgood presenta la teoría con estilo de ingeniería: define la continuidad en S de forma intuitiva y no prueba que S sea invariante por la transformada; aquí se cita Stein para eso.';
 
 export const DISTRIBUCIONES: Unit = {
@@ -173,7 +173,7 @@ export const DISTRIBUCIONES: Unit = {
       hints: ['Empieza derivando el signo.', 'La paridad fija la constante.'], solution: ['Ver la prueba del teorema.'] },
     { id: 'dist-e5', skill: 'contraejemplo', difficulty: 2, prompt: '¿Qué sucesión converge débilmente a 0 sin converger puntualmente?',
       check: { type: 'opcion', options: [
-        { text: 'sin(nx)', correct: true, feedback: 'Riemann–Lebesgue frente a oscilación permanente.' },
+        { text: 'sen(nx)', correct: true, feedback: 'Riemann–Lebesgue frente a oscilación permanente.' },
         { text: 'e^{−nx²}', correct: false, feedback: 'Converge puntualmente (a 0 salvo en x = 0).' },
         { text: 'x/n', correct: false, feedback: 'Converge puntualmente a 0.' },
         { text: 'n·𝟙[0, 1/n]', correct: false, feedback: 'Converge débilmente a δ, no a 0.' }] },

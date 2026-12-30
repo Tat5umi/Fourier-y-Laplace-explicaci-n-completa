@@ -4,12 +4,13 @@
  */
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import katex from 'katex';
+import { MACROS } from './macros';
 import { previewTex } from '../core/expr';
 import { saveRun, toCSV, download } from '../storage/notebook';
 
 // ---------------------------------------------------------------- tipografía matemática
 export function Tex({ tex, display = false }: { tex: string; display?: boolean }) {
-  const html = useMemo(() => { try { return katex.renderToString(tex, { displayMode: display, throwOnError: false, strict: false }); } catch { return tex; } }, [tex, display]);
+  const html = useMemo(() => { try { return katex.renderToString(tex, { displayMode: display, throwOnError: false, strict: false, macros: { ...MACROS } }); } catch { return tex; } }, [tex, display]);
   return <span className={display ? 'tex-display' : 'tex'} dangerouslySetInnerHTML={{ __html: html }} />;
 }
 /** Texto con matemáticas entre $…$ (en línea) y $$…$$ (en bloque). */
@@ -20,8 +21,8 @@ export function Md({ children, as = 'p' }: { children: string; as?: 'p' | 'div' 
     const esc = (s: string) => s.split(/(`[^`\n]+`)/g).map((q) => q.length > 2 && q.startsWith('`') && q.endsWith('`') ? `<code>${ent(q.slice(1, -1))}</code>`
       : ent(q).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/(^|[^*\w])\*([^*\n]+?)\*(?![*\w])/g, '$1<i>$2</i>').replace(/_(.+?)_/g, '<i>$1</i>')).join('');
     return children.split(/(\$\$[\s\S]+?\$\$|\$[^$]+?\$)/g).map((p) => {
-      if (p.startsWith('$$')) return katex.renderToString(p.slice(2, -2), { displayMode: true, throwOnError: false, strict: false });
-      if (p.startsWith('$')) return katex.renderToString(p.slice(1, -1), { throwOnError: false, strict: false });
+      if (p.startsWith('$$')) return katex.renderToString(p.slice(2, -2), { displayMode: true, throwOnError: false, strict: false, macros: { ...MACROS } });
+      if (p.startsWith('$')) return katex.renderToString(p.slice(1, -1), { throwOnError: false, strict: false, macros: { ...MACROS } });
       return esc(p);
     }).join('');
   }, [children]);

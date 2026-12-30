@@ -82,9 +82,12 @@ function collectSymbols(node: MathNode, variable: string): { params: Set<string>
   return { params, funcs };
 }
 
+/** El sitio escribe «sen»: se aceptan sen, senh y arcsen como sinónimos de sin, sinh y asin. */
+export const enIngles = (s: string) => s.replace(/(?<![\w.])(arc)?sen(h)?(?=\s*\()/g, (_, a, h) => (a ? 'a' : '') + 'sin' + (h ?? ''));
+
 /** Analiza el texto y devuelve el árbol, con mensajes de error en español. */
 export function parse(src: string): MathNode {
-  const s = src.trim();
+  const s = enIngles(src.trim());
   if (!s) throw new ExprError('Escribe una expresión.');
   try { return math.parse(s); }
   catch (e: any) { throw new ExprError('No se pudo leer la expresión: ' + String(e.message || e).replace('Unexpected', 'inesperado')); }

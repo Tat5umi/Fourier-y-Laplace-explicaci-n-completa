@@ -154,7 +154,7 @@ export const NUMERICO_EDP: Unit = {
       hints: ['s = Δt/Δx².', 's ≤ 1/2.'], solution: ['Los de $s\\le\\frac12$ y Crank–Nicolson.'] },
     { id: 'nu-e3', skill: 'calculo', difficulty: 2, prompt: 'Calcula el factor de amplificación $\\xi$ del modo de Nyquist ($\\sin^2=1$) con $s=0{,}6$.',
       check: { type: 'numero', value: -1.4, tol: 1e-9, misconceptions: [{ value: 1.4, tol: 1e-9, feedback: 'ξ = 1 − 4s es negativo: el modo alterna de signo.' }] },
-      hints: ['ξ = 1 − 4s sin²(·).', '1 − 2,4.'], solution: ['$\\xi=1-2{,}4=-1{,}4$.'] },
+      hints: ['ξ = 1 − 4s sen²(·).', '1 − 2,4.'], solution: ['$\\xi=1-2{,}4=-1{,}4$.'] },
     { id: 'nu-e4', skill: 'demostracion', difficulty: 3, prompt: 'Ordena los pasos de la prueba de convergencia para $s\\le\\frac12$.',
       check: { type: 'orden', steps: [
         'Con s ≤ 1/2, cada paso es una combinación convexa de valores vecinos.',
@@ -174,7 +174,7 @@ export const NUMERICO_EDP: Unit = {
       hints: ['Compara el error con h y h/2.', 'log₂ del cociente.'], solution: ['$p=1$.'] },
     { id: 'nu-e7', skill: 'demostracion', difficulty: 4, prompt: 'Demuestra que el esquema de Crank–Nicolson para el calor tiene factor de amplificación $\\xi=\\frac{1-2s\\sin^2(\\theta/2)}{1+2s\\sin^2(\\theta/2)}$ y que $|\\xi|\\le1$ para todo $s$. Escríbelo y compáralo con la solución.',
       check: { type: 'autoevaluacion', checklist: ['Escribí el esquema con el promedio de los laplacianos en n y n + 1.', 'Sustituí ξⁿ e^{ijθ}.', 'Obtuve la fracción.', 'Comprobé |1 − a| ≤ 1 + a para a ≥ 0.'] },
-      hints: ['θ = kΔx.', 'a = 2s sin²(θ/2) ≥ 0.'], solution: ['$\\xi(1+a)=1-a$ con $a=2s\\sin^2\\frac\\theta2\\ge0$; $|1-a|\\le1+a$.'] },
+      hints: ['θ = kΔx.', 'a = 2s sen²(θ/2) ≥ 0.'], solution: ['$\\xi(1+a)=1-a$ con $a=2s\\sin^2\\frac\\theta2\\ge0$; $|1-a|\\le1+a$.'] },
     { id: 'nu-e8', skill: 'integrador', difficulty: 5, prompt: 'Explica por qué el principio del máximo continuo (unidad de calor y ondas), el principio del máximo discreto y la condición $s\\le\\frac12$ son la misma idea; y por qué los elementos finitos para $-u\'\'$ son una proyección ortogonal (unidad de Hilbert). Escríbelo y compáralo con la solución.',
       check: { type: 'autoevaluacion', checklist: ['Continuo: u_t = u_xx ≤ 0 en un máximo interior.', 'Discreto: el nuevo valor es un promedio ponderado de los vecinos si s ≤ 1/2.', 's > 1/2 rompe la positividad de los pesos.', 'Galerkin: a(u − u_h, v) = 0 ⇒ proyección en el producto de energía.'] },
       hints: ['Combinación convexa.', 'Mejor aproximación en Hilbert.'], solution: ['Ver los teoremas de convergencia y de Galerkin.'] },

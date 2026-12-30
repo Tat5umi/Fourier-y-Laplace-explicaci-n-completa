@@ -6,9 +6,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=STIX+Two+Text:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&display=swap">
 <title>Transformada de Laplace — Fourier y Laplace</title>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/contrib/auto-render.min.js"></script>
 <link rel="stylesheet" href="assets/style.css"><script src="assets/common.js"></script>
 </head><body><main>
 
@@ -35,7 +35,7 @@ Si $\sigma=\Real s&gt;\alpha$: $\int_0^\infty|f(t)e^{-st}|\dd t\le M\int_0^\inft
 <div class="lab"><span class="lbl">Laboratorio 2D: el factor de amortiguamiento</span>
   <div class="grid2"><canvas id="cv_a" class="plot"></canvas><canvas id="cv_b" class="plot"></canvas></div>
   <div class="controls">
-    <label>$f(t)$ <select id="cvf"><option value="exp">e^t</option><option value="t2">t²</option><option value="sin">sin 3t</option><option value="osc">e^(0.5t)·cos 4t</option></select></label>
+    <label>$f(t)$ <select id="cvf"><option value="exp">e^t</option><option value="t2">t²</option><option value="sin">sen 3t</option><option value="osc">e^(0.5t)·cos 4t</option></select></label>
     <label>$\sigma$ <input type="range" id="cvs" min="-1" max="3" step="0.02" value="1.5"><output></output></label>
   </div>
   <div class="legend"><span style="--k:var(--axis)">$f(t)$</span><span style="--k:var(--c1)">$f(t)e^{-\sigma t}$</span><span style="--k:var(--c4)">$\int_0^T f e^{-\sigma t}\dd t$ en función de $T$</span></div>
@@ -50,7 +50,7 @@ Si $\sigma=\Real s&gt;\alpha$: $\int_0^\infty|f(t)e^{-st}|\dd t\le M\int_0^\inft
   <div class="controls">
     <label>$f(t)$ <select id="sf">
       <option value="p1">e^(−at)  →  1/(s+a)</option>
-      <option value="sin" selected>e^(−at)·sin ω₀t  →  ω₀/((s+a)²+ω₀²)</option>
+      <option value="sin" selected>e^(−at)·sen ω₀t  →  ω₀/((s+a)²+ω₀²)</option>
       <option value="cos">e^(−at)·cos ω₀t  →  (s+a)/((s+a)²+ω₀²)</option></select></label>
     <label>$a$ <input type="range" id="sa" min="0.2" max="3" step="0.05" value="1"><output></output></label>
     <label>$\omega_0$ <input type="range" id="sw" min="0.5" max="5" step="0.1" value="3"><output></output></label>

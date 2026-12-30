@@ -107,7 +107,7 @@ export const LAURENT: Unit = {
       check: { type: 'multiple', options: [
         { text: '1/z³', correct: true, feedback: 'Polo de orden 3.' },
         { text: '(1 − cos z)/z⁴', correct: true, feedback: 'Polo doble.' },
-        { text: 'sin z / z', correct: false, feedback: 'Evitable.' },
+        { text: 'sen z / z', correct: false, feedback: 'Evitable.' },
         { text: 'e^{1/z}', correct: false, feedback: 'Esencial.' },
         { text: 'e^z/z', correct: true, feedback: 'Polo simple, residuo 1.' }] },
       hints: ['Mira la parte principal de la serie de Laurent.', 'Finita y no nula ⇒ polo.'], solution: ['$\\frac1{z^3}$, $\\frac{1-\\cos z}{z^4}$, $\\frac{e^z}z$.'] },
@@ -123,8 +123,8 @@ export const LAURENT: Unit = {
       hints: ['¿Qué fórmula tienen los coeficientes negativos?', 'El radio r se puede achicar.'], solution: ['Ver la prueba del teorema.'] },
     { id: 'la-e5', skill: 'contraejemplo', difficulty: 3, prompt: '¿Qué función tiene infinitos ceros que se acumulan sin ser idénticamente nula?',
       check: { type: 'opcion', options: [
-        { text: 'sin(1/z) en ℂ∖{0}', correct: true, feedback: 'Se acumulan en 0, que no está en la región.' },
-        { text: 'sin z en ℂ', correct: false, feedback: 'Sus ceros nπ no se acumulan.' },
+        { text: 'sen(1/z) en ℂ∖{0}', correct: true, feedback: 'Se acumulan en 0, que no está en la región.' },
+        { text: 'sen z en ℂ', correct: false, feedback: 'Sus ceros nπ no se acumulan.' },
         { text: 'z² en ℂ', correct: false, feedback: 'Sólo un cero.' },
         { text: 'Ninguna: es imposible.', correct: false, feedback: 'Es posible si el punto de acumulación no está en la región.' }] },
       hints: ['El teorema exige que el punto de acumulación esté en la región.', 'Busca ceros 1/(nπ).'], solution: ['$\\sin\\frac1z$.'] },

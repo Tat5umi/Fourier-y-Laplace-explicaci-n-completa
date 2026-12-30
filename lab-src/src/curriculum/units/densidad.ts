@@ -15,7 +15,7 @@ export const DENSIDAD: Unit = {
     { id: 'completitud', why: 'C[a, b] completo; Cauchy uniforme.' },
     { id: 'conv_uniforme', why: 'Convergencia uniforme y continuidad del límite.' },
     { id: 'compacidad', why: 'Continuidad uniforme en compactos; subrecubrimientos finitos (Arzelà–Ascoli).' },
-    { id: 'potencias', why: 'Desarrollo de Taylor de cos y sin (de polinomios trigonométricos a polinomios).' },
+    { id: 'potencias', why: 'Desarrollo de Taylor de cos y sen (de polinomios trigonométricos a polinomios).' },
   ],
   goals: {
     concepts: ['conjunto denso', 'separable', 'convolución periódica', 'núcleo bueno (identidad aproximada)', 'núcleos de Dirichlet y de Fejér', 'polinomios de Bernstein', 'equicontinuidad'],
@@ -145,10 +145,10 @@ export const DENSIDAD: Unit = {
       hints: ['¿Qué propiedad permite restar f(x) dentro de la integral?', 'Integral 1 → δ → partir → cola.'], solution: ['Es la demostración del teorema de esta unidad.'] },
     { id: 'den-e5', skill: 'contraejemplo', difficulty: 2, prompt: '¿Qué ejemplo muestra que Arzelà–Ascoli necesita equicontinuidad?',
       check: { type: 'opcion', options: [
-        { text: 'sin(nx) en [0, π]', correct: true, feedback: 'Acotada, sin subsucesiones uniformemente convergentes.' },
+        { text: 'sen(nx) en [0, π]', correct: true, feedback: 'Acotada, sin subsucesiones uniformemente convergentes.' },
         { text: 'x/n en [0, 1]', correct: false, feedback: 'Es equicontinua y converge uniformemente.' },
         { text: 'n·x en [0, 1]', correct: false, feedback: 'No es uniformemente acotada: falla otra hipótesis.' },
-        { text: 'sin(x)/n en [0, π]', correct: false, feedback: 'Es equicontinua y converge uniformemente a 0.' }] },
+        { text: 'sen(x)/n en [0, π]', correct: false, feedback: 'Es equicontinua y converge uniformemente a 0.' }] },
       hints: ['Debe ser acotada y no equicontinua.', 'Oscilaciones cada vez más rápidas.'], solution: ['$\\sin(nx)$: acotada por $1$, no equicontinua, sin subsucesiones uniformemente convergentes.'] },
     { id: 'den-e6', skill: 'computacional', difficulty: 3, prompt: 'En el experimento, para la onda cuadrada, el máximo de $S_Nf$ tiende a $\\frac2\\pi\\int_0^\\pi\\frac{\\sin t}t\\,dt$. Con $\\int_0^\\pi\\frac{\\sin t}tdt\\approx1{,}851937$, calcula ese valor.',
       check: { type: 'numero', value: (2 / Math.PI) * 1.851937052, tol: 1e-5, misconceptions: [{ value: 1, tol: 1e-6, feedback: 'Ése es el valor de f; el sobrepico de Gibbs lo excede en ≈ 18 %… del salto (que es 2), es decir ≈ 9 %.' }, { value: 1.851937, tol: 1e-5, feedback: 'Falta el factor 2/π.' }] },

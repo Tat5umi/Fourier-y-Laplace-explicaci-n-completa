@@ -161,7 +161,7 @@ export const FUBINI: Unit = {
         { text: '(x² − y²)/(x² + y²)² en [0, 1]²', correct: true, feedback: 'Iteradas ±π/4.' },
         { text: 'e^{−(x² + y²)} en ℝ²', correct: false, feedback: 'Integrable: las iteradas coinciden.' },
         { text: 'xy e^{−x−y} en [0, ∞)²', correct: false, feedback: 'Positiva e integrable.' },
-        { text: 'sin(x)·sin(y) en [0, π]²', correct: false, feedback: 'Acotada en un dominio acotado: integrable.' }] },
+        { text: 'sen(x)·sen(y) en [0, π]²', correct: false, feedback: 'Acotada en un dominio acotado: integrable.' }] },
       hints: ['Busca una función no integrable con iteradas finitas.', 'Antisimetría.'], solution: ['La antisimétrica.'] },
     { id: 'fub-e6', skill: 'computacional', difficulty: 3, prompt: 'En el experimento, $\\int\\!\\int|f|$ fuera del disco de radio $\\delta$ para el ejemplo antisimétrico es aproximadamente $\\ln\\frac1\\delta+C$. ¿Cuánto aumenta al pasar de $\\delta=10^{-2}$ a $\\delta=10^{-4}$?',
       check: { type: 'numero', value: Math.log(100), tol: 1e-3, misconceptions: [{ value: 2, tol: 1e-3, feedback: 'Eso sería en base 10; la función es el logaritmo natural.' }, { value: 100, tol: 1e-3, feedback: 'El crecimiento es logarítmico, no proporcional.' }] },

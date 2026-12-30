@@ -100,7 +100,7 @@ export const PLANCHEREL: Unit = {
         { text: 'Porque en L¹ la transformada no es continua.', correct: false, feedback: 'En L¹ sí es continua.' },
         { text: 'Porque L¹ no es completo.', correct: false, feedback: 'L¹ es completo.' },
         { text: 'Porque Riemann–Lebesgue falla en L¹.', correct: false, feedback: 'Vale en L¹.' }] },
-      hints: ['Piensa en sin(πx)/(πx).', '¿Es integrable en valor absoluto?'], solution: ['$L^2\\not\\subseteq L^1$ en $\\mathbb R$.'] },
+      hints: ['Piensa en sen(πx)/(πx).', '¿Es integrable en valor absoluto?'], solution: ['$L^2\\not\\subseteq L^1$ en $\\mathbb R$.'] },
     { id: 'pl-e2', skill: 'definicion', difficulty: 2, prompt: 'Marca las propiedades de $\\mathcal F$ en $L^2(\\mathbb R)$.',
       check: { type: 'multiple', options: [
         { text: '‖ℱf‖₂ = ‖f‖₂', correct: true, feedback: 'Plancherel.' },

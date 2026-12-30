@@ -19,7 +19,7 @@ export const LTI: Unit = {
   goals: {
     concepts: ['linealidad e invariancia', 'respuesta al impulso', 'respuesta en frecuencia', 'causalidad', 'estabilidad BIBO', 'fase lineal y retardo de grupo', 'filtro ideal'],
     results: ['todo sistema LTI continuo en ℓ^∞₀ es una convolución', 'BIBO ⇔ h ∈ ℓ¹ (o L¹)', 'causal ⇔ h = 0 en t < 0', 'exponenciales como autofunciones', 'el paso bajo ideal no es causal ni BIBO-estable'],
-    proofs: ['descomposición en impulsos + continuidad', 'entrada adversaria sgn h', '∫|sin t/t| = ∞'],
+    proofs: ['descomposición en impulsos + continuidad', 'entrada adversaria sgn h', '∫|sen t/t| = ∞'],
     enables: ['muestreo e interpolación', 'transformada de Hilbert', 'filtros digitales'],
   },
   notation: ['Tiempo discreto: $x[n]$, $\\delta[n]$; continuo: $x(t)$. $H(\\omega)=\\int h(t)e^{-i\\omega t}dt$ (convención de Oppenheim, con $\\omega$ angular). $c_0$: sucesiones que tienden a $0$, con la norma del supremo.'],
@@ -99,7 +99,7 @@ export const LTI: Unit = {
       check: { type: 'multiple', options: [
         { text: 'h = e^{−t}H(t)', correct: true, feedback: 'Sí.' },
         { text: 'h = H(t)', correct: false, feedback: 'Integrador: no BIBO.' },
-        { text: 'h = sin(5t)/(πt)', correct: false, feedback: 'Ni causal ni BIBO.' },
+        { text: 'h = sen(5t)/(πt)', correct: false, feedback: 'Ni causal ni BIBO.' },
         { text: 'h = δ(t − 1)', correct: true, feedback: 'Retardo.' },
         { text: 'h = e^{−|t|}', correct: false, feedback: 'BIBO pero no causal.' }] },
       hints: ['Causal: h = 0 en t < 0.', 'BIBO: ∫|h| < ∞.'], solution: ['$e^{-t}H(t)$ y $\\delta(t-1)$.'] },
@@ -128,7 +128,7 @@ export const LTI: Unit = {
       hints: ['Conjuga la integral.', 'Euler.'], solution: ['$y=\\frac12(He^{i\\omega t}+\\bar He^{-i\\omega t})=\\operatorname{Re}(He^{i\\omega t})=|H|\\cos(\\omega t+\\arg H)$.'] },
     { id: 'lt-e8', skill: 'integrador', difficulty: 5, prompt: 'Relaciona tres apariciones del mismo núcleo $\\frac{\\sin}{t}$: el núcleo de Dirichlet (unidad de núcleos), el paso bajo ideal (esta unidad) y la interpolación de Shannon (siguiente). ¿Qué propiedad común explica el fenómeno de Gibbs y la falta de estabilidad? Escríbelo y compáralo con la solución.',
       check: { type: 'autoevaluacion', checklist: ['Dₙ y sinc son truncaciones abruptas en frecuencia.', 'Su norma L¹ crece como log: constantes de Lebesgue / ∫|h|.', 'Gibbs: el pico ≈ 9 % del salto no desaparece.', 'Shannon: la serie de sinc converge en L² pero no es estable en ℓ^∞.'] },
-      hints: ['¿Qué tienen en común Dₙ y sin(Wt)/(πt)?', 'Banach–Steinhaus.'], solution: ['Truncación abrupta en frecuencia ⇒ núcleo que decae como $1/t$ ⇒ norma $L^1$ logarítmica ⇒ Gibbs y no estabilidad en $L^\\infty$.'] },
+      hints: ['¿Qué tienen en común Dₙ y sen(Wt)/(πt)?', 'Banach–Steinhaus.'], solution: ['Truncación abrupta en frecuencia ⇒ núcleo que decae como $1/t$ ⇒ norma $L^1$ logarítmica ⇒ Gibbs y no estabilidad en $L^\\infty$.'] },
   ],
   connections: [
     '**Laplace en EDO:** $H(s)$ racional; aquí $H(\\omega)$ general.',

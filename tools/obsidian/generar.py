@@ -37,7 +37,8 @@ CARPETAS = ['00 Inicio', '01 Bloques', '02 Transformadas', '03 Conceptos', '04 C
 ROMANOS = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI']
 
 # Macros del sitio (assets/common.js), expandidas para MathJax.
-MACROS = {r'\sinc': r'\operatorname{sinc}', r'\Res': r'\operatorname{Res}', r'\R': r'\mathbb{R}', r'\C': r'\mathbb{C}',
+MACROS = {r'\sin': r'\operatorname{sen}', r'\sinh': r'\operatorname{senh}', r'\arcsin': r'\operatorname{arcsen}',
+          r'\sinc': r'\operatorname{sinc}', r'\Res': r'\operatorname{Res}', r'\R': r'\mathbb{R}', r'\C': r'\mathbb{C}',
           r'\N': r'\mathbb{N}', r'\Z': r'\mathbb{Z}', r'\Lap': r'\mathcal{L}', r'\Fou': r'\mathcal{F}',
           r'\Real': r'\operatorname{Re}', r'\Imag': r'\operatorname{Im}', r'\dd': r'\,\mathrm{d}',
           r'\sgn': r'\operatorname{sgn}', r'\erfc': r'\operatorname{erfc}', r'\rect': r'\operatorname{rect}'}
@@ -284,7 +285,7 @@ Estado del sitio (auditoría de la fase 1, 30 de diciembre de 2026):
 
 - **Texto:** STIX Two Text. **Interfaz:** IBM Plex Sans. **Fórmulas:** fuentes de KaTeX.
 - **Cuerpo:** 18 px/1,7 en las páginas y 17 px/1,6 en el laboratorio. Los tokens están duplicados entre `assets/style.css` y `lab-src/src/ui/lab.css`.
-- **KaTeX:** 0.16.11 en las páginas y ^0.19.1 en el laboratorio. Las macros (`\dd`, `\R`, `\Fou`, …) sólo existen en las páginas.
+- **KaTeX:** la misma versión y las mismas macros en las páginas y en el laboratorio; `\sin` se compone «sen».
 - **Tamaños mínimos:** rótulos de 11 px en `common.js` y `Plot.tsx`; 22 tamaños por debajo de 0,8rem en `lab.css`.
 - **Contraste:** `--muted` sobre `--paper` en el laboratorio da 4,28:1 (AA pide 4,5:1).
 
@@ -295,7 +296,7 @@ dec = '''# Decisiones
 | Decisión | Opciones | Estado |
 |---|---|---|
 | Convención de Fourier | marcar cada fórmula (elegida) · unificar | hecho: páginas y laboratorio |
-| `\\sin` como «sen» | sí · no | pendiente |
+| `\\sin` como «sen» | sí · no | sí: hecho con una macro común |
 | Catálogo único de bibliografía | `catalog.ts` del que se generan books.ts, bibliografia.html, README, .bib y estas fichas | hecho |
 | Propiedades de las notas | sólo al crear (actual) · que el script también las actualice | pendiente |
 | Estilo CSS en Obsidian | copiar el snippet a `.obsidian/snippets` | copiado; se activa en Ajustes → Apariencia |
@@ -313,7 +314,7 @@ pend = '''# Pendientes (de la auditoría de la fase 1)
 - [x] Completar el año y la editorial en el catálogo (ver las fichas de libro).
 - [ ] Fuentes externas: separar «consultada» de «no comprobada»; DOI sólo si se verifican.
 - [x] Inventario de convenciones fórmula por fórmula en las páginas y el laboratorio.
-- [ ] Tipografía: tokens comunes, KaTeX igualado, mínimo de 12 px, contraste AA, impresión.
+- [ ] Tipografía: tokens comunes, mínimo de 12 px, contraste AA, impresión.
 - [ ] Mover a una carpeta estable los 11 PDF que están en `Downloads/Books`; si se mueven, cambiar `_carpeta` en `creditos.json` y regenerar.
 '''
 poner(f'08 Pendientes/{nombre("Pendientes")}.md', nota({'tipo': 'pendientes', 'estado': 'abierto', 'tags': ['fl/pendiente']}, pend))

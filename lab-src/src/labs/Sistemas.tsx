@@ -10,8 +10,8 @@ import { REF } from '../content/refs';
 import { Actions, Block, Busy, Failure, LabHeader, LevelTabs, MathInput, Md, Metrics, NumField, Refs, Select, Tex, Warnings, useCompute, useHashState, type Level } from '../ui/kit';
 
 const PRESETS = [
-  { label: 'Oscilador amortiguado forzado: y″ + 0.4y′ + 4y = sin t', coeffs: [1, 0.4, 4], g: 'sin(t)', y0: [1, 0], impulse: false },
-  { label: 'Resonancia pura: y″ + y = sin t (polo doble en ±i)', coeffs: [1, 0, 1], g: 'sin(t)', y0: [0, 0], impulse: false },
+  { label: 'Oscilador amortiguado forzado: y″ + 0.4y′ + 4y = sen t', coeffs: [1, 0.4, 4], g: 'sin(t)', y0: [1, 0], impulse: false },
+  { label: 'Resonancia pura: y″ + y = sen t (polo doble en ±i)', coeffs: [1, 0, 1], g: 'sin(t)', y0: [0, 0], impulse: false },
   { label: 'Golpe: y″ + 0.2y′ + y = δ(t)', coeffs: [1, 0.2, 1], g: '0', y0: [0, 0], impulse: true },
   { label: 'Sobreamortiguado al escalón: y″ + 5y′ + 4y = u(t)', coeffs: [1, 5, 4], g: '1', y0: [0, 0], impulse: false },
   { label: 'Circuito RC: y′ + 2y = cos 3t', coeffs: [1, 2], g: 'cos(3*t)', y0: [0], impulse: false },

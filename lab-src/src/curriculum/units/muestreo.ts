@@ -119,11 +119,11 @@ export const MUESTREO: Unit = {
       hints: ['¿En qué intervalo vive x̂?', 'Inversa de un trozo de exponencial.'], solution: ['Ver la prueba del teorema.'] },
     { id: 'mu-e5', skill: 'contraejemplo', difficulty: 2, prompt: '¿Qué muestra que la condición $f_s>2f_0$ es estricta para sinusoides?',
       check: { type: 'opcion', options: [
-        { text: 'sin(2π f₀ t) muestreada a f_s = 2f₀ da muestras nulas.', correct: true, feedback: 'Se pierde la señal.' },
+        { text: 'sen(2π f₀ t) muestreada a f_s = 2f₀ da muestras nulas.', correct: true, feedback: 'Se pierde la señal.' },
         { text: 'cos(2π f₀ t) muestreada a 4f₀.', correct: false, feedback: 'Se reconstruye bien.' },
         { text: 'Una señal de duración finita.', correct: false, feedback: 'Ése es otro problema (no es de banda limitada).' },
         { text: 'La sinc.', correct: false, feedback: 'Está en L² y se reconstruye.' }] },
-      hints: ['Muestras en kT = k/(2f₀).', 'sin(πk) = 0.'], solution: ['$\\sin(2\\pi f_0t)$ a $2f_0$.'] },
+      hints: ['Muestras en kT = k/(2f₀).', 'sen(πk) = 0.'], solution: ['$\\sin(2\\pi f_0t)$ a $2f_0$.'] },
     { id: 'mu-e6', skill: 'computacional', difficulty: 3, prompt: 'En el experimento, ¿cuál es (aproximadamente, en dB) el lóbulo lateral máximo de la ventana de Hann respecto del principal?',
       check: { type: 'numero', value: -31.5, tol: 0.05, misconceptions: [{ value: -13.3, tol: 0.05, feedback: 'Ése es el de la rectangular.' }] },
       hints: ['Mira la tabla del experimento.', 'Entre −30 y −33 dB.'], solution: ['$\\approx-31{,}5$ dB.'] },

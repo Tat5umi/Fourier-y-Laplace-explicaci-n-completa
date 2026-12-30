@@ -113,7 +113,7 @@ export const STURM: Unit = {
       hints: ['El corchete p(uv′ − u′v) debe anularse.', 'Dos condiciones en un extremo no dejan autovalores.'], solution: ['Dirichlet, Robin separadas y periódicas.'] },
     { id: 'st-e3', skill: 'calculo', difficulty: 2, prompt: 'En el ejemplo de Robin ($a_0=-2$, $a_l=3$), ¿cuánto vale el autovalor negativo (tres decimales)?',
       check: { type: 'numero', value: -3.93892, tol: 2e-4, misconceptions: [{ value: 3.93892, tol: 2e-4, feedback: 'Es negativo: λ = −γ².' }, { value: -1.98467, tol: 2e-4, feedback: 'Ése es γ; el autovalor es −γ².' }] },
-      hints: ['(γ² − 6) sinh γ + γ cosh γ = 0.', 'γ ≈ 1,985.'], solution: ['$\\lambda_0\\approx-3{,}939$.'] },
+      hints: ['(γ² − 6) senh γ + γ cosh γ = 0.', 'γ ≈ 1,985.'], solution: ['$\\lambda_0\\approx-3{,}939$.'] },
     { id: 'st-e4', skill: 'demostracion', difficulty: 3, prompt: 'Ordena los pasos de la prueba de completitud.',
       check: { type: 'orden', steps: [
         'Se desplaza q para que 0 no sea autovalor.',
@@ -136,7 +136,7 @@ export const STURM: Unit = {
       hints: ['Energía.', '¿Qué funciones tienen φ′ ≡ 0?'], solution: ['$\\lambda\\int r\\varphi^2=\\int p\\varphi\'^2+q\\varphi^2\\ge0$; si es $0$, $\\varphi$ es constante y $q\\varphi=0$: con Dirichlet $\\varphi=0$, con Neumann $\\varphi=1$ si $q\\equiv0$.'] },
     { id: 'st-e8', skill: 'integrador', difficulty: 5, prompt: 'Una barra con conductividad $p(x)=1+x$ y extremos a temperatura $0$ parte de $u(x,0)=\\sin\\pi x$. Usa la teoría de esta unidad para describir $u(x,t)$ para $t$ grande, estimar la tasa de decaimiento y explicar por qué no basta con la serie de senos. Escríbelo y compáralo con la solución.',
       check: { type: 'autoevaluacion', checklist: ['Separé variables: u = Σ cₙ e^{−λₙt} φₙ con −((1+x)φ′)′ = λφ.', 'Para t grande domina el primer modo: u ≈ c₁e^{−14,34t}φ₁.', 'Los senos no son autofunciones de este operador: sus coeficientes se acoplan.', 'La completitud en L² garantiza la convergencia del desarrollo.'] },
-      hints: ['λ₁ ≈ 14,34 (experimento).', '¿Es sin πx autofunción?'], solution: ['$u\\approx c_1e^{-14{,}34t}\\varphi_1(x)$, $c_1=\\int_0^1\\sin(\\pi x)\\varphi_1$. La serie de senos no diagonaliza el operador con $p$ variable; la base correcta es la de Sturm–Liouville.'] },
+      hints: ['λ₁ ≈ 14,34 (experimento).', '¿Es sen πx autofunción?'], solution: ['$u\\approx c_1e^{-14{,}34t}\\varphi_1(x)$, $c_1=\\int_0^1\\sin(\\pi x)\\varphi_1$. La serie de senos no diagonaliza el operador con $p$ variable; la base correcta es la de Sturm–Liouville.'] },
   ],
   connections: [
     '**Teorema espectral:** Sturm–Liouville regular es el ejemplo canónico.',

@@ -122,7 +122,7 @@ export const LP: Unit = {
         { text: 'La máquina de escribir (indicatrices de los intervalos diádicos en orden).', correct: true, feedback: '‖fₙ‖_p → 0 y fₙ(x) no converge en ningún x.' },
         { text: 'xⁿ en [0, 1]', correct: false, feedback: 'Converge c.t.p. (a 0).' },
         { text: 'n^{1/p}𝟏_(0,1/n)', correct: false, feedback: 'Converge c.t.p. y no en Lᵖ: es el contraejemplo recíproco.' },
-        { text: 'sin(nx)/n', correct: false, feedback: 'Converge uniformemente.' }] },
+        { text: 'sen(nx)/n', correct: false, feedback: 'Converge uniformemente.' }] },
       hints: ['Necesitas norma pequeña y que cada punto sea «visitado» infinitas veces.', 'Intervalos que barren [0, 1] cada vez más estrechos.'], solution: ['La máquina de escribir.'] },
     { id: 'lp-e6', skill: 'computacional', difficulty: 2, prompt: 'En el experimento, para $a=\\frac12$ y $p=1$, la integral truncada es $\\int_0^1\\min(n,x^{-1/2})=2-\\frac1n$. ¿Cuánto vale para $n=10$?',
       check: { type: 'numero', value: 1.9, tol: 1e-9, misconceptions: [{ value: 2, tol: 1e-9, feedback: 'Ése es el límite.' }, { value: 1.8, tol: 1e-9, feedback: 'Revisa: 2 − 1/10.' }] },

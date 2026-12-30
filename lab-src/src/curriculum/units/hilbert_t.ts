@@ -76,7 +76,7 @@ export const HILBERT_T: Unit = {
       refs: [{ book: 'externa', citation: EXTERNAL.riesz, where: 'artículo completo', covers: 'acotación de la función conjugada en Lᵖ, 1 < p < ∞ (versión en la circunferencia)', verified: 'externa', role: 'principal' }] },
   ],
   examples: [
-    { title: 'Hilbert de cos y sin', level: 1, statement: 'Calcular $\\mathcal H\\cos(2\\pi f_0t)$ con $f_0>0$.', solution: ['Componentes en $\\pm f_0$ multiplicadas por $\\mp i$: $\\mathcal H\\cos=\\sin$.', 'Señal analítica: $e^{2\\pi if_0t}$; envolvente $1$.'], why: 'El caso más simple.' },
+    { title: 'Hilbert de cos y sen', level: 1, statement: 'Calcular $\\mathcal H\\cos(2\\pi f_0t)$ con $f_0>0$.', solution: ['Componentes en $\\pm f_0$ multiplicadas por $\\mp i$: $\\mathcal H\\cos=\\sin$.', 'Señal analítica: $e^{2\\pi if_0t}$; envolvente $1$.'], why: 'El caso más simple.' },
     { title: 'Hilbert de una indicatriz', level: 2, statement: 'Calcular $\\mathcal H\\mathbf 1_{[-1,1]}$.', solution: ['$\\frac1\\pi\\operatorname{vp}\\int_{-1}^1\\frac{dt}{x-t}=\\frac1\\pi\\log\\left|\\frac{x+1}{x-1}\\right|$.', 'Singularidades logarítmicas en $\\pm1$: $\\mathcal H$ no envía $L^\\infty$ en $L^\\infty$.'], why: 'Mismo fenómeno que la no estabilidad BIBO.' },
     { title: 'Señal AM', level: 3, statement: 'Envolvente de $x=(1+0{,}5\\cos2\\pi t)\\cos(2\\pi\\cdot20t)$.', solution: ['$a=1+0{,}5\\cos2\\pi t$ tiene espectro en $\\{-1,0,1\\}$; $f_0=20>1$.', 'Por Bedrosian, $|z|=1+0{,}5\\cos2\\pi t$.'], why: 'Demodulación por señal analítica.' },
     { title: 'Kramers–Kronig para el RC', level: 4, statement: 'Comprobar Kramers–Kronig con $h=e^{-t}H(t)$.', solution: ['$R=\\frac1{1+4\\pi^2\\xi^2}$ (lorentziana), $X=-\\frac{2\\pi\\xi}{1+4\\pi^2\\xi^2}$.', 'La transformada de Hilbert de una lorentziana es su «dispersión».'], why: 'Absorción y dispersión en óptica.' },
@@ -102,7 +102,7 @@ export const HILBERT_T: Unit = {
         { text: 'Elimina las frecuencias negativas.', correct: false, feedback: 'Eso lo hace f + iHf.' },
         { text: 'Deriva la señal.', correct: false, feedback: 'La derivada multiplica por 2πiξ.' },
         { text: 'Filtra paso bajo.', correct: false, feedback: '|−i sgn| = 1: no cambia módulos.' }] },
-      hints: ['Multiplicador de módulo 1.', 'cos ↦ sin.'], solution: ['$-i\\operatorname{sgn}\\xi$.'] },
+      hints: ['Multiplicador de módulo 1.', 'cos ↦ sen.'], solution: ['$-i\\operatorname{sgn}\\xi$.'] },
     { id: 'ht-e2', skill: 'definicion', difficulty: 2, prompt: 'Marca las propiedades de $\\mathcal H$ en $L^2$.',
       check: { type: 'multiple', options: [
         { text: 'Es una isometría.', correct: true, feedback: 'Plancherel.' },
@@ -118,12 +118,12 @@ export const HILBERT_T: Unit = {
         'Se escribe a cos(2πf₀t) = ½(a e^{2πif₀t} + a e^{−2πif₀t}).',
         'La modulación traslada el espectro de a a [f₀ − W, f₀ + W] y a su simétrico.',
         'Como f₀ > W, cada trozo está en un semieje, donde el multiplicador es constante (−i o i).',
-        'Se obtiene H(a cos) = a sin.'], feedbackWrong: 'Euler → modulación → semiejes → resultado.' },
+        'Se obtiene H(a cos) = a sen.'], feedbackWrong: 'Euler → modulación → semiejes → resultado.' },
       hints: ['¿Dónde vive cada término?', 'f₀ > W evita tocar ξ = 0.'], solution: ['Ver la prueba del teorema.'] },
     { id: 'ht-e5', skill: 'contraejemplo', difficulty: 2, prompt: '¿Qué muestra que $\\mathcal H$ no es acotado en $L^\\infty$?',
       check: { type: 'opcion', options: [
         { text: 'H 1_{[−1,1]} = (1/π) log|(x + 1)/(x − 1)|.', correct: true, feedback: 'Singularidades logarítmicas.' },
-        { text: 'H cos = sin.', correct: false, feedback: 'Acotada.' },
+        { text: 'H cos = sen.', correct: false, feedback: 'Acotada.' },
         { text: 'H² = −I.', correct: false, feedback: 'No dice nada de L^∞.' },
         { text: 'La isometría en L².', correct: false, feedback: 'Es en L².' }] },
       hints: ['Busca una función acotada con transformada no acotada.', 'Saltos.'], solution: ['La indicatriz.'] },

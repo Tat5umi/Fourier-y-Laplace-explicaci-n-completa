@@ -74,7 +74,7 @@ export const INTERCAMBIO: Unit = {
   experiments: [
     { id: 'intercambio', title: 'Cinco sucesiones frente a los teoremas de intercambio', studies: 'para cada sucesión: $\\sup|f_n-f|$, $\\left|\\int f_n-\\int f\\right|$ y $\\sup|f_n\'-g|$ (donde $g$ es el límite puntual de las derivadas), frente a $n$',
       hypotheses: 'supremos en una rejilla de 4001 puntos (cotas inferiores de los verdaderos), integrales por Simpson; las fórmulas exactas de los supremos y las integrales se muestran al lado',
-      params: 'la sucesión y n', expected: 'sin(nx)/n²: las tres cantidades → 0. sin(nx)/√n: la primera y la segunda → 0, las derivadas no convergen. x/(1+n²x²): f converge uniformemente, f′ converge puntualmente a un límite discontinuo con sup|fₙ′ − g| = 1. n²x(1−x)ⁿ: la integral → 1. xⁿ: no uniforme, pero la integral sí converge',
+      params: 'la sucesión y n', expected: 'sen(nx)/n²: las tres cantidades → 0. sen(nx)/√n: la primera y la segunda → 0, las derivadas no convergen. x/(1+n²x²): f converge uniformemente, f′ converge puntualmente a un límite discontinuo con sup|fₙ′ − g| = 1. n²x(1−x)ⁿ: la integral → 1. xⁿ: no uniforme, pero la integral sí converge',
       conclusion: 'en cada caso, cuando falla la hipótesis del teorema y falla el intercambio, el experimento muestra cuál cantidad no tiende a 0; xⁿ muestra que la hipótesis no es necesaria',
       cannotConclude: 'el experimento no demuestra ningún intercambio: muestra cantidades para finitos n. En x/(1+n²x²) el supremo de |fₙ′ − g| (que es 1) no se alcanza y la rejilla lo subestima para n grande.' },
   ],
@@ -82,7 +82,7 @@ export const INTERCAMBIO: Unit = {
     { id: 'i-e1', skill: 'comprension', difficulty: 1, prompt: '¿Qué hipótesis permite derivar término a término una serie $\\sum f_n$ de funciones $C^1$ en $[a,b]$?',
       check: { type: 'opcion', options: [
         { text: 'Que Σfₙ′ converja uniformemente y Σfₙ(x₀) converja en algún punto.', correct: true, feedback: 'Es el corolario de esta unidad (Apostol 9.14).' },
-        { text: 'Que Σfₙ converja uniformemente.', correct: false, feedback: 'Σ sin(n³x)/n² converge uniformemente y la serie derivada Σ n cos(n³x) diverge.' },
+        { text: 'Que Σfₙ converja uniformemente.', correct: false, feedback: 'Σ sen(n³x)/n² converge uniformemente y la serie derivada Σ n cos(n³x) diverge.' },
         { text: 'Que Σfₙ′ converja puntualmente.', correct: false, feedback: 'x/(1+n²x²) muestra que la convergencia puntual de las derivadas no basta.' },
         { text: 'Que cada fₙ sea acotada.', correct: false, feedback: 'No dice nada de las derivadas.' }] },
       hints: ['La hipótesis tiene que estar sobre las derivadas.', 'Recuerda el teorema 9.13 de Apostol.'], solution: ['Convergencia uniforme de $\\sum f_n\'$ más convergencia de $\\sum f_n$ en un punto.'] },
@@ -92,7 +92,7 @@ export const INTERCAMBIO: Unit = {
         { text: 'fₙ = n²x(1 − x)ⁿ', correct: false, feedback: '∫fₙ → 1, ∫ lím = 0.' },
         { text: 'fₙ = xⁿ', correct: true, feedback: 'No uniforme, pero 1/(n+1) → 0 = ∫ lím.' },
         { text: 'fₙ = n·𝟏_{(0, 1/n)}', correct: false, feedback: '∫fₙ = 1 para todo n y el límite puntual es 0.' },
-        { text: 'fₙ = sin(nx)/n', correct: true, feedback: 'Uniforme a 0.' }] },
+        { text: 'fₙ = sen(nx)/n', correct: true, feedback: 'Uniforme a 0.' }] },
       hints: ['Calcula las dos cosas en cada caso; no basta mirar si hay uniformidad.', 'Las jorobas de masa constante son el patrón del fallo.'], solution: ['Se cumple en $\\frac xn$, $x^n$ y $\\frac{\\sin nx}n$; falla en $n^2x(1-x)^n$ y $n\\mathbf 1_{(0,1/n)}$.'] },
     { id: 'i-e3', skill: 'calculo', difficulty: 2, prompt: 'Calcula $\\displaystyle\\lim_{n\\to\\infty}\\int_0^2\\left(x^2+\\frac{\\cos(nx)}{\\sqrt n}\\right)dx$.',
       check: { type: 'numero', value: 8 / 3, tol: 1e-12, misconceptions: [{ value: 4, tol: 1e-12, feedback: 'Esa es la integral de 2x; revisa ∫₀² x² dx.' }, { value: 8 / 3 + 2, tol: 1e-12, feedback: 'El término cos(nx)/√n tiende uniformemente a 0: no aporta.' }] },
@@ -106,8 +106,8 @@ export const INTERCAMBIO: Unit = {
       hints: ['Empieza recuperando fₙ a partir de fₙ′.', 'Teorema fundamental → integral uniforme → límite → derivada.'], solution: ['Es la demostración del teorema de esta unidad.'] },
     { id: 'i-e5', skill: 'contraejemplo', difficulty: 2, prompt: '¿Qué sucesión muestra que «$f_n\\to f$ uniformemente» no basta para que $f_n\'\\to f\'$?',
       check: { type: 'opcion', options: [
-        { text: 'sin(nx)/√n', correct: true, feedback: 'Converge uniformemente a 0 y fₙ′(0) = √n → ∞.' },
-        { text: 'sin(nx)/n²', correct: false, feedback: 'Aquí las derivadas cos(nx)/n sí convergen uniformemente a 0.' },
+        { text: 'sen(nx)/√n', correct: true, feedback: 'Converge uniformemente a 0 y fₙ′(0) = √n → ∞.' },
+        { text: 'sen(nx)/n²', correct: false, feedback: 'Aquí las derivadas cos(nx)/n sí convergen uniformemente a 0.' },
         { text: 'xⁿ en [0, 1]', correct: false, feedback: 'Ni siquiera converge uniformemente.' },
         { text: 'x/n', correct: false, feedback: 'fₙ′ = 1/n → 0 = f′.' }] },
       hints: ['Busca amplitud pequeña con frecuencia grande.', 'La pendiente crece como amplitud × frecuencia.'], solution: ['$\\frac{\\sin nx}{\\sqrt n}$: amplitud $n^{-1/2}\\to0$, pendiente $n^{1/2}\\to\\infty$.'] },

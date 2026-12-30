@@ -106,11 +106,11 @@ export const COMPLETITUD: Unit = {
       hints: ['Un subconjunto de un completo es completo si y sólo si es cerrado.', 'Busca sucesiones de Cauchy cuyo límite «se salga».'], solution: ['Sólo $[0,\\infty)$.'] },
     { id: 'cmp-e2', skill: 'definicion', difficulty: 2, prompt: 'Marca las funciones que son **contracciones** en el conjunto indicado.',
       check: { type: 'multiple', options: [
-        { text: 'cos x en [0, 1]', correct: true, feedback: '|cos′| ≤ sin 1 < 1.' },
+        { text: 'cos x en [0, 1]', correct: true, feedback: '|cos′| ≤ sen 1 < 1.' },
         { text: 'x/2 + 1 en ℝ', correct: true, feedback: 'α = 1/2.' },
         { text: 'x² en [0, 1]', correct: false, feedback: '|x² − y²| = |x + y||x − y| y x + y llega a 2.' },
         { text: 'x + 1/x en [1, ∞)', correct: false, feedback: 'La razón tiende a 1: no hay α < 1 uniforme.' },
-        { text: 'sin x en [0, 1]', correct: false, feedback: '|sin x − sin 0|/|x − 0| → 1 cuando x → 0: no hay α < 1 (y su único punto fijo, 0, sí existe).' }] },
+        { text: 'sen x en [0, 1]', correct: false, feedback: '|sen x − sen 0|/|x − 0| → 1 cuando x → 0: no hay α < 1 (y su único punto fijo, 0, sí existe).' }] },
       hints: ['Usa el valor medio: basta |g′| ≤ α < 1 en un intervalo.', 'Revisa el valor de |g′| en el extremo izquierdo.'], solution: ['Contracciones: $\\cos$ en $[0,1]$ ($\\alpha=\\sin1$) y $\\frac x2+1$ ($\\alpha=\\frac12$). No: $x^2$, $x+\\frac1x$ y $\\sin x$ en $[0,1]$ (su derivada vale $1$ en $0$, y $|\\sin x-\\sin0|/|x-0|\\to1$).'] },
     { id: 'cmp-e3', skill: 'calculo', difficulty: 3, prompt: 'Para $g=\\cos$ en $[0,1]$ con $x_0=1$, la cota de Banach es $\\frac{\\alpha^n}{1-\\alpha}|x_1-x_0|$ con $\\alpha=\\sin1$. ¿Cuál es el menor $n$ con cota $<10^{-6}$?',
       check: { type: 'numero', value: Math.ceil(Math.log(1e-6 * (1 - Math.sin(1)) / (1 - Math.cos(1))) / Math.log(Math.sin(1))), tol: 0, misconceptions: [{ value: 32, tol: 0.07, feedback: 'Eso es lo que hace falta en la práctica (error real); la pregunta es por la cota a priori.' }] },

@@ -132,7 +132,7 @@ export const MEDIDA: Unit = {
         { text: 'f(x) = 1/√x en (0, 1], f(0) = 0', correct: true, feedback: 'Una sola discontinuidad y no integrable Riemann.' },
         { text: 'La función de Dirichlet', correct: false, feedback: 'Es acotada; su conjunto de discontinuidades es [0, 1].' },
         { text: 'La función de Thomae', correct: false, feedback: 'Es acotada e integrable.' },
-        { text: 'sin(1/x) con f(0) = 0', correct: false, feedback: 'Acotada e integrable.' }] },
+        { text: 'sen(1/x) con f(0) = 0', correct: false, feedback: 'Acotada e integrable.' }] },
       hints: ['Necesitas pocas discontinuidades y no integrabilidad.', 'Una función no acotada.'], solution: ['$x^{-1/2}$: $D=\\{0\\}$ y $U(P)=\\infty$ para toda partición.'] },
     { id: 'mz-e6', skill: 'computacional', difficulty: 2, prompt: 'En el experimento, los intervalos del recubrimiento de los racionales tienen longitudes $\\frac\\varepsilon{2^k}$, $k=1,\\dots,N$. Con $\\varepsilon=0{,}01$ y $N=10$, ¿cuál es la suma de sus longitudes?',
       check: { type: 'numero', value: 0.01 * (1 - 2 ** -10), tol: 1e-9, misconceptions: [{ value: 0.01, tol: 1e-9, feedback: 'Ésa es la suma de la serie infinita; con N = 10 términos falta 0,01·2⁻¹⁰.' }, { value: 0.02, tol: 1e-9, feedback: 'La serie empieza en k = 1: Σ 2⁻ᵏ = 1, no 2.' }] },

@@ -43,7 +43,7 @@ Regla: **ninguna página contiene matemática**. Todos los algoritmos están en 
 | math.js | 15.3 | Apache-2.0 | Analizador de expresiones con AST. El AST se **compila a funciones JS propias** (reales y complejas), así que la evaluación es rápida y con semántica controlada (`sinc`, `u`, `rect`, rechazo explícito de `delta`) | Escribir un analizador propio: más riesgo que beneficio |
 | Nerdamer | 2.1 | Apache-2.0 | `laplace` e `ilt` simbólicos; numerador y denominador | Algebrite: no tiene transformada de Laplace. Sólo se usa dentro del worker, y su resultado **siempre se contrasta numéricamente** (en 3 puntos complejos para N/D) porque falla en casos comunes |
 | Plotly.js (dist-min) | 4.3 | MIT | Gráficas científicas con zoom, lectura de valores, escala log, superficies 3D en WebGL y exportación PNG en un solo paquete | D3 (habría que construir cada eje y cada interacción) y Three.js (sólo 3D, sin ejes científicos). Plotly se carga de forma diferida |
-| KaTeX | 0.19 | MIT | Ya lo usaba el sitio; renderizado síncrono y rápido | MathJax: más pesado |
+| KaTeX | 0.19.1 (la misma en las páginas) | MIT | Ya lo usaba el sitio; renderizado síncrono y rápido | MathJax: más pesado |
 | idb | 8.0 | ISC | Envoltura mínima (≈1 kB) de IndexedDB con promesas | localStorage: límite de ~5 MB y sin binarios (las corridas guardan PNG) |
 | Vitest | 5.1 | MIT | Pruebas con la misma configuración de Vite | — |
 
@@ -106,3 +106,7 @@ Todo bloque con una transformada (`\hat`, `\widehat`, `\Fou`) lleva `data-conv`,
 Los coeficientes de las series no se marcan, porque llevan su normalización escrita. `lab-src/tests/convenciones.test.ts` falla si aparece una transformada sin marca.
 
 En el laboratorio la marca es el campo `convention` de `Definition` y `Theorem` (rótulos en `curriculum/convention.ts`, iguales a los de las páginas). Se refiere al enunciado; si en él no hay transformadas, a su demostración. La misma prueba exige el campo donde aparece una transformada y comprueba que no contradiga el núcleo escrito. Las unidades de series (`SERIES_UNITS`) quedan fuera. Las notas de Obsidian toman la convención de este campo.
+
+## Macros de KaTeX
+
+Las macros están en `assets/common.js` (páginas), `lab-src/src/ui/macros.ts` (laboratorio) y `tools/obsidian/generar.py` (notas); `tests/tipografia.test.ts` exige que sean iguales y que las páginas carguen la versión de KaTeX instalada en `lab-src`. En el código de las fórmulas se escribe `\sin`, que se compone «sen»; en el texto corrido se escribe «sen». Las expresiones que teclea el usuario aceptan `sin` y `sen`.

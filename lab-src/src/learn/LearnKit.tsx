@@ -1166,7 +1166,7 @@ function DistWidget() {
     <div className="widget">
       <div className="row3">
         <label className="select">Función de prueba φ<select value={tf} onChange={(e) => setTf(e.target.value)}>{TEST_FNS.map((q) => <option key={q.id} value={q.id}>{q.label}</option>)}</select></label>
-        <label className="select">Aproximación de δ<select value={kind} onChange={(e) => setKind(e.target.value as DeltaApprox)}><option value="gauss">gaussiana</option><option value="caja">caja 1/(2ε)·𝟙[−ε, ε]</option><option value="dirichlet">Dirichlet sin(x/ε)/(πx)</option></select></label>
+        <label className="select">Aproximación de δ<select value={kind} onChange={(e) => setKind(e.target.value as DeltaApprox)}><option value="gauss">gaussiana</option><option value="caja">caja 1/(2ε)·𝟙[−ε, ε]</option><option value="dirichlet">Dirichlet sen(x/ε)/(πx)</option></select></label>
       </div>
       <p className="note"><Tex tex={T.tex} />; <Tex tex={`\\varphi(0)=${T.phi(0).toFixed(6)}`} /></p>
       <div className="row2">
@@ -1174,7 +1174,7 @@ function DistWidget() {
           { x: eps, y: acts, mode: 'lines+markers', name: '⟨K_ε, φ⟩', line: { color: t.c1 } },
           { x: [eps[eps.length - 1], eps[0]], y: [T.phi(0), T.phi(0)], mode: 'lines', name: 'φ(0)', line: { color: t.axis, dash: 'dash' } }]}
           layout={{ xaxis: { title: 'ε', type: 'log', autorange: 'reversed' } }} />
-        <Plot ariaLabel="función de prueba" height={240} data={[{ x: xs, y: xs.map(T.phi), mode: 'lines', name: 'φ', line: { color: t.c1 } }, { x: xs, y: xs.map((x) => Math.sin(16 * x) * T.phi(x)), mode: 'lines', name: 'sin(16x)·φ', line: { color: t.c3 } }]}
+        <Plot ariaLabel="función de prueba" height={240} data={[{ x: xs, y: xs.map(T.phi), mode: 'lines', name: 'φ', line: { color: t.c1 } }, { x: xs, y: xs.map((x) => Math.sin(16 * x) * T.phi(x)), mode: 'lines', name: 'sen(16x)·φ', line: { color: t.c3 } }]}
           layout={{ xaxis: { title: 'x' } }} />
       </div>
       <table className="metrics"><tbody>
@@ -1503,7 +1503,7 @@ function PicardWidget() {
       </div>
       <table className="metrics"><tbody>
         <tr><th>máx |y{k} − y| en [0, {fam.T}]</th><td>{errs[k].toExponential(2)}</td><td className="note">{fam.L === null ? 'f no es globalmente Lipschitz' : `L = ${fam.L}`}</td></tr>
-        <tr><th>Grönwall, y′ = sin y, δ = 10⁻³</th><td>{gr[50].sep.toExponential(2)}</td><td className="note">separación en t = 5; cota δe⁵ = {gr[50].bound.toExponential(2)}</td></tr>
+        <tr><th>Grönwall, y′ = sen y, δ = 10⁻³</th><td>{gr[50].sep.toExponential(2)}</td><td className="note">separación en t = 5; cota δe⁵ = {gr[50].bound.toExponential(2)}</td></tr>
       </tbody></table>
     </div>
   );
