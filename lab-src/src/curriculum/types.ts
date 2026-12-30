@@ -140,8 +140,13 @@ export interface Exercise {
   solution: string[];
 }
 
-/** Problema abierto de investigación relacionado con la unidad. No es un ejercicio: nadie conoce la respuesta. */
-export interface OpenProblem { id: string; title: string; statement: string; known: string; whyHere: string; refs: Ref[] }
+/**
+ * Estado de un problema en una fecha. «anunciado»: hay una demostración publicada sin comprobación independiente conocida.
+ * Un anuncio no cierra el problema; pasa a «resuelto» (y sale de la lista) cuando la comunidad lo acepta.
+ */
+export interface OpenStatus { state: 'abierto' | 'anunciado'; checked: string; note: string }
+/** Problema de investigación relacionado con la unidad, sin respuesta aceptada. No es un ejercicio. */
+export interface OpenProblem { id: string; title: string; statement: string; known: string; status: OpenStatus; whyHere: string; refs: Ref[] }
 
 export interface Unit {
   id: string; concept: string; title: string; block: Block;

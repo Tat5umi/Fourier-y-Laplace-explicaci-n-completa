@@ -22,7 +22,7 @@ const allRefs = () => {
 describe('XIII-F · «demuestra» frente a «menciona»', () => {
   const rows = allRefs();
   it('toda referencia tiene una clasificación de apoyo', () => {
-    expect(rows.length).toBe(687);
+    expect(rows.length).toBe(689);
     for (const x of rows) expect(x.r.support, x.owner).toBeTruthy();
   });
   it('reglas: unidad → contexto, definición → define, «lo enuncia para…» no es «sólo enuncia», «enuncia sin prueba» sí', () => {

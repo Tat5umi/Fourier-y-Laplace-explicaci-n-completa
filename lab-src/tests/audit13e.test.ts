@@ -112,6 +112,12 @@ describe('XIII-E · evaluación acumulativa y problemas abiertos', () => {
     const ops = UNITS.flatMap((u) => u.openProblems ?? []);
     expect(ops.map((o) => o.id).sort()).toEqual(['ab-bochner-riesz', 'ab-esfericas', 'ab-restriccion']);
     for (const o of ops) { expect(o.refs.length).toBeGreaterThan(0); expect(o.known.length).toBeGreaterThan(50); }
+    for (const o of ops) {
+      expect(o.status.checked, o.id).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+      expect(o.status.note.length, o.id).toBeGreaterThan(50);
+      // El estado se dice en `status`, con fecha; «abierta» sin fecha envejece sin que nadie lo note.
+      expect(o.known, o.id).not.toMatch(/(est[áa]n?|siguen?) abiert[ao]|\. Abiert[ao]s? /i);
+    }
     const exIds = new Set(UNITS.flatMap((u) => u.exercises.map((e) => e.id)));
     for (const o of ops) expect(exIds.has(o.id)).toBe(false);
   });

@@ -141,6 +141,9 @@ for u in CUR['units']:
     hab = '\n'.join(f'- {enlace(t_unidad(UNIDADES[d]))}' for d in dependientes[u['id']]) or '- (ninguna unidad depende de esta)'
     defs = '\n'.join(f'- {enlace(t_def(d))}' for d in u['definitions']) or '- (sin definiciones propias)'
     res = '\n'.join(f'- {md(t["name"])} — {ESTADO_ES.get(t["status"], t["status"])}' + (' · en Mathlib' if t['formal'] == 'mathlib' else ' · Mathlib, otra versión' if t['formal'] == 'mathlib-parcial' else '') + (f' · {rotulo(t["convention"])}' if t['convention'] else '') for t in u['theorems'])
+    ESTADO_AB = {'abierto': 'abierto', 'anunciado': 'demostración anunciada, sin comprobación independiente conocida'}
+    abiertos = ''.join(f'\n\n### {md(o["title"])}\n{md(o["statement"])}\n\n**Qué se sabe.** {md(o["known"])}\n\n**Estado ({"-".join(reversed(o["status"]["checked"].split("-")))}): {ESTADO_AB[o["status"]["state"]]}.** {md(o["status"]["note"])}' for o in u['openProblems'])
+    if abiertos: abiertos = '\n\n## Problemas abiertos' + abiertos
     libs = libros_de(rs)
     cuerpo = f'''# {u["title"]}
 
@@ -160,7 +163,7 @@ for u in CUR['units']:
 {defs}
 
 ## Resultados
-{res}
+{res}{abiertos}
 
 ## Libros que la cubren
 {chr(10).join(f"- {enlace(t_libro(b))}" for b in libs) or "- (sólo fuentes externas)"}
@@ -179,6 +182,8 @@ Verificación de las referencias: {verif_resumen(rs)}.'''
     for r in list(u['refs']) + list(c['refs']): fila('unidad', r)
     for t in u['theorems']:
         for r in t['refs']: fila(t['name'], r)
+    for o in u['openProblems']:
+        for r in o['refs']: fila(o['title'], r)
     tabla = '| Resultado | Fuente | Sección | Página | Verificación | Apoyo |\n|---|---|---|---|---|---|\n' + '\n'.join(filas)
     cuerpo = f'# {t_citas(u)}\n\nUnidad: {enlace(t_unidad(u))}\n\n{tabla}\n\n«Verificación» dice dónde se comprobó la cita (texto del PDF, índice, encabezados o fuente externa); «apoyo», qué hace la fuente con el enunciado (demuestra, deriva, enuncia, menciona, define, ejercicio).'
     poner(f'05 Bibliografía/Citas por unidad/{nombre(t_citas(u))}.md', nota({'tipo': 'citas', 'bloque': u['block'], 'unidad': u['id'], 'verificación': verif_resumen(rs), 'tags': ['fl/citas']}, cuerpo))

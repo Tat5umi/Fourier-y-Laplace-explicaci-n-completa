@@ -181,6 +181,7 @@ export const EXTERNAL = {
   taoRestriction: 'T. Tao, «Recent progress on the restriction conjecture», arXiv:math/0311181, 2003',
   wuBR: 'S. Wu, «On the Bochner–Riesz operator in ℝ³», *J. Anal. Math.* 149, 677–718, 2023 (arXiv:2008.13043)',
   wangWu: 'H. Wang y S. Wu, «Restriction estimates using decoupling theorems and two-ends Furstenberg inequalities», arXiv:2411.08871, 2024',
+  openaiSuavizado: 'OpenAI, «Local smoothing for the Euclidean wave equation», preprint sin revisión por pares, 25 de octubre de 2026',
   coddington: 'E. A. Coddington y N. Levinson, *Theory of Ordinary Differential Equations*, McGraw-Hill, 1955',
 };
 
@@ -212,6 +213,7 @@ export const EXTERNAL_RECORDS: Partial<Record<keyof typeof EXTERNAL, ExternalRec
   kreyszigFA: { registro: 'Biblioteca del KIT', url: 'https://katalog.bibliothek.kit.edu/bib/2799', fecha: '2026-12-30' },
   mallat: { registro: 'WorldCat', url: 'https://search.worldcat.org/title/A-wavelet-tour-of-signal-processing-:-the-sparse-way/oclc/318651581', fecha: '2026-12-30' },
   paleyWiener: { registro: 'Biblioteca de la Universidad Nacional del Sur', url: 'https://catalogo.uns.edu.ar/vufind/Record/MAT.inmabb001207/Similar', fecha: '2026-12-30' },
+  openaiSuavizado: { registro: 'anuncio de OpenAI', url: 'https://openai.com/index/building-scientific-understanding-with-academic-communities/', fecha: '2026-12-30' },
   coddington: { registro: 'Biblioteca de la Universidad de Carolina del Este', url: 'https://lib.ecu.edu/catalog-preview/catalog/398406', fecha: '2026-12-30' },
   ashurov: { registro: 'arXiv', url: 'https://arxiv.org/pdf/1901.03028', fecha: '2026-12-30' },
   taoRestriction: { registro: 'arXiv', url: 'https://arxiv.org/abs/math/0311181', fecha: '2026-12-30' },

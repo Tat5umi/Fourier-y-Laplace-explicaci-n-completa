@@ -21,6 +21,7 @@ it('exporta', () => {
     definitions: u.definitions.map((d) => ({ id: d.id, name: d.name, convention: d.convention ?? null })),
     theorems: u.theorems.map((t) => ({ id: t.id, kind: t.kind, name: t.name, convention: t.convention ?? null, status: proofAudit(t).status, chain: chainGaps(t.id).length === 0, formal: FORMAL[t.id]?.status ?? null,
       refs: (t.refs ?? []).map((r) => ({ book: r.book, where: r.where, page: r.page ?? null, verified: r.verified, support: r.support ?? null, citation: (r as any).citation ?? null })) })),
+    openProblems: (u.openProblems ?? []).map((o) => ({ id: o.id, title: o.title, statement: o.statement, known: o.known, status: o.status, refs: o.refs.map((r) => ({ book: r.book, where: r.where, page: r.page ?? null, verified: r.verified, support: r.support ?? null, citation: r.citation ?? null })) })),
     refs: ((u as any).refs ?? []).map((r: any) => ({ book: r.book, where: r.where, page: r.page ?? null, verified: r.verified, support: r.support ?? null, citation: r.citation ?? null, covers: r.covers })),
   }));
   const concepts = CONCEPTS.map((c) => ({ id: c.id, title: c.title, block: c.block, summary: c.summary, prereqs: c.prereqs, status: c.status, labs: c.labs ?? [],

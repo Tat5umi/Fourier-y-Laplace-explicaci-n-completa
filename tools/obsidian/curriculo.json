@@ -216,6 +216,7 @@
      "refs": []
     }
    ],
+   "openProblems": [],
    "refs": [
     {
      "book": "apostol_am",
@@ -452,6 +453,7 @@
      ]
     }
    ],
+   "openProblems": [],
    "refs": [
     {
      "book": "apostol_am",
@@ -718,6 +720,7 @@
      ]
     }
    ],
+   "openProblems": [],
    "refs": [
     {
      "book": "apostol_am",
@@ -910,6 +913,7 @@
      "refs": []
     }
    ],
+   "openProblems": [],
    "refs": [
     {
      "book": "apostol_am",
@@ -1107,6 +1111,7 @@
      ]
     }
    ],
+   "openProblems": [],
    "refs": [
     {
      "book": "apostol_am",
@@ -1298,6 +1303,7 @@
      ]
     }
    ],
+   "openProblems": [],
    "refs": [
     {
      "book": "apostol_am",
@@ -1525,6 +1531,7 @@
      ]
     }
    ],
+   "openProblems": [],
    "refs": [
     {
      "book": "apostol_am",
@@ -1703,6 +1710,7 @@
      ]
     }
    ],
+   "openProblems": [],
    "refs": [
     {
      "book": "apostol_am",
@@ -1837,6 +1845,7 @@
      ]
     }
    ],
+   "openProblems": [],
    "refs": [
     {
      "book": "apostol_am",
@@ -2012,6 +2021,7 @@
      ]
     }
    ],
+   "openProblems": [],
    "refs": [
     {
      "book": "apostol_am",
@@ -2202,6 +2212,7 @@
      ]
     }
    ],
+   "openProblems": [],
    "refs": [
     {
      "book": "apostol_am",
@@ -2376,6 +2387,7 @@
      ]
     }
    ],
+   "openProblems": [],
    "refs": [
     {
      "book": "apostol_am",
@@ -2619,6 +2631,7 @@
      ]
     }
    ],
+   "openProblems": [],
    "refs": [
     {
      "book": "apostol_am",
@@ -2803,6 +2816,7 @@
      ]
     }
    ],
+   "openProblems": [],
    "refs": [
     {
      "book": "apostol_am",
@@ -3080,6 +3094,7 @@
      ]
     }
    ],
+   "openProblems": [],
    "refs": [
     {
      "book": "apostol_am",
@@ -3360,6 +3375,7 @@
      ]
     }
    ],
+   "openProblems": [],
    "refs": [
     {
      "book": "apostol_am",
@@ -3607,6 +3623,7 @@
      "refs": []
     }
    ],
+   "openProblems": [],
    "refs": [
     {
      "book": "apostol_am",
@@ -3735,6 +3752,7 @@
      ]
     }
    ],
+   "openProblems": [],
    "refs": [
     {
      "book": "marsden",
@@ -3902,6 +3920,7 @@
      "refs": []
     }
    ],
+   "openProblems": [],
    "refs": [
     {
      "book": "apostol_am",
@@ -4116,6 +4135,7 @@
      ]
     }
    ],
+   "openProblems": [],
    "refs": [
     {
      "book": "apostol_am",
@@ -4337,6 +4357,7 @@
      ]
     }
    ],
+   "openProblems": [],
    "refs": [
     {
      "book": "apostol_am",
@@ -4685,6 +4706,66 @@
      ]
     }
    ],
+   "openProblems": [
+    {
+     "id": "ab-esfericas",
+     "title": "Convergencia en casi todo punto de las sumas esféricas en dimensión ≥ 2",
+     "statement": "Para $f\\in L^2(\\mathbb T^N)$, $N\\ge2$, con sumas parciales esféricas $S_\\lambda f(x)=\\sum_{|n|^2<\\lambda}\\hat f(n)e^{in\\cdot x}$: ¿es cierto que $S_\\lambda f(x)\\to f(x)$ para casi todo $x$ cuando $\\lambda\\to\\infty$? Es la pregunta de Luzin en varias variables, es decir, si el teorema de Carleson se extiende a series múltiples sumadas por bolas.",
+     "known": "En dimensión $1$ la respuesta es sí (Carleson). En $N\\ge2$ se sabe la localización generalizada en $L^2$ (si $f=0$ en un abierto, $S_\\lambda f\\to0$ c.t.p. en él), que falla en $L^p$ con $p<2$, y la convergencia c.t.p. para funciones con algo de regularidad de Sobolev. La pregunta es qué ocurre en $L^2$ sin regularidad.",
+     "status": {
+      "state": "abierto",
+      "checked": "2026-12-30",
+      "note": "Las fuentes consultadas la dan por abierta y no encontramos ningún anuncio de solución. La búsqueda no fue exhaustiva."
+     },
+     "refs": [
+      {
+       "book": "externa",
+       "where": "§1",
+       "page": null,
+       "verified": "externa",
+       "support": "enuncia",
+       "citation": "R. Ashurov, «Generalized localization for spherical partial sums of multiple Fourier series», arXiv:1901.03028, 2019"
+      }
+     ]
+    },
+    {
+     "id": "ab-bochner-riesz",
+     "title": "Conjetura de Bochner–Riesz en dimensión ≥ 3",
+     "statement": "Para $\\delta>0$, las medias de Bochner–Riesz $\\widehat{B^\\delta_Rf}(\\xi)=\\left(1-\\frac{|\\xi|^2}{R^2}\\right)_+^\\delta\\hat f(\\xi)$ en $\\mathbb R^n$: ¿están acotadas en $L^p(\\mathbb R^n)$ uniformemente en $R$ siempre que $\\delta>\\max\\left(n\\left|\\frac1p-\\frac12\\right|-\\frac12,0\\right)$?",
+     "known": "La condición es necesaria. En $n=2$ la conjetura es un teorema (Carleson–Sjölin, 1972; también Fefferman y Córdoba). En $n\\ge3$ se conoce para rangos parciales de $p$, y está ligada a las conjeturas de restricción y de Kakeya.",
+     "status": {
+      "state": "anunciado",
+      "checked": "2026-12-30",
+      "note": "La demostración de la conjetura de suavizado local que OpenAI anunció el 26 de octubre de 2026 implicaría también esta, en el rango estricto de $\\delta$ del enunciado. No encontramos revisión por pares ni comprobación independiente; la formalización en Lean es de la propia empresa. El detalle está en la conjetura de restricción, en la unidad «Transformada de Fourier en L¹(ℝ) e inversión»."
+     },
+     "refs": [
+      {
+       "book": "externa",
+       "where": "§1",
+       "page": null,
+       "verified": "externa",
+       "support": "enuncia",
+       "citation": "S. Wu, «On the Bochner–Riesz operator in ℝ³», *J. Anal. Math.* 149, 677–718, 2023 (arXiv:2008.13043)"
+      },
+      {
+       "book": "externa",
+       "where": "§4",
+       "page": null,
+       "verified": "externa",
+       "support": "enuncia",
+       "citation": "T. Tao, «Recent progress on the restriction conjecture», arXiv:math/0311181, 2003"
+      },
+      {
+       "book": "externa",
+       "where": "resumen, según el anuncio",
+       "page": null,
+       "verified": "externa",
+       "support": "enuncia",
+       "citation": "OpenAI, «Local smoothing for the Euclidean wave equation», preprint sin revisión por pares, 25 de octubre de 2026"
+      }
+     ]
+    }
+   ],
    "refs": [
     {
      "book": "apostol_am",
@@ -4945,6 +5026,45 @@
      ]
     }
    ],
+   "openProblems": [
+    {
+     "id": "ab-restriccion",
+     "title": "Conjetura de restricción de Stein en dimensión ≥ 3",
+     "statement": "Para el operador de extensión del paraboloide, $Ef(x)=\\int_{|\\omega|\\le1}f(\\omega)e^{2\\pi i(x\\cdot\\omega+x_n|\\omega|^2)}\\dd\\omega$ con $x\\in\\mathbb R^n$, $\\omega\\in\\mathbb R^{n-1}$: ¿es cierto que $\\|Ef\\|_{L^p(\\mathbb R^n)}\\le C_{n,p}\\|f\\|_{L^p}$ para todo $p>\\frac{2n}{n-1}$?",
+     "known": "Demostrada en $n=2$ (Fefferman, 1970). En $n=3$ se conoce para $p>\\frac{22}7$ (Wang–Wu, 2024), mejorando el $p>3{,}25$ de Guth; el valor conjeturado es $p>3$.",
+     "status": {
+      "state": "anunciado",
+      "checked": "2026-12-30",
+      "note": "El 26 de octubre de 2026, OpenAI anunció una demostración, producida por uno de sus modelos, de la conjetura de suavizado local (*local smoothing*) de Sogge para la ecuación de ondas en toda dimensión. De ella deduce la restricción para la esfera, el paraboloide compacto y el cono truncado en el interior del rango conjeturado, que es lo que se pregunta aquí. Hay una formalización en Lean hecha por la propia empresa; según uno de los seguimientos consultados, incluye la versión para la esfera. No encontramos revisión por pares ni comprobación independiente. Lean garantiza que la prueba demuestra el enunciado formal, no que ese enunciado sea el de la conjetura: eso lo tiene que revisar una persona. Este laboratorio no ha leído el artículo."
+     },
+     "refs": [
+      {
+       "book": "externa",
+       "where": "§§1–2",
+       "page": null,
+       "verified": "externa",
+       "support": "enuncia",
+       "citation": "T. Tao, «Recent progress on the restriction conjecture», arXiv:math/0311181, 2003"
+      },
+      {
+       "book": "externa",
+       "where": "introducción y teorema principal",
+       "page": null,
+       "verified": "externa",
+       "support": "enuncia",
+       "citation": "H. Wang y S. Wu, «Restriction estimates using decoupling theorems and two-ends Furstenberg inequalities», arXiv:2411.08871, 2024"
+      },
+      {
+       "book": "externa",
+       "where": "resumen, según el anuncio",
+       "page": null,
+       "verified": "externa",
+       "support": "enuncia",
+       "citation": "OpenAI, «Local smoothing for the Euclidean wave equation», preprint sin revisión por pares, 25 de octubre de 2026"
+      }
+     ]
+    }
+   ],
    "refs": [
     {
      "book": "apostol_am",
@@ -5104,6 +5224,7 @@
      ]
     }
    ],
+   "openProblems": [],
    "refs": [
     {
      "book": "stein",
@@ -5288,6 +5409,7 @@
      ]
     }
    ],
+   "openProblems": [],
    "refs": [
     {
      "book": "stein",
@@ -5533,6 +5655,7 @@
      ]
     }
    ],
+   "openProblems": [],
    "refs": [
     {
      "book": "strauss",
@@ -5771,6 +5894,7 @@
      ]
     }
    ],
+   "openProblems": [],
    "refs": [
     {
      "book": "apostol_am",
@@ -5945,6 +6069,7 @@
      ]
     }
    ],
+   "openProblems": [],
    "refs": [
     {
      "book": "apostol_am",
@@ -6212,6 +6337,7 @@
      ]
     }
    ],
+   "openProblems": [],
    "refs": [
     {
      "book": "apostol_am",
@@ -6402,6 +6528,7 @@
      ]
     }
    ],
+   "openProblems": [],
    "refs": [
     {
      "book": "apostol_am",
@@ -6606,6 +6733,7 @@
      "refs": []
     }
    ],
+   "openProblems": [],
    "refs": [
     {
      "book": "apostol_am",
@@ -6758,6 +6886,7 @@
      ]
     }
    ],
+   "openProblems": [],
    "refs": [
     {
      "book": "apostol_am",
@@ -6940,6 +7069,7 @@
      ]
     }
    ],
+   "openProblems": [],
    "refs": [
     {
      "book": "schiff",
@@ -7209,6 +7339,7 @@
      ]
     }
    ],
+   "openProblems": [],
    "refs": [
     {
      "book": "schiff",
@@ -7371,6 +7502,7 @@
      ]
     }
    ],
+   "openProblems": [],
    "refs": [
     {
      "book": "schiff",
@@ -7518,6 +7650,7 @@
      ]
     }
    ],
+   "openProblems": [],
    "refs": [
     {
      "book": "boyce",
@@ -7643,6 +7776,7 @@
      ]
     }
    ],
+   "openProblems": [],
    "refs": [
     {
      "book": "schiff",
@@ -7802,6 +7936,7 @@
      ]
     }
    ],
+   "openProblems": [],
    "refs": [
     {
      "book": "externa",
@@ -7969,6 +8104,7 @@
      ]
     }
    ],
+   "openProblems": [],
    "refs": [
     {
      "book": "externa",
@@ -8141,6 +8277,7 @@
      ]
     }
    ],
+   "openProblems": [],
    "refs": [
     {
      "book": "strauss",
@@ -8319,6 +8456,7 @@
      ]
     }
    ],
+   "openProblems": [],
    "refs": [
     {
      "book": "boyce",
@@ -8505,6 +8643,7 @@
      ]
     }
    ],
+   "openProblems": [],
    "refs": [
     {
      "book": "strauss",
@@ -8656,6 +8795,7 @@
      ]
     }
    ],
+   "openProblems": [],
    "refs": [
     {
      "book": "strauss",
@@ -8886,6 +9026,7 @@
      ]
     }
    ],
+   "openProblems": [],
    "refs": [
     {
      "book": "strauss",
@@ -9056,6 +9197,7 @@
      ]
     }
    ],
+   "openProblems": [],
    "refs": [
     {
      "book": "externa",
@@ -9200,6 +9342,7 @@
      ]
     }
    ],
+   "openProblems": [],
    "refs": [
     {
      "book": "oppenheim",
@@ -9360,6 +9503,7 @@
      ]
     }
    ],
+   "openProblems": [],
    "refs": [
     {
      "book": "oppenheim",
@@ -9485,6 +9629,7 @@
      ]
     }
    ],
+   "openProblems": [],
    "refs": [
     {
      "book": "externa",
@@ -9647,6 +9792,7 @@
      ]
     }
    ],
+   "openProblems": [],
    "refs": [
     {
      "book": "osgood",
@@ -9782,6 +9928,7 @@
      ]
     }
    ],
+   "openProblems": [],
    "refs": [
     {
      "book": "externa",
@@ -12530,6 +12677,7 @@
   "taoRestriction": "T. Tao, «Recent progress on the restriction conjecture», arXiv:math/0311181, 2003",
   "wuBR": "S. Wu, «On the Bochner–Riesz operator in ℝ³», *J. Anal. Math.* 149, 677–718, 2023 (arXiv:2008.13043)",
   "wangWu": "H. Wang y S. Wu, «Restriction estimates using decoupling theorems and two-ends Furstenberg inequalities», arXiv:2411.08871, 2024",
+  "openaiSuavizado": "OpenAI, «Local smoothing for the Euclidean wave equation», preprint sin revisión por pares, 25 de octubre de 2026",
   "coddington": "E. A. Coddington y N. Levinson, *Theory of Ordinary Differential Equations*, McGraw-Hill, 1955"
  },
  "externalRecords": {
@@ -12631,6 +12779,11 @@
   "paleyWiener": {
    "registro": "Biblioteca de la Universidad Nacional del Sur",
    "url": "https://catalogo.uns.edu.ar/vufind/Record/MAT.inmabb001207/Similar",
+   "fecha": "2026-12-30"
+  },
+  "openaiSuavizado": {
+   "registro": "anuncio de OpenAI",
+   "url": "https://openai.com/index/building-scientific-understanding-with-academic-communities/",
    "fecha": "2026-12-30"
   },
   "coddington": {
