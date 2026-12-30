@@ -161,7 +161,8 @@ describe('XIII-B · cotas usadas en las pruebas nuevas', () => {
 });
 
 describe('XIII-B · nodos de resultados citados', () => {
-  const ids = ['lti-paley-wiener', 'ht-riesz', 'wv-daubechies', 'es-mercer', 'co-tychonoff', 'nu-carleson', 'nu-kolmogorov', 'gr-divergencia', 'st-oscilacion'];
+  // es-mercer era citado hasta XIV-C, donde se escribió su prueba (ver tests/audit14.test.ts).
+  const ids = ['lti-paley-wiener', 'ht-riesz', 'wv-daubechies', 'co-tychonoff', 'nu-carleson', 'nu-kolmogorov', 'gr-divergencia', 'st-oscilacion'];
   it('existen, están marcados como citados (no como completos) y tienen versión, prerrequisitos, ruta y referencias', () => {
     for (const id of ids) {
       const t = thm(id);

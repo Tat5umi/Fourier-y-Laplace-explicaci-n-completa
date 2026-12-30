@@ -149,13 +149,16 @@ export function twoModesExact(kind: 'calor' | 'ondas', N: number, t: number): Gr
   const a2 = kind === 'calor' ? Math.exp(-13 * Math.PI ** 2 * t) : Math.cos(Math.PI * Math.sqrt(13) * t);
   return Array.from({ length: N + 1 }, (_, i) => Array.from({ length: N + 1 }, (__, j) => a1 * M1(i / N, j / N) + 0.5 * a2 * M2(i / N, j / N)));
 }
-export interface MeshRow { N: number; h: number; heat: number; wave: number; femL2: number; femH1: number; femNod: number }
-/** Errores en la norma del máximo nodal (calor con s fijo, ondas con ν fijo) y de elementos finitos (L², H¹, nodal). */
+export interface MeshRow { N: number; h: number; heat: number; wave: number; waveL2: number; femL2: number; femH1: number; femNod: number }
+/** Norma L² discreta de la diferencia en los nodos interiores: (h² Σ (a−b)²)^{1/2}. */
+export const l2hDiff = (a: number[][], b: number[][]) => { const N = a.length - 1; let s = 0; for (let i = 1; i < N; i++) for (let j = 1; j < N; j++) s += (a[i][j] - b[i][j]) ** 2; return Math.sqrt(s) / N; };
+/** Errores en la norma del máximo nodal (calor con s fijo, ondas con ν fijo), L² discreta de las ondas (la norma del teorema nu-onda-2d) y de elementos finitos (L², H¹, nodal). */
 export function meshStudy(Ns = [8, 16, 32, 64], s = 0.2, Th = 0.02, nu = 0.5, Tw = 0.5, femId = 'seno'): MeshRow[] {
   const P = FEM_PROBLEMS.find((p) => p.id === femId)!;
   return Ns.map((N) => {
     const hr = heat2D(twoModes, N, s, Th), wr = wave2D(twoModes, N, nu, Tw), fr = femPoisson2D(P, N);
-    return { N, h: 1 / N, heat: maxDiff(hr.u, twoModesExact('calor', N, hr.t)), wave: maxDiff(wr.u, twoModesExact('ondas', N, wr.t)), femL2: fr.eL2, femH1: fr.eH1, femNod: fr.eNod };
+    const we = twoModesExact('ondas', N, wr.t);
+    return { N, h: 1 / N, heat: maxDiff(hr.u, twoModesExact('calor', N, hr.t)), wave: maxDiff(wr.u, we), waveL2: l2hDiff(wr.u, we), femL2: fr.eL2, femH1: fr.eH1, femNod: fr.eNod };
   });
 }
 /** Órdenes observados log₂(e(h)/e(h/2)) entre filas consecutivas. */

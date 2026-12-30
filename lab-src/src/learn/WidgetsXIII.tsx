@@ -70,6 +70,7 @@ export function MeshWidget() {
   const rows = useMemo(() => meshStudy(), []);
   const cols = [
     { key: 'heat', name: 'calor, máx nodal (s = 0,2)', color: t.c1 },
+    { key: 'waveL2', name: 'membrana, L² discreta (ν = 0,5)', color: t.c5 },
     { key: 'wave', name: 'membrana, máx nodal (ν = 0,5)', color: t.c2 },
     { key: 'femL2', name: 'elementos finitos, L²', color: t.c3 },
     { key: 'femH1', name: 'elementos finitos, H¹', color: t.c4 },
@@ -81,7 +82,7 @@ export function MeshWidget() {
         layout={{ xaxis: { title: 'h', type: 'log' }, yaxis: { type: 'log', exponentformat: 'power' } }} />
       <div className="tablewrap"><table className="metrics"><thead><tr><th>error</th>{rows.map((r) => <th key={r.N}>N = {r.N}</th>)}<th>órdenes observados</th><th>orden demostrado</th></tr></thead>
         <tbody>{cols.map((c) => <tr key={c.key}><th>{c.name}</th>{rows.map((r) => <td key={r.N}>{fmt(r[c.key])}</td>)}<td>{observedOrders(rows.map((r) => r[c.key])).map((v) => v.toFixed(2).replace('.', ',')).join(' · ')}</td>
-          <td>{c.key === 'heat' ? '2 (teorema de la unidad)' : c.key === 'wave' ? 'no demostrado aquí' : c.key === 'femNod' ? 'ninguno garantizado' : c.key === 'femL2' ? '2 (citado en 2D; probado en 1D)' : '1 (citado en 2D; probado en 1D)'}</td></tr>)}</tbody></table></div>
+          <td>{c.key === 'heat' ? '2 (teorema de la unidad)' : c.key === 'waveL2' ? '2 (teorema de la unidad)' : c.key === 'wave' ? '1 (se deduce de la cota L²); 2 no demostrado' : c.key === 'femNod' ? 'ninguno garantizado' : c.key === 'femL2' ? '2 (citado en 2D; probado en 1D)' : '1 (citado en 2D; probado en 1D)'}</td></tr>)}</tbody></table></div>
       <Md>{'Dato de dos modos, $f=\\sin\\pi x\\sin\\pi y+\\frac12\\sin3\\pi x\\sin2\\pi y$, cuya solución exacta es una suma de dos términos: el error medido es el del esquema, sin truncar ninguna serie de referencia. Elementos finitos con $u=\\sin\\pi x\\sin\\pi y$. Un orden observado igual al teórico es **consistente** con el teorema, no una prueba; y el error nodal de orden $2$ de los elementos finitos es un fenómeno de esta malla, no una consecuencia del teorema general.'}</Md>
     </div>
   );

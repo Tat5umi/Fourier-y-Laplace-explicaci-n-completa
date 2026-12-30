@@ -63,3 +63,100 @@ describe('XIV-B · revisión de fuentes no-Apostol', () => {
   });
   it('ITEMS sigue indexando todo', () => { expect(ITEMS.size).toBeGreaterThan(400); });
 });
+
+describe('XIV-C · salto de rana en 2D: la cota L² discreta se cumple (implementación independiente)', () => {
+  // u = cos(√2 π t) sen πx sen πy + ½ cos(√13 π t) sen 3πx sen 2πy  (velocidad inicial nula)
+  const P = Math.PI;
+  const u = (x: number, y: number, t: number) => Math.cos(Math.SQRT2 * P * t) * Math.sin(P * x) * Math.sin(P * y) + 0.5 * Math.cos(Math.sqrt(13) * P * t) * Math.sin(3 * P * x) * Math.sin(2 * P * y);
+  // cotas de las derivadas cuartas (suma de los valores absolutos de cada término)
+  const Mt = (2 * P * P) ** 2 + 0.5 * (13 * P * P) ** 2, Mx = P ** 4 + 0.5 * (3 * P) ** 4, My = P ** 4 + 0.5 * (2 * P) ** 4;
+  function run(N: number, nu: number, T: number) {
+    const h = 1 / N, dt = nu * h, steps = Math.round(T / dt), n2 = nu * nu;
+    const Z = () => Array.from({ length: N + 1 }, () => new Float64Array(N + 1));
+    let prev = Z(), cur = Z();
+    for (let i = 1; i < N; i++) for (let j = 1; j < N; j++) prev[i][j] = u(i * h, j * h, 0);
+    const lap = (g: Float64Array[], i: number, j: number) => g[i + 1][j] + g[i - 1][j] + g[i][j + 1] + g[i][j - 1] - 4 * g[i][j];
+    for (let i = 1; i < N; i++) for (let j = 1; j < N; j++) cur[i][j] = prev[i][j] + 0.5 * n2 * lap(prev, i, j);
+    let worst = 0;   // máximo de error/cota sobre todos los n
+    const check = (g: Float64Array[], n: number) => {
+      const t = n * dt; let s = 0;
+      for (let i = 1; i < N; i++) for (let j = 1; j < N; j++) s += (g[i][j] - u(i * h, j * h, t)) ** 2;
+      const err = Math.sqrt(h * h * s), bound = (t * (t + dt) / 24) * (dt * dt * Mt + h * h * (Mx + My));
+      worst = Math.max(worst, err / bound); return err;
+    };
+    check(cur, 1);
+    let last = 0;
+    for (let n = 1; n < steps; n++) {
+      const nx = Z();
+      for (let i = 1; i < N; i++) for (let j = 1; j < N; j++) nx[i][j] = 2 * cur[i][j] - prev[i][j] + n2 * lap(cur, i, j);
+      prev = cur; cur = nx; last = check(cur, n + 1);
+    }
+    return { worst, last };
+  }
+  it('error ≤ cota en cada paso, para ν = 0,25, 0,5 y 1/√2 (el caso límite), N = 8 … 64', () => {
+    for (const nu of [0.25, 0.5, Math.SQRT1_2]) for (const N of [8, 16, 32, 64]) expect(run(N, nu, 0.5).worst, `ν=${nu} N=${N}`).toBeLessThanOrEqual(1);
+  });
+  it('orden observado ≈ 2 (sólo con ν = 0,25 y 0,5: con ν = 1/√2 las mallas no terminan en el mismo instante)', () => {
+    for (const nu of [0.25, 0.5]) {
+      const errs = [8, 16, 32, 64].map((N) => run(N, nu, 0.5).last);
+      for (let k = 1; k < errs.length; k++) expect(Math.log2(errs[k - 1] / errs[k])).toBeGreaterThan(1.9);
+    }
+  });
+  it('mutación: con ν algo mayor que 1/√2 el esquema explota y la cota se viola', () => {
+    expect(run(64, 0.75, 1.5).worst).toBeGreaterThan(1);
+  });
+});
+
+import { meshStudy, observedOrders } from '../src/curriculum/experiments_xiii';
+describe('XIV-C · el estudio de malla mide la norma del teorema', () => {
+  it('membrana en L² discreta: orden ≈ 2 (código del laboratorio)', () => {
+    const rows = meshStudy();
+    for (const o of observedOrders(rows.map((r) => r.waveL2))) expect(o).toBeGreaterThan(1.9);
+    for (const r of rows) expect(r.waveL2).toBeLessThanOrEqual(r.wave);   // ‖·‖_h ≤ máx, como usa la prueba
+  });
+});
+
+describe('XIV-C · Mercer en la función de Green de −u″ (comprobación numérica del enunciado)', () => {
+  const G = (x: number, y: number) => Math.min(x, y) * (1 - Math.max(x, y));
+  const S = (x: number, y: number, N: number) => { let s = 0; for (let n = 1; n <= N; n++) s += (2 * Math.sin(n * Math.PI * x) * Math.sin(n * Math.PI * y)) / (n * n * Math.PI * Math.PI); return s; };
+  it('el error uniforme en el cuadrado decrece y la cola de la diagonal está acotada por Cauchy–Schwarz', () => {
+    const grid = Array.from({ length: 41 }, (_, i) => i / 40);
+    let prev = Infinity;
+    for (const N of [10, 40, 160]) {
+      let sup = 0, supDiag = 0;
+      for (const x of grid) { supDiag = Math.max(supDiag, G(x, x) - S(x, x, N)); for (const y of grid) sup = Math.max(sup, Math.abs(G(x, y) - S(x, y, N))); }
+      expect(sup).toBeLessThan(prev); prev = sup;
+      expect(sup).toBeLessThanOrEqual(Math.sqrt(0.25) * Math.sqrt(supDiag) + 1e-12);   // paso 8 con M = max G(x,x) = 1/4
+      expect(supDiag).toBeGreaterThanOrEqual(-1e-15);                                 // paso 4: sumas parciales ≤ K(x,x)
+    }
+    expect(prev).toBeLessThan(2e-3);
+  });
+  it('traza: Σ 1/(n²π²) = ∫₀¹ x(1−x) dx = 1/6', () => {
+    let s = 0; for (let n = 1; n <= 200000; n++) s += 1 / (n * n * Math.PI * Math.PI);
+    expect(s).toBeCloseTo(1 / 6, 5);
+  });
+});
+
+describe('XIV-C · traslación de la teoría de Lebesgue al plano (fub-transferencia)', () => {
+  const T = new Map(UNITS.flatMap((u) => u.theorems).map((t) => [t.id, t]));
+  const deps = (id: string) => { const t = T.get(id); return t ? [...(t.uses ?? []), ...(t.proof?.steps ?? []).flatMap((s) => s.uses ?? [])] : []; };
+  /** Cierre de dependencias sin atravesar el lema fundamental (que en el plano se sustituye por fub-fundamental). */
+  const closure = (roots: string[]) => { const seen = new Set<string>(), st = [...roots]; while (st.length) { const x = st.pop()!; if (seen.has(x)) continue; seen.add(x); if (x !== 'leb-fundamental') st.push(...deps(x)); } return seen; };
+  // Resultados que dependen de la geometría de los intervalos o de la integral de Riemann en ℝ.
+  const geometric = (id: string) => /^(k-|ri-|d-|mz-intervalo|mz-criterio|mz-osc|mz-cerrado|mz-cantor|leb-riemann|c-heine|c-extremos|c-bolzano)/.test(id);
+  const roots = ['cl-levi', 'cl-levi-esc', 'cl-dominada-thm', 'cl-medibles', 'cl-medible-dominada'];
+  it('las pruebas trasladadas sólo tocan la geometría de ℝ a través del lema fundamental', () => {
+    const c = closure(roots);
+    expect(c.has('leb-fundamental')).toBe(true);
+    const bad = [...c].filter(geometric);
+    expect(bad, `dependencias geométricas: ${bad.join(', ')}`).toEqual([]);
+  });
+  it('mutación: si una prueba trasladada usara la compacidad de [a, b], el test lo detectaría', () => {
+    const c = closure(['leb-fundamental']);   // el propio lema SÍ la usa…
+    expect([...deps('leb-fundamental')].some(geometric)).toBe(true);
+    expect(c.size).toBe(1);                   // …pero el cierre se detiene en él
+  });
+  it('Fubini y Tonelli citan la traslación', () => {
+    for (const id of ['fub-cortes', 'fub-fubini', 'fub-tonelli']) expect(T.get(id)!.uses).toContain('fub-transferencia');
+  });
+});

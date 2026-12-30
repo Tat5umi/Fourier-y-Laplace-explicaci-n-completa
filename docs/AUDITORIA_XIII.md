@@ -859,3 +859,26 @@ no lo que se presumía.
 
 Límites: la lectura manual de Churchill se hizo sobre un OCR de dos columnas mezcladas; la de Boyce y Marsden,
 sobre OCR propio. Las referencias «relacionado» y las de unidades completas no se revisaron con este detalle.
+
+## 14. Fase XIV-C · huecos teóricos cerrados
+
+| hueco (limitación declarada en XIII) | qué se hizo | comprobación |
+|---|---|---|
+| Convergencia del salto de rana de la membrana en 2D («no demostrado aquí») | `nu-onda-2d`: $\|e^n\|_h\le\frac{t_n(t_n+\Delta t)}{24}(\Delta t^2M_t+h^2(M_x+M_y))$ para $\nu\le\frac1{\sqrt2}$, por modos de senos, polinomios de Chebyshev ($|U_j|\le j+1$) y Parseval | implementación independiente: la cota se cumple en cada paso para $\nu=0{,}25$, $0{,}5$ y $1/\sqrt2$; la razón error/cota es constante al refinar (0,040 y 0,019), así que la cota captura el orden $h^2$; con $\nu=0{,}75$ se viola (mutación). El estudio de malla mide ahora también la norma $L^2$ discreta |
+| Teorema de Mercer (citado) | prueba completa en 8 pasos (diagonal no negativa de un núcleo positivo, Cauchy–Schwarz, teorema espectral, Dini) y teorema de Dini nuevo (`u-dini`, Apostol ej. 9.9) | Green de $-u''$: el error uniforme decrece, la cota del paso 8 se cumple, y $\sum\frac1{n^2\pi^2}=\frac16$ |
+| Pruebas en $\mathbb R^2$ «como en $\mathbb R$» | `fub-heine-borel` (bisección), `fub-fundamental` (lema fundamental con rectángulos), `fub-transferencia` (qué se traslada y por qué) | un test recorre las dependencias de las pruebas trasladadas y exige que sólo toquen la geometría de $\mathbb R$ a través del lema fundamental |
+
+El test de traslación **encontró una dependencia real**: la prueba de que el límite c.t.p. de medibles es medible
+usaba $g=\frac1{1+x^2}$, integrable por ser Riemann, y por esa vía arrastraba la integral de Riemann y la
+compacidad de $[a,b]$. Se sustituyó por $g=\sum_k\frac{2^{-k}}{2k}\chi_{[-k,k]}$, construida sólo con escalonadas;
+la prueba unidimensional queda más simple y vale tal cual en el plano.
+
+Dos citas a Apostol escritas de memoria al redactar se corrigieron contra el texto antes de publicar: Heine–Borel
+está en la p. 70 (no 75) y la extensión a $\mathbb R^n$ en §15.1–15.3, pp. 491–493 (no 495–497).
+
+Siguen abiertos, a propósito: la teoría de elementos finitos en 2D (`nu-fem-2d`, citado), las tasas de
+convergencia de Talbot y de Gaver–Stehfest acelerado (resultados de investigación numérica), el orden 2 nodal de
+la membrana (sólo se deduce $O(h)$ de la cota $L^2$) y el resto de citados (Carleson, Kolmogorov, Paley–Wiener,
+Riesz, Daubechies, Tychonoff…), que están fuera del alcance de un curso.
+
+Estado: 330 resultados, 317 completos, 11 citados, 315 con cadena completa; 319 tests; mutación 11 de 11.
