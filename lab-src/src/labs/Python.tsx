@@ -68,7 +68,7 @@ export default function Python() {
           <button onClick={() => setCodigo(EJEMPLOS_PY[sel].codigo)} disabled={codigo === EJEMPLOS_PY[sel].codigo}>Restaurar el ejemplo</button>
           <span className="flash" role="status">{estado === 'cargando' ? 'Descargando Python…' : estado === 'corriendo' ? 'Ejecutando…' : aviso}</span>
         </div>
-        <p className="note">Al pulsar «Ejecutar» por primera vez se descarga Python (Pyodide versión {PYODIDE_VERSION}, unos 13 MB) desde jsDelivr. El programa corre en tu navegador y no se envía a ningún sitio. Ctrl + Intro también ejecuta. Los programas no se guardan: copia el tuyo antes de salir. Si importas NumPy u otra biblioteca incluida en Pyodide, se descarga también.</p>
+        <p className="note">Al pulsar «Ejecutar» por primera vez se descarga Python (Pyodide <code>{PYODIDE_VERSION}</code>, unos 13 MB) desde jsDelivr. El programa corre en tu navegador y no se envía a ningún sitio. Ctrl + Intro también ejecuta. Los programas no se guardan: copia el tuyo antes de salir. Si importas NumPy u otra biblioteca incluida en Pyodide, se descarga también.</p>
       </Block>
       {error && (error.startsWith('Traceback') ? <Block title="Error del programa"><pre className="py-salida mal" role="alert" tabIndex={0}>{error}</pre></Block> : <Failure message={error} />)}
       {salida && <Block title="Salida"><pre className="py-salida" tabIndex={0} aria-label="Salida del programa">{salida}</pre></Block>}
