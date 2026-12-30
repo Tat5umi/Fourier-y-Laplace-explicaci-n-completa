@@ -3,7 +3,7 @@
 Memoria compartida entre sesiones. Cada sesión la lee al empezar y la actualiza en el mismo commit que su trabajo.
 
 **Rama:** `editorial/obsidian`. El autor fusiona a `main` con pull requests suyos (n.º 1 y 2, el 30-12). Las sesiones no fusionan.
-**En curso:** 30-12-2026 18:01 (Bogotá), lectura de demostraciones, Firefox y Python en línea
+**En curso:** libre
 
 ## Reglas
 
@@ -80,7 +80,7 @@ Detalle de los puntos 1 a 12 en `EDITORIAL_FASE1_AUDITORIA.md`; del 13 en adelan
   - [x] 17a. Alojar KaTeX en el repo, como las fuentes, con prueba de que nadie lo pide fuera.
   - [x] 17b. `sw.js`: primero la red y, si falla, la copia. Sin versiones ni aviso de actualización, porque con red nunca se sirve algo viejo. El laboratorio entero (10 MB), sólo con el botón de la portada; Pyodide, al usarlo.
 - [x] 18. Unidad `transformada_z` (bloque XI): 2 definiciones, 8 resultados con prueba completa, 8 ejercicios y el experimento `polosz` (`experiments_z.ts`, `WidgetZ.tsx`). Citas comprobadas en el PDF de Oppenheim (cap. 10; página impresa = PDF − 30) y de Schiff (§2.9). ROC = convergencia absoluta, como en Oppenheim (10.21): con el anillo abierto, el criterio de estabilidad falla para 1/n².
-- [x] 19. Revisión final: enlaces, móvil, modo oscuro, rendimiento y lectura completa. Informe de cierre.
+- [ ] 19. Revisión final: enlaces, móvil, modo oscuro, rendimiento y lectura completa. Informe de cierre.
   - [x] 19a. Enlaces internos: `lab-src/tools/enlaces.py` (páginas, anclas, unidades, resultados, README y docs).
   - [x] 19b. Lectura completa de las 8 páginas de teoría y ejercicios: 17 precisiones de hipótesis o de redacción; ningún error de cálculo en los 49 ejercicios.
   - [x] 19c. Fuentes de la física de la RMN.
@@ -89,6 +89,8 @@ Detalle de los puntos 1 a 12 en `EDITORIAL_FASE1_AUDITORIA.md`; del 13 en adelan
   - [x] 19f. Laboratorio: saltos al cargar (0,15 en unidades y en la ruta) y tiempo de la ruta en un móvil lento.
   - [x] 19g. Lectura de los textos de las 51 unidades que no hayan pasado por una auditoría posterior a la XIV.
   - [x] 19h. Informe de cierre para el autor, con lo que sólo él puede decidir.
+  - [x] 19i. Demostraciones de los bloques VI, VIII, IX, X y XI: 9 huecos completados.
+  - [ ] 19j. Demostraciones de los bloques I a V y VII, con el mismo criterio: buscar casos límite sin cubrir (división por cero, máximo nulo), hipótesis usadas y no declaradas, y pruebas que demuestran algo más débil que la definición. Corregir sólo lo que falle; actualizar la tabla de `INFORME_CIERRE.md`.
 
 ## Bitácora
 
@@ -130,3 +132,4 @@ Detalle de los puntos 1 a 12 en `EDITORIAL_FASE1_AUDITORIA.md`; del 13 en adelan
 - 2026-12-30 (14:17): punto 17, desde una sesión paralela. `tools/sinconexion.py` lo prueba con un servidor que se apaga: 9 páginas y 7 vistas del laboratorio se abren sin red. **Sin comprobar:** la copia de Pyodide (desde aquí no se llega a jsDelivr) y Safari o Firefox. No tendrá efecto en el sitio publicado hasta el merge a `main`.
 - 2026-12-30 (14:32): puntos 19a–19e, desde una sesión paralela. Las correcciones más importantes: Bromwich por residuos pide $F$ estrictamente propia; el muestreo pide $f\in L^2$; «una función continua» no garantiza coeficientes más pequeños que $1/n$, hace falta derivable a trozos. Las páginas componen primero la primera pantalla (`componer` en `common.js`): sin saltos y con las anclas en su sitio. Sigue el 19f.
 - 2026-12-30 (14:50): puntos 19f–19h. Salto del laboratorio: de 0,14 a 0,014 como máximo en las vistas medidas. Segunda lectura de enunciados (14 correcciones) y de ejemplos y ejercicios (6). Las dos graves: en `ri-e1` se marcaba como falsa una opción equivalente a la correcta, y $A_{10}$ de Gaver era $1{,}3\cdot10^9$, no $3\cdot10^{10}$. Hay ejercicios con el mismo id en unidades distintas (`lp-`, `nu-`): no se mezclan, porque el progreso se guarda por unidad, y renombrarlos borraría avances. Informe en `INFORME_CIERRE.md`. La lista está terminada: una sesión nueva sólo debe corregir fallos comprobados o copiar notas pendientes, no inventar puntos.
+- 2026-12-30 (18:10): punto 19i y Python en línea. El hueco principal: «si $h\notin L^1$ no es BIBO» usaba una entrada distinta para cada $T$; ahora se construye una sola, por bloques con signo elegido (`le-bibo`, `lt-bibo`). También: Duhamel con hipótesis y prueba, $P_y*h$ armónica para $h$ sólo acotada, condiciones en los extremos para d’Alembert en $[0,l]$ y casos $M=0$, $K=0$ y $\operatorname{Re}\lambda=0$. En el sitio publicado, Pyodide se descarga y el programa de la DFT termina bien (diferencia $2{,}6\cdot10^{-12}$). Firefox no se puede instalar aquí: la red no permite descargarlo. Sigue el 19j.

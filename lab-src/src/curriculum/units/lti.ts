@@ -42,7 +42,7 @@ export const LTI: Unit = {
       proof: { goal: 'Cota directa y entrada adversaria.', strategy: 'Como en la unidad de Laplace en EDO, sin suponer $H$ racional.',
         steps: [
           { claim: 'Si $h\\in L^1$: $|y(t)|\\le\\int|h(\\tau)||x(t-\\tau)|\\dd\\tau\\le\\|h\\|_1\\|x\\|_\\infty$.', justification: 'Desigualdad triangular para integrales.' },
-          { claim: 'Si $h\\notin L^1$: para cada $T$, $x(t)=\\operatorname{sgn}h(-t)$ en $|t|\\le T$ (y $0$ fuera) da $y(0)=\\int_{-T}^T|h|\\to\\infty$.', justification: 'Entrada adversaria.' },
+          { claim: 'Si $h\\notin L^1$: para cada $T$, $x(t)=\\operatorname{sgn}h(-t)$ en $|t|\\le T$ (y $0$ fuera) da $y(0)=\\int_{-T}^T|h|\\to\\infty$: no hay constante $C$ con $\\|y\\|_\\infty\\le C\\|x\\|_\\infty$. Además, la única entrada $x(t)=\\operatorname{sgn}h(-t)$, con $|x|\\le1$, da $y(0)=\\int_{-\\infty}^\\infty|h|=\\infty$: una entrada acotada sin salida acotada.', justification: 'Entrada adversaria. Si se exigen entradas que empiecen en $t=0$, se construye por bloques, como en la unidad de función de transferencia.' },
           { claim: 'Causalidad: $y(t_0)=\\int h(\\tau)x(t_0-\\tau)\\dd\\tau$ depende de $x(s)$ con $s>t_0$ si y sólo si $h(\\tau)\\ne0$ para algún $\\tau<0$ (en un conjunto de medida positiva).', justification: 'Lectura de la fórmula.' },
         ], conclusion: 'Para $H$ racional se recupera el criterio de los polos de la unidad de Laplace en EDO.' },
       refs: [OP(['§2.3.6–2.3.7', 'ecuaciones (2.86)–(2.87)'], '112–114', 'causalidad y estabilidad de sistemas LTI', 'principal')] },

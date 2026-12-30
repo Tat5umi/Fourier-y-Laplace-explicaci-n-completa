@@ -53,7 +53,7 @@ export const ARGUMENTO: Unit = {
     { id: 'ar-tfa', kind: 'corolario', name: 'Un polinomio de grado n tiene exactamente n raíces', provenance: 'laboratorio', statement: 'Si $p(z)=a_nz^n+\\cdots+a_0$ con $a_n\\ne0$, $p$ tiene exactamente $n$ ceros en $\\mathbb C$ (con multiplicidad), todos en el disco $|z|<1+\\max_k\\left|\\frac{a_k}{a_n}\\right|$.', hypotheses: ['$a_n\\ne0$'], conclusion: '$n$ raíces', uses: ['ar-rouche'],
       proof: { goal: 'Comparar $p$ con su término principal en una circunferencia grande.', strategy: 'Rouché con $f=a_nz^n$ y $g=p-f$.',
         steps: [
-          { claim: 'Sea $R=1+M$ con $M=\\max_{k<n}\\left|\\frac{a_k}{a_n}\\right|$. En $|z|=R$: $|g(z)|\\le|a_n|M\\sum_{k<n}R^k<|a_n|M\\frac{R^n}{R-1}=|a_n|R^n=|f(z)|$.', justification: 'Suma geométrica.' },
+          { claim: 'Sea $R=1+M$ con $M=\\max_{k<n}\\left|\\frac{a_k}{a_n}\\right|$. Si $M=0$, $p=a_nz^n$ y no hay nada que probar. Si $M>0$, en $|z|=R$: $|g(z)|\\le|a_n|M\\sum_{k<n}R^k<|a_n|M\\frac{R^n}{R-1}=|a_n|R^n=|f(z)|$.', justification: 'Suma geométrica.' },
           { claim: 'Por Rouché, $p=f+g$ tiene en $|z|<R$ tantos ceros como $a_nz^n$: exactamente $n$. Fuera no hay, porque la misma desigualdad vale para $|z|\\ge R$.', justification: 'Rouché.', uses: ['ar-rouche'] },
         ], conclusion: 'Mejora la versión por Liouville: no sólo existe una raíz, sino que hay $n$ y se acota su tamaño.' },
       refs: [CH(['cap. 7, §63', 'ejercicio 7'], '233', 'todo polinomio de grado n tiene exactamente n ceros (por Rouché)', 'principal', 'Churchill lo propone como ejercicio; la cota explícita del radio es del laboratorio.')] },

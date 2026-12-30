@@ -4607,7 +4607,7 @@
   \uses{ar-rouche}
   Rouché con $f=a_nz^n$ y $g=p-f$.
   \begin{enumerate}
-    \item Sea $R=1+M$ con $M=\max_{k<n}\left|\frac{a_k}{a_n}\right|$. En $|z|=R$: $|g(z)|\le|a_n|M\sum_{k<n}R^k<|a_n|M\frac{R^n}{R-1}=|a_n|R^n=|f(z)|$. \emph{Razón:} Suma geométrica.
+    \item Sea $R=1+M$ con $M=\max_{k<n}\left|\frac{a_k}{a_n}\right|$. Si $M=0$, $p=a_nz^n$ y no hay nada que probar. Si $M>0$, en $|z|=R$: $|g(z)|\le|a_n|M\sum_{k<n}R^k<|a_n|M\frac{R^n}{R-1}=|a_n|R^n=|f(z)|$. \emph{Razón:} Suma geométrica.
     \item Por Rouché, $p=f+g$ tiene en $|z|<R$ tantos ceros como $a_nz^n$: exactamente $n$. Fuera no hay, porque la misma desigualdad vale para $|z|\ge R$. \emph{Razón:} Rouché.
   \end{enumerate}
   Mejora la versión por Liouville: no sólo existe una raíz, sino que hay $n$ y se acota su tamaño.
@@ -5041,7 +5041,7 @@
   Cota de la convolución y una entrada adversaria; luego la forma $h=\sum p_\lambda e^{\lambda t}$.
   \begin{enumerate}
     \item Si $h\in L^1$: $|y(t)|\le\int_0^t|h(\tau)||u(t-\tau)|\dd\tau\le\|h\|_1\|u\|_\infty$. \emph{Razón:} Cota directa.
-    \item Si $h\notin L^1$: para cada $T$, la entrada $u(t)=\operatorname{sgn}h(T-t)$ da $y(T)=\int_0^T|h|$, no acotado en $T$. (Ajuste a $u$ continua por aproximación si se quiere.) \emph{Razón:} Entrada adversaria.
+    \item Si $h\notin L^1$: para cada $T$, la entrada $u(t)=\operatorname{sgn}h(T-t)$ da $y(T)=\int_0^T|h|$, que crece sin cota con $T$. Esa entrada cambia con $T$; para tener \textbf{una sola} entrada, se eligen $0=T_0<T_1<\dots$ con $\int_0^{T_n-T_{n-1}}|h|\ge n$ y se pone $u(t)=\epsilon_n\operatorname{sgn}h(T_n-t)$ en $(T_{n-1},T_n]$, con $\epsilon_n=\pm1$. Así $y(T_n)=(\text{lo que aportan los bloques anteriores})+\epsilon_n\int_0^{T_n-T_{n-1}}|h|$, y eligiendo $\epsilon_n$ con el signo del primer sumando, $|y(T_n)|\ge n$: $|u|\le1$ y la salida no está acotada. \emph{Razón:} Entrada adversaria por bloques; el signo de cada bloque impide que se cancele con los anteriores. Los $T_n$ existen porque $\int_0^T|h|\to\infty$.
     \item Por residuos, $h(t)=\sum_\lambda p_\lambda(t)e^{\lambda t}$ con $p_\lambda\ne0$ para cada polo $\lambda$ (no hay cancelaciones porque $H$ es irreducible). \emph{Razón:} Inversión por residuos.
     \item Si $\operatorname{Re}\lambda<0$ para todo polo, $|h|\le Ce^{-\varepsilon t}$ e $h\in L^1$. \emph{Razón:} Cada $p_\lambda(t)e^{\lambda t}$ está acotado por $C_\lambda e^{-\varepsilon t}$ con $0<\varepsilon<\min|\operatorname{Re}\lambda|$.
     \item Recíprocamente, si $h\in L^1$ y $H$ tuviera un polo $\lambda$ con $\operatorname{Re}\lambda\ge0$: $\int_0^\infty h(t)e^{-st}\dd t$ converge absolutamente en $\operatorname{Re}s\ge0$, es analítica en $\operatorname{Re}s>0$ y está acotada por $\|h\|_1$; coincide con $P/Q$ en un semiplano derecho, luego en todo $\operatorname{Re}s>0$ salvo los polos. Pero $|P/Q(\lambda+\varepsilon)|\to\infty$ cuando $\varepsilon\downarrow0$, con $\lambda+\varepsilon$ en $\operatorname{Re}s>0$: contradicción. \emph{Razón:} Analiticidad de la transformada y teorema de identidad; $|e^{-st}|\le1$ en $\operatorname{Re}s\ge0$. (No basta con decir que $h$ no tiende a $0$: hay funciones de $L^1$ que no tienden a $0$.)
@@ -5173,7 +5173,7 @@
   \begin{enumerate}
     \item $(sI-A)^{-1}=\frac{\operatorname{adj}(sI-A)}{\det(sI-A)}$: entradas racionales con denominador el polinomio característico y numerador de grado menor. \emph{Razón:} Regla de Cramer.
     \item Por Bromwich, cada entrada de $e^{tA}$ es $\sum_\lambda\operatorname{Res}(e^{st}\cdot,\lambda)=\sum_\lambda p_\lambda(t)e^{\lambda t}$, con $p_\lambda$ polinomios. \emph{Razón:} Inversión por suma de residuos.
-    \item $|p_\lambda(t)e^{\lambda t}|\le C_\varepsilon e^{(\operatorname{Re}\lambda+\varepsilon)t}$ para $t\ge0$, y sumando se obtiene la cota. Si $Av=\lambda v$, la solución $e^{\lambda t}v$ crece si $\operatorname{Re}\lambda>0$. \emph{Razón:} Los polinomios crecen más despacio que cualquier exponencial.
+    \item $|p_\lambda(t)e^{\lambda t}|\le C_\varepsilon e^{(\operatorname{Re}\lambda+\varepsilon)t}$ para $t\ge0$, y sumando se obtiene la cota. Si $Av=\lambda v$, la solución $e^{\lambda t}v$ crece si $\operatorname{Re}\lambda>0$, y si $\operatorname{Re}\lambda=0$ tiene norma constante $|v|$: tampoco tiende a $0$. \emph{Razón:} Los polinomios crecen más despacio que cualquier exponencial.
   \end{enumerate}
   Con autovalores imaginarios puros simples hay estabilidad sin convergencia (centro); si son múltiples puede haber crecimiento polinómico (resonancia).
 \end{proof}
@@ -5281,7 +5281,7 @@
     \item Por el teorema espectral, las autofunciones de $T$ (las de $L$) son una base de $L^2_r$, y $|\mu_n|\to0$, es decir, $|\lambda_n|\to\infty$. Son simples, luego se pueden ordenar. \emph{Razón:} Teorema espectral.
     \item Desigualdad de traza: para $\varphi\in C^1[a,b]$, $\ell=b-a$ y $\varepsilon>0$, $|\varphi(a)|^2\le\varepsilon\int_a^b\varphi'^2+\left(\frac1\ell+\frac1\varepsilon\right)\int_a^b\varphi^2$, e igual para $\varphi(b)$. \emph{Razón:} Para cada $x$, $\varphi(a)^2=\varphi(x)^2-\int_a^x2\varphi\varphi'$, luego $\varphi(a)^2\le\varphi(x)^2+\int_a^b2|\varphi||\varphi'|$. Promediar en $x\in[a,b]$ y usar $2|uv|\le\varepsilon v^2+\frac1\varepsilon u^2$ (Young).
     \item Cota inferior: multiplicando $-(p\varphi')'+q\varphi=\lambda r\varphi$ por $\varphi$ e integrando por partes, $\lambda\int r\varphi^2=\int(p\varphi'^2+q\varphi^2)-[p\varphi\varphi']_a^b$. Con condiciones separadas $\alpha_1\varphi(a)+\alpha_2\varphi'(a)=0$ (y análogas en $b$), $-p(a)\varphi(a)\varphi'(a)$ es $0$ si $\alpha_2=0$ y $\frac{\alpha_1}{\alpha_2}p(a)\varphi(a)^2$ si no: el término de frontera es $c_a\varphi(a)^2+c_b\varphi(b)^2$ con constantes fijas. \emph{Razón:} Integración por partes; despejar $\varphi'$ de la condición de frontera.
-    \item Con $p\ge p_0>0$, $r\ge r_0>0$, $|q|\le Q$ y $K=\max(|c_a|,|c_b|)$, la traza con $\varepsilon=\frac{p_0}{2K}$ da $\lambda\int r\varphi^2\ge p_0\int\varphi'^2-Q\int\varphi^2-2K\left(\varepsilon\int\varphi'^2+C_\varepsilon\int\varphi^2\right)\ge-(Q+2KC_\varepsilon)\int\varphi^2$, luego $\lambda\ge-\frac{Q+2KC_\varepsilon}{r_0}$. Si $q\ge0$ y $[p\varphi\varphi']_a^b\le0$, la identidad da directamente $\lambda\ge0$. \emph{Razón:} Hipótesis de regularidad del problema; elegir $\varepsilon$ para absorber el término de $\varphi'$.
+    \item Con $p\ge p_0>0$, $r\ge r_0>0$, $|q|\le Q$ y $K=\max(|c_a|,|c_b|,1)$, la traza con $\varepsilon=\frac{p_0}{2K}$ da $\lambda\int r\varphi^2\ge p_0\int\varphi'^2-Q\int\varphi^2-2K\left(\varepsilon\int\varphi'^2+C_\varepsilon\int\varphi^2\right)\ge-(Q+2KC_\varepsilon)\int\varphi^2$, luego $\lambda\ge-\frac{Q+2KC_\varepsilon}{r_0}$. Si $q\ge0$ y $[p\varphi\varphi']_a^b\le0$, la identidad da directamente $\lambda\ge0$. \emph{Razón:} Hipótesis de regularidad del problema; elegir $\varepsilon$ para absorber el término de $\varphi'$.
   \end{enumerate}
   Sólo hay finitos autovalores negativos y $\lambda_n\to+\infty$.
 \end{proof}
@@ -5357,7 +5357,7 @@
 \begin{theorem}[{Fórmula de d’Alembert y velocidad finita de propagación}]
   \label{co-dalembert}
   \uses{ri-tfc1, co-energia}
-  Si $\varphi\in C^2(\mathbb R)$ y $\psi\in C^1(\mathbb R)$, la única solución de $u_{tt}=c^2u_{xx}$, $u(x,0)=\varphi$, $u_t(x,0)=\psi$ es $u=\frac12[\varphi(x+ct)+\varphi(x-ct)]+\frac1{2c}\int_{x-ct}^{x+ct}\psi$. El valor $u(x_0,t_0)$ sólo depende de los datos en $[x_0-ct_0,x_0+ct_0]$. En $[0,l]$ con Dirichlet, la solución es la de d’Alembert con las extensiones impares $2l$-periódicas de los datos, y coincide con la serie $\sum(a_n\cos\frac{n\pi ct}l+\dots)\operatorname{sen}\frac{n\pi x}l$.
+  Si $\varphi\in C^2(\mathbb R)$ y $\psi\in C^1(\mathbb R)$, la única solución de $u_{tt}=c^2u_{xx}$, $u(x,0)=\varphi$, $u_t(x,0)=\psi$ es $u=\frac12[\varphi(x+ct)+\varphi(x-ct)]+\frac1{2c}\int_{x-ct}^{x+ct}\psi$. El valor $u(x_0,t_0)$ sólo depende de los datos en $[x_0-ct_0,x_0+ct_0]$. En $[0,l]$ con Dirichlet, si además $\varphi,\varphi''$ y $\psi$ se anulan en $0$ y $l$, la solución es la de d’Alembert con las extensiones impares $2l$-periódicas de los datos, y coincide con la serie $\sum(a_n\cos\frac{n\pi ct}l+\dots)\operatorname{sen}\frac{n\pi x}l$.
 \end{theorem}
 \begin{proof}
   \uses{ri-tfc1, co-energia}
@@ -5366,7 +5366,7 @@
     \item Con $\xi=x+ct$, $\eta=x-ct$: $u_{\xi\eta}=0$, luego $u=F(\xi)+G(\eta)$. \emph{Razón:} Regla de la cadena.
     \item Imponiendo los datos: $F+G=\varphi$, $c(F'-G')=\psi$; resolviendo, se obtiene la fórmula. Se verifica directamente que cumple la ecuación. \emph{Razón:} Teorema fundamental del cálculo.
     \item Unicidad: por energía en el cono $|x-x_0|\le c(t_0-t)$ (o por la factorización, que obliga a esa forma). \emph{Razón:} Método de energía.
-    \item Con extensiones impares y $2l$-periódicas, la fórmula cumple $u(0,t)=u(l,t)=0$; desarrollando $\varphi$ y $\psi$ en senos se obtiene la serie. \emph{Razón:} Simetría.
+    \item Las extensiones impares y $2l$-periódicas son $C^2$ y $C^1$ justamente cuando $\varphi,\varphi''$ y $\psi$ se anulan en los extremos (si no, la fórmula sólo da una solución débil). Con ellas, la fórmula cumple $u(0,t)=u(l,t)=0$; desarrollando $\varphi$ y $\psi$ en senos se obtiene la serie. \emph{Razón:} Simetría.
   \end{enumerate}
   Las singularidades viajan por las características $x\pm ct=$ cte sin suavizarse.
 \end{proof}
@@ -5469,8 +5469,8 @@
   \begin{enumerate}
     \item Para $x\in\{y=0\}$, $|x-x_0|=|x-x_0^*|$, luego $G=0$ allí; y $\Phi(\cdot-x_0^*)$ es armónica en $y>0$. \emph{Razón:} Simetría de la reflexión.
     \item Derivando en $y$ en $y=0$: $\partial_yG=\frac1{2\pi}\left(\frac{-y_0}{r^2}-\frac{y_0}{r^2}\right)=-\frac{y_0}{\pi r^2}$ con $r^2=(x-x_0)^2+y_0^2$; con la normal exterior $-\partial_y$ queda $P_{y_0}(x-x_0)$. \emph{Razón:} Derivación.
-    \item Por Fourier: transformando en $x$, $-4\pi^2\xi^2\hat u+\hat u_{yy}=0$; la solución acotada es $\hat u=\hat h(\xi)e^{-2\pi|\xi|y}$, y la inversa de $e^{-2\pi|\xi|y}$ es $P_y$. \emph{Razón:} Inversión de Fourier.
-    \item $P_y\ge0$, $\int P_y=1$ y $\int_{|x|>\delta}P_y\to0$: es un núcleo bueno, y $P_y*h\to h$ en los puntos de continuidad. \emph{Razón:} Núcleos buenos.
+    \item La misma fórmula sale por Fourier (cálculo formal, que supone $h$ integrable): transformando en $x$, $-4\pi^2\xi^2\hat u+\hat u_{yy}=0$; la solución acotada es $\hat u=\hat h(\xi)e^{-2\pi|\xi|y}$, y la inversa de $e^{-2\pi|\xi|y}$ es $P_y$. \emph{Razón:} Inversión de Fourier.
+    \item $P_y\ge0$, $\int P_y=1$ y $\int_{|x|>\delta}P_y\to0$: es un núcleo bueno, y $P_y*h\to h$ en los puntos de continuidad. Y $P_y*h$ es armónica para toda $h$ acotada: $P_y(x)=-\frac1\pi\operatorname{Im}\frac1{x+iy}$ es armónica en $y>0$, y sus derivadas hasta orden $2$ son $O\left(\frac1{1+x^2}\right)$ uniformemente en cada franja $y_0\le y\le y_1$, así que se puede derivar bajo la integral. Por último, $|P_y*h|\le\sup|h|$. \emph{Razón:} Núcleos buenos; parte imaginaria de una función analítica; derivación bajo la integral.
   \end{enumerate}
   Las dos construcciones coinciden. La unicidad entre soluciones acotadas requiere un principio del máximo en dominios no acotados (Phragmén–Lindelöf).
 \end{proof}
@@ -5478,7 +5478,7 @@
 \begin{theorem}[{Calor en la recta: convolución con el núcleo gaussiano}]
   \label{gr-calor}
   \uses{tf-gauss, i-derivada, dist-debil}
-  Si $\varphi$ es continua y acotada, $u(x,t)=(S(\cdot,t)*\varphi)(x)$ es $C^\infty$ en $t>0$, cumple $u_t=u_{xx}$, $\inf\varphi\le u\le\sup\varphi$, y $u(x,t)\to\varphi(x)$ cuando $t\to0^+$, uniformemente en compactos. Con fuente: $u_t-u_{xx}=f$ se resuelve con $\int_0^tS(\cdot,t-s)*f(\cdot,s)\dd s$ (Duhamel).
+  Si $\varphi$ es continua y acotada, $u(x,t)=(S(\cdot,t)*\varphi)(x)$ es $C^\infty$ en $t>0$, cumple $u_t=u_{xx}$, $\inf\varphi\le u\le\sup\varphi$, y $u(x,t)\to\varphi(x)$ cuando $t\to0^+$, uniformemente en compactos. Con fuente $f$ continua y acotada, con $f_x$ y $f_{xx}$ continuas y acotadas: $u_t-u_{xx}=f$ con dato nulo se resuelve con $\int_0^tS(\cdot,t-s)*f(\cdot,s)\dd s$ (Duhamel).
 \end{theorem}
 \begin{proof}
   \uses{tf-gauss, i-derivada, dist-debil}
@@ -5487,7 +5487,7 @@
     \item Formalmente $\hat u(\xi,t)=\hat\varphi(\xi)e^{-4\pi^2\xi^2t}$, y $e^{-4\pi^2\xi^2t}$ es la transformada de $S(\cdot,t)$ (gaussiana con dilatación). \emph{Razón:} La gaussiana es su propia transformada + dilatación.
     \item Verificación directa: $S_t=S_{xx}$ (cálculo), y las derivadas de $S$ son integrables con decaimiento gaussiano: se puede derivar bajo el signo integral en $t\ge t_0>0$. \emph{Razón:} Derivación bajo la integral.
     \item $S>0$, $\int S=1$, $\int_{|x|>\delta}S(x,t)\dd x\to0$: núcleo bueno; de ahí la convergencia al dato y las cotas $\inf\varphi\le u\le\sup\varphi$. \emph{Razón:} Núcleos buenos.
-    \item Duhamel: cada «rebanada» de fuente $f(\cdot,s)\dd s$ evoluciona como un dato inicial en el tiempo $s$; la suma (integral) cumple la ecuación no homogénea con dato nulo. \emph{Razón:} Linealidad y derivación de la integral con límite variable.
+    \item Duhamel: cada «rebanada» de fuente $f(\cdot,s)\dd s$ evoluciona como un dato inicial en el tiempo $s$; la suma es $U(x,t)=\int_0^tg(t,s)\dd s$ con $g(t,s)=(S(\cdot,t-s)*f(\cdot,s))(x)$. Como $g(t,s)=\int S(z,t-s)f(x-z,s)\dd z$, se tiene $\partial_tg=\partial_{xx}g=S(\cdot,t-s)*f_{xx}(\cdot,s)$, acotada por $\sup|f_{xx}|$, y $|g(t,s)-f(x,s)|\le(t-s)\sup|f_{xx}|$. Por tanto $U_t=g(t,t^-)+\int_0^t\partial_tg\dd s=f(x,t)+U_{xx}$, y $|U|\le t\sup|f|\to0$. \emph{Razón:} Las derivadas en $x$ pasan a $f$ bajo la integral, y así no aparece la singularidad de $S_{xx}$ en $s=t$; derivación de una integral con límite variable.
   \end{enumerate}
   La velocidad de propagación es infinita: $S(x,t)>0$ para todo $x$ si $t>0$.
 \end{proof}
@@ -5800,7 +5800,7 @@
   Como en la unidad de Laplace en EDO, sin suponer $H$ racional.
   \begin{enumerate}
     \item Si $h\in L^1$: $|y(t)|\le\int|h(\tau)||x(t-\tau)|\dd\tau\le\|h\|_1\|x\|_\infty$. \emph{Razón:} Desigualdad triangular para integrales.
-    \item Si $h\notin L^1$: para cada $T$, $x(t)=\operatorname{sgn}h(-t)$ en $|t|\le T$ (y $0$ fuera) da $y(0)=\int_{-T}^T|h|\to\infty$. \emph{Razón:} Entrada adversaria.
+    \item Si $h\notin L^1$: para cada $T$, $x(t)=\operatorname{sgn}h(-t)$ en $|t|\le T$ (y $0$ fuera) da $y(0)=\int_{-T}^T|h|\to\infty$: no hay constante $C$ con $\|y\|_\infty\le C\|x\|_\infty$. Además, la única entrada $x(t)=\operatorname{sgn}h(-t)$, con $|x|\le1$, da $y(0)=\int_{-\infty}^\infty|h|=\infty$: una entrada acotada sin salida acotada. \emph{Razón:} Entrada adversaria. Si se exigen entradas que empiecen en $t=0$, se construye por bloques, como en la unidad de función de transferencia.
     \item Causalidad: $y(t_0)=\int h(\tau)x(t_0-\tau)\dd\tau$ depende de $x(s)$ con $s>t_0$ si y sólo si $h(\tau)\ne0$ para algún $\tau<0$ (en un conjunto de medida positiva). \emph{Razón:} Lectura de la fórmula.
   \end{enumerate}
   Para $H$ racional se recupera el criterio de los polos de la unidad de Laplace en EDO.
@@ -6140,7 +6140,7 @@
   \uses{dft-ortogonal}
   Ortogonalidad discreta de senos y cosenos en la rejilla.
   \begin{enumerate}
-    \item $A=\sum x[n]\cos2\pi fn$, $B=\sum x[n]\operatorname{sen}2\pi fn$ son gaussianas de media $0$ (combinaciones lineales de gaussianas independientes). \emph{Razón:} Estabilidad de las gaussianas.
+    \item $A=\sum x[n]\cos2\pi fn$, $B=\sum x[n]\operatorname{sen}2\pi fn$ son conjuntamente gaussianas, de media $0$ (combinaciones lineales de las mismas gaussianas independientes). \emph{Razón:} Estabilidad de las gaussianas.
     \item $\operatorname{Var}A=\sigma^2\sum\cos^2=\frac{N\sigma^2}2$, $\operatorname{Var}B=\frac{N\sigma^2}2$, $\operatorname{Cov}(A,B)=\sigma^2\sum\cos\operatorname{sen}=0$ en $f=j/N$. \emph{Razón:} Ortogonalidad discreta.
     \item Gaussianas incorreladas ⇒ independientes. $P_N=\frac{A^2+B^2}N$: $\mathbb E\,P_N=\sigma^2$; con $\mathbb E\,A^4=3(\operatorname{Var}A)^2$, $\operatorname{Var}(A^2)=2(\frac{N\sigma^2}2)^2$ y $\operatorname{Var}P_N=\frac{2\cdot2(N\sigma^2/2)^2}{N^2}=\sigma^4$. \emph{Razón:} Momentos gaussianos.
   \end{enumerate}
