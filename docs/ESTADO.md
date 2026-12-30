@@ -68,7 +68,7 @@ Detalle de los puntos 1 a 12 en `EDITORIAL_FASE1_AUDITORIA.md`; del 13 en adelan
 - [ ] 15. Eje D: Pyodide y sonificación de Gibbs y del aliasing.
 - [ ] 16. Eje F: conexiones (Poisson y $\theta$, DCT y JPEG, RMN, $\mathbb Z/N$).
 - [ ] 17. Eje G: PWA sin conexión.
-- [ ] 18. Unidad de la transformada Z en el laboratorio.
+- [ ] 18. (TOMADO 13:36 por otra sesión: pasar al siguiente) Unidad de la transformada Z en el laboratorio.
 - [ ] 19. Revisión final: enlaces, móvil, modo oscuro, rendimiento y lectura completa. Informe de cierre.
 
 ## Bitácora
