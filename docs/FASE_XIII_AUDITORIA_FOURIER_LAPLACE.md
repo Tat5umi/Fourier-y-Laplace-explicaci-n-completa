@@ -287,3 +287,12 @@ Quedan fuera, como se decidió: la teoría de la transformada bilateral (sólo e
 - **Corrección de un error de proceso.** El commit de la fase E (`2b49e40`) se publicó con un error de `tsc` en su test (usaba `fs` sin tipos de Node): se comprobó el tipado antes de añadir ese test y no después. Ahora el test usa una importación `?raw` de Vite y `tsc` pasa.
 
 Estado: 337 resultados, 324 con prueba completa, 322 con cadena completa; 348 tests; mutación 11 de 11; 50 unidades sin errores en el navegador.
+
+### Heisenberg en $L^2$
+
+- `dist-primitiva`: si $\psi\in L^1_{loc}$ tiene derivada distribucional $g\in L^1_{loc}$, entonces $\psi=c+\int_0^xg$ c.t.p. Se prueba con Fubini y con la descomposición $\varphi=(\int\varphi)\theta+\chi'$.
+- `dist-heisenberg-L2`: el principio de incertidumbre para $\psi,x\psi,\psi'\in L^2$, sin suponer $\psi\in\mathcal S$. La integración por partes se justifica con Fubini en el cuadrado y en el triángulo, y los términos de borde se anulan sobre una sucesión $R_n\to\infty$ porque $|x||\psi|^2\in L^1$. El caso de igualdad sólo se demuestra en $\mathcal S$, y así se dice.
+- La nota de `pl-heisenberg` decía «$\xi\hat\psi\in L^2$»; ahora dice «derivada distribucional $\psi'\in L^2$», la hipótesis demostrada. La equivalencia con $\xi\hat\psi\in L^2$ necesitaría la dirección recíproca de la regla en $L^2$, que no se prueba.
+- Test con $\psi=e^{-|x|}$ (fuera de $\mathcal S$): producto $\frac1{8\pi^2}\ge\frac1{16\pi^2}$, e identidad $1=-2\operatorname{Re}\int x\psi'\bar\psi$.
+
+Estado: 339 resultados, 326 con prueba completa, 324 con cadena completa; 350 tests; mutación 11 de 11; 50 unidades sin errores en el navegador.

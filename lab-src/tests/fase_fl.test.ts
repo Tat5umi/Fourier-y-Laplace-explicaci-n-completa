@@ -134,7 +134,8 @@ describe('Fase D · H2, H8, H13, H14', () => {
   it('H2: Heisenberg ya no afirma una versión con hipótesis más débiles que la prueba no cubre', () => {
     const t = T.get('pl-heisenberg')!;
     expect(JSON.stringify(t.hypotheses)).not.toMatch(/basta/);
-    expect(t.proof!.conclusion).toMatch(/no está escrito/);
+    expect(t.proof!.conclusion).toMatch(/demostrada en la unidad de distribuciones/);
+    expect(proofAudit(T.get('dist-heisenberg-L2')!).status).toBe('completa');
   });
   it('H8: las relaciones entre convenciones, con f = e^{−|t|} (F_ω f = 2/(1+ω²))', () => {
     const Fw = (w: number) => 2 / (1 + w * w), fhat = (xi: number) => 2 / (1 + 4 * Math.PI ** 2 * xi * xi);
@@ -204,5 +205,19 @@ describe('Cierre de huecos anotados: invariancia de la integral y regla de la de
       const Fpsi = 2 / (1 + 4 * P * P * xi * xi);
       expect(im).toBeCloseTo(2 * P * xi * Fpsi, 5);   // 2πiξ·Fψ es imaginario puro
     }
+  });
+});
+
+describe('Heisenberg en L² (versión general)', () => {
+  it('con ψ = e^{−|x|}, que no está en S: ∫x²|ψ|² = 1/2, ∫ξ²|ψ̂|² = 1/(4π²), producto 1/(8π²) ≥ 1/(16π²)', () => {
+    const P = Math.PI; let a = 0, b = 0, n = 0;
+    for (let x = -30; x <= 30; x += 1e-3) { const g = Math.exp(-2 * Math.abs(x)); n += g * 1e-3; a += x * x * g * 1e-3; }
+    for (let xi = -4000; xi <= 4000; xi += 1e-3) { const F = 2 / (1 + 4 * P * P * xi * xi); b += xi * xi * F * F * 1e-3; }
+    expect(n).toBeCloseTo(1, 3); expect(a).toBeCloseTo(0.5, 3); expect(b).toBeCloseTo(1 / (4 * P * P), 3);
+    expect(a * b).toBeGreaterThanOrEqual(1 / (16 * P * P));
+  });
+  it('la identidad del paso 5 (1 = −2 Re ∫ x ψ′ ψ̄) con ψ = e^{−|x|}', () => {
+    let s = 0; for (let x = -30; x <= 30; x += 1e-4) s += -2 * x * (-Math.sign(x) * Math.exp(-Math.abs(x))) * Math.exp(-Math.abs(x)) * 1e-4;
+    expect(s).toBeCloseTo(1, 3);
   });
 });

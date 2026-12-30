@@ -80,10 +80,10 @@ describe('XIII-A · estado de las demostraciones (eje independiente de la biblio
 
   it('recuento (XIII-A: 292/276/185; XIII-B: 312/298/296; XIII-C: 320/307/305; XIII-F: 325/311/309; XIV-C: 330/317/315)', () => {
     const s = proofAuditSummary();
-    expect(s.total).toBe(337);   // +leb-invariancia, +dist-derivada-L2   // fases A y C (Fourier–Laplace): +tf-integral-gauss, +tf-dirichlet-integral, +tf-dini-recta, +dist-schwartz   // XIV-C: +u-dini, +nu-onda-2d, +fub-heine-borel, +fub-fundamental, +fub-transferencia
-    expect(s.counts).toEqual({ axioma: 1, completa: 324, condicionada: 1, condensada: 0, parcial: 0, citado: 11 });
+    expect(s.total).toBe(339);   // +leb-invariancia, +dist-derivada-L2, +dist-primitiva, +dist-heisenberg-L2   // fases A y C (Fourier–Laplace): +tf-integral-gauss, +tf-dirichlet-integral, +tf-dini-recta, +dist-schwartz   // XIV-C: +u-dini, +nu-onda-2d, +fub-heine-borel, +fub-fundamental, +fub-transferencia
+    expect(s.counts).toEqual({ axioma: 1, completa: 326, condicionada: 1, condensada: 0, parcial: 0, citado: 11 });
     // Cadena completa hasta los axiomas según las dependencias declaradas (cota superior).
-    expect(s.chainComplete).toBe(322);   // XIII-F: 309; XIV-C: 315
+    expect(s.chainComplete).toBe(324);   // XIII-F: 309; XIV-C: 315
   });
 
   it('las lagunas se propagan por la cadena: tras XIII-B Plancherel queda completo y la representación de Green depende del teorema de la divergencia citado', () => {
