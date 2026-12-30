@@ -13,7 +13,7 @@ const PAGES=[
   ['lab/index.html','Laboratorio']
 ];
 const MACROS={"\\sin":"\\operatorname{sen}","\\sinh":"\\operatorname{senh}","\\arcsin":"\\operatorname{arcsen}","\\sinc":"\\operatorname{sinc}","\\Res":"\\operatorname{Res}","\\R":"\\mathbb{R}","\\C":"\\mathbb{C}","\\N":"\\mathbb{N}","\\Z":"\\mathbb{Z}",
-  "\\Lap":"\\mathcal{L}","\\Fou":"\\mathcal{F}","\\Real":"\\operatorname{Re}","\\Imag":"\\operatorname{Im}","\\dd":"\\,\\mathrm{d}","\\sgn":"\\operatorname{sgn}","\\erfc":"\\operatorname{erfc}","\\rect":"\\operatorname{rect}"};
+  "\\Lap":"\\mathcal{L}","\\Fou":"\\mathcal{F}","\\Real":"\\operatorname{Re}","\\Imag":"\\operatorname{Im}","\\dd":"\\mathop{}\\!\\mathrm{d}","\\sgn":"\\operatorname{sgn}","\\erfc":"\\operatorname{erfc}","\\rect":"\\operatorname{rect}"};
 window.renderMath=function(el){
   if(window.renderMathInElement) renderMathInElement(el||document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],macros:MACROS,throwOnError:false});
 };

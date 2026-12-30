@@ -139,7 +139,7 @@ export const CONV_UNIFORME: Unit = {
         { text: 'fₙ(x) = xⁿ', correct: false, feedback: '∫xⁿ = 1/(n+1) → 0 = ∫ del límite: no refuta (y el límite ni siquiera es continuo).' },
         { text: 'fₙ(x) = x/n', correct: false, feedback: 'Converge uniformemente: las integrales sí convergen.' },
         { text: 'fₙ(x) = sen(nx)/√n', correct: false, feedback: 'Converge uniformemente a 0: las integrales tienden a 0.' }] },
-      hints: ['Hace falta que el área no se vaya a cero aunque la función sí lo haga en cada punto.', 'Una joroba cada vez más alta y estrecha.'], solution: ['$n^2x(1-x)^n\\to0$ puntualmente y $\\int_0^1n^2x(1-x)^n\\,dx=\\frac{n^2}{(n+1)(n+2)}\\to1$.'] },
+      hints: ['Hace falta que el área no se vaya a cero aunque la función sí lo haga en cada punto.', 'Una joroba cada vez más alta y estrecha.'], solution: ['$n^2x(1-x)^n\\to0$ puntualmente y $\\int_0^1n^2x(1-x)^n\\dd x=\\frac{n^2}{(n+1)(n+2)}\\to1$.'] },
     { id: 'u-e6', skill: 'computacional', difficulty: 2, prompt: 'Para $f_n(x)=n^2x(1-x)^n$ y $n=10$, calcula $\\int_0^1f_{10}$ con la fórmula $\\frac{n^2}{(n+1)(n+2)}$ y compáralo con el valor de Simpson del experimento.',
       check: { type: 'numero', value: 100 / 132, tol: 1e-9, misconceptions: [{ value: 0, tol: 1e-9, feedback: 'Ésa es la integral del límite puntual, no la de f₁₀.' }, { value: 1, tol: 1e-9, feedback: 'Ése es el límite de las integrales cuando n → ∞, no el valor para n = 10.' }] },
       hints: ['Sustituye n = 10.', '100/(11·12).'], solution: ['$\\frac{100}{11\\cdot12}=\\frac{100}{132}\\approx0{,}7576$. Simpson con 4001 nodos da el mismo valor con error $<10^{-9}$.'] },

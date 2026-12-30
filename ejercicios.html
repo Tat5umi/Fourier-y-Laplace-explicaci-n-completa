@@ -117,7 +117,7 @@ Encuentra la solución acotada de $y-y''=f(t)$ en $\R$, con $f\in L^1$, como una
 <details><summary>Solución</summary><div>
 Transformando: $(1+\omega^2)\hat y=\hat f$, así que $\hat y=\frac{\hat f}{1+\omega^2}$. Por el ejercicio 2.1 con $a=1$, $\frac{1}{1+\omega^2}=\Fou\{\tfrac12e^{-|t|}\}$. Por el teorema de convolución:
 $$y(t)=\frac12\int_{-\infty}^{\infty}e^{-|t-\tau|}f(\tau)\dd\tau .$$
-La función $\frac12e^{-|t|}$ es la <b>función de Green</b> del operador $1-\frac{d^2}{dt^2}$.
+La función $\frac12e^{-|t|}$ es la <b>función de Green</b> del operador $1-\frac{\dd^2}{\dd t^2}$.
 </div></details></div>
 
 <div class="box ej"><span class="lbl">2.5 ★ Aliasing</span>
@@ -138,8 +138,8 @@ Mientras más grande $a$ (gaussiana más angosta), más ancha la transformada.
 <div class="box ej" data-conv="angular"><span class="lbl">2.7 ★★ Multiplicar por $t$</span>
 Calcula $\Fou\{t\,e^{-t^2/2}\}$ de dos formas: con la regla $tf\leftrightarrow i\hat f'$ y con la regla de la derivada.
 <details><summary>Solución</summary><div>
-(1) $i\frac{d}{d\omega}\big(\sqrt{2\pi}e^{-\omega^2/2}\big)=-i\omega\sqrt{2\pi}e^{-\omega^2/2}$.<br>
-(2) $te^{-t^2/2}=-\frac{d}{dt}e^{-t^2/2}$, así que su transformada es $-i\omega\cdot\sqrt{2\pi}e^{-\omega^2/2}$. Coinciden ✓.
+(1) $i\frac{\dd}{\dd\omega}\big(\sqrt{2\pi}e^{-\omega^2/2}\big)=-i\omega\sqrt{2\pi}e^{-\omega^2/2}$.<br>
+(2) $te^{-t^2/2}=-\frac{\dd}{\dd t}e^{-t^2/2}$, así que su transformada es $-i\omega\cdot\sqrt{2\pi}e^{-\omega^2/2}$. Coinciden ✓.
 </div></details></div>
 
 <div class="box ej" data-conv="angular"><span class="lbl">2.8 ★★★ Una suma con Poisson</span>
@@ -218,7 +218,7 @@ $s^3+2s^2+s+2=s^2(s+2)+(s+2)=(s+2)(s^2+1)$. Hay polos en $\pm i$: el sistema es 
 <div class="box ej"><span class="lbl">3.8 ★★★ Residuos</span>
 Usa la fórmula de Bromwich y residuos para invertir $F(s)=\frac{1}{(s+1)^2(s+2)}$.
 <details><summary>Solución</summary><div>
-En $s=-2$ (polo simple): $\Res=\frac{e^{-2t}}{(-1)^2}=e^{-2t}$. En $s=-1$ (polo doble): $\Res=\frac{d}{ds}\left[\frac{e^{st}}{s+2}\right]_{s=-1}=\left[\frac{te^{st}}{s+2}-\frac{e^{st}}{(s+2)^2}\right]_{s=-1}=te^{-t}-e^{-t}$. Sumando:
+En $s=-2$ (polo simple): $\Res=\frac{e^{-2t}}{(-1)^2}=e^{-2t}$. En $s=-1$ (polo doble): $\Res=\frac{\dd}{\dd s}\left[\frac{e^{st}}{s+2}\right]_{s=-1}=\left[\frac{te^{st}}{s+2}-\frac{e^{st}}{(s+2)^2}\right]_{s=-1}=te^{-t}-e^{-t}$. Sumando:
 $$f(t)=e^{-2t}+(t-1)e^{-t}.$$
 Comprobación: $f(0)=0$, como exige $\lim_{s\to\infty}sF(s)=0$.
 </div></details></div>

@@ -12032,7 +12032,7 @@
    "accessNote": "Texto completo. Referencia principal del bloque VI.",
    "convention": {
     "short": "frecuencia ordinaria (ξ)",
-    "detail": "frecuencia ordinaria: $\\hat f(\\xi)=\\int f(x)e^{-2\\pi i x\\xi}\\,dx$ (comprobado en el texto)"
+    "detail": "frecuencia ordinaria: $\\hat f(\\xi)=\\int f(x)e^{-2\\pi i x\\xi}\\dd x$ (comprobado en el texto)"
    }
   },
   "korner": {
@@ -12073,7 +12073,7 @@
    "accessNote": "Apuntes de curso (no libro publicado). Texto completo.",
    "convention": {
     "short": "frecuencia ordinaria (s)",
-    "detail": "frecuencia ordinaria: $\\int e^{-2\\pi i s t}f(t)\\,dt$ (comprobado en el texto)"
+    "detail": "frecuencia ordinaria: $\\int e^{-2\\pi i s t}f(t)\\dd t$ (comprobado en el texto)"
    }
   },
   "churchill": {
@@ -12130,7 +12130,7 @@
    "accessNote": "Texto completo. Base del bloque X.",
    "convention": {
     "short": "frecuencia angular (k)",
-    "detail": "frecuencia angular: $F(k)=\\int f(x)e^{-ikx}\\,dx$ (§12.3, comprobado; falta ver el factor de la inversa)"
+    "detail": "frecuencia angular: $F(k)=\\int f(x)e^{-ikx}\\dd x$ (§12.3, comprobado; falta ver el factor de la inversa)"
    }
   },
   "oppenheim": {

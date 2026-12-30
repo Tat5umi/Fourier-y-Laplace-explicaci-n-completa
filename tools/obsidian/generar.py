@@ -40,7 +40,7 @@ ROMANOS = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI']
 MACROS = {r'\sin': r'\operatorname{sen}', r'\sinh': r'\operatorname{senh}', r'\arcsin': r'\operatorname{arcsen}',
           r'\sinc': r'\operatorname{sinc}', r'\Res': r'\operatorname{Res}', r'\R': r'\mathbb{R}', r'\C': r'\mathbb{C}',
           r'\N': r'\mathbb{N}', r'\Z': r'\mathbb{Z}', r'\Lap': r'\mathcal{L}', r'\Fou': r'\mathcal{F}',
-          r'\Real': r'\operatorname{Re}', r'\Imag': r'\operatorname{Im}', r'\dd': r'\,\mathrm{d}',
+          r'\Real': r'\operatorname{Re}', r'\Imag': r'\operatorname{Im}', r'\dd': r'\mathop{}\!\mathrm{d}',
           r'\sgn': r'\operatorname{sgn}', r'\erfc': r'\operatorname{erfc}', r'\rect': r'\operatorname{rect}'}
 _mac = re.compile(r'(\\(?:' + '|'.join(sorted((m[1:] for m in MACROS), key=len, reverse=True)) + r'))(?![A-Za-z])')
 def expandir(tex): return _mac.sub(lambda m: MACROS[m.group(1)], tex)
@@ -221,7 +221,7 @@ for bid, b in LIBROS.items():
 - **Desfase entre página impresa y página del PDF:** {b.get("pageOffset", "sin verificar")}
 
 ## Convención de Fourier
-{conv_libro["detail"]}
+{md(conv_libro["detail"])}
 
 ## Unidades que lo citan
 {lista}'''

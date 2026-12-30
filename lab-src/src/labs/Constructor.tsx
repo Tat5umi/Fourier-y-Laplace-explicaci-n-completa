@@ -115,7 +115,7 @@ function FourierView({ st, params, onReset }: { st: typeof DEF; params: Record<s
             { x: r.omegas, y: r.Fim, name: 'Im F', line: { color: t.c2, width: 2 } },
             ...(showFFT ? [{ x: inBand.map((p: number[]) => p[0]), y: inBand.map((p: number[]) => r.fft.re[p[1]]), name: 'Re F (FFT)', mode: 'markers', marker: { size: 4, color: t.c4 } }] : []),
           ]} layout={{ xaxis: { title: 'ω' } }} />
-          <Md>{`La curva punteada es $|F(\\omega)|$. Con la convención $F(\\omega)=\\int f(t)e^{-i\\omega t}dt$; para pasar a la de Stein–Shakarchi u Osgood, $\\hat f(\\xi)=F(2\\pi\\xi)$.`}</Md>
+          <Md>{`La curva punteada es $|F(\\omega)|$. Con la convención $F(\\omega)=\\int f(t)e^{-i\\omega t}\\dd t$; para pasar a la de Stein–Shakarchi u Osgood, $\\hat f(\\xi)=F(2\\pi\\xi)$.`}</Md>
         </Block>
         <Block title="Reconstrucción por la fórmula de inversión">
           <Plot ariaLabel="reconstrucción" height={240} data={[{ x: r.ts, y: r.ft, name: 'f', line: { color: t.axis, width: 3 } }, { x: r.recon.ts, y: r.recon.fr, name: '(1/2π)∫F e^{iωt}dω (|ω| ≤ Ω)', line: { color: t.c1, width: 1.6 } }]} layout={{ xaxis: { title: 't' } }} />
@@ -160,21 +160,21 @@ function FourierTheory() {
   return (
     <div className="theory">
       <h3>Definición</h3>
-      <Md>{'Para $f\\in L^1(\\mathbb R)$ se define $F(\\omega)=\\int_{-\\infty}^{\\infty} f(t)\\,e^{-i\\omega t}\\,dt$. La integral converge absolutamente porque $|f(t)e^{-i\\omega t}|=|f(t)|$.'}</Md>
+      <Md>{'Para $f\\in L^1(\\mathbb R)$ se define $F(\\omega)=\\int_{-\\infty}^{\\infty} f(t)\\,e^{-i\\omega t}\\dd t$. La integral converge absolutamente porque $|f(t)e^{-i\\omega t}|=|f(t)|$.'}</Md>
       <h3>Teorema 1 (Riemann–Lebesgue)</h3>
       <Md>{'**Hipótesis:** $f\\in L^1(\\mathbb R)$. **Conclusión:** $F$ es continua, $|F(\\omega)|\\le\\|f\\|_1$ y $F(\\omega)\\to0$ cuando $|\\omega|\\to\\infty$.'}</Md>
       <details><summary>Demostración</summary><div>
-        <Md>{'La cota es inmediata. Continuidad: $|F(\\omega+h)-F(\\omega)|\\le\\int|f(t)|\\,|e^{-iht}-1|\\,dt$; el integrando está dominado por $2|f|\\in L^1$ y tiende a $0$ puntualmente, así que por convergencia dominada la integral tiende a $0$. Límite en el infinito: para $f=\\mathbf 1_{[a,b]}$, $|F(\\omega)|=|e^{-i\\omega a}-e^{-i\\omega b}|/|\\omega|\\le 2/|\\omega|$; por linealidad vale para funciones escalonadas, que son densas en $L^1$; si $\\|f-\\varphi\\|_1<\\varepsilon$ entonces $|F(\\omega)|\\le\\varepsilon+|\\Phi(\\omega)|<2\\varepsilon$ para $|\\omega|$ grande. ∎'}</Md>
+        <Md>{'La cota es inmediata. Continuidad: $|F(\\omega+h)-F(\\omega)|\\le\\int|f(t)|\\,|e^{-iht}-1|\\dd t$; el integrando está dominado por $2|f|\\in L^1$ y tiende a $0$ puntualmente, así que por convergencia dominada la integral tiende a $0$. Límite en el infinito: para $f=\\mathbf 1_{[a,b]}$, $|F(\\omega)|=|e^{-i\\omega a}-e^{-i\\omega b}|/|\\omega|\\le 2/|\\omega|$; por linealidad vale para funciones escalonadas, que son densas en $L^1$; si $\\|f-\\varphi\\|_1<\\varepsilon$ entonces $|F(\\omega)|\\le\\varepsilon+|\\Phi(\\omega)|<2\\varepsilon$ para $|\\omega|$ grande. ∎'}</Md>
       </div></details>
       <h3>Teorema 2 (inversión)</h3>
-      <Md>{'**Hipótesis:** $f\\in L^1$ y $F\\in L^1$. **Conclusión:** $f(t)=\\frac{1}{2\\pi}\\int F(\\omega)e^{i\\omega t}\\,d\\omega$ en casi todo punto, y en todo punto donde $f$ es continua.'}</Md>
+      <Md>{'**Hipótesis:** $f\\in L^1$ y $F\\in L^1$. **Conclusión:** $f(t)=\\frac{1}{2\\pi}\\int F(\\omega)e^{i\\omega t}\\dd\\omega$ en casi todo punto, y en todo punto donde $f$ es continua.'}</Md>
       <Md>{'**Contraejemplo de hipótesis:** el pulso $\\mathrm{rect}$ está en $L^1$ pero $F(\\omega)=2\\sin\\omega/\\omega\\notin L^1$. La integral de inversión no converge absolutamente; su límite simétrico $\\lim_{\\Omega\\to\\infty}\\frac1{2\\pi}\\int_{-\\Omega}^{\\Omega}$ existe y en el salto vale el **promedio** $1/2$. En el laboratorio, la reconstrucción del pulso muestra oscilaciones de Gibbs cerca del salto que no desaparecen al aumentar $\\Omega$.'}</Md>
       <h3>Teorema 3 (Plancherel)</h3>
       <Md>{'**Hipótesis:** $f\\in L^1\\cap L^2$. **Conclusión:** $\\int|f|^2=\\frac{1}{2\\pi}\\int|F|^2$. La aplicación $f\\mapsto F/\\sqrt{2\\pi}$ se extiende de manera única a una isometría sobreyectiva de $L^2$ en $L^2$ (definida como límite en $L^2$, no por la integral).'}</Md>
       <h3>Teorema 4 (desigualdad de Heisenberg)</h3>
       <Md>{'**Hipótesis:** $f$ en la clase de Schwartz $\\mathcal S(\\mathbb R)$ (basta $f$, $tf$, $f\'\\in L^2$), $\\|f\\|_2=1$. Con $\\sigma_t^2=\\int t^2|f|^2$ y $\\sigma_\\omega^2=\\frac1{2\\pi}\\int\\omega^2|F|^2$ (centradas en 0): $\\sigma_t\\sigma_\\omega\\ge\\tfrac12$, con igualdad si y sólo si $f(t)=Ce^{-at^2}$, $a>0$.'}</Md>
       <details><summary>Demostración</summary><div>
-        <Md>{'Integrando por partes (el término de borde se anula porque $f\\in\\mathcal S$): $1=\\int|f|^2=-\\int t\\,\\frac{d}{dt}|f|^2\\,dt=-2\\,\\mathrm{Re}\\int t\\,f\\,\\overline{f\'}\\,dt$. Por Cauchy–Schwarz, $1\\le 2\\left(\\int t^2|f|^2\\right)^{1/2}\\left(\\int|f\'|^2\\right)^{1/2}$. Por Plancherel y $\\widehat{f\'}=i\\omega F$, $\\int|f\'|^2=\\frac1{2\\pi}\\int\\omega^2|F|^2=\\sigma_\\omega^2$. Luego $1\\le2\\sigma_t\\sigma_\\omega$. La igualdad en Cauchy–Schwarz exige $f\'=-2atf$ con $a>0$ real, cuya solución es la gaussiana. ∎'}</Md>
+        <Md>{'Integrando por partes (el término de borde se anula porque $f\\in\\mathcal S$): $1=\\int|f|^2=-\\int t\\,\\frac{\\dd}{\\dd t}|f|^2\\dd t=-2\\,\\mathrm{Re}\\int t\\,f\\,\\overline{f\'}\\dd t$. Por Cauchy–Schwarz, $1\\le 2\\left(\\int t^2|f|^2\\right)^{1/2}\\left(\\int|f\'|^2\\right)^{1/2}$. Por Plancherel y $\\widehat{f\'}=i\\omega F$, $\\int|f\'|^2=\\frac1{2\\pi}\\int\\omega^2|F|^2=\\sigma_\\omega^2$. Luego $1\\le2\\sigma_t\\sigma_\\omega$. La igualdad en Cauchy–Schwarz exige $f\'=-2atf$ con $a>0$ real, cuya solución es la gaussiana. ∎'}</Md>
       </div></details>
       <Md>{'**Experimento sugerido:** con la gaussiana el producto medido es $1/2$ hasta ~$10^{-8}$. Con el pulso rectangular $\\sigma_\\omega=\\infty$ (porque $\\omega^2|F|^2\\sim4\\sin^2\\omega$ no es integrable): el valor medido crece con $\\Omega$ sin estabilizarse. La medición numérica sólo **sugiere**; la demostración es la de arriba.'}</Md>
       <h3>Lo que calcula el laboratorio y sus límites</h3>
@@ -253,7 +253,7 @@ function SeriesTheory() {
   return (
     <div className="theory">
       <h3>Definiciones</h3>
-      <Md>{'Para $f\\in L^1(-L,L)$: $c_n=\\frac{1}{2L}\\int_{-L}^{L}f(t)e^{-in\\pi t/L}dt$, $S_N f(t)=\\sum_{|n|\\le N}c_ne^{in\\pi t/L}$ y $\\sigma_Nf=\\frac{1}{N+1}\\sum_{k=0}^{N}S_kf$ (medias de Cesàro o de Fejér).'}</Md>
+      <Md>{'Para $f\\in L^1(-L,L)$: $c_n=\\frac{1}{2L}\\int_{-L}^{L}f(t)e^{-in\\pi t/L}\\dd t$, $S_N f(t)=\\sum_{|n|\\le N}c_ne^{in\\pi t/L}$ y $\\sigma_Nf=\\frac{1}{N+1}\\sum_{k=0}^{N}S_kf$ (medias de Cesàro o de Fejér).'}</Md>
       <h3>Teorema 1 (Bessel y Parseval)</h3>
       <Md>{'**Hipótesis:** $f\\in L^2(-L,L)$. **Conclusión:** $\\sum_n|c_n|^2\\le\\frac{1}{2L}\\int|f|^2$ (Bessel), y de hecho hay igualdad (Parseval), equivalente a $\\|f-S_Nf\\|_2\\to0$. La igualdad es la **completitud** del sistema $\\{e^{in\\pi t/L}\\}$.'}</Md>
       <h3>Teorema 2 (Dirichlet)</h3>
@@ -336,11 +336,11 @@ function LaplaceTheory() {
   return (
     <div className="theory">
       <h3>Definición</h3>
-      <Md>{'$F(s)=\\int_0^\\infty f(t)e^{-st}dt=\\lim_{T\\to\\infty}\\int_0^Tf(t)e^{-st}dt$, para los $s\\in\\mathbb C$ donde el límite existe.'}</Md>
+      <Md>{'$F(s)=\\int_0^\\infty f(t)e^{-st}\\dd t=\\lim_{T\\to\\infty}\\int_0^Tf(t)e^{-st}\\dd t$, para los $s\\in\\mathbb C$ donde el límite existe.'}</Md>
       <h3>Teorema 1 (existencia)</h3>
       <Md>{'**Hipótesis:** (i) $f$ es continua a trozos en cada $[0,T]$; (ii) $f$ es de orden exponencial: existen $M,\\alpha,T_0$ con $|f(t)|\\le Me^{\\alpha t}$ para $t\\ge T_0$. **Conclusión:** $F(s)$ converge absolutamente para $\\mathrm{Re}\\,s>\\alpha$, es analítica allí y $F(s)\\to0$ cuando $\\mathrm{Re}\\,s\\to\\infty$.'}</Md>
       <details><summary>Demostración</summary><div>
-        <Md>{'Si $\\sigma=\\mathrm{Re}\\,s>\\alpha$: $\\int_{T_0}^\\infty|f e^{-st}|\\le M\\int_{T_0}^\\infty e^{-(\\sigma-\\alpha)t}dt<\\infty$, y en $[0,T_0]$ la integral es finita por (i). En cada semiplano $\\mathrm{Re}\\,s\\ge\\sigma_0>\\alpha$ la convergencia es uniforme (cota independiente de $s$), así que $F$ es límite uniforme de las funciones enteras $F_T(s)=\\int_0^Tfe^{-st}$ y por el teorema de Weierstrass es analítica. Finalmente $|F(s)|\\le\\int_0^{T_0}|f|e^{-\\sigma t}+\\frac{M}{\\sigma-\\alpha}\\to0$. ∎'}</Md>
+        <Md>{'Si $\\sigma=\\mathrm{Re}\\,s>\\alpha$: $\\int_{T_0}^\\infty|f e^{-st}|\\le M\\int_{T_0}^\\infty e^{-(\\sigma-\\alpha)t}\\dd t<\\infty$, y en $[0,T_0]$ la integral es finita por (i). En cada semiplano $\\mathrm{Re}\\,s\\ge\\sigma_0>\\alpha$ la convergencia es uniforme (cota independiente de $s$), así que $F$ es límite uniforme de las funciones enteras $F_T(s)=\\int_0^Tfe^{-st}$ y por el teorema de Weierstrass es analítica. Finalmente $|F(s)|\\le\\int_0^{T_0}|f|e^{-\\sigma t}+\\frac{M}{\\sigma-\\alpha}\\to0$. ∎'}</Md>
       </div></details>
       <Md>{'Las hipótesis son **suficientes, no necesarias**: $t^{-1/2}$ no es continua a trozos en $0$ (no está acotada) y aun así $\\mathcal L\\{t^{-1/2}\\}=\\sqrt{\\pi/s}$ existe. En cambio, $1/t$ no es integrable cerca de $0$ y su transformada no existe para ningún $s$.'}</Md>
       <h3>Contraejemplo: <Tex tex="e^{t^2}" /></h3>
@@ -348,7 +348,7 @@ function LaplaceTheory() {
       <h3>Abscisa de convergencia</h3>
       <Md>{'El conjunto donde la integral converge es un semiplano $\\mathrm{Re}\\,s>\\sigma_c$ (posiblemente sin borde, o todo $\\mathbb C$). **Numéricamente no se puede determinar $\\sigma_c$**: el laboratorio lo estima ajustando la envolvente de $\\log|f|$ en un intervalo finito, lo cual puede fallar si el crecimiento cambia después.'}</Md>
       <h3>Unicidad e inversión</h3>
-      <Md>{'**Teorema (Lerch):** si $f,g$ son continuas a trozos, de orden exponencial y $F=G$ en un semiplano, entonces $f=g$ salvo en sus discontinuidades. **Fórmula de Bromwich:** $f(t)=\\frac{1}{2\\pi i}\\int_{\\gamma-i\\infty}^{\\gamma+i\\infty}F(s)e^{st}ds$ con $\\gamma>\\sigma_c$, en los puntos de continuidad (con regularidad adicional). Si $F$ es racional estrictamente propia, cerrando el contorno a la izquierda (lema de Jordan), $f(t)=\\sum\\mathrm{Res}(F(s)e^{st},p_k)$.'}</Md>
+      <Md>{'**Teorema (Lerch):** si $f,g$ son continuas a trozos, de orden exponencial y $F=G$ en un semiplano, entonces $f=g$ salvo en sus discontinuidades. **Fórmula de Bromwich:** $f(t)=\\frac{1}{2\\pi i}\\int_{\\gamma-i\\infty}^{\\gamma+i\\infty}F(s)e^{st}\\dd s$ con $\\gamma>\\sigma_c$, en los puntos de continuidad (con regularidad adicional). Si $F$ es racional estrictamente propia, cerrando el contorno a la izquierda (lema de Jordan), $f(t)=\\sum\\mathrm{Res}(F(s)e^{st},p_k)$.'}</Md>
       <h3>Bibliografía</h3>
       <Refs items={[REF.SCH_1, REF.SCH_2, REF.SCH_4, REF.BD_6, REF.APO_16, REF.BC_6, REF.OW_9]} />
     </div>

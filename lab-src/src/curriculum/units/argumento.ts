@@ -32,12 +32,12 @@ export const ARGUMENTO: Unit = {
           { claim: '$\\frac{f\'}f=\\frac{\\pm k}{z-a}+\\frac{h\'}h$, y $\\frac{h\'}h$ es analítica cerca de $a$.', justification: 'Derivada de un producto.' },
           { claim: 'El residuo es el coeficiente de $\\frac1{z-a}$: $\\pm k$.', justification: 'Definición de residuo.', uses: ['re-polos'] },
         ], conclusion: '$\\frac{f\'}f$ «cuenta» los ceros y polos con su multiplicidad.' } },
-    { id: 'ar-principio', kind: 'teorema', name: 'Principio del argumento', provenance: 'libro', statement: 'Sea $f$ meromorfa (analítica salvo polos) en una región $S$, no idénticamente nula, y $\\gamma$ un circuito homotópico a un punto en $S$ que no pasa por ceros ni polos. Entonces $\\frac1{2\\pi i}\\oint_\\gamma\\frac{f\'}fdz=\\sum_{\\text{ceros }a}n(\\gamma,a)-\\sum_{\\text{polos }b}n(\\gamma,b)=n(f\\circ\\gamma,0)$. Para un contorno simple positivo: $N-P=\\frac{\\Delta_\\gamma\\arg f}{2\\pi}$.', hypotheses: ['$f$ meromorfa', 'sin ceros ni polos sobre $\\gamma$'], conclusion: '$N-P$ = vueltas de $f(\\gamma)$ alrededor de $0$', uses: ['re-teorema', 'ar-residuos-logder', 'ca-indice'],
+    { id: 'ar-principio', kind: 'teorema', name: 'Principio del argumento', provenance: 'libro', statement: 'Sea $f$ meromorfa (analítica salvo polos) en una región $S$, no idénticamente nula, y $\\gamma$ un circuito homotópico a un punto en $S$ que no pasa por ceros ni polos. Entonces $\\frac1{2\\pi i}\\oint_\\gamma\\frac{f\'}f\\dd z=\\sum_{\\text{ceros }a}n(\\gamma,a)-\\sum_{\\text{polos }b}n(\\gamma,b)=n(f\\circ\\gamma,0)$. Para un contorno simple positivo: $N-P=\\frac{\\Delta_\\gamma\\arg f}{2\\pi}$.', hypotheses: ['$f$ meromorfa', 'sin ceros ni polos sobre $\\gamma$'], conclusion: '$N-P$ = vueltas de $f(\\gamma)$ alrededor de $0$', uses: ['re-teorema', 'ar-residuos-logder', 'ca-indice'],
       proof: { goal: 'Teorema de los residuos para $\\frac{f\'}f$ y cambio de variable $w=f(z)$.', strategy: 'Los residuos son los órdenes; la integral es un índice.',
         steps: [
           { claim: 'Dentro de un compacto sólo hay finitos ceros y polos (son aislados), y $\\frac{f\'}f$ es analítica fuera de ellos.', justification: 'Ceros aislados.' },
           { claim: 'Por el teorema de los residuos y el lema: $\\frac1{2\\pi i}\\oint\\frac{f\'}f=\\sum n(\\gamma,a)k_a-\\sum n(\\gamma,b)m_b$.', justification: 'Teorema de los residuos.', uses: ['re-teorema', 'ar-residuos-logder'] },
-          { claim: 'Con $\\Gamma=f\\circ\\gamma$: $\\oint_\\Gamma\\frac{dw}w=\\int_a^b\\frac{f\'(\\gamma(t))\\gamma\'(t)}{f(\\gamma(t))}dt=\\oint_\\gamma\\frac{f\'}f$, luego es $2\\pi i\\,n(\\Gamma,0)$.', justification: 'Definición del índice.', uses: ['ca-indice'] },
+          { claim: 'Con $\\Gamma=f\\circ\\gamma$: $\\oint_\\Gamma\\frac{\\dd w}w=\\int_a^b\\frac{f\'(\\gamma(t))\\gamma\'(t)}{f(\\gamma(t))}\\dd t=\\oint_\\gamma\\frac{f\'}f$, luego es $2\\pi i\\,n(\\Gamma,0)$.', justification: 'Definición del índice.', uses: ['ca-indice'] },
         ], conclusion: 'Contar ceros dentro de una región = contar vueltas de una curva: es lo que muestra el experimento.' },
       refs: [AM('§16.23, teorema 16.35', '561', 'número de ceros y de polos en una región'), CH('cap. 7, §63', '230–231', 'residuos logarítmicos', 'complementaria')] },
     { id: 'ar-rouche', kind: 'teorema', name: 'Teorema de Rouché', provenance: 'libro', statement: 'Sean $f,g$ analíticas dentro y sobre un contorno cerrado simple $C$, con $|g(z)|<|f(z)|$ en $C$. Entonces $f$ y $f+g$ tienen el mismo número de ceros dentro de $C$ (con multiplicidad).', hypotheses: ['$|g|<|f|$ sobre $C$'], conclusion: '$N(f+g)=N(f)$', uses: ['ar-principio', 'ca-indice'],
@@ -94,7 +94,7 @@ export const ARGUMENTO: Unit = {
       cannotConclude: 'una malla finita podría saltarse una vuelta si la curva imagen pasa muy cerca de $0$; el conteo es fiable sólo cuando $|f|$ está lejos de $0$ sobre $\\gamma$.' },
   ],
   exercises: [
-    { id: 'ar-e1', skill: 'comprension', difficulty: 1, prompt: '¿Qué mide $\\frac1{2\\pi i}\\oint_\\gamma\\frac{f\'}{f}dz$ para un contorno simple positivo?',
+    { id: 'ar-e1', skill: 'comprension', difficulty: 1, prompt: '¿Qué mide $\\frac1{2\\pi i}\\oint_\\gamma\\frac{f\'}{f}\\dd z$ para un contorno simple positivo?',
       check: { type: 'opcion', options: [
         { text: 'Ceros menos polos de f dentro de γ, con multiplicidad.', correct: true, feedback: 'Principio del argumento.' },
         { text: 'El número de ceros de f′.', correct: false, feedback: 'No: es una derivada logarítmica.' },

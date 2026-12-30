@@ -84,7 +84,7 @@ export const HOLOMORFAS: Unit = {
   counterexamples: [
     { title: 'Cauchy–Riemann en un punto no bastan', violates: 'continuidad de las parciales (o diferenciabilidad real)', statement: '$f=\\sqrt{|xy|}$ (con $v=0$) tiene $u_x(0,0)=u_y(0,0)=0$, así que cumple Cauchy–Riemann en $0$, pero en la dirección $h=t(1+i)$: $\\frac{f(h)}h=\\frac{|t|}{t(1+i)}$, que no tiene límite.', analysis: ['Las parciales no son continuas en $0$ (ni $u$ es diferenciable en sentido real). Apostol da otro ejemplo con $u,v$ racionales (§5.16).'] },
     { title: 'Suave como aplicación de ℝ² pero no derivable en ℂ', violates: 'Cauchy–Riemann', statement: '$\\bar z$ y $\\operatorname{Re}z$ son lineales (luego $C^\\infty$) como aplicaciones de $\\mathbb R^2$, y no son derivables en ningún punto.', analysis: ['Ser derivable en $\\mathbb C$ es ser $\\mathbb R$-diferenciable **y** que la diferencial sea $\\mathbb C$-lineal.'] },
-    { title: 'Una armónica sin conjugada global', violates: 'simple conexión', statement: '$u=\\ln|z|$ es armónica en $\\mathbb C\\setminus\\{0\\}$; su conjugada local es $\\arg z$, que no admite una elección continua en todo $\\mathbb C\\setminus\\{0\\}$ (unidad anterior).', analysis: ['La topología del dominio importa: es el primer síntoma de que $\\oint\\frac{dz}z\\ne0$.'] },
+    { title: 'Una armónica sin conjugada global', violates: 'simple conexión', statement: '$u=\\ln|z|$ es armónica en $\\mathbb C\\setminus\\{0\\}$; su conjugada local es $\\arg z$, que no admite una elección continua en todo $\\mathbb C\\setminus\\{0\\}$ (unidad anterior).', analysis: ['La topología del dominio importa: es el primer síntoma de que $\\oint\\frac{\\dd z}z\\ne0$.'] },
     { title: 'No hay valor medio complejo', violates: 'trasladar resultados que dependen del orden', statement: '$f(z)=e^{iz}$ en el segmento $[0,2\\pi]$: $f(2\\pi)-f(0)=0$, pero $f\'(z)=ie^{iz}\\ne0$ en todo punto.', analysis: ['El teorema del valor medio no vale para funciones con valores complejos; sí la desigualdad $|f(b)-f(a)|\\le\\sup|f\'|\\,|b-a|$.'] },
   ],
   experiments: [
@@ -139,9 +139,9 @@ export const HOLOMORFAS: Unit = {
   ],
   connections: [
     '**Plano complejo del laboratorio:** el coloreado de dominio muestra la conformidad: donde $f\'\\ne0$, la cuadrícula se deforma conservando ángulos.',
-    '**Teorema de Cauchy (siguiente):** con Cauchy–Riemann y Green, $\\oint f\\,dz=\\iint(\\ldots)=0$ para $f\\in C^1$; Goursat quita esa hipótesis.',
+    '**Teorema de Cauchy (siguiente):** con Cauchy–Riemann y Green, $\\oint f\\dd z=\\iint(\\ldots)=0$ para $f\\in C^1$; Goursat quita esa hipótesis.',
     '**EDP:** las armónicas son las soluciones de Laplace estacionarias; las funciones analíticas fabrican soluciones en el plano.',
-    '**Laplace:** $F(s)=\\int_0^\\infty f(t)e^{-st}dt$ es analítica en un semiplano; Bromwich lo usará.',
+    '**Laplace:** $F(s)=\\int_0^\\infty f(t)e^{-st}\\dd t$ es analítica en un semiplano; Bromwich lo usará.',
   ],
   refs: [
     AM('cap. 5, §5.15–5.16 (definición 5.21; teoremas 5.22 y 5.23)', '141–145', 'derivada compleja y Cauchy–Riemann'),

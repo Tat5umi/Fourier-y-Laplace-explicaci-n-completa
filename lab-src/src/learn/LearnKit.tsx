@@ -1553,7 +1553,7 @@ function NeumannWidget() {
         <label className="select">núcleo<select value={ker} onChange={(e) => setKer(e.target.value as 'fredholm' | 'volterra')}><option value="fredholm">Fredholm k(s, t) = st</option><option value="volterra">Volterra k = 1 si t {'<'} s</option></select></label>
         <label className="select">λ<select value={lam} onChange={(e) => setLam(+e.target.value)}>{[1, 2, 2.9, 4, 10].map((v) => <option key={v} value={v}>{v}</option>)}</select></label>
       </div>
-      <p className="note"><Tex tex={ker === 'fredholm' ? 'f-\\lambda\\int_0^1 st\\,f(t)\\,dt=1,\\quad \\|K\\|=\\tfrac13' : 'f-\\lambda\\int_0^s f(t)\\,dt=1,\\quad f=e^{\\lambda s},\\ \\|V^k\\|=\\tfrac1{k!}'} /></p>
+      <p className="note"><Tex tex={ker === 'fredholm' ? 'f-\\lambda\\int_0^1 st\\,f(t)\\dd t=1,\\quad \\|K\\|=\\tfrac13' : 'f-\\lambda\\int_0^s f(t)\\dd t=1,\\quad f=e^{\\lambda s},\\ \\|V^k\\|=\\tfrac1{k!}'} /></p>
       <Plot ariaLabel="error de la serie de Neumann" height={250} data={[{ x: ks, y: r.errs.map((e) => Math.min(Math.max(e, 1e-13), 1e8)), mode: 'lines+markers', name: 'máx |f_k − f|', line: { color: t.c1 } }]}
         layout={{ xaxis: { title: 'k (términos)' }, yaxis: { type: 'log' } }} />
       <table className="metrics"><tbody>
@@ -1911,7 +1911,7 @@ function HilbertTWidget() {
   return (
     <div className="widget">
       <div className="row3"><label className="select">señal<select value={id} onChange={(e) => setId(e.target.value)}>{HT_SIGNALS.map((q) => <option key={q.id} value={q.id}>{q.label}</option>)}</select></label></div>
-      <p className="note"><Tex tex={'z=x+i\\,\\mathcal Hx,\\quad \\widehat{\\mathcal Hx}=-i\\,\\mathrm{sgn}(\\xi)\\,\\hat x,\\quad A=|z|,\\quad f_{\\text{inst}}=\\frac{1}{2\\pi}\\frac{d}{dt}\\arg z'} /></p>
+      <p className="note"><Tex tex={'z=x+i\\,\\mathcal Hx,\\quad \\widehat{\\mathcal Hx}=-i\\,\\mathrm{sgn}(\\xi)\\,\\hat x,\\quad A=|z|,\\quad f_{\\text{inst}}=\\frac{1}{2\\pi}\\frac{\\dd}{\\dd t}\\arg z'} /></p>
       <div className="row2">
         <Plot ariaLabel="señal y envolvente" height={250} data={[
           { x: idx.map((i) => r.ts[i]), y: idx.map((i) => r.x[i]), mode: 'lines', name: 'x', line: { color: t.muted, width: 1 } },

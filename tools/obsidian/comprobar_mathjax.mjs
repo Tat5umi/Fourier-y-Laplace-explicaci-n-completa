@@ -2,6 +2,7 @@
  * Comprueba con MathJax 3 (el motor de Obsidian) todas las fórmulas de las notas generadas.
  *   npm i --prefix /tmp/mj mathjax-full@3
  *   node tools/obsidian/comprobar_mathjax.mjs "/ruta/a/Fourier y Laplace" /tmp/mj/node_modules
+ * Sin «noundefined», para que una macro del sitio sin expandir (\dd, \Lap…) cuente como error.
  * Sale con código 1 si alguna fórmula no compila.
  */
 import { createRequire } from 'node:module';
@@ -16,7 +17,7 @@ const { liteAdaptor } = require('mathjax-full/js/adaptors/liteAdaptor.js');
 const { RegisterHTMLHandler } = require('mathjax-full/js/handlers/html.js');
 const { AllPackages } = require('mathjax-full/js/input/tex/AllPackages.js');
 const adaptor = liteAdaptor(); RegisterHTMLHandler(adaptor);
-const doc = mathjax.document('', { InputJax: new TeX({ packages: AllPackages, formatError: (jax, err) => { throw err; } }), OutputJax: new SVG() });
+const doc = mathjax.document('', { InputJax: new TeX({ packages: AllPackages.filter((p) => p !== 'noundefined'), formatError: (jax, err) => { throw err; } }), OutputJax: new SVG() });
 const files = []; const walk = (d) => { for (const f of readdirSync(d)) { const p = join(d, f); statSync(p).isDirectory() ? walk(p) : p.endsWith('.md') && files.push(p); } }; walk(dir);
 let n = 0; const bad = [];
 for (const f of files) {
