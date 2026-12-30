@@ -26,7 +26,7 @@ describe('catálogo único de bibliografía', () => {
   });
   it('un DOI externo tiene registro, fecha y forma válida, no se repite, y el .bib separa ficha de contenido', () => {
     const regs = Object.entries(EXTERNAL_RECORDS);
-    expect(regs.length).toBeGreaterThanOrEqual(10);
+    expect(regs.length).toBeGreaterThanOrEqual(25);
     for (const [k, r] of regs) {
       expect(EXTERNAL, k).toHaveProperty(k);
       expect(r.registro && r.fecha, k).toBeTruthy();
@@ -37,7 +37,7 @@ describe('catálogo único de bibliografía', () => {
     const dois = regs.map(([, r]) => r.doi).filter(Boolean);
     expect(new Set(dois).size).toBe(dois.length);
     expect(externalRecord(EXTERNAL.welch)?.doi).toBe(EXTERNAL_RECORDS.welch!.doi);
-    expect(externalRecord(EXTERNAL.folland)).toBeUndefined();
+    expect(externalRecord(EXTERNAL.kolmogorov)).toBeUndefined();
     expect(bib().match(/contenido no leído/g)).toHaveLength(regs.length);
     expect(bib().match(/ficha y contenido sin comprobar/g)).toHaveLength(Object.keys(EXTERNAL).length - regs.length);
   });
