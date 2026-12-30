@@ -2,6 +2,8 @@
 import { describe, expect, it } from 'vitest';
 import katex from 'katex';
 import common from '../../assets/common.js?raw';
+import fuentes from '../../assets/fuentes.css?raw';
+import indiceLab from '../index.html?raw';
 import generar from '../../tools/obsidian/generar.py?raw';
 import { MACROS } from '../src/ui/macros';
 import { UNITS } from '../src/curriculum';
@@ -12,6 +14,10 @@ import { laplaceSym } from '../src/symbolic/symbolic';
 const PAGINAS = import.meta.glob('../../*.html', { query: '?raw', import: 'default', eager: true }) as Record<string, string>;
 
 const FUENTES = import.meta.glob('../src/**/*.{ts,tsx}', { query: '?raw', import: 'default', eager: true }) as Record<string, string>;
+
+const ALOJADAS = import.meta.glob('../../assets/fonts/*.woff2', { query: '?inline', import: 'default', eager: true }) as Record<string, string>;
+const PAQUETE = import.meta.glob('../node_modules/@fontsource-variable/*/files/*-{latin,latin-ext,greek,extra,cyrillic}-wght-*.woff2', { query: '?inline', import: 'default' }) as Record<string, () => Promise<string>>;
+const LICENCIAS = import.meta.glob('../../assets/fonts/LICENSE-*.txt', { query: '?raw', import: 'default', eager: true }) as Record<string, string>;
 
 /** Diferenciales en cursiva («dx», «d\\xi», «\\frac{d}{dt}») dentro de una fórmula. Quedan fuera las distancias
  *  d(x,y), los índices d_n, los límites \\int_c^d y los productos como d·p. */
@@ -35,6 +41,21 @@ describe('tipografía común', () => {
     const v = Object.entries(PAGINAS).flatMap(([p, h]) => [...h.matchAll(/katex@([\d.]+)/g)].map((m) => `${p}:${m[1]}`));
     expect(v.length).toBeGreaterThanOrEqual(27);
     expect(v.filter((x) => !x.endsWith(':' + katex.version))).toEqual([]);
+  });
+  it('las fuentes de lectura están en el repo: ninguna página las pide a otro servidor', () => {
+    for (const [p, h] of [...Object.entries(PAGINAS), ['lab-src/index.html', indiceLab]]) {
+      expect(h, p).toMatch(/<link rel="stylesheet" href="(?:\.\.\/)?assets\/fuentes\.css"/);
+      expect(h, p).not.toMatch(/fonts\.(?:googleapis|gstatic)\.com/);
+    }
+    const nombre = (r: string) => r.split('/').pop()!;
+    const pedidas = [...fuentes.matchAll(/url\(fonts\/([\w-]+\.woff2)\)/g)].map((m) => m[1]).sort();
+    expect(pedidas.length).toBe((fuentes.match(/url\(/g) ?? []).length);
+    expect(Object.keys(ALOJADAS).map(nombre).sort()).toEqual(pedidas);
+    expect(Object.values(LICENCIAS).filter((l) => l.includes('SIL Open Font License, Version 1.1'))).toHaveLength(2);
+  });
+  it('los archivos de fuentes son los de los paquetes de npm, sin modificar', async () => {
+    const orig = Object.fromEntries(Object.entries(PAQUETE).map(([r, f]) => [r.split('/').pop()!, f]));
+    for (const [r, datos] of Object.entries(ALOJADAS)) { const n = r.split('/').pop()!; expect(datos.length, n).toBeGreaterThan(1000); expect((await orig[n]()) === datos, n).toBe(true); }
   });
   it('\\sin se compone «sen», también con exponente', () => {
     for (const t of ['\\sin x', '\\sin^2 x', '\\frac{\\sin x}{x}']) {

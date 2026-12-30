@@ -9,7 +9,8 @@
     "build": "vite build",
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
-    "bibliografia": "vitest run -c tools/bibliografia/vitest.config.ts"
+    "bibliografia": "vitest run -c tools/bibliografia/vitest.config.ts",
+    "fuentes": "node tools/fuentes.mjs"
   },
   "dependencies": {
     "idb": "^8.0.4",
@@ -22,6 +23,8 @@
     "ts-fsrs": "^5.4.2"
   },
   "devDependencies": {
+    "@fontsource-variable/ibm-plex-sans": "^6.0.1",
+    "@fontsource-variable/stix-two-text": "^6.0.1",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.1",

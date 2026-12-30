@@ -73,7 +73,7 @@ Está pensado para un estudiante de Ingeniería Matemática que ve Ecuaciones Di
 | **Laboratorios** | 34 interactivos (8 en 3D, uno con sonido), más la portada animada |
 | **Ejercicios** | 49, graduados en tres niveles, con pista y solución, en 7 bloques |
 | **Bibliografía** | 29 obras con capítulo y sección exactos para cada tema |
-| **Dependencias** | Sólo KaTeX (fórmulas) y dos fuentes de Google Fonts. El 3D, la FFT y los integradores son código propio |
+| **Dependencias** | Sólo KaTeX (fórmulas), desde jsDelivr. Las fuentes (STIX Two Text e IBM Plex Sans, licencia SIL OFL) están en `assets/fonts`. El 3D, la FFT y los integradores son código propio |
 | **Funciona en** | Computador y celular, modo claro y oscuro |
 
 ---
@@ -370,7 +370,7 @@ python3 -m http.server 8000
 # abre http://localhost:8000
 ```
 
-No hay nada que instalar ni compilar para ver el sitio. Hace falta internet sólo para KaTeX y las fuentes.
+No hay nada que instalar ni compilar para ver el sitio. Hace falta internet sólo para KaTeX.
 
 Para modificar el laboratorio:
 

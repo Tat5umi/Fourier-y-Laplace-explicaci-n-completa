@@ -47,6 +47,10 @@ Detalle de los puntos 1 a 12 en `EDITORIAL_FASE1_AUDITORIA.md`; del 13 en adelan
   - [x] 8b. Diferenciales con `\dd` (d recta) en laboratorio, exámenes y páginas, también en `\frac{\dd}{\dd t}`; prueba que distingue diferenciales de distancias, índices y límites.
 - [x] 9. Tokens compartidos en `assets/tokens.css`; mínimo de 12 px; contraste AA en claro y oscuro, con prueba (`estilos.test.ts`).
 - [ ] 10. Fuentes alojadas en el repo, comillas «», coma decimal y estilos de impresión.
+  - [x] 10a. Fuentes en `assets/fonts` (STIX Two Text e IBM Plex Sans variables, OFL, sin modificar) con `npm run fuentes`; prueba de que nadie las pide fuera. KaTeX sigue en jsDelivr hasta el punto 17.
+  - [ ] 10b. Comillas «» y coma decimal en las páginas: texto, fórmulas y lecturas de los laboratorios.
+  - [ ] 10c. Estilos de impresión en las páginas.
+  - [ ] 10d. Comillas, coma decimal e impresión en el laboratorio (`lab-src/src`).
 - [ ] 11. Fuentes externas: estado «consultada» o «no comprobada»; DOI sólo si se verifica.
 - [ ] 12. Separar `seccion` y `resultado` en las referencias.
 - [ ] 13. Eje E: accesibilidad (MathML, teclado, lector de pantalla).
