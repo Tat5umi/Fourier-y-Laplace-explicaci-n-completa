@@ -22,7 +22,7 @@ Memoria compartida entre sesiones. Cada sesión la lee al empezar y la actualiza
 - Un dato editorial no leído en el PDF lleva `checked: false` y sale como «sin verificar» en todas partes.
 - Una cita `texto` sólo vale con página dentro de `readPages` (`catalog.ts`). Ese campo se amplía después de leer, no para que pase la prueba.
 - Los coeficientes de las series de Fourier no llevan marca de convención: su normalización está escrita en la propia fórmula.
-- Quedan para el autor: licencias, DOI en Zenodo, artículo en JOSE, piloto en EAFIT, modelo de cobro del tutor de nivel 1 el merge a `main`, y si `tools/obsidian/creditos.json` (nombres de los PDF y carpetas del computador) debe seguir en un repo público.
+- Quedan para el autor: licencias, DOI en Zenodo, artículo en JOSE, piloto en EAFIT, modelo de cobro del tutor de nivel 1, el merge a `main`, y si `tools/obsidian/creditos.json` (nombres de los PDF y carpetas del computador) debe seguir en un repo público.
 
 ## Lista de trabajo (en orden)
 
