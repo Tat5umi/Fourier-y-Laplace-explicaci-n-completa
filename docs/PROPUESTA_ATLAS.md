@@ -19,7 +19,7 @@ Esta es la versión de trabajo de la propuesta que salió de la investigación d
 | E · accesibilidad | MathML junto al HTML de KaTeX, teclado, descripción de las gráficas, revisión con axe-core | **hecho**; sin `intent` (ver `ESTADO.md`) y sin probar con un lector de pantalla real |
 | G · apertura | PWA sin conexión; licencias, DOI en Zenodo y artículo en JOSE (requieren decisión y cuentas del autor) | pendiente |
 | D · cálculo y sonido | Pyodide en el laboratorio; sonificación de Gibbs y del aliasing; WebGPU | **hecho** salvo WebGPU, que hoy no hace falta: ningún laboratorio lo necesita por velocidad |
-| F · conexiones | Poisson → ecuación funcional de $\theta$ y $\zeta$; Laplace como Fourier «girado»; JPEG y DCT; RMN; Carleson formalizado; análisis armónico en $\mathbb Z/N$, $\mathbb T$ y $\mathbb R$ | pendiente |
+| F · conexiones | Poisson → ecuación funcional de $\theta$ y $\zeta$; Laplace como Fourier «girado»; JPEG y DCT; RMN; Carleson formalizado; análisis armónico en $\mathbb Z/N$, $\mathbb T$ y $\mathbb R$ | **hecho**: `fourier.html#theta` y `#grupos`, `aplicaciones.html#compresion` y `#rmn`; el estado de Carleson está en la capa formal |
 
 ## Eje B · página «Hoy» (hecho)
 

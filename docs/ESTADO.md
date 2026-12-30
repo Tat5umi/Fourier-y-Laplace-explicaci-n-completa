@@ -71,11 +71,11 @@ Detalle de los puntos 1 a 12 en `EDITORIAL_FASE1_AUDITORIA.md`; del 13 en adelan
 - [x] 15. Eje D: Pyodide y sonificación de Gibbs y del aliasing.
   - [x] 15a. Sonificación de Gibbs (`series.html`) y del aliasing (`fourier.html`).
   - [x] 15b. Python en el laboratorio con Pyodide, cargado sólo cuando el lector lo pide.
-- [ ] 16. Eje F: conexiones (Poisson y $\theta$, DCT y JPEG, RMN, $\mathbb Z/N$).
+- [x] 16. Eje F: conexiones (Poisson y $\theta$, DCT y JPEG, RMN, $\mathbb Z/N$).
   - [x] 16a. Poisson, $\vartheta$ y la ecuación funcional de $\zeta$ (`fourier.html#theta`), con laboratorio.
   - [x] 16b. DCT y JPEG: bloques de 8×8 frente a la FFT global (`aplicaciones.html#compresion`).
   - [x] 16c. RMN: decaimiento libre, espectro y lorentzianas (`aplicaciones.html`).
-  - [ ] 16d. El mismo análisis en $\mathbb Z/N$, $\mathbb T$ y $\mathbb R$: tabla y conexiones.
+  - [x] 16d. El mismo análisis en $\mathbb Z/N$, $\mathbb T$ y $\mathbb R$: tabla y conexiones.
 - [ ] 17. Eje G: PWA sin conexión.
 - [x] 18. Unidad `transformada_z` (bloque XI): 2 definiciones, 8 resultados con prueba completa, 8 ejercicios y el experimento `polosz` (`experiments_z.ts`, `WidgetZ.tsx`). Citas comprobadas en el PDF de Oppenheim (cap. 10; página impresa = PDF − 30) y de Schiff (§2.9). ROC = convergencia absoluta, como en Oppenheim (10.21): con el anillo abierto, el criterio de estabilidad falla para 1/n².
 - [ ] 19. Revisión final: enlaces, móvil, modo oscuro, rendimiento y lectura completa. Informe de cierre.

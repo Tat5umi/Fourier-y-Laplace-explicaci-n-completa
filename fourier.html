@@ -217,6 +217,24 @@ Es un cambio de base ortogonal en $\C^N$: la matriz $\frac{1}{\sqrt N}\big(e^{-2
   <div class="readout" id="ffread"></div>
 </div>
 
+<h3 id="grupos">Cuatro transformadas, una sola idea</h3>
+<p>Series, transformada, DTFT y DFT son la misma construcción sobre cuatro conjuntos donde se puede sumar. Lo único que cambia es dónde vive la señal:</p>
+<div class="tablewrap" data-conv="angular"><table>
+<tr><th>La señal vive en</th><th>Las frecuencias viven en</th><th>Análisis</th><th>Síntesis</th><th>Energía</th></tr>
+<tr><td>$\R$ (transformada)</td><td>$\R$</td><td>$\hat f(\omega)=\int f(t)e^{-i\omega t}\dd t$</td><td>$f(t)=\frac1{2\pi}\int\hat f(\omega)e^{i\omega t}\dd\omega$</td><td>$\int|f|^2=\frac1{2\pi}\int|\hat f|^2$</td></tr>
+<tr><td>la circunferencia (series, periodo $2\pi$)</td><td>$\Z$</td><td>$c_n=\frac1{2\pi}\int_{-\pi}^{\pi}f(x)e^{-inx}\dd x$</td><td>$f(x)=\sum_nc_ne^{inx}$</td><td>$\frac1{2\pi}\int_{-\pi}^{\pi}|f|^2=\sum|c_n|^2$</td></tr>
+<tr><td>$\Z$ (<a href="transformada-z.html">DTFT</a>)</td><td>la circunferencia</td><td>$X(\Omega)=\sum_nx_ne^{-i\Omega n}$</td><td>$x_n=\frac1{2\pi}\int_{-\pi}^{\pi}X(\Omega)e^{i\Omega n}\dd\Omega$</td><td>$\sum|x_n|^2=\frac1{2\pi}\int_{-\pi}^{\pi}|X|^2$</td></tr>
+<tr><td>$\Z/N\Z$ (DFT)</td><td>$\Z/N\Z$</td><td>$X_k=\sum_nx_ne^{-2\pi ikn/N}$</td><td>$x_n=\frac1N\sum_kX_ke^{2\pi ikn/N}$</td><td>$\sum|x_n|^2=\frac1N\sum|X_k|^2$</td></tr>
+</table></div>
+<p>Las exponenciales no se eligen: son las únicas funciones continuas $\chi$ de módulo $1$ que cumplen $\chi(a+b)=\chi(a)\chi(b)$, los <b>caracteres</b>. Por eso convierten las traslaciones en productos, y con ellas la convolución. Las filas se conectan así: <b>muestrear</b> en un lado es <b>periodizar</b> en el otro. Eso dice la <a href="#theta">fórmula de Poisson</a>, y por eso una señal discreta tiene espectro periódico, y una señal periódica, espectro discreto. La DFT es las dos cosas a la vez.</p>
+<details><summary>Demostración en $\Z/N\Z$, donde todo es finito</summary><div data-conv="dft">
+<b>Los caracteres.</b> Si $\chi(a+b)=\chi(a)\chi(b)$ y $|\chi|=1$, entonces $\chi(0)=1$ y $\chi(n)=\chi(1)^n$. Como $\chi(1)^N=\chi(N)=\chi(0)=1$, el número $\chi(1)$ es una raíz $N$-ésima de la unidad: $\chi(1)=e^{2\pi ik/N}$. Hay exactamente $N$ caracteres, $\chi_k(n)=e^{2\pi ikn/N}$.<br>
+<b>Son ortogonales.</b> Sea $q=e^{2\pi i(k-l)/N}$. Si $k\neq l$ en $\Z/N\Z$, entonces $q\neq1$ y $q^N=1$, así que
+$$\sum_{n=0}^{N-1}\chi_k(n)\overline{\chi_l(n)}=\sum_{n=0}^{N-1}q^n=\frac{q^N-1}{q-1}=0,$$
+y si $k=l$ la suma es $N$.<br>
+<b>Conclusión.</b> Son $N$ vectores ortogonales no nulos en $\C^N$: forman una base. Los coeficientes en esa base son $\frac1N\langle x,\chi_k\rangle=\frac1NX_k$. Eso es la síntesis, y Pitágoras da la fila de la energía. En los otros tres casos la idea es la misma, pero hay que probar que las sumas e integrales convergen: ahí está el trabajo de las secciones anteriores. <span class="qed">∎</span>
+</div></details>
+
 <h2 id="espectrograma">10. Tiempo y frecuencia a la vez: espectrograma 3D</h2>
 <p data-conv="ambas">$\hat f$ dice <i>qué</i> frecuencias hay, pero no <i>cuándo</i>. La <b>transformada de Fourier de tiempo corto</b> (STFT, Gabor 1946) aplica la FFT a ventanas sucesivas:</p>
 <div data-conv="angular">$$S(t,\omega)=\int f(\tau)\,w(\tau-t)\,e^{-i\omega\tau}\dd\tau .$$</div>
