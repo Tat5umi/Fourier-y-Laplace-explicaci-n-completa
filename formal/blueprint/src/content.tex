@@ -439,7 +439,7 @@
     \item Si $\rho<1$, sea $r=\frac{1+\rho}2\in(\rho,1)$. Existe $N$ con $|a_{n+1}|\le r|a_n|$ para $n\ge N$. \emph{Razón:} Definición de límite con $\varepsilon=r-\rho>0$.
     \item Por inducción, $|a_n|\le|a_N|r^{n-N}=C\,r^n$ para $n\ge N$, con $C=|a_N|r^{-N}$. \emph{Razón:} Aplicar la desigualdad del paso anterior $n-N$ veces.
     \item $\sum Cr^n$ converge (geométrica, $r<1$), luego $\sum|a_n|$ converge por comparación. \emph{Razón:} Serie geométrica y criterio de comparación.
-    \item Si $\rho>1$, desde algún $N$ es $|a_{n+1}|>|a_n|$, así que $|a_n|\ge|a_N|>0$ y $a_n\not\to0$: diverge. \emph{Razón:} Condición necesaria.
+    \item Si $\rho>1$, desde algún $N$ es $|a_{n+1}|>|a_n|$, así que $|a_n|\ge|a_N|>0$ y $a_n\not\to0$: diverge. Si $\rho=1$ no decide: tanto $\sum\frac1n$, que diverge, como $\sum\frac1{n^2}$, que converge, tienen $\rho=1$. \emph{Razón:} Condición necesaria.
   \end{enumerate}
   Con $\rho=1$ no hay información: $\sum1/n$ diverge y $\sum1/n^2$ converge, y en ambas $\rho=1$.
 \end{proof}
@@ -605,7 +605,7 @@
     \item \textbf{Acotada:} si no, para cada $n$ hay $x_n\in[a,b]$ con $f(x_n)>n$. Por Bolzano–Weierstrass, una subsucesión $x_{n_k}\to x^*$, y $x^*\in[a,b]$ porque $a\le x_{n_k}\le b$. \emph{Razón:} Bolzano–Weierstrass; las desigualdades no estrictas se conservan al pasar al límite.
     \item Por continuidad $f(x_{n_k})\to f(x^*)$, pero $f(x_{n_k})>n_k\to\infty$: contradicción. \emph{Razón:} Caracterización secuencial; una sucesión convergente es acotada.
     \item \textbf{Alcanza el supremo:} sea $M=\sup f$. Para cada $n$ hay $y_n$ con $M-\frac1n<f(y_n)\le M$. \emph{Razón:} Caracterización del supremo con $\varepsilon=1/n$.
-    \item Una subsucesión $y_{n_k}\to q\in[a,b]$, y $f(y_{n_k})\to f(q)$; como $f(y_{n_k})\to M$, $f(q)=M$. \emph{Razón:} Bolzano–Weierstrass, continuidad y unicidad del límite.
+    \item Una subsucesión $y_{n_k}\to q\in[a,b]$, y $f(y_{n_k})\to f(q)$; como $f(y_{n_k})\to M$, $f(q)=M$. Para la cota inferior y el ínfimo se aplica lo mismo a $-f$: $\inf f=-\sup(-f)$. \emph{Razón:} Bolzano–Weierstrass, continuidad y unicidad del límite.
   \end{enumerate}
   Las dos hipótesis son necesarias: en $(0,1)$ la función $x$ no alcanza su supremo y $1/x$ no es acotada; en $[0,1]$ una función discontinua puede no alcanzar su supremo.
 \end{proof}
@@ -703,7 +703,7 @@
   \uses{d-extremo, d-derivada}
   En un máximo, el cociente es $\le0$ por la derecha y $\ge0$ por la izquierda; el límite común debe ser $0$.
   \begin{enumerate}
-    \item Sea $c$ un máximo local. Para $0<h<\delta$: $\frac{f(c+h)-f(c)}h\le0$; para $-\delta<h<0$: $\frac{f(c+h)-f(c)}h\ge0$. \emph{Razón:} El numerador es $\le0$; el signo lo decide $h$.
+    \item Sea $c$ un máximo local (si es un mínimo, se usa $-f$). Para $0<h<\delta$: $\frac{f(c+h)-f(c)}h\le0$; para $-\delta<h<0$: $\frac{f(c+h)-f(c)}h\ge0$. \emph{Razón:} El numerador es $\le0$; el signo lo decide $h$.
     \item Pasando al límite, $f'(c)=f'_+(c)\le0$ y $f'(c)=f'_-(c)\ge0$, luego $f'(c)=0$. \emph{Razón:} Las desigualdades no estrictas se conservan al pasar al límite.
   \end{enumerate}
   No es suficiente: $x^3$ tiene $f'(0)=0$ sin extremo. Y exige punto interior: $x$ en $[0,1]$ tiene máximo en $1$ con $f'(1)=1$.
@@ -1460,7 +1460,7 @@
 \begin{theorem}[{La imagen continua de un compacto es compacta}]
   \label{k-imagen}
   \uses{c-abiertos, k-compacto, k-cerrado-acotado}
-  Si $f:S\to T$ es continua y $X\subseteq S$ es compacto, entonces $f(X)$ es compacto. En particular, si $T=\mathbb R$, $f$ alcanza máximo y mínimo en $X$.
+  Si $f:S\to T$ es continua y $X\subseteq S$ es compacto, entonces $f(X)$ es compacto. En particular, si $T=\mathbb R$ y $X\neq\varnothing$, $f$ alcanza máximo y mínimo en $X$.
 \end{theorem}
 \begin{proof}
   \uses{c-abiertos, k-compacto, k-cerrado-acotado}
@@ -1500,7 +1500,7 @@
   Preimágenes.
   \begin{enumerate}
     \item Si $f(X)=U\cup V$ con $U,V$ abiertos en $f(X)$, disjuntos y no vacíos, entonces $X=f^{-1}(U)\cup f^{-1}(V)$ con preimágenes abiertas en $X$, disjuntas y no vacías. \emph{Razón:} Continuidad (preimágenes de abiertos relativos); $U,V$ no vacíos y contenidos en la imagen.
-    \item Contradice la conexión de $X$. Si $T=\mathbb R$, $f(X)$ es un conexo de $\mathbb R$, es decir un intervalo. \emph{Razón:} Los conexos de $\mathbb R$ son los intervalos.
+    \item Contradice la conexión de $X$. Si $T=\mathbb R$, $f(X)$ es un conexo de $\mathbb R$, es decir un intervalo. \emph{Razón:} Si $u<w<v$ con $u,v\in f(X)$ y $w\notin f(X)$, los abiertos $(-\infty,w)$ y $(w,\infty)$ separarían $f(X)$ (observación final del teorema anterior).
   \end{enumerate}
   El teorema de Bolzano es el caso $X=[a,b]$. La compacidad y la conexión son las dos propiedades topológicas que conservan las funciones continuas.
 \end{proof}
@@ -2096,8 +2096,8 @@
   \begin{enumerate}
     \item Restando $s_1$ se puede suponer $s_n\ge0$ (las integrales siguen acotadas, por $A'=A-\int s_1$). \emph{Razón:} Linealidad de la integral de escalonadas.
     \item Para $M>0$, $E_n=\{x:s_n(x)>M\}$ es una unión finita de intervalos de longitud total $\le\frac{A'}M$, porque $M\cdot|E_n|\le\int s_n\le A'$. \emph{Razón:} Desigualdad de Chebyshov para escalonadas no negativas.
-    \item Como $(s_n)$ crece, $E_1\subseteq E_2\subseteq\cdots$, y $E=\bigcup_nE_n=\{x:\sup_ns_n(x)>M\}$ se cubre con una colección numerable de intervalos de longitud total $\le\frac{A'}M$ (más los finitos extremos, de medida cero). \emph{Razón:} Los $E_n$ crecientes: se van añadiendo las partes nuevas $E_n\setminus E_{n-1}$, también uniones finitas de intervalos.
-    \item El conjunto de divergencia $\{x:s_n(x)\to\infty\}$ está dentro de $E$ para todo $M$: tiene medida cero (tomar $M=A'/\varepsilon$). \emph{Razón:} Definición de medida cero.
+    \item Como $(s_n)$ crece, $E_1\subseteq E_2\subseteq\cdots$, y $E=\bigcup_nE_n=\{x:\sup_ns_n(x)>M\}$ se cubre con una colección numerable de intervalos de longitud total $\le\frac{A'}M$ (más los extremos, que son una cantidad numerable y tienen medida cero). \emph{Razón:} Los $E_n$ crecientes: se van añadiendo las partes nuevas $E_n\setminus E_{n-1}$, también uniones finitas de intervalos.
+    \item El conjunto de divergencia $\{x:s_n(x)\to\infty\}$ está dentro de $E$ para todo $M$: tiene medida cero (tomar $M=2(A'+1)/\varepsilon$). \emph{Razón:} Definición de medida cero.
     \item Fuera de ese conjunto $(s_n)$ es creciente y acotada: converge a $f(x)$. Por definición $f\in U(I)$ con $\int f=\lim\int s_n$. \emph{Razón:} Sucesiones monótonas acotadas; definición de función superior.
   \end{enumerate}
   Es el primer teorema de convergencia; la versión para $L(I)$ se construye sobre él.
@@ -2519,7 +2519,7 @@
   \begin{enumerate}
     \item Si $a=0$ o $b=0$ es trivial. Si no, $\ln$ es cóncava en $(0,\infty)$: $\ln(\lambda u+(1-\lambda)v)\ge\lambda\ln u+(1-\lambda)\ln v$ para $\lambda\in[0,1]$. \emph{Razón:} $(\ln)''=-\frac1{x^2}<0$; una función con segunda derivada negativa es cóncava (consecuencia del valor medio).
     \item Con $\lambda=\frac1p$, $u=a^p$, $v=b^q$: $\ln\left(\frac{a^p}p+\frac{b^q}q\right)\ge\ln a+\ln b$. \emph{Razón:} $1-\frac1p=\frac1q$.
-    \item Aplicando la exponencial (creciente): $ab\le\frac{a^p}p+\frac{b^q}q$. Hay igualdad cuando $u=v$, por la concavidad estricta. \emph{Razón:} Monotonía de $\exp$.
+    \item Aplicando la exponencial (creciente): $ab\le\frac{a^p}p+\frac{b^q}q$. Por la concavidad estricta, hay igualdad si y sólo si $u=v$, es decir, $a^p=b^q$. (Si $a=0$, la igualdad pide $b^q=0$, que es lo mismo; igual si $b=0$.) \emph{Razón:} Monotonía de $\exp$.
   \end{enumerate}
   Para $p=q=2$ es $ab\le\frac{a^2+b^2}2$, que equivale a $(a-b)^2\ge0$.
 \end{proof}
@@ -2590,7 +2590,7 @@
   \uses{lp-holder}
   Exponentes $\frac rp$ y su conjugado.
   \begin{enumerate}
-    \item Con $s=\frac rp>1$ y su conjugado $s'$: $\int|f|^p\cdot1\le\left(\int|f|^r\right)^{p/r}\left(\int1\right)^{1/s'}$. \emph{Razón:} Hölder; $1\in L^{s'}(I)$ porque $I$ es acotado.
+    \item Si $r=\infty$, $\int|f|^p\le\|f\|_\infty^p|I|$ y basta tomar raíces. Si $r<\infty$, con $s=\frac rp>1$ y su conjugado $s'$: $\int|f|^p\cdot1\le\left(\int|f|^r\right)^{p/r}\left(\int1\right)^{1/s'}$. \emph{Razón:} Hölder; $1\in L^{s'}(I)$ porque $I$ es acotado.
     \item $\frac1{s'}=1-\frac pr$; elevando a $\frac1p$: $\|f\|_p\le|I|^{\frac1p-\frac1r}\|f\|_r$. \emph{Razón:} Álgebra de exponentes.
   \end{enumerate}
   En $\mathbb R$ no hay inclusiones: $\frac1x\mathbf 1_{[1,\infty)}\in L^2\setminus L^1$ y $x^{-1/2}\mathbf 1_{(0,1]}\in L^1\setminus L^2$. Por eso la transformada de Fourier en $L^2(\mathbb R)$ no puede definirse con la integral directamente.
@@ -2708,7 +2708,7 @@
     \item Sea $d=\inf_{m\in M}\|f-m\|$ y $m_k\in M$ con $\|f-m_k\|^2<d^2+\frac1k$. \emph{Razón:} Definición de ínfimo.
     \item Por el paralelogramo con $u=f-m_j$, $v=f-m_k$: $\|m_j-m_k\|^2=2\|f-m_j\|^2+2\|f-m_k\|^2-4\left\|f-\tfrac{m_j+m_k}2\right\|^2\le2\left(\tfrac1j+\tfrac1k\right)$. \emph{Razón:} Ley del paralelogramo y $\frac{m_j+m_k}2\in M$ (subespacio), luego $\|f-\frac{m_j+m_k}2\|\ge d$.
     \item $(m_k)$ es de Cauchy; $M$ es cerrado en un completo, luego completo: $m_k\to Pf\in M$ con $\|f-Pf\|=d$. La misma desigualdad da la unicidad. \emph{Razón:} Completo y cerrado.
-    \item Para $m\in M$ y $t\in\mathbb R$, $\|f-Pf-tm\|^2\ge d^2$ obliga a $\operatorname{Re}\langle f-Pf,m\rangle=0$; con $im$, también la parte imaginaria: $f-Pf\perp M$. \emph{Razón:} La función $t\mapsto\|f-Pf-tm\|^2$ tiene un mínimo en $t=0$, así que su derivada se anula ahí.
+    \item Para $m\in M$ y $t\in\mathbb R$, $\|f-Pf-tm\|^2\ge d^2$ obliga a $\operatorname{Re}\langle f-Pf,m\rangle=0$; con $im$, también la parte imaginaria: $f-Pf\perp M$. Recíprocamente, si $m_0\in M$ cumple $f-m_0\perp M$, para todo $m\in M$ es $\|f-m\|^2=\|f-m_0\|^2+\|m_0-m\|^2\ge\|f-m_0\|^2$: $m_0$ minimiza la distancia y, por la unicidad, $m_0=Pf$. \emph{Razón:} La función $t\mapsto\|f-Pf-tm\|^2$ tiene un mínimo en $t=0$, así que su derivada se anula ahí. El recíproco es Pitágoras, porque $m_0-m\in M$.
   \end{enumerate}
   Sin completitud o sin que $M$ sea cerrado, el mínimo puede no alcanzarse. En dimensión finita es la proyección de Lay (§6.3).
 \end{proof}
@@ -3738,6 +3738,7 @@
     \item Cada $F_k$ es cerrado (intersección de cerrados $\{\|T_\alpha x\|\le k\}$) y $X=\bigcup F_k$ por la acotación puntual. \emph{Razón:} Continuidad de cada $T_\alpha$.
     \item Por Baire, algún $F_k$ contiene una bola $\overline B(x_0,r)$. \emph{Razón:} Baire.
     \item Si $\|z\|\le r$: $\|T_\alpha z\|=\|T_\alpha(x_0+z)-T_\alpha x_0\|\le2k$. Luego $\|T_\alpha\|\le\frac{2k}r$ para todo $\alpha$. \emph{Razón:} Linealidad.
+    \item Contrapositivo: si $\sup_\alpha\|T_\alpha\|=\infty$, ningún $F_k$ contiene una bola, porque el paso anterior daría una cota. Así, $\{x:\sup_\alpha\|T_\alpha x\|<\infty\}=\bigcup_kF_k$ es una unión numerable de cerrados de interior vacío (magro), y su complemento $\bigcap_k(X\setminus F_k)$ es una intersección numerable de abiertos densos, luego es denso. \emph{Razón:} Baire: en un espacio completo, una intersección numerable de abiertos densos es densa.
   \end{enumerate}
   La completitud de $X$ es imprescindible (contraejemplo en $c_{00}$).
 \end{proof}
@@ -3792,7 +3793,7 @@
 \begin{proof}
   Elegir el valor en la nueva dirección entre dos cotas compatibles.
   \begin{enumerate}
-    \item Normalizando, $\|\varphi\|=1$. Para $x_1\notin M$ y $M_1=M+\mathbb Rx_1$ hay que elegir $c=\Phi(x_1)$ con $|\varphi(m)+tc|\le\|m+tx_1\|$. \emph{Razón:} Basta para $t=\pm1$ por homogeneidad.
+    \item Si $\varphi=0$, sirve $\Phi=0$. Si no, normalizando, $\|\varphi\|=1$. Para $x_1\notin M$ y $M_1=M+\mathbb Rx_1$ hay que elegir $c=\Phi(x_1)$ con $|\varphi(m)+tc|\le\|m+tx_1\|$. \emph{Razón:} Basta para $t=\pm1$ por homogeneidad.
     \item Eso exige $\varphi(m)-\|m-x_1\|\le c\le\|m'+x_1\|-\varphi(m')$ para todo $m,m'$, y es posible porque $\varphi(m)+\varphi(m')\le\|m+m'\|\le\|m-x_1\|+\|m'+x_1\|$. \emph{Razón:} Desigualdad triangular.
     \item Las extensiones con norma $\le1$, ordenadas por inclusión, forman un conjunto inductivo; por el lema de Zorn hay una maximal, y por el paso anterior su dominio es $X$. \emph{Razón:} Zorn (axioma de elección).
     \item Corolario: en $M=\mathbb Rx_0$, $\varphi(tx_0)=t\|x_0\|$ tiene norma $1$; se extiende. \emph{Razón:} Aplicación directa.
@@ -3853,7 +3854,7 @@
   Inducción + $|\lambda_n|\to0$ por compacidad.
   \begin{enumerate}
     \item $\varphi_1$, $\lambda_1=\pm\|T\|$ por el teorema anterior. $H_2=\{\varphi_1\}^\perp$ es invariante ($\langle Tx,\varphi_1\rangle=\lambda_1\langle x,\varphi_1\rangle=0$) y $T|_{H_2}$ es compacto autoadjunto: se obtiene $\varphi_2$, etc. \emph{Razón:} Rayleigh en el complemento.
-    \item Si el proceso no para, $|\lambda_n|\to0$: si no, $\|T\varphi_n-T\varphi_m\|^2=\lambda_n^2+\lambda_m^2\ge2\delta^2$, y $(T\varphi_n)$ no tendría subsucesión convergente. \emph{Razón:} Compacidad.
+    \item Si el proceso para tras $N$ pasos, es porque $T=0$ en $\{\varphi_1,\dots,\varphi_N\}^\perp$, y las fórmulas valen con sumas finitas. Si no para, $|\lambda_n|\to0$: si no, $\|T\varphi_n-T\varphi_m\|^2=\lambda_n^2+\lambda_m^2\ge2\delta^2$, y $(T\varphi_n)$ no tendría subsucesión convergente. \emph{Razón:} Compacidad.
     \item Para $x\in H$, $y_N=x-\sum_{n\le N}\langle x,\varphi_n\rangle\varphi_n\perp\varphi_1,\dots,\varphi_N$, así que $\|Ty_N\|\le|\lambda_{N+1}|\|y_N\|\le|\lambda_{N+1}|\|x\|\to0$. \emph{Razón:} Bessel y la construcción.
     \item Luego $Tx=\sum\lambda_n\langle x,\varphi_n\rangle\varphi_n$. Si $x\perp$ todos los $\varphi_n$, $Tx=0$: $\overline{\operatorname{span}}\{\varphi_n\}^\perp=\ker T$. \emph{Razón:} Proyección ortogonal.
   \end{enumerate}

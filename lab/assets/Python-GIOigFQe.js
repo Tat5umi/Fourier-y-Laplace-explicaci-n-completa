@@ -1,4 +1,4 @@
-import{G as e,a as t,l as n,o as r,r as i,x as a}from"./index-CSIpSEy2.js";import{r as o,t as s}from"./Plot-CL1CirNV.js";var c=e(),l=[{id:`dft`,titulo:`DFT y FFT`,que:"La FFT da lo mismo que la definición de la DFT, salvo redondeo, con muchas menos multiplicaciones. Cambia `N` (potencia de 2) y mira cómo crece el cociente.",codigo:`from cmath import exp, pi
+import{G as e,a as t,l as n,o as r,r as i,x as a}from"./index-WnYnKyTY.js";import{r as o,t as s}from"./Plot-DF_swOWB.js";var c=e(),l=[{id:`dft`,titulo:`DFT y FFT`,que:"La FFT da lo mismo que la definición de la DFT, salvo redondeo, con muchas menos multiplicaciones. Cambia `N` (potencia de 2) y mira cómo crece el cociente.",codigo:`from cmath import exp, pi
 import random
 
 mult = 0  # multiplicaciones complejas

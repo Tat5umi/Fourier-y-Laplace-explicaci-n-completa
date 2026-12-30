@@ -47,7 +47,7 @@ export const DERIVADA: Unit = {
     { id: 'd-fermat', kind: 'teorema', name: 'Extremos interiores (Fermat)', provenance: 'libro', logic: 'condición necesaria, no suficiente', statement: 'Si $f$ tiene un extremo local en un punto interior $c$ y es derivable en $c$, entonces $f\'(c)=0$.', hypotheses: ['$c$ interior', 'extremo local en $c$', '$f$ derivable en $c$'], conclusion: '$f\'(c)=0$', uses: ['d-derivada', 'd-extremo'],
       proof: { goal: 'Comparar los signos de los cocientes por la derecha y por la izquierda.', strategy: 'En un máximo, el cociente es $\\le0$ por la derecha y $\\ge0$ por la izquierda; el límite común debe ser $0$.',
         steps: [
-          { claim: 'Sea $c$ un máximo local. Para $0<h<\\delta$: $\\frac{f(c+h)-f(c)}h\\le0$; para $-\\delta<h<0$: $\\frac{f(c+h)-f(c)}h\\ge0$.', justification: 'El numerador es $\\le0$; el signo lo decide $h$.', uses: ['d-extremo'] },
+          { claim: 'Sea $c$ un máximo local (si es un mínimo, se usa $-f$). Para $0<h<\\delta$: $\\frac{f(c+h)-f(c)}h\\le0$; para $-\\delta<h<0$: $\\frac{f(c+h)-f(c)}h\\ge0$.', justification: 'El numerador es $\\le0$; el signo lo decide $h$.', uses: ['d-extremo'] },
           { claim: 'Pasando al límite, $f\'(c)=f\'_+(c)\\le0$ y $f\'(c)=f\'_-(c)\\ge0$, luego $f\'(c)=0$.', justification: 'Las desigualdades no estrictas se conservan al pasar al límite.', uses: ['d-derivada'] },
         ], conclusion: 'No es suficiente: $x^3$ tiene $f\'(0)=0$ sin extremo. Y exige punto interior: $x$ en $[0,1]$ tiene máximo en $1$ con $f\'(1)=1$.' },
       refs: [AM(['§5.8', 'teorema 5.9'], '131', 'derivada nula en extremos locales interiores')] },

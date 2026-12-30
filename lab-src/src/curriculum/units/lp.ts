@@ -35,7 +35,7 @@ export const LP: Unit = {
         steps: [
           { claim: 'Si $a=0$ o $b=0$ es trivial. Si no, $\\ln$ es cóncava en $(0,\\infty)$: $\\ln(\\lambda u+(1-\\lambda)v)\\ge\\lambda\\ln u+(1-\\lambda)\\ln v$ para $\\lambda\\in[0,1]$.', justification: '$(\\ln)\'\'=-\\frac1{x^2}<0$; una función con segunda derivada negativa es cóncava (consecuencia del valor medio).', uses: ['d-tvm', 'd-monotonia'], hintTech: 'Concavidad: la cuerda queda por debajo de la gráfica.' },
           { claim: 'Con $\\lambda=\\frac1p$, $u=a^p$, $v=b^q$: $\\ln\\left(\\frac{a^p}p+\\frac{b^q}q\\right)\\ge\\ln a+\\ln b$.', justification: '$1-\\frac1p=\\frac1q$.' },
-          { claim: 'Aplicando la exponencial (creciente): $ab\\le\\frac{a^p}p+\\frac{b^q}q$. Hay igualdad cuando $u=v$, por la concavidad estricta.', justification: 'Monotonía de $\\exp$.' },
+          { claim: 'Aplicando la exponencial (creciente): $ab\\le\\frac{a^p}p+\\frac{b^q}q$. Por la concavidad estricta, hay igualdad si y sólo si $u=v$, es decir, $a^p=b^q$. (Si $a=0$, la igualdad pide $b^q=0$, que es lo mismo; igual si $b=0$.)', justification: 'Monotonía de $\\exp$.' },
         ], conclusion: 'Para $p=q=2$ es $ab\\le\\frac{a^2+b^2}2$, que equivale a $(a-b)^2\\ge0$.' } },
     { id: 'lp-holder', kind: 'teorema', name: 'Desigualdad de Hölder', provenance: 'laboratorio', statement: 'Si $f\\in L^p(I)$, $g\\in L^q(I)$ con $\\frac1p+\\frac1q=1$ ($1\\le p\\le\\infty$), entonces $fg\\in L^1(I)$ y $\\int|fg|\\le\\|f\\|_p\\|g\\|_q$. Para $p=q=2$ es la desigualdad de Cauchy–Schwarz.', hypotheses: ['$f\\in L^p$, $g\\in L^q$', '$p,q$ conjugados'], conclusion: '$\\|fg\\|_1\\le\\|f\\|_p\\|g\\|_q$', uses: ['lp-young', 'leb-medible', 'leb-cero'],
       proof: { goal: 'Normalizar y aplicar Young punto a punto.', strategy: 'Si $\\|f\\|_p=\\|g\\|_q=1$, integrar $|f||g|\\le\\frac{|f|^p}p+\\frac{|g|^q}q$ da $\\le1$.',
@@ -68,7 +68,7 @@ export const LP: Unit = {
     { id: 'lp-inclusion', kind: 'proposicion', name: 'Inclusiones en un intervalo acotado', provenance: 'laboratorio', statement: 'Si $I$ es acotado de longitud $|I|$ y $1\\le p<r\\le\\infty$, entonces $L^r(I)\\subseteq L^p(I)$ y $\\|f\\|_p\\le|I|^{\\frac1p-\\frac1r}\\|f\\|_r$. En particular $L^2(I)\\subseteq L^1(I)$ con $\\|f\\|_1\\le\\sqrt{|I|}\\,\\|f\\|_2$.', hypotheses: ['$I$ acotado', '$p<r$'], conclusion: '$L^r\\subseteq L^p$', uses: ['lp-holder'],
       proof: { goal: 'Aplicar Hölder a $|f|^p\\cdot1$.', strategy: 'Exponentes $\\frac rp$ y su conjugado.',
         steps: [
-          { claim: 'Con $s=\\frac rp>1$ y su conjugado $s\'$: $\\int|f|^p\\cdot1\\le\\left(\\int|f|^r\\right)^{p/r}\\left(\\int1\\right)^{1/s\'}$.', justification: 'Hölder; $1\\in L^{s\'}(I)$ porque $I$ es acotado.', uses: ['lp-holder'] },
+          { claim: 'Si $r=\\infty$, $\\int|f|^p\\le\\|f\\|_\\infty^p|I|$ y basta tomar raíces. Si $r<\\infty$, con $s=\\frac rp>1$ y su conjugado $s\'$: $\\int|f|^p\\cdot1\\le\\left(\\int|f|^r\\right)^{p/r}\\left(\\int1\\right)^{1/s\'}$.', justification: 'Hölder; $1\\in L^{s\'}(I)$ porque $I$ es acotado.', uses: ['lp-holder'] },
           { claim: '$\\frac1{s\'}=1-\\frac pr$; elevando a $\\frac1p$: $\\|f\\|_p\\le|I|^{\\frac1p-\\frac1r}\\|f\\|_r$.', justification: 'Álgebra de exponentes.' },
         ], conclusion: 'En $\\mathbb R$ no hay inclusiones: $\\frac1x\\mathbf 1_{[1,\\infty)}\\in L^2\\setminus L^1$ y $x^{-1/2}\\mathbf 1_{(0,1]}\\in L^1\\setminus L^2$. Por eso la transformada de Fourier en $L^2(\\mathbb R)$ no puede definirse con la integral directamente.' } },
   ],

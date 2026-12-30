@@ -63,7 +63,7 @@ export const COMPACIDAD: Unit = {
           { claim: '$d(x_{n_k},p)<\\frac1k\\to0$: la subsucesión converge a $p\\in K$.', justification: 'Definición de convergencia.', uses: ['m-convergencia'] },
         ], conclusion: 'En un espacio métrico también vale el recíproco (secuencialmente compacto ⇒ compacto), con una prueba más larga (número de Lebesgue y totalmente acotado). Con este teorema, las pruebas de valores extremos y de Heine valen en cualquier compacto.' },
       refs: [AM(['§3.15', 'teorema 3.38 (ii)'], '77', 'todo subconjunto infinito de un compacto tiene un punto de acumulación en él', 'principal', 'Apostol lo formula con puntos de acumulación de subconjuntos infinitos; aquí con subsucesiones, que es la forma que se usa en análisis. La técnica de la prueba (recubrir con bolas que contienen finitos puntos) es la misma.')] },
-    { id: 'k-imagen', kind: 'teorema', name: 'La imagen continua de un compacto es compacta', provenance: 'libro', statement: 'Si $f:S\\to T$ es continua y $X\\subseteq S$ es compacto, entonces $f(X)$ es compacto. En particular, si $T=\\mathbb R$, $f$ alcanza máximo y mínimo en $X$.', hypotheses: ['$f$ continua en $X$', '$X$ compacto'], conclusion: '$f(X)$ compacto; extremos alcanzados', uses: ['c-abiertos', 'k-compacto', 'k-cerrado-acotado'],
+    { id: 'k-imagen', kind: 'teorema', name: 'La imagen continua de un compacto es compacta', provenance: 'libro', statement: 'Si $f:S\\to T$ es continua y $X\\subseteq S$ es compacto, entonces $f(X)$ es compacto. En particular, si $T=\\mathbb R$ y $X\\neq\\varnothing$, $f$ alcanza máximo y mínimo en $X$.', hypotheses: ['$f$ continua en $X$', '$X$ compacto'], conclusion: '$f(X)$ compacto; extremos alcanzados', uses: ['c-abiertos', 'k-compacto', 'k-cerrado-acotado'],
       proof: { goal: 'Transportar recubrimientos con preimágenes.', strategy: 'Las preimágenes de un recubrimiento de $f(X)$ recubren $X$.',
         steps: [
           { claim: 'Sea $\\mathcal F$ un recubrimiento abierto de $f(X)$. Los conjuntos $f^{-1}(A)$, $A\\in\\mathcal F$, son abiertos y recubren $X$.', justification: 'Continuidad ⇔ preimágenes de abiertos son abiertas (para la restricción a $X$, abiertos relativos).', uses: ['c-abiertos'] },
@@ -83,7 +83,7 @@ export const COMPACIDAD: Unit = {
       proof: { goal: 'Una separación de $f(X)$ daría una separación de $X$.', strategy: 'Preimágenes.',
         steps: [
           { claim: 'Si $f(X)=U\\cup V$ con $U,V$ abiertos en $f(X)$, disjuntos y no vacíos, entonces $X=f^{-1}(U)\\cup f^{-1}(V)$ con preimágenes abiertas en $X$, disjuntas y no vacías.', justification: 'Continuidad (preimágenes de abiertos relativos); $U,V$ no vacíos y contenidos en la imagen.', uses: ['c-abiertos'] },
-          { claim: 'Contradice la conexión de $X$. Si $T=\\mathbb R$, $f(X)$ es un conexo de $\\mathbb R$, es decir un intervalo.', justification: 'Los conexos de $\\mathbb R$ son los intervalos.', uses: ['k-conexo'] },
+          { claim: 'Contradice la conexión de $X$. Si $T=\\mathbb R$, $f(X)$ es un conexo de $\\mathbb R$, es decir un intervalo.', justification: 'Si $u<w<v$ con $u,v\\in f(X)$ y $w\\notin f(X)$, los abiertos $(-\\infty,w)$ y $(w,\\infty)$ separarían $f(X)$ (observación final del teorema anterior).', uses: ['k-conexo'] },
         ], conclusion: 'El teorema de Bolzano es el caso $X=[a,b]$. La compacidad y la conexión son las dos propiedades topológicas que conservan las funciones continuas.' },
       refs: [AM(['§4.16', 'teoremas 4.37–4.38'], '105–106', 'imagen continua de conexos; valor intermedio en conexos')] },
   ],

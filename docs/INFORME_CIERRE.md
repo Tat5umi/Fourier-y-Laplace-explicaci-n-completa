@@ -15,7 +15,7 @@
 |---|---|---|
 | Enunciados, hipótesis y contraejemplos de las 51 unidades | Lectura completa | 14 correcciones |
 | Ejemplos y ejercicios de las 51 unidades | Lectura completa, con cuentas rehechas donde había duda | 6 correcciones |
-| Demostraciones de los bloques VI, VIII, IX, X y XI (sin la transformada Z, escrita ese mismo día) | Lectura completa | 9 huecos completados; ninguna cuenta mal |
+| Demostraciones de todas las unidades (la transformada Z, revisada al escribirla) | Lectura completa | 9 huecos completados en los bloques VI y VIII a XI; 11 en los bloques I a V y VII; ninguna cuenta mal |
 | 8 páginas de teoría y los 49 ejercicios de `ejercicios.html` | Lectura completa | 17 precisiones; ningún error de cálculo en los ejercicios |
 | Enlaces internos | `tools/enlaces.py` | Ninguno roto |
 | Accesibilidad | axe, en 9 páginas y 69 vistas | Sin avisos |
@@ -26,7 +26,6 @@ La lectura la hizo el mismo asistente que escribió buena parte de los textos. N
 
 ## Qué no se comprobó
 
-- Las demostraciones de los bloques I a V y VII en esta última lectura; las cubrió la auditoría XIII.
 - La copia de Pyodide para usarlo sin conexión. La descarga desde jsDelivr y la ejecución sí se probaron en el sitio publicado, en Chrome.
 - Safari y Firefox.
 - Un lector de pantalla real; axe sólo detecta una parte de los problemas.
