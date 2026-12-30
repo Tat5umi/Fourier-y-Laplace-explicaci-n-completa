@@ -160,18 +160,18 @@ function ProofRebuild({ t }: { t: Theorem }) {
       {phase === 'orden' && <>
         <b>1. Ordena los pasos</b> (cada uno sólo puede usar lo anterior).
         <ol className="order-list">{seq.map((k, i) => <li key={k}><Md as="span">{p.steps[k].claim}</Md> <span className="order-btns"><button aria-label="subir" onClick={() => move(i, -1)}>↑</button><button aria-label="bajar" onClick={() => move(i, 1)}>↓</button></span></li>)}</ol>
-        <button className="primary" onClick={() => setPhase('justificar')}>Siguiente: justificar cada paso</button>
+        <div className="actions"><button className="primary" onClick={() => setPhase('justificar')}>Siguiente: justificar cada paso</button></div>
       </>}
       {phase === 'justificar' && <>
         <b>2. Elige la justificación de cada paso</b> (los pasos se muestran ya en el orden correcto, para que esta parte no dependa de la anterior).
         <ol>{p.steps.map((s, j) => <li key={j}><Md as="div">{s.claim}</Md>
           {task.options[j].texts.map((o, k) => <label key={k} className="choice"><input type="radio" name={`${t.id}-j${j}`} checked={chosen[j] === k} onChange={() => { const c = chosen.slice(); c[j] = k; setChosen(c); }} /> <Md as="span">{o}</Md></label>)}</li>)}</ol>
-        <button className="primary" disabled={chosen.some((c) => c < 0)} onClick={finish}>Corregir</button>
+        <div className="actions"><button className="primary" disabled={chosen.some((c) => c < 0)} onClick={finish}>Corregir</button></div>
       </>}
       {phase === 'hecho' && res && <div className={res.perfect ? 'ok' : 'fail'}>
         <p>{res.orderOk ? 'Orden correcto.' : `El orden falla desde la posición ${res.firstWrong + 1}.`} Justificaciones correctas: {res.justOk.filter(Boolean).length} de {res.justOk.length}. Puntaje {(100 * res.score).toFixed(0)} %{res.perfect ? ' — queda registrado como evidencia de dominio.' : '.'}</p>
         {!res.perfect && <p>Compara con la prueba en modo «Lectura» y vuelve a intentarlo más tarde (el orden barajado será el mismo).</p>}
-        <button onClick={() => { setSeq(task.order); setChosen(p.steps.map(() => -1)); setRes(null); setPhase('orden'); }}>Reintentar</button>
+        <div className="actions"><button onClick={() => { setSeq(task.order); setChosen(p.steps.map(() => -1)); setRes(null); setPhase('orden'); }}>Reintentar</button></div>
       </div>}
     </div>
   );
@@ -279,7 +279,7 @@ export function ExerciseCard({ e, unitId, credit }: { e: Exercise; unitId: strin
 export function ExperimentPanel({ x }: { x: Experiment }) {
   return (
     <section className="experiment">
-      <h4>{x.title}</h4>
+      <h4><Md as="span">{x.title}</Md></h4>
       <dl className="exp-meta">
         <dt>Qué se estudia</dt><dd><Md as="span">{x.studies}</Md></dd><dt>Hipótesis del cálculo</dt><dd><Md as="span">{x.hypotheses}</Md></dd><dt>Qué puedes cambiar</dt><dd><Md as="span">{x.params}</Md></dd><dt>Qué se espera ver</dt><dd><Md as="span">{x.expected}</Md></dd>
       </dl>

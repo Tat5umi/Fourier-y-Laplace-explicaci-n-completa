@@ -54,6 +54,17 @@ export const TEMPLATES: Gen[] = [
       hints: ['Usa el criterio del cociente o de la raíz.', '$\\sqrt[n]{n^p}\\to1$.', `$\\limsup\\sqrt[n]{|a_n|}=\\frac1{${b}}$.`],
       solution: [`$R=${b}$.`], misconceptions: [{ value: 1 / b, tol: 1e-9, feedback: 'Ése es el límite de la raíz; el radio es su inverso.' }] };
   } },
+  { id: 'banach_cota', unit: 'completitud', title: 'Cota a priori del punto fijo de Banach', difficulty: 2, gen: (r) => {
+    // T(x) = a + sen(x)/m es contracción de constante q = 1/m (|T'| ≤ 1/m); x_0 = 0, x_1 = a.
+    const a = r.int(1, 6), m = r.int(2, 5), k = r.int(3, 8), q = 1 / m, eps = 10 ** -k;
+    const bound = (j: number) => (q ** j * a) / (1 - q);
+    let N = 0; while (bound(N) > eps) N++;
+    let Nwrong = 0; while (q ** Nwrong * a > eps) Nwrong++;
+    const mis = Nwrong !== N ? [{ value: Nwrong, tol: 0.1, feedback: 'Falta el factor $\\frac1{1-q}$: la cota a priori es $d(x_n,x^*)\\le\\frac{q^n}{1-q}\\,d(x_1,x_0)$, no $q^n\\,d(x_1,x_0)$.' }] : [];
+    return { prompt: `Sea $T(x)=${a}+\\frac{\\sin x}{${m}}$ en $\\mathbb R$ e iteremos $x_{n+1}=T(x_n)$ desde $x_0=0$. ¿Cuál es el menor $n$ para el que la cota a priori del teorema de Banach garantiza $|x_n-x^*|\\le10^{-${k}}$?`, answer: N, tol: 0.1,
+      hints: ['Halla una constante de contracción con el teorema del valor medio.', `$|T'(x)|\\le\\frac1{${m}}=q$ y $d(x_1,x_0)=|T(0)-0|=${a}$.`, `Busca el menor $n$ con $\\frac{q^n}{1-q}\\cdot${a}\\le10^{-${k}}$.`],
+      solution: [`$q=\\frac1{${m}}$, $d(x_1,x_0)=${a}$; la cota $\\frac{q^n}{1-q}${a}$ baja de $10^{-${k}}$ por primera vez en $n=${N}$. (Es una cota: el error real puede alcanzarse antes.)`], misconceptions: mis };
+  } },
   { id: 'limite_e', unit: 'sucesiones', title: 'Límite notable', difficulty: 1, gen: (r) => {
     const a = r.int(1, 4), c = r.int(1, 3);
     return { prompt: `Calcula $\\displaystyle\\lim_{n\\to\\infty}\\left(1+\\frac{${a}}{n}\\right)^{${c}n}$.`, answer: Math.exp(a * c), tol: 1e-6,

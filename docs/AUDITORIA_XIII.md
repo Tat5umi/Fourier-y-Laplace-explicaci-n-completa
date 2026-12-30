@@ -794,3 +794,33 @@ Suite completa: 299 pruebas. Mutación: 11 de 11. `tsc` limpio y compilación co
 - las pruebas en $\mathbb R^2$ que remiten a «la misma prueba»;
 - la revisión pasaje por pasaje de las fuentes que no son Apostol;
 - la prueba en navegador de la interfaz nueva.
+
+## 12. Fase XIV-A · prueba de la interfaz en un navegador
+
+Hasta XIII-F la interfaz nueva sólo se había comprobado por su lógica y por la compilación. En XIV-A se abrió el
+build en Chromium sin interfaz (`lab-src/tools/navegador*.py`), sin servidor: Playwright responde las peticiones
+desde `lab/` por interceptación. Ancho de pantalla de 412 px, como un teléfono.
+
+Cobertura: las 50 unidades (con todos los `<details>` abiertos), las 15 páginas de laboratorio, la búsqueda, el
+flujo completo de reconstrucción de una prueba, la evaluación acumulativa hasta el bloque XI y la batería de 86
+pruebas del motor ejecutada dentro del navegador (86 de 86).
+
+| problema encontrado | corrección |
+|---|---|
+| El historial repetía una unidad visitada dos veces no seguidas | una entrada por unidad, la más reciente; también al importar (test) |
+| En las tablas de los widgets, «3,2e-1» se partía en «3,2e-» / «1» en pantallas estrechas | celdas numéricas sin corte y tabla con desplazamiento horizontal |
+| Etiquetas del gráfico de barras de inversión encima de la leyenda | leyenda arriba, etiquetas inclinadas, margen automático |
+| `\|s\|^{-1/2}` y otras notas de los widgets en Unicode o sin renderizar | notas y cabeceras en LaTeX |
+| Botones de la reconstrucción sin el estilo del sitio | dentro de `.actions`; botones ↑ ↓ con tamaño táctil |
+| La reconstrucción fallida contaba como «intento» de ejercicio y la unidad mostraba «0 %» | progreso separa ejercicios y pruebas reconstruidas; el registro de errores nombra la prueba |
+| El bloque III no tenía plantilla de examen: la acumulativa lo saltaba en silencio, aunque promete una pregunta por bloque | plantilla nueva (cota a priori de Banach) con su error típico; test que exige plantilla en cada bloque |
+| El test de XIII-E comparaba contra «los bloques que tienen plantilla», y por eso no lo detectaba | el test nuevo compara contra todos los bloques |
+| Un título de ejemplo con LaTeX se mostraba como texto | títulos de ejemplos, contraejemplos, experimentos y problemas abiertos pasan por `Md` |
+| `Md` no conocía el código en línea: aparecían comillas invertidas | soporte de `` `código` `` |
+
+Se añadió `tests/katex.test.ts`, que no existía: compila en KaTeX estricto todas las cadenas del currículo (más de
+10 000) y cada plantilla de examen con 25 semillas, y comprueba que no queden `$` sueltos. Antes se verificó que el
+detector sí detecta una macro inexistente, una llave sin cerrar y un `$` suelto. Resultado: ninguna fórmula rota.
+
+Límites: Chromium es el único motor probado (no Safari ni Firefox); las fuentes de Google no cargan en el entorno
+de prueba, así que la tipografía real no se vio; la interacción táctil se simuló con clics.

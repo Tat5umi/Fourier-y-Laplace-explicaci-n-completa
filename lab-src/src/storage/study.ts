@@ -29,7 +29,8 @@ export interface Visit { unit: string; at: number }
 export const getHistory = (s: KV) => read<Visit[]>(s, K.hist, []);
 /** Registra una visita; consecutivas a la misma unidad se funden; se guardan las 50 últimas. */
 export function pushHistory(s: KV, unit: string, now = Date.now()) {
-  const h = getHistory(s); if (h[0]?.unit === unit) h[0].at = now; else h.unshift({ unit, at: now }); write(s, K.hist, h.slice(0, 50));
+  // Una entrada por unidad: la visita más reciente (una lista de «visitadas recientemente», no un registro de navegación).
+  write(s, K.hist, [{ unit, at: now }, ...getHistory(s).filter((v) => v.unit !== unit)].slice(0, 50));
 }
 
 /** Registro de errores: intentos incorrectos (sin los de autoevaluación), del más reciente al más antiguo, con si después se acertó. */
@@ -64,7 +65,8 @@ export function importStudy(s: KV, data: unknown, existing: Attempt[]): Attempt[
   for (const [id, n] of Object.entries(d.notes ?? {})) if (!notes[id] || notes[id].at < n.at) notes[id] = n;
   write(s, K.notes, notes);
   write(s, K.marks, [...new Set([...getMarks(s), ...(d.marks ?? [])])]);
-  write(s, K.hist, [...getHistory(s), ...(d.history ?? [])].sort((a, b) => b.at - a.at).slice(0, 50));
+  const seen = new Set<string>();
+  write(s, K.hist, [...getHistory(s), ...(d.history ?? [])].sort((a, b) => b.at - a.at).filter((v) => !seen.has(v.unit) && !!seen.add(v.unit)).slice(0, 50));
   const key = (a: Attempt) => `${a.unitId}|${a.exerciseId}|${a.at}`, have = new Set(existing.map(key));
   return d.attempts.filter((a) => a && typeof a.exerciseId === 'string' && typeof a.unitId === 'string' && !have.has(key(a)));
 }

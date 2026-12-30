@@ -34,7 +34,7 @@ export const MODE_FAMILIES: ModeFamily[] = [
     S: (N, x) => { let s = Math.PI / 2; for (let k = 1; k <= N; k += 2) s -= (4 / Math.PI) * Math.cos(k * x) / (k * k); return s; },
     l2tail2: (N) => (8 / Math.PI ** 2) * Math.max(0, ODD4 - oddSum(N, 4)),
     singular: [0, Math.PI], bounded: true,
-    note: 'continua y primitiva de sgn ∈ L²: coeficientes sumables, convergencia uniforme (teorema de la unidad).',
+    note: 'continua y primitiva de $\\operatorname{sgn}\\in L^2$: coeficientes sumables, convergencia uniforme (teorema de la unidad).',
   },
   {
     id: 'cuadrada', label: 'onda cuadrada sgn x', tex: 'f(x)=\\operatorname{sgn}x',
@@ -42,7 +42,7 @@ export const MODE_FAMILIES: ModeFamily[] = [
     S: (N, x) => { let s = 0; for (let k = 1; k <= N; k += 2) s += (4 / Math.PI) * Math.sin(k * x) / k; return s; },
     l2tail2: (N) => (8 / Math.PI ** 2) * Math.max(0, ODD2 - oddSum(N, 2)),
     singular: [0, Math.PI], bounded: true,
-    note: 'converge en L² y en todo punto (a f*, por Dini), pero sup|f − S_N f| ≥ 1 para todo N: no uniformemente.',
+    note: 'converge en $L^2$ y en todo punto (a $f^*$, por Dini), pero $\\sup|f-S_Nf|\\ge 1$ para todo $N$: no uniformemente.',
   },
   {
     id: 'log', label: 'singularidad logarítmica', tex: 'f(x)=-\\log|2\\sin\\tfrac x2|=\\sum_{n\\ge1}\\tfrac{\\cos nx}n',
@@ -50,7 +50,7 @@ export const MODE_FAMILIES: ModeFamily[] = [
     S: (N, x) => { let s = 0; for (let n = 1; n <= N; n++) s += Math.cos(n * x) / n; return s; },
     l2tail2: (N) => 0.5 * Math.max(0, ZETA2 - allSum(N, 2)),
     singular: [0], bounded: false,
-    note: 'en L² pero no acotada: converge en L² y fuera de 0, y S_N f(0) = 1 + ½ + … + 1/N → ∞.',
+    note: 'en $L^2$ pero no acotada: converge en $L^2$ y fuera de $0$, y $S_Nf(0)=1+\\tfrac12+\\dots+\\tfrac1N\\to\\infty$.',
   },
 ];
 
@@ -97,10 +97,10 @@ const cexp = (a: Cx): Cx => { const e = Math.exp(a[0]); return [e * Math.cos(a[1
 export interface InvFamily { id: string; label: string; Ftex: string; ftex: string; F: CxFn; f: (t: number) => number; ts: number[]; note: string }
 export const INV_FAMILIES: InvFamily[] = [
   { id: 'exp', label: 'exponencial', Ftex: '\\frac1{s+1}', ftex: 'e^{-t}', F: (s) => cdiv([1, 0], [s[0] + 1, s[1]]), f: (t) => Math.exp(-t), ts: [0.5, 1, 2, 5], note: 'regular, no oscila, polo en el eje real negativo: el caso favorable para todos.' },
-  { id: 'raiz', label: 'raíz (corte de rama)', Ftex: '\\frac1{\\sqrt s}', ftex: '\\frac1{\\sqrt{\\pi t}}', F: (s) => cdiv([1, 0], csqrt(s)), f: (t) => 1 / Math.sqrt(Math.PI * t), ts: [0.5, 1, 2, 5], note: 'singularidad de rama en el eje negativo: Talbot la encierra; Bromwich converge despacio porque F decae como |s|^{−1/2}.' },
-  { id: 'seno', label: 'seno', Ftex: '\\frac1{s^2+1}', ftex: '\\sin t', F: (s) => cdiv([1, 0], [s[0] * s[0] - s[1] * s[1] + 1, 2 * s[0] * s[1]]), f: (t) => Math.sin(t), ts: [0.5, 1, 2, 5], note: 'oscilante, polos en ±i: Stehfest y Gaver usan sólo F real y no «ven» la oscilación.' },
-  { id: 'salto', label: 'escalón retardado', Ftex: '\\frac{e^{-s}}s', ftex: 'H(t-1)', F: (s) => cdiv(cexp([-s[0], -s[1]]), s), f: (t) => (t > 1 ? 1 : t < 1 ? 0 : 0.5), ts: [0.5, 1.5, 3, 5], note: 'discontinua en t = 1: los métodos convergen fuera del salto, pero lentamente cerca de él.' },
-  { id: 'resonante', label: 'oscilación amortiguada rápida', Ftex: '\\frac1{(s+1)^2+100}', ftex: '\\frac{e^{-t}\\sin10t}{10}', F: (s) => cdiv([1, 0], cmul([s[0] + 1, s[1] - 10], [s[0] + 1, s[1] + 10])), f: (t) => (Math.exp(-t) * Math.sin(10 * t)) / 10, ts: [0.5, 1, 2, 5], note: 'polos en −1 ± 10i, lejos del eje real: el contorno de Talbot puede no encerrarlos para t grande.' },
+  { id: 'raiz', label: 'raíz (corte de rama)', Ftex: '\\frac1{\\sqrt s}', ftex: '\\frac1{\\sqrt{\\pi t}}', F: (s) => cdiv([1, 0], csqrt(s)), f: (t) => 1 / Math.sqrt(Math.PI * t), ts: [0.5, 1, 2, 5], note: 'singularidad de rama en el eje negativo: Talbot la encierra; Bromwich converge despacio porque $F$ decae como $|s|^{-1/2}$.' },
+  { id: 'seno', label: 'seno', Ftex: '\\frac1{s^2+1}', ftex: '\\sin t', F: (s) => cdiv([1, 0], [s[0] * s[0] - s[1] * s[1] + 1, 2 * s[0] * s[1]]), f: (t) => Math.sin(t), ts: [0.5, 1, 2, 5], note: 'oscilante, polos en $\\pm i$: Stehfest y Gaver usan sólo $F$ en el eje real y no «ven» la oscilación.' },
+  { id: 'salto', label: 'escalón retardado', Ftex: '\\frac{e^{-s}}s', ftex: 'H(t-1)', F: (s) => cdiv(cexp([-s[0], -s[1]]), s), f: (t) => (t > 1 ? 1 : t < 1 ? 0 : 0.5), ts: [0.5, 1.5, 3, 5], note: 'discontinua en $t=1$: los métodos convergen fuera del salto, pero lentamente cerca de él.' },
+  { id: 'resonante', label: 'oscilación amortiguada rápida', Ftex: '\\frac1{(s+1)^2+100}', ftex: '\\frac{e^{-t}\\sin10t}{10}', F: (s) => cdiv([1, 0], cmul([s[0] + 1, s[1] - 10], [s[0] + 1, s[1] + 10])), f: (t) => (Math.exp(-t) * Math.sin(10 * t)) / 10, ts: [0.5, 1, 2, 5], note: 'polos en $-1\\pm 10i$, lejos del eje real: el contorno de Talbot puede no encerrarlos para $t$ grande.' },
 ];
 
 export type InvMethod = 'talbot' | 'stehfest' | 'gaver' | 'bromwich';

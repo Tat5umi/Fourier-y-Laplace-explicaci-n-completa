@@ -67,6 +67,7 @@ describe('XIII-F · funciones de estudio', () => {
   });
   it('historial: funde visitas consecutivas y guarda 50 como máximo', () => {
     const s = mem(); pushHistory(s, 'a', 1); pushHistory(s, 'a', 2); pushHistory(s, 'b', 3); expect(getHistory(s)).toEqual([{ unit: 'b', at: 3 }, { unit: 'a', at: 2 }]);
+    pushHistory(s, 'a', 4); expect(getHistory(s)).toEqual([{ unit: 'a', at: 4 }, { unit: 'b', at: 3 }]);
     for (let i = 0; i < 80; i++) pushHistory(s, 'u' + i, 10 + i); expect(getHistory(s).length).toBe(50);
   });
   it('registro de errores: sólo incorrectos sin autoevaluación, recientes primero, y marca los corregidos después', () => {
@@ -89,6 +90,8 @@ describe('XIII-F · funciones de estudio', () => {
     expect(extra).toEqual([att[1]]);
     expect(getNotes(s2).a.text).toBe('nueva');
     expect(getMarks(s2).sort()).toEqual(['m1', 'm2']);
+    const s3 = mem(); pushHistory(s3, 'u1', 2); importStudy(s3, dump, []);
+    expect(getHistory(s3)).toEqual([{ unit: 'u1', at: 5 }]);   // una entrada por unidad, la más reciente
     expect(() => importStudy(s2, { version: 2 }, [])).toThrow(/versión 1/);
   });
 });

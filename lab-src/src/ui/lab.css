@@ -132,6 +132,7 @@ table.metrics{border-collapse:collapse;width:100%;font:400 .86rem/1.4 var(--sans
 table.metrics th,table.metrics td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--grid);vertical-align:top}
 table.metrics th{font-weight:500;color:var(--ink-2)}
 table.metrics td{font-variant-numeric:tabular-nums}
+.widget table.metrics td{white-space:nowrap}
 table.metrics tr.exact td:nth-child(2){color:var(--ok)}
 table.metrics tr.error td:nth-child(2){color:var(--pencil)}
 table.metrics thead th{font-weight:600;color:var(--muted);font-size:.76rem}
@@ -354,7 +355,7 @@ table.books td{vertical-align:top}
 .pstatus-plan{color:var(--muted);font-size:.78rem}
 
 .strategy-box{font:400 .85rem/1.5 var(--sans);margin:6px 0}.strategy-box ul{margin:4px 0 4px 18px;padding:0}
-.rebuild .order-list li{margin:4px 0}.rebuild .order-btns button{margin-left:4px;padding:0 6px}
+.rebuild .order-list li{margin:6px 0}.rebuild .order-btns{white-space:nowrap}.rebuild .order-btns button{margin-left:4px;width:30px;height:30px;border:1px solid var(--rule);border-radius:6px;background:var(--sheet);color:var(--ink)}
 .rebuild .choice{display:block;margin:2px 0 2px 8px}
 .diag{border:1px solid var(--line);padding:8px 12px;margin:8px 0;font:400 .88rem/1.5 var(--sans)}.diag ul{margin:4px 0 4px 18px;padding:0}
 .openprob{border-left:4px solid var(--c5);padding:6px 12px;margin:10px 0}

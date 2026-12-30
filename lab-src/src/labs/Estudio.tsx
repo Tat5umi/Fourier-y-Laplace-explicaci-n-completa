@@ -15,6 +15,10 @@ const unitTitle = (id: string) => UNITS.find((u) => u.id === id)?.title ?? id;
 const link = (unit: string, id?: string) => `#/u/${unit}${id ? '?ver=' + id : ''}`;
 const when = (t: number) => new Date(t).toLocaleString('es-CO', { dateStyle: 'short', timeStyle: 'short' });
 const EX = new Map(UNITS.flatMap((u) => u.exercises.map((e) => [u.id + '|' + e.id, e.prompt] as const)));
+const isRebuild = (a: Attempt) => a.exerciseId.startsWith('reconstruccion:');
+const itemName = (id: string) => ((ITEMS.get(id)?.item as any)?.name as string | undefined) ?? id;
+/** Nombre legible del ejercicio o de la prueba reconstruida en el registro de errores. */
+const attemptLabel = (a: Attempt) => (isRebuild(a) ? `reconstrucción de la prueba: ${itemName(a.exerciseId.slice('reconstruccion:'.length))}` : a.exerciseId);
 
 export default function Estudio() {
   const tick = useProgressTick();
@@ -27,7 +31,11 @@ export default function Estudio() {
   const hits = useMemo(() => search(index, q), [q, index]);
   const marks = getMarks(kv()), notes = getNotes(kv()), hist = getHistory(kv());
   const errs = errorLog(att).slice(0, 40);
-  const prog = UNITS.map((u) => { const a = att.filter((x) => x.unitId === u.id); return { u, n: a.length, m: unitMastery(u.exercises.map((e) => ({ id: e.id, skill: e.skill, difficulty: e.difficulty })), a) }; }).filter((x) => x.n);
+  // Los intentos de reconstrucción de pruebas no son ejercicios: se cuentan aparte (no entran en el puntaje de la unidad).
+  const prog = UNITS.map((u) => {
+    const a = att.filter((x) => x.unitId === u.id), ex = a.filter((x) => !isRebuild(x)), rb = a.filter(isRebuild);
+    return { u, n: ex.length, rbOk: new Set(rb.filter((x) => x.correct).map((x) => x.exerciseId)).size, rbN: rb.length, m: unitMastery(u.exercises.map((e) => ({ id: e.id, skill: e.skill, difficulty: e.difficulty })), ex) };
+  }).filter((x) => x.n || x.rbN);
 
   const doImport = async (f: File) => {
     try { const extra = importStudy(kv(), JSON.parse(await f.text()), att); await importAttempts(extra); setMsg(`Importado: ${extra.length} intentos nuevos; notas, marcadores e historial fusionados.`); refresh((k) => k + 1); }
@@ -56,12 +64,12 @@ export default function Estudio() {
       </Block>
       <Block title={`Registro de errores (${errorLog(att).length})`}>
         {errs.length ? <table className="metrics"><thead><tr><th>Cuándo</th><th>Unidad</th><th>Ejercicio</th><th>Qué se te dijo</th><th>¿Corregido?</th></tr></thead><tbody>
-          {errs.map((e, i) => <tr key={i}><td>{when(e.at)}</td><td><a href={link(e.unitId)}>{unitTitle(e.unitId)}</a></td><td title={EX.get(e.unitId + '|' + e.exerciseId) ?? ''}>{e.exerciseId}</td><td>{e.feedback ? <Md as="span">{e.feedback}</Md> : <span className="note">(sin registro: intento anterior a esta función o de un examen)</span>}</td><td>{e.fixedLater ? 'sí, después' : 'no'}</td></tr>)}</tbody></table>
+          {errs.map((e, i) => <tr key={i}><td>{when(e.at)}</td><td><a href={link(e.unitId)}>{unitTitle(e.unitId)}</a></td><td title={EX.get(e.unitId + '|' + e.exerciseId) ?? ''}>{attemptLabel(e)}</td><td>{e.feedback ? <Md as="span">{e.feedback}</Md> : isRebuild(e) ? <span className="note">orden o justificaciones incorrectos; repásala en modo «Lectura»</span> : <span className="note">(sin registro: intento anterior a esta función o de un examen)</span>}</td><td>{e.fixedLater ? 'sí, después' : 'no'}</td></tr>)}</tbody></table>
           : <p className="note">Sin errores registrados.</p>}
       </Block>
       <Block title="Progreso por unidad">
-        {prog.length ? <table className="metrics"><thead><tr><th>Unidad</th><th>Intentos</th><th>Puntaje</th><th>Estado</th></tr></thead><tbody>
-          {prog.map(({ u, n, m }) => <tr key={u.id}><td><a href={link(u.id)}>{u.title}</a></td><td>{n}</td><td>{Math.round(100 * m.score)} %</td><td>{m.mastered ? 'dominada' : m.reasons[0]}</td></tr>)}</tbody></table>
+        {prog.length ? <table className="metrics"><thead><tr><th>Unidad</th><th>Intentos de ejercicios</th><th>Puntaje de ejercicios</th><th>Pruebas reconstruidas</th><th>Estado</th></tr></thead><tbody>
+          {prog.map(({ u, n, m, rbOk, rbN }) => <tr key={u.id}><td><a href={link(u.id)}>{u.title}</a></td><td>{n}</td><td>{n ? `${Math.round(100 * m.score)} %` : '—'}</td><td>{rbN ? `${rbOk} (${rbN} ${rbN === 1 ? 'intento' : 'intentos'})` : '—'}</td><td>{m.mastered ? 'dominada' : n ? m.reasons[0] : 'sin ejercicios resueltos'}</td></tr>)}</tbody></table>
           : <p className="note">Sin intentos todavía.</p>}
       </Block>
       <Block title="Exportar e importar">
