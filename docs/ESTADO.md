@@ -3,7 +3,7 @@
 Memoria compartida entre sesiones. Cada sesión la lee al empezar y la actualiza en el mismo commit que su trabajo.
 
 **Rama:** `editorial/obsidian`. Sin merge a `main` hasta que el autor lo apruebe.
-**En curso:** 2026-12-30 10:07, puntos 1b y 5, y copia a la bóveda (sesión con acceso al computador)
+**En curso:** libre
 
 ## Reglas
 
@@ -32,11 +32,11 @@ Detalle de los puntos 1 a 12 en `EDITORIAL_FASE1_AUDITORIA.md`; del 13 en adelan
 [PDF] = necesita los libros del computador del autor.
 
 - [x] 1. Catálogo único de bibliografía (`catalog.ts`) del que salgan `books.ts`, `bibliografia.html`, la tabla del README, `bibliografia.bib` y las fichas, con un test de coincidencia. Incluye Apostol *Teoría analítica* y *Calculus* II, *C++ Primer* y Stroustrup.
-- [ ] 1b. [PDF] Contrastar con portada y créditos las obras con `checked: false` en `catalog.ts` (Spivak, Rosenlicht, Stewart, Young, Serway, algoritmos, C++, Apostol *Calculus* II y *Teoría analítica*).
+- [x] 1b. [PDF] Créditos de las 13 obras con `checked: false` leídos en los PDF. Quedan sin año Schiff, Boyce, Osgood y la *Teoría analítica*: sus PDF no lo traen.
 - [x] 2. Corregir los datos falsos de A2: Marsden, Schiff, Kreyszig en `fourier.html:39`, número de libros del README.
 - [x] 3. Test de precisión: ninguna referencia `texto` fuera de las páginas leídas declaradas.
 - [ ] 4. [PDF] Releer lo que el repo ya da por leído en Boyce (652–663) y Marsden (272–273, 299–301), y leer Boyce 389–428 y 473–507, que hoy se citan por el índice.
-- [ ] 5. [PDF] Verificar los capítulos citados de Apostol, *Teoría analítica de los números*.
+- [x] 5. [PDF] Apostol, *Teoría analítica de los números*: caps. 6 y 8 comprobados en el índice.
 - [ ] 6. [PDF] Convención de Fourier de Oppenheim, Brigham, Apostol, Körner, Marsden y la inversa de Strauss.
 - [x] 7. Inventario y marca de convención fórmula por fórmula, enlazada con `pl-convenciones`.
   - [x] 7a. Páginas: atributo `data-conv`, etiqueta con enlace a la tabla de `fourier.html` y prueba que impide transformadas sin marca.
@@ -69,4 +69,4 @@ Detalle de los puntos 1 a 12 en `EDITORIAL_FASE1_AUDITORIA.md`; del 13 en adelan
 - 2026-12-30 (09:15): la tarea de la bóveda sigue sin acceso: el permiso de las carpetas espera aprobación en el computador. Quedan 88 notas por copiar (12 nuevas, 76 actualizadas); `sincronizado.json` sin confirmar. Grafo y puntos [PDF], sin avance.
 - 2026-12-30 (09:27): punto 8b, 732 diferenciales pasados a `\dd`; al deshacer el cambio se recupera el texto original. Revisadas en Chromium las 9 páginas y las 50 unidades (11 541 fórmulas, sin errores). El comprobador de MathJax no avisaba de macros sin expandir: corregido, y con él tres fichas de libro. Para revisar unidades en navegador, la ruta es `#/u/<id>`. Sigue el 9.
 - 2026-12-30 (09:34): punto 9 (commit «Tokens compartidos…»). Se oscurecen un poco gris, rojo, verde, naranja y ámbar del tema claro, que no llegaban a 4,5:1. Medido en Chromium en 28 vistas, claro y oscuro, a 1280 y 390 px: ningún texto HTML por debajo de 4,5:1 ni de 12 px, sin desbordes; quedan fuera de esa medida las fórmulas, el texto dentro de SVG y las gráficas. El mapa de la ruta tiene ahora un ancho mínimo de 1180 px y se desplaza en horizontal. Sigue el 10; para el 19: en la vista previa del Constructor, los parámetros salen en cursiva y la variable $t$ en redonda.
-- Pendiente en Obsidian: añadir 7 grupos `tag:#fl/…` a `.obsidian/graph.json`; Obsidian lo reescribe mientras está abierto.
+- 2026-12-30 (10:15): puntos 1b y 5. El libro citado como «Data Structures and Algorithms in C» es «… in C++» (Goodrich, Tamassia y Mount). Grafo de Obsidian: 7 grupos de color añadidos. Bóveda copiada desde una sesión con acceso; la tarea programada de la bóveda sigue esperando permiso sobre las carpetas.

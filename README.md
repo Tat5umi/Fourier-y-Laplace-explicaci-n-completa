@@ -343,16 +343,16 @@ La idea es **un cuaderno de matemáticas**: papel frío, tinta azul de Prusia y 
 | Körner, *Fourier Analysis* | Cambridge University Press, 1988 | Lectura amena con historia |
 | Apostol, *Análisis matemático* | 2.ª ed. Reverté, 1976 (reimpresión de abril de 2006) | Cap. 11: series e integrales de Fourier con rigor; §16.26: inversión de Laplace por residuos |
 | Marsden y Hoffman, *Análisis clásico elemental* | 2.ª ed. Addison-Wesley Iberoamericana, 1998 | Cap. 10: análisis de Fourier; cap. 5: convergencia uniforme |
-| Rosenlicht, *Introduction to Analysis* | Dover, 1986 (datos sin verificar) | Convergencia uniforme y existencia de soluciones de EDO |
+| Rosenlicht, *Introduction to Analysis* | Dover, 1986 | Convergencia uniforme y existencia de soluciones de EDO |
 | Lay, Lay y McDonald, *Álgebra lineal y sus aplicaciones* | 5.ª ed. Pearson Educación (México), 2016 | §6.8: aproximación de Fourier como proyección; §4.8: ecuaciones en diferencias |
-| Apostol, *Calculus, vol. 1*<br>Apostol, *Calculus, vol. 2* | 2.ª ed. Reverté, 1984<br>Reverté (datos sin verificar) | Series y criterios (cap. 10), exponencial compleja (§9.7–9.9), EDO lineales (cap. 8) |
-| Apostol, *Introducción a la teoría analítica de los números* | Reverté, 1984 (datos sin verificar) | Caracteres y sumas de Gauss: Fourier finito (capítulos sin verificar) |
-| Spivak, *Cálculo infinitesimal* | 2.ª ed. Reverté, 1992 (datos sin verificar) | Series, convergencia uniforme y exponencial compleja (caps. 22–27) |
-| Stewart, *Cálculo de una variable*<br>Stewart, *Cálculo de varias variables*<br>Stewart, Watson y Redlin, *Precálculo* | 7.ª ed. Cengage (datos sin verificar)<br>7.ª ed. Cengage (datos sin verificar)<br>7.ª ed. (datos sin verificar) | Series y criterios (cap. 11), EDO de segundo orden, identidades trigonométricas |
-| Young y Freedman, *Física universitaria (Sears–Zemansky), vols. 1 y 2* | 13.ª ed. Pearson (datos sin verificar) | Modos normales (§15.8), fasores y corriente alterna (cap. 31) |
-| Serway y Jewett, *Física para ciencias e ingeniería, vols. 1 y 2* | 10.ª ed. Cengage (datos sin verificar) | Ondas no sinusoidales y teorema de Fourier (§17.8), RLC (cap. 32) |
-| *Introducción al análisis y al diseño de algoritmos*<br>Aho, Hopcroft y Ullman, *Estructuras de datos y algoritmos* | Edición sin verificar<br>1988 (datos sin verificar) | Divide y vencerás: la idea de la FFT |
-| Lippman, Lajoie y Moo, *C++ Primer*<br>Stroustrup, *Programming: Principles and Practice Using C++*<br>*Data Structures and Algorithms in C* | 5.ª ed. (datos sin verificar)<br>3.ª ed. (datos sin verificar)<br>Edición sin verificar | La herramienta para implementar la FFT |
+| Apostol, *Calculus, vol. 1*<br>Apostol, *Calculus, vol. 2* | 2.ª ed. Reverté, 1984<br>Reverté, 1984 | Series y criterios (cap. 10), exponencial compleja (§9.7–9.9), EDO lineales (cap. 8) |
+| Apostol, *Introducción a la teoría analítica de los números* | Reverté (año sin verificar) | Caracteres y sumas de Gauss: Fourier finito (caps. 6 y 8) |
+| Spivak, *Cálculo infinitesimal* | 2.ª ed. Reverté, 1992 | Series, convergencia uniforme y exponencial compleja (caps. 22–27) |
+| Stewart, *Cálculo de una variable*<br>Stewart, *Cálculo de varias variables*<br>Stewart, Watson y Redlin, *Precálculo: matemáticas para el cálculo* | 7.ª ed. Cengage, 2012<br>7.ª ed. Cengage, 2012<br>7.ª ed. Cengage, 2017 | Series y criterios (cap. 11), EDO de segundo orden, identidades trigonométricas |
+| Young y Freedman, *Física universitaria (Sears–Zemansky), vols. 1 y 2* | 13.ª ed. Pearson, 2013 | Modos normales (§15.8), fasores y corriente alterna (cap. 31) |
+| Serway y Jewett, *Física para ciencias e ingeniería, vols. 1 y 2* | 10.ª ed. Cengage, 2018 | Ondas no sinusoidales y teorema de Fourier (§17.8), RLC (cap. 32) |
+| Gómez Fuentes y Cervantes Ojeda, *Introducción al análisis y al diseño de algoritmos*<br>Aho, Hopcroft y Ullman, *Estructura de datos y algoritmos* | 1.ª ed. Universidad Autónoma Metropolitana (México), 2014<br>Addison-Wesley Iberoamericana, 1988 | Divide y vencerás: la idea de la FFT |
+| Lippman, Lajoie y Moo, *C++ Primer*<br>Stroustrup, *Programming: Principles and Practice Using C++*<br>Goodrich, Tamassia y Mount, *Data Structures and Algorithms in C++* | 5.ª ed. Pearson Education, 2013<br>3.ª ed. Pearson Education, 2024<br>2.ª ed. John Wiley & Sons, 2011 | La herramienta para implementar la FFT |
 <!-- CATALOGO:tabla:FIN -->
 
 La tabla completa, con la sección exacta de cada tema, está en la [página de bibliografía](https://tat5umi.github.io/Fourier-y-Laplace-explicaci-n-completa/bibliografia.html) y en las cajas 📖 de cada página.
