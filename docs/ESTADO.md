@@ -3,7 +3,7 @@
 Memoria compartida entre sesiones. Cada sesión la lee al empezar y la actualiza en el mismo commit que su trabajo.
 
 **Rama:** `editorial/obsidian`. Sin merge a `main` hasta que el autor lo apruebe.
-**En curso:** 30-12-2026 14:12 (Bogotá), punto 17 (sesión paralela)
+**En curso:** 30-12-2026 14:17 (Bogotá), punto 19 (sesión paralela)
 
 ## Reglas
 
@@ -76,9 +76,9 @@ Detalle de los puntos 1 a 12 en `EDITORIAL_FASE1_AUDITORIA.md`; del 13 en adelan
   - [x] 16b. DCT y JPEG: bloques de 8×8 frente a la FFT global (`aplicaciones.html#compresion`).
   - [x] 16c. RMN: decaimiento libre, espectro y lorentzianas (`aplicaciones.html`).
   - [x] 16d. El mismo análisis en $\mathbb Z/N$, $\mathbb T$ y $\mathbb R$: tabla y conexiones.
-- [ ] 17. Eje G: PWA sin conexión.
-  - [ ] 17a. Alojar KaTeX en el repo, como las fuentes, con prueba de que nadie lo pide fuera.
-  - [ ] 17b. Service worker con versión, aviso de actualización y sin guardar Pyodide (13 MB) salvo que el lector lo use.
+- [x] 17. Eje G: PWA sin conexión.
+  - [x] 17a. Alojar KaTeX en el repo, como las fuentes, con prueba de que nadie lo pide fuera.
+  - [x] 17b. `sw.js`: primero la red y, si falla, la copia. Sin versiones ni aviso de actualización, porque con red nunca se sirve algo viejo. El laboratorio entero (10 MB), sólo con el botón de la portada; Pyodide, al usarlo.
 - [x] 18. Unidad `transformada_z` (bloque XI): 2 definiciones, 8 resultados con prueba completa, 8 ejercicios y el experimento `polosz` (`experiments_z.ts`, `WidgetZ.tsx`). Citas comprobadas en el PDF de Oppenheim (cap. 10; página impresa = PDF − 30) y de Schiff (§2.9). ROC = convergencia absoluta, como en Oppenheim (10.21): con el anillo abierto, el criterio de estabilidad falla para 1/n².
 - [ ] 19. Revisión final: enlaces, móvil, modo oscuro, rendimiento y lectura completa. Informe de cierre.
 
@@ -119,3 +119,4 @@ Detalle de los puntos 1 a 12 en `EDITORIAL_FASE1_AUDITORIA.md`; del 13 en adelan
 - 2026-12-30 (14:02): punto 16c (commit «Resonancia magnética nuclear…»). Comprobadas numéricamente la anchura $1/\pi T_2$ y el criterio de separación con $1/\sqrt3$. La física del texto (precesión, $T_2^*$, imagen por gradientes) es conocimiento general **sin verificar** contra una fuente: falta una referencia. Revisadas en Chromium las 9 páginas, en claro y oscuro, a 1280 y 390 px, y con axe-core. Sigue el 16d.
 - 2026-12-30 (14:04): punto 16d (commit «Cuatro transformadas…»). Tabla de $\mathbb R$, circunferencia, $\mathbb Z$ y $\mathbb Z/N$ en `fourier.html#grupos`, con demostración completa en el caso finito. Con esto queda hecho el 16; el 11 se marca hecho porque sus tres subpuntos lo están. Integrada la unidad de la transformada Z de la otra sesión. Para el 19: buscar una fuente para la física de la RMN, probar en línea la descarga de Pyodide y de NumPy, y pasar `accesibilidad.py lab` completo tras la unidad nueva. Sigue el 17a.
 - 2026-12-30 (14:15): 63 notas copiadas a la bóveda y confirmadas (4 nuevas de la transformada Z, 59 actualizadas, casi todas por la columna «Resultado citado»), sin rechazos. El lienzo «Mapa de dependencias» de la bóveda no incluye la unidad nueva: los lienzos existentes no se reemplazan, y para regenerarlo el autor tiene que borrarlo antes. Al confirmar queda registrado como copiado, así que «cambios» ya no lo listará; si lo borra, hay que copiarlo a mano. No quedan puntos [PDF].
+- 2026-12-30 (14:17): punto 17, desde una sesión paralela. `tools/sinconexion.py` lo prueba con un servidor que se apaga: 9 páginas y 7 vistas del laboratorio se abren sin red. **Sin comprobar:** la copia de Pyodide (desde aquí no se llega a jsDelivr) y Safari o Firefox. No tendrá efecto en el sitio publicado hasta el merge a `main`.

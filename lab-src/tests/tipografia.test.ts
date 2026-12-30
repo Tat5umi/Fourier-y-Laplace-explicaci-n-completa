@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest';
 import katex from 'katex';
 import common from '../../assets/common.js?raw';
 import fuentes from '../../assets/fuentes.css?raw';
+import hojaKatex from '../../assets/katex/katex.min.css?raw';
 import indiceLab from '../index.html?raw';
 import generar from '../../tools/obsidian/generar.py?raw';
 import { MACROS } from '../src/ui/macros';
@@ -40,10 +41,12 @@ describe('tipografía común', () => {
     const bloque = generar.match(/\nMACROS = \{([\s\S]*?)\}\n/)![1];
     expect(Object.fromEntries([...bloque.matchAll(/r'([^']+)': r'([^']+)'/g)].map((x) => [x[1], x[2]]))).toEqual(MACROS);
   });
-  it('las páginas cargan la versión de KaTeX instalada en el laboratorio', () => {
-    const v = Object.entries(PAGINAS).flatMap(([p, h]) => [...h.matchAll(/katex@([\d.]+)/g)].map((m) => `${p}:${m[1]}`));
-    expect(v.length).toBeGreaterThanOrEqual(27);
-    expect(v.filter((x) => !x.endsWith(':' + katex.version))).toEqual([]);
+  it('KaTeX está en el repo, en la misma versión que el laboratorio, y ninguna página pide nada a otro servidor', () => {
+    expect(hojaKatex).toContain(`KaTeX ${katex.version},`);
+    for (const [p, h] of Object.entries(PAGINAS)) {
+      for (const f of ['katex.min.css', 'katex.min.js', 'auto-render.min.js']) expect(h, p).toContain(`"assets/katex/${f}"`);
+      expect([...h.matchAll(/<(?:script|link|img|iframe)[^>]*(?:src|href)="(https?:[^"]*)"/g)].map((m) => m[1]), p).toEqual([]);
+    }
   });
   it('las fuentes de lectura están en el repo: ninguna página las pide a otro servidor', () => {
     for (const [p, h] of [...Object.entries(PAGINAS), ['lab-src/index.html', indiceLab]]) {

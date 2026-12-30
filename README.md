@@ -74,7 +74,8 @@ Está pensado para un estudiante de Ingeniería Matemática que ve Ecuaciones Di
 | **Laboratorios** | 41 (11 en 3D, tres con sonido), más la portada animada |
 | **Ejercicios** | 49, graduados en tres niveles, con pista y solución, en 7 bloques |
 | **Bibliografía** | 29 obras con capítulo y sección exactos para cada tema |
-| **Dependencias** | KaTeX (fórmulas), desde jsDelivr. El laboratorio de Python descarga Pyodide de ahí mismo, sólo al ejecutar el primer programa. Las fuentes (STIX Two Text e IBM Plex Sans, licencia SIL OFL) están en `assets/fonts`. El 3D, la FFT y los integradores son código propio |
+| **Dependencias** | Ninguna externa para leer: KaTeX está en `assets/katex`. El laboratorio de Python descarga Pyodide desde jsDelivr, sólo al ejecutar el primer programa. Las fuentes (STIX Two Text e IBM Plex Sans, licencia SIL OFL) están en `assets/fonts`. El 3D, la FFT y los integradores son código propio |
+| **Sin conexión** | Las páginas quedan guardadas tras la primera visita; el laboratorio, con un botón de la portada (`sw.js`) |
 | **Funciona en** | Computador y celular, modo claro y oscuro |
 
 ---
@@ -373,7 +374,7 @@ python3 -m http.server 8000
 # abre http://localhost:8000
 ```
 
-No hay nada que instalar ni compilar para ver el sitio. Hace falta internet sólo para KaTeX.
+No hay nada que instalar ni compilar para ver el sitio. Tampoco hace falta internet, salvo para Python en el laboratorio.
 
 Para modificar el laboratorio:
 

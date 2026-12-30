@@ -23,8 +23,7 @@ CORRER = """()=>axe.run(document,{resultTypes:['violations']}).then(r=>r.violati
 
 def servir(route):
     url = route.request.url.split('#')[0].split('?')[0]
-    cdn = re.match(r'https://cdn\.jsdelivr\.net/npm/katex@[\d.]+/(.*)', url)
-    f = RAIZ / 'lab-src/node_modules/katex' / cdn[1] if cdn else RAIZ / (url[len(BASE):] or 'index.html') if url.startswith(BASE) else None
+    f = RAIZ / (url[len(BASE):] or 'index.html') if url.startswith(BASE) else None
     if not f: return route.abort()
     if not f.is_file(): return route.fulfill(status=404, body='no')
     tipo = 'text/javascript' if f.suffix in ('.js', '.mjs') else mimetypes.guess_type(str(f))[0] or 'application/octet-stream'

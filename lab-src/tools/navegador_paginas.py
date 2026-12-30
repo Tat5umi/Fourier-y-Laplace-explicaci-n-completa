@@ -1,7 +1,7 @@
 """Revisa las páginas del sitio y la portada del laboratorio en Chromium headless: errores, fórmulas
 sin componer, decimales con punto, fuentes no cargadas, peticiones a otros servidores y desborde horizontal.
 
-No levanta servidor: responde desde el repo, y KaTeX desde node_modules.
+No levanta servidor: responde desde el repo.
 Uso: python3 tools/navegador_paginas.py [carpeta_de_capturas]   (con carpeta, guarda además los PDF de impresión)
 """
 import mimetypes, pathlib, re, sys
@@ -16,9 +16,7 @@ fuera = set()
 
 def servir(route):
     url = route.request.url.split('#')[0].split('?')[0]
-    cdn = re.match(r'https://cdn\.jsdelivr\.net/npm/katex@[\d.]+/(.*)', url)
-    if cdn: f = RAIZ / 'lab-src/node_modules/katex' / cdn[1]
-    elif url.startswith(BASE): f = RAIZ / (url[len(BASE):] or 'index.html')
+    if url.startswith(BASE): f = RAIZ / (url[len(BASE):] or 'index.html')
     else: fuera.add(url); return route.abort()
     if f.is_dir(): f = f / 'index.html'
     if not f.is_file(): return route.fulfill(status=404, body='no')

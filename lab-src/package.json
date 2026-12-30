@@ -11,7 +11,8 @@
     "typecheck": "tsc --noEmit",
     "bibliografia": "vitest run -c tools/bibliografia/vitest.config.ts",
     "blueprint": "vitest run -c ../tools/blueprint/vitest.config.ts",
-    "fuentes": "node tools/fuentes.mjs"
+    "fuentes": "node tools/fuentes.mjs",
+    "katex": "node tools/katex.mjs"
   },
   "dependencies": {
     "idb": "^8.0.4",

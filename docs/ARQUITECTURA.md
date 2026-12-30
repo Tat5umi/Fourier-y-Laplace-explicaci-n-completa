@@ -4,7 +4,7 @@
 
 | Parte | Carpeta | Tecnología | Para qué |
 |---|---|---|---|
-| Sitio explicativo | raíz (`*.html`, `assets/`) | HTML estático, canvas propio, KaTeX por CDN | Leer: teoría, animaciones, ejercicios, bibliografía |
+| Sitio explicativo | raíz (`*.html`, `assets/`) | HTML estático, canvas propio, KaTeX en `assets/katex` | Leer: teoría, animaciones, ejercicios, bibliografía |
 | Laboratorio | fuente en `lab-src/`, compilado en `lab/` | Vite + React + TypeScript | Experimentar: funciones arbitrarias, error medido, verificación, cuaderno |
 
 Las dos partes se publican juntas en GitHub Pages desde `main`. No hay servidor: todo el cálculo ocurre en el navegador. `lab/` se versiona ya compilado, así que Pages no necesita ningún paso de compilación.
@@ -117,3 +117,7 @@ En el laboratorio, `Tex` y `Md` ponen la coma dentro de las fórmulas; en el tex
 **Impresión del laboratorio.** `src/ui/impresion.ts` recompone la página en `beforeprint` (tema claro, ancho de una hoja, ejemplos y demostraciones abiertos) y la restaura en `afterprint`; los estilos están al final de `lab.css`.
 
 **Fuentes.** `npm run fuentes` (en `lab-src`) copia a `assets/fonts` las de lectura, sin modificar y con su licencia, y escribe `assets/fuentes.css`. El laboratorio enlaza esa misma hoja (`../assets/fuentes.css`), así que con `npm run dev` se ven las de respaldo.
+
+**KaTeX en las páginas.** `npm run katex` lo copia a `assets/katex` desde el paquete del laboratorio, con su licencia. Hay que repetirlo al subir de versión: lo exige `tipografia.test.ts`.
+
+**Sin conexión.** `sw.js` (en la raíz) sirve siempre lo publicado y recurre a la copia sólo si la red falla o tarda más de 5 s; así no hay versiones viejas ni aviso de actualización. Las páginas se guardan solas. El laboratorio (unos 10 MB), con el botón de la portada; la lista de sus archivos es `lab/archivos.json`, que escribe el build. Una página o un recurso nuevo de la raíz hay que añadirlo a `NUCLEO`: lo exige `sinconexion.test.ts`. La prueba completa, con el servidor apagado, es `python3 tools/sinconexion.py`.

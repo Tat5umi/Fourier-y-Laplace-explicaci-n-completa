@@ -5,10 +5,11 @@
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png"><link rel="manifest" href="assets/site.webmanifest">
 <title>Fourier y Laplace — explicación completa e interactiva</title>
 <meta name="description" content="Series de Fourier, transformada de Fourier y transformada de Laplace explicadas con animaciones 2D y 3D interactivas.">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.css">
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.js"></script>
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/contrib/auto-render.min.js"></script>
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<script defer src="assets/katex/katex.min.js"></script>
+<script defer src="assets/katex/auto-render.min.js"></script>
 <link rel="stylesheet" href="assets/fuentes.css"><link rel="stylesheet" href="assets/tokens.css"><link rel="stylesheet" href="assets/style.css"><script src="assets/common.js"></script>
+<script defer src="assets/sinconexion.js"></script>
 </head><body><main>
 
 <header class="cover">
@@ -97,6 +98,10 @@ $$\frac{\dd}{\dd t}e^{st}=s\,e^{st}.$$
 <li>Orden recomendado: Series → Fourier → Laplace → Z → Aplicaciones → Ejercicios.</li>
 <li>Al final de cada página hay una caja <b>📖 Dónde leerlo en tus libros</b> con el capítulo y la sección exactos de cada tema.</li>
 </ul>
+
+<h2 id="sin-conexion">6. Leer sin conexión</h2>
+<p>Las páginas de teoría quedan guardadas en este dispositivo tras la primera visita y se abren sin internet. El laboratorio pesa más, así que se guarda entero sólo si lo pides; si no, queda guardado lo que hayas usado. Cuando haya red verás siempre la versión publicada. Python necesita además unos 13 MB de otro servidor, que se guardan la primera vez que ejecutas un programa.</p>
+<div data-sin-conexion><button type="button" disabled>Guardar el laboratorio en este dispositivo</button> <span role="status"></span></div>
 
 <div class="pager" id="pager"></div>
 <footer>Hecho a mano con HTML, canvas y KaTeX. Los gráficos 3D usan un motor propio de unas cien líneas, sin librerías de dibujo.</footer>
