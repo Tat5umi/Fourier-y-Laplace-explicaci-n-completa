@@ -171,3 +171,15 @@ describe('Fase D · H2, H8, H13, H14', () => {
     expect(steps('dist-xT').some((s) => (s.uses ?? []).includes('cl-derivar') && /Leibniz/.test(s.justification))).toBe(true);
   });
 });
+
+import { readFileSync } from 'fs';
+describe('Fase E · H6: el laboratorio «Plano complejo» no presenta como demostrado lo que el currículo no contiene', () => {
+  it('el enunciado sobre la bilateral va precedido del aviso y dice «estrictamente propias»', () => {
+    const src = readFileSync(new URL('../src/labs/PlanoComplejo.tsx', import.meta.url), 'utf8');
+    const iAviso = src.indexOf('Sin demostración en el laboratorio'), iEnun = src.indexOf('Enunciado (causalidad y estabilidad');
+    expect(iAviso).toBeGreaterThan(0);
+    expect(iEnun).toBeGreaterThan(iAviso);
+    expect(src).not.toMatch(/<h3>Teorema \(causalidad y estabilidad/);
+    expect(src.slice(iEnun, iEnun + 200)).toMatch(/estrictamente propias/);
+  });
+});

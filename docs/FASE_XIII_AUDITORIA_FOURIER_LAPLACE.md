@@ -263,3 +263,19 @@ Cada fase terminará con los recuentos actualizados, los tests, la mutación, el
 - **H8.** Proposición `pl-convenciones` (en la unidad de Plancherel, porque usa Plancherel): $\mathcal F_\omega f(\omega)=\hat f(\omega/2\pi)$, convolución, inversa con $\frac1{2\pi}$, Plancherel con $2\pi$ y derivada con $i\omega$. La citan `lt-autofunciones`, `lt-ideal` y `br-formula`. `bromwich` declara `plancherel` como prerrequisito: el test de integridad lo exigió. Un test comprueba que todo resultado que escribe $e^{\pm i\omega t}$ y usa una unidad de Fourier cita el diccionario, y que esa comprobación no está vacía.
 - **H13.** `lp-delta`: «$h*\delta=h$» queda como notación, y lo demostrado es la versión con pulsos, $(h*p_\varepsilon)(t)\to h(t)$ para $h$ continua. Test numérico con error $\le\sup|h'|\,\varepsilon$.
 - **H14.** `dist-xT`: paso nuevo con las cotas de las derivadas de $\theta$ (derivación bajo la integral cerca de $0$ y Leibniz lejos).
+
+### Fase E · H6
+
+- «Plano complejo» lleva un aviso antes del enunciado sobre la transformada bilateral. Dice que ese material no está demostrado en el laboratorio y señala lo que sí lo está: la región de convergencia unilateral, la relación con Fourier y el criterio de los polos. El rótulo «Teorema» pasa a «Enunciado … sin demostración aquí», restringido a transformadas estrictamente propias. Se comprobó en el navegador (nivel teórico) y un test vigila el orden aviso-enunciado. No se amplió el temario con la bilateral, como pedía el encargo.
+
+### Cierre
+
+| | antes de la auditoría | después |
+|---|---|---|
+| resultados | 330 | 335 (5 nuevos: integral gaussiana, integral de Dirichlet, Dini en la recta, invariancia de $\mathcal S$, convenciones) |
+| con prueba completa | 317 | 322 |
+| con la cadena completa hasta los axiomas | 315 | 320 |
+| tests | 319 | 345, con mutación 11 de 11 y las 50 unidades recorridas en el navegador sin errores |
+| hallazgos abiertos | 17 | 0 |
+
+Quedan fuera, como se decidió: la teoría de la transformada bilateral (sólo el aviso) y la regla de la derivada en $L^2$ (la conclusión de Heisenberg lo dice). Tampoco se demuestra la invariancia de la integral de Lebesgue por escalado: la regla de dilatación la usa y se apoya en ella sin un teorema propio. No es un error, pero queda sin demostrar.
