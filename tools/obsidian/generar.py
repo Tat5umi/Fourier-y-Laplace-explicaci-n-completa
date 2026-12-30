@@ -15,7 +15,7 @@ Reglas que el script hace cumplir:
 - las fórmulas se escriben con las macros del sitio ya expandidas, para MathJax.
 
 Fuentes: tools/obsidian/curriculo.json (lo exporta exportar.export.ts, e incluye el catálogo de la bibliografía),
-bibliografia.bib (`npm run bibliografia`) y tools/obsidian/creditos.json (sólo dónde está cada PDF).
+bibliografia.bib (`npm run bibliografia`) y creditos.json (dónde está cada PDF; no va en el repo: vive en «90 Sistema/» de la bóveda).
 """
 import json, os, re, sys, unicodedata
 from collections import Counter, defaultdict
@@ -23,7 +23,10 @@ from urllib.parse import quote
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
 CUR = json.load(open(os.path.join(AQUI, 'curriculo.json'), encoding='utf8'))
-CRED = json.load(open(os.path.join(AQUI, 'creditos.json'), encoding='utf8'))
+# Los nombres y carpetas de los PDF son privados: creditos.json está en .gitignore. Sin él, las fichas salen sin enlace al PDF.
+_cred = os.path.join(AQUI, 'creditos.json')
+HAY_CREDITOS = os.path.exists(_cred)
+CRED = json.load(open(_cred, encoding='utf8')) if HAY_CREDITOS else {'_pdf': {}, '_carpeta': {}}
 RAIZ_CARPETA = 'Fourier y Laplace'
 # Carpeta personal del computador donde está la bóveda. No se guarda en el repo, que es público.
 CASA = os.environ.get('FL_CASA', '').rstrip('/')
@@ -317,7 +320,7 @@ pend = '''# Pendientes (de la auditoría de la fase 1)
 - [ ] Fuentes externas: separar «consultada» de «no comprobada»; DOI sólo si se verifican.
 - [x] Inventario de convenciones fórmula por fórmula en las páginas y el laboratorio.
 - [ ] Tipografía: tokens comunes, mínimo de 12 px, contraste AA, impresión.
-- [ ] Mover a una carpeta estable los 11 PDF que están en `Downloads/Books`; si se mueven, cambiar `_carpeta` en `creditos.json` y regenerar.
+- [ ] Mover a una carpeta estable los 11 PDF que están en `Downloads/Books`; si se mueven, cambiar `_carpeta` en `90 Sistema/creditos.json` y regenerar.
 '''
 poner(f'08 Pendientes/{nombre("Pendientes")}.md', nota({'tipo': 'pendientes', 'estado': 'abierto', 'tags': ['fl/pendiente']}, pend))
 

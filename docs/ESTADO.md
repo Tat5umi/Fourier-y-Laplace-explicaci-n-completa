@@ -24,7 +24,8 @@ Memoria compartida entre sesiones. Cada sesión la lee al empezar y la actualiza
 - `\dd` se define como `\mathop{}\!\mathrm{d}`: pone el espacio fino sólo donde hace falta. No se escribe `\,` delante.
 - Los colores y las familias se definen sólo en `assets/tokens.css`. Los dos cuerpos de texto (18 px en páginas, 17 px en el laboratorio) se mantienen a propósito: lectura larga frente a controles y tablas.
 - Los coeficientes de las series de Fourier no llevan marca de convención: su normalización está escrita en la propia fórmula.
-- Quedan para el autor: licencias, DOI en Zenodo, artículo en JOSE, piloto en EAFIT, modelo de cobro del tutor de nivel 1, el merge a `main`, y si `tools/obsidian/creditos.json` (nombres de los PDF y carpetas del computador) debe seguir en un repo público.
+- Quedan para el autor: licencias, DOI en Zenodo, artículo en JOSE, piloto en EAFIT, modelo de cobro del tutor de nivel 1, y el merge a `main`.
+- `creditos.json` (nombres y carpetas de los PDF del autor) no va en el repo, por decisión suya: vive en `90 Sistema/creditos.json` de la bóveda. No volver a subirlo ni copiar esos nombres a otros archivos.
 
 ## Lista de trabajo (en orden)
 

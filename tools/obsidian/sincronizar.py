@@ -13,6 +13,9 @@ sys.path.insert(0, AQUI)
 import generar
 REG = os.path.join(AQUI, 'sincronizado.json')
 if not generar.CASA: sys.exit('Falta FL_CASA (la carpeta personal del computador).')
+if not generar.HAY_CREDITOS:
+    sys.exit('Falta tools/obsidian/creditos.json. No está en el repo porque es privado: tráelo de la bóveda '
+             '(«Fourier y Laplace/90 Sistema/creditos.json»), déjalo en tools/obsidian/ y repite. No lo subas: está en .gitignore.')
 rotos, dup = generar.comprobar()
 if rotos or dup: sys.exit(f'Enlaces rotos: {rotos[:10]}; repetidos: {dup}')
 ahora = {r: hashlib.sha256(t.encode()).hexdigest()[:16] for r, t in sorted(generar.NOTAS.items())}
