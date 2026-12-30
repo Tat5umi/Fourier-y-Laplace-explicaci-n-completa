@@ -196,6 +196,7 @@ Clasificación del encargo: **crítico** (error matemático o resultado falso), 
 | H14 | bajo | `distribuciones.ts:63`, paso 1 | `dist-xT` | que $\theta\in\mathcal S$ se afirma con una frase | Escribir las cotas de las derivadas | — |
 | H15 | bajo | `laplace_prop.ts:60`, conclusión | `lp-valores` | «regla práctica: polos de $sF$ en $\operatorname{Re}s<0$» sin decir «para $F$ racional» | Añadir la condición | — |
 | H16 | bajo | `laplace_def.ts` | escalamiento | $\mathcal L[f(at)](s)=\frac1aF(s/a)$ no figura | Añadirlo a `ld-reglas` | — |
+| H17 | **alto** | `bromwich.ts:47` y `:55` | `br-residuos`, `br-heaviside` | concluyen «$f(t)=\sum\operatorname{Res}$» sin decir de qué $f$ se habla; la prueba usa las hipótesis de `br-formula`, que no aparecen | Enunciar las hipótesis sobre $f$ (y, en Heaviside, que esa $f$ existe y es única) | `le-bibo`, `le-segundo` |
 
 Riesgos que no son errores:
 
@@ -237,3 +238,15 @@ Cada fase terminará con los recuentos actualizados, los tests, la mutación, el
 - **H4.** `ld-semiplano`: la continuidad de $\varphi$ sale de la convergencia dominada y la «integración por partes», de Fubini en el triángulo $0\le u\le t\le T$. Ya no usa resultados de Riemann (test), y la identidad se comprueba con $g(u)=u^{-1/2}$, integrable pero sin primitiva de Riemann en $[0,T]$.
 - **H11.** `tf-inversion` cita `lp-riesz-fischer` para la subsucesión que converge c.t.p.
 - **H12.** `lt-ideal` calcula $h$ como transformada inversa en $L^2$ (`pl-unitario`), no con la inversión en $L^1$.
+
+**Nota.** H17 estaba en el borrador de trabajo de la auditoría, pero se omitió por error en la tabla del diagnóstico entregado. Se añadió al detectarlo, antes de la fase B, y se corrigió en ella.
+
+### Fase B · H5, H7, H9, H15, H16, H17 (enunciados de Laplace y estabilidad)
+
+- **H5.** `le-bibo` exige que $H$ sea racional **estrictamente** propia. Añade el caso de grados iguales: $H=c+H_0$ y $h=c\,\delta+h_0$, que es estable si y sólo si $h_0\in L^1$, aunque $h\notin L^1$. El término se unificó en la fórmula de Heaviside, en un ejercicio y en el laboratorio «Constructor»; en Nyquist, «propia» en sentido amplio es correcto y se mantuvo. El ejercicio de estabilidad tiene una opción nueva con grados iguales.
+- **H7.** El paso «no tiende a 0, luego no está en $L^1$» se sustituyó por el argumento correcto: si $h\in L^1$, la transformada está acotada por $\|h\|_1$ en $\operatorname{Re}s>0$ y coincide con $P/Q$ (teorema de identidad), lo que es incompatible con un polo de parte real $\ge0$.
+- **H9.** `ld-reglas` (c) sólo exige orden exponencial de $f$; la de $f'$ sólo da convergencia absoluta. `lp-valores` la invoca justificando que $f$ está acotada.
+- **H15.** La regla práctica del valor final dice «para $F$ racional».
+- **H16.** Regla de escala $\mathcal L[f(at)](s)=\frac1aF(s/a)$ en `ld-reglas` (d).
+- **H17.** `br-residuos` y `br-heaviside` enuncian las hipótesis sobre $f$.
+- Tests: comprobación de texto de cada cambio; el sistema $H=\frac{s+2}{s+1}$ con una entrada acotada adversaria da salida acotada por $|c|+\|h_0\|_1=2$; comprobación numérica de la regla de escala.

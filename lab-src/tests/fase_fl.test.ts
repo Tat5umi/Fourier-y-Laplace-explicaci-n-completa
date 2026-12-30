@@ -51,3 +51,44 @@ describe('Fase A · H11, H12: citas que cubren el paso', () => {
     expect(allUses('lt-ideal')).toContain('pl-unitario');
   });
 });
+
+describe('Fase B · H5, H7, H9, H15, H16, H17: enunciados de Laplace y estabilidad', () => {
+  it('H5: le-bibo exige «estrictamente propia» y trata aparte los grados iguales', () => {
+    const t = T.get('le-bibo')!;
+    expect(t.statement).toMatch(/estrictamente/);
+    expect(t.statement).toMatch(/c\\,\\delta\+h_0/);
+  });
+  it('H5: con grados iguales, h = δ + e^{−t} no es una función de L¹ pero el sistema es estable (|y| ≤ (|c| + ‖h₀‖₁)‖u‖∞)', () => {
+    // H = (s+2)/(s+1) = 1 + 1/(s+1); entrada acotada adversaria u = sgn(sen 3t)
+    const dt = 1e-3, N = 20000, u = (t: number) => Math.sign(Math.sin(3 * t));
+    let conv = 0, maxY = 0;
+    for (let n = 1; n <= N; n++) { const t = n * dt; conv = conv * Math.exp(-dt) + u(t) * dt; maxY = Math.max(maxY, Math.abs(u(t) + conv)); }
+    expect(maxY).toBeLessThanOrEqual(2 + 1e-2);   // |c| + ‖e^{−t}‖₁ = 2
+  });
+  it('H7: el paso que concluía h ∉ L¹ porque «no tiende a 0» se sustituyó por la cota ‖h‖₁ de la transformada', () => {
+    const ss = steps('le-bibo');
+    expect(ss.some((s) => /no tiende a \$0\$ y \$h\\notin L\^1\$/.test(s.claim))).toBe(false);
+    expect(ss.some((s) => (s.uses ?? []).includes('la-ceros'))).toBe(true);
+  });
+  it('H9: ld-reglas (c) ya no exige que f′ sea de orden exponencial (lp-valores la invoca con f′ ∈ L¹)', () => {
+    expect(T.get('ld-reglas')!.statement).not.toMatch(/ambas de orden exponencial/);
+  });
+  it('H16: regla de escala L[f(at)](s) = F(s/a)/a, comprobada con f = e^{−t}cos t', () => {
+    const F = (s: number) => (s + 1) / ((s + 1) ** 2 + 1);
+    for (const a of [0.5, 2, 3]) for (const s of [0.4, 1.7]) {
+      // L[e^{−at}cos(at)](s) = (s+a)/((s+a)²+a²)
+      expect(F(s / a) / a).toBeCloseTo((s + a) / ((s + a) ** 2 + a * a), 12);
+    }
+  });
+  it('H15: la regla práctica del valor final dice «para F racional»', () => {
+    expect(T.get('lp-valores')!.proof!.conclusion).toMatch(/para \$F\$ racional/);
+  });
+  it('H17: br-residuos y br-heaviside dicen de qué f hablan', () => {
+    expect(T.get('br-residuos')!.statement).toMatch(/^Sea \$f\$ continua/);
+    expect(T.get('br-heaviside')!.statement).toMatch(/es la transformada de una \$f\$/);
+  });
+  it('el término «racional propia» sólo queda donde significa grado ≤ (Nyquist)', () => {
+    const hits = [...T.values()].filter((t) => /racional propia/.test(t.statement + JSON.stringify(t.hypotheses))).map((t) => t.id);
+    expect(hits.every((id) => id.startsWith('ar-'))).toBe(true);
+  });
+});

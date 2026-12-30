@@ -348,7 +348,7 @@ function LaplaceTheory() {
       <h3>Abscisa de convergencia</h3>
       <Md>{'El conjunto donde la integral converge es un semiplano $\\mathrm{Re}\\,s>\\sigma_c$ (posiblemente sin borde, o todo $\\mathbb C$). **Numéricamente no se puede determinar $\\sigma_c$**: el laboratorio lo estima ajustando la envolvente de $\\log|f|$ en un intervalo finito, lo cual puede fallar si el crecimiento cambia después.'}</Md>
       <h3>Unicidad e inversión</h3>
-      <Md>{'**Teorema (Lerch):** si $f,g$ son continuas a trozos, de orden exponencial y $F=G$ en un semiplano, entonces $f=g$ salvo en sus discontinuidades. **Fórmula de Bromwich:** $f(t)=\\frac{1}{2\\pi i}\\int_{\\gamma-i\\infty}^{\\gamma+i\\infty}F(s)e^{st}ds$ con $\\gamma>\\sigma_c$, en los puntos de continuidad (con regularidad adicional). Si $F$ es racional propia, cerrando el contorno a la izquierda (lema de Jordan), $f(t)=\\sum\\mathrm{Res}(F(s)e^{st},p_k)$.'}</Md>
+      <Md>{'**Teorema (Lerch):** si $f,g$ son continuas a trozos, de orden exponencial y $F=G$ en un semiplano, entonces $f=g$ salvo en sus discontinuidades. **Fórmula de Bromwich:** $f(t)=\\frac{1}{2\\pi i}\\int_{\\gamma-i\\infty}^{\\gamma+i\\infty}F(s)e^{st}ds$ con $\\gamma>\\sigma_c$, en los puntos de continuidad (con regularidad adicional). Si $F$ es racional estrictamente propia, cerrando el contorno a la izquierda (lema de Jordan), $f(t)=\\sum\\mathrm{Res}(F(s)e^{st},p_k)$.'}</Md>
       <h3>Bibliografía</h3>
       <Refs items={[REF.SCH_1, REF.SCH_2, REF.SCH_4, REF.BD_6, REF.APO_16, REF.BC_6, REF.OW_9]} />
     </div>
