@@ -90,13 +90,13 @@ $2\sin\frac x2\sin\left((k+\frac12)x\right)=\cos kx-\cos(k+1)x$, que telescopa: 
 <p class="note"><b>Para practicar más:</b> Boyce y DiPrima, problemas de §10.2–10.4; Strauss, §5.1–5.5; Stein y Shakarchi, ejercicios del cap. 2–3; Apostol, <i>Análisis matemático</i>, ejercicios 11.1–11.25; Marsden y Hoffman, ejercicios del cap. 10.</p>
 <h2 id="fourier">2. Transformada de Fourier</h2>
 
-<div class="box ej"><span class="lbl">2.1 ★ Una transformada directa</span>
+<div class="box ej" data-conv="angular"><span class="lbl">2.1 ★ Una transformada directa</span>
 Calcula $\Fou\{e^{-a|t|}\}$ para $a&gt;0$.
 <details><summary>Solución</summary><div>
 $$\int_{-\infty}^0e^{(a-i\omega)t}\dd t+\int_0^\infty e^{-(a+i\omega)t}\dd t=\frac{1}{a-i\omega}+\frac{1}{a+i\omega}=\frac{2a}{a^2+\omega^2}.$$
 </div></details></div>
 
-<div class="box ej"><span class="lbl">2.2 ★★ Modulación</span>
+<div class="box ej" data-conv="angular"><span class="lbl">2.2 ★★ Modulación</span>
 Usando que $\Fou\{e^{-t^2/2}\}=\sqrt{2\pi}e^{-\omega^2/2}$, calcula $\Fou\{e^{-t^2/2}\cos5t\}$ y dibuja el resultado.
 <details><summary>Solución</summary><div>
 $\cos5t=\frac12(e^{5it}+e^{-5it})$ y la modulación desplaza la transformada:
@@ -104,7 +104,7 @@ $$\Fou\{e^{-t^2/2}\cos5t\}=\frac{\sqrt{2\pi}}{2}\left(e^{-(\omega-5)^2/2}+e^{-(\
 Son dos campanas centradas en $\pm5$. Así funciona la radio AM: la señal se "sube" a la frecuencia de la portadora.
 </div></details></div>
 
-<div class="box ej"><span class="lbl">2.3 ★★ Una integral con Plancherel</span>
+<div class="box ej" data-conv="angular"><span class="lbl">2.3 ★★ Una integral con Plancherel</span>
 Calcula $\displaystyle\int_{-\infty}^{\infty}\frac{\sin^2\omega}{\omega^2}\dd\omega$ sin hacer la integral directamente.
 <details><summary>Pista</summary><div>¿Qué función tiene transformada $\frac{2\sin\omega}{\omega}$?</div></details>
 <details><summary>Solución</summary><div>
@@ -112,7 +112,7 @@ Para $f=\rect$ en $|t|&lt;1$, $\hat f=\frac{2\sin\omega}{\omega}$. Por Planchere
 $$2=\frac{1}{2\pi}\int\frac{4\sin^2\omega}{\omega^2}\dd\omega\implies\int_{-\infty}^\infty\frac{\sin^2\omega}{\omega^2}\dd\omega=\pi .$$
 </div></details></div>
 
-<div class="box ej"><span class="lbl">2.4 ★★★ Resolver una EDO en todo $\R$</span>
+<div class="box ej" data-conv="angular"><span class="lbl">2.4 ★★★ Resolver una EDO en todo $\R$</span>
 Encuentra la solución acotada de $y-y''=f(t)$ en $\R$, con $f\in L^1$, como una convolución.
 <details><summary>Solución</summary><div>
 Transformando: $(1+\omega^2)\hat y=\hat f$, así que $\hat y=\frac{\hat f}{1+\omega^2}$. Por el ejercicio 2.1 con $a=1$, $\frac{1}{1+\omega^2}=\Fou\{\tfrac12e^{-|t|}\}$. Por el teorema de convolución:
@@ -127,7 +127,7 @@ $f_s=60&lt;2\cdot50$, así que hay aliasing: $|50-60|=10$ Hz. Puedes comprobarlo
 </div></details></div>
 
 
-<div class="box ej"><span class="lbl">2.6 ★ Gaussiana con cualquier ancho</span>
+<div class="box ej" data-conv="angular"><span class="lbl">2.6 ★ Gaussiana con cualquier ancho</span>
 Usando $\Fou\{e^{-t^2/2}\}=\sqrt{2\pi}e^{-\omega^2/2}$ y la propiedad de escala, calcula $\Fou\{e^{-at^2}\}$ para $a&gt;0$.
 <details><summary>Solución</summary><div>
 $e^{-at^2}=g(\sqrt{2a}\,t)$ con $g(t)=e^{-t^2/2}$. Con $f(ct)\leftrightarrow\frac1{|c|}\hat f(\omega/c)$:
@@ -135,14 +135,14 @@ $$\Fou\{e^{-at^2}\}=\frac{\sqrt{2\pi}}{\sqrt{2a}}e^{-\omega^2/(4a)}=\sqrt{\frac\
 Mientras más grande $a$ (gaussiana más angosta), más ancha la transformada.
 </div></details></div>
 
-<div class="box ej"><span class="lbl">2.7 ★★ Multiplicar por $t$</span>
+<div class="box ej" data-conv="angular"><span class="lbl">2.7 ★★ Multiplicar por $t$</span>
 Calcula $\Fou\{t\,e^{-t^2/2}\}$ de dos formas: con la regla $tf\leftrightarrow i\hat f'$ y con la regla de la derivada.
 <details><summary>Solución</summary><div>
 (1) $i\frac{d}{d\omega}\big(\sqrt{2\pi}e^{-\omega^2/2}\big)=-i\omega\sqrt{2\pi}e^{-\omega^2/2}$.<br>
 (2) $te^{-t^2/2}=-\frac{d}{dt}e^{-t^2/2}$, así que su transformada es $-i\omega\cdot\sqrt{2\pi}e^{-\omega^2/2}$. Coinciden ✓.
 </div></details></div>
 
-<div class="box ej"><span class="lbl">2.8 ★★★ Una suma con Poisson</span>
+<div class="box ej" data-conv="angular"><span class="lbl">2.8 ★★★ Una suma con Poisson</span>
 Usa la fórmula de sumación de Poisson y $\Fou\left\{\frac{1}{1+t^2}\right\}=\pi e^{-|\omega|}$ para probar que $\displaystyle\sum_{n\in\Z}\frac{1}{1+n^2}=\pi\coth\pi$.
 <details><summary>Solución</summary><div>
 $\sum_nf(n)=\sum_k\hat f(2\pi k)=\pi\sum_ke^{-2\pi|k|}=\pi\left(1+\frac{2e^{-2\pi}}{1-e^{-2\pi}}\right)=\pi\frac{1+e^{-2\pi}}{1-e^{-2\pi}}=\pi\coth\pi\approx3.1533$. Ver Stein y Shakarchi, cap. 5 §3, y Apostol, <i>Análisis matemático</i>, §11.22.
@@ -154,13 +154,13 @@ El oído humano percibe hasta unos $20$ kHz. ¿Qué frecuencia de muestreo míni
 Hace falta $f_s&gt;40$ kHz. Con $f_s=44.1$ kHz, un tono de $30$ kHz está por encima de $f_s/2=22.05$ kHz y aparece como alias en $|30-44.1|=14.1$ kHz, perfectamente audible. Por eso los conversores tienen un filtro pasa-bajas (antialiasing) antes de muestrear.
 </div></details></div>
 
-<div class="box ej"><span class="lbl">2.10 ★★ La DFT de un coseno</span>
+<div class="box ej" data-conv="dft"><span class="lbl">2.10 ★★ La DFT de un coseno</span>
 Calcula la DFT de $x_n=\cos\frac{2\pi mn}{N}$, $n=0,\dots,N-1$, con $0&lt;m&lt;N/2$ entero.
 <details><summary>Solución</summary><div>
 $x_n=\frac12\left(e^{2\pi imn/N}+e^{-2\pi imn/N}\right)$. Por ortogonalidad, $\sum_ne^{2\pi i(m-k)n/N}=N$ si $k\equiv m$ y $0$ si no. Entonces $X_k=\frac N2$ para $k=m$ y $k=N-m$, y $0$ en los demás. El pico "espejo" en $N-m$ es la frecuencia negativa $-m$.
 </div></details></div>
 
-<div class="box ej"><span class="lbl">2.11 ★ Dos pulsos convolucionados</span>
+<div class="box ej" data-conv="angular"><span class="lbl">2.11 ★ Dos pulsos convolucionados</span>
 Calcula $u*u$ con $u=\mathbf 1_{[0,1]}$ y verifica el resultado con la transformada.
 <details><summary>Solución</summary><div>
 $(u*u)(t)=\int\mathbf 1_{[0,1]}(\tau)\mathbf 1_{[0,1]}(t-\tau)\dd\tau$ es la longitud de $[0,1]\cap[t-1,t]$: vale $t$ en $[0,1]$, $2-t$ en $[1,2]$ y $0$ fuera. Un triángulo. En frecuencia, $\hat u=\frac{1-e^{-i\omega}}{i\omega}$ y $\hat u^2$ es la transformada del triángulo (con su desplazamiento). Es lo que muestra el <a href="fourier.html#convolucion">laboratorio de convolución</a> con $g$ rectangular.

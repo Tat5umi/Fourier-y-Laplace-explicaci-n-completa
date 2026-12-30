@@ -95,3 +95,12 @@ El contenido matemático de las unidades es **dato tipado** (`curriculum/types.t
 No se añadió ninguna dependencia nueva.
 
 El progreso se guarda en una base IndexedDB aparte (`aprendizaje-fourier-laplace`), y el dominio se calcula a partir de los intentos (`curriculum/check.ts`).
+
+## Marcas de convención de Fourier (páginas)
+
+Todo bloque con una transformada (`\hat`, `\widehat`, `\Fou`) lleva `data-conv`, y `assets/common.js` le añade la etiqueta:
+
+- `angular`: $\int f e^{-i\omega t}dt$, la del sitio. `ordinaria`: $\int f e^{-2\pi i\xi t}dt$. `dft`: suma con $1/N$ en la inversa.
+- `ambas`: la fórmula vale igual en las dos convenciones; queda inventariada, sin etiqueta.
+
+Los coeficientes de las series no se marcan, porque llevan su normalización escrita. `lab-src/tests/convenciones.test.ts` falla si aparece una transformada sin marca.

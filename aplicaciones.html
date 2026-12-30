@@ -65,10 +65,10 @@ $$u(x,y,t)=\sum_{m,n\ge1}a_{mn}\sin(m\pi x)\sin(n\pi y)\cos(\omega_{mn}t),\qquad
 </div>
 
 <h2 id="calor">4. Calor en la recta y Black–Scholes</h2>
-<p>Para $u_t=\kappa u_{xx}$ en todo $\R$, transformando en $x$ cada frecuencia se vuelve una EDO: $\hat u_t=-\kappa\omega^2\hat u$, así que $\hat u(\omega,t)=\hat f(\omega)e^{-\kappa\omega^2t}$. Invirtiendo (el producto se vuelve convolución):</p>
+<p data-conv="angular">Para $u_t=\kappa u_{xx}$ en todo $\R$, transformando en $x$ cada frecuencia se vuelve una EDO: $\hat u_t=-\kappa\omega^2\hat u$, así que $\hat u(\omega,t)=\hat f(\omega)e^{-\kappa\omega^2t}$. Invirtiendo (el producto se vuelve convolución):</p>
 $$u(x,t)=\big(f*G_t\big)(x),\qquad G_t(x)=\frac{1}{\sqrt{4\pi\kappa t}}e^{-x^2/4\kappa t}.$$
 <p>El calor <b>promedia con una campana gaussiana</b> que se ensancha como $\sqrt t$. La ecuación de Black–Scholes para el precio de una opción se reduce a esta misma ecuación con un cambio de variables ($x=\ln S$ más ajustes de tasa), y por eso su solución contiene la función de distribución normal.</p>
-<div class="lab"><span class="lbl">Laboratorio 2D animado</span>
+<div class="lab" data-conv="angular"><span class="lbl">Laboratorio 2D animado</span>
   <div class="grid2"><canvas id="hx" class="plot"></canvas><canvas id="hw" class="plot"></canvas></div>
   <div class="controls"><label>Perfil inicial <select id="hf"><option value="rect">Barra caliente</option><option value="two">Dos fuentes</option><option value="spike">Muy concentrado</option></select></label><button id="hplay"></button></div>
   <div class="legend"><span style="--k:var(--c2)">$u(x,t)$</span><span style="--k:var(--axis)">$f(x)$</span><span style="--k:var(--c1)">$|\hat u(\omega,t)|=|\hat f(\omega)|e^{-\kappa\omega^2t}$</span></div>
@@ -87,8 +87,8 @@ $$u(x,t)=\big(f*G_t\big)(x),\qquad G_t(x)=\frac{1}{\sqrt{4\pi\kappa t}}e^{-x^2/4
 </div>
 
 <h2 id="clt">6. Probabilidad: el teorema central del límite</h2>
-<p>La densidad de una suma de variables independientes es la <b>convolución</b> de sus densidades. En Fourier, la convolución es un producto: la función característica de $S_n=X_1+\dots+X_n$ es $\varphi_X(\omega)^n$. Normalizando y desarrollando $\varphi$ alrededor de $0$:</p>
-$$\varphi_{(S_n-n\mu)/\sigma\sqrt n}(\omega)=\left(1-\frac{\omega^2}{2n}+o\!\left(\tfrac1n\right)\right)^n\longrightarrow e^{-\omega^2/2},$$
+<p>La densidad de una suma de variables independientes es la <b>convolución</b> de sus densidades. En Fourier, la convolución es un producto: la función característica $\varphi_X(\omega)=\mathbb E\big[e^{i\omega X}\big]$ (la transformada de la densidad con el signo contrario en el exponente) de $S_n=X_1+\dots+X_n$, con las $X_j$ independientes y de la misma ley, es $\varphi_X(\omega)^n$. Normalizando y desarrollando $\varphi$ alrededor de $0$:</p>
+<div data-conv="angular">$$\varphi_{(S_n-n\mu)/\sigma\sqrt n}(\omega)=\left(1-\frac{\omega^2}{2n}+o\!\left(\tfrac1n\right)\right)^n\longrightarrow e^{-\omega^2/2},$$</div>
 <p>que es la función característica de la normal estándar. Esta es la demostración clásica del TCL (vía el teorema de continuidad de Lévy).</p>
 <div class="lab"><span class="lbl">Laboratorio 2D</span>
   <div class="grid2"><canvas id="cltD" class="plot"></canvas><canvas id="cltF" class="plot"></canvas></div>
@@ -101,7 +101,7 @@ $$\varphi_{(S_n-n\mu)/\sigma\sqrt n}(\omega)=\left(1-\frac{\omega^2}{2n}+o\!\lef
 </div>
 
 <h2 id="cuantica">7. Mecánica cuántica: el paquete de ondas</h2>
-<p>Para una partícula libre ($\hbar=m=1$), la ecuación de Schrödinger $i\psi_t=-\frac12\psi_{xx}$ en Fourier es $\hat\psi(k,t)=\hat\psi(k,0)e^{-ik^2t/2}$: <b>cada frecuencia sólo rota su fase</b>, a una velocidad que depende de $k$. Por eso el paquete avanza y a la vez se dispersa. Se resuelve exactamente con una FFT y una FFT inversa por cuadro.</p>
+<p data-conv="angular">Para una partícula libre ($\hbar=m=1$), la ecuación de Schrödinger $i\psi_t=-\frac12\psi_{xx}$ en Fourier es $\hat\psi(k,t)=\hat\psi(k,0)e^{-ik^2t/2}$: <b>cada frecuencia sólo rota su fase</b>, a una velocidad que depende de $k$. Por eso el paquete avanza y a la vez se dispersa. Se resuelve exactamente con una FFT y una FFT inversa por cuadro.</p>
 <div class="lab"><span class="lbl">Laboratorio 2D animado</span>
   <canvas id="qm" class="plot-lg"></canvas>
   <div class="controls">
@@ -148,9 +148,9 @@ $$V_R=RI,\qquad V_L=i\omega L\,I,\qquad V_C=\frac{I}{i\omega C},\qquad Z=R+i\lef
 
 <h2 id="am">10. Radio AM: modular es trasladar el espectro</h2>
 <p>Para transmitir una señal de audio $m(t)$ por radio se multiplica por una portadora de alta frecuencia:</p>
-$$s(t)=\big(1+\mu\,m(t)\big)\cos(2\pi f_ct)\quad\Longrightarrow\quad \hat s=\tfrac12\big[\hat M_1(f-f_c)+\hat M_1(f+f_c)\big],\quad M_1=1+\mu m .$$
+<div data-conv="ordinaria">$$s(t)=\big(1+\mu\,m(t)\big)\cos(2\pi f_ct)\quad\Longrightarrow\quad \hat s=\tfrac12\big[\hat M_1(f-f_c)+\hat M_1(f+f_c)\big],\quad M_1=1+\mu m .$$</div>
 <p>Por la propiedad de modulación, el espectro del audio se <b>copia</b> alrededor de $\pm f_c$. Cada emisora usa un $f_c$ distinto y sus espectros no se pisan (multiplexación por división de frecuencia). Para recuperar el audio se vuelve a multiplicar por la portadora y se filtran las altas frecuencias.</p>
-<div class="lab"><span class="lbl">Laboratorio 2D</span>
+<div class="lab" data-conv="ordinaria"><span class="lbl">Laboratorio 2D</span>
   <canvas id="amT" class="plot"></canvas><canvas id="amF" class="plot-sm"></canvas>
   <div class="controls">
     <label>Portadora $f_c$ (Hz) <input type="range" id="afc" min="20" max="90" step="1" value="45"><output></output></label>
@@ -161,7 +161,7 @@ $$s(t)=\big(1+\mu\,m(t)\big)\cos(2\pi f_ct)\quad\Longrightarrow\quad \hat s=\tfr
 </div>
 
 <h2 id="radar">11. Radar y sonar: encontrar un eco con correlación</h2>
-<p>Un radar emite un pulso $p(t)$ y recibe un eco débil, retrasado y con ruido: $r(t)=a\,p(t-d)+\text{ruido}$. Para encontrar $d$ se calcula la <b>correlación cruzada</b> $c(\tau)=\int r(t)\,p(t-\tau)\dd t$, que tiene un pico en $\tau=d$. En frecuencia es un producto, $\hat c=\hat r\,\overline{\hat p}$, así que se calcula con dos FFT y una FFT inversa. Es el <b>filtro acoplado</b>: la mejor forma de detectar una señal conocida en ruido blanco.</p>
+<p data-conv="ambas">Un radar emite un pulso $p(t)$ y recibe un eco débil, retrasado y con ruido: $r(t)=a\,p(t-d)+\text{ruido}$. Para encontrar $d$ se calcula la <b>correlación cruzada</b> $c(\tau)=\int r(t)\,p(t-\tau)\dd t$, que tiene un pico en $\tau=d$. En frecuencia es un producto, $\hat c=\hat r\,\overline{\hat p}$, así que se calcula con dos FFT y una FFT inversa. Es el <b>filtro acoplado</b>: la mejor forma de detectar una señal conocida en ruido blanco.</p>
 <div class="lab"><span class="lbl">Laboratorio 2D</span>
   <canvas id="rdR" class="plot"></canvas><canvas id="rdC" class="plot-sm"></canvas>
   <div class="controls">

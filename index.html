@@ -49,8 +49,8 @@ $$\frac{\dd}{\dd t}e^{st}=s\,e^{st}.$$
 <div class="tablewrap"><table>
 <tr><th>Herramienta</th><th>Señal</th><th>Se descompone en</th><th>Fórmula</th></tr>
 <tr><td><a href="series.html">Serie de Fourier</a></td><td>periódica, periodo $T$</td><td>frecuencias discretas $n\omega_0$</td><td>$c_n=\frac1T\int_0^T f(t)e^{-in\omega_0 t}\dd t$</td></tr>
-<tr><td><a href="fourier.html">Transformada de Fourier</a></td><td>en $\R$, integrable</td><td>todas las frecuencias $\omega\in\R$</td><td>$\hat f(\omega)=\int_{-\infty}^{\infty}f(t)e^{-i\omega t}\dd t$</td></tr>
-<tr><td><a href="fourier.html#dft">DFT / FFT</a></td><td>$N$ muestras</td><td>$N$ frecuencias</td><td>$X_k=\sum_{n=0}^{N-1}x_n e^{-2\pi i kn/N}$</td></tr>
+<tr><td><a href="fourier.html">Transformada de Fourier</a></td><td>en $\R$, integrable</td><td>todas las frecuencias $\omega\in\R$</td><td data-conv="angular">$\hat f(\omega)=\int_{-\infty}^{\infty}f(t)e^{-i\omega t}\dd t$</td></tr>
+<tr><td><a href="fourier.html#dft">DFT / FFT</a></td><td>$N$ muestras</td><td>$N$ frecuencias</td><td data-conv="dft">$X_k=\sum_{n=0}^{N-1}x_n e^{-2\pi i kn/N}$</td></tr>
 <tr><td><a href="laplace.html">Transformada de Laplace</a></td><td>en $[0,\infty)$, orden exponencial</td><td>exponenciales complejas $e^{st}$</td><td>$F(s)=\int_0^\infty f(t)e^{-st}\dd t$</td></tr>
 <tr><td><a href="transformada-z.html">Transformada Z</a></td><td>sucesión $x[n]$</td><td>potencias $z^n$</td><td>$X(z)=\sum_n x[n]z^{-n}$</td></tr>
 </table></div>
@@ -72,10 +72,10 @@ $$\frac{\dd}{\dd t}e^{st}=s\,e^{st}.$$
 
 <h2 id="relacion">3. Cómo se relacionan Fourier y Laplace</h2>
 <p>Si $f(t)=0$ para $t&lt;0$, la transformada de Laplace evaluada en $s=\sigma+i\omega$ es la transformada de Fourier de $f$ amortiguada:</p>
-$$F(\sigma+i\omega)=\int_0^\infty \big(f(t)e^{-\sigma t}\big)e^{-i\omega t}\dd t=\Fou\{f(t)e^{-\sigma t}\,u(t)\}(\omega).$$
+<div data-conv="angular">$$F(\sigma+i\omega)=\int_0^\infty \big(f(t)e^{-\sigma t}\big)e^{-i\omega t}\dd t=\Fou\{f(t)e^{-\sigma t}\,u(t)\}(\omega).$$</div>
 <ul>
 <li>El factor $e^{-\sigma t}$ <b>doma</b> funciones que crecen (como $e^{t}$ o $t^2$), que no tienen transformada de Fourier clásica.</li>
-<li>Si la recta $\sigma=0$ (el eje imaginario) está dentro de la región de convergencia, entonces $\hat f(\omega)=F(i\omega)$: <b>Fourier es Laplace restringida al eje imaginario.</b> Esto se ve en 3D en la <a href="laplace.html#superficie">superficie de Laplace</a>.</li>
+<li data-conv="angular">Si la recta $\sigma=0$ (el eje imaginario) está dentro de la región de convergencia, entonces $\hat f(\omega)=F(i\omega)$: <b>Fourier es Laplace restringida al eje imaginario.</b> Esto se ve en 3D en la <a href="laplace.html#superficie">superficie de Laplace</a>.</li>
 <li>Fourier es la herramienta natural para el <b>régimen permanente</b> y el análisis espectral; Laplace, para <b>transitorios</b> con condiciones iniciales y para la estabilidad.</li>
 </ul>
 

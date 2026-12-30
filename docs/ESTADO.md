@@ -3,7 +3,7 @@
 Memoria compartida entre sesiones. Cada sesión la lee al empezar y la actualiza en el mismo commit que su trabajo.
 
 **Rama:** `editorial/obsidian`. Sin merge a `main` hasta que el autor lo apruebe.
-**En curso:** 2026-12-30 07:29 (Bogotá), punto 7
+**En curso:** libre
 
 ## Reglas
 
@@ -21,7 +21,8 @@ Memoria compartida entre sesiones. Cada sesión la lee al empezar y la actualiza
 - Las «29 obras» del README son correctas: cuentan títulos, no fichas (24). Las cuenta el catálogo.
 - Un dato editorial no leído en el PDF lleva `checked: false` y sale como «sin verificar» en todas partes.
 - Una cita `texto` sólo vale con página dentro de `readPages` (`catalog.ts`). Ese campo se amplía después de leer, no para que pase la prueba.
-- Quedan para el autor: licencias, DOI en Zenodo, artículo en JOSE, piloto en EAFIT, modelo de cobro del tutor de nivel 1 y el merge a `main`.
+- Los coeficientes de las series de Fourier no llevan marca de convención: su normalización está escrita en la propia fórmula.
+- Quedan para el autor: licencias, DOI en Zenodo, artículo en JOSE, piloto en EAFIT, modelo de cobro del tutor de nivel 1 el merge a `main`, y si `tools/obsidian/creditos.json` (nombres de los PDF y carpetas del computador) debe seguir en un repo público.
 
 ## Lista de trabajo (en orden)
 
@@ -36,6 +37,8 @@ Detalle de los puntos 1 a 12 en `EDITORIAL_FASE1_AUDITORIA.md`; del 13 en adelan
 - [ ] 5. [PDF] Verificar los capítulos citados de Apostol, *Teoría analítica de los números*.
 - [ ] 6. [PDF] Convención de Fourier de Oppenheim, Brigham, Apostol, Körner, Marsden y la inversa de Strauss.
 - [ ] 7. Inventario y marca de convención fórmula por fórmula, enlazada con `pl-convenciones`.
+  - [x] 7a. Páginas: atributo `data-conv`, etiqueta con enlace a la tabla de `fourier.html` y prueba que impide transformadas sin marca.
+  - [ ] 7b. Laboratorio: la misma marca en definiciones y teoremas (campo en el currículo), con `pl-convenciones` enlazado de vuelta a `fourier.html#convenciones`, y las propiedades «convención» de las notas de Obsidian a partir de ese campo.
 - [ ] 8. «sen» y macros comunes en páginas y laboratorio; KaTeX en la misma versión.
 - [ ] 9. Tokens tipográficos compartidos; mínimo de 12 px; contraste AA en claro y oscuro, con test.
 - [ ] 10. Fuentes alojadas en el repo, comillas «», coma decimal y estilos de impresión.
@@ -55,4 +58,5 @@ Detalle de los puntos 1 a 12 en `EDITORIAL_FASE1_AUDITORIA.md`; del 13 en adelan
 - 2026-12-30 (07:22): punto 1, catálogo único con generador y 5 pruebas de coincidencia; 12 fichas de libro nuevas para la bóveda. Commit «Catálogo único de la bibliografía». 
 - 2026-12-30 (07:22): punto 2. Kreyszig retirado de la nota de convenciones; Oppenheim y Brigham quedan «sin verificar» (punto 6). Marsden, Schiff y el recuento ya salen del catálogo.
 - 2026-12-30 (07:22): punto 3. `readPages` y prueba de precisión. Las pp. 652–663 de Boyce y las de Marsden sí constaban como leídas (`docs/AUDITORIA.md`, `revisionXIV.ts`): la nota estaba desactualizada. Dos citas de Boyce bajan a «índice» y una se ajusta a 111–117. Sigue el punto 7 (4, 5 y 6 son [PDF]).
+- 2026-12-30 (07:29): punto 7a, marcas de convención en las 6 páginas con transformadas (commit «Marcas de convención de Fourier en las páginas»). También se definió la función característica en el TCL de `aplicaciones.html`. Sigue el 7b.
 - Pendiente en Obsidian: añadir 7 grupos `tag:#fl/…` a `.obsidian/graph.json`; Obsidian lo reescribe mientras está abierto.

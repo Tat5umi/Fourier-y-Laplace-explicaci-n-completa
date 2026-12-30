@@ -15,19 +15,19 @@
 <header class="hero">
   <div class="kicker">Parte 2 de 7</div>
   <h1>Transformada de Fourier</h1>
-  <p class="sub">Qué pasa con la serie de Fourier cuando el periodo tiende a infinito: las frecuencias dejan de ser discretas y el espectro se vuelve una función continua $\hat f(\omega)$.</p>
+  <p class="sub" data-conv="ambas">Qué pasa con la serie de Fourier cuando el periodo tiende a infinito: las frecuencias dejan de ser discretas y el espectro se vuelve una función continua $\hat f(\omega)$.</p>
 </header>
 <nav class="toc" id="toc"></nav>
 
 <h2 id="limite">1. De la serie a la transformada</h2>
 <p>Para una función de periodo $2L$, con $\omega_n=n\pi/L$ y $\Delta\omega=\pi/L$, la serie compleja se puede escribir como</p>
-$$f(t)=\sum_{n}\left[\frac{1}{2\pi}\int_{-L}^{L}f(\tau)e^{-i\omega_n\tau}\dd\tau\right]e^{i\omega_n t}\,\Delta\omega .$$
+<div data-conv="angular">$$f(t)=\sum_{n}\left[\frac{1}{2\pi}\int_{-L}^{L}f(\tau)e^{-i\omega_n\tau}\dd\tau\right]e^{i\omega_n t}\,\Delta\omega .$$</div>
 <p>Cuando $L\to\infty$, la suma se vuelve una integral de Riemann en $\omega$ y el corchete define la transformada. Este argumento es heurístico; la prueba rigurosa del teorema de inversión se hace aparte, pero muestra de dónde salen las fórmulas.</p>
-<div class="box def"><span class="lbl">Definición (convención de este sitio)</span>
+<div class="box def" data-conv="angular"><span class="lbl">Definición (convención de este sitio)</span>
 Para $f\in L^1(\R)$:
 $$\hat f(\omega)=\Fou\{f\}(\omega)=\int_{-\infty}^{\infty}f(t)\,e^{-i\omega t}\dd t,\qquad f(t)=\frac{1}{2\pi}\int_{-\infty}^{\infty}\hat f(\omega)\,e^{i\omega t}\dd\omega .$$
 </div>
-<div class="box warn"><span class="lbl">Cuidado con las convenciones</span>
+<div class="box warn" data-conv="ambas" id="convenciones"><span class="lbl">Cuidado con las convenciones</span>
 Cada libro pone el $2\pi$ en un sitio distinto. Antes de usar una tabla, verifica cuál usa:
 <div class="tablewrap"><table>
 <tr><th>Convención</th><th>Transformada</th><th>Inversa</th><th>Usada en</th></tr>
@@ -35,13 +35,13 @@ Cada libro pone el $2\pi$ en un sitio distinto. Antes de usar una tabla, verific
 <tr><td>Frecuencia ordinaria $\xi$ (Hz)</td><td>$\int f e^{-2\pi i\xi t}\dd t$</td><td>$\int \hat f e^{2\pi i\xi t}\dd\xi$</td><td>Stein y Shakarchi, Osgood, señales</td></tr>
 <tr><td>Simétrica</td><td>$\frac{1}{\sqrt{2\pi}}\int f e^{-i\omega t}\dd t$</td><td>$\frac{1}{\sqrt{2\pi}}\int \hat f e^{i\omega t}\dd\omega$</td><td>física cuántica</td></tr>
 </table></div>
-La relación es $\omega=2\pi\xi$. En la máquina de enrollar de abajo se usan Hz porque se lee más fácil.<br>
+La relación es $\omega=2\pi\xi$, y $\hat f_\omega(\omega)=\hat f_\xi\big(\tfrac{\omega}{2\pi}\big)$: el paso de una a otra está <a href="lab/index.html#/u/plancherel?ver=pl-convenciones">demostrado en el laboratorio</a>. Los bloques cuyas fórmulas dependen de la convención llevan una etiqueta que dice cuál usan. En la máquina de enrollar de abajo se usan Hz porque se lee más fácil.<br>
 <b>En tus libros:</b> Stein y Shakarchi y Osgood usan la frecuencia ordinaria con $e^{-2\pi i x\xi}$, que tiene la ventaja de que no aparece ningún $2\pi$ suelto en la inversa ni en Plancherel. Strauss (§12.3) usa la angular, como este sitio, pero la llama $k$. Osgood dedica la §3.8 a traducir fórmulas entre normalizaciones. Sin verificar todavía en el texto: Oppenheim y Willsky (angular, con $j$ en vez de $i$) y Brigham (ordinaria).
 </div>
 
 <h2 id="enrollar">2. La máquina de enrollar</h2>
-<p>Una forma de ver la definición: $f(t)e^{-2\pi i\xi t}$ <b>enrolla</b> la gráfica de $f$ alrededor del origen, dando $\xi$ vueltas por segundo. Luego la integral mide el <b>centro de masa</b> de la figura enrollada. Si $\xi$ coincide con una frecuencia presente en $f$, los "picos" de la señal caen siempre del mismo lado y el centro de masa se aleja del origen. Si no coincide, la figura queda balanceada y el centro de masa está cerca de $0$.</p>
-<div class="lab"><span class="lbl">Laboratorio 2D animado</span>
+<p data-conv="ordinaria">Una forma de ver la definición: $f(t)e^{-2\pi i\xi t}$ <b>enrolla</b> la gráfica de $f$ alrededor del origen, dando $\xi$ vueltas por segundo. Luego la integral mide el <b>centro de masa</b> de la figura enrollada. Si $\xi$ coincide con una frecuencia presente en $f$, los "picos" de la señal caen siempre del mismo lado y el centro de masa se aleja del origen. Si no coincide, la figura queda balanceada y el centro de masa está cerca de $0$.</p>
+<div class="lab" data-conv="ordinaria"><span class="lbl">Laboratorio 2D animado</span>
   <div class="grid2"><canvas id="wind" class="plot-lg"></canvas><div><canvas id="wsig" class="plot-sm" style="height:130px"></canvas><canvas id="wcm" class="plot-sm" style="height:170px"></canvas></div></div>
   <div class="controls">
     <label>Señal <select id="wfun"><option value="one">1 + cos(2π·3t)</option><option value="two">1 + 0.6 cos(2π·2t) + 0.4 cos(2π·5t)</option></select></label>
@@ -53,7 +53,7 @@ La relación es $\omega=2\pi\xi$. En la máquina de enrollar de abajo se usan Hz
 </div>
 
 <h2 id="pares">3. Pares de transformadas</h2>
-<div class="lab"><span class="lbl">Laboratorio 2D</span>
+<div class="lab" data-conv="angular"><span class="lbl">Laboratorio 2D</span>
   <div class="grid2"><canvas id="pt" class="plot"></canvas><canvas id="pw" class="plot"></canvas></div>
   <div class="controls">
     <label>$f(t)$ <select id="pfun">
@@ -63,7 +63,7 @@ La relación es $\omega=2\pi\xi$. En la máquina de enrollar de abajo se usan Hz
   <div class="legend"><span style="--k:var(--c3)">$f(t)$</span><span style="--k:var(--c1)">$\Real\hat f$</span><span style="--k:var(--c2)">$\Imag\hat f$</span><span style="--k:var(--axis)">$|\hat f|$</span></div>
   <div class="readout" id="pread"></div>
 </div>
-<div class="tablewrap"><table>
+<div class="tablewrap" data-conv="angular"><table>
 <tr><th>$f(t)$</th><th>$\hat f(\omega)$</th><th>Comentario</th></tr>
 <tr><td>$\rect(t/2a)$ (1 si $|t|&lt;a$)</td><td>$\dfrac{2\sin a\omega}{\omega}=2a\sinc(a\omega)$</td><td>salto ⇒ decaimiento $1/\omega$</td></tr>
 <tr><td>$e^{-t^2/2a^2}$</td><td>$a\sqrt{2\pi}\,e^{-a^2\omega^2/2}$</td><td>la gaussiana es (casi) su propia transformada</td></tr>
@@ -77,7 +77,7 @@ La relación es $\omega=2\pi\xi$. En la máquina de enrollar de abajo se usan Hz
 <p class="note">Aquí $\sinc x=\frac{\sin x}{x}$. Las últimas tres filas requieren la teoría de distribuciones (sección 7).</p>
 
 <h2 id="propiedades">4. Propiedades</h2>
-<div class="tablewrap"><table>
+<div class="tablewrap" data-conv="angular"><table>
 <tr><th>Propiedad</th><th>Tiempo</th><th>Frecuencia</th></tr>
 <tr><td>Linealidad</td><td>$\alpha f+\beta g$</td><td>$\alpha\hat f+\beta\hat g$</td></tr>
 <tr><td>Desplazamiento</td><td>$f(t-t_0)$</td><td>$e^{-i\omega t_0}\hat f(\omega)$</td></tr>
@@ -90,7 +90,7 @@ La relación es $\omega=2\pi\xi$. En la máquina de enrollar de abajo se usan Hz
 <tr><td>Dualidad</td><td>$\hat f(t)$</td><td>$2\pi f(-\omega)$</td></tr>
 <tr><td>Conjugación</td><td>$f$ real</td><td>$\hat f(-\omega)=\overline{\hat f(\omega)}$</td></tr>
 </table></div>
-<div class="box thm"><span class="lbl">Teoremas fundamentales</span>
+<div class="box thm" data-conv="angular"><span class="lbl">Teoremas fundamentales</span>
 <ul style="margin:4px 0">
 <li><b>Riemann–Lebesgue.</b> Si $f\in L^1$, entonces $\hat f$ es continua y $\hat f(\omega)\to0$ cuando $|\omega|\to\infty$.</li>
 <li><b>Inversión.</b> Si $f,\hat f\in L^1$, entonces $f(t)=\frac{1}{2\pi}\int\hat f(\omega)e^{i\omega t}\dd\omega$ en casi todo punto.</li>
@@ -98,8 +98,8 @@ La relación es $\omega=2\pi\xi$. En la máquina de enrollar de abajo se usan Hz
 </ul></div>
 
 <h3>El desplazamiento en 3D</h3>
-<p>Retrasar una señal no cambia $|\hat f|$, sólo la <b>fase</b>: multiplica por $e^{-i\omega t_0}$, que hace girar cada frecuencia un ángulo proporcional a $\omega$. Si se grafica $\hat f$ como curva en el espacio $(\omega,\Real,\Imag)$, la función sinc plana se <b>retuerce en una hélice</b>. La sombra en el suelo es $|\hat f|$, que no cambia.</p>
-<div class="lab"><span class="lbl">Laboratorio 3D animado</span>
+<p data-conv="angular">Retrasar una señal no cambia $|\hat f|$, sólo la <b>fase</b>: multiplica por $e^{-i\omega t_0}$, que hace girar cada frecuencia un ángulo proporcional a $\omega$. Si se grafica $\hat f$ como curva en el espacio $(\omega,\Real,\Imag)$, la función sinc plana se <b>retuerce en una hélice</b>. La sombra en el suelo es $|\hat f|$, que no cambia.</p>
+<div class="lab" data-conv="angular"><span class="lbl">Laboratorio 3D animado</span>
   <canvas id="shift3" class="v3d"></canvas>
   <div class="controls">
     <label>Retraso $t_0$ <input type="range" id="st0" min="-2" max="2" step="0.01" value="0.8"><output></output></label>
@@ -110,13 +110,13 @@ La relación es $\omega=2\pi\xi$. En la máquina de enrollar de abajo se usan Hz
 </div>
 
 <h2 id="incertidumbre">5. Principio de incertidumbre</h2>
-<p>En el laboratorio de pares se ve que <b>comprimir $f$ ensancha $\hat f$</b>. No es un accidente: es un teorema.</p>
-<div class="box thm"><span class="lbl">Desigualdad de Heisenberg–Weyl</span>
+<p data-conv="ambas">En el laboratorio de pares se ve que <b>comprimir $f$ ensancha $\hat f$</b>. No es un accidente: es un teorema.</p>
+<div class="box thm" data-conv="angular"><span class="lbl">Desigualdad de Heisenberg–Weyl</span>
 Si $f\in L^2(\R)$ con $\|f\|_2=1$, y se definen las dispersiones
 $$\sigma_t^2=\int (t-\bar t)^2|f(t)|^2\dd t,\qquad \sigma_\omega^2=\frac{1}{2\pi}\int(\omega-\bar\omega)^2|\hat f(\omega)|^2\dd\omega,$$
 entonces $$\sigma_t\,\sigma_\omega\ge\frac12,$$ con igualdad sólo para gaussianas (moduladas y trasladadas).
 </div>
-<details><summary>Idea de la demostración</summary><div>
+<details><summary>Idea de la demostración</summary><div data-conv="angular">
 Con $\bar t=\bar\omega=0$ y $f$ suave y de decaimiento rápido: integrando por partes, $1=\int|f|^2=-\int t\,(|f|^2)'\dd t=-2\Real\int t f\,\overline{f'}\dd t$. Por Cauchy–Schwarz, $1\le 2\left(\int t^2|f|^2\right)^{1/2}\left(\int|f'|^2\right)^{1/2}$. Por Plancherel y la regla de la derivada, $\int|f'|^2=\frac{1}{2\pi}\int\omega^2|\hat f|^2=\sigma_\omega^2$. Entonces $1\le2\sigma_t\sigma_\omega$. La igualdad en Cauchy–Schwarz exige $f'=-ct f$, cuya solución es una gaussiana. <span class="qed">∎</span>
 </div></details>
 <p>En mecánica cuántica, posición y momento son variables conjugadas de Fourier ($p=\hbar k$), y esta desigualdad es literalmente el principio de incertidumbre $\Delta x\,\Delta p\ge\hbar/2$.</p>
@@ -135,23 +135,23 @@ Se refleja $g$, se desliza una distancia $t$, se multiplica por $f$ y se integra
   </div>
   <div class="legend"><span style="--k:var(--c1)">$f(\tau)$ = pulso en $[0,1]$</span><span style="--k:var(--c2)">$g(t-\tau)$</span><span style="--k:var(--c4)">área = $(f*g)(t)$</span></div>
 </div>
-<div class="box thm"><span class="lbl">Teorema de convolución</span>
+<div class="box thm" data-conv="ambas"><span class="lbl">Teorema de convolución</span>
 $$\widehat{f*g}=\hat f\,\hat g .$$
 Una operación integral costosa en el tiempo se vuelve un producto punto a punto en frecuencia. Con la FFT, convolucionar $N$ datos cuesta $O(N\log N)$ en vez de $O(N^2)$.
 </div>
-<details><summary>Demostración</summary><div>
+<details><summary>Demostración</summary><div data-conv="angular">
 Por Fubini (válido si $f,g\in L^1$): $\widehat{f*g}(\omega)=\iint f(\tau)g(t-\tau)e^{-i\omega t}\dd\tau\dd t$. Con $u=t-\tau$: $=\int f(\tau)e^{-i\omega\tau}\dd\tau\int g(u)e^{-i\omega u}\dd u=\hat f(\omega)\hat g(\omega)$. <span class="qed">∎</span>
 </div></details>
-<p><b>Interpretación en sistemas.</b> Un sistema lineal e invariante en el tiempo queda determinado por su respuesta al impulso $h$: la salida es $y=h*x$. En frecuencia, $\hat y=\hat h\,\hat x$: el sistema simplemente <b>amplifica o atenúa cada frecuencia</b> por $\hat h(\omega)$, su respuesta en frecuencia.</p>
+<p data-conv="ambas"><b>Interpretación en sistemas.</b> Un sistema lineal e invariante en el tiempo queda determinado por su respuesta al impulso $h$: la salida es $y=h*x$. En frecuencia, $\hat y=\hat h\,\hat x$: el sistema simplemente <b>amplifica o atenúa cada frecuencia</b> por $\hat h(\omega)$, su respuesta en frecuencia.</p>
 
 <h2 id="distribuciones">7. La delta de Dirac y las distribuciones</h2>
 <p>Funciones como $1$, $\cos t$ o $u(t)$ no son integrables, así que la integral de Fourier no converge. La solución de Schwartz es definir la transformada <b>por dualidad</b>: para una distribución temperada $T$,</p>
-$$\langle\hat T,\varphi\rangle:=\langle T,\hat\varphi\rangle\quad\text{para toda función de prueba }\varphi\in\mathcal S(\R).$$
-<p>Con esto, $\hat\delta=1$, $\hat 1=2\pi\delta$, y la delta queda como el "impulso ideal" que contiene todas las frecuencias con la misma amplitud. El <b>peine de Dirac</b> $\sum_n\delta(t-nT)$ se transforma en otro peine, $\frac{2\pi}{T}\sum_k\delta\!\left(\omega-\frac{2\pi k}{T}\right)$, y de ahí sale el teorema de muestreo.</p>
+<div data-conv="ambas">$$\langle\hat T,\varphi\rangle:=\langle T,\hat\varphi\rangle\quad\text{para toda función de prueba }\varphi\in\mathcal S(\R).$$</div>
+<p data-conv="angular">Con esto, $\hat\delta=1$, $\hat 1=2\pi\delta$, y la delta queda como el "impulso ideal" que contiene todas las frecuencias con la misma amplitud. El <b>peine de Dirac</b> $\sum_n\delta(t-nT)$ se transforma en otro peine, $\frac{2\pi}{T}\sum_k\delta\!\left(\omega-\frac{2\pi k}{T}\right)$, y de ahí sale el teorema de muestreo.</p>
 
 <h3>La fórmula de sumación de Poisson</h3>
 <p>Una de las fórmulas más sorprendentes del análisis: si $f$ decae suficientemente rápido (por ejemplo, $f$ en la clase de Schwartz),</p>
-$$\sum_{n\in\Z}f(n)=\sum_{k\in\Z}\hat f(2\pi k).$$
+<div data-conv="angular">$$\sum_{n\in\Z}f(n)=\sum_{k\in\Z}\hat f(2\pi k).$$</div>
 <p>Sumar una función en los enteros es lo mismo que sumar su transformada en los múltiplos de $2\pi$. Es la versión "con funciones" del hecho de que la transformada de un peine es un peine. Aplicada a la gaussiana da la identidad de la función theta de Jacobi, $\vartheta(s)=s^{-1/2}\vartheta(1/s)$ con $\vartheta(s)=\sum_n e^{-\pi n^2 s}$, que Riemann usó para estudiar la función zeta. Ver Stein y Shakarchi, cap. 5 §3.</p>
 
 <h2 id="muestreo">8. Muestreo y aliasing</h2>
@@ -171,12 +171,12 @@ $$f(t)=\sum_{n\in\Z}f\!\left(\tfrac{n}{f_s}\right)\sinc\!\big(\pi(f_s t-n)\big).
 </div>
 
 <h2 id="dft">9. DFT y FFT</h2>
-<div class="box def"><span class="lbl">Transformada discreta de Fourier</span>
+<div class="box def" data-conv="dft"><span class="lbl">Transformada discreta de Fourier</span>
 Para $x_0,\dots,x_{N-1}$:
 $$X_k=\sum_{n=0}^{N-1}x_n\,e^{-2\pi i kn/N},\qquad x_n=\frac1N\sum_{k=0}^{N-1}X_k\,e^{2\pi i kn/N}.$$
 Es un cambio de base ortogonal en $\C^N$: la matriz $\frac{1}{\sqrt N}\big(e^{-2\pi ikn/N}\big)$ es unitaria.
 </div>
-<p>Calcularla directamente cuesta $N^2$ multiplicaciones. La <b>FFT</b> (Cooley–Tukey) separa índices pares e impares, $X_k=E_k+e^{-2\pi ik/N}O_k$, y repite de forma recursiva: $O(N\log_2N)$. Con $N=10^6$ son unas 20 millones de operaciones en vez de un billón.</p>
+<p data-conv="dft">Calcularla directamente cuesta $N^2$ multiplicaciones. La <b>FFT</b> (Cooley–Tukey) separa índices pares e impares, $X_k=E_k+e^{-2\pi ik/N}O_k$, y repite de forma recursiva: $O(N\log_2N)$. Con $N=10^6$ son unas 20 millones de operaciones en vez de un billón.</p>
 <div class="lab"><span class="lbl">Laboratorio: filtrar ruido con la FFT</span>
   <canvas id="ff1" class="plot"></canvas><canvas id="ff2" class="plot-sm"></canvas>
   <div class="controls">
@@ -189,8 +189,8 @@ Es un cambio de base ortogonal en $\C^N$: la matriz $\frac{1}{\sqrt N}\big(e^{-2
 </div>
 
 <h2 id="espectrograma">10. Tiempo y frecuencia a la vez: espectrograma 3D</h2>
-<p>$\hat f$ dice <i>qué</i> frecuencias hay, pero no <i>cuándo</i>. La <b>transformada de Fourier de tiempo corto</b> (STFT, Gabor 1946) aplica la FFT a ventanas sucesivas:</p>
-$$S(t,\omega)=\int f(\tau)\,w(\tau-t)\,e^{-i\omega\tau}\dd\tau .$$
+<p data-conv="ambas">$\hat f$ dice <i>qué</i> frecuencias hay, pero no <i>cuándo</i>. La <b>transformada de Fourier de tiempo corto</b> (STFT, Gabor 1946) aplica la FFT a ventanas sucesivas:</p>
+<div data-conv="angular">$$S(t,\omega)=\int f(\tau)\,w(\tau-t)\,e^{-i\omega\tau}\dd\tau .$$</div>
 <p class="note">La superficie muestra $20\log_{10}|S|$ normalizado (rango de 50 dB), sin suavizar: las aristas son las casillas reales de la FFT. Para mirar datos propios (CSV o audio) usa el <a href="lab/index.html#/senales">laboratorio de señales</a>.</p>
 <p>Por la incertidumbre, una ventana corta localiza bien en el tiempo pero mal en frecuencia, y al revés. Las <b>wavelets</b> resuelven parte de este dilema usando ventanas de ancho variable.</p>
 <div class="lab"><span class="lbl">Laboratorio 3D</span>
@@ -224,7 +224,7 @@ $$S(t,\omega)=\int f(\tau)\,w(\tau-t)\,e^{-i\omega\tau}\dd\tau .$$
 </table></div></div>
 
 <h2 id="resumen">11. Resumen</h2>
-<div class="tablewrap"><table>
+<div class="tablewrap" data-conv="angular"><table>
 <tr><th>Idea</th><th>En una línea</th></tr>
 <tr><td>Definición</td><td>$\hat f(\omega)=\int f e^{-i\omega t}$: correlación con cada oscilación pura.</td></tr>
 <tr><td>Inversión / Plancherel</td><td>Nada se pierde: $f$ se recupera y la energía se conserva.</td></tr>

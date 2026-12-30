@@ -17,6 +17,22 @@ const MACROS={"\\sinc":"\\operatorname{sinc}","\\Res":"\\operatorname{Res}","\\R
 window.renderMath=function(el){
   if(window.renderMathInElement) renderMathInElement(el||document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],macros:MACROS,throwOnError:false});
 };
+// Marca de convención de Fourier: cada bloque con una fórmula que depende de ella lleva data-conv (docs/ARQUITECTURA.md).
+const CONV={
+  angular:['frecuencia angular ω','Convención angular: transformada ∫ f(t) e^(−iωt) dt; el factor 1/2π va en la inversa y en Plancherel.'],
+  ordinaria:['frecuencia ordinaria (Hz)','Convención ordinaria: transformada ∫ f(t) e^(−2πiξt) dt; la inversa no lleva factor. ω = 2πξ.'],
+  dft:['DFT, 1/N en la inversa','Transformada discreta: suma de xₙ e^(−2πikn/N); el factor 1/N va en la inversa.'],
+  ambas:null // vale igual en las dos: queda inventariada, sin rótulo
+};
+function markConventions(){
+  document.querySelectorAll('[data-conv]').forEach(el=>{
+    const c=CONV[el.dataset.conv];if(!c)return;
+    const a=document.createElement('a');a.className='conv';a.href='fourier.html#convenciones';a.textContent=c[0];a.title=c[1];
+    a.setAttribute('aria-label','Convención de Fourier de este bloque: '+c[0]);
+    const lbl=el.querySelector(':scope>.lbl');
+    if(lbl)lbl.append(' ',a);else if(el.classList.contains('tablewrap'))el.prepend(a);else el.append(' ',a);
+  });
+}
 window.LOGO=function(id){return `<svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a5ea8"/><stop offset="1" stop-color="#14213d"/></linearGradient></defs><rect width="64" height="64" rx="14" fill="url(#${id})"/><path d="M5 41 C 13 23, 21 23, 29 36 S 45 50, 59 25" fill="none" stroke="#ff7a68" stroke-width="3.2" stroke-linecap="round"/><path d="M44.5 12.5 C 41 7.5, 35 9, 34.2 17 L 29.6 47 C 28.6 55, 22.5 56.5, 19 51.5" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/><circle cx="45" cy="14.8" r="3.3" fill="#fff"/><circle cx="19" cy="49.2" r="3.3" fill="#fff"/></svg>`;};
 document.addEventListener('DOMContentLoaded',()=>{
   const here=(location.pathname.split('/').pop()||'index.html');
@@ -38,6 +54,7 @@ document.addEventListener('DOMContentLoaded',()=>{
     if(i>0)s+=`<a href="${PAGES[i-1][0]}"><small>Anterior</small>${PAGES[i-1][1]}</a>`;else s+='<span></span>';
     if(i>=0&&i<PAGES.length-1)s+=`<a class="next" href="${PAGES[i+1][0]}"><small>Siguiente</small>${PAGES[i+1][1]}</a>`;
     pg.innerHTML=s;}
+  markConventions();
   renderMath(document.body);
   // botones "paso a paso"
   document.querySelectorAll('[data-steps]').forEach(box=>{
