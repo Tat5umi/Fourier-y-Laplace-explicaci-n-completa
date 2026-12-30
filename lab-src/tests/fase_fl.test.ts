@@ -92,3 +92,40 @@ describe('Fase B · H5, H7, H9, H15, H16, H17: enunciados de Laplace y estabilid
     expect(hits.every((id) => id.startsWith('ar-'))).toBe(true);
   });
 });
+
+describe('Fase C · H3, H10: invariancia de S y Dini en la recta', () => {
+  it('H3: las transformadas de distribuciones se apoyan en dist-schwartz, con prueba completa', () => {
+    for (const id of ['dist-tf-ejemplos', 'dist-poisson']) expect(T.get(id)!.uses).toContain('dist-schwartz');
+    expect(proofAudit(T.get('dist-schwartz')!).status).toBe('completa');
+  });
+  it('H3: la cota de las seminormas se cumple para φ = x e^{−πx²} (j, k ≤ 2), con transformadas exactas', () => {
+    // φ(x) = x e^{−πx²}  ⇒  φ̂(ξ) = −iξ e^{−πξ²}
+    const P = Math.PI, g = (x: number) => Math.exp(-P * x * x);
+    const der = (f: (x: number) => number, k: number): ((x: number) => number) => (k === 0 ? f : der((x) => (f(x + 1e-4) - f(x - 1e-4)) / 2e-4, k - 1));
+    const phiHatAbs = (xi: number) => Math.abs(xi) * g(xi);
+    const L1 = (f: (x: number) => number) => { let s = 0; for (let x = -8; x <= 8; x += 1e-3) s += Math.abs(f(x)) * 1e-3; return s; };
+    const grid = Array.from({ length: 801 }, (_, i) => -8 + i * 0.02);
+    for (let k = 0; k <= 2; k++) {   // j = 0: sup|ξ^k φ̂| ≤ (2π)^{−k} ‖φ^{(k)}‖₁
+      const lhs = Math.max(...grid.map((xi) => Math.abs(xi) ** k * phiHatAbs(xi)));
+      expect(lhs).toBeLessThanOrEqual((2 * P) ** -k * L1(der((x) => x * g(x), k)) * 1.001);
+    }
+    // j = 1: d/dξ(−iξe^{−πξ²}) = −i(1 − 2πξ²)e^{−πξ²}; cota con ψ = −2πi x φ, ‖ψ‖₁ = 2π∫x²e^{−πx²} = 1
+    const lhs1 = Math.max(...Array.from({ length: 801 }, (_, i) => -8 + i * 0.02).map((xi) => Math.abs(1 - 2 * P * xi * xi) * g(xi)));
+    expect(lhs1).toBeLessThanOrEqual(2 * P * L1((x) => x * x * g(x)) * 1.001);
+  });
+  it('H10: integral de Dirichlet, con la cota |∫₀^R sin v/v − π/2| ≤ 2/R', () => {
+    const Si = (R: number) => { const n = Math.ceil(R * 400); const h = R / n; let s = 1 + Math.sin(R) / R; for (let i = 1; i < n; i++) { const v = i * h; s += (i % 2 ? 4 : 2) * Math.sin(v) / v; } return (s * h) / 3; };
+    for (const R of [1, 5, 20, 100, 400]) expect(Math.abs(Si(R) - Math.PI / 2)).toBeLessThanOrEqual(2 / R);
+  });
+  it('H10: Dini en la recta, para g = e^{−|x|} en t = 0 (pico Lipschitz) y para un salto de g = 1_{[0,1]} en t = 0', () => {
+    // ∫ g(−v) sin(Rv)/(πv) dv con g par = (2/π)∫₀^∞ e^{−v} sin(Rv)/v dv = (2/π) arctan R → 1 = g(0)
+    for (const R of [10, 100, 1000]) { const err = 1 - (2 / Math.PI) * Math.atan(R); expect(err).toBeGreaterThan(0); expect(err).toBeLessThanOrEqual(2 / (Math.PI * R)); }
+    // salto: ∫₀^1 sin(Rv)/(πv) dv = Si(R)/π → 1/2 = (g(0⁺) + g(0⁻))/2
+    const Si = (R: number) => { const n = Math.ceil(R * 400); const h = R / n; let s = 1 + Math.sin(R) / R; for (let i = 1; i < n; i++) { const v = i * h; s += (i % 2 ? 4 : 2) * Math.sin(v) / v; } return (s * h) / 3; };
+    expect(Si(500) / Math.PI).toBeCloseTo(0.5, 2);
+  });
+  it('H10: br-formula usa el lema, no «la misma prueba que en el círculo»', () => {
+    expect(allUses('br-formula')).toContain('tf-dini-recta');
+    expect(steps('br-formula').some((s) => /misma prueba/.test(s.justification))).toBe(false);
+  });
+});

@@ -250,3 +250,9 @@ Cada fase terminará con los recuentos actualizados, los tests, la mutación, el
 - **H16.** Regla de escala $\mathcal L[f(at)](s)=\frac1aF(s/a)$ en `ld-reglas` (d).
 - **H17.** `br-residuos` y `br-heaviside` enuncian las hipótesis sobre $f$.
 - Tests: comprobación de texto de cada cambio; el sistema $H=\frac{s+2}{s+1}$ con una entrada acotada adversaria da salida acotada por $|c|+\|h_0\|_1=2$; comprobación numérica de la regla de escala.
+
+### Fase C · H3 y H10 (tres lemas nuevos)
+
+- **H3.** `dist-schwartz`: si $\varphi\in\mathcal S$, entonces $\hat\varphi\in\mathcal S$, con $\sup|\xi^k\hat\varphi^{(j)}|\le(2\pi)^{-k}\|\partial^k[(2\pi x)^j\varphi]\|_1$; de ahí la continuidad en $\mathcal S$ y, con la inversión, la biyectividad. `dist-tf-ejemplos` y `dist-poisson` lo citan. Referencia complementaria verificada en el PDF: Stein–Shakarchi, cap. 5, teorema 1.3 (p. 137) y corolario 1.10 (p. 142). La cita se escribió primero con sección y páginas equivocadas (§1.3, pp. 140–142) y se corrigió antes de publicar.
+- **H10.** `tf-dirichlet-integral`: $\left|\int_0^R\frac{\sin v}v\,dv-\frac\pi2\right|\le\frac2R$, con $\frac1v=\int_0^\infty e^{-vt}dt$ y Fubini en $[0,R]\times(0,\infty)$. `tf-dini-recta`: criterio de Dini en $\mathbb R$ con los tres términos escritos (Dini y Riemann–Lebesgue cerca y lejos de $0$, Dirichlet para la constante). `br-formula` lo usa en lugar de «la misma prueba que en el círculo».
+- Tests: la cota de las seminormas con $\varphi=xe^{-\pi x^2}$ y su transformada exacta; la cota $\frac2R$ de Dirichlet para $R$ entre 1 y 400; Dini en la recta en un pico lipschitziano, con error $\le\frac2{\pi R}$, y en un salto, donde da el promedio $\frac12$.
