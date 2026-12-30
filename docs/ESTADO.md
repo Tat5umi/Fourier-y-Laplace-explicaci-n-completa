@@ -3,7 +3,7 @@
 Memoria compartida entre sesiones. Cada sesión la lee al empezar y la actualiza en el mismo commit que su trabajo.
 
 **Rama:** `editorial/obsidian`. Sin merge a `main` hasta que el autor lo apruebe.
-**En curso:** 30-12-2026 13:45 (Bogotá), punto 13c
+**En curso:** 30-12-2026 13:46 (Bogotá), punto 14a
 
 ## Reglas
 
@@ -29,6 +29,7 @@ Memoria compartida entre sesiones. Cada sesión la lee al empezar y la actualiza
 - Al imprimir `ejercicios.html` sólo salen las pistas y soluciones que el lector haya abierto, para que sirva de hoja de trabajo.
 - Quedan para el autor: licencias, DOI en Zenodo, artículo en JOSE, piloto en EAFIT, modelo de cobro del tutor de nivel 1, y el merge a `main`.
 - En una cita, `section` es dónde está y `result` qué se cita; falta el que no se conozca, no se inventa. En los ayudantes de las unidades se escribe `'§9.6'` o `['§9.6', 'teorema 9.5']`.
+- MathML: vale el que genera KaTeX junto a cada fórmula (decimales en un solo número, «sen» en una palabra), con prueba. No se añade `intent`: KaTeX no lo genera, y ponerlo por reglas obligaría a adivinar qué significa cada `^`, `*` o `|·|`.
 - `creditos.json` (nombres y carpetas de los PDF del autor) no va en el repo, por decisión suya: vive en `90 Sistema/creditos.json` de la bóveda. No volver a subirlo ni copiar esos nombres a otros archivos.
 
 ## Lista de trabajo (en orden)
@@ -60,11 +61,13 @@ Detalle de los puntos 1 a 12 en `EDITORIAL_FASE1_AUDITORIA.md`; del 13 en adelan
   - [x] 11b. 25 de 26 fichas comprobadas (16 con DOI; el resto enlaza a un catálogo o a arXiv). Kolmogorov queda sin comprobar: las bibliografías discrepan en la página final (1328 o 1329) y la cita sólo da la inicial. Mallat es la 3.ª ed. (2009); Wu se publicó en *J. Anal. Math.* 149 (2023).
   - [x] 11c. Problemas abiertos con estado y fecha de consulta (`OpenProblem.status` en `types.ts`: «abierto» o «anunciado»), en el sitio y en las notas de unidad de Obsidian. OpenAI anunció el 26-10-2026 una demostración del suavizado local en toda dimensión, que implicaría restricción y Bochner–Riesz: ambos quedan como «anunciado», no como resueltos, porque no se encontró revisión por pares ni comprobación independiente (consultado el 30-12-2026). Las sumas esféricas en L² siguen «abierto»; búsqueda no exhaustiva. El artículo no se ha leído. Convergencia c.t.p. en L log L (OpenAI, 23-09-2026): no se menciona en el sitio, porque ningún texto suyo la da por abierta. **En la revisión final (19), volver a consultar y cambiar `checked`.**
 - [x] 12. Referencias con `section` y `result` por separado (`types.ts`), en el laboratorio y en la tabla de citas de Obsidian (columna «Resultado citado»), con prueba.
-- [ ] 13. Eje E: accesibilidad (MathML, teclado, lector de pantalla).
+- [x] 13. Eje E: accesibilidad (MathML, teclado, lector de pantalla).
   - [x] 13a. Páginas: descripción de las 71 gráficas, nombre hablado de los mandos, teclado en las 3D y en los tableros, botón de pausa, movimiento reducido, salto al contenido.
   - [x] 13b. Laboratorio: lo mismo con axe-core en todas las vistas, foco al cambiar de vista y descripción de las gráficas de Plotly.
-  - [ ] 13c. MathML: comprobar lo que genera KaTeX (macros, `\dd`, coma decimal) y decidir sobre `intent`.
+  - [x] 13c. MathML: comprobar lo que genera KaTeX (macros, `\dd`, coma decimal) y decidir sobre `intent`.
 - [ ] 14. Eje A: comprobar la CI de Lean y exportar a leanblueprint.
+  - [ ] 14a. Leer el registro de la CI y corregir lo que el sitio y los documentos dicen de ella.
+  - [ ] 14b. Exportar el atlas al formato de leanblueprint.
 - [ ] 15. Eje D: Pyodide y sonificación de Gibbs y del aliasing.
 - [ ] 16. Eje F: conexiones (Poisson y $\theta$, DCT y JPEG, RMN, $\mathbb Z/N$).
 - [ ] 17. Eje G: PWA sin conexión.
@@ -98,3 +101,4 @@ Detalle de los puntos 1 a 12 en `EDITORIAL_FASE1_AUDITORIA.md`; del 13 en adelan
 - 2026-12-30 (13:32): punto 12 (commit «Sección y resultado por separado…»). Migradas las 700 citas exportadas y comprobadas una a una contra el texto anterior: sólo cambian la puntuación y la forma de abreviar («cap. 2, §4»). Dos secciones completadas con otras citas del propio currículo (teoremas 4.6 y 4.8 de Apostol) y corregido «§3.1» en Stein, cap. 2, que según `revisionXIV.ts` no existe. Revisadas en Chromium las 67 vistas, sin errores. Hay notas de Obsidian por copiar: cambia la tabla de citas de todas las unidades. Sigue el 13a.
 - 2026-12-30 (13:34): punto 13a (commit «Accesibilidad de las páginas…»). Nuevo `lab-src/tools/accesibilidad.py` (axe-core; `paginas` o `lab`) y prueba `accesibilidad.test.ts`. En las 9 páginas axe no da avisos, salvo cabeceras de tabla con sólo una fórmula, que son falsos positivos. En pausa no se mueve ninguna gráfica de los laboratorios, y las 15 que se manejan con flechas responden. Con «movimiento reducido» todo arranca parado. La portada tiene un adorno animado sin botón de pausa. No se ha probado con un lector de pantalla real. Sigue el 13b.
 - 2026-12-30 (13:45): punto 13b (commit «Accesibilidad del laboratorio…»). axe-core en las 67 vistas del laboratorio: sin avisos, salvo los títulos recortados del mapa de la ruta, que llevan el nombre completo en la etiqueta. Cada gráfica se resume sola a partir de sus datos (`src/viz/descripcion.ts`): series, número de puntos y rangos, sin interpretarlas. El foco pasa al contenido al cambiar de vista, las pestañas de nivel se mueven con las flechas y los encabezados no saltan niveles. axe sólo revisa la vista inicial de cada laboratorio, no lo que aparece al cambiar de nivel. En la bitácora del 13a: el commit de ese punto (2d53002) se publicó sin pasar el typecheck, por tres errores de tipos en la prueba nueva; corregido en a61b47d. Sigue el 13c.
+- 2026-12-30 (13:46): punto 13c. El MathML ya lo genera KaTeX en las páginas y en el laboratorio; la prueba está en `accesibilidad.test.ts` y entró con el commit del 13b. Decidido no usar `intent`. Sigue el 14a.

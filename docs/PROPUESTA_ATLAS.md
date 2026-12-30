@@ -16,7 +16,7 @@ Esta es la versión de trabajo de la propuesta que salió de la investigación d
 | B · motor de aprendizaje | página «Hoy»: FSRS, intercalado, prioridad por el grafo | **hecho** (ver abajo) |
 | C · tutor socrático | nivel 0: escalera de pistas determinista; nivel 1: LLM con la clave del usuario; nivel 2: modelo local en escritorio | **nivel 0 hecho**; niveles 1 y 2 pendientes |
 | A · capa formal | estado Mathlib por teorema, CI con `#check`, botón «Ábrelo en Lean», mapa de huecos, exportación a leanblueprint | **hecho** salvo leanblueprint; la CI está escrita pero no se ha ejecutado |
-| E · accesibilidad | MathML junto al HTML de KaTeX, `intent` en notación ambigua | pendiente |
+| E · accesibilidad | MathML junto al HTML de KaTeX, teclado, descripción de las gráficas, revisión con axe-core | **hecho**; sin `intent` (ver `ESTADO.md`) y sin probar con un lector de pantalla real |
 | G · apertura | PWA sin conexión; licencias, DOI en Zenodo y artículo en JOSE (requieren decisión y cuentas del autor) | pendiente |
 | D · cálculo y sonido | Pyodide en los laboratorios; sonificación de Gibbs y del aliasing; WebGPU | pendiente |
 | F · conexiones | Poisson → ecuación funcional de $\theta$ y $\zeta$; Laplace como Fourier «girado»; JPEG y DCT; RMN; Carleson formalizado; análisis armónico en $\mathbb Z/N$, $\mathbb T$ y $\mathbb R$ | pendiente |
