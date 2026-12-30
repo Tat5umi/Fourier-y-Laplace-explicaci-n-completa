@@ -13,6 +13,7 @@ import { SKILL_NAMES } from '../curriculum/types';
 import { proofAudit, chainGaps, STATUS_LABEL, AUDIT_DATE } from '../curriculum/proofAudit';
 import { ModesWidget, InversionWidget, MeshWidget } from './WidgetsXIII';
 import { SUPPORT_LABEL } from '../curriculum/refSupport';
+import { FORMAL, FORMAL_STATUS_LABEL, MATHLIB, leanSnippet, leanUrl, mathlibDocUrl } from '../curriculum/formal';
 import { ladderFor, summarize, type HintEvent } from '../curriculum/tutor';
 import { logHint } from '../storage/tutorLog';
 import { MODE_STRATEGY, rebuildTask, gradeRebuild, rebuildable, type ProofMode } from '../curriculum/proofModes';
@@ -67,6 +68,24 @@ export function ItemLink({ id }: { id: string }) {
   return <a className="itemlink" href={`#/u/${it.unit.id}?ver=${id}`} onClick={(e) => { const el = document.getElementById('item-' + id); if (el) { e.preventDefault(); el.scrollIntoView({ behavior: 'smooth', block: 'center' }); el.classList.add('flash-item'); setTimeout(() => el.classList.remove('flash-item'), 1600); } }}>{(it.item as any).name}</a>;
 }
 
+// ---------------------------------------------------------------- capa formal (propuesta, eje A)
+/** Qué dice Lean 4 / Mathlib de este resultado. Sólo aparece en los resultados de `curriculum/formal.ts`. */
+export function FormalBox({ id }: { id: string }) {
+  const f = FORMAL[id]; if (!f) return null;
+  const code = leanSnippet(id);
+  return (
+    <details className={'formal-box fs-' + f.status}>
+      <summary><b>Capa formal:</b> <span className={'fbadge fs-' + f.status}>{FORMAL_STATUS_LABEL[f.status]}</span></summary>
+      {f.decls.length ? <div>{f.status === 'proyecto-externo' ? 'Declaración' : 'Declaraciones de Mathlib'}: {f.decls.map((d, i) => <span key={d}>{i ? ', ' : ''}{f.status === 'proyecto-externo' ? <code>{d}</code> : <a href={mathlibDocUrl(d)} target="_blank" rel="noopener"><code>{d}</code></a>}</span>)}</div> : null}
+      {f.externo ? <div>Proyecto: <a href={f.externo.repo} target="_blank" rel="noopener">{f.externo.repo.replace('https://github.com/', '')}</a> (commit <code>{f.externo.commit.slice(0, 7)}</code>, {f.externo.fecha}).</div> : null}
+      {f.diferencias.length ? <><b>Diferencias con el enunciado del laboratorio</b><ul>{f.diferencias.map((x, i) => <li key={i}><Md as="span">{x}</Md></li>)}</ul></> : null}
+      {f.relacionadas?.length ? <div>Relacionadas en Mathlib: {f.relacionadas.map((d, i) => <span key={d}>{i ? ', ' : ''}<a href={mathlibDocUrl(d)} target="_blank" rel="noopener"><code>{d}</code></a></span>)}</div> : null}
+      <div className="note">Que Mathlib tenga un enunciado relacionado no verifica la prueba del laboratorio. Nombres comprobados en Mathlib <code>{MATHLIB.commit.slice(0, 7)}</code> ({MATHLIB.fecha}); los nombres pueden cambiar en versiones posteriores.</div>
+      {code ? <a className="btn-lean" href={leanUrl(code)} target="_blank" rel="noopener">Ábrelo en Lean (live.lean-lang.org)</a> : null}
+    </details>
+  );
+}
+
 // ---------------------------------------------------------------- estado de la prueba (fase XIII-A)
 /** Estado de la prueba propia y de la cadena de resultados de la que depende. Es independiente de la verificación bibliográfica. */
 function ProofStatusBox({ t }: { t: Theorem }) {
@@ -108,6 +127,7 @@ export function TheoremCard({ t }: { t: Theorem }) {
         <div><b>Ruta de estudio</b><ol>{t.cited.route.map((r, i) => <li key={i}><Md as="span">{r}</Md></li>)}</ol></div>
       </div>}
       <ProofStatusBox t={t} />
+      <FormalBox id={t.id} />
       {t.proof && <>
         <div className="seg" role="tablist">
           <button className={mode === 'enunciado' ? 'on' : ''} onClick={() => setMode('enunciado')}>Sólo el enunciado</button>

@@ -15,7 +15,7 @@ Esta es la versión de trabajo de la propuesta que salió de la investigación d
 |---|---|---|
 | B · motor de aprendizaje | página «Hoy»: FSRS, intercalado, prioridad por el grafo | **hecho** (ver abajo) |
 | C · tutor socrático | nivel 0: escalera de pistas determinista; nivel 1: LLM con la clave del usuario; nivel 2: modelo local en escritorio | **nivel 0 hecho**; niveles 1 y 2 pendientes |
-| A · capa formal | estado Mathlib por teorema, CI con `#check`, botón «Ábrelo en Lean», mapa de huecos, exportación a leanblueprint | pendiente |
+| A · capa formal | estado Mathlib por teorema, CI con `#check`, botón «Ábrelo en Lean», mapa de huecos, exportación a leanblueprint | **hecho** salvo leanblueprint; la CI está escrita pero no se ha ejecutado |
 | E · accesibilidad | MathML junto al HTML de KaTeX, `intent` en notación ambigua | pendiente |
 | G · apertura | PWA sin conexión; licencias, DOI en Zenodo y artículo en JOSE (requieren decisión y cuentas del autor) | pendiente |
 | D · cálculo y sonido | Pyodide en los laboratorios; sonificación de Gibbs y del aliasing; WebGPU | pendiente |
@@ -60,6 +60,22 @@ Cada paso revelado registra en el navegador cuántas pistas se pidieron (`tutor.
 Pruebas: `lab-src/tests/tutor.test.ts`, que en todos los pasos comprueba que la opción correcta está en `uses` y los distractores no; además, el flujo en Chromium.
 
 Límite: la pista 1 sólo cuenta y clasifica los resultados usados; no reconoce el *tipo de movimiento* (acotar, pasar al límite, cambiar de variable). Eso necesitaría etiquetar los pasos a mano.
+
+## Eje A · capa formal (hecho, salvo la exportación a leanblueprint)
+
+- `lab-src/src/curriculum/formal.ts` revisa 68 resultados centrales:
+  - 31 están en Mathlib;
+  - 28 están en Mathlib en otra versión, y cada una dice en qué difiere;
+  - 1 está formalizado fuera de Mathlib: Carleson, en `fpvandoorn/carleson`, sólo en el caso continuo;
+  - 8 no están formalizados (residuos, Rouché, Heisenberg, Shannon, Fejér, teorema espectral compacto, Laplace, Bromwich).
+- Los nombres se comprobaron en el código fuente de Mathlib, commit `0d82bbd` (30 de diciembre de 2026), con `tools/verificar_mathlib.py`. El script genera `formal/mathlib-decls.json` y `formal/Atlas.lean`.
+- `.github/workflows/formal.yml` compila `Atlas.lean` contra Mathlib con `lake exe cache get`. **No se ha ejecutado todavía:** no hay Lean en el entorno de trabajo.
+- Cada teorema enlazado muestra un recuadro «Capa formal» con un botón «Ábrelo en Lean» (live.lean-lang.org, `#code=`). La página `#/formal` es el mapa de huecos.
+
+Advertencias que el sitio muestra:
+
+- Enlazar no verifica la prueba del laboratorio.
+- Mathlib usa convenciones que cambian el sentido de algunos enunciados: la integral de una función no integrable vale $0$ y `deriv` vale $0$ donde no hay derivada.
 
 ## Evidencia (grado y límites)
 

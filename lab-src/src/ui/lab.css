@@ -368,3 +368,17 @@ table.books td{vertical-align:top}
 .hoy-opts button.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 10%,var(--sheet))}.hoy-opts button.bad{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 10%,var(--sheet))}
 .hoy-back{border-left:3px solid var(--rule);padding-left:10px;margin:8px 0}
 .chips{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:6px}.chip{border:1px solid var(--rule);border-radius:999px;padding:4px 10px;background:var(--sheet);color:var(--ink);font:inherit;font-size:.9em}.chip.on{border-color:var(--ink);font-weight:600}
+/* capa formal (propuesta, eje A) */
+.formal-box{font:400 .86rem/1.55 var(--sans);border:1px solid var(--line);border-left:3px solid var(--axis,#888);padding:6px 12px;margin:8px 0;background:var(--card)}
+.formal-box summary{cursor:pointer}
+.formal-box ul{margin:4px 0 4px 18px;padding:0}
+.formal-box code{font-size:.8rem;overflow-wrap:anywhere}
+.formal-box.fs-mathlib{border-left-color:var(--ok)}
+.formal-box.fs-mathlib-parcial{border-left-color:var(--warn)}
+.formal-box.fs-proyecto-externo{border-left-color:var(--c4)}
+.formal-box.fs-ausente{border-left-color:var(--bad)}
+.fbadge{font:500 .72rem/1 var(--sans);padding:3px 6px;border-radius:4px;white-space:nowrap;background:var(--codebg)}
+.fbadge.fs-mathlib{color:var(--ok)}.fbadge.fs-mathlib-parcial{color:var(--warn)}.fbadge.fs-proyecto-externo{color:var(--c4)}.fbadge.fs-ausente{color:var(--bad)}
+.btn-lean{display:inline-block;margin:6px 0 2px;padding:6px 10px;border:1px solid var(--accent);border-radius:6px;text-decoration:none;font:500 .82rem/1.2 var(--sans)}
+.formal-table{width:100%;border-collapse:collapse;font:400 .84rem/1.45 var(--sans)}
+.formal-table td,.formal-table th{border-bottom:1px solid var(--line);padding:5px 6px;text-align:left;vertical-align:top}

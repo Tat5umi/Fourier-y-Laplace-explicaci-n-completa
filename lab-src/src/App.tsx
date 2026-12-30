@@ -17,6 +17,7 @@ const ROUTES: Record<string, { title: string; C: ComponentType; hidden?: boolean
   incertidumbre: { title: 'Incertidumbre', C: lazy(() => import('./labs/Incertidumbre')) },
   examen: { title: 'Examen', C: lazy(() => import('./labs/Examen')) },
   hoy: { title: 'Hoy', C: lazy(() => import('./labs/Hoy')) },
+  formal: { title: 'Capa formal', C: lazy(() => import('./labs/Formal')) },
   estudio: { title: 'Estudio', C: lazy(() => import('./labs/Estudio')) },
   cuaderno: { title: 'Cuaderno', C: lazy(() => import('./labs/Cuaderno')) },
   pruebas: { title: 'Pruebas', C: lazy(() => import('./labs/Pruebas')) },

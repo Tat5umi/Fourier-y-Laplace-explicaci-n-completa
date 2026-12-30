@@ -1,0 +1,26 @@
+name: Capa formal (Mathlib)
+on:
+  push:
+    paths: ['formal/**', 'lab-src/src/curriculum/formal.ts', '.github/workflows/formal.yml']
+  pull_request:
+    paths: ['formal/**', 'lab-src/src/curriculum/formal.ts']
+  workflow_dispatch:
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Atlas.lean está al día con formal.ts
+        run: |
+          python3 tools/verificar_mathlib.py
+          git diff --exit-code formal/Atlas.lean formal/mathlib-decls.json
+      - name: Instalar elan
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Descargar Mathlib compilado
+        working-directory: formal
+        run: lake update && lake exe cache get
+      - name: Comprobar las declaraciones
+        working-directory: formal
+        run: lake env lean Atlas.lean
