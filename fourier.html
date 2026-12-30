@@ -164,9 +164,11 @@ $$f(t)=\sum_{n\in\Z}f\!\left(\tfrac{n}{f_s}\right)\sinc\!\big(\pi(f_s t-n)\big).
   <div class="controls">
     <label>Frecuencia de la señal $f$ (Hz) <input type="range" id="alf" min="0.5" max="20" step="0.1" value="7"><output></output></label>
     <label>Frecuencia de muestreo $f_s$ (Hz) <input type="range" id="alfs" min="3" max="40" step="0.5" value="10"><output></output></label>
+    <button id="alson">♪ Escuchar (×100)</button>
   </div>
   <div class="legend"><span style="--k:var(--axis)">señal real</span><span style="--k:var(--c1)">muestras</span><span style="--k:var(--c2)">lo que «ve» el muestreo (alias)</span></div>
   <div class="readout" id="alread"></div>
+  <p class="note">El botón multiplica las dos frecuencias por $100$ para que se oigan: primero suena la señal y después lo que se reconstruye a partir de sus muestras. Si $f_s&gt;2f$, los dos tonos son iguales. Con aliasing, el segundo es otro. Fija $f_s$ y sube $f$: pasado $f_s/2$, el tono reconstruido <b>baja</b>.</p>
 </div>
 
 <h2 id="dft">9. DFT y FFT</h2>
@@ -333,6 +335,10 @@ function drawAlias(){
   renderMath($('alread'));
 }
 bindInputs(['alf','alfs'],drawAlias);lab(drawAlias);
+$('alson').addEventListener('click',()=>{
+  const f=+$('alf').value,fs=+$('alfs').value,fa=Math.abs(f-fs*Math.round(f/fs)),sr=audioRate();
+  playBuffer(tramosDeSonido([f,fa].map(q=>t=>Math.cos(2*PI*100*q*t)),1.2,sr),sr);
+});
 
 /* ---------- FFT ---------- */
 function drawFFT(){

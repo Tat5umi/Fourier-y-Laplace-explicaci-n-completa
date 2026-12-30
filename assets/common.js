@@ -304,7 +304,14 @@ const normCDF=x=>0.5*(1+erfA(x/Math.SQRT2));
 function besselJ(m,x){const n=96;let s=0;for(let k=0;k<n;k++){const t=Math.PI*(k+0.5)/n;s+=Math.cos(m*t-x*Math.sin(t));}return s/n;}
 function besselZero(m,k){let x=0.5,c=0,prev=besselJ(m,x);while(true){const nx=x+0.05,v=besselJ(m,nx);if(prev*v<0){c++;if(c===k){let a=x,b=nx;for(let i=0;i<40;i++){const mid=(a+b)/2;if(besselJ(m,a)*besselJ(m,mid)<=0)b=mid;else a=mid;}return(a+b)/2;}}prev=v;x=nx;if(x>60)return NaN;}}
 /* audio: reproduce un Float32Array mono */
-let __actx=null;function playBuffer(data,sr){try{__actx=__actx||new (window.AudioContext||window.webkitAudioContext)();const b=__actx.createBuffer(1,data.length,sr);b.getChannelData(0).set(data);const s=__actx.createBufferSource();s.buffer=b;s.connect(__actx.destination);s.start();return __actx;}catch(e){console.error(e);}}
+let __actx=null,__fuente=null;function playBuffer(data,sr){try{if(__fuente)try{__fuente.stop();}catch(e){/* ya terminó */}__actx=__actx||new (window.AudioContext||window.webkitAudioContext)();const b=__actx.createBuffer(1,data.length,sr);b.getChannelData(0).set(data);const s=__actx.createBufferSource();s.buffer=b;s.connect(__actx.destination);s.start();__fuente=s;return __actx;}catch(e){console.error(e);}}
+/* Tramos de sonido seguidos, con 0,25 s de silencio entre ellos y la misma ganancia (para poder compararlos).
+   tramos: funciones de t en segundos; cada uno dura dur, con entrada y salida suaves de 15 ms. */
+function tramosDeSonido(tramos,dur,sr){
+  const n=Math.round(dur*sr),h=Math.round(.25*sr),d=new Float32Array(tramos.length*(n+h)-h);let mx=0;
+  tramos.forEach((f,k)=>{for(let i=0;i<n;i++){const v=f(i/sr)*Math.min(1,i/(.015*sr),(n-1-i)/(.015*sr));d[k*(n+h)+i]=v;mx=Math.max(mx,Math.abs(v));}});
+  if(mx>0)for(let i=0;i<d.length;i++)d[i]*=.3/mx;
+  return d;}
 function audioRate(){try{__actx=__actx||new (window.AudioContext||window.webkitAudioContext)();return __actx.sampleRate;}catch(e){return 44100;}}
 /* gráfica que se maneja también con el teclado: teclas = {tecla: función} */
 function porTeclado(c,tipo,ayuda,teclas){

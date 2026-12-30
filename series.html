@@ -90,9 +90,11 @@ En particular converge a $f(t)$ donde $f$ es continua, y al <b>punto medio del s
     <label>$N$ <input type="range" id="gN" min="1" max="80" step="1" value="9"><output></output></label>
     <label><input type="checkbox" id="gzoom"> zoom al salto</label>
     <label><input type="checkbox" id="gfej"> medias de Fejér $\sigma_N$</label>
+    <button id="gson">♪ Escuchar $f$ y la suma</button>
   </div>
   <div class="legend"><span style="--k:var(--axis)">$f$</span><span style="--k:var(--c1)">$S_N$</span><span style="--k:var(--c2)">error $f-S_N$</span></div>
   <div class="readout" id="gread"></div>
+  <p class="note">El botón toca la onda a 110 Hz: primero $f$, con todos los armónicos que se pueden oír, y después la suma que esté en la gráfica. Lo que le falta a $S_N$ son justo los armónicos por encima de $N$. Al subir $N$ las dos suenan cada vez más parecido, aunque el pico de Gibbs no baje: su energía sí tiende a $0$, que es lo que dice la convergencia en $L^2$. Con Fejér, los armónicos altos llegan atenuados y el sonido es más apagado.</p>
 </div>
 <div class="box warn"><span class="lbl">El fenómeno de Gibbs</span>
 Cerca de un salto de tamaño $J$, el máximo de $S_N$ sobrepasa el valor de $f$ en aproximadamente
@@ -260,6 +262,13 @@ function drawGibbs(){
   $('gread').innerHTML=txt;renderMath($('gread'));
 }
 bindInputs(['gfun','gN','gzoom','gfej'],drawGibbs);lab(drawGibbs);
+$('gson').addEventListener('click',()=>{
+  const s=SER[$('gfun').value],N=+$('gN').value,fej=$('gfej').checked,sr=audioRate(),f0=110,M=Math.floor(Math.min(18000,.45*sr)/f0);
+  // un periodo tabulado de cada onda, sin la media a0 (no se oye)
+  const L=4096,onda=(K,peso)=>{const y=new Float64Array(L+1);for(let n=1;n<=K;n++){const a=s.a(n)*peso(n),b=s.b(n)*peso(n);if(a||b)for(let i=0;i<=L;i++){const x=2*PI*n*i/L;y[i]+=a*Math.cos(x)+b*Math.sin(x);}}
+    return t=>{const u=(t*f0%1)*L,i=Math.floor(u);return y[i]+(u-i)*(y[i+1]-y[i]);};};
+  playBuffer(tramosDeSonido([onda(M,()=>1),onda(N,n=>fej?1-n/(N+1):1)],1.2,sr),sr);
+});
 
 /* ---------- 6. Cascada 3D ---------- */
 (function(){
