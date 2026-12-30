@@ -22,7 +22,7 @@ a{color:var(--accent);text-underline-offset:3px;text-decoration-thickness:1px}
 .nav a.back{border-left:1px solid var(--rule);border-radius:0;margin-left:6px}
 @media (max-width:760px){.brand span{display:none}.topbar .in{gap:8px;padding:0 12px}}
 
-.lab-main{max-width:1320px;margin:0 auto;padding:10px 22px 40px;overflow-x:clip}
+.lab-main{min-height:100vh;max-width:1320px;margin:0 auto;padding:10px 22px 40px;overflow-x:clip}
 .lab-foot{border-top:1px solid var(--rule);color:var(--muted);font:.8rem/1.5 var(--sans);text-align:center;padding:18px 22px}
 @media (max-width:600px){.lab-main{padding:8px 12px 32px}}
 

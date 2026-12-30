@@ -1198,7 +1198,7 @@
 \begin{theorem}[{Convergencia de la serie de Taylor con derivadas acotadas por Mⁿ}]
   \label{p-taylor-conv}
   \uses{d-taylor}
-  Si $f\in C^\infty$ en un intervalo $I\ni c$ y existe $M>0$ con $|f^{(n)}(x)|\le M^n$ para todo $x\in I$ y todo $n$, entonces $f(x)=\sum\frac{f^{(n)}(c)}{n!}(x-c)^n$ para todo $x\in I$.
+  Si $f\in C^\infty$ en un intervalo $I\ni c$ y existe $M>0$ con $|f^{(n)}(x)|\le M^n$ para todo $x\in I$ y todo $n\ge1$, entonces $f(x)=\sum\frac{f^{(n)}(c)}{n!}(x-c)^n$ para todo $x\in I$.
 \end{theorem}
 \begin{proof}
   \uses{d-taylor}
@@ -4632,7 +4632,7 @@
 \begin{theorem}[{Criterio de estabilidad de Nyquist}]
   \label{ar-nyquist}
   \uses{ar-principio}
-  Sea $L(s)=\frac{P(s)}{Q(s)}$ racional con $\deg P\le\deg Q$, sin polos en el eje imaginario, con $P_+$ polos en $\operatorname{Re}s>0$. Si la curva $\omega\mapsto L(i\omega)$, $\omega$ de $-\infty$ a $\infty$, no pasa por $-1$ y da $N_{-1}$ vueltas en sentido \textbf{antihorario} alrededor de $-1$, entonces $1+L$ tiene $Z_+=P_+-N_{-1}$ ceros en $\operatorname{Re}s>0$. El lazo cerrado $\frac L{1+L}$ es estable ⇔ $N_{-1}=P_+$.
+  Sea $L(s)=\frac{P(s)}{Q(s)}$ racional con $\deg P\le\deg Q$, sin polos en el eje imaginario, con $P_+$ polos en $\operatorname{Re}s>0$. Si la curva $\omega\mapsto L(i\omega)$, $\omega$ de $-\infty$ a $\infty$, no pasa por $-1$, $L(\infty)\ne-1$ y la curva (cerrada con $L(\infty)$) da $N_{-1}$ vueltas en sentido \textbf{antihorario} alrededor de $-1$, entonces $1+L$ tiene $Z_+=P_+-N_{-1}$ ceros en $\operatorname{Re}s>0$. El lazo cerrado $\frac L{1+L}$ es estable ⇔ $N_{-1}=P_+$.
 \end{theorem}
 \begin{proof}
   \uses{ar-principio}
@@ -5396,7 +5396,7 @@
 \begin{theorem}[{La cuerda con dato discontinuo: solución débil que no es clásica}]
   \label{co-onda-debil}
   \uses{fl-parseval, co-dalembert, h-cs}
-  Sea $f\in L^2(0,1)$ con coeficientes de senos $b_n$, $F$ su extensión impar y $2$-periódica, y $u_N=\sum_{n\le N}b_n\cos(n\pi t)\operatorname{sen}(n\pi x)$. Entonces (i) $u_N(\cdot,t)$ converge en $L^2(0,1)$, uniformemente en $t$, a $u(\cdot,t)=\frac12[F(\cdot+t)+F(\cdot-t)]$; (ii) $u$ es solución débil: $\int_0^\infty\int_0^1u\,(\varphi_{tt}-\varphi_{xx})\dd x\dd t=0$ para toda $\varphi\in C^2$ con soporte compacto en $(0,1)\times(0,\infty)$; (iii) si $f=\chi_{(a,b)}$ con $0<a<b<1$, para $0<t<\min(a,b-a,1-b)$ la función $u(\cdot,t)$ tiene saltos de altura $\frac12$ en $a\pm t$ y $b\pm t$, así que no es solución clásica.
+  Sea $f\in L^2(0,1)$ con coeficientes de senos $b_n$, $F$ su extensión impar y $2$-periódica, y $u_N=\sum_{n\le N}b_n\cos(n\pi t)\operatorname{sen}(n\pi x)$. Entonces (i) $u_N(\cdot,t)$ converge en $L^2(0,1)$, uniformemente en $t$, a $u(\cdot,t)=\frac12[F(\cdot+t)+F(\cdot-t)]$; (ii) $u$ es solución débil: $\int_0^\infty\int_0^1u\,(\varphi_{tt}-\varphi_{xx})\dd x\dd t=0$ para toda $\varphi\in C^2$ con soporte compacto en $(0,1)\times(0,\infty)$; (iii) si $f=\chi_{(a,b)}$ con $0<a<b<1$, para $0<t<\min(a,b-a,1-b)$ la función $u(\cdot,t)$ tiene saltos de altura $\frac12$ en $a\pm t$ y $b\pm t$ (salvo en $t=\frac{b-a}2$, donde $a+t=b-t$ y esos dos se cancelan), así que no es solución clásica.
 \end{theorem}
 \begin{proof}
   \uses{fl-parseval, co-dalembert, h-cs}
@@ -5406,7 +5406,7 @@
     \item $\cos(n\pi t)\operatorname{sen}(n\pi x)=\frac12[\operatorname{sen} n\pi(x+t)+\operatorname{sen} n\pi(x-t)]$, así que $u_N=\frac12[F_N(x+t)+F_N(x-t)]$ con $F_N=\sum_{n\le N}b_n\operatorname{sen} n\pi x$. Como $F_N\to F$ en $L^2$ de cada período y la traslación conserva la norma, el límite es $u=\frac12[F(\cdot+t)+F(\cdot-t)]$. \emph{Razón:} Identidad trigonométrica; invariancia por traslación de la norma $L^2$ de funciones periódicas.
     \item Cada $u_N$ es $C^\infty$ y cumple $u_{tt}=u_{xx}$; integrando por partes dos veces en $t$ y dos en $x$ (sin términos de borde: $\varphi$ tiene soporte compacto), $\iint u_N(\varphi_{tt}-\varphi_{xx})=\iint(u_{N,tt}-u_{N,xx})\varphi=0$. \emph{Razón:} Integración por partes.
     \item Si el soporte de $\varphi$ está en $(0,1)\times[0,T]$: $\left|\iint(u-u_N)(\varphi_{tt}-\varphi_{xx})\right|\le\int_0^T\|u-u_N\|_{L^2}\|\varphi_{tt}-\varphi_{xx}\|_{L^2}\dd t\le T\sup_t\|u-u_N\|\cdot\sup_t\|\varphi_{tt}-\varphi_{xx}\|\to0$. Luego $u$ cumple (ii). \emph{Razón:} Cauchy–Schwarz en $x$; paso 1.
-    \item (iii) $F$ vale $1$ en $(a,b)$, $-1$ en $(-b,-a)$ y $0$ en el resto de $(-1,1)$. Para $t$ pequeño, $F(x-t)$ salta $1$ en $x=a+t$ y $F(x+t)$ salta $1$ en $x=a-t$, y los saltos de los dos términos están en puntos distintos de $(0,1)$; así $u(\cdot,t)$ salta $\frac12$ en cada uno. Una función continua no es igual c.t.p. a una con un salto: no hay solución clásica (que sería continua) con este dato que coincida con $u$. \emph{Razón:} Fórmula del paso 2; una función continua y otra con salto difieren en un intervalo.
+    \item (iii) $F$ vale $1$ en $(a,b)$, $-1$ en $(-b,-a)$ y $0$ en el resto de $(-1,1)$. Para $t$ pequeño, $F(x-t)$ salta $1$ en $x=a+t$ y $F(x+t)$ salta $1$ en $x=a-t$, y los saltos de los dos términos están en puntos distintos de $(0,1)$ salvo en $t=\frac{b-a}2$, cuando coinciden $a+t$ y $b-t$; así $u(\cdot,t)$ salta $\frac12$ en cada uno. Una función continua no es igual c.t.p. a una con un salto: no hay solución clásica (que sería continua) con este dato que coincida con $u$. \emph{Razón:} Fórmula del paso 2; una función continua y otra con salto difieren en un intervalo.
   \end{enumerate}
   El dato discontinuo no se suaviza: viaja por las características $x\pm t=\text{cte}$ (al contrario que el calor, que regulariza al instante). Por eso, en el experimento de diferencias finitas en 2D con el «bloque», el error máximo frente a la serie no tiende a $0$ para la membrana: se compara con una solución débil y discontinua, en una norma en la que no hay convergencia. Con dato $f\in C^2$ compatible, la misma fórmula es la solución clásica de d’Alembert.
 \end{proof}
@@ -5461,7 +5461,7 @@
 \begin{theorem}[{Núcleo de Poisson del semiplano: por imágenes y por Fourier}]
   \label{gr-semiplano}
   \uses{gr-dirichlet, tf-inversion, dist-debil}
-  En $\{y>0\}$, la función de Green es $G(x,x_0)=\Phi(x-x_0)-\Phi(x-x_0^*)$ con $x_0^*$ el reflejado de $x_0$, y $\partial_nG$ en $y=0$ es $-P_{y_0}(x-x_0)$ con el signo del convenio, de modo que $u=P_y*h$, $P_y(x)=\frac1\pi\frac y{x^2+y^2}$. Equivalentemente, $\hat P_y(\xi)=e^{-2\pi|\xi|y}$, y $u=P_y*h$ es armónica, acotada si $h$ lo es, y tiende a $h$ en los puntos de continuidad cuando $y\to0$.
+  En $\{y>0\}$, la función de Green es $G(x,x_0)=\Phi(x-x_0)-\Phi(x-x_0^*)$ con $x_0^*$ el reflejado de $x_0$, y en $y=0$ es $\partial_yG=-P_{y_0}(x-x_0)$, es decir, $\partial_nG=P_{y_0}(x-x_0)$ con la normal exterior $-\partial_y$, de modo que $u=P_y*h$, $P_y(x)=\frac1\pi\frac y{x^2+y^2}$. Equivalentemente, $\hat P_y(\xi)=e^{-2\pi|\xi|y}$, y $u=P_y*h$ es armónica, acotada si $h$ lo es, y tiende a $h$ en los puntos de continuidad cuando $y\to0$.
 \end{theorem}
 \begin{proof}
   \uses{gr-dirichlet, tf-inversion, dist-debil}
@@ -5841,7 +5841,7 @@
 
 \begin{theorem}[{Criterio de Paley–Wiener para filtros causales}]
   \label{lti-paley-wiener}
-  Sea $A\in L^2(\mathbb R)$, $A\ge0$. Existe $h\in L^2(\mathbb R)$ con $h(t)=0$ para $t<0$ y $|\hat h(\omega)|=A(\omega)$ c.t.p. si y sólo si $\displaystyle\int_{-\infty}^{\infty}\frac{|\log A(\omega)|}{1+\omega^2}\dd\omega<\infty$.
+  Sea $A\in L^2(\mathbb R)$, $A\ge0$, no nula c.t.p. Existe $h\in L^2(\mathbb R)$ con $h(t)=0$ para $t<0$ y $|\hat h(\omega)|=A(\omega)$ c.t.p. si y sólo si $\displaystyle\int_{-\infty}^{\infty}\frac{|\log A(\omega)|}{1+\omega^2}\dd\omega<\infty$.
 \end{theorem}
 \begin{remark} Resultado citado, sin prueba en el laboratorio. La prueba identifica la transformada de una función causal de $L^2$ con los valores frontera de una función analítica en un semiplano (espacio de Hardy $H^2$) y usa la subarmonicidad de $\log|F|$; el laboratorio no desarrolla espacios de Hardy.\end{remark}
 
@@ -6306,7 +6306,7 @@
 \begin{proposition}[{Coeficientes de Haar: pequeños donde f es suave}]
   \label{wv-decaimiento}
   \uses{d-tvm}
-  Si $f\in C^1$ en el soporte $I_{j,k}=[k2^{-j},(k+1)2^{-j}]$, entonces $|\langle f,\psi_{j,k}\rangle|\le\frac14\max_{I_{j,k}}|f'|\,2^{-3j/2}$. Si $f$ tiene un salto de tamaño $s$ en el interior de $I_{j,k}$ y es constante a cada lado, el coeficiente es del orden de $|s|2^{-j/2}$.
+  Si $f\in C^1$ en el soporte $I_{j,k}=[k2^{-j},(k+1)2^{-j}]$, entonces $|\langle f,\psi_{j,k}\rangle|\le\frac14\max_{I_{j,k}}|f'|\,2^{-3j/2}$. Si $f$ tiene un salto de tamaño $s$ en el interior de $I_{j,k}$ y es constante a cada lado, a distancia $d$ del extremo más cercano, entonces $|\langle f,\psi_{j,k}\rangle|=|s|\,2^{j/2}d\le\frac12|s|\,2^{-j/2}$, con igualdad si el salto está en el centro.
 \end{proposition}
 \begin{proof}
   \uses{d-tvm}
@@ -6314,7 +6314,7 @@
   \begin{enumerate}
     \item $\langle f,\psi_{j,k}\rangle=\int_{I_{j,k}}(f(t)-f(c))\psi_{j,k}(t)\dd t$ con $c$ el centro, porque $\int\psi_{j,k}=0$. \emph{Razón:} Media nula.
     \item $|f(t)-f(c)|\le\max|f'||t-c|$ y $\int_I|t-c||\psi_{j,k}|=2^{j/2}\cdot2\int_0^{2^{-j-1}}u\dd u=2^{j/2}\cdot2^{-2j-2}$. \emph{Razón:} Valor medio.
-    \item Producto: $\le\frac14\max|f'|2^{-3j/2}$. Para un salto $s$ en el centro con $f$ constante a cada lado: $\langle f,\psi_{j,k}\rangle=2^{j/2}(-s)\,2^{-j-1}=-\frac s2\,2^{-j/2}$. \emph{Razón:} Cálculo directo.
+    \item Producto: $\le\frac14\max|f'|2^{-3j/2}$. Para un salto $s$ a distancia $d$ del extremo más cercano, con $f$ constante a cada lado, se resta la constante de la izquierda (la media de $\psi_{j,k}$ es nula): queda $s$ por la integral de $\psi_{j,k}$ a la derecha del salto, que vale $-2^{j/2}d$. En el centro, $d=2^{-j-1}$ y el coeficiente es $-\frac s2\,2^{-j/2}$. \emph{Razón:} Cálculo directo.
   \end{enumerate}
   En la escala $j$ sólo $O(1)$ coeficientes «ven» el salto; los demás son $O(2^{-3j/2})$. Fourier, en cambio, reparte el salto en todos sus coeficientes ($\sim1/n$).
 \end{proof}

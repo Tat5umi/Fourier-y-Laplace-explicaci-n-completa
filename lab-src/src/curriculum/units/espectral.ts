@@ -99,8 +99,8 @@ export const ESPECTRAL: Unit = {
   counterexamples: [
     { title: 'Autoadjunto no compacto sin autovalores', violates: 'compacidad', statement: 'La multiplicación por $x$ en $L^2(0,1)$ es autoadjunta y acotada, pero no tiene autovectores ($x\\varphi=\\lambda\\varphi$ ⇒ $\\varphi=0$ c.t.p.).', analysis: ['Su espectro es $[0,1]$, todo continuo: el teorema espectral general necesita medidas espectrales.'] },
     { title: 'Compacto no autoadjunto sin autovalores', violates: 'autoadjunción', statement: 'El Volterra $Vf=\\int_0^xf$ es compacto y no tiene autovalores no nulos (radio espectral $0$).', analysis: ['No se diagonaliza; su «espectro» es $\\{0\\}$.'] },
-    { title: 'El derivado no es acotado', violates: 'acotación', statement: '$-\\frac{\\dd^2}{\\dd x^2}$ tiene autovalores $n^2\\pi^2\\to\\infty$: no es acotado ni compacto.', analysis: ['Por eso se trabaja con su inverso $G$.'] },
-    { title: 'Sin núcleo trivial la base no es completa', violates: '$\\ker T=\\{0\\}$', statement: 'El operador de rango uno $\\langle f,u\\rangle u$ tiene un solo autovector no nulo.', analysis: ['Los autovectores completan sólo $\\overline{\\operatorname{ran}T}$.'] },
+    { title: 'La derivada segunda no es acotada', violates: 'acotación', statement: '$-\\frac{\\dd^2}{\\dd x^2}$ tiene autovalores $n^2\\pi^2\\to\\infty$: no es acotado ni compacto.', analysis: ['Por eso se trabaja con su inverso $G$.'] },
+    { title: 'Sin núcleo trivial la base no es completa', violates: '$\\ker T=\\{0\\}$', statement: 'El operador de rango uno $\\langle f,u\\rangle u$ tiene un solo autovalor no nulo, y es simple.', analysis: ['Los autovectores completan sólo $\\overline{\\operatorname{ran}T}$.'] },
   ],
   experiments: [
     { id: 'espectral', title: 'Autovalores del operador de Green por Nyström y Jacobi', studies: 'los autovalores de la matriz $\\big(hG(x_i,x_j)\\big)$ (método de Nyström en el punto medio) frente a $\\frac1{n^2\\pi^2}$, los autovectores frente a $\\sqrt2\\sin n\\pi x$, y la reconstrucción de una función con los primeros $n$ autovectores',
