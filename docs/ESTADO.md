@@ -10,13 +10,16 @@ Memoria compartida entre sesiones. Cada sesión la lee al empezar y la actualiza
 1. Antes de cada commit: `npm run typecheck` y `npm test` en `lab-src`. Si cambia `lab-src/src`, también `npm run build`. Con pruebas rojas no hay push.
 2. Ningún dato bibliográfico, página, DOI ni enunciado de memoria. Lo que no se comprobó se marca «sin verificar».
 3. Un punto de la lista por commit, con mensaje en español.
-4. Tras cambiar el currículo: exportarlo y dejar que la tarea de la bóveda copie las notas (`tools/obsidian/README.md`).
-5. Nada de rutas personales, claves ni contenido de los PDF en el repo: es público.
+4. La bibliografía se edita sólo en `lab-src/src/curriculum/catalog.ts` (datos) y `lab-src/tools/bibliografia/fichas.ts` (qué aporta cada obra); después, `npm run bibliografia` en `lab-src`.
+5. Tras cambiar el currículo o la bibliografía: exportarlo y dejar que la tarea de la bóveda copie las notas (`tools/obsidian/README.md`).
+6. Nada de rutas personales, claves ni contenido de los PDF en el repo: es público.
 
 ## Decisiones tomadas
 
 - Cada fórmula que dependa de la convención de Fourier lleva su marca; no se unifican las convenciones.
 - El seno se escribe «sen» en todo el sitio, con una macro común.
+- Las «29 obras» del README son correctas: cuentan títulos, no fichas (24). Las cuenta el catálogo.
+- Un dato editorial no leído en el PDF lleva `checked: false` y sale como «sin verificar» en todas partes.
 - Quedan para el autor: licencias, DOI en Zenodo, artículo en JOSE, piloto en EAFIT, modelo de cobro del tutor de nivel 1 y el merge a `main`.
 
 ## Lista de trabajo (en orden)
@@ -24,7 +27,8 @@ Memoria compartida entre sesiones. Cada sesión la lee al empezar y la actualiza
 Detalle de los puntos 1 a 12 en `EDITORIAL_FASE1_AUDITORIA.md`; del 13 en adelante, en `PROPUESTA_ATLAS.md`.
 [PDF] = necesita los libros del computador del autor.
 
-- [ ] 1. Catálogo único de bibliografía (`catalog.ts`) del que salgan `books.ts`, `bibliografia.html`, la tabla del README, `bibliografia.bib` y las fichas, con un test de coincidencia. Incluye Apostol *Teoría analítica* y *Calculus* II, *C++ Primer* y Stroustrup.
+- [x] 1. Catálogo único de bibliografía (`catalog.ts`) del que salgan `books.ts`, `bibliografia.html`, la tabla del README, `bibliografia.bib` y las fichas, con un test de coincidencia. Incluye Apostol *Teoría analítica* y *Calculus* II, *C++ Primer* y Stroustrup.
+- [ ] 1b. [PDF] Contrastar con portada y créditos las obras con `checked: false` en `catalog.ts` (Spivak, Rosenlicht, Stewart, Young, Serway, algoritmos, C++, Apostol *Calculus* II y *Teoría analítica*).
 - [ ] 2. Corregir los datos falsos de A2: Marsden, Schiff, Kreyszig en `fourier.html:39`, número de libros del README.
 - [ ] 3. Test de precisión: ninguna referencia `texto` fuera de las páginas leídas declaradas.
 - [ ] 4. [PDF] Reconciliar las citas de Boyce y `den-arzela` de Marsden.
@@ -47,4 +51,5 @@ Detalle de los puntos 1 a 12 en `EDITORIAL_FASE1_AUDITORIA.md`; del 13 en adelan
 ## Bitácora
 
 - 2026-12-30: bóveda creada (261 archivos), PDF de las 17 fichas localizados y sincronizador añadido.
+- 2026-12-30 (07:22): punto 1, catálogo único con generador y 5 pruebas de coincidencia; 12 fichas de libro nuevas para la bóveda. Commit «Catálogo único de la bibliografía». Sigue el punto 2 (sólo falta `fourier.html:39`).
 - Pendiente en Obsidian: añadir 7 grupos `tag:#fl/…` a `.obsidian/graph.json`; Obsidian lo reescribe mientras está abierto.

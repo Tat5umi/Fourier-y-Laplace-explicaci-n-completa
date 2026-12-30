@@ -19,6 +19,10 @@ export type Verification =
 
 export interface Book {
   id: BookId; author: string; title: string; edition?: string; publisher?: string; year?: string;
+  /** Edición, editorial y año ya redactados, con lo que falta por verificar. */
+  line: string;
+  /** Rótulo de columna. */
+  abbr: string;
   level: 'introductorio' | 'intermedio' | 'avanzado';
   access: 'texto' | 'ocr' | 'parcial' | 'escaneado';
   accessNote: string;

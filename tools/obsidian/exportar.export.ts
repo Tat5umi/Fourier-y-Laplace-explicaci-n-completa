@@ -8,6 +8,7 @@ import { it } from 'vitest';
 import { writeFileSync } from 'node:fs';
 import { UNITS, CONCEPTS } from '../../lab-src/src/curriculum';
 import { BOOKS, EXTERNAL } from '../../lab-src/src/curriculum/books';
+import { CATALOG } from '../../lab-src/src/curriculum/catalog';
 import { BLOCKS } from '../../lab-src/src/curriculum/types';
 import { proofAudit, chainGaps } from '../../lab-src/src/curriculum/proofAudit';
 import { FORMAL } from '../../lab-src/src/curriculum/formal';
@@ -23,5 +24,5 @@ it('exporta', () => {
   }));
   const concepts = CONCEPTS.map((c) => ({ id: c.id, title: c.title, block: c.block, summary: c.summary, prereqs: c.prereqs, status: c.status, labs: c.labs ?? [],
     refs: c.refs.map((r: any) => ({ book: r.book, where: r.where, page: r.page ?? null, verified: r.verified, support: r.support ?? null, citation: r.citation ?? null, covers: r.covers })) }));
-  writeFileSync('../tools/obsidian/curriculo.json', JSON.stringify({ blocks: BLOCKS, units, concepts, books: BOOKS, external: EXTERNAL }, null, 1));
+  writeFileSync('../tools/obsidian/curriculo.json', JSON.stringify({ blocks: BLOCKS, units, concepts, books: BOOKS, catalog: CATALOG, external: EXTERNAL }, null, 1));
 });

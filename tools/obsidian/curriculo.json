@@ -11252,8 +11252,11 @@
    "id": "apostol_am",
    "author": "Tom M. Apostol",
    "title": "Análisis matemático",
-   "edition": "2.ª ed. (trad. de la 2.ª ed. inglesa, Addison-Wesley)",
+   "edition": "2.ª ed.",
    "publisher": "Reverté",
+   "year": "1976",
+   "line": "2.ª ed. Reverté, 1976 (reimpresión de abril de 2006)",
+   "abbr": "Apostol AM",
    "level": "intermedio",
    "access": "texto",
    "accessNote": "Texto completo con capa de texto: teoremas y páginas impresas verificables. Base principal de los bloques I–VI y de los capítulos 16 (variable compleja)."
@@ -11264,6 +11267,9 @@
    "title": "Calculus, vol. 1",
    "edition": "2.ª ed.",
    "publisher": "Reverté",
+   "year": "1984",
+   "line": "2.ª ed. Reverté, 1984",
+   "abbr": "Apostol Calc",
    "level": "introductorio",
    "access": "texto",
    "accessNote": "Texto completo. Útil para la primera lectura de supremo, sucesiones y series."
@@ -11273,7 +11279,10 @@
    "author": "Michael Spivak",
    "title": "Cálculo infinitesimal",
    "edition": "2.ª ed.",
-   "publisher": "Reverté (1992)",
+   "publisher": "Reverté",
+   "year": "1992",
+   "line": "2.ª ed. Reverté, 1992 (datos sin verificar)",
+   "abbr": "Spivak",
    "level": "introductorio",
    "access": "escaneado",
    "accessNote": "PDF escaneado sin índice al comienzo: los capítulos y sus rangos de páginas se verificaron leyendo por OCR los encabezados de página. No se citan números de teorema."
@@ -11283,7 +11292,10 @@
    "author": "Jerrold E. Marsden y Michael J. Hoffman",
    "title": "Análisis clásico elemental",
    "edition": "2.ª ed.",
-   "publisher": "Addison-Wesley Iberoamericana (1998)",
+   "publisher": "Addison-Wesley Iberoamericana",
+   "year": "1998",
+   "line": "2.ª ed. Addison-Wesley Iberoamericana, 1998",
+   "abbr": "Marsden–H.",
    "level": "intermedio",
    "access": "ocr",
    "accessNote": "PDF escaneado: el índice se leyó por OCR (secciones verificadas). Los enunciados internos no se verificaron."
@@ -11292,8 +11304,10 @@
    "id": "rosenlicht",
    "author": "Maxwell Rosenlicht",
    "title": "Introduction to Analysis",
-   "edition": "edición Dover de 1986",
    "publisher": "Dover",
+   "year": "1986",
+   "line": "Dover, 1986 (datos sin verificar)",
+   "abbr": "Rosenlicht",
    "level": "intermedio",
    "access": "ocr",
    "accessNote": "Capa de texto de OCR de baja calidad: se verifican capítulos y secciones, no páginas."
@@ -11302,7 +11316,10 @@
    "id": "stein",
    "author": "Elias M. Stein y Rami Shakarchi",
    "title": "Fourier Analysis: An Introduction",
-   "publisher": "Princeton University Press (2003)",
+   "publisher": "Princeton University Press",
+   "year": "2003",
+   "line": "Princeton Lectures in Analysis I. Princeton University Press, 2003",
+   "abbr": "Stein–Sh.",
    "level": "avanzado",
    "access": "texto",
    "accessNote": "Texto completo. Referencia principal del bloque VI."
@@ -11311,48 +11328,61 @@
    "id": "korner",
    "author": "T. W. Körner",
    "title": "Fourier Analysis",
-   "publisher": "Cambridge University Press (1988)",
+   "publisher": "Cambridge University Press",
+   "year": "1988",
+   "line": "Cambridge University Press, 1988",
+   "abbr": "Körner",
    "level": "intermedio",
    "access": "parcial",
    "accessNote": "La copia de la biblioteca sólo tiene 61 páginas (hasta el capítulo 13 aprox.). No se cita nada posterior."
-  },
-  "churchill": {
-   "id": "churchill",
-   "author": "James W. Brown y Ruel V. Churchill",
-   "title": "Variable compleja y aplicaciones",
-   "edition": "5.ª ed.",
-   "publisher": "McGraw-Hill (1992, 2.ª ed. en español)",
-   "level": "intermedio",
-   "access": "texto",
-   "accessNote": "Texto completo. Base del bloque VIII."
-  },
-  "strauss": {
-   "id": "strauss",
-   "author": "Walter A. Strauss",
-   "title": "Partial Differential Equations: An Introduction",
-   "edition": "2.ª ed.",
-   "publisher": "Wiley (2008)",
-   "level": "intermedio",
-   "access": "texto",
-   "accessNote": "Texto completo. Base del bloque X."
-  },
-  "schiff": {
-   "id": "schiff",
-   "author": "Joel L. Schiff",
-   "title": "The Laplace Transform: Theory and Applications",
-   "publisher": "Springer",
-   "level": "intermedio",
-   "access": "texto",
-   "accessNote": "Texto completo. El año de edición no aparece en las páginas leídas."
   },
   "osgood": {
    "id": "osgood",
    "author": "Brad Osgood",
    "title": "Lecture Notes for EE 261: The Fourier Transform and its Applications",
    "publisher": "Stanford University",
+   "line": "Stanford University (apuntes de curso, sin fecha en la portada; el archivo es de agosto de 2007)",
+   "abbr": "Osgood",
    "level": "intermedio",
    "access": "texto",
    "accessNote": "Apuntes de curso (no libro publicado). Texto completo."
+  },
+  "churchill": {
+   "id": "churchill",
+   "author": "James W. Brown y Ruel V. Churchill",
+   "title": "Variable compleja y aplicaciones",
+   "edition": "5.ª ed. (2.ª ed. en español)",
+   "publisher": "McGraw-Hill/Interamericana",
+   "year": "1992",
+   "line": "5.ª ed. (2.ª ed. en español). McGraw-Hill/Interamericana, 1992",
+   "abbr": "Brown–Ch.",
+   "level": "intermedio",
+   "access": "texto",
+   "accessNote": "Texto completo. Base del bloque VIII."
+  },
+  "schiff": {
+   "id": "schiff",
+   "author": "Joel L. Schiff",
+   "title": "The Laplace Transform: Theory and Applications",
+   "publisher": "Springer",
+   "line": "Springer (año sin verificar)",
+   "abbr": "Schiff",
+   "level": "intermedio",
+   "access": "texto",
+   "accessNote": "Texto completo. El año de edición no aparece en las páginas leídas."
+  },
+  "strauss": {
+   "id": "strauss",
+   "author": "Walter A. Strauss",
+   "title": "Partial Differential Equations: An Introduction",
+   "edition": "2.ª ed.",
+   "publisher": "John Wiley & Sons",
+   "year": "2008",
+   "line": "2.ª ed. John Wiley & Sons, 2008",
+   "abbr": "Strauss",
+   "level": "intermedio",
+   "access": "texto",
+   "accessNote": "Texto completo. Base del bloque X."
   },
   "oppenheim": {
    "id": "oppenheim",
@@ -11360,6 +11390,9 @@
    "title": "Signals and Systems",
    "edition": "2.ª ed.",
    "publisher": "Prentice Hall",
+   "year": "1997",
+   "line": "2.ª ed. Prentice Hall, 1997",
+   "abbr": "Oppenheim",
    "level": "intermedio",
    "access": "texto",
    "accessNote": "Texto completo."
@@ -11368,7 +11401,10 @@
    "id": "brigham",
    "author": "E. Oran Brigham",
    "title": "The Fast Fourier Transform and its Applications",
-   "publisher": "Prentice Hall (1988)",
+   "publisher": "Prentice-Hall",
+   "year": "1988",
+   "line": "Prentice-Hall, 1988",
+   "abbr": "Brigham",
    "level": "intermedio",
    "access": "texto",
    "accessNote": "Texto completo."
@@ -11378,7 +11414,10 @@
    "author": "David C. Lay, Steven R. Lay y Judi J. McDonald",
    "title": "Álgebra lineal y sus aplicaciones",
    "edition": "5.ª ed.",
-   "publisher": "Pearson",
+   "publisher": "Pearson Educación (México)",
+   "year": "2016",
+   "line": "5.ª ed. Pearson Educación (México), 2016",
+   "abbr": "Lay",
    "level": "introductorio",
    "access": "texto",
    "accessNote": "Texto completo."
@@ -11387,6 +11426,10 @@
    "id": "boyce",
    "author": "William E. Boyce y Richard C. DiPrima",
    "title": "Ecuaciones diferenciales y problemas con valores en la frontera",
+   "edition": "4.ª ed.",
+   "publisher": "Limusa-Wiley",
+   "line": "4.ª ed. Limusa-Wiley (año sin verificar)",
+   "abbr": "Boyce–DiP.",
    "level": "introductorio",
    "access": "escaneado",
    "accessNote": "PDF escaneado sin capa de texto. Se leyeron por OCR (tesseract) el índice y las páginas 111–116, 309–317, 344–348, 383–388, 413–414, 486–496; en este PDF la página del archivo coincide con la impresa. El resto se cita sólo por el índice."
@@ -11395,6 +11438,11 @@
    "id": "kreyszig_ing",
    "author": "Erwin Kreyszig",
    "title": "Matemáticas avanzadas para ingeniería, vol. 1",
+   "edition": "3.ª ed.",
+   "publisher": "Limusa Wiley (México)",
+   "year": "2003",
+   "line": "3.ª ed. Limusa Wiley (México), 2003",
+   "abbr": "Kreyszig",
    "level": "introductorio",
    "access": "escaneado",
    "accessNote": "PDF escaneado; no se citan secciones nuevas."
@@ -11404,10 +11452,536 @@
    "author": "Katsuhiko Ogata",
    "title": "Ingeniería de control moderna",
    "edition": "5.ª ed.",
-   "publisher": "Pearson",
+   "publisher": "Pearson Educación (Madrid)",
+   "year": "2010",
+   "line": "5.ª ed. Pearson Educación (Madrid), 2010",
+   "abbr": "Ogata",
    "level": "introductorio",
    "access": "texto",
    "accessNote": "Texto completo (traducción de S. Dormido y R. Dormido). Página impresa = página del PDF − 12."
+  }
+ },
+ "catalog": {
+  "apostol_am": {
+   "id": "apostol_am",
+   "kind": "referencia",
+   "short": "Apostol",
+   "abbr": "Apostol AM",
+   "authors": [
+    "Tom M. Apostol"
+   ],
+   "title": "Análisis matemático",
+   "edition": "2.ª ed.",
+   "publisher": "Reverté",
+   "year": "1976",
+   "reprint": "abril de 2006",
+   "note": "traducción de la 2.ª ed. inglesa, Addison-Wesley",
+   "checked": true,
+   "source": "créditos del PDF",
+   "level": "intermedio",
+   "access": "texto",
+   "accessNote": "Texto completo con capa de texto: teoremas y páginas impresas verificables. Base principal de los bloques I–VI y de los capítulos 16 (variable compleja)."
+  },
+  "apostol_calc": {
+   "id": "apostol_calc",
+   "kind": "referencia",
+   "short": "Apostol",
+   "abbr": "Apostol Calc",
+   "authors": [
+    "Tom M. Apostol"
+   ],
+   "title": "Calculus, vol. 1",
+   "edition": "2.ª ed.",
+   "publisher": "Reverté",
+   "year": "1984",
+   "note": "original © Blaisdell 1967; © Reverté Ediciones (México) 1999",
+   "checked": true,
+   "source": "créditos del PDF",
+   "level": "introductorio",
+   "access": "texto",
+   "accessNote": "Texto completo. Útil para la primera lectura de supremo, sucesiones y series."
+  },
+  "spivak": {
+   "id": "spivak",
+   "kind": "referencia",
+   "short": "Spivak",
+   "abbr": "Spivak",
+   "authors": [
+    "Michael Spivak"
+   ],
+   "title": "Cálculo infinitesimal",
+   "edition": "2.ª ed.",
+   "publisher": "Reverté",
+   "year": "1992",
+   "checked": false,
+   "source": "dato anterior a la auditoría, sin contrastar con los créditos del PDF",
+   "level": "introductorio",
+   "access": "escaneado",
+   "accessNote": "PDF escaneado sin índice al comienzo: los capítulos y sus rangos de páginas se verificaron leyendo por OCR los encabezados de página. No se citan números de teorema."
+  },
+  "marsden": {
+   "id": "marsden",
+   "kind": "referencia",
+   "short": "Marsden y Hoffman",
+   "abbr": "Marsden–H.",
+   "authors": [
+    "Jerrold E. Marsden",
+    "Michael J. Hoffman"
+   ],
+   "title": "Análisis clásico elemental",
+   "edition": "2.ª ed.",
+   "publisher": "Addison-Wesley Iberoamericana",
+   "year": "1998",
+   "isbn": "0-201-65369-9",
+   "note": "original inglés: W. H. Freeman, 1993",
+   "checked": true,
+   "source": "créditos del PDF (OCR)",
+   "level": "intermedio",
+   "access": "ocr",
+   "accessNote": "PDF escaneado: el índice se leyó por OCR (secciones verificadas). Los enunciados internos no se verificaron."
+  },
+  "rosenlicht": {
+   "id": "rosenlicht",
+   "kind": "referencia",
+   "short": "Rosenlicht",
+   "abbr": "Rosenlicht",
+   "authors": [
+    "Maxwell Rosenlicht"
+   ],
+   "title": "Introduction to Analysis",
+   "publisher": "Dover",
+   "year": "1986",
+   "checked": false,
+   "source": "dato anterior a la auditoría, sin contrastar con los créditos del PDF",
+   "level": "intermedio",
+   "access": "ocr",
+   "accessNote": "Capa de texto de OCR de baja calidad: se verifican capítulos y secciones, no páginas."
+  },
+  "stein": {
+   "id": "stein",
+   "kind": "referencia",
+   "short": "Stein y Shakarchi",
+   "abbr": "Stein–Sh.",
+   "authors": [
+    "Elias M. Stein",
+    "Rami Shakarchi"
+   ],
+   "title": "Fourier Analysis: An Introduction",
+   "series": "Princeton Lectures in Analysis I",
+   "publisher": "Princeton University Press",
+   "year": "2003",
+   "isbn": "978-0-691-11384-5",
+   "checked": true,
+   "source": "créditos del PDF",
+   "level": "avanzado",
+   "access": "texto",
+   "accessNote": "Texto completo. Referencia principal del bloque VI.",
+   "convention": {
+    "short": "frecuencia ordinaria (ξ)",
+    "detail": "frecuencia ordinaria: $\\hat f(\\xi)=\\int f(x)e^{-2\\pi i x\\xi}\\,dx$ (comprobado en el texto)"
+   }
+  },
+  "korner": {
+   "id": "korner",
+   "kind": "referencia",
+   "short": "Körner",
+   "abbr": "Körner",
+   "authors": [
+    "T. W. Körner"
+   ],
+   "title": "Fourier Analysis",
+   "publisher": "Cambridge University Press",
+   "year": "1988",
+   "isbn": "978-0-521-38991-4",
+   "note": "copia de la 8.ª impresión (2004)",
+   "checked": true,
+   "source": "créditos del PDF",
+   "level": "intermedio",
+   "access": "parcial",
+   "accessNote": "La copia de la biblioteca sólo tiene 61 páginas (hasta el capítulo 13 aprox.). No se cita nada posterior."
+  },
+  "osgood": {
+   "id": "osgood",
+   "kind": "referencia",
+   "short": "Osgood",
+   "abbr": "Osgood",
+   "authors": [
+    "Brad Osgood"
+   ],
+   "title": "Lecture Notes for EE 261: The Fourier Transform and its Applications",
+   "publisher": "Stanford University",
+   "yearNote": "apuntes de curso, sin fecha en la portada; el archivo es de agosto de 2007",
+   "checked": true,
+   "source": "portada sin fecha; metadatos del PDF: 2007-08-17",
+   "level": "intermedio",
+   "access": "texto",
+   "accessNote": "Apuntes de curso (no libro publicado). Texto completo.",
+   "convention": {
+    "short": "frecuencia ordinaria (s)",
+    "detail": "frecuencia ordinaria: $\\int e^{-2\\pi i s t}f(t)\\,dt$ (comprobado en el texto)"
+   }
+  },
+  "churchill": {
+   "id": "churchill",
+   "kind": "referencia",
+   "short": "Brown y Churchill",
+   "abbr": "Brown–Ch.",
+   "authors": [
+    "James W. Brown",
+    "Ruel V. Churchill"
+   ],
+   "title": "Variable compleja y aplicaciones",
+   "edition": "5.ª ed. (2.ª ed. en español)",
+   "publisher": "McGraw-Hill/Interamericana",
+   "year": "1992",
+   "checked": true,
+   "source": "créditos del PDF",
+   "level": "intermedio",
+   "access": "texto",
+   "accessNote": "Texto completo. Base del bloque VIII."
+  },
+  "schiff": {
+   "id": "schiff",
+   "kind": "referencia",
+   "short": "Schiff",
+   "abbr": "Schiff",
+   "authors": [
+    "Joel L. Schiff"
+   ],
+   "title": "The Laplace Transform: Theory and Applications",
+   "publisher": "Springer",
+   "checked": true,
+   "source": "portada del PDF, que no tiene página de créditos",
+   "level": "intermedio",
+   "access": "texto",
+   "accessNote": "Texto completo. El año de edición no aparece en las páginas leídas."
+  },
+  "strauss": {
+   "id": "strauss",
+   "kind": "referencia",
+   "short": "Strauss",
+   "abbr": "Strauss",
+   "authors": [
+    "Walter A. Strauss"
+   ],
+   "title": "Partial Differential Equations: An Introduction",
+   "edition": "2.ª ed.",
+   "publisher": "John Wiley & Sons",
+   "year": "2008",
+   "checked": true,
+   "source": "créditos del PDF",
+   "level": "intermedio",
+   "access": "texto",
+   "accessNote": "Texto completo. Base del bloque X.",
+   "convention": {
+    "short": "frecuencia angular (k)",
+    "detail": "frecuencia angular: $F(k)=\\int f(x)e^{-ikx}\\,dx$ (§12.3, comprobado; falta ver el factor de la inversa)"
+   }
+  },
+  "oppenheim": {
+   "id": "oppenheim",
+   "kind": "referencia",
+   "short": "Oppenheim y Willsky",
+   "abbr": "Oppenheim",
+   "authors": [
+    "Alan V. Oppenheim",
+    "Alan S. Willsky"
+   ],
+   "collaborator": "S. H. Nawab",
+   "title": "Signals and Systems",
+   "edition": "2.ª ed.",
+   "publisher": "Prentice Hall",
+   "year": "1997",
+   "isbn": "0-13-814757-4",
+   "checked": true,
+   "source": "créditos del PDF",
+   "level": "intermedio",
+   "access": "texto",
+   "accessNote": "Texto completo."
+  },
+  "brigham": {
+   "id": "brigham",
+   "kind": "referencia",
+   "short": "Brigham",
+   "abbr": "Brigham",
+   "authors": [
+    "E. Oran Brigham"
+   ],
+   "title": "The Fast Fourier Transform and its Applications",
+   "publisher": "Prentice-Hall",
+   "year": "1988",
+   "isbn": "0-13-307505-2",
+   "checked": true,
+   "source": "créditos del PDF",
+   "level": "intermedio",
+   "access": "texto",
+   "accessNote": "Texto completo."
+  },
+  "lay": {
+   "id": "lay",
+   "kind": "referencia",
+   "short": "Lay, Lay y McDonald",
+   "abbr": "Lay",
+   "authors": [
+    "David C. Lay",
+    "Steven R. Lay",
+    "Judi J. McDonald"
+   ],
+   "title": "Álgebra lineal y sus aplicaciones",
+   "edition": "5.ª ed.",
+   "publisher": "Pearson Educación (México)",
+   "year": "2016",
+   "isbn": "978-607-32-3745-1",
+   "checked": true,
+   "source": "créditos del PDF",
+   "level": "introductorio",
+   "access": "texto",
+   "accessNote": "Texto completo."
+  },
+  "boyce": {
+   "id": "boyce",
+   "kind": "referencia",
+   "short": "Boyce y DiPrima",
+   "abbr": "Boyce–DiP.",
+   "authors": [
+    "William E. Boyce",
+    "Richard C. DiPrima"
+   ],
+   "title": "Ecuaciones diferenciales y problemas con valores en la frontera",
+   "edition": "4.ª ed.",
+   "publisher": "Limusa-Wiley",
+   "checked": true,
+   "source": "portada del escaneo (UNAM), sin año visible",
+   "level": "introductorio",
+   "access": "escaneado",
+   "accessNote": "PDF escaneado sin capa de texto. Se leyeron por OCR (tesseract) el índice y las páginas 111–116, 309–317, 344–348, 383–388, 413–414, 486–496; en este PDF la página del archivo coincide con la impresa. El resto se cita sólo por el índice.",
+   "pageOffset": "página impresa = página del PDF"
+  },
+  "kreyszig_ing": {
+   "id": "kreyszig_ing",
+   "kind": "general",
+   "short": "Kreyszig",
+   "abbr": "Kreyszig",
+   "authors": [
+    "Erwin Kreyszig"
+   ],
+   "title": "Matemáticas avanzadas para ingeniería, vol. 1",
+   "edition": "3.ª ed.",
+   "publisher": "Limusa Wiley (México)",
+   "year": "2003",
+   "isbn": "968-18-5310-5",
+   "checked": true,
+   "source": "créditos del PDF (OCR)",
+   "level": "introductorio",
+   "access": "escaneado",
+   "accessNote": "PDF escaneado; no se citan secciones nuevas."
+  },
+  "ogata": {
+   "id": "ogata",
+   "kind": "referencia",
+   "short": "Ogata",
+   "abbr": "Ogata",
+   "authors": [
+    "Katsuhiko Ogata"
+   ],
+   "title": "Ingeniería de control moderna",
+   "edition": "5.ª ed.",
+   "publisher": "Pearson Educación (Madrid)",
+   "year": "2010",
+   "isbn": "978-84-832-2651-3",
+   "checked": true,
+   "source": "créditos del PDF",
+   "level": "introductorio",
+   "access": "texto",
+   "accessNote": "Texto completo (traducción de S. Dormido y R. Dormido). Página impresa = página del PDF − 12.",
+   "pageOffset": "página impresa = página del PDF − 12"
+  },
+  "apostol_calc2": {
+   "id": "apostol_calc2",
+   "kind": "general",
+   "short": "Apostol",
+   "abbr": "Apostol Calc II",
+   "authors": [
+    "Tom M. Apostol"
+   ],
+   "title": "Calculus, vol. 2",
+   "publisher": "Reverté",
+   "checked": false,
+   "source": "dato anterior a la auditoría, sin contrastar con los créditos del PDF",
+   "access": "sin acceso",
+   "accessNote": "El archivo no se pudo abrir: nada de lo que se dice de él está comprobado."
+  },
+  "apostol_tan": {
+   "id": "apostol_tan",
+   "kind": "general",
+   "short": "Apostol",
+   "abbr": "Apostol TAN",
+   "authors": [
+    "Tom M. Apostol"
+   ],
+   "title": "Introducción a la teoría analítica de los números",
+   "publisher": "Reverté",
+   "year": "1984",
+   "checked": false,
+   "source": "dato anterior a la auditoría, sin contrastar con los créditos del PDF",
+   "access": "sin acceso",
+   "accessNote": "El archivo no se pudo abrir: nada de lo que se dice de él está comprobado."
+  },
+  "stewart_una": {
+   "id": "stewart_una",
+   "kind": "general",
+   "short": "Stewart",
+   "abbr": "Stewart I",
+   "authors": [
+    "J. Stewart"
+   ],
+   "title": "Cálculo de una variable",
+   "edition": "7.ª ed.",
+   "publisher": "Cengage",
+   "checked": false,
+   "source": "dato anterior a la auditoría, sin contrastar con los créditos del PDF",
+   "access": "sin acceso",
+   "accessNote": "Obra de consulta: el currículo no la cita. Sus datos editoriales no se han contrastado con el PDF."
+  },
+  "stewart_varias": {
+   "id": "stewart_varias",
+   "kind": "general",
+   "short": "Stewart",
+   "abbr": "Stewart II",
+   "authors": [
+    "J. Stewart"
+   ],
+   "title": "Cálculo de varias variables",
+   "edition": "7.ª ed.",
+   "publisher": "Cengage",
+   "checked": false,
+   "source": "dato anterior a la auditoría, sin contrastar con los créditos del PDF",
+   "access": "sin acceso",
+   "accessNote": "Obra de consulta: el currículo no la cita. Sus datos editoriales no se han contrastado con el PDF."
+  },
+  "stewart_pre": {
+   "id": "stewart_pre",
+   "kind": "general",
+   "short": "Stewart, Watson y Redlin",
+   "abbr": "Precálculo",
+   "authors": [
+    "Stewart",
+    "Watson",
+    "Redlin"
+   ],
+   "title": "Precálculo",
+   "edition": "7.ª ed.",
+   "checked": false,
+   "source": "dato anterior a la auditoría, sin contrastar con los créditos del PDF",
+   "access": "sin acceso",
+   "accessNote": "Obra de consulta: el currículo no la cita. Sus datos editoriales no se han contrastado con el PDF."
+  },
+  "young": {
+   "id": "young",
+   "kind": "general",
+   "short": "Young y Freedman",
+   "abbr": "Sears",
+   "authors": [
+    "H. D. Young",
+    "R. A. Freedman"
+   ],
+   "title": "Física universitaria (Sears–Zemansky), vols. 1 y 2",
+   "edition": "13.ª ed.",
+   "publisher": "Pearson",
+   "checked": false,
+   "source": "dato anterior a la auditoría, sin contrastar con los créditos del PDF",
+   "access": "sin acceso",
+   "accessNote": "Obra de consulta: el currículo no la cita. Sus datos editoriales no se han contrastado con el PDF."
+  },
+  "serway": {
+   "id": "serway",
+   "kind": "general",
+   "short": "Serway y Jewett",
+   "abbr": "Serway",
+   "authors": [
+    "R. A. Serway",
+    "J. W. Jewett"
+   ],
+   "title": "Física para ciencias e ingeniería, vols. 1 y 2",
+   "edition": "10.ª ed.",
+   "publisher": "Cengage",
+   "checked": false,
+   "source": "dato anterior a la auditoría, sin contrastar con los créditos del PDF",
+   "access": "sin acceso",
+   "accessNote": "Obra de consulta: el currículo no la cita. Sus datos editoriales no se han contrastado con el PDF."
+  },
+  "algoritmos": {
+   "id": "algoritmos",
+   "kind": "general",
+   "short": "",
+   "abbr": "Algoritmos",
+   "authors": [],
+   "title": "Introducción al análisis y al diseño de algoritmos",
+   "checked": false,
+   "source": "dato anterior a la auditoría, sin contrastar con los créditos del PDF",
+   "access": "sin acceso",
+   "accessNote": "Obra de consulta: el currículo no la cita. Sus datos editoriales no se han contrastado con el PDF."
+  },
+  "aho": {
+   "id": "aho",
+   "kind": "general",
+   "short": "Aho, Hopcroft y Ullman",
+   "abbr": "Aho",
+   "authors": [
+    "A. V. Aho",
+    "J. E. Hopcroft",
+    "J. D. Ullman"
+   ],
+   "title": "Estructuras de datos y algoritmos",
+   "year": "1988",
+   "checked": false,
+   "source": "dato anterior a la auditoría, sin contrastar con los créditos del PDF",
+   "access": "sin acceso",
+   "accessNote": "Obra de consulta: el currículo no la cita. Sus datos editoriales no se han contrastado con el PDF."
+  },
+  "lippman": {
+   "id": "lippman",
+   "kind": "general",
+   "short": "Lippman, Lajoie y Moo",
+   "abbr": "C++ Primer",
+   "authors": [
+    "Lippman",
+    "Lajoie",
+    "Moo"
+   ],
+   "title": "C++ Primer",
+   "edition": "5.ª ed.",
+   "checked": false,
+   "source": "dato anterior a la auditoría, sin contrastar con los créditos del PDF",
+   "access": "sin acceso",
+   "accessNote": "Obra de consulta: el currículo no la cita. Sus datos editoriales no se han contrastado con el PDF."
+  },
+  "stroustrup": {
+   "id": "stroustrup",
+   "kind": "general",
+   "short": "Stroustrup",
+   "abbr": "Stroustrup",
+   "authors": [
+    "Stroustrup"
+   ],
+   "title": "Programming: Principles and Practice Using C++",
+   "edition": "3.ª ed.",
+   "checked": false,
+   "source": "dato anterior a la auditoría, sin contrastar con los créditos del PDF",
+   "access": "sin acceso",
+   "accessNote": "Obra de consulta: el currículo no la cita. Sus datos editoriales no se han contrastado con el PDF."
+  },
+  "dsa_c": {
+   "id": "dsa_c",
+   "kind": "general",
+   "short": "",
+   "abbr": "DS&A en C",
+   "authors": [],
+   "title": "Data Structures and Algorithms in C",
+   "checked": false,
+   "source": "dato anterior a la auditoría, sin contrastar con los créditos del PDF",
+   "access": "sin acceso",
+   "accessNote": "Obra de consulta: el currículo no la cita. Sus datos editoriales no se han contrastado con el PDF."
   }
  },
  "external": {

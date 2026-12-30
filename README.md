@@ -5,7 +5,7 @@
 # Fourier y Laplace, explicados con las manos
 
 **Un cuaderno interactivo para entender de verdad las series de Fourier, la transformada de Fourier, la transformada de Laplace y la transformada Z.**
-34 laboratorios animados en 2D y 3D (uno con sonido), 49 ejercicios resueltos y un mapa exacto de dónde leer cada tema en 29 libros.
+34 laboratorios animados en 2D y 3D (uno con sonido), 49 ejercicios resueltos y un mapa exacto de dónde leer cada tema en 29 obras.
 
 ### [👉 Abrir el sitio](https://tat5umi.github.io/Fourier-y-Laplace-explicaci-n-completa/)
 
@@ -72,7 +72,7 @@ Está pensado para un estudiante de Ingeniería Matemática que ve Ecuaciones Di
 | **Páginas** | 8: inicio, series, Fourier, Laplace, Z, aplicaciones, ejercicios y bibliografía |
 | **Laboratorios** | 34 interactivos (8 en 3D, uno con sonido), más la portada animada |
 | **Ejercicios** | 49, graduados en tres niveles, con pista y solución, en 7 bloques |
-| **Bibliografía** | 29 libros con capítulo y sección exactos para cada tema |
+| **Bibliografía** | 29 obras con capítulo y sección exactos para cada tema |
 | **Dependencias** | Sólo KaTeX (fórmulas) y dos fuentes de Google Fonts. El 3D, la FFT y los integradores son código propio |
 | **Funciona en** | Computador y celular, modo claro y oscuro |
 
@@ -238,7 +238,7 @@ Cada bloque termina con los problemas de los libros que conviene hacer para prac
 
 ### 📚 Bibliografía — `bibliografia.html`
 
-Los 29 libros de la biblioteca: los especializados (Stein y Shakarchi, Osgood, Schiff, Boyce y DiPrima, Oppenheim y Willsky, Brigham, Strauss, Brown y Churchill, Ogata, Kreyszig, Körner) y también los de análisis (Apostol, Marsden y Hoffman, Rosenlicht), cálculo (Apostol, Spivak, Stewart), álgebra lineal (Lay), física (Sears, Serway), algoritmos y C++, cada uno con lo que aporta capítulo por capítulo, más una ruta de estudio. Además, **cada página tiene al final una caja "📖 Dónde leerlo en tus libros"** con la sección exacta de cada tema.
+Las 29 obras de la biblioteca: las especializadas (Stein y Shakarchi, Osgood, Schiff, Boyce y DiPrima, Oppenheim y Willsky, Brigham, Strauss, Brown y Churchill, Ogata, Kreyszig, Körner) y también las de análisis (Apostol, Marsden y Hoffman, Rosenlicht), cálculo (Apostol, Spivak, Stewart), álgebra lineal (Lay), física (Sears, Serway), algoritmos y C++, cada una con lo que aporta capítulo por capítulo, más una ruta de estudio. Además, **cada página tiene al final una caja "📖 Dónde leerlo en tus libros"** con la sección exacta de cada tema.
 
 ---
 
@@ -327,28 +327,33 @@ La idea es **un cuaderno de matemáticas**: papel frío, tinta azul de Prusia y 
 
 ## 7. Bibliografía: qué leer y dónde
 
-| Libro | Edición | Para qué |
+<!-- CATALOGO:tabla:INICIO (generado: npm run bibliografia) -->
+| Obra | Edición | Para qué |
 |---|---|---|
-| Stein y Shakarchi, *Fourier Analysis: An Introduction* | Princeton, 2003 | Rigor: series (caps. 1–4), transformada (cap. 5), $\mathbb R^d$ (cap. 6), FFT (cap. 7) |
-| Osgood, *EE261 Lecture Notes* | Stanford, 2007 | Intuición: transformada, convolución, distribuciones, muestreo, DFT (caps. 1–8) |
-| Schiff, *The Laplace Transform* | Springer UTM, 1999 | Laplace completa, inversión compleja (cap. 4) y EDP (cap. 5) |
-| Boyce y DiPrima, *Ecuaciones diferenciales y problemas con valores en la frontera* | Limusa Wiley | El curso: Laplace (cap. 6), series de Fourier y EDP (cap. 10) |
-| Oppenheim y Willsky, *Signals and Systems* | 2ª ed., 1997 | Señales: Fourier continua y discreta, muestreo, Laplace (cap. 9), Z (cap. 10) |
-| Brigham, *The Fast Fourier Transform and its Applications* | Prentice Hall, 1988 | Todo sobre la FFT y sus aplicaciones |
-| Strauss, *Partial Differential Equations* | 2ª ed., 2008 | EDP, Gibbs (§5.5), transformadas en EDP (cap. 12) |
-| Brown y Churchill, *Variable compleja y aplicaciones* | 5ª ed., 1992 | Residuos e inversa de Laplace (§62) |
-| Ogata, *Ingeniería de control moderna* | 5ª ed., 2010 | Función de transferencia, Routh, lugar de las raíces, Bode |
-| Kreyszig, *Matemáticas avanzadas para ingeniería*, vol. 1 | Limusa | Laplace (cap. 6) |
-| Körner, *Fourier Analysis* | Cambridge, 1988 | Lectura amena con historia |
-| Apostol, *Análisis matemático* | 2ª ed., Reverté, 2006 | Cap. 11: series e integrales de Fourier con rigor; §16.26: inversión de Laplace por residuos |
-| Marsden y Hoffman, *Análisis clásico elemental* | 2ª ed., 1997 | Cap. 10: análisis de Fourier; cap. 5: convergencia uniforme |
-| Rosenlicht, *Introduction to Analysis* | Dover, 1986 | Convergencia uniforme y existencia de soluciones de EDO |
-| Lay, *Álgebra lineal y sus aplicaciones* | 5ª ed. | §6.8: aproximación de Fourier como proyección; §4.8: ecuaciones en diferencias |
-| Apostol, *Calculus* I; Spivak, *Cálculo infinitesimal*; Stewart, *Cálculo* y *Precálculo* | — | Series, criterios, exponencial compleja, identidades trigonométricas |
-| Apostol, *Introducción a la teoría analítica de los números* | Reverté, 1984 | Caracteres y sumas de Gauss: Fourier finito |
-| Sears (Young y Freedman), *Física universitaria* | 13ª ed. | Modos normales (§15.8), fasores y corriente alterna (cap. 31) |
-| Serway y Jewett, *Física para ciencias e ingeniería* | 10ª ed. | Ondas no sinusoidales y teorema de Fourier (§17.8), RLC (cap. 32) |
-| Libros de algoritmos y de C++ | — | Divide y vencerás (la FFT) y la herramienta para implementarla |
+| Stein y Shakarchi, *Fourier Analysis: An Introduction* | Princeton Lectures in Analysis I. Princeton University Press, 2003 | Rigor: series (caps. 1–4), transformada (cap. 5), $\mathbb R^d$ (cap. 6), FFT (cap. 7) |
+| Osgood, *Lecture Notes for EE 261: The Fourier Transform and its Applications* | Stanford University (apuntes de curso, sin fecha en la portada; el archivo es de agosto de 2007) | Intuición: transformada, convolución, distribuciones, muestreo, DFT (caps. 1–8) |
+| Schiff, *The Laplace Transform: Theory and Applications* | Springer (año sin verificar) | Laplace completa, inversión compleja (cap. 4) y EDP (cap. 5) |
+| Boyce y DiPrima, *Ecuaciones diferenciales y problemas con valores en la frontera* | 4.ª ed. Limusa-Wiley (año sin verificar) | El curso: Laplace (cap. 6), series de Fourier y EDP (cap. 10) |
+| Oppenheim y Willsky, *Signals and Systems* | 2.ª ed. Prentice Hall, 1997 | Señales: Fourier continua y discreta, muestreo, Laplace (cap. 9), Z (cap. 10) |
+| Brigham, *The Fast Fourier Transform and its Applications* | Prentice-Hall, 1988 | Todo sobre la FFT y sus aplicaciones |
+| Strauss, *Partial Differential Equations: An Introduction* | 2.ª ed. John Wiley & Sons, 2008 | EDP, Gibbs (§5.5), transformadas en EDP (cap. 12) |
+| Brown y Churchill, *Variable compleja y aplicaciones* | 5.ª ed. (2.ª ed. en español). McGraw-Hill/Interamericana, 1992 | Residuos e inversa de Laplace (§62) |
+| Ogata, *Ingeniería de control moderna* | 5.ª ed. Pearson Educación (Madrid), 2010 | Función de transferencia, Routh, lugar de las raíces, Bode |
+| Kreyszig, *Matemáticas avanzadas para ingeniería, vol. 1* | 3.ª ed. Limusa Wiley (México), 2003 | Laplace (cap. 6) |
+| Körner, *Fourier Analysis* | Cambridge University Press, 1988 | Lectura amena con historia |
+| Apostol, *Análisis matemático* | 2.ª ed. Reverté, 1976 (reimpresión de abril de 2006) | Cap. 11: series e integrales de Fourier con rigor; §16.26: inversión de Laplace por residuos |
+| Marsden y Hoffman, *Análisis clásico elemental* | 2.ª ed. Addison-Wesley Iberoamericana, 1998 | Cap. 10: análisis de Fourier; cap. 5: convergencia uniforme |
+| Rosenlicht, *Introduction to Analysis* | Dover, 1986 (datos sin verificar) | Convergencia uniforme y existencia de soluciones de EDO |
+| Lay, Lay y McDonald, *Álgebra lineal y sus aplicaciones* | 5.ª ed. Pearson Educación (México), 2016 | §6.8: aproximación de Fourier como proyección; §4.8: ecuaciones en diferencias |
+| Apostol, *Calculus, vol. 1*<br>Apostol, *Calculus, vol. 2* | 2.ª ed. Reverté, 1984<br>Reverté (datos sin verificar) | Series y criterios (cap. 10), exponencial compleja (§9.7–9.9), EDO lineales (cap. 8) |
+| Apostol, *Introducción a la teoría analítica de los números* | Reverté, 1984 (datos sin verificar) | Caracteres y sumas de Gauss: Fourier finito (capítulos sin verificar) |
+| Spivak, *Cálculo infinitesimal* | 2.ª ed. Reverté, 1992 (datos sin verificar) | Series, convergencia uniforme y exponencial compleja (caps. 22–27) |
+| Stewart, *Cálculo de una variable*<br>Stewart, *Cálculo de varias variables*<br>Stewart, Watson y Redlin, *Precálculo* | 7.ª ed. Cengage (datos sin verificar)<br>7.ª ed. Cengage (datos sin verificar)<br>7.ª ed. (datos sin verificar) | Series y criterios (cap. 11), EDO de segundo orden, identidades trigonométricas |
+| Young y Freedman, *Física universitaria (Sears–Zemansky), vols. 1 y 2* | 13.ª ed. Pearson (datos sin verificar) | Modos normales (§15.8), fasores y corriente alterna (cap. 31) |
+| Serway y Jewett, *Física para ciencias e ingeniería, vols. 1 y 2* | 10.ª ed. Cengage (datos sin verificar) | Ondas no sinusoidales y teorema de Fourier (§17.8), RLC (cap. 32) |
+| *Introducción al análisis y al diseño de algoritmos*<br>Aho, Hopcroft y Ullman, *Estructuras de datos y algoritmos* | Edición sin verificar<br>1988 (datos sin verificar) | Divide y vencerás: la idea de la FFT |
+| Lippman, Lajoie y Moo, *C++ Primer*<br>Stroustrup, *Programming: Principles and Practice Using C++*<br>*Data Structures and Algorithms in C* | 5.ª ed. (datos sin verificar)<br>3.ª ed. (datos sin verificar)<br>Edición sin verificar | La herramienta para implementar la FFT |
+<!-- CATALOGO:tabla:FIN -->
 
 La tabla completa, con la sección exacta de cada tema, está en la [página de bibliografía](https://tat5umi.github.io/Fourier-y-Laplace-explicaci-n-completa/bibliografia.html) y en las cajas 📖 de cada página.
 

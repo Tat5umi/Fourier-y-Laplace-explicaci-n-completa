@@ -6,8 +6,10 @@
    `node tools/obsidian/comprobar_mathjax.mjs "<bóveda>/Fourier y Laplace" /tmp/mj/node_modules`.
 
 El script sólo escribe en `Fourier y Laplace/`, nunca en `09 Mis notas/`, y en las notas existentes sólo reescribe
-lo que está entre `<!-- AUTO:INICIO -->` y `<!-- AUTO:FIN -->`. `creditos.json` es provisional: se fundirá en el
-catálogo único de la bibliografía.
+lo que está entre `<!-- AUTO:INICIO -->` y `<!-- AUTO:FIN -->`. Los datos de los libros salen del
+catálogo único (`lab-src/src/curriculum/catalog.ts`); `creditos.json` sólo dice dónde está cada PDF.
+
+Si cambia la bibliografía: `npm run bibliografia` en `lab-src` (página, README y `.bib`) y después el paso 1.
 
 
 ## Copiar a la bóveda desde otro equipo

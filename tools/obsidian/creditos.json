@@ -1,22 +1,5 @@
 {
- "_nota": "Datos editoriales leídos en la portada o los créditos de cada PDF (texto u OCR) el 2026-12-30. Provisional: se fundirá en el catálogo único de la bibliografía. Lo que no está aquí queda «sin verificar».",
- "apostol_am": {"edicion": "2.ª ed.", "editorial": "Reverté", "anio": "1976", "reimpresion": "abril de 2006", "fuente": "créditos del PDF"},
- "apostol_calc": {"edicion": "2.ª ed.", "editorial": "Reverté", "anio": "1984", "nota": "original © Blaisdell 1967; © Reverté Ediciones (México) 1999", "fuente": "créditos del PDF"},
- "marsden": {"edicion": "2.ª ed.", "editorial": "Addison-Wesley Iberoamericana", "anio": "1998", "isbn": "0-201-65369-9", "nota": "original inglés: W. H. Freeman, 1993", "fuente": "créditos del PDF (OCR)"},
- "stein": {"editorial": "Princeton University Press", "anio": "2003", "isbn": "978-0-691-11384-5", "serie": "Princeton Lectures in Analysis I", "fuente": "créditos del PDF"},
- "korner": {"editorial": "Cambridge University Press", "anio": "1988", "isbn": "978-0-521-38991-4", "nota": "copia de la 8.ª impresión (2004); el PDF sólo tiene 61 páginas", "fuente": "créditos del PDF"},
- "churchill": {"edicion": "5.ª ed. (2.ª ed. en español)", "editorial": "McGraw-Hill/Interamericana", "anio": "1992", "fuente": "créditos del PDF"},
- "strauss": {"edicion": "2.ª ed.", "editorial": "John Wiley & Sons", "anio": "2008", "fuente": "créditos del PDF"},
- "schiff": {"editorial": "Springer", "fuente": "portada del PDF; el PDF no tiene página de créditos: año sin verificar"},
- "osgood": {"editorial": "Stanford University (apuntes de curso)", "fuente": "portada sin fecha; metadatos del PDF: 2007-08-17; archivo book-fall-07.pdf"},
- "oppenheim": {"edicion": "2.ª ed.", "editorial": "Prentice Hall", "anio": "1997", "isbn": "0-13-814757-4", "fuente": "créditos del PDF"},
- "brigham": {"editorial": "Prentice-Hall", "anio": "1988", "isbn": "0-13-307505-2", "fuente": "créditos del PDF"},
- "lay": {"edicion": "5.ª ed.", "editorial": "Pearson Educación (México)", "anio": "2016", "isbn": "978-607-32-3745-1", "fuente": "créditos del PDF"},
- "boyce": {"edicion": "4.ª ed.", "editorial": "Limusa-Wiley", "fuente": "portada del escaneo (UNAM); año sin verificar"},
- "kreyszig_ing": {"edicion": "3.ª ed.", "editorial": "Limusa Wiley (México)", "anio": "2003", "isbn": "968-18-5310-5", "fuente": "créditos del PDF (OCR)"},
- "ogata": {"edicion": "5.ª ed.", "editorial": "Pearson Educación (Madrid)", "anio": "2010", "isbn": "978-84-832-2651-3", "fuente": "créditos del PDF"},
- "spivak": {"fuente": "sin revisar en esta pasada"},
- "rosenlicht": {"fuente": "sin revisar en esta pasada"},
+ "_nota": "Sólo la ubicación de cada PDF en el computador. Los datos editoriales están en lab-src/src/curriculum/catalog.ts.",
  "_carpeta": {
   "stein": "~/Downloads/Books",
   "korner": "~/Downloads/Books",
@@ -54,14 +37,5 @@
   "boyce": "ecuaciones diferenciales y problemas con valores en la frontera boyce diprima.pdf",
   "kreyszig_ing": "matematicas_avanzadas_para_ing_1__kreyszing_.pdf",
   "ogata": "ingenieria-de-control-moderna-ogata-5ed.pdf"
- },
- "_convencion": {
-  "stein": "frecuencia ordinaria: $\\hat f(\\xi)=\\int f(x)e^{-2\\pi i x\\xi}\\,dx$ (comprobado en el texto)",
-  "osgood": "frecuencia ordinaria: $\\int e^{-2\\pi i s t}f(t)\\,dt$ (comprobado en el texto)",
-  "strauss": "frecuencia angular: $F(k)=\\int f(x)e^{-ikx}\\,dx$ (§12.3, comprobado; falta ver el factor de la inversa)"
- },
- "_desfase": {
-  "ogata": "página impresa = página del PDF − 12 (books.ts)",
-  "boyce": "página impresa = página del PDF (books.ts)"
  }
 }

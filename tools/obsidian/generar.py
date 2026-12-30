@@ -14,7 +14,8 @@ Reglas que el script hace cumplir:
   (Las propiedades del encabezado sólo se escriben al crear la nota.)
 - las fórmulas se escriben con las macros del sitio ya expandidas, para MathJax.
 
-Fuentes: tools/obsidian/curriculo.json (lo exporta exportar.export.ts) y tools/obsidian/creditos.json.
+Fuentes: tools/obsidian/curriculo.json (lo exporta exportar.export.ts, e incluye el catálogo de la bibliografía),
+bibliografia.bib (`npm run bibliografia`) y tools/obsidian/creditos.json (sólo dónde está cada PDF).
 """
 import json, os, re, sys, unicodedata
 from collections import Counter, defaultdict
@@ -59,14 +60,10 @@ UNIDADES = {u['id']: u for u in CUR['units']}
 CONCEPTOS = {c['id']: c for c in CUR['concepts']}
 # Los prerrequisitos salen de graph.ts (el grafo de conceptos), no de la lista de cada unidad.
 for _u in CUR['units']: _u['prereqs'] = list(CONCEPTOS[_u['concept']]['prereqs'])
-LIBROS = CUR['books']
+LIBROS = CUR['catalog']  # las obras del catálogo único (lab-src/src/curriculum/catalog.ts)
 def t_unidad(u): return u['title']
 def t_bloque(b): return f'Bloque {b} — {CUR["blocks"][b]}'
-CORTO = {'apostol_am': 'Apostol', 'apostol_calc': 'Apostol', 'spivak': 'Spivak', 'marsden': 'Marsden y Hoffman', 'rosenlicht': 'Rosenlicht',
-         'stein': 'Stein y Shakarchi', 'korner': 'Körner', 'churchill': 'Brown y Churchill', 'strauss': 'Strauss', 'schiff': 'Schiff',
-         'osgood': 'Osgood', 'oppenheim': 'Oppenheim y Willsky', 'brigham': 'Brigham', 'lay': 'Lay, Lay y McDonald', 'boyce': 'Boyce y DiPrima',
-         'kreyszig_ing': 'Kreyszig', 'ogata': 'Ogata'}
-def t_libro(bid): return f'{CORTO[bid]} — {LIBROS[bid]["title"]}'
+def t_libro(bid): return ' — '.join(x for x in (LIBROS[bid]['short'], LIBROS[bid]['title']) if x)
 def t_citas(u): return f'Citas — {u["title"]}'
 def t_def(d): return d['name']
 
@@ -117,7 +114,6 @@ for u in CUR['units']:
 
 # Propiedad en texto plano (Obsidian no compone fórmulas en las propiedades); la fórmula va en el cuerpo.
 CONVENCION_UNIDAD = {'transformada_l1': 'frecuencia ordinaria (ξ)', 'plancherel': 'frecuencia ordinaria (ξ), con conversión a ω'}
-CONVENCION_LIBRO = {'stein': 'frecuencia ordinaria (ξ)', 'osgood': 'frecuencia ordinaria (s)', 'strauss': 'frecuencia angular (k)'}
 
 # ---------------------------------------------------------------- 01 Bloques: bloques y unidades
 for b in ROMANOS:
@@ -185,20 +181,25 @@ for u in CUR['units']:
     for r in refs_unidad[u['id']]:
         if r['book'] != 'externa': cita_por_libro[r['book']][u['id']] += 1
 for bid, b in LIBROS.items():
-    cr = CRED.get(bid, {}); pdf = CRED['_pdf'].get(bid); carpeta = CRED['_carpeta'].get(bid)
+    pdf = CRED['_pdf'].get(bid); carpeta = CRED['_carpeta'].get(bid)
     # Ruta comprobada en el computador (bytes exactos del nombre); si no, se dice que falta.
     if carpeta and CASA: abrir = f'[abrir el PDF](file://{quote(carpeta.replace("~", CASA, 1) + "/" + pdf)}) (en `{carpeta.replace("~", CASA, 1)}`)'
     else: abrir = f'en `{carpeta}`' if carpeta else 'sin localizar en el computador'
-    datos = [f'- **Autor:** {b["author"]}', f'- **Título:** *{b["title"]}*',
-             f'- **Edición:** {cr.get("edicion") or b.get("edition") or "sin verificar"}',
-             f'- **Editorial:** {cr.get("editorial") or "sin verificar"}',
-             f'- **Año:** {cr.get("anio") or "sin verificar"}' + (f' (reimpresión: {cr["reimpresion"]})' if cr.get('reimpresion') else ''),
-             f'- **ISBN:** {cr.get("isbn") or "sin verificar"}']
-    if cr.get('nota'): datos.append(f'- **Nota:** {cr["nota"]}')
-    datos.append(f'- **De dónde salen estos datos:** {cr.get("fuente", "sin verificar")}')
+    sv = '' if b['checked'] else ' (sin verificar)'
+    def dato(k): return b[k] + sv if b.get(k) else 'sin verificar'
+    autor = ', '.join(b['authors'][:-1]) + ' y ' + b['authors'][-1] if len(b['authors']) > 1 else (b['authors'] or ['sin verificar'])[0]
+    if b.get('collaborator'): autor += f' (con {b["collaborator"]})'
+    datos = [f'- **Autor:** {autor}', f'- **Título:** *{b["title"]}*',
+             f'- **Edición:** {dato("edition")}', f'- **Editorial:** {dato("publisher")}',
+             f'- **Año:** {dato("year") if b.get("year") else b.get("yearNote", "sin verificar")}' + (f' (reimpresión: {b["reprint"]})' if b.get('reprint') else ''),
+             f'- **ISBN:** {dato("isbn")}']
+    if b.get('series'): datos.append(f'- **Serie:** {b["series"]}')
+    if b.get('note'): datos.append(f'- **Nota:** {b["note"]}')
+    datos.append(f'- **De dónde salen estos datos:** {b["source"]}')
     usos = cita_por_libro[bid]
     lista = '\n'.join(f'- {enlace(t_unidad(UNIDADES[k]))} · {n} cita{"s" if n != 1 else ""}' for k, n in sorted(usos.items(), key=lambda x: -x[1])) or '- Ninguna unidad lo cita.'
-    tipo_obra = 'referencia' if usos else 'general'
+    tipo_obra = b['kind']
+    conv_libro = b.get('convention', {'short': 'sin verificar', 'detail': 'sin verificar'})
     cuerpo = f'''# {t_libro(bid)}
 
 ## Datos
@@ -207,15 +208,15 @@ for bid, b in LIBROS.items():
 ## Acceso
 - **Tipo de acceso:** {b["access"]}. {b.get("accessNote", "")}
 - **Archivo:** `{pdf or "sin localizar"}` · {abrir}.
-- **Desfase entre página impresa y página del PDF:** {CRED["_desfase"].get(bid, "sin verificar")}
+- **Desfase entre página impresa y página del PDF:** {b.get("pageOffset", "sin verificar")}
 
 ## Convención de Fourier
-{CRED["_convencion"].get(bid, "sin verificar")}
+{conv_libro["detail"]}
 
 ## Unidades que lo citan
 {lista}'''
-    props = {'tipo': 'libro', 'obra': tipo_obra, 'libros': [b['title']], 'verificación': b['access'], 'convención': CONVENCION_LIBRO.get(bid, 'sin verificar'),
-             'estado': 'datos editoriales comprobados' if cr.get('anio') else 'datos incompletos', 'url': None, 'tags': ['fl/libro', f'fl/obra/{tipo_obra}']}
+    props = {'tipo': 'libro', 'obra': tipo_obra, 'libros': [b['title']], 'verificación': b['access'], 'convención': conv_libro['short'],
+             'estado': 'datos editoriales comprobados' if b['checked'] and b.get('year') else 'datos incompletos', 'url': None, 'tags': ['fl/libro', f'fl/obra/{tipo_obra}']}
     poner(f'05 Bibliografía/Libros/{nombre(t_libro(bid))}.md', nota(props, cuerpo))
 
 # ---------------------------------------------------------------- 05 Artículos (fuentes externas)
@@ -224,23 +225,8 @@ for key, txt in CUR['external'].items():
     cuerpo = f'# {txt.split(",")[0]} ({key})\n\n{md(txt)}\n\n- **Estado:** externa, no comprobada contra el texto.\n- **DOI:** sin verificar.'
     poner(f'05 Bibliografía/Artículos/{nombre(titulo)}.md', nota({'tipo': 'fuente externa', 'verificación': 'externa no comprobada', 'estado': 'sin DOI', 'tags': ['fl/externa']}, cuerpo))
 
-# ---------------------------------------------------------------- 05 bibliografia.bib (sólo campos comprobados)
-def bib_escape(s): return s.replace('&', r'\&')
-bib = ['% Generado por tools/obsidian/generar.py. Sólo campos comprobados; lo demás va en note.']
-for bid, b in LIBROS.items():
-    cr = CRED.get(bid, {})
-    campos = {'author': b['author'].replace(' y ', ' and ').split(' (')[0], 'title': b['title']}
-    if cr.get('edicion'): campos['edition'] = cr['edicion']
-    if cr.get('editorial'): campos['publisher'] = cr['editorial']
-    if cr.get('anio'): campos['year'] = cr['anio']
-    if cr.get('isbn'): campos['isbn'] = cr['isbn']
-    falta = [k for k in ('year', 'publisher') if k not in campos]
-    if falta: campos['note'] = 'sin verificar: ' + ', '.join(falta)
-    tipo = 'misc' if bid == 'osgood' else 'book'
-    bib.append(f'@{tipo}{{{bid},\n' + ',\n'.join(f'  {k} = {{{bib_escape(v)}}}' for k, v in campos.items()) + '\n}')
-for key, txt in CUR['external'].items():
-    bib.append(f'@misc{{{key},\n  note = {{{bib_escape(txt.replace("*", ""))}. Externa, no comprobada}}\n}}')
-NOTAS['05 Bibliografía/bibliografia.bib'] = '\n\n'.join(bib) + '\n'
+# ---------------------------------------------------------------- 05 bibliografia.bib (copia de la del repo)
+NOTAS['05 Bibliografía/bibliografia.bib'] = open(os.path.join(AQUI, '..', '..', 'bibliografia.bib'), encoding='utf8').read()
 
 # ---------------------------------------------------------------- 02 Transformadas
 TRANSF = [
@@ -296,7 +282,7 @@ dec = '''# Decisiones
 |---|---|---|
 | Convención de Fourier | marcar cada fórmula (recomendado) · unificar | pendiente |
 | `\\sin` como «sen» | sí · no | pendiente |
-| Catálogo único de bibliografía | `catalog.ts` del que se generan books.ts, bibliografia.html, README, .bib y estas fichas | propuesto |
+| Catálogo único de bibliografía | `catalog.ts` del que se generan books.ts, bibliografia.html, README, .bib y estas fichas | hecho |
 | Propiedades de las notas | sólo al crear (actual) · que el script también las actualice | pendiente |
 | Estilo CSS en Obsidian | copiar el snippet a `.obsidian/snippets` | copiado; se activa en Ajustes → Apariencia |
 '''
@@ -304,13 +290,13 @@ poner(f'07 Decisiones/{nombre("Decisiones")}.md', nota({'tipo': 'decisiones', 'e
 pend = '''# Pendientes (de la auditoría de la fase 1)
 
 - [ ] Apostol, *Teoría analítica de los números* y *Calculus* II: citados de memoria en `bibliografia.html`; verificar o marcar como externos.
-- [ ] Marsden–Hoffman: corregir a 1998, Addison-Wesley Iberoamericana.
+- [x] Marsden–Hoffman: corregido a 1998, Addison-Wesley Iberoamericana.
 - [ ] Schiff: año y serie sin verificar.
 - [ ] `fourier.html:39`: quitar a Kreyszig (su transformada de Fourier está en el vol. 2).
 - [ ] Boyce: citas `texto` fuera de las páginas leídas por OCR.
 - [ ] Marsden, `den-arzela`: cita `texto` en un libro con acceso por OCR.
-- [ ] README: 29 libros, frente a 24 fichas y 17 obras.
-- [ ] Completar el año y la editorial en books.ts (ver las fichas de libro).
+- [x] README: son 29 obras en 24 fichas (una es de notas de clase); las cuenta el catálogo.
+- [x] Completar el año y la editorial en el catálogo (ver las fichas de libro).
 - [ ] Fuentes externas: separar «consultada» de «no comprobada»; DOI sólo si se verifican.
 - [ ] Inventario de convenciones fórmula por fórmula en las páginas.
 - [ ] Tipografía: tokens comunes, KaTeX igualado, mínimo de 12 px, contraste AA, impresión.
